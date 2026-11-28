@@ -1,0 +1,67 @@
+---
+title: "ColorPicker"
+summary: "A colour picker that looks the same in every browser: a saturation and brightness area, hue and opacity tracks, HEX, RGB or OKLCH, an eyedropper and the theme's colours."
+updatedAt: "2026-11-28"
+docs: "once-ui/form-controls/colorPicker.mdx"
+github: "components/ColorPicker.tsx"
+navLabel: "ColorPicker"
+navIcon: "switch"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+`ColorPicker` is the panel `ColorInput` opens. Use it on its own where the picker should stay on screen: a theme editor, a side panel, a popover you place yourself.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<ColorPickerExample />}
+  codes={[
+    {
+      code:
+`const [color, setColor] = useState("#4287f5");
+
+<ColorPicker
+    value={color}
+    onValueChange={setColor}
+    supportAlpha
+    swatches={["#f43f5e", "#f59e0b", "#10b981"]}
+/>`,
+      language: "tsx",
+      label: "ColorPicker"
+    }
+  ]}
+/>
+
+## What it has
+
+- **Area and tracks**: drag the saturation and brightness area, the hue track and, with `supportAlpha`, the opacity track. Each is a slider for the keyboard too: arrow keys, Shift for bigger steps, Home and End.
+- **Formats**: a switch between HEX, RGB and OKLCH, and a field that takes a colour typed in any of them (on Enter or blur). `onValueChange` reports the colour in the chosen format; `format` and `onFormatChange` control it.
+- **Eyedropper**: picks a colour from anywhere on screen, where the browser offers it (Chromium today). Hidden elsewhere, or with `eyeDropper={false}`.
+- **Swatches**: the theme's brand, accent and neutral colours come first (`themeSwatches={false}` hides them), then your `swatches`.
+
+## In a ColorInput
+
+`ColorInput` opens this picker by default. `swatches` and `pickerLabels` pass through to it, and `picker="native"` brings back the browser's own picker.
+
+```tsx
+<ColorInput
+  id="brand"
+  label="Brand colour"
+  value={colour}
+  onValueChange={setColour}
+  swatches={["#0f172a", "#e11d48"]}
+/>
+```
+
+## Saving a pick
+
+`onValueChange` fires on every move of a drag, for a live preview. `onValueCommit` fires once when the pointer lets go, a key changes the colour, or a typed value or swatch is taken: save, send or record an undo step there.
+
+## Localisation
+
+`labels` names the controls for assistive technology: `area`, `hue`, `alpha`, `eyeDropper`, `format`, `swatches`, and the theme swatches `brand`, `accent` and `neutral`. Whatever you leave out stays English.
+
+## Props
+
+<PropsTable component="ColorPicker" />

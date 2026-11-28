@@ -172,9 +172,14 @@
     "pairsWith": ["ColorInput", "StylePanel"]
   },
   "ColorInput": {
-    "purpose": "Colour picker field showing the hex value and a swatch, with optional alpha",
+    "purpose": "Colour field with hex and swatch; opens ColorPicker in a dropdown, optional alpha",
     "tags": ["form", "settings"],
-    "pairsWith": ["Input", "Setting"]
+    "pairsWith": ["Input", "Setting", "ColorPicker"]
+  },
+  "ColorPicker": {
+    "purpose": "Colour picker panel: area, hue/opacity tracks, HEX/RGB/OKLCH, eyedropper, swatches",
+    "tags": ["form", "settings"],
+    "pairsWith": ["ColorInput", "Dropdown"]
   },
   "Column": {
     "purpose": "Vertical flex layout — default direction column",
@@ -718,6 +723,16 @@
     "purpose": "Audio player with play/pause, seek bar and time; reports playback position",
     "tags": ["media"],
     "pairsWith": ["Column", "Text"]
+  },
+  "MediaLibrary": {
+    "purpose": "Media library on any storage via an adapter: folder tree, searchable grid, drop to upload, select, move, delete",
+    "tags": ["media", "app"],
+    "pairsWith": ["MediaPicker", "MediaUpload"]
+  },
+  "MediaPicker": {
+    "purpose": "Choose-an-image dialog: MediaLibrary in a Dialog that returns the picked assets",
+    "tags": ["media", "form", "app"],
+    "pairsWith": ["MediaLibrary", "Button", "Media"]
   },
   "MediaUpload": {
     "purpose": "Drag-and-drop image upload with preview, compression and resizing (needs compressorjs)",

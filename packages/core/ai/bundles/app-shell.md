@@ -360,6 +360,7 @@ Mixins: LeafProps.
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
 - animate?: boolean | IconMotionTrigger
 - active?: boolean
+- variant?: "line" | "solid" = line
 
 ### Grid
 Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.

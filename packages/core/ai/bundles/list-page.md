@@ -407,6 +407,7 @@ Mixins: LeafProps.
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
 - animate?: boolean | IconMotionTrigger
 - active?: boolean
+- variant?: "line" | "solid" = line
 
 ### Textarea
 Mixins: LeafProps.

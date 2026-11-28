@@ -13,7 +13,8 @@
   "tooltip": "ReactNode",
   "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = top",
   "animate": "boolean | IconMotionTrigger",
-  "active": "boolean"
+  "active": "boolean",
+  "variant": "\"line\" | \"solid\" = line"
  },
  "tags": [
   "basics"

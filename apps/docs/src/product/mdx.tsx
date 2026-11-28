@@ -147,7 +147,7 @@ import {
   StatTile,
 } from "@once-ui-system/core";
 import { CodeBlock } from "@once-ui-system/core/code";
-import { IconGallery } from "@/product/IconGallery";
+import { IconExplorer } from "@/product/IconExplorer";
 import {
   ComboboxControlledExample,
   ComboboxFilterExample,
@@ -218,6 +218,7 @@ import {
   ColorButtonExample,
   ColorInputAlphaExample,
   ColorInputExample,
+  ColorPickerExample,
   ColorSchemeGrid,
   ConfirmButtonExample,
   ControlledEmojiPickerDropdown,
@@ -610,6 +611,7 @@ const mdxComponents = createMdxComponents({
   ColorButtonExample,
   ColorInputExample,
   ColorInputAlphaExample,
+  ColorPickerExample,
   DateInputExample,
   DateTimeInputExample,
   NumberInputExample,
@@ -693,7 +695,7 @@ const mdxComponents = createMdxComponents({
   DataTableToolbarExample,
   RadioGroupControlledExample,
   RangeSliderPriceExample,
-  IconGallery,
+  IconExplorer,
   Combobox,
   StatTile,
   RichTextEditor,

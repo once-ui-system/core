@@ -15,6 +15,37 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`ColorPicker`, and `ColorInput` opens it.** A colour picker drawn by Once UI, the same in
+  every browser: a saturation and brightness area, hue and opacity tracks (keyboard sliders),
+  a HEX / RGB / OKLCH switch with a field that takes any of them, an eyedropper where the
+  browser has one, and swatches (the theme's brand, accent and neutral, then your own).
+  `onValueChange` while dragging, `onValueCommit` once a pick is done. `ColorInput` now opens it
+  in a dropdown, with `swatches` and `pickerLabels` passed through; `picker="native"` keeps the
+  browser's picker and the old opacity button.
+
+- **Solid icons: `<Icon variant="solid">`.** Every built-in icon now has a filled version, in
+  its own entry so only apps that use it ship it (about 14 KB gzipped): import
+  `solidIconLibrary` from `@once-ui-system/core/icons/solid` and pass it to
+  `IconProvider` as `solidIcons`. Cut-outs (a door in a house, the splits in a brush) are SVG
+  masks, so they show whatever is behind the icon. Without the set registered, `variant="solid"`
+  draws the line icon.
+
+- **Claude on `Mascot`: `<Mascot seed="claude" />`.** A canonical mascot for Claude, the
+  assistant the apps work with: a flat terracotta block with tall square eyes, little arms
+  and four short legs, after the critter in Claude Code. Use it wherever an app marks what
+  Claude wrote or did (a reply "via Claude", an assistant card). It idles, listens, thinks
+  and speaks like every mascot, draws as a still with `mascotSvg({ seed: "claude" })`, and
+  its owner is `anthropic`, so apps that guard typed names keep "claude" reserved.
+- **`MediaLibrary` and `MediaPicker` on `@once-ui-system/core/media`.** A media library
+  that works on any storage: a folder tree (`FileTree`), a searchable tile grid with paging,
+  drop to upload with progress, select one or several, rename, move (menu or drag onto a
+  folder) and delete, with loading, empty and error states. It never fetches: every read
+  and write goes through an `adapter` (`list`, and optionally `upload`, `remove`, `move`,
+  `rename`, `listFolders`, `createFolder`, `renameFolder`, `removeFolder`), and each control
+  shows only when the adapter has the method behind it. Writes are optimistic and roll back
+  with a danger toast. `MediaPicker` is the "choose an image" dialog over it.
+  `createMemoryMediaAdapter()` backs prototypes and tests. Ported from Aveiro's media
+  library.
 - **`Textarea` grows from a minimum: `lines={{ min: 3 }}`.** An empty growing textarea
   starts at one row and reads as an input, so apps (and agents) set a fixed `lines` to make
   it taller, which also turned growing off and added a drag handle. `{ min }` starts it
@@ -25,6 +56,20 @@ item (see `ROADMAP.md`, Week 4).
   right edge. The group's badge now sits at the end of its header, before the chevron, in
   the same pill as an item's (a number is a count: 0 hides it, above 9 prints 9+). In an
   icon rail it rides the menu's trigger row.
+
+### Changed
+
+- **Common inline styles are utility classes now.** Core wrote the same declarations inline
+  on nearly every page; they are foundations classes instead, so a page carries less inline
+  style and an app's own CSS can override them. Behaviour is unchanged:
+  - `minWidth={0}` / `minHeight={0}` (`"0"`, `"0px"`) on Flex and Grid add `min-width-0` /
+    `min-height-0` (the class `fillWidth` already added) instead of `min-width: 0px`.
+  - `align` on Text, Heading, Flex and Grid is `text-align-{left,center,right,justify,start,end}`,
+    and `wrap` on Text and Heading is `text-wrap-{wrap,nowrap,balance,pretty,stable}`. Any
+    other value still goes inline.
+  - Line icons get the `icon-stroke` class for the theme's caps and joins instead of an inline
+    `var(--icon-linecap)` / `var(--icon-linejoin)` style on every icon; the icon's own round
+    caps stay as the fallback where foundations' CSS isn't loaded.
 
 ### Fixed
 

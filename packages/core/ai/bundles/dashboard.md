@@ -300,6 +300,7 @@ Mixins: LeafProps.
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
 - animate?: boolean | IconMotionTrigger
 - active?: boolean
+- variant?: "line" | "solid" = line
 
 ### LineChart (from `@once-ui-system/core/data`)
 Mixins: ChartMarksProps, ChartProps, CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
