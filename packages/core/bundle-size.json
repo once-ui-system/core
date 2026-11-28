@@ -1,5 +1,5 @@
 {
-  ".": 259210,
+  ".": 262503,
   "./components/Accordion": 27471,
   "./components/AccordionGroup": 27913,
   "./components/AlarmList": 29757,
@@ -17,7 +17,8 @@
   "./components/Carousel": 52473,
   "./components/Checkbox": 39933,
   "./components/ColorButton": 27710,
-  "./components/ColorInput": 57839,
+  "./components/ColorInput": 70167,
+  "./components/ColorPicker": 53359,
   "./components/Column": 8221,
   "./components/Combobox": 54976,
   "./components/ConfirmButton": 28009,

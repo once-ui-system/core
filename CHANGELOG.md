@@ -15,6 +15,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`ColorPicker`, and `ColorInput` opens it.** A colour picker drawn by Once UI, the same in
+  every browser: a saturation and brightness area, hue and opacity tracks (keyboard sliders),
+  a HEX / RGB / OKLCH switch with a field that takes any of them, an eyedropper where the
+  browser has one, and swatches (the theme's brand, accent and neutral, then your own).
+  `onValueChange` while dragging, `onValueCommit` once a pick is done. `ColorInput` now opens it
+  in a dropdown, with `swatches` and `pickerLabels` passed through; `picker="native"` keeps the
+  browser's picker and the old opacity button.
+
 - **Solid icons: `<Icon variant="solid">`.** Every built-in icon now has a filled version, in
   its own entry so only apps that use it ship it (about 14 KB gzipped): import
   `solidIconLibrary` from `@once-ui-system/core/icons/solid` and pass it to

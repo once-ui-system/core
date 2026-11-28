@@ -1,13 +1,17 @@
 "use client";
-import React, { useCallback, useImperativeHandle, useRef, useState } from "react";
+import type React from "react";
+import { useCallback, useImperativeHandle, useRef, useState } from "react";
 import { mergeLabels } from "../internal/labels.js";
+import { parseColor, toHex } from "../utils/colorMath.js";
+import { ColorPicker, type ColorPickerLabels } from "./ColorPicker.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";
+import { DropdownComboboxContext } from "./DropdownTriggerContext.js";
 import { Flex } from "./Flex.js";
 import { useFieldSize } from "./FormContext.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
-import { Input, InputProps } from "./Input.js";
+import { Input, type InputProps } from "./Input.js";
 import { Row } from "./Row.js";
 import { Slider } from "./Slider.js";
 import { Text } from "./Text.js";
@@ -39,6 +43,17 @@ interface ColorInputProps extends Omit<InputProps, "value" | "defaultValue" | "o
   supportAlpha?: boolean;
   /** The clear and opacity controls' text, for a translated interface. */
   labels?: ColorInputLabels;
+  /**
+   * What a click on the field opens. `"once"` (the default) is Once UI's
+   * `ColorPicker` in a dropdown: the same on every browser, with opacity,
+   * hex/RGB/OKLCH, the theme's colours and `swatches`. `"native"` is the
+   * browser's own picker, as before 3.2.
+   */
+  picker?: "once" | "native";
+  /** With `picker="once"`: colours offered as swatches, after the theme's. */
+  swatches?: string[];
+  /** With `picker="once"`: the picker's text, for a translated interface. */
+  pickerLabels?: ColorPickerLabels;
 }
 const hexToRgba = (hex: string, alpha: number): string => {
   if (!hex) return "";
@@ -74,6 +89,9 @@ const ColorInput = ({
   onChange,
   supportAlpha = false,
   labels,
+  picker = "once",
+  swatches,
+  pickerLabels,
   ...props
 }: ColorInputProps & { ref?: React.Ref<HTMLInputElement> }) => {
   const text = mergeLabels(DEFAULT_LABELS, labels);
@@ -82,6 +100,8 @@ const ColorInput = ({
   // hands the same element to the caller's ref.
   useImperativeHandle(ref, () => colorInputRef.current as HTMLInputElement);
   const [isAlphaDropdownOpen, setIsAlphaDropdownOpen] = useState(false);
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const own = picker === "once";
   // Uncontrolled, these are the colour itself, from `defaultValue`.
   const [hexValue, setHexValue] = useState(() => parseValue(value ?? defaultValue).hex);
   const [alpha, setAlpha] = useState(() => parseValue(value ?? defaultValue).alpha);
@@ -110,10 +130,18 @@ const ColorInput = ({
     setAlpha(next.alpha);
   }
   const handleHexClick = () => {
+    if (own) {
+      if (!props.disabled && !props.readOnly) setIsPickerOpen(true);
+      return;
+    }
     if (colorInputRef.current) {
       colorInputRef.current.click();
     }
   };
+  // The alpha a native change pairs with, current even inside a closure made
+  // before an alpha change in the same pick.
+  const alphaRef = useRef(alpha);
+  alphaRef.current = alpha;
   const handleColorChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const newHex = e.target.value;
@@ -121,13 +149,13 @@ const ColorInput = ({
       // The native event first, so a form library's `register()` hears it.
       onChange?.(e);
       if (supportAlpha) {
-        const rgbaValue = hexToRgba(newHex, alpha);
+        const rgbaValue = hexToRgba(newHex, alphaRef.current);
         onValueChange?.(rgbaValue);
       } else {
         onValueChange?.(newHex);
       }
     },
-    [alpha, supportAlpha, onChange, onValueChange],
+    [supportAlpha, onChange, onValueChange],
   );
   const handleAlphaChange = useCallback(
     (newAlpha: number) => {
@@ -139,6 +167,33 @@ const ColorInput = ({
     },
     [hexValue, onValueChange],
   );
+  /**
+   * A pick in Once UI's picker. A new colour goes through the native input
+   * (its value set, an `input` event fired) so `onChange` and a form
+   * library's `register()` hear it as they hear the browser's picker.
+   */
+  const handlePickerChange = (picked: string) => {
+    const rgb = parseColor(picked);
+    if (!rgb) return;
+    const nextHex = toHex({ ...rgb, a: 1 });
+    const nextAlpha = Math.round(rgb.a * 100);
+    if (supportAlpha && nextAlpha !== alphaRef.current) {
+      alphaRef.current = nextAlpha;
+      setAlpha(nextAlpha);
+      if (nextHex === hexValue) onValueChange?.(hexToRgba(nextHex, nextAlpha));
+    }
+    if (nextHex === hexValue) return;
+    const input = colorInputRef.current;
+    const setter =
+      input && Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    if (input && setter) {
+      setter.call(input, nextHex);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    } else {
+      setHexValue(nextHex);
+      onValueChange?.(supportAlpha ? hexToRgba(nextHex, alphaRef.current) : nextHex);
+    }
+  };
   const handleReset = () => {
     setHexValue("");
     setAlpha(100);
@@ -147,7 +202,7 @@ const ColorInput = ({
     // dropped to the page and a keyboard user lost their place.
     colorInputRef.current?.focus();
   };
-  return (
+  const field = (
     <Input
       style={{ cursor: "pointer" }}
       id={id}
@@ -226,7 +281,7 @@ const ColorInput = ({
           {hexValue && (
             <Flex position="absolute" right="12" gap="4" style={{ transform: "translateY(-50%)" }}>
               {" "}
-              {supportAlpha && (
+              {supportAlpha && !own && (
                 <Dropdown
                   open={isAlphaDropdownOpen}
                   onOpenChange={setIsAlphaDropdownOpen}
@@ -269,7 +324,56 @@ const ColorInput = ({
         </Flex>
       }
       onChange={handleColorChange}
+      {...(own && {
+        // The browser's picker stays shut; Once UI's opens in its place.
+        onClick: (e: React.MouseEvent<HTMLInputElement>) => {
+          props.onClick?.(e);
+          e.preventDefault();
+          handleHexClick();
+        },
+        onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => {
+          props.onKeyDown?.(e);
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleHexClick();
+          }
+        },
+      })}
     />
+  );
+
+  if (!own) return field;
+
+  const pickerValue = hexValue || "#808080";
+  // The field is the control, as DateInput's is: the wrapper claims no
+  // `role="button"` around it (an input inside a button is nested
+  // interactive content) and leaves focus with the field.
+  return (
+    <DropdownComboboxContext.Provider value={true}>
+      <Dropdown
+        fillWidth
+        open={isPickerOpen}
+        onOpenChange={setIsPickerOpen}
+        disableTriggerClick
+        handleArrowNavigation={false}
+        placement="bottom-start"
+        trigger={field}
+      >
+        <Column
+          padding="12"
+          role="dialog"
+          aria-label={typeof label === "string" ? label : undefined}
+        >
+          <ColorPicker
+            value={supportAlpha ? hexToRgba(pickerValue, alpha) : pickerValue}
+            onValueChange={handlePickerChange}
+            supportAlpha={supportAlpha}
+            swatches={swatches}
+            labels={pickerLabels}
+          />
+        </Column>
+      </Dropdown>
+    </DropdownComboboxContext.Provider>
   );
 };
 ColorInput.displayName = "ColorInput";

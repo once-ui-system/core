@@ -172,9 +172,14 @@
     "pairsWith": ["ColorInput", "StylePanel"]
   },
   "ColorInput": {
-    "purpose": "Colour picker field showing the hex value and a swatch, with optional alpha",
+    "purpose": "Colour field with hex and swatch; opens ColorPicker in a dropdown, optional alpha",
     "tags": ["form", "settings"],
-    "pairsWith": ["Input", "Setting"]
+    "pairsWith": ["Input", "Setting", "ColorPicker"]
+  },
+  "ColorPicker": {
+    "purpose": "Inline colour picker: area, hue and opacity tracks, HEX/RGB/OKLCH, eyedropper, theme swatches",
+    "tags": ["form", "settings"],
+    "pairsWith": ["ColorInput", "Dropdown", "Setting"]
   },
   "Column": {
     "purpose": "Vertical flex layout — default direction column",

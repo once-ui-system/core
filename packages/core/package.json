@@ -136,6 +136,10 @@
       "types": "./dist/components/ColorInput.d.ts",
       "default": "./dist/components/ColorInput.js"
     },
+    "./components/ColorPicker": {
+      "types": "./dist/components/ColorPicker.d.ts",
+      "default": "./dist/components/ColorPicker.js"
+    },
     "./components/Column": {
       "types": "./dist/components/Column.d.ts",
       "default": "./dist/components/Column.js"
