@@ -211,6 +211,7 @@ import {
   ColorButtonExample,
   ColorInputAlphaExample,
   ColorInputExample,
+  ColorPickerExample,
   ColorSchemeGrid,
   ConfirmButtonExample,
   ControlledEmojiPickerDropdown,
@@ -342,7 +343,7 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
-import { IconGallery } from "@/product/IconGallery";
+import { IconExplorer } from "@/product/IconExplorer";
 import {
   ComboboxControlledExample,
   ComboboxFilterExample,
@@ -611,6 +612,7 @@ const mdxComponents = createMdxComponents({
   ColorButtonExample,
   ColorInputExample,
   ColorInputAlphaExample,
+  ColorPickerExample,
   DateInputExample,
   DateTimeInputExample,
   NumberInputExample,
@@ -694,7 +696,7 @@ const mdxComponents = createMdxComponents({
   DataTableToolbarExample,
   RadioGroupControlledExample,
   RangeSliderPriceExample,
-  IconGallery,
+  IconExplorer,
   Combobox,
   StatTile,
   RichTextEditor,

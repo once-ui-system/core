@@ -1,0 +1,143 @@
+// The picker's artwork: the colour field, the hue and opacity tracks, the
+// checkerboard under transparent colours, and the thumbs. Layout is props.
+
+.picker {
+  user-select: none;
+  min-width: 15rem;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.checker,
+.alpha,
+.preview {
+  background-image: conic-gradient(
+    var(--neutral-alpha-medium) 25%,
+    transparent 0 50%,
+    var(--neutral-alpha-medium) 0 75%,
+    transparent 0
+  );
+  background-size: var(--static-space-8) var(--static-space-8);
+}
+
+.area {
+  position: relative;
+  height: 10rem;
+  border-radius: var(--radius-m);
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, transparent),
+    var(--picker-hue);
+  box-shadow: inset 0 0 0 1px var(--neutral-alpha-weak);
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+}
+
+.thumb,
+.trackThumb {
+  position: absolute;
+  width: var(--static-space-16);
+  height: var(--static-space-16);
+  border-radius: var(--radius-full);
+  border: var(--static-space-2) solid #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    inset 0 0 0 1px rgb(0 0 0 / 0.3);
+  background: var(--picker-color);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.trackThumb {
+  top: 50%;
+  background: transparent;
+}
+
+.track {
+  position: relative;
+  height: var(--static-space-12);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--neutral-alpha-weak);
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.hue {
+  background: linear-gradient(
+    to right,
+    #f00 0%,
+    #ff0 16.67%,
+    #0f0 33.33%,
+    #0ff 50%,
+    #00f 66.67%,
+    #f0f 83.33%,
+    #f00 100%
+  );
+}
+
+.alpha {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to right, transparent, var(--picker-color));
+  }
+}
+
+.area:focus-visible,
+.track:focus-visible {
+  outline: var(--static-space-2) solid var(--brand-alpha-medium);
+  outline-offset: var(--static-space-2);
+}
+
+.preview {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--static-space-32);
+  height: var(--static-space-32);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--picker-current);
+    box-shadow: inset 0 0 0 1px var(--neutral-alpha-weak);
+    border-radius: inherit;
+  }
+}
+
+.swatch {
+  position: relative;
+  width: var(--static-space-24);
+  height: var(--static-space-24);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  box-shadow: inset 0 0 0 1px var(--neutral-alpha-medium);
+  cursor: pointer;
+  overflow: hidden;
+
+  &:focus-visible {
+    outline: var(--static-space-2) solid var(--brand-alpha-medium);
+    outline-offset: var(--static-space-2);
+  }
+}
+
+@media (hover: hover) {
+  .swatch:hover {
+    box-shadow: inset 0 0 0 1px var(--neutral-alpha-strong);
+  }
+}
+
+.swatchFill {
+  position: absolute;
+  inset: 0;
+}

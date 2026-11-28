@@ -136,6 +136,10 @@
       "types": "./dist/components/ColorInput.d.ts",
       "default": "./dist/components/ColorInput.js"
     },
+    "./components/ColorPicker": {
+      "types": "./dist/components/ColorPicker.d.ts",
+      "default": "./dist/components/ColorPicker.js"
+    },
     "./components/Column": {
       "types": "./dist/components/Column.d.ts",
       "default": "./dist/components/Column.js"
@@ -243,6 +247,10 @@
     "./components/Input": {
       "types": "./dist/components/Input.d.ts",
       "default": "./dist/components/Input.js"
+    },
+    "./components/InsideControl": {
+      "types": "./dist/components/InsideControl.d.ts",
+      "default": "./dist/components/InsideControl.js"
     },
     "./components/Kbd": {
       "types": "./dist/components/Kbd.d.ts",
@@ -551,6 +559,10 @@
     "./richtext": {
       "types": "./dist/modules/richtext/index.d.ts",
       "default": "./dist/modules/richtext/index.js"
+    },
+    "./icons/solid": {
+      "types": "./dist/icons/solid.d.ts",
+      "default": "./dist/icons/solid.js"
     },
     "./package.json": "./package.json"
   },
