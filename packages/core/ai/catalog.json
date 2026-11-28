@@ -22,7 +22,7 @@
   "Checkbox": {"purpose":"Checkbox with label and description, including an indeterminate state"},
   "ColorButton": {"purpose":"Compact colour trigger: a button with a swatch and the hex that opens the native picker, committing when it closes"},
   "ColorInput": {"purpose":"Colour field with hex and swatch; opens ColorPicker in a dropdown, optional alpha"},
-  "ColorPicker": {"purpose":"Inline colour picker: area, hue and opacity tracks, HEX/RGB/OKLCH, eyedropper, theme swatches"},
+  "ColorPicker": {"purpose":"Colour picker panel: area, hue/opacity tracks, HEX/RGB/OKLCH, eyedropper, swatches"},
   "Column": {"purpose":"Vertical flex layout — default direction column","preferOver":"Flex with direction=\"column\""},
   "Combobox": {"purpose":"Free-text field with suggestions"},
   "ConfirmButton": {"purpose":"Button for hard-to-undo actions: press twice or hold to confirm"},

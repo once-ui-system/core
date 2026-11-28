@@ -24,8 +24,7 @@
  ],
  "pairsWith": [
   "ColorInput",
-  "Dropdown",
-  "Setting"
+  "Dropdown"
  ],
  "mixinsRef": [
   "LeafProps"

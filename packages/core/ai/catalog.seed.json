@@ -177,9 +177,9 @@
     "pairsWith": ["Input", "Setting", "ColorPicker"]
   },
   "ColorPicker": {
-    "purpose": "Inline colour picker: area, hue and opacity tracks, HEX/RGB/OKLCH, eyedropper, theme swatches",
+    "purpose": "Colour picker panel: area, hue/opacity tracks, HEX/RGB/OKLCH, eyedropper, swatches",
     "tags": ["form", "settings"],
-    "pairsWith": ["ColorInput", "Dropdown", "Setting"]
+    "pairsWith": ["ColorInput", "Dropdown"]
   },
   "Column": {
     "purpose": "Vertical flex layout — default direction column",
