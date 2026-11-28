@@ -1,6 +1,7 @@
 "use client";
 import type React from "react";
 import { useCallback, useImperativeHandle, useRef, useState } from "react";
+import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import { mergeLabels } from "../internal/labels.js";
 import { parseColor, toHex } from "../utils/colorMath.js";
 import { ColorPicker, type ColorPickerLabels } from "./ColorPicker.js";
@@ -39,7 +40,7 @@ interface ColorInputProps extends Omit<InputProps, "value" | "defaultValue" | "o
   /** The starting colour of an uncontrolled ColorInput (no `value`). */
   defaultValue?: string;
   /** Receives the new colour after a pick, an opacity change or a clear (`""`). */
-  onValueChange?: (value: string) => void;
+  onValueChange?: (value: string, details?: ChangeDetails) => void;
   supportAlpha?: boolean;
   /** The clear and opacity controls' text, for a translated interface. */
   labels?: ColorInputLabels;
@@ -150,9 +151,9 @@ const ColorInput = ({
       onChange?.(e);
       if (supportAlpha) {
         const rgbaValue = hexToRgba(newHex, alphaRef.current);
-        onValueChange?.(rgbaValue);
+        reportChange(onValueChange, rgbaValue, e);
       } else {
-        onValueChange?.(newHex);
+        reportChange(onValueChange, newHex, e);
       }
     },
     [supportAlpha, onChange, onValueChange],
@@ -162,7 +163,7 @@ const ColorInput = ({
       setAlpha(newAlpha);
       if (hexValue) {
         const rgbaValue = hexToRgba(hexValue, newAlpha);
-        onValueChange?.(rgbaValue);
+        reportChange(onValueChange, rgbaValue);
       }
     },
     [hexValue, onValueChange],
@@ -180,7 +181,7 @@ const ColorInput = ({
     if (supportAlpha && nextAlpha !== alphaRef.current) {
       alphaRef.current = nextAlpha;
       setAlpha(nextAlpha);
-      if (nextHex === hexValue) onValueChange?.(hexToRgba(nextHex, nextAlpha));
+      if (nextHex === hexValue) reportChange(onValueChange, hexToRgba(nextHex, nextAlpha));
     }
     if (nextHex === hexValue) return;
     const input = colorInputRef.current;
@@ -191,13 +192,13 @@ const ColorInput = ({
       input.dispatchEvent(new Event("input", { bubbles: true }));
     } else {
       setHexValue(nextHex);
-      onValueChange?.(supportAlpha ? hexToRgba(nextHex, alphaRef.current) : nextHex);
+      reportChange(onValueChange, supportAlpha ? hexToRgba(nextHex, alphaRef.current) : nextHex);
     }
   };
   const handleReset = () => {
     setHexValue("");
     setAlpha(100);
-    onValueChange?.("");
+    reportChange(onValueChange, "");
     // The clear button unmounts with the colour; without this, focus
     // dropped to the page and a keyboard user lost their place.
     colorInputRef.current?.focus();

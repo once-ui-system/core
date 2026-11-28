@@ -2,8 +2,10 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { LeafProps } from "../interfaces.js";
+import { useAgentControl } from "../internal/agentRegistry.js";
+import type { ChangeDetails } from "../internal/changeDetails.js";
 import {
   type ControlChromeProps,
   describedBy,
@@ -39,7 +41,7 @@ interface CheckboxProps
   indeterminate?: boolean;
   /** Called with the state the checkbox moves to: `true` when it becomes
    *  ticked. */
-  onCheckedChange?: (checked: boolean) => void;
+  onCheckedChange?: (checked: boolean, details?: ChangeDetails) => void;
   hoverable?: boolean;
 }
 
@@ -74,6 +76,19 @@ const Checkbox = ({
     onChange: onCheckedChange,
   });
   const { setRef, activate, relay } = useHiddenInput(ref);
+  const controlRef = useRef<HTMLDivElement>(null);
+  useAgentControl({
+    kind: "checkbox",
+    element: () => controlRef.current,
+    state: () => ({ checked: isChecked }),
+    disabled: () => Boolean(disabled),
+    actions: {
+      setChecked: (next) => {
+        if (Boolean(next) !== isChecked) activate();
+      },
+      toggle: () => activate(),
+    },
+  });
   const { aria, native } = splitAria(rest);
   const chrome = useControlChrome({ size: sizeProp, error, errorMessage });
   const labelId = useId();
@@ -131,6 +146,7 @@ const Checkbox = ({
         style={{
           borderRadius: "min(var(--static-space-4), var(--radius-xs))",
         }}
+        ref={controlRef}
         role="checkbox"
         tabIndex={0}
         cursor={disabled ? "not-allowed" : undefined}

@@ -15,6 +15,42 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`@once-ui-system/core/agent`: an agent can read and operate the page.** `createAgent()`
+  returns `snapshot()` (every mounted control and page section with its name, state and
+  the actions it takes now), `act({ steps })` (several changes in one call, each run
+  through the control's own path, so `onXChange` hears `details.source === "agent"` and can
+  cancel) and `query()` (a list's choices, 50 at a time). Input, Textarea, Select,
+  Checkbox, Switch, RadioGroup, Slider, SegmentedControl, Tabs, Button and the theme
+  register themselves; password values come back redacted. An `allow` callback decides
+  each step. `agentTools` describes the three tools as JSON Schema, and `registerTools()`
+  offers them to the browser's agent over WebMCP where it exists, with a required `allow`.
+- **Marks that tell an agent what it may touch.** `data-agent-hidden` keeps a control or a
+  whole region out of `snapshot`, `act` and `query`. `data-agent-secret` lets an agent write a
+  field but never read it: its values, choices and changes come back as `[redacted]`.
+  `data-agent-confirm="Deletes the project"` puts `confirm` on the entry and on the step
+  `allow` is asked about, so the app can ask a person first; without `allow` the step is
+  refused. Each mark also applies to everything inside the element that carries it.
+- **`once-ui-validate-ai-code` reports controls with no name (`a11y.name`).** An Input,
+  Textarea, NumberInput, Switch, Checkbox, RadioButton, Slider, SegmentedControl, TabList or
+  self-closing IconButton without `label`, `aria-label`, `aria-labelledby` (or `tooltip`,
+  `placeholder` where they name it) or a `<label htmlFor>` is one a screen reader announces
+  only by its role and an agent cannot find. The gold examples and blocks now name every
+  control. The settings bundle asks for agent-operable settings, and a test renders its
+  example and changes all six settings through `@once-ui-system/core/agent`.
+
+- **Every value change says who made it, and can be refused.** `onValueChange`,
+  `onCheckedChange`, `onOpenChange` and the other `onXChange` callbacks of Input, Textarea,
+  NumberInput, OTPInput, ColorInput, Select, Combobox, TagInput, Checkbox, Switch,
+  RadioButton, RadioGroup, Slider (both thumbs), Tabs, DateInput, DatePicker and every
+  component on the shared value contract now pass a second argument,
+  `details: ChangeDetails`: `source` (`"pointer"`, `"keyboard"`, `"agent"` or
+  `"programmatic"`), the DOM `event` when there is one, and `cancel()`, which keeps an
+  uncontrolled component as it was. `withChangeSource("agent", fn)` marks the changes `fn`
+  makes, so an assistant's edits can be told apart from a person's. SegmentedControl keeps
+  its event second and passes `details` third. The argument is optional in the types, so a
+  wrapper that calls the callback with the value alone still compiles. A test that asserts
+  `toHaveBeenCalledWith(value)` on one of these callbacks now sees the extra argument.
+
 - **`ColorPicker`, and `ColorInput` opens it.** A colour picker drawn by Once UI, the same in
   every browser: a saturation and brightness area, hue and opacity tracks (keyboard sliders),
   a HEX / RGB / OKLCH switch with a field that takes any of them, an eyedropper where the
