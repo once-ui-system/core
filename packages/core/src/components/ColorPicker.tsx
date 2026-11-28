@@ -11,6 +11,7 @@ import {
   type Hsva,
   hsvToRgb,
   parseHsva,
+  rgbToHsv,
 } from "../internal/colorPickerMath.js";
 import { mergeLabels } from "../internal/labels.js";
 import { toHex } from "../utils/colorMath.js";
@@ -18,10 +19,12 @@ import { takeLeafProps } from "../utils/leafLayout.js";
 import styles from "./ColorPicker.module.scss";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
+import { Grid } from "./Grid.js";
 import { IconButton } from "./IconButton.js";
 import { Input } from "./Input.js";
 import { Row } from "./Row.js";
 import { SegmentedControl } from "./SegmentedControl.js";
+import { Text } from "./Text.js";
 
 interface ColorPickerLabels {
   /** The saturation and brightness area. Defaults to `"Saturation and brightness"`. */
@@ -34,6 +37,10 @@ interface ColorPickerLabels {
   eyeDropper?: string;
   /** The format switch. Defaults to `"Format"`. */
   format?: string;
+  /** The RGB channel fields. Default to `"Red"`, `"Green"`, `"Blue"`. */
+  red?: string;
+  green?: string;
+  blue?: string;
   /** The swatch row. Defaults to `"Swatches"`. */
   swatches?: string;
   /** The theme swatches' names. */
@@ -48,6 +55,9 @@ const DEFAULT_LABELS: Required<ColorPickerLabels> = {
   alpha: "Opacity",
   eyeDropper: "Pick a colour from the screen",
   format: "Format",
+  red: "Red",
+  green: "Green",
+  blue: "Blue",
   swatches: "Swatches",
   brand: "Brand",
   accent: "Accent",
@@ -123,6 +133,69 @@ function resolveCss(el: HTMLElement): string {
  *
  * `ColorInput` opens it in a dropdown; use it on its own in a panel.
  */
+/**
+ * One number of the colour (a channel), as a compact field: its letter in
+ * front, typed digits taken on Enter or blur, arrow keys step it (Shift by 10).
+ */
+const ChannelField = ({
+  id,
+  letter,
+  label,
+  value,
+  max,
+  disabled,
+  onCommit,
+}: {
+  id: string;
+  letter: string;
+  label: string;
+  value: number;
+  max: number;
+  disabled: boolean;
+  onCommit: (value: number) => void;
+}) => {
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = (raw: string | null) => {
+    setDraft(null);
+    if (raw === null) return;
+    const n = Number.parseFloat(raw);
+    if (Number.isFinite(n)) onCommit(Math.min(max, Math.max(0, Math.round(n))));
+  };
+  return (
+    <Input
+      id={id}
+      size="xxs"
+      label={label}
+      inputMode="numeric"
+      autoComplete="off"
+      // Shrink to the grid cell: a text input is ~20 characters wide by default.
+      style={{ minWidth: 0 }}
+      value={draft ?? String(value)}
+      disabled={disabled}
+      prefix={
+        <Text variant="label-default-s" onBackground="neutral-weak" aria-hidden="true">
+          {letter}
+        </Text>
+      }
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => commit(draft)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commit(draft);
+        } else if (e.key === "Escape" && draft !== null) {
+          e.stopPropagation();
+          setDraft(null);
+        } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          const step = (e.shiftKey ? 10 : 1) * (e.key === "ArrowUp" ? 1 : -1);
+          commit(String(value + step));
+        }
+      }}
+    />
+  );
+};
+
 const ColorPicker = ({
   value,
   defaultValue = "#808080",
@@ -356,26 +429,64 @@ const ColorPicker = ({
           onValueChange?.(out);
         }}
       />
-      <Input
-        id={`${id}-value`}
-        size="s"
-        label={FORMATS.find((f) => f.value === format)?.label ?? format}
-        value={draft ?? shown}
-        disabled={disabled}
-        spellCheck={false}
-        autoComplete="off"
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={commitDraft}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            commitDraft();
-          } else if (e.key === "Escape" && draft !== null) {
-            e.stopPropagation();
-            setDraft(null);
-          }
-        }}
-      />
+      {format === "rgb" ? (
+        <Grid
+          columns={supportAlpha ? 4 : 3}
+          gap="4"
+          role="group"
+          aria-label="RGB"
+          // Sized by the rest of the picker, not by its inputs' default
+          // ~20-character width, which made RGB mode twice as wide.
+          style={{ contain: "inline-size" }}
+        >
+          {(["r", "g", "b"] as const).map((c) => (
+            <ChannelField
+              key={c}
+              id={`${id}-${c}`}
+              letter={c.toUpperCase()}
+              label={text[c === "r" ? "red" : c === "g" ? "green" : "blue"]}
+              value={Math.round(rgb[c])}
+              max={255}
+              disabled={disabled}
+              onCommit={(n) => emit(rgbToHsv({ ...rgb, [c]: n, a: hsva.a }, hsva.h), true)}
+            />
+          ))}
+          {supportAlpha && (
+            <ChannelField
+              id={`${id}-a`}
+              letter="A"
+              label={text.alpha}
+              value={Math.round(hsva.a * 100)}
+              max={100}
+              disabled={disabled}
+              onCommit={(n) => emit({ ...hsva, a: n / 100 }, true)}
+            />
+          )}
+        </Grid>
+      ) : (
+        <Input
+          id={`${id}-value`}
+          // Compact: the format switch above already says what this holds, so
+          // the label (still the field's name) only shows while it is empty.
+          size="xxs"
+          label={FORMATS.find((f) => f.value === format)?.label ?? format}
+          value={draft ?? shown}
+          disabled={disabled}
+          spellCheck={false}
+          autoComplete="off"
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commitDraft}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              commitDraft();
+            } else if (e.key === "Escape" && draft !== null) {
+              e.stopPropagation();
+              setDraft(null);
+            }
+          }}
+        />
+      )}
 
       {(themeSwatches || (swatches && swatches.length > 0)) && (
         <Flex wrap gap="8" role="group" aria-label={text.swatches}>
