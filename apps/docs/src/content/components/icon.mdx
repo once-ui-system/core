@@ -92,6 +92,31 @@ Icons can be styled with different colors using the `onBackground` or `onSolid` 
   ]}
 />
 
+## Solid
+
+`variant="solid"` draws the filled version of an icon, for a selected tab or nav
+item, say. The solid set is a separate entry, so an app only ships it when it
+uses it: register it once on [IconProvider](/contexts/iconProvider). Until then,
+and for a name with no solid version, the line icon is drawn.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { IconProvider } from "@once-ui-system/core";
+import { solidIconLibrary } from "@once-ui-system/core/icons/solid";
+
+<IconProvider solidIcons={solidIconLibrary}>
+  <Icon name="home" variant="solid" />
+</IconProvider>`,
+      language: "tsx",
+      label: "Solid"
+    }
+  ]}
+/>
+
 ## Tooltip
 
 Icons can display tooltips on hover to provide additional context.

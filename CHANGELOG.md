@@ -15,6 +15,13 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Solid icons: `<Icon variant="solid">`.** Every built-in icon now has a filled version, in
+  its own entry so only apps that use it ship it (about 14 KB gzipped): import
+  `solidIconLibrary` from `@once-ui-system/core/icons/solid` and pass it to
+  `IconProvider` as `solidIcons`. Cut-outs (a door in a house, the splits in a brush) are SVG
+  masks, so they show whatever is behind the icon. Without the set registered, `variant="solid"`
+  draws the line icon.
+
 - **Claude on `Mascot`: `<Mascot seed="claude" />`.** A canonical mascot for Claude, the
   assistant the apps work with: a flat terracotta block with tall square eyes, little arms
   and four short legs, after the critter in Claude Code. Use it wherever an app marks what

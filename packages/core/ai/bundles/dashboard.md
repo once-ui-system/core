@@ -298,6 +298,7 @@ Mixins: LeafProps.
 - decorative?: boolean = true
 - tooltip?: ReactNode
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
+- variant?: "line" | "solid" = line
 
 ### LineChart (from `@once-ui-system/core/data`)
 Mixins: ChartMarksProps, ChartProps, CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.

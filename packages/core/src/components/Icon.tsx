@@ -1,11 +1,11 @@
 "use client";
 
 import classNames from "clsx";
-import React, { lazy, ReactNode, Suspense } from "react";
+import React, { lazy, type ReactNode, Suspense } from "react";
 import { useIcons } from "../contexts/IconProvider.js";
-import { type IconComponent, IconName } from "../icons.js";
+import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
-import { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
+import type { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -19,6 +19,13 @@ interface IconProps extends LeafPropsOf<"div"> {
   decorative?: boolean;
   tooltip?: ReactNode;
   tooltipPosition?: "top" | "bottom" | "left" | "right";
+  /**
+   * `solid` draws the filled version, for a selected tab or nav item, say.
+   * Needs the solid set registered on `IconProvider` (`solidIcons`, from
+   * `@once-ui-system/core/icons/solid`); without it, or for a name that has no
+   * solid version, the line icon is drawn.
+   */
+  variant?: "line" | "solid";
 }
 
 const Icon = ({
@@ -30,12 +37,14 @@ const Icon = ({
   decorative = true,
   tooltip,
   tooltipPosition = "top",
+  variant = "line",
   className,
   style,
   ...rest
 }: IconProps) => {
-  const { icons } = useIcons();
-  const IconComponent: IconComponent | undefined = icons[name];
+  const { icons, solidIcons } = useIcons();
+  const IconComponent: IconComponent | undefined =
+    (variant === "solid" ? solidIcons[name] : undefined) ?? icons[name];
 
   if (!IconComponent) {
     console.warn(`Icon "${name}" does not exist in the library.`);

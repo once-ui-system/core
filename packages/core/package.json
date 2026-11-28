@@ -552,6 +552,10 @@
       "types": "./dist/modules/richtext/index.d.ts",
       "default": "./dist/modules/richtext/index.js"
     },
+    "./icons/solid": {
+      "types": "./dist/icons/solid.d.ts",
+      "default": "./dist/icons/solid.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

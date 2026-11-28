@@ -105,6 +105,7 @@ describe("the 3.0 exports map", () => {
       "./scene",
       "./mdx",
       "./richtext",
+      "./icons/solid",
       "./package.json",
     ]);
   });

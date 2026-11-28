@@ -254,6 +254,7 @@ Mixins: LeafProps.
 - decorative?: boolean = true
 - tooltip?: ReactNode
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
+- variant?: "line" | "solid" = line
 
 ### Input
 Mixins: LeafProps.

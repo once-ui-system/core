@@ -715,7 +715,7 @@
   "useIcons": {
    "group": "contexts",
    "kind": "hook",
-   "signature": "() => { icons: IconLibrary; }"
+   "signature": "() => { icons: IconLibrary; solidIcons: Partial<Record<IconName, IconComponent>>; }"
   },
   "DEFAULT_BREAKPOINTS": {
    "group": "contexts",

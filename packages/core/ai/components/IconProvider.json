@@ -3,6 +3,7 @@
  "group": "contexts",
  "props": {
   "icons": "Partial<IconLibrary> | Record<string, IconComponent>",
+  "solidIcons": "Partial<Record<IconName, IconComponent>> | Record<string, IconComponent>",
   "children": "!React.ReactNode"
  },
  "tags": [
