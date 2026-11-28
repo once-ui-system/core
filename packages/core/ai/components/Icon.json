@@ -11,7 +11,8 @@
   "size": "TShirtSizes = m",
   "decorative": "boolean = true",
   "tooltip": "ReactNode",
-  "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = top"
+  "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = top",
+  "variant": "\"line\" | \"solid\" = line"
  },
  "tags": [
   "basics"

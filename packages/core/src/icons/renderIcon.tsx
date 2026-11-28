@@ -24,6 +24,61 @@ const toElements = (nodes: IconNode[]): React.ReactNode =>
     React.createElement(node.tag, { key: i, ...node.attr }, toElements(node.child)),
   );
 
+const isKnock = (node: IconNode) => node.attr["data-knock"] !== undefined;
+
+/**
+ * Solid icons cut details out of their shapes (a door out of a house, the
+ * splits out of a brush). The cuts are marked `data-knock`; each run of them
+ * becomes a mask over everything drawn before it, so the cut shows whatever
+ * sits behind the icon rather than a colour guessed for it. Parts drawn after
+ * a cut paint over it as usual.
+ */
+const toLayers = (nodes: IconNode[], id: string): React.ReactNode[] => {
+  let drawn: React.ReactNode[] = [];
+  let masks = 0;
+  for (let i = 0; i < nodes.length; i++) {
+    const node = nodes[i];
+    if (!isKnock(node)) {
+      drawn.push(
+        React.createElement(node.tag, { key: `p${i}`, ...node.attr }, toElements(node.child)),
+      );
+      continue;
+    }
+    const cuts: React.ReactNode[] = [];
+    for (; i < nodes.length && isKnock(nodes[i]); i++) {
+      const { "data-knock": _knock, ...attr } = nodes[i].attr;
+      cuts.push(React.createElement(nodes[i].tag, { key: i, ...attr }, toElements(nodes[i].child)));
+    }
+    i--;
+    const maskId = `${id}-${masks++}`;
+    drawn = [
+      React.createElement(
+        "mask",
+        {
+          key: `m${maskId}`,
+          id: maskId,
+          maskUnits: "userSpaceOnUse",
+          x: -2,
+          y: -2,
+          width: 28,
+          height: 28,
+        },
+        React.createElement("rect", {
+          x: -2,
+          y: -2,
+          width: 28,
+          height: 28,
+          fill: "#fff",
+          stroke: "none",
+        }),
+        cuts,
+      ),
+      React.createElement("g", { key: `g${maskId}`, mask: `url(#${maskId})` }, drawn),
+    ];
+  }
+  return drawn;
+};
+
 /**
  * Build a component from icon data, matching what react-icons rendered before
  * these were inlined: `currentColor` throughout, `1em` square so the icon
@@ -36,8 +91,11 @@ export const createIcon = (data: IconNode): IconComponent => {
   // The `icon-stroke` class carries that; the icon's own attributes stay the
   // fallback where foundations' CSS isn't loaded (an OG image, say).
   const themed = data.attr.strokeLinecap !== undefined;
-  const Icon: IconComponent = (props) =>
-    React.createElement(
+  const masked = data.child.some(isKnock);
+  const Icon: IconComponent = (props) => {
+    // Hooks run unconditionally; only icons with cuts use the id.
+    const id = `icon-mask-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+    return React.createElement(
       "svg",
       {
         stroke: "currentColor",
@@ -54,7 +112,8 @@ export const createIcon = (data: IconNode): IconComponent => {
             : "icon-stroke"
           : props.className,
       },
-      toElements(data.child),
+      masked ? toLayers(data.child, id) : toElements(data.child),
     );
+  };
   return Icon;
 };
