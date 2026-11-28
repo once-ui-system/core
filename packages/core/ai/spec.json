@@ -951,10 +951,26 @@
    "`success-alpha-medium/${number}`",
    "`success-alpha-weak/${number}`"
   ],
+  "ColorFormat": [
+   "hex",
+   "rgb",
+   "oklch"
+  ],
   "ColorInputLabels": {
    "remove": "string",
    "adjustOpacity": "string",
    "opacity": "string"
+  },
+  "ColorPickerLabels": {
+   "area": "string",
+   "hue": "string",
+   "alpha": "string",
+   "eyeDropper": "string",
+   "format": "string",
+   "swatches": "string",
+   "brand": "string",
+   "accent": "string",
+   "neutral": "string"
   },
   "Colors": [
    "neutral-strong",
@@ -4154,7 +4170,30 @@
     "defaultValue": "string",
     "onValueChange": "(value: string) => void",
     "supportAlpha": "boolean = false",
-    "labels": "ColorInputLabels"
+    "labels": "ColorInputLabels",
+    "picker": "\"once\" | \"native\" = once",
+    "swatches": "string[]",
+    "pickerLabels": "ColorPickerLabels"
+   }
+  },
+  "ColorPicker": {
+   "group": "components",
+   "mixins": [
+    "LeafProps"
+   ],
+   "props": {
+    "value": "string",
+    "defaultValue": "string = #808080",
+    "onValueChange": "(value: string) => void",
+    "onValueCommit": "(value: string) => void",
+    "supportAlpha": "boolean = false",
+    "format": "ColorFormat",
+    "onFormatChange": "(format: ColorFormat) => void",
+    "swatches": "string[]",
+    "themeSwatches": "boolean = true",
+    "eyeDropper": "boolean = true",
+    "disabled": "boolean = false",
+    "labels": "ColorPickerLabels"
    }
   },
   "Column": {

@@ -12,7 +12,10 @@
   "defaultValue": "string",
   "onValueChange": "(value: string) => void",
   "supportAlpha": "boolean = false",
-  "labels": "ColorInputLabels"
+  "labels": "ColorInputLabels",
+  "picker": "\"once\" | \"native\" = once",
+  "swatches": "string[]",
+  "pickerLabels": "ColorPickerLabels"
  },
  "tags": [
   "form",
@@ -20,7 +23,8 @@
  ],
  "pairsWith": [
   "Input",
-  "Setting"
+  "Setting",
+  "ColorPicker"
  ],
  "mixinsRef": [
   "LeafProps"
@@ -51,6 +55,17 @@
    "remove": "string",
    "adjustOpacity": "string",
    "opacity": "string"
+  },
+  "ColorPickerLabels": {
+   "area": "string",
+   "hue": "string",
+   "alpha": "string",
+   "eyeDropper": "string",
+   "format": "string",
+   "swatches": "string",
+   "brand": "string",
+   "accent": "string",
+   "neutral": "string"
   }
  }
 }
