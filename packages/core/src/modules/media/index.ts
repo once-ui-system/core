@@ -14,7 +14,8 @@ export type {
   ScrubberTrack,
   ScrubberWaveformProps,
 } from "../../components/Scrubber.js";
-export { Scrubber, ScrubberFilmstrip, ScrubberWaveform } from "../../components/Scrubber.js";
+export { Scrubber } from "../../components/Scrubber.js";
+export { ScrubberFilmstrip, ScrubberWaveform } from "../../components/Scrubber.js";
 export type { MediaLibraryLabels, MediaLibraryProps } from "./MediaLibrary.js";
 export { MediaLibrary } from "./MediaLibrary.js";
 export type { MediaPickerLabels, MediaPickerProps } from "./MediaPicker.js";
