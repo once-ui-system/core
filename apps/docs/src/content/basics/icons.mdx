@@ -1,6 +1,6 @@
 ---
 title: "Icons"
-summary: "Once UI's own icon set: 178 icons in one line style, with caps that follow your theme's shape."
+summary: "Once UI's own icon set: 178 icons, line and solid, with caps that follow your theme's shape."
 updatedAt: "2026-11-28"
 docs: "once-ui/basics/icons.mdx"
 navLabel: "Icons"
@@ -9,12 +9,12 @@ navTag: "New"
 navTagVariant: "cyan"
 ---
 
-Once UI ships its own icons: 178 names drawn on a 24 grid with a 1.5 stroke, in
-one line style. The SVG data is inlined in the package, so there is no icon
+Once UI ships its own icons: 178 names drawn on a 24 grid with a 1.5 stroke, each
+in a line and a solid version. The SVG data is inlined in the package, so there is no icon
 dependency to install, and every icon is one `Icon` component away.
 
-Pick an icon below to see it at every size, then try it in your theme's colours
-and with round or square caps. Copy the name or the JSX when you have the one you
+Pick an icon below to see it at every size, then try it in your theme's colours,
+line or solid, and with round or square caps. Copy the name or the JSX when you have the one you
 want.
 
 <IconExplorer />
@@ -25,6 +25,30 @@ Icons take their caps and joins from the theme's
 [border style](/basics/border). They are round by default and square and mitred
 under `data-border="conservative"`, so crisp corners get crisp icons with no
 extra prop. "Square" above previews that.
+
+## Line and solid
+
+Line is the default. `variant="solid"` draws the filled version, for a selected
+tab or nav item, say. The solid set is its own entry, so only apps that use it
+ship it: register it once on [IconProvider](/contexts/iconProvider).
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { IconProvider } from "@once-ui-system/core";
+import { solidIconLibrary } from "@once-ui-system/core/icons/solid";
+
+<IconProvider solidIcons={solidIconLibrary}>
+  <Icon name="home" variant="solid" />
+</IconProvider>`,
+      language: "tsx",
+      label: "Solid"
+    }
+  ]}
+/>
 
 ## Colour and size
 
