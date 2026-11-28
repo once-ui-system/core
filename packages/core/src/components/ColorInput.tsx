@@ -365,6 +365,7 @@ const ColorInput = ({
           aria-label={typeof label === "string" ? label : undefined}
         >
           <ColorPicker
+            style={{ width: "100%" }}
             value={supportAlpha ? hexToRgba(pickerValue, alpha) : pickerValue}
             onValueChange={handlePickerChange}
             supportAlpha={supportAlpha}
