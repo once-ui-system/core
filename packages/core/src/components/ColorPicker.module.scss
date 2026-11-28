@@ -1,9 +1,12 @@
 // The picker's artwork: the colour field, the hue and opacity tracks, the
 // checkerboard under transparent colours, and the thumbs. Layout is props.
 
+// One width in every format, so switching HEX / RGB / OKLCH never resizes
+// it. A caller's width, or fillWidth (ColorInput's dropdown), overrides it.
 .picker {
   user-select: none;
-  min-width: 15rem;
+  width: 18rem;
+  max-width: 100%;
 }
 
 .disabled {

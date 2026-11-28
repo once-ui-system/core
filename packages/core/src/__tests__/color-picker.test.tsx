@@ -60,7 +60,31 @@ describe("ColorPicker", () => {
     render(<ColorPicker defaultValue="#ff0000" onValueChange={onValueChange} />, { wrapper });
     fireEvent.click(screen.getByRole("tab", { name: "RGB", hidden: true }));
     expect(onValueChange).toHaveBeenLastCalledWith("rgb(255, 0, 0)");
-    expect(valueField().value).toBe("rgb(255, 0, 0)");
+    // RGB edits each channel in its own field.
+    expect(screen.getByLabelText("Red")).toHaveValue("255");
+    expect(screen.getByLabelText("Green")).toHaveValue("0");
+  });
+
+  it("in RGB, takes a typed channel and steps it with the arrow keys", () => {
+    const onValueChange = vi.fn();
+    render(
+      <ColorPicker
+        defaultValue="#ff0000"
+        format="rgb"
+        supportAlpha
+        onValueChange={onValueChange}
+      />,
+      { wrapper },
+    );
+    const green = screen.getByLabelText("Green");
+    fireEvent.change(green, { target: { value: "128" } });
+    fireEvent.keyDown(green, { key: "Enter" });
+    expect(onValueChange).toHaveBeenLastCalledWith("rgb(255, 128, 0)");
+    fireEvent.keyDown(screen.getByLabelText("Opacity", { selector: "input" }), {
+      key: "ArrowDown",
+      shiftKey: true,
+    });
+    expect(onValueChange).toHaveBeenLastCalledWith("rgba(255, 128, 0, 0.9)");
   });
 
   it("shows opacity only with supportAlpha", () => {
