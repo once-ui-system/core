@@ -98,6 +98,33 @@ export const solidIconData = {
       },
     ],
   },
+  archive: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M4.9 4.25L19.1 4.25A1.65 1.65 0 0 1 20.75 5.9L20.75 7.1A1.65 1.65 0 0 1 19.1 8.75L4.9 8.75A1.65 1.65 0 0 1 3.25 7.1L3.25 5.9A1.65 1.65 0 0 1 4.9 4.25Z",
+          fill: "currentColor",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: {
+          d: "M4.75 8.75L4.75 18.55A1.2 1.2 0 0 0 5.95 19.75L18.05 19.75A1.2 1.2 0 0 0 19.25 18.55L19.25 8.75",
+          fill: "currentColor",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: { d: "M10 12.75L14 12.75", stroke: "#000", "data-knock": "true" },
+        child: [],
+      },
+    ],
+  },
   arrowDown: {
     tag: "svg",
     attr: solid,
@@ -169,6 +196,18 @@ export const solidIconData = {
           stroke: "#000",
           "data-knock": "true",
         },
+        child: [],
+      },
+    ],
+  },
+  at: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      { tag: "path", attr: { d: "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M15.5 8.5V13.25a2.5 2.5 0 0 0 5 0V12A8.5 8.5 0 1 0 18.51 17.46" },
         child: [],
       },
     ],
@@ -2822,6 +2861,17 @@ export const solidIconData = {
       },
     ],
   },
+  redo: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M20.25 8L20.25 13.5L14.75 13.5M3.75 17.5A8.25 8.25 0 0 1 18.76 12.77" },
+        child: [],
+      },
+    ],
+  },
   refresh: {
     tag: "svg",
     attr: solid,
@@ -3797,6 +3847,17 @@ export const solidIconData = {
       },
     ],
   },
+  undo: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M3.75 8L3.75 13.5L9.25 13.5M20.25 17.5A8.25 8.25 0 0 0 5.24 12.77" },
+        child: [],
+      },
+    ],
+  },
   upload: {
     tag: "svg",
     attr: solid,
@@ -4072,6 +4133,44 @@ export const solidIconData = {
           d: "M19.6 7.15 16.75 10l-2.75-.75L13.25 6.5 16.1 3.65A4.75 4.75 0 0 0 10.35 10.1L3.9 16.55a1.85 1.85 0 0 0 2.6 2.6L12.95 12.7A4.75 4.75 0 0 0 19.6 7.15Z",
           fill: "currentColor",
         },
+        child: [],
+      },
+    ],
+  },
+  zoomIn: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z", fill: "currentColor" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M10.75 8.25L10.75 13.25M8.25 10.75L13.25 10.75",
+          stroke: "#000",
+          "data-knock": "true",
+        },
+        child: [],
+      },
+    ],
+  },
+  zoomOut: {
+    tag: "svg",
+    attr: solid,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z", fill: "currentColor" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M8.25 10.75L13.25 10.75", stroke: "#000", "data-knock": "true" },
         child: [],
       },
     ],

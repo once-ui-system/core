@@ -58,9 +58,10 @@ describe("ai harness without spec.json", () => {
   // (colour tokens at any opacity, WorkspaceSwitcher, then TabBar,
   // WorkspacePanel, ColorButton and mascot mediums) moves it to 32,500.
   // ColorPicker (its purpose line, about 30 tokens) moves it to 32,700. The
-  // venue feature icons (20 names) bring it to 32,683.
+  // venue feature icons (20 names) bring it to 32,683. Undo, redo, archive, at,
+  // zoomIn and zoomOut (6 names) bring it to 32,731; the cap moves to 32,800.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(32_700);
+    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(32_800);
   });
 });
 
