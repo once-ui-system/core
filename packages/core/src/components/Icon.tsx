@@ -1,11 +1,12 @@
 "use client";
 
 import classNames from "clsx";
-import React, { lazy, ReactNode, Suspense } from "react";
+import React, { lazy, type ReactNode, Suspense } from "react";
 import { useIcons } from "../contexts/IconProvider.js";
-import { type IconComponent, IconName } from "../icons.js";
+import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
+import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
-import { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
+import type { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -19,6 +20,30 @@ interface IconProps extends LeafPropsOf<"div"> {
   decorative?: boolean;
   tooltip?: ReactNode;
   tooltipPosition?: "top" | "bottom" | "left" | "right";
+  /**
+   * Plays the icon's own motion, CSS only. `true` uses the trigger the icon is
+   * made for: `check` draws in when it appears; `bell`, the arrows, `refresh`,
+   * `eye` and `trash` move while the icon or the control around it (a button,
+   * link, menu item, option, tab, label) is hovered or keyboard-focused;
+   * `checkbox`, `plus`, the chevrons, `heart` and `menu` follow `active`.
+   * `"hover"`, `"in"` or `"active"` picks the trigger. Icons without a motion
+   * ignore it. Timing follows the theme's `border` shape; nothing moves under
+   * reduced motion.
+   */
+  animate?: boolean | IconMotionTrigger;
+  /**
+   * The on state of a moving icon: open (chevrons flip, `plus` turns into a
+   * cross, `menu` folds into one), checked (`checkbox` fills and ticks), liked
+   * (`heart` fills). Implies `animate`.
+   */
+  active?: boolean;
+  /**
+   * `solid` draws the filled version, for a selected tab or nav item, say.
+   * Needs the solid set registered on `IconProvider` (`solidIcons`, from
+   * `@once-ui-system/core/icons/solid`); without it, or for a name that has no
+   * solid version, the line icon is drawn.
+   */
+  variant?: "line" | "solid";
 }
 
 const Icon = ({
@@ -30,12 +55,16 @@ const Icon = ({
   decorative = true,
   tooltip,
   tooltipPosition = "top",
+  animate,
+  active,
+  variant = "line",
   className,
   style,
   ...rest
 }: IconProps) => {
-  const { icons } = useIcons();
-  const IconComponent: IconComponent | undefined = icons[name];
+  const { icons, solidIcons } = useIcons();
+  const IconComponent: IconComponent | undefined =
+    (variant === "solid" ? solidIcons[name] : undefined) ?? icons[name];
 
   if (!IconComponent) {
     console.warn(`Icon "${name}" does not exist in the library.`);
@@ -57,6 +86,14 @@ const Icon = ({
     colorClass = `${scheme}-on-solid-${weight}`;
   }
 
+  // A built-in that moves: `animate` (or `active` alone) picks its trigger.
+  const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
+  const trigger =
+    motion &&
+    (animate === true || (animate === undefined && active !== undefined)
+      ? motion
+      : animate || undefined);
+
   // An explicit aria-label means the icon carries meaning. A label is only
   // exposed on an element with a role, so a labelled icon is an image.
   const label = rest["aria-label"] ?? (decorative ? undefined : name);
@@ -71,6 +108,9 @@ const Icon = ({
       aria-hidden={label ? undefined : "true"}
       aria-label={label}
       role={label ? "img" : undefined}
+      data-icon={trigger ? name : undefined}
+      data-animate={trigger}
+      data-active={trigger && active ? "" : undefined}
       style={style}
       {...rest}
     >

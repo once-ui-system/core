@@ -1,11 +1,14 @@
 "use client";
 
 import classNames from "clsx";
-import React, { ReactNode } from "react";
-import { IconName } from "../icons.js";
+import type React from "react";
+import type { ReactNode } from "react";
+import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
+import { accessibleName, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
 import { defaultButtonTone } from "../internal/buttonTone.js";
-import { Tone, TShirtSizes } from "../types.js";
+import { controlIconMotion } from "../internal/controlIconMotion.js";
+import type { Tone, TShirtSizes } from "../types.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Arrow } from "./Arrow.js";
 import styles from "./Button.module.scss";
@@ -98,12 +101,24 @@ const Button = ({
   const iconSize = size === "l" || size === "xl" ? "s" : size === "m" ? "s" : "xs";
   const radiusSize = size === "xs" ? "s" : size === "s" || size === "m" ? "m" : "l";
   const trigger = useDropdownTrigger();
+  const [ownRef, setOwnRef] = useOwnRef<HTMLButtonElement>(ref);
+  useAgentControl({
+    kind: href ? "link" : "button",
+    element: () => ownRef.current,
+    // Without href or onClick it renders a plain element, which has no name of its own.
+    label: () =>
+      accessibleName(ownRef.current) ??
+      (ownRef.current?.textContent?.replace(/\s+/g, " ").trim() || null),
+    state: () => (loading ? { busy: true } : {}),
+    disabled: () => Boolean(disabled || loading),
+    actions: { press: () => ownRef.current?.click() },
+  });
 
   return (
     <ElementType
       id={id}
       href={href}
-      ref={ref}
+      ref={setOwnRef}
       decorationOf="Button"
       {...dropdownTriggerProps(trigger, href, props.onClick)}
       disabled={disabled}
@@ -138,7 +153,12 @@ const Button = ({
       {...props}
     >
       {prefixIcon && !loading && (
-        <Icon name={prefixIcon} size={iconSize} className={auto ? styles.icon : undefined} />
+        <Icon
+          name={prefixIcon}
+          size={iconSize}
+          className={auto ? styles.icon : undefined}
+          {...controlIconMotion(prefixIcon)}
+        />
       )}
       {loading && <Spinner size={size} />}
       {(label || children) && (
@@ -152,17 +172,22 @@ const Button = ({
         </Flex>
       )}
       {arrowIcon && (
+        // Follows this button's hover and focus with CSS: no trigger needed.
         <Arrow
           style={{
             marginLeft: "calc(-1 * var(--static-space-4))",
           }}
-          trigger={"#" + id}
           scale={size === "s" ? 0.8 : size === "m" ? 0.9 : 1}
           color={variant === "primary" ? "onSolid" : "onBackground"}
         />
       )}
       {suffixIcon && (
-        <Icon name={suffixIcon} size={iconSize} className={auto ? styles.icon : undefined} />
+        <Icon
+          name={suffixIcon}
+          size={iconSize}
+          className={auto ? styles.icon : undefined}
+          {...controlIconMotion(suffixIcon)}
+        />
       )}
     </ElementType>
   );

@@ -3,6 +3,8 @@
 import classNames from "clsx";
 import React, { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type { FlexLayoutProps, LeafProps } from "../interfaces.js";
+import { useAgentControl } from "../internal/agentRegistry.js";
+import type { ChangeDetails } from "../internal/changeDetails.js";
 import { RangeSlider, type RangeSliderProps } from "../internal/RangeSlider.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { TShirtSizes } from "../types.js";
@@ -51,7 +53,7 @@ interface SingleSliderProps
   /** Where the slider starts when it manages its own state. Defaults to `min`. */
   defaultValue?: number;
   /** Called with the new value, as a number, on every step of a drag. */
-  onValueChange?: (value: number) => void;
+  onValueChange?: (value: number, details?: ChangeDetails) => void;
   /** Called with the value once a change is done: on pointer release, and
    *  after each key that moves the thumb. For work too heavy for every step. */
   onValueCommit?: (value: number) => void;
@@ -87,7 +89,7 @@ interface RangeModeSliderProps
   /** The range selected first when the slider manages its own state. Defaults to `[min, max]`. */
   defaultValue?: [number, number];
   /** Called with the new `[start, end]`, start never above end. */
-  onValueChange?: (value: [number, number]) => void;
+  onValueChange?: (value: [number, number], details?: ChangeDetails) => void;
   /** The smallest gap the two thumbs keep between them. */
   minDistance?: number;
   /** How a value reads in the readout and to a screen reader, such as `(v) => \`$${v}\``. */
@@ -147,6 +149,19 @@ const SingleSlider = ({
 }) => {
   const [leaf, props] = takeLeafProps(rest);
   const sliderRef = useRef<HTMLInputElement>(null);
+  useAgentControl({
+    kind: "slider",
+    element: () => sliderRef.current ?? (ref && typeof ref === "object" ? ref.current : null),
+    state: () => ({ value: current, min, max }),
+    disabled: () => Boolean(disabled),
+    actions: {
+      setValue: (next) => {
+        const n = Number(next);
+        if (!Number.isFinite(n)) throw new Error(`${String(next)} is not a number.`);
+        setCurrent(Math.min(max, Math.max(min, n)));
+      },
+    },
+  });
   const [isDragging, setIsDragging] = useState(false);
   const labelId = useId();
   const outerLabelId = useControlLabel();

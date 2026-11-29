@@ -172,9 +172,14 @@
     "pairsWith": ["ColorInput", "StylePanel"]
   },
   "ColorInput": {
-    "purpose": "Colour picker field showing the hex value and a swatch, with optional alpha",
+    "purpose": "Colour field with hex and swatch; opens ColorPicker in a dropdown, optional alpha",
     "tags": ["form", "settings"],
-    "pairsWith": ["Input", "Setting"]
+    "pairsWith": ["Input", "Setting", "ColorPicker"]
+  },
+  "ColorPicker": {
+    "purpose": "Colour picker panel: area, hue/opacity tracks, HEX/RGB/OKLCH, eyedropper, swatches",
+    "tags": ["form", "settings"],
+    "pairsWith": ["ColorInput", "Dropdown"]
   },
   "Column": {
     "purpose": "Vertical flex layout — default direction column",
@@ -423,6 +428,11 @@
     "purpose": "Text field with label, description, error, prefix/suffix and validation; `type=\"password\"` adds a show/hide toggle",
     "tags": ["form"],
     "pairsWith": ["Select", "Switch", "Form"]
+  },
+  "InsideControl": {
+    "purpose": "Wraps a Button inside your own role=\"button\" control so it renders as decoration, not a nested button",
+    "tags": ["action", "a11y"],
+    "pairsWith": ["Button", "IconButton"]
   },
   "Kbar": {
     "purpose": "Command palette opened with ⌘K: searchable sections of links and actions",
@@ -713,6 +723,16 @@
     "purpose": "Audio player with play/pause, seek bar and time; reports playback position",
     "tags": ["media"],
     "pairsWith": ["Column", "Text"]
+  },
+  "MediaLibrary": {
+    "purpose": "Media library on any storage via an adapter: folder tree, searchable grid, drop to upload, select, move, delete",
+    "tags": ["media", "app"],
+    "pairsWith": ["MediaPicker", "MediaUpload"]
+  },
+  "MediaPicker": {
+    "purpose": "Choose-an-image dialog: MediaLibrary in a Dialog that returns the picked assets",
+    "tags": ["media", "form", "app"],
+    "pairsWith": ["MediaLibrary", "Button", "Media"]
   },
   "MediaUpload": {
     "purpose": "Drag-and-drop image upload with preview, compression and resizing (needs compressorjs)",

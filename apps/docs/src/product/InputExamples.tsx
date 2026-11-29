@@ -1,25 +1,27 @@
 "use client";
 
 import {
+  Button,
   ColorButton,
   ColorInput,
+  ColorPicker,
   Column,
   DateInput,
+  type FieldSize,
   Icon,
   IconButton,
   Input,
   Kbd,
   NumberInput,
   OTPInput,
+  Row,
+  Select,
   TagInput,
   Text,
   useToast,
-  Row,
-  Button,
-  Select,
-  type FieldSize,
 } from "@once-ui-system/core";
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { useNowState } from "./useNow";
 
 // Search input with managed state and conditional clear button
@@ -135,6 +137,26 @@ export function ColorButtonExample() {
   );
 }
 
+// The picker on its own: what ColorInput opens, for a panel or a popover of your own
+export function ColorPickerExample() {
+  const [color, setColor] = useState("#4287f5");
+  return (
+    <Row gap="24" wrap vertical="start">
+      <Column padding="16" radius="l" border="neutral-alpha-weak" background="surface">
+        <ColorPicker
+          value={color}
+          onValueChange={setColor}
+          supportAlpha
+          swatches={["#f43f5e", "#f59e0b", "#10b981"]}
+        />
+      </Column>
+      <Text variant="code-default-s" onBackground="neutral-medium">
+        {color}
+      </Text>
+    </Row>
+  );
+}
+
 // Color input with alpha support
 export function ColorInputAlphaExample() {
   const [colorValue, setColorValue] = useState("rgba(66, 135, 245, 0.8)");
@@ -157,7 +179,7 @@ export function ColorInputAlphaExample() {
 // Date input example with managed state
 export function DateInputExample({ size }: { size?: FieldSize } = {}) {
   const [date, setDate] = useNowState();
-  
+
   const handleDateChange = (newDate: Date) => {
     setDate(newDate);
   };
@@ -177,7 +199,7 @@ export function DateInputExample({ size }: { size?: FieldSize } = {}) {
 // Date and time input example
 export function DateTimeInputExample() {
   const [dateTime, setDateTime] = useNowState();
-  
+
   const handleDateTimeChange = (newDateTime: Date) => {
     setDateTime(newDateTime);
   };
