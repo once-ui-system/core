@@ -19,7 +19,7 @@
   "focusRing": "boolean = false",
   "characterCount": "boolean",
   "cursor": "undefined | \"interactive\"",
-  "onValueChange": "(value: string) => void",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
   "validate": "(value: ReactNode) => ReactNode | null",
   "loading": "boolean = false",
   "reveal": "boolean = true",
@@ -59,6 +59,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "FieldSize": [
    "s",
    "xl",

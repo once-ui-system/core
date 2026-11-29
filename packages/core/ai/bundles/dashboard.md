@@ -251,7 +251,7 @@ Extends Scroller.
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - buttons: ButtonOption[]
 - value, defaultValue, className?: string
-- onValueChange?: (value: string, event?: React.MouseEvent<HTMLButtonElement>) => void
+- onValueChange?: ( value: string, event: React.MouseEvent<HTMLButtonElement> | undefined, details?: ChangeDetails, ) => void
 - disabled, compact?: boolean = false
 - fillWidth, sliding, scroll?: boolean = true
 - semantics?: "tabs" | "radio" = tabs
@@ -298,6 +298,8 @@ Mixins: LeafProps.
 - decorative?: boolean = true
 - tooltip?: ReactNode
 - tooltipPosition?: "top" | "bottom" | "left" | "right" = top
+- animate?: boolean | IconMotionTrigger
+- active?: boolean
 - variant?: "line" | "solid" = line
 
 ### LineChart (from `@once-ui-system/core/data`)
@@ -428,7 +430,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - cursor?: undefined | "interactive"
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - reveal, fillWidth?: boolean = true
 - span?: number
@@ -445,7 +447,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - resize?: "horizontal" | "vertical" | "both" | "none" = vertical
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - span?: number
 - fillWidth?: boolean = true
@@ -612,6 +614,8 @@ type BuiltInIconName = keyof typeof iconData
 type ButtonOption = LeafProps & { value: string; description?: ReactNode; label?: ReactNode; children?: ReactNode; horizontal?: "start" | "center" | "end" | "between"; radius?: RadiusSize; href?: string; disabled?: boolean; size?: TShirtSizes; corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"; variant?: "ghost" | "outline" | "subtle"; tone?: Tone; weight?: "default" | "strong"; rounded?: boolean; prefixIcon?: IconName; suffixIcon?: IconName; truncate?: boolean }
 // type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
+type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
+type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
 type ChartAnnotation = { x: string | number | Date; label: string; tone?: ChartMarkTone }
 type ChartMarkTone = "neutral" | "info" | "danger" | "warning" | "success"
 type ChartThreshold = { value?: number; from?: number; to?: number; label: string; tone?: ChartMarkTone; direction?: "above" | "below" | "none" }
@@ -638,6 +642,7 @@ type GradientProps = { display?: boolean; opacity?: DisplayProps["opacity"]; x?:
 // style textVariant background solid border* radius shadow padding* margin* gap top right bottom left width height maxWidth minWidth minHeight maxHeight fit* fill* aspectRatio onBackground onSolid align hide pointerEvents position overflow* scrollbar transition opacity zIndex columns rows
 // type GridSize is one of these strings: 1 2 3 4 8 12 5 6 7 9 10 11
 type IconButtonProps = IconButton props
+type IconMotionTrigger = "in" | "active" | "hover"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LegendConfig = { display?: boolean; direction?: "row" | "column"; position?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center" }
@@ -696,6 +701,8 @@ type ValueFormat = "number" | "compact" | "percent" | "NumberFormatOptions" | (v
 - Textarea grows with its text by default. To start it taller, pass lines={{ min: 3 }} (add max to cap it, then it scrolls). A number such as lines={3} fixes the height, turns growing off and adds a drag handle; use it only for a fixed box.
 - Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
 - A display face reaches Heading only through --font-heading: load it with next/font as variable: "--font-x", put that class on the StyleScope or above it, and pass fonts={{ heading: "var(--font-x)" }}. Never heading: "var(--font-heading)" (a variable that names itself is invalid, and headings fall back to the body sans). Check the first screenshot: are the headings in the display face?
+- Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
+- Button arrowIcon and Tag arrow need no id or trigger: the arrow follows the hover and keyboard focus of the link or button around it. A standalone Arrow in a card follows the card when the card is a link or has data-arrow-trigger; pass trigger only for an element that is not an ancestor.
 
 ## Quality bar
 
@@ -900,6 +907,7 @@ export function DashboardExample() {
             </Heading>
           </Column>
           <SegmentedControl
+            aria-label="Date range"
             value={range}
             onValueChange={setRange}
             buttons={[

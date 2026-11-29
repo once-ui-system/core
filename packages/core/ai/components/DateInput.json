@@ -14,7 +14,7 @@
   "placeholder": "string",
   "value": "Date | DateRange",
   "defaultValue": "Date | DateRange",
-  "onValueChange": "((date: Date) => void) | ((range: DateRange) => void)",
+  "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
   "open": "boolean",
   "defaultOpen": "boolean",
   "onOpenChange": "(open: boolean) => void",
@@ -60,6 +60,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "DatePickerLabels": {
    "previousMonth": "string",
    "nextMonth": "string",

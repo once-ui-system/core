@@ -15,6 +15,50 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`@once-ui-system/core/agent`: an agent can read and operate the page.** `createAgent()`
+  returns `snapshot()` (every mounted control and page section with its name, state and
+  the actions it takes now), `act({ steps })` (several changes in one call, each run
+  through the control's own path, so `onXChange` hears `details.source === "agent"` and can
+  cancel) and `query()` (a list's choices, 50 at a time). Input, Textarea, Select,
+  Checkbox, Switch, RadioGroup, Slider, SegmentedControl, Tabs, Button and the theme
+  register themselves; password values come back redacted. An `allow` callback decides
+  each step. `agentTools` describes the three tools as JSON Schema, and `registerTools()`
+  offers them to the browser's agent over WebMCP where it exists, with a required `allow`.
+- **Marks that tell an agent what it may touch.** `data-agent-hidden` keeps a control or a
+  whole region out of `snapshot`, `act` and `query`. `data-agent-secret` lets an agent write a
+  field but never read it: its values, choices and changes come back as `[redacted]`.
+  `data-agent-confirm="Deletes the project"` puts `confirm` on the entry and on the step
+  `allow` is asked about, so the app can ask a person first; without `allow` the step is
+  refused. Each mark also applies to everything inside the element that carries it.
+- **`once-ui-validate-ai-code` reports controls with no name (`a11y.name`).** An Input,
+  Textarea, NumberInput, Switch, Checkbox, RadioButton, Slider, SegmentedControl, TabList or
+  self-closing IconButton without `label`, `aria-label`, `aria-labelledby` (or `tooltip`,
+  `placeholder` where they name it) or a `<label htmlFor>` is one a screen reader announces
+  only by its role and an agent cannot find. The gold examples and blocks now name every
+  control. The settings bundle asks for agent-operable settings, and a test renders its
+  example and changes all six settings through `@once-ui-system/core/agent`.
+
+- **Every value change says who made it, and can be refused.** `onValueChange`,
+  `onCheckedChange`, `onOpenChange` and the other `onXChange` callbacks of Input, Textarea,
+  NumberInput, OTPInput, ColorInput, Select, Combobox, TagInput, Checkbox, Switch,
+  RadioButton, RadioGroup, Slider (both thumbs), Tabs, DateInput, DatePicker and every
+  component on the shared value contract now pass a second argument,
+  `details: ChangeDetails`: `source` (`"pointer"`, `"keyboard"`, `"agent"` or
+  `"programmatic"`), the DOM `event` when there is one, and `cancel()`, which keeps an
+  uncontrolled component as it was. `withChangeSource("agent", fn)` marks the changes `fn`
+  makes, so an assistant's edits can be told apart from a person's. SegmentedControl keeps
+  its event second and passes `details` third. The argument is optional in the types, so a
+  wrapper that calls the callback with the value alone still compiles. A test that asserts
+  `toHaveBeenCalledWith(value)` on one of these callbacks now sees the extra argument.
+
+- **`ColorPicker`, and `ColorInput` opens it.** A colour picker drawn by Once UI, the same in
+  every browser: a saturation and brightness area, hue and opacity tracks (keyboard sliders),
+  a HEX / RGB / OKLCH switch with a field that takes any of them, an eyedropper where the
+  browser has one, and swatches (the theme's brand, accent and neutral, then your own).
+  `onValueChange` while dragging, `onValueCommit` once a pick is done. `ColorInput` now opens it
+  in a dropdown, with `swatches` and `pickerLabels` passed through; `picker="native"` keeps the
+  browser's picker and the old opacity button.
+
 - **Solid icons: `<Icon variant="solid">`.** Every built-in icon now has a filled version, in
   its own entry so only apps that use it ship it (about 14 KB gzipped): import
   `solidIconLibrary` from `@once-ui-system/core/icons/solid` and pass it to
@@ -78,6 +122,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Components use the icon motion.** `Accordion` flips its chevron (and turns a `plus`
+  into a cross) unless `iconRotation` is set; `Select` flips its chevron; `Checkbox` draws
+  its tick in when checked; `NavIcon` is `<Icon name="menu" active>`; `Button`,
+  `IconButton` and `ToggleButton` move a bell, trash, refresh, eye or arrow icon on hover,
+  and `ToggleButton` passes `selected` to a heart or plus.
+- **`Arrow` (Button `arrowIcon`, Tag `arrow`) is the `arrowRight` icon, CSS only.** A
+  chevron at rest; on hover or keyboard focus of the link or button around it the shaft
+  grows in. It no longer needs an `id` or `trigger` (a Button without an `id` never drew
+  its arrow before), and it takes the same width at rest, so the button no longer widens on
+  hover. `trigger` is optional and still works for an element that is not an ancestor.
+
 - **A `Button` or `IconButton` with no `onClick`, `href` or `type` is a real
   `<button type="button">`.** It used to render a plain div, so screen readers and agents
   operating the page read an unwired "Delete workspace" as text. It still renders a plain
@@ -87,6 +142,13 @@ item (see `ROADMAP.md`, Week 4).
   Button that lands inside some other clickable element warns.
 
 ### Added
+
+- **Icons that move.** `Icon` takes `animate` and `active`: seventeen built-ins move with
+  CSS alone (check draws in, checkbox fills and ticks, bell swings, plus turns into a
+  cross, chevrons flip, arrows lean, refresh turns, eye blinks, heart fills with a beat,
+  trash lifts its lid, menu folds into a cross). Timing follows the theme's border shape
+  (new foundations tokens `--icon-motion-*`); nothing moves under reduced motion. The
+  motion comes from `once-ui-system/icons`, whose drawings now mark their moving parts.
 
 - **`InsideControl`** marks its content as part of a control you drew yourself (a
   `role="button"` element with its own onClick): an unwired Button inside it stays a plain

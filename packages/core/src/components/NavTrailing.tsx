@@ -44,7 +44,14 @@ export const NavTrailing = ({
     );
   if (indicator && badge === undefined)
     return (
-      <Row width="8" minWidth="8" height="8" radius="full" solid="brand-strong" aria-hidden="true" />
+      <Row
+        width="8"
+        minWidth="8"
+        height="8"
+        radius="full"
+        solid="brand-strong"
+        aria-hidden="true"
+      />
     );
   return null;
 };

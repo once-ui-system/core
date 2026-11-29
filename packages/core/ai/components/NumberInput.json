@@ -10,7 +10,7 @@
  "props": {
   "value": "number",
   "defaultValue": "number",
-  "onValueChange": "(value: number) => void",
+  "onValueChange": "(value: number, details?: ChangeDetails) => void",
   "min": "number",
   "max": "number",
   "step": "number = 1",
@@ -47,5 +47,19 @@
    "className": "string",
    "style": "CSSProperties"
   }
+ },
+ "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ]
  }
 }

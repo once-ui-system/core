@@ -8,7 +8,7 @@
   "length": "number = 4",
   "value": "string",
   "defaultValue": "string",
-  "onValueChange": "(code: string) => void",
+  "onValueChange": "(code: string, details?: ChangeDetails) => void",
   "onComplete": "(code: string) => void",
   "error": "boolean = false",
   "errorMessage": "React.ReactNode",
@@ -50,6 +50,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "OTPInputLabels": {
    "group": "string",
    "digit": "(position: number, length: number) => string"

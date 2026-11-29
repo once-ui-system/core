@@ -56,8 +56,9 @@ describe("ai harness without spec.json", () => {
   // cap moves to 30,500, about 125 tokens of headroom. The own icon set (178
   // names, 71 more) brought it to 30,968; the cap moves to 31,200. 3.1
   // (colour tokens at any opacity, WorkspaceSwitcher, then TabBar,
-  // WorkspacePanel, ColorButton and mascot mediums) moves it to 32,500. The
-  // venue feature icons (20 names) brought it to 32,562; the cap moves to 32,700.
+  // WorkspacePanel, ColorButton and mascot mediums) moves it to 32,500.
+  // ColorPicker (its purpose line, about 30 tokens) moves it to 32,700. The
+  // venue feature icons (20 names) bring it to 32,683.
   it("keeps the catalog small enough to load on every task", () => {
     expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(32_700);
   });

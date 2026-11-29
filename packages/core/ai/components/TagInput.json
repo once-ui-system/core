@@ -10,7 +10,7 @@
  "props": {
   "value": "string[]",
   "defaultValue": "readonly string[]",
-  "onValueChange": "(value: string[]) => void",
+  "onValueChange": "(value: string[], details?: ChangeDetails) => void",
   "labels": "TagInputLabels"
  },
  "tags": [
@@ -45,6 +45,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "TagInputLabels": {
    "remove": "(tag: string) => string",
    "removed": "(tag: string) => string"

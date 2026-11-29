@@ -7,8 +7,8 @@ import type { IconName } from "../icons.js";
 import { Icon } from "./Icon.js";
 import { useNavStyle } from "./Nav.js";
 import styles from "./Nav.module.scss";
-import { Row } from "./Row.js";
 import { NavTrailing, showsBadge } from "./NavTrailing.js";
+import { Row } from "./Row.js";
 import { ToggleButton } from "./ToggleButton.js";
 
 interface NavItemProps
