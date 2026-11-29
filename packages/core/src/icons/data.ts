@@ -87,6 +87,27 @@ export const iconData = {
       },
     ],
   },
+  archive: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M4.9 4.25L19.1 4.25A1.65 1.65 0 0 1 20.75 5.9L20.75 7.1A1.65 1.65 0 0 1 19.1 8.75L4.9 8.75A1.65 1.65 0 0 1 3.25 7.1L3.25 5.9A1.65 1.65 0 0 1 4.9 4.25Z",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: {
+          d: "M4.75 8.75L4.75 18.55A1.2 1.2 0 0 0 5.95 19.75L18.05 19.75A1.2 1.2 0 0 0 19.25 18.55L19.25 8.75",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M10 12.75L14 12.75" }, child: [] },
+    ],
+  },
   arrowDown: {
     tag: "svg",
     attr: line,
@@ -163,6 +184,18 @@ export const iconData = {
         attr: {
           d: "M6.25 11.25L6.25 9.1A0.6 0.6 0 0 1 6.85 8.5L9.5 8.5M17.75 12.75L17.75 14.9A0.6 0.6 0 0 1 17.15 15.5L14.5 15.5",
         },
+        child: [],
+      },
+    ],
+  },
+  at: {
+    tag: "svg",
+    attr: line,
+    child: [
+      { tag: "path", attr: { d: "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M15.5 8.5V13.25a2.5 2.5 0 0 0 5 0V12A8.5 8.5 0 1 0 18.51 17.46" },
         child: [],
       },
     ],
@@ -2234,6 +2267,17 @@ export const iconData = {
       { tag: "path", attr: { d: "M12 17.25L15.75 11.75" }, child: [] },
     ],
   },
+  redo: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M20.25 8L20.25 13.5L14.75 13.5M3.75 17.5A8.25 8.25 0 0 1 18.76 12.77" },
+        child: [],
+      },
+    ],
+  },
   refresh: {
     tag: "svg",
     attr: line,
@@ -3018,6 +3062,17 @@ export const iconData = {
       },
     ],
   },
+  undo: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M3.75 8L3.75 13.5L9.25 13.5M20.25 17.5A8.25 8.25 0 0 0 5.24 12.77" },
+        child: [],
+      },
+    ],
+  },
   upload: {
     tag: "svg",
     attr: line,
@@ -3239,6 +3294,32 @@ export const iconData = {
         },
         child: [],
       },
+    ],
+  },
+  zoomIn: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      { tag: "path", attr: { d: "M10.75 8.25L10.75 13.25M8.25 10.75L13.25 10.75" }, child: [] },
+    ],
+  },
+  zoomOut: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      { tag: "path", attr: { d: "M8.25 10.75L13.25 10.75" }, child: [] },
     ],
   },
 } satisfies Record<string, IconNode>;
