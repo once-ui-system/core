@@ -21,6 +21,12 @@ export interface DivergingBarsProps<T extends object = DataPoint> extends Magnit
   gainColor?: ColorValue;
   /** Bars below zero. Defaults to orange. */
   lossColor?: ColorValue;
+  /**
+   * More lines for a bar's hover card, after its value: what the row knows
+   * that the bar can't show ("Bought 3 Mar", "Fees 2.40"). They are read out
+   * in the bar's accessible name too.
+   */
+  details?: (row: T) => readonly string[];
 }
 
 /**
@@ -46,6 +52,7 @@ const DivergingBars = <T extends object = DataPoint>({
   nameKey = "label" as SeriesKey<T>,
   gainColor,
   lossColor,
+  details,
   valueFormat,
   locale,
   tooltip = true,
@@ -58,6 +65,7 @@ const DivergingBars = <T extends object = DataPoint>({
   const bars = (data as readonly Record<string, unknown>[]).map((row) => {
     const value = row[dataKey];
     return {
+      row: row as T,
       name: String(row[nameKey] ?? ""),
       value: typeof value === "number" && Number.isFinite(value) ? value : 0,
     };
@@ -75,7 +83,10 @@ const DivergingBars = <T extends object = DataPoint>({
       <div ref={box} className={styles.root} style={colors}>
         <figure className={styles.diverging} aria-label={frameLabel(label, title)}>
           {bars.map((bar) => {
-            const card: ChartCardContent = { title: bar.name, lines: [signed(bar.value)] };
+            const card: ChartCardContent = {
+              title: bar.name,
+              lines: [signed(bar.value), ...(details?.(bar.row) ?? [])],
+            };
             const side = bar.value >= 0 ? { left: `${zero}%` } : { right: `${100 - zero}%` };
             return (
               <div key={bar.name} style={{ display: "contents" }}>

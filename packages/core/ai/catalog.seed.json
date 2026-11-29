@@ -95,6 +95,11 @@
     "tags": ["media", "marketing"],
     "pairsWith": ["Grid", "Text"]
   },
+  "BreakdownList": {
+    "purpose": "Ranked parts of a whole: name, amount and a share bar behind each row (top pages, referrers, spend by category)",
+    "tags": ["data", "dashboard"],
+    "pairsWith": ["StatTile", "BarChart", "Card"]
+  },
   "Breadcrumbs": {
     "purpose": "Trail of links to the current page, with the last marked current and long trails collapsed",
     "tags": ["navigation"],
@@ -824,6 +829,12 @@
     "tags": ["navigation", "data"],
     "pairsWith": ["Table", "Row"]
   },
+  "PageTabs": {
+    "purpose": "Tabs that are links, one URL per tab; the clicked tab is selected while the next page renders. Tabs or segmented look",
+    "tags": ["navigation", "tabs"],
+    "avoid": "Tabs for views with their own URL; Tabs switches panels in place",
+    "pairsWith": ["Tabs", "SegmentedControl", "Breadcrumbs"]
+  },
   "PeerCursor": {
     "purpose": "Collaborator's live pointer with name label, gliding",
     "tags": ["collaboration", "feedback"],
@@ -1113,6 +1124,12 @@
     "tags": ["dashboard"],
     "pairsWith": ["Grid"]
   },
+  "StatTiles": {
+    "partOf": "StatTile",
+    "purpose": "A strip of StatTiles: columns across on a wide screen, at most 3 on a tablet and 2 on a phone",
+    "tags": ["dashboard", "layout"],
+    "pairsWith": ["StatTile"]
+  },
   "StatusIndicator": {
     "purpose": "Small status dot (online, error, warning) by palette hue; `pulse` adds a pulsing ring for a live state",
     "tags": ["data", "feedback"],
@@ -1307,6 +1324,12 @@
     "tags": ["navigation"],
     "pairsWith": ["TabBar", "SidebarProvider", "Sidebar"]
   },
+  "TabBarMore": {
+    "partOf": "TabBar",
+    "purpose": "Last TabBar item (More): a bottom sheet of tiles for the other places, plus a foot slot. For apps with no Sidebar drawer",
+    "tags": ["navigation"],
+    "pairsWith": ["TabBar", "TabBarItem"]
+  },
   "Table": {
     "purpose": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states",
     "tags": ["data", "dashboard"],
@@ -1325,6 +1348,7 @@
   "Tabs": {
     "purpose": "Horizontal or vertical tabs that switch between panels by value — settings sections and grouped views",
     "tags": ["navigation", "tabs"],
+    "avoid": "Tabs that change the URL: use PageTabs",
     "pairsWith": ["TabList", "Tab", "TabPanel"]
   },
   "Tag": {

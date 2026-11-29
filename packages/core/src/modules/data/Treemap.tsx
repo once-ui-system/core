@@ -36,6 +36,12 @@ export interface TreemapProps<T extends object = DataPoint> extends MagnitudeCha
   gainColor?: ColorValue;
   /** Tiles below zero. Defaults to orange. */
   lossColor?: ColorValue;
+  /**
+   * More lines for a tile's hover card, after its value, tone and sub line:
+   * what the row knows that the tile can't show ("12 shares", "Avg cost 41.20").
+   * They are read out in the tile's accessible name too.
+   */
+  details?: (row: T) => readonly string[];
 }
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -112,6 +118,7 @@ const Treemap = <T extends object = DataPoint>({
   subKey,
   gainColor,
   lossColor,
+  details,
   valueFormat,
   locale,
   tooltip = true,
@@ -129,6 +136,7 @@ const Treemap = <T extends object = DataPoint>({
   const tiles = useMemo(() => {
     const rows = (data as readonly Record<string, unknown>[])
       .map((row) => ({
+        row: row as T,
         name: String(row[nameKey] ?? ""),
         value: num(row[dataKey]) ?? 0,
         tone: toneKey ? num(row[toneKey]) : null,
@@ -171,6 +179,7 @@ const Treemap = <T extends object = DataPoint>({
                 formatValue(tile.value),
                 ...(tile.tone !== null ? [formatTone(tile.tone)] : []),
                 ...(tile.sub ? [tile.sub] : []),
+                ...(details?.(tile.row) ?? []),
               ],
             };
             return (

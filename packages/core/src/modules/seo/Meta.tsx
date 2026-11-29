@@ -17,7 +17,8 @@ export interface GeneratedMetadata {
     description: string;
     type: "website" | "article";
     publishedTime?: string;
-    url: string;
+    /** Left out by `Meta.layout`. */
+    url?: string;
     images: { url: string; alt: string }[];
   };
   twitter: {
@@ -154,8 +155,24 @@ export function createMetadata({
   };
 }
 
+/**
+ * Metadata for a layout (also `Meta.layout`): the site's title, description,
+ * base URL and social card, with no canonical, no `og:url` and no language
+ * alternates. Next passes a layout's metadata down to every page without its
+ * own, so a URL set here would name the layout's address as each of those
+ * pages' own. Pages call `Meta.generate` with their `path`, which sets them.
+ */
+export function createLayoutMetadata(
+  props: Omit<MetaProps, "canonical" | "path" | "alternates">,
+): GeneratedMetadata {
+  const metadata = createMetadata({ ...props, canonical: false });
+  const { url: _url, ...openGraph } = metadata.openGraph;
+  return { ...metadata, openGraph };
+}
+
 export const Meta = {
   generate: createMetadata,
+  layout: createLayoutMetadata,
 };
 
 export default Meta;
