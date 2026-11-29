@@ -320,13 +320,13 @@
       "types": "./dist/components/OTPInput.d.ts",
       "default": "./dist/components/OTPInput.js"
     },
-    "./components/Pagination": {
-      "types": "./dist/components/Pagination.d.ts",
-      "default": "./dist/components/Pagination.js"
-    },
     "./components/PageTabs": {
       "types": "./dist/components/PageTabs.d.ts",
       "default": "./dist/components/PageTabs.js"
+    },
+    "./components/Pagination": {
+      "types": "./dist/components/Pagination.d.ts",
+      "default": "./dist/components/Pagination.js"
     },
     "./components/PeerCursor": {
       "types": "./dist/components/PeerCursor.d.ts",
