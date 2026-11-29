@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.1.1",
- "generated": "2026-11-26",
+ "generated": "2026-11-29",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -225,6 +225,9 @@
   "bug",
   "calendar",
   "camera",
+  "candle",
+  "car",
+  "carabiner",
   "cart",
   "chat",
   "check",
@@ -242,6 +245,7 @@
   "clipboard",
   "close",
   "code",
+  "coffee",
   "columns",
   "computer",
   "copy",
@@ -252,9 +256,12 @@
   "dark",
   "dislike",
   "document",
+  "door",
   "download",
   "drag",
+  "dumbbell",
   "edit",
+  "elevator",
   "enter",
   "externalLink",
   "eye",
@@ -274,7 +281,9 @@
   "heading",
   "heart",
   "help",
+  "hold",
   "home",
+  "hourglass",
   "idCard",
   "image",
   "inbox",
@@ -283,6 +292,7 @@
   "language",
   "layers",
   "layout",
+  "leaf",
   "lifebuoy",
   "light",
   "lightbulb",
@@ -292,6 +302,7 @@
   "list",
   "lock",
   "lockOpen",
+  "lockers",
   "logout",
   "mail",
   "map",
@@ -307,6 +318,7 @@
   "mobile",
   "moreHorizontal",
   "moreVertical",
+  "mountains",
   "music",
   "newspaper",
   "opacity",
@@ -333,19 +345,23 @@
   "robot",
   "rocket",
   "ruler",
+  "scent",
   "scissors",
   "screen",
   "search",
   "security",
   "send",
   "settings",
+  "shoe",
   "shoppingBag",
   "sidebar",
   "skipBack",
   "skipForward",
   "smiley",
+  "sofa",
   "sparkle",
   "stack",
+  "stairs",
   "star",
   "starFill",
   "stop",
@@ -357,10 +373,12 @@
   "tag",
   "terminal",
   "text",
+  "thermometer",
   "ticket",
   "time",
   "toggle",
   "trash",
+  "tree",
   "trend",
   "trendDown",
   "trendUp",
@@ -373,6 +391,8 @@
   "volume",
   "volumeOff",
   "warning",
+  "washer",
+  "weight",
   "wifi",
   "window",
   "wordmark",
@@ -815,6 +835,18 @@
    "confetti",
    "fireworks"
   ],
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "ChartAnnotation": {
    "x": "!string | number | Date",
    "label": "!string",
@@ -951,10 +983,29 @@
    "`success-alpha-medium/${number}`",
    "`success-alpha-weak/${number}`"
   ],
+  "ColorFormat": [
+   "hex",
+   "rgb",
+   "oklch"
+  ],
   "ColorInputLabels": {
    "remove": "string",
    "adjustOpacity": "string",
    "opacity": "string"
+  },
+  "ColorPickerLabels": {
+   "area": "string",
+   "hue": "string",
+   "alpha": "string",
+   "eyeDropper": "string",
+   "format": "string",
+   "red": "string",
+   "green": "string",
+   "blue": "string",
+   "swatches": "string",
+   "brand": "string",
+   "accent": "string",
+   "neutral": "string"
   },
   "Colors": [
    "neutral-strong",
@@ -1580,6 +1631,11 @@
    "FunctionComponent<SVGProps<SVGSVGElement>>"
   ],
   "IconLibrary": "Record<IconName, IconComponent>",
+  "IconMotionTrigger": [
+   "in",
+   "active",
+   "hover"
+  ],
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
   "Identity": {
    "id": "!string",
@@ -1934,6 +1990,105 @@
    "h5",
    "h6"
   ],
+  "MediaAsset": {
+   "id": "!string",
+   "name": "!string",
+   "src": "!string",
+   "url": "string",
+   "kind": "!MediaKind",
+   "folderId": "string | null",
+   "poster": "string",
+   "size": "number",
+   "width": "number",
+   "height": "number",
+   "createdAt": "string"
+  },
+  "MediaFolder": {
+   "id": "!string",
+   "name": "!string",
+   "parentId": "!string | null"
+  },
+  "MediaKind": [
+   "audio",
+   "video",
+   "image",
+   "file"
+  ],
+  "MediaLibraryAdapter": {
+   "list": "!(query: MediaListQuery) => Promise<MediaListPage>",
+   "listFolders": "() => Promise<MediaFolder[]>",
+   "upload": "(file: File, context: MediaUploadContext) => Promise<MediaAsset>",
+   "remove": "(ids: string[]) => Promise<void>",
+   "move": "(ids: string[], folderId: string | null) => Promise<void>",
+   "rename": "(id: string, name: string) => Promise<void>",
+   "createFolder": "(name: string, parentId: string | null) => Promise<MediaFolder>",
+   "renameFolder": "(id: string, name: string) => Promise<void>",
+   "removeFolder": "(id: string) => Promise<void>"
+  },
+  "MediaLibraryLabels": {
+   "allMedia": "!string",
+   "folders": "!string",
+   "newFolder": "!string",
+   "search": "!string",
+   "upload": "!string",
+   "dropToUpload": "!string",
+   "uploading": "!string",
+   "emptyTitle": "!string",
+   "emptyDescription": "!string",
+   "noResultsTitle": "!string",
+   "noResultsDescription": "!string",
+   "loadFailed": "!string",
+   "retry": "!string",
+   "actions": "!string",
+   "rename": "!string",
+   "moveTo": "!string",
+   "topLevel": "!string",
+   "delete": "!string",
+   "cancel": "!string",
+   "save": "!string",
+   "create": "!string",
+   "name": "!string",
+   "folderName": "!string",
+   "renameFolder": "!string",
+   "deleteFolder": "!string",
+   "deleteFolderDescription": "!(name: string) => string",
+   "deleteTitle": "!(count: number) => string",
+   "deleteDescription": "!(count: number) => string",
+   "selected": "!(count: number) => string",
+   "clearSelection": "!string",
+   "select": "!(name: string) => string",
+   "uploadFailed": "!(name: string) => string",
+   "notAccepted": "!(name: string) => string",
+   "actionFailed": "!string"
+  },
+  "MediaListPage": {
+   "items": "!MediaAsset[]",
+   "nextCursor": "string | null"
+  },
+  "MediaListQuery": {
+   "folderId": "!string | null",
+   "search": "string",
+   "kinds": "MediaKind[]",
+   "cursor": "string"
+  },
+  "MediaPickerLabels": {
+   "title": "!string",
+   "cancel": "!string",
+   "choose": "!string",
+   "chooseCount": "!(count: number) => string",
+   "hint": "!string"
+  },
+  "MediaUploadContext": {
+   "folderId": "!string | null",
+   "onProgress": "!(fraction: number) => void",
+   "signal": "!AbortSignal"
+  },
+  "MemoryMediaAdapterOptions": {
+   "assets": "MediaAsset[]",
+   "folders": "MediaFolder[]",
+   "pageSize": "number",
+   "latency": "number"
+  },
   "MenuGroup": {
    "id": "!string",
    "label": "!ReactNode",
@@ -3716,7 +3871,7 @@
     "title": "!React.ReactNode",
     "children": "!React.ReactNode",
     "icon": "IconName = chevronDown",
-    "iconRotation": "number = 180",
+    "iconRotation": "number",
     "size": "TShirtSizes = m",
     "radius": "RadiusSize = m",
     "titleVariant": "TextVariant = heading-strong-s",
@@ -3828,7 +3983,7 @@
     "StyleProps"
    ],
    "props": {
-    "trigger": "!string",
+    "trigger": "string",
     "scale": "number = 0.8",
     "color": "\"onBackground\" | \"onSolid\" = onBackground",
     "as": "\"div\" | \"span\""
@@ -4020,7 +4175,7 @@
     "checked": "boolean",
     "defaultChecked": "boolean = false",
     "indeterminate": "boolean = false",
-    "onCheckedChange": "(checked: boolean) => void",
+    "onCheckedChange": "(checked: boolean, details?: ChangeDetails) => void",
     "hoverable": "boolean = true"
    }
   },
@@ -4053,9 +4208,32 @@
    "props": {
     "value": "string",
     "defaultValue": "string",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "supportAlpha": "boolean = false",
-    "labels": "ColorInputLabels"
+    "labels": "ColorInputLabels",
+    "picker": "\"once\" | \"native\" = once",
+    "swatches": "string[]",
+    "pickerLabels": "ColorPickerLabels"
+   }
+  },
+  "ColorPicker": {
+   "group": "components",
+   "mixins": [
+    "LeafProps"
+   ],
+   "props": {
+    "value": "string",
+    "defaultValue": "string = #808080",
+    "onValueChange": "(value: string) => void",
+    "onValueCommit": "(value: string) => void",
+    "supportAlpha": "boolean = false",
+    "format": "ColorFormat",
+    "onFormatChange": "(format: ColorFormat) => void",
+    "swatches": "string[]",
+    "themeSwatches": "boolean = true",
+    "eyeDropper": "boolean = true",
+    "disabled": "boolean = false",
+    "labels": "ColorPickerLabels"
    }
   },
   "Column": {
@@ -4086,7 +4264,7 @@
     "options": "!ComboboxOption[]",
     "value": "string",
     "defaultValue": "string = \"\"",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "onOptionSelect": "(option: ComboboxOption) => void",
     "open": "boolean",
     "defaultOpen": "boolean = false",
@@ -4134,7 +4312,7 @@
     "placeholder": "string",
     "value": "Date | DateRange",
     "defaultValue": "Date | DateRange",
-    "onValueChange": "((date: Date) => void) | ((range: DateRange) => void)",
+    "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
     "open": "boolean",
     "defaultOpen": "boolean",
     "onOpenChange": "(open: boolean) => void",
@@ -4167,7 +4345,7 @@
     "className": "string",
     "value": "Date | DateRange",
     "size": "CondensedTShirtSizes",
-    "onValueChange": "((date: Date) => void) | ((range: DateRange) => void)",
+    "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
     "minDate": "Date",
     "maxDate": "Date",
     "previousMonth": "boolean",
@@ -4532,7 +4710,10 @@
     "size": "TShirtSizes = m",
     "decorative": "boolean = true",
     "tooltip": "ReactNode",
-    "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = top"
+    "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = top",
+    "animate": "boolean | IconMotionTrigger",
+    "active": "boolean",
+    "variant": "\"line\" | \"solid\" = line"
    }
   },
   "IconButton": {
@@ -4605,7 +4786,7 @@
     "focusRing": "boolean = false",
     "characterCount": "boolean",
     "cursor": "undefined | \"interactive\"",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "validate": "(value: ReactNode) => ReactNode | null",
     "loading": "boolean = false",
     "reveal": "boolean = true",
@@ -4872,7 +5053,7 @@
    "props": {
     "value": "number",
     "defaultValue": "number",
-    "onValueChange": "(value: number) => void",
+    "onValueChange": "(value: number, details?: ChangeDetails) => void",
     "min": "number",
     "max": "number",
     "step": "number = 1",
@@ -4944,7 +5125,7 @@
     "length": "number = 4",
     "value": "string",
     "defaultValue": "string",
-    "onValueChange": "(code: string) => void",
+    "onValueChange": "(code: string, details?: ChangeDetails) => void",
     "onComplete": "(code: string) => void",
     "error": "boolean = false",
     "errorMessage": "React.ReactNode",
@@ -5061,7 +5242,7 @@
     "name": "string",
     "value": "string",
     "disabled": "boolean",
-    "onCheckedChange": "(checked: boolean) => void",
+    "onCheckedChange": "(checked: boolean, details?: ChangeDetails) => void",
     "hoverable": "boolean = true"
    }
   },
@@ -5082,7 +5263,7 @@
     "options": "RadioGroupOption[]",
     "value": "string",
     "defaultValue": "string",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "name": "string",
     "label": "ReactNode",
     "description": "ReactNode",
@@ -5166,7 +5347,7 @@
     "buttons": "!ButtonOption[]",
     "value": "string",
     "defaultValue": "string",
-    "onValueChange": "(value: string, event?: React.MouseEvent<HTMLButtonElement>) => void",
+    "onValueChange": "( value: string, event: React.MouseEvent<HTMLButtonElement> | undefined, details?: ChangeDetails, ) => void",
     "disabled": "boolean = false",
     "fillWidth": "boolean = true",
     "compact": "boolean = false",
@@ -5190,7 +5371,7 @@
     "options": "!SelectOptionType[]",
     "value": "string | string[]",
     "defaultValue": "string | string[]",
-    "onValueChange": "(value: string | string[]) => void",
+    "onValueChange": "(value: string | string[], details?: ChangeDetails) => void",
     "open": "boolean",
     "defaultOpen": "boolean = false",
     "onOpenChange": "(open: boolean) => void",
@@ -5352,7 +5533,7 @@
     "range": "boolean",
     "value": "number | [number, number]",
     "defaultValue": "number | [number, number]",
-    "onValueChange": "((value: number) => void) | ((value: [number, number]) => void)",
+    "onValueChange": "((value: number, details?: ChangeDetails) => void) | ((value: [number, number], details?: ChangeDetails) => void)",
     "onValueCommit": "(value: number) => void",
     "min": "number = 0",
     "max": "number = 100",
@@ -5561,7 +5742,7 @@
     "value": "string",
     "disabled": "boolean",
     "reverse": "boolean = false",
-    "onCheckedChange": "(checked: boolean) => void"
+    "onCheckedChange": "(checked: boolean, details?: ChangeDetails) => void"
    }
   },
   "TabBar": {
@@ -5726,7 +5907,7 @@
    "props": {
     "value": "string",
     "defaultValue": "string",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "orientation": "\"horizontal\" | \"vertical\" = horizontal",
     "activation": "\"automatic\" | \"manual\" = automatic",
     "children": "ReactNode"
@@ -5773,7 +5954,7 @@
    "props": {
     "value": "string[]",
     "defaultValue": "readonly string[]",
-    "onValueChange": "(value: string[]) => void",
+    "onValueChange": "(value: string[], details?: ChangeDetails) => void",
     "labels": "TagInputLabels"
    }
   },
@@ -5809,7 +5990,7 @@
     "focusRing": "boolean = false",
     "characterCount": "boolean",
     "resize": "\"horizontal\" | \"vertical\" | \"both\" | \"none\" = vertical",
-    "onValueChange": "(value: string) => void",
+    "onValueChange": "(value: string, details?: ChangeDetails) => void",
     "validate": "(value: ReactNode) => ReactNode | null",
     "disabled": "boolean = false",
     "span": "number",
@@ -6890,6 +7071,52 @@
     "tone": "Tone = brand"
    }
   },
+  "MediaLibrary": {
+   "group": "media",
+   "importFrom": "@once-ui-system/core/media",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "adapter": "!MediaLibraryAdapter",
+    "accept": "MediaKind[]",
+    "selectionMode": "\"none\" | \"single\" | \"multiple\" = multiple",
+    "selectedIds": "string[]",
+    "defaultSelectedIds": "string[] = []",
+    "onSelectionChange": "(ids: string[], assets: MediaAsset[]) => void",
+    "onOpen": "(asset: MediaAsset) => void",
+    "defaultFolderId": "string | null = null",
+    "onFolderChange": "(folderId: string | null) => void",
+    "readOnly": "boolean = false",
+    "columns": "2 | 3 | 4 | 5 | 6 = 4",
+    "refreshKey": "string | number",
+    "labels": "Partial<MediaLibraryLabels>"
+   }
+  },
+  "MediaPicker": {
+   "group": "media",
+   "importFrom": "@once-ui-system/core/media",
+   "props": {
+    "open": "!boolean",
+    "onClose": "!() => void",
+    "onPick": "!(assets: MediaAsset[]) => void",
+    "adapter": "!MediaLibraryAdapter",
+    "multiple": "boolean = false",
+    "accept": "MediaKind[]",
+    "defaultFolderId": "string | null = null",
+    "readOnly": "boolean = false",
+    "columns": "2 | 3 | 4 | 5 | 6 = 4",
+    "height": "number | CSSUnit = 32rem",
+    "labels": "Partial<MediaPickerLabels>",
+    "libraryLabels": "Partial<MediaLibraryLabels>",
+    "stack": "boolean"
+   }
+  },
   "MediaUpload": {
    "group": "media",
    "importFrom": "@once-ui-system/core/media",
@@ -7357,6 +7584,7 @@
    "group": "contexts",
    "props": {
     "icons": "Partial<IconLibrary> | Record<string, IconComponent>",
+    "solidIcons": "Partial<Record<IconName, IconComponent>> | Record<string, IconComponent>",
     "children": "!React.ReactNode"
    }
   },
@@ -9170,6 +9398,27 @@
    "signature": "(values: readonly number[], box: Rect) => Rect[]",
    "doc": "Squarified treemap (Bruls, Huizing, van Wijk): rows of tiles kept close to square."
   },
+  "createMemoryMediaAdapter": {
+   "group": "media",
+   "importFrom": "@once-ui-system/core/media",
+   "kind": "function",
+   "signature": "(options?: MemoryMediaAdapterOptions) => MediaLibraryAdapter",
+   "doc": "An adapter that keeps everything in memory, for prototypes, docs and tests."
+  },
+  "formatMediaSize": {
+   "group": "media",
+   "importFrom": "@once-ui-system/core/media",
+   "kind": "function",
+   "signature": "(bytes: number) => string",
+   "doc": "Bytes as a short size: 820 B, 14 kB, 3.2 MB."
+  },
+  "mediaKindOfFile": {
+   "group": "media",
+   "importFrom": "@once-ui-system/core/media",
+   "kind": "function",
+   "signature": "(file: Pick<File, \"type\" | \"name\">) => MediaKind",
+   "doc": "The kind of a browser `File`, from its MIME type and then its name."
+  },
   "clusterPoints": {
    "group": "map",
    "importFrom": "@once-ui-system/core/map",
@@ -9584,7 +9833,7 @@
   "useIcons": {
    "group": "contexts",
    "kind": "hook",
-   "signature": "() => { icons: IconLibrary; }"
+   "signature": "() => { icons: IconLibrary; solidIcons: Partial<Record<IconName, IconComponent>>; }"
   },
   "DEFAULT_BREAKPOINTS": {
    "group": "contexts",

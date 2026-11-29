@@ -12,7 +12,7 @@
   "options": "!ComboboxOption[]",
   "value": "string",
   "defaultValue": "string = \"\"",
-  "onValueChange": "(value: string) => void",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
   "onOptionSelect": "(option: ComboboxOption) => void",
   "open": "boolean",
   "defaultOpen": "boolean = false",
@@ -55,6 +55,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "ComboboxLabels": {
    "loading": "string"
   },

@@ -12,7 +12,7 @@
  "props": {
   "value": "string",
   "defaultValue": "string",
-  "onValueChange": "(value: string) => void",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
   "orientation": "\"horizontal\" | \"vertical\" = horizontal",
   "activation": "\"automatic\" | \"manual\" = automatic",
   "children": "ReactNode"
@@ -143,5 +143,19 @@
    "themeSurface": "SurfaceStyle",
    "radius": "RadiusSize | `${RadiusSize}-${RadiusNest}`"
   }
+ },
+ "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ]
  }
 }

@@ -12,7 +12,7 @@
   "options": "!SelectOptionType[]",
   "value": "string | string[]",
   "defaultValue": "string | string[]",
-  "onValueChange": "(value: string | string[]) => void",
+  "onValueChange": "(value: string | string[], details?: ChangeDetails) => void",
   "open": "boolean",
   "defaultOpen": "boolean = false",
   "onOpenChange": "(open: boolean) => void",
@@ -58,6 +58,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "OptionProps": "Option props",
   "Placement": [
    "top",

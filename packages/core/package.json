@@ -136,6 +136,10 @@
       "types": "./dist/components/ColorInput.d.ts",
       "default": "./dist/components/ColorInput.js"
     },
+    "./components/ColorPicker": {
+      "types": "./dist/components/ColorPicker.d.ts",
+      "default": "./dist/components/ColorPicker.js"
+    },
     "./components/Column": {
       "types": "./dist/components/Column.d.ts",
       "default": "./dist/components/Column.js"
@@ -540,6 +544,10 @@
       "types": "./dist/modules/map/index.d.ts",
       "default": "./dist/modules/map/index.js"
     },
+    "./agent": {
+      "types": "./dist/modules/agent/index.d.ts",
+      "default": "./dist/modules/agent/index.js"
+    },
     "./scene": {
       "types": "./dist/modules/scene/index.d.ts",
       "default": "./dist/modules/scene/index.js"
@@ -551,6 +559,10 @@
     "./richtext": {
       "types": "./dist/modules/richtext/index.d.ts",
       "default": "./dist/modules/richtext/index.js"
+    },
+    "./icons/solid": {
+      "types": "./dist/icons/solid.d.ts",
+      "default": "./dist/icons/solid.js"
     },
     "./package.json": "./package.json"
   },
