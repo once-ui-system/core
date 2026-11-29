@@ -251,7 +251,7 @@ Extends Scroller.
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - buttons: ButtonOption[]
 - value, defaultValue, className?: string
-- onValueChange?: (value: string, event?: React.MouseEvent<HTMLButtonElement>) => void
+- onValueChange?: ( value: string, event: React.MouseEvent<HTMLButtonElement> | undefined, details?: ChangeDetails, ) => void
 - disabled, compact?: boolean = false
 - fillWidth, sliding, scroll?: boolean = true
 - semantics?: "tabs" | "radio" = tabs
@@ -430,7 +430,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - cursor?: undefined | "interactive"
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - reveal, fillWidth?: boolean = true
 - span?: number
@@ -447,7 +447,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - resize?: "horizontal" | "vertical" | "both" | "none" = vertical
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - span?: number
 - fillWidth?: boolean = true
@@ -614,6 +614,8 @@ type BuiltInIconName = keyof typeof iconData
 type ButtonOption = LeafProps & { value: string; description?: ReactNode; label?: ReactNode; children?: ReactNode; horizontal?: "start" | "center" | "end" | "between"; radius?: RadiusSize; href?: string; disabled?: boolean; size?: TShirtSizes; corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"; variant?: "ghost" | "outline" | "subtle"; tone?: Tone; weight?: "default" | "strong"; rounded?: boolean; prefixIcon?: IconName; suffixIcon?: IconName; truncate?: boolean }
 // type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
+type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
+type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
 type ChartAnnotation = { x: string | number | Date; label: string; tone?: ChartMarkTone }
 type ChartMarkTone = "neutral" | "info" | "danger" | "warning" | "success"
 type ChartThreshold = { value?: number; from?: number; to?: number; label: string; tone?: ChartMarkTone; direction?: "above" | "below" | "none" }
@@ -905,6 +907,7 @@ export function DashboardExample() {
             </Heading>
           </Column>
           <SegmentedControl
+            aria-label="Date range"
             value={range}
             onValueChange={setRange}
             buttons={[

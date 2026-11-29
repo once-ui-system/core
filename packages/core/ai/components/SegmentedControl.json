@@ -16,7 +16,7 @@
   "buttons": "!ButtonOption[]",
   "value": "string",
   "defaultValue": "string",
-  "onValueChange": "(value: string, event?: React.MouseEvent<HTMLButtonElement>) => void",
+  "onValueChange": "( value: string, event: React.MouseEvent<HTMLButtonElement> | undefined, details?: ChangeDetails, ) => void",
   "disabled": "boolean = false",
   "fillWidth": "boolean = true",
   "compact": "boolean = false",
@@ -212,6 +212,18 @@
    "`max(${string})`",
    "`clamp(${string})`",
    "`var(${string})`"
+  ],
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
   ],
   "FlexValue": [
    "0",

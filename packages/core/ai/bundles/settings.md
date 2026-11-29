@@ -188,7 +188,7 @@ Mixins: LeafProps.
 ### Tabs
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - value, defaultValue?: string
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - orientation?: "horizontal" | "vertical" = horizontal
 - activation?: "automatic" | "manual" = automatic
 - children?: ReactNode
@@ -247,7 +247,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - cursor?: undefined | "interactive"
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - reveal, fillWidth?: boolean = true
 - span?: number
@@ -257,7 +257,7 @@ Extends Input, Dropdown.
 Mixins: LeafProps.
 - options: SelectOptionType[]
 - value, defaultValue?: string | string[]
-- onValueChange?: (value: string | string[]) => void
+- onValueChange?: (value: string | string[], details?: ChangeDetails) => void
 - open?: boolean
 - defaultOpen, alignSelected, searchable, multiple?: boolean = false
 - onOpenChange?: (open: boolean) => void
@@ -309,13 +309,13 @@ Mixins: LeafProps.
 - id, name, value?: string
 - iconButtonProps?: IconButtonProps
 - defaultChecked, loading, reverse?: boolean = false
-- onCheckedChange?: (checked: boolean) => void
+- onCheckedChange?: (checked: boolean, details?: ChangeDetails) => void
 
 ### Slider
 Mixins: LeafProps.
 - range?: boolean
 - value, defaultValue?: number | [number, number]
-- onValueChange?: ((value: number) => void) | ((value: [number, number]) => void)
+- onValueChange?: ((value: number, details?: ChangeDetails) => void) | ((value: [number, number], details?: ChangeDetails) => void)
 - onValueCommit?: (value: number) => void
 - min?: number = 0
 - max?: number = 100
@@ -332,7 +332,7 @@ Mixins: LeafProps.
 Extends Input.
 Mixins: LeafProps.
 - value, defaultValue, min, max, padStart?: number
-- onValueChange?: (value: number) => void
+- onValueChange?: (value: number, details?: ChangeDetails) => void
 - step?: number = 1
 
 ### Checkbox
@@ -344,7 +344,7 @@ Mixins: LeafProps.
 - id?: string
 - iconButtonProps?: IconButtonProps
 - defaultChecked, indeterminate?: boolean = false
-- onCheckedChange?: (checked: boolean) => void
+- onCheckedChange?: (checked: boolean, details?: ChangeDetails) => void
 - hoverable?: boolean = true
 
 ### MediaUpload (from `@once-ui-system/core/media`)
@@ -465,7 +465,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - resize?: "horizontal" | "vertical" | "both" | "none" = vertical
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - span?: number
 - fillWidth?: boolean = true
@@ -620,6 +620,8 @@ type BreakpointKey = "s" | "xl" | "l" | "m" | "xs"
 type BuiltInIconName = keyof typeof iconData
 // type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
+type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
+type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
 type ColorAlpha = `neutral/${number}` | `brand/${number}` | `accent/${number}` | `info/${number}` | `danger/${number}` | `warning/${number}` | `success/${number}` | `neutral-strong/${number}` | `neutral-medium/${number}` | `neutral-weak/${number}` | `brand-strong/${number}` | `brand-medium/${number}` | `brand-weak/${number}` | `accent-strong/${number}` | `accent-medium/${number}` | `accent-weak/${number}` | `info-strong/${number}` | `info-medium/${number}` | `info-weak/${number}` | `danger-strong/${number}` | `danger-medium/${number}` | `danger-weak/${number}` | `warning-strong/${number}` | `warning-medium/${number}` | `warning-weak/${number}` | `success-strong/${number}` | `success-medium/${number}` | `success-weak/${number}` | `neutral-alpha-strong/${number}` | `neutral-alpha-medium/${number}` | `neutral-alpha-weak/${number}` | `brand-alpha-strong/${number}` | `brand-alpha-medium/${number}` | `brand-alpha-weak/${number}` | `accent-alpha-strong/${number}` | `accent-alpha-medium/${number}` | `accent-alpha-weak/${number}` | `info-alpha-strong/${number}` | `info-alpha-medium/${number}` | `info-alpha-weak/${number}` | `danger-alpha-strong/${number}` | `danger-alpha-medium/${number}` | `danger-alpha-weak/${number}` | `warning-alpha-strong/${number}` | `warning-alpha-medium/${number}` | `warning-alpha-weak/${number}` | `success-alpha-strong/${number}` | `success-alpha-medium/${number}` | `success-alpha-weak/${number}`
 // type ColorScheme is one of these strings: neutral brand accent info danger warning success
 type ColorWeight = "strong" | "medium" | "weak"
@@ -703,6 +705,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - border="danger-alpha-medium" on danger actions only
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
+- Every control has a name: label, or aria-label repeating the Setting row's label (npx once-ui-validate-ai-code reports a11y.name). Then createAgent() from @once-ui-system/core/agent lists each setting by name and one act call can change them all. data-agent-confirm on destructive buttons, data-agent-secret on API keys and tokens
 
 ## Gold example (`examples/settings.tsx`)
 
@@ -726,6 +729,12 @@ type UserSelect = "text" | "auto" | "none" | "all"
  * the right — and stacks into a panel on its own, so a list of them needs no
  * surface around it. With `control` and `open` it is a group that keeps its sub-settings inside its box,
  * which is what keeps the relationship readable in a long panel.
+ *
+ * Every control has a name (its label, or aria-label where the Setting row
+ * shows the words), so a screen reader announces it and an agent operating
+ * the page (`@once-ui-system/core/agent`) can change every setting in one
+ * call. The destructive button carries `data-agent-confirm`, so an agent
+ * asks a person first.
  */
 import {
   Avatar,
@@ -851,6 +860,7 @@ export function SettingsExample() {
               <Setting label="Send at" description="Hour of the day, in your timezone">
                 <NumberInput
                   id="digest-hour"
+                  aria-label="Send at"
                   min={0}
                   max={23}
                   value={digestHour}
@@ -875,7 +885,11 @@ export function SettingsExample() {
                 Permanently delete your workspace and all associated data.
               </Text>
               <Row>
-                <Button tone="danger" size="s">
+                <Button
+                  tone="danger"
+                  size="s"
+                  data-agent-confirm="Deletes the workspace and all its data"
+                >
                   Delete workspace
                 </Button>
               </Row>

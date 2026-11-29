@@ -17,7 +17,7 @@
   "checked": "boolean",
   "defaultChecked": "boolean = false",
   "indeterminate": "boolean = false",
-  "onCheckedChange": "(checked: boolean) => void",
+  "onCheckedChange": "(checked: boolean, details?: ChangeDetails) => void",
   "hoverable": "boolean = true"
  },
  "tags": [
@@ -54,6 +54,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "IconButtonProps": "IconButton props",
   "TShirtSizes": [
    "s",

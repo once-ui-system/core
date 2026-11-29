@@ -445,7 +445,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - cursor?: undefined | "interactive"
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - reveal, fillWidth?: boolean = true
 - span?: number
@@ -462,7 +462,7 @@ Mixins: LeafProps.
 - variant?: "default" | "ghost" = default
 - characterCount?: boolean
 - resize?: "horizontal" | "vertical" | "both" | "none" = vertical
-- onValueChange?: (value: string) => void
+- onValueChange?: (value: string, details?: ChangeDetails) => void
 - validate?: (value: ReactNode) => ReactNode | null
 - span?: number
 - fillWidth?: boolean = true
@@ -592,6 +592,8 @@ type BreakpointKey = "s" | "xl" | "l" | "m" | "xs"
 type BuiltInIconName = keyof typeof iconData
 // type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
+type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
+type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
 type ChatComposerMessage = { text: string; files: File[] }
 type ChatMessageStatus = "sending" | "sent" | "delivered" | "read" | "failed"
 type ChatTime = "undefined" | "null" | "string" | "number" | "bigint" | "false" | "true" | ReactElement<unknown, string | JSXElementConstructor<any>> | "Iterable<ReactNode>" | "ReactPortal" | "Promise<AwaitedReactNode>" | "Date"

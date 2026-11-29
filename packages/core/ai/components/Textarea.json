@@ -20,7 +20,7 @@
   "focusRing": "boolean = false",
   "characterCount": "boolean",
   "resize": "\"horizontal\" | \"vertical\" | \"both\" | \"none\" = vertical",
-  "onValueChange": "(value: string) => void",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
   "validate": "(value: ReactNode) => ReactNode | null",
   "disabled": "boolean = false",
   "span": "number",
@@ -60,6 +60,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "FieldSize": [
    "s",
    "xl",

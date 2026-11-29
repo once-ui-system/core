@@ -17,7 +17,7 @@
   "className": "string",
   "value": "Date | DateRange",
   "size": "CondensedTShirtSizes",
-  "onValueChange": "((date: Date) => void) | ((range: DateRange) => void)",
+  "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
   "minDate": "Date",
   "maxDate": "Date",
   "previousMonth": "boolean",
@@ -159,6 +159,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "CondensedTShirtSizes": [
    "s",
    "l",

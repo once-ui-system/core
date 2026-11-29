@@ -10,7 +10,7 @@
  "props": {
   "value": "string",
   "defaultValue": "string",
-  "onValueChange": "(value: string) => void",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
   "supportAlpha": "boolean = false",
   "labels": "ColorInputLabels",
   "picker": "\"once\" | \"native\" = once",
@@ -51,6 +51,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "ColorInputLabels": {
    "remove": "string",
    "adjustOpacity": "string",

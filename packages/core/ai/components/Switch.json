@@ -20,7 +20,7 @@
   "value": "string",
   "disabled": "boolean",
   "reverse": "boolean = false",
-  "onCheckedChange": "(checked: boolean) => void"
+  "onCheckedChange": "(checked: boolean, details?: ChangeDetails) => void"
  },
  "tags": [
   "form",
@@ -56,6 +56,18 @@
   }
  },
  "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
   "IconButtonProps": "IconButton props",
   "TShirtSizes": [
    "s",
