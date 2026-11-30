@@ -7205,6 +7205,7 @@
     "defaultSelectedIds": "string[] = []",
     "onSelectionChange": "(ids: string[], assets: MediaAsset[]) => void",
     "onOpen": "(asset: MediaAsset) => void",
+    "openOnClick": "boolean = false",
     "defaultFolderId": "string | null = null",
     "onFolderChange": "(folderId: string | null) => void",
     "readOnly": "boolean = false",
