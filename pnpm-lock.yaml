@@ -232,6 +232,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.5.6
         version: 2.5.6
+      '@once-ui-system/blocks':
+        specifier: workspace:*
+        version: link:../blocks
       '@types/node':
         specifier: 26.1.2
         version: 26.1.2

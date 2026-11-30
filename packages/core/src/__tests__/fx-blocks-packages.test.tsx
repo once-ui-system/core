@@ -57,6 +57,7 @@ const PAGE_SECTIONS = [
   "FeaturesSection",
   "GallerySection",
   "HeroSection",
+  "LandingPage",
   "LogosSection",
   "PricingSection",
   "Sections",

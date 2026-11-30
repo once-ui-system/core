@@ -76,5 +76,38 @@ import { Sections, sectionSchemas } from "@once-ui-system/blocks";
 JSON: draw an editor panel from it, or give it to a model to fill a page. Put
 a site's colours and fonts around the sections with core's `StyleScope`.
 
+## Landing kit
+
+So two products don't get the same landing page, an agent plans the page
+before it writes copy or code. It writes a `landing.plan.json`: the product's
+world (where its work happens), one **structure** (a whole-page shape with its
+own order, rhythm and frame), and each section with a layout that structure
+allows. `checkLandingPlan` refuses the plans that make pages alike (the
+starter plan, Stack's own order, one look repeated down the page) and a
+structure the product can't fill; `LandingPage` draws the plan.
+
+| Structure | Shape | From |
+| --- | --- | --- |
+| `scene` | One large framed stage with the product at work, then a few short sections | Aveiro 2.0 |
+| `editorial` | A masthead, a very large headline, sections opened by a heavy rule and a label | The brand-world bench winner |
+| `document` | Numbered clauses under hairlines, a signature block at the end | Sigilio |
+
+```tsx
+import { LandingPage } from "@once-ui-system/blocks";
+import plan from "./landing.plan.json";
+
+<LandingPage
+  plan={plan}
+  renderArtwork={(name) => name === "proof-sheet" && <ProofSheet />} // the hero's own artwork
+  renderCustom={(section) => section.name === "trail-log" && <TrailLog />}
+/>;
+```
+
+The data half (`landingStructures`, `checkLandingPlan`, `landingGuide`, the
+worked plans in `landingExamplePlans`) has no React and is also at
+`@once-ui-system/blocks/landing`, which the CLI reads:
+`once-ui landing structures`, `once-ui landing example <structure>`,
+`once-ui landing check`.
+
 Documentation: [docs.once-ui.com](https://docs.once-ui.com). Migrating from 2.x:
 [MIGRATING.md](https://github.com/once-ui-system/core/blob/main/MIGRATING.md).

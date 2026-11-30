@@ -394,6 +394,11 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "LandingPage": {
+    "purpose": "Landing page drawn from a landing.plan.json",
+    "tags": ["marketing"],
+    "pairsWith": ["Sections"]
+  },
   "HoloFx": {
     "purpose": "Holographic sheen and texture over an image or card, following the pointer",
     "tags": ["effect", "marketing"],

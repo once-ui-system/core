@@ -30,6 +30,7 @@ const fixtures: Record<string, Record<string, unknown>> = {
   OrganizationSettings: { adapter: Blocks.createDemoOrganizationAdapter({ latency: 0 }) },
   SettingsLayout: { sections: [{ value: "a", label: "A", content: "Section A" }] },
   SettingsLabelsProvider: { children: "Labelled" },
+  LandingPage: { plan: Blocks.editorialExamplePlan },
 };
 
 const isComponent = (value: unknown) => {
