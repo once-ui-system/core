@@ -203,6 +203,7 @@
   "academicCap",
   "accessibility",
   "adjustments",
+  "archive",
   "arrowDown",
   "arrowLeft",
   "arrowRight",
@@ -210,6 +211,7 @@
   "arrowUpRight",
   "arrowsRightLeft",
   "aspectRatio",
+  "at",
   "backward",
   "ball",
   "ban",
@@ -339,6 +341,7 @@
   "presentation",
   "puzzle",
   "radialGauge",
+  "redo",
   "refresh",
   "report",
   "return",
@@ -386,6 +389,7 @@
   "truck",
   "tshirt",
   "tv",
+  "undo",
   "upload",
   "video",
   "volume",
@@ -397,7 +401,9 @@
   "window",
   "wordmark",
   "world",
-  "wrench"
+  "wrench",
+  "zoomIn",
+  "zoomOut"
  ],
  "types": {
   "AccordionItem": {
@@ -2560,14 +2566,14 @@
    "code",
    "link",
    "heading",
+   "redo",
+   "undo",
    "bold",
    "italic",
    "underline",
    "strike",
    "bulletList",
-   "orderedList",
-   "undo",
-   "redo"
+   "orderedList"
   ],
   "ScalingSize": [
    "100",
