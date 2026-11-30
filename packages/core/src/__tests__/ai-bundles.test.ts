@@ -61,9 +61,10 @@ describe("ai harness without spec.json", () => {
   // venue feature icons (20 names) bring it to 32,683. Undo, redo, archive, at,
   // zoomIn and zoomOut (6 names) bring it to 32,731; the cap moves to 32,800.
   // PageTabs, TabBarMore, StatTiles and BreakdownList (3.2's app gaps) move
-  // it to 33,189; the cap moves to 33,300.
+  // it to 33,189; the cap moves to 33,300. LandingPage (blocks' landing kit)
+  // brings it to 33,303; the cap moves to 33,400.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(33_300);
+    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(33_400);
   });
 });
 
