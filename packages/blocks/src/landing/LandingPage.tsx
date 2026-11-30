@@ -6,12 +6,12 @@ import { type SectionType, sectionSchemas } from "../sections/schema.js";
 import type { SectionBaseProps } from "../sections/shared.js";
 import styles from "./LandingPage.module.scss";
 import {
-  CUSTOM_SECTION,
-  LANDING_STRUCTURE_IDS,
+  customSectionType,
   type LandingPlan,
   type LandingSectionPlan,
   type LandingStructureId,
   type LandingStyle,
+  landingStructureIds,
 } from "./plan.js";
 import { type LandingStructure, landingStructures } from "./structures.js";
 
@@ -68,7 +68,8 @@ function SectionBody({
   structure: LandingStructure;
   props: LandingPageProps;
 }) {
-  if (section.type === CUSTOM_SECTION) return <>{props.renderCustom?.(section, index) ?? null}</>;
+  if (section.type === customSectionType)
+    return <>{props.renderCustom?.(section, index) ?? null}</>;
   const Section = sectionComponents[section.type as SectionType];
   if (!Section) return null;
   const layout = str(section.layout) || structure.layouts[section.type]?.[0];
@@ -249,7 +250,7 @@ function ClauseFrame({
  */
 export function LandingPage(props: LandingPageProps) {
   const { plan } = props;
-  const id: LandingStructureId = (LANDING_STRUCTURE_IDS as readonly string[]).includes(
+  const id: LandingStructureId = (landingStructureIds as readonly string[]).includes(
     str(plan?.structure),
   )
     ? (plan.structure as LandingStructureId)

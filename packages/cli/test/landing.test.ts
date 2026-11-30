@@ -25,7 +25,7 @@ function projectWithKit(): string {
   );
   writeFileSync(
     join(pkg, "dist/landing/index.js"),
-    'export const LANDING_STRUCTURE_IDS = ["from-the-app"];',
+    'export const landingStructureIds = ["from-the-app"];',
   );
   return dir;
 }
@@ -37,11 +37,11 @@ describe("once-ui landing", () => {
 
   it("loads the kit from the app's own @once-ui-system/blocks", async () => {
     const loaded = await loadLandingKit(projectWithKit());
-    expect(loaded.LANDING_STRUCTURE_IDS).toEqual(["from-the-app"]);
+    expect(loaded.landingStructureIds).toEqual(["from-the-app"]);
   });
 
   it("ships the three structures", () => {
-    expect(kit.LANDING_STRUCTURE_IDS).toEqual(["scene", "editorial", "document"]);
+    expect(kit.landingStructureIds).toEqual(["scene", "editorial", "document"]);
   });
 
   it("lists the structures, or one", async () => {

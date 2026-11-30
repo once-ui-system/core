@@ -1,13 +1,13 @@
 import { rows } from "../sections/props.js";
 import { type SectionType, sectionSchemas } from "../sections/schema.js";
 import {
-  CUSTOM_SECTION,
-  LANDING_PLAN_VERSION,
-  LANDING_STRUCTURE_IDS,
+  customSectionType,
   type LandingPlan,
   type LandingSectionPlan,
   type LandingSectionType,
   type LandingStructureId,
+  landingPlanVersion,
+  landingStructureIds,
 } from "./plan.js";
 import { type LandingSlot, type LandingStructure, landingStructures } from "./structures.js";
 
@@ -70,7 +70,7 @@ const STACK_DEFAULT = ["hero", "logos", "features", "pricing", "faq"];
  * pricing count as the same look when the check looks for repetition.
  */
 function look(type: string, layout: string): string {
-  if (type === CUSTOM_SECTION) return `custom`;
+  if (type === customSectionType) return `custom`;
   if (layout === "cards" || layout === "grid" || layout === "masonry" || layout === "mosaic")
     return "grid of tiles";
   if (layout === "split" || layout === "halves") return "two columns";
@@ -156,11 +156,11 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
   }
   const plan = input as Partial<LandingPlan> & Record<string, unknown>;
 
-  if (plan.version !== LANDING_PLAN_VERSION)
+  if (plan.version !== landingPlanVersion)
     error(
       "version",
       "version",
-      `Set "version": ${LANDING_PLAN_VERSION}. This check reads version ${LANDING_PLAN_VERSION} plans only.`,
+      `Set "version": ${landingPlanVersion}. This check reads version ${landingPlanVersion} plans only.`,
     );
 
   if (plan.starter === true)
@@ -184,14 +184,14 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
 
   // The structure.
   const structureId = str(plan.structure);
-  const structure = (LANDING_STRUCTURE_IDS as readonly string[]).includes(structureId)
+  const structure = (landingStructureIds as readonly string[]).includes(structureId)
     ? landingStructures[structureId as LandingStructureId]
     : null;
   if (!structure)
     error(
       "structure-unknown",
       "structure",
-      `Pick a structure: ${LANDING_STRUCTURE_IDS.map((id) => `"${id}" (${landingStructures[id].suits.split(":")[0]})`).join(", ")}.`,
+      `Pick a structure: ${landingStructureIds.map((id) => `"${id}" (${landingStructures[id].suits.split(":")[0]})`).join(", ")}.`,
     );
 
   // The sections, each read on its own first.
@@ -207,7 +207,7 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
     const at = `sections[${index}]`;
     const type = str(section.type);
     types.push(type);
-    if (type === CUSTOM_SECTION) {
+    if (type === customSectionType) {
       if (!str(section.name))
         error(
           "custom-name-missing",
@@ -295,7 +295,7 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
 
   for (let index = 1; index < sections.length; index++) {
     const type = types[index];
-    if (type === CUSTOM_SECTION) continue;
+    if (type === customSectionType) continue;
     const layout = str(sections[index]?.layout);
     if (type === types[index - 1] && layout === str(sections[index - 1]?.layout))
       error(
@@ -320,7 +320,7 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
 
   const typeCounts = new Map<string, number>();
   for (const type of types)
-    if (type !== CUSTOM_SECTION) typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
+    if (type !== customSectionType) typeCounts.set(type, (typeCounts.get(type) ?? 0) + 1);
   for (const [type, count] of typeCounts)
     if (count > 2)
       warn(

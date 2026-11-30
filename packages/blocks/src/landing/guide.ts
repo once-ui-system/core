@@ -1,5 +1,5 @@
 import { type SectionType, sectionSchemas } from "../sections/schema.js";
-import { LANDING_STRUCTURE_IDS, type LandingStructureId } from "./plan.js";
+import { type LandingStructureId, landingStructureIds } from "./plan.js";
 import { landingStructures } from "./structures.js";
 
 /**
@@ -8,7 +8,7 @@ import { landingStructures } from "./structures.js";
  * `once-ui landing structures` prints it.
  */
 export function landingGuide(only?: LandingStructureId): string {
-  const ids = only ? [only] : LANDING_STRUCTURE_IDS;
+  const ids = only ? [only] : landingStructureIds;
   const out: string[] = [
     "# Landing structures",
     "",

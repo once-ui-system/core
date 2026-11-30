@@ -19,7 +19,7 @@ interface LandingIssue {
 
 /** What the CLI uses of `@once-ui-system/blocks/landing`. */
 export interface LandingKit {
-  LANDING_STRUCTURE_IDS: readonly string[];
+  landingStructureIds: readonly string[];
   checkLandingPlan(input: unknown): {
     ok: boolean;
     errors: LandingIssue[];
@@ -69,12 +69,12 @@ export async function landing(
     return 0;
   }
   const kit = options.kit ?? (await loadLandingKit(dir));
-  const known = (id: string | undefined) => !!id && kit.LANDING_STRUCTURE_IDS.includes(id);
+  const known = (id: string | undefined) => !!id && kit.landingStructureIds.includes(id);
 
   if (sub === "structures") {
     if (arg && !known(arg))
       throw new CliError(
-        `No structure "${arg}". Pick one of ${kit.LANDING_STRUCTURE_IDS.join(", ")}.`,
+        `No structure "${arg}". Pick one of ${kit.landingStructureIds.join(", ")}.`,
       );
     console.log(kit.landingGuide(arg));
     return 0;
@@ -83,7 +83,7 @@ export async function landing(
   if (sub === "example") {
     if (!known(arg))
       throw new CliError(
-        `Name a structure: once-ui landing example <${kit.LANDING_STRUCTURE_IDS.join("|")}>`,
+        `Name a structure: once-ui landing example <${kit.landingStructureIds.join("|")}>`,
       );
     const json = `${JSON.stringify(kit.landingExamplePlans[arg as string], null, 2)}\n`;
     if (!options.write) {

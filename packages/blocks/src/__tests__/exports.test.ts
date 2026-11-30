@@ -74,9 +74,9 @@ const SETTINGS = [
 
 /** The landing kit (`landing/`): plan format, structures, check, worked plans and the renderer. */
 const LANDING_KIT = [
-  "CUSTOM_SECTION",
-  "LANDING_PLAN_VERSION",
-  "LANDING_STRUCTURE_IDS",
+  "customSectionType",
+  "landingPlanVersion",
+  "landingStructureIds",
   "LandingPage",
   "checkLandingPlan",
   "documentExamplePlan",

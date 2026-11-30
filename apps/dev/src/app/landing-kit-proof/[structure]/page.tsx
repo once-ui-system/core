@@ -1,4 +1,4 @@
-import { LANDING_STRUCTURE_IDS, LandingPage, landingExamplePlans } from "@once-ui-system/blocks";
+import { landingStructureIds, LandingPage, landingExamplePlans } from "@once-ui-system/blocks";
 import { notFound } from "next/navigation";
 import { artwork } from "./artwork";
 
@@ -7,7 +7,7 @@ import { artwork } from "./artwork";
 // /editorial and /document.
 
 export function generateStaticParams() {
-  return LANDING_STRUCTURE_IDS.map((structure) => ({ structure }));
+  return landingStructureIds.map((structure) => ({ structure }));
 }
 
 export default async function LandingKitProof({

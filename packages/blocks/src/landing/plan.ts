@@ -8,11 +8,11 @@ import type { SectionType } from "../sections/schema.js";
 // model all read the same file.
 
 /** The plan format's version; a newer major is refused rather than misread. */
-export const LANDING_PLAN_VERSION = 1;
+export const landingPlanVersion = 1;
 
 /** The page structures this version ships, in the order an agent reads them. */
-export const LANDING_STRUCTURE_IDS = ["scene", "editorial", "document"] as const;
-export type LandingStructureId = (typeof LANDING_STRUCTURE_IDS)[number];
+export const landingStructureIds = ["scene", "editorial", "document"] as const;
+export type LandingStructureId = (typeof landingStructureIds)[number];
 
 /** Where the product's work happens: the brand-world step, in three lines. */
 export interface LandingWorld {
@@ -42,9 +42,9 @@ export interface LandingStyle {
 }
 
 /** A section the app draws itself: a product's own block, keyed by name. */
-export const CUSTOM_SECTION = "custom";
+export const customSectionType = "custom";
 
-export type LandingSectionType = SectionType | typeof CUSTOM_SECTION;
+export type LandingSectionType = SectionType | typeof customSectionType;
 
 export interface LandingSectionPlan {
   /** Stays when sections are reordered; becomes the section's anchor. */

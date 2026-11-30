@@ -7,11 +7,11 @@ import {
   documentExamplePlan,
   editorialExamplePlan,
   formatLandingCheck,
-  LANDING_STRUCTURE_IDS,
   LandingPage,
   type LandingPlan,
   landingExamplePlans,
   landingGuide,
+  landingStructureIds,
   landingStructures,
   sceneExamplePlan,
   sectionSchemas,
@@ -28,7 +28,7 @@ const clone = (plan: LandingPlan): LandingPlan => JSON.parse(JSON.stringify(plan
 const codes = (input: unknown) => checkLandingPlan(input).errors.map((issue) => issue.code);
 
 describe("landing structures", () => {
-  it.each(LANDING_STRUCTURE_IDS)("%s only offers layouts its sections have", (id) => {
+  it.each(landingStructureIds)("%s only offers layouts its sections have", (id) => {
     for (const [type, layouts] of Object.entries(landingStructures[id].layouts)) {
       const schema = sectionSchemas[type as keyof typeof sectionSchemas];
       for (const layout of layouts ?? []) expect(schema.layouts).toContain(layout);
@@ -36,7 +36,7 @@ describe("landing structures", () => {
   });
 
   it("gives each structure its own hero, rhythm or frame", () => {
-    const shapes = LANDING_STRUCTURE_IDS.map((id) => {
+    const shapes = landingStructureIds.map((id) => {
       const s = landingStructures[id];
       return `${s.layouts.hero?.join("|")}/${s.gap.page}/${s.frame}`;
     });
@@ -45,7 +45,7 @@ describe("landing structures", () => {
 
   it("describes every structure in the guide", () => {
     const guide = landingGuide();
-    for (const id of LANDING_STRUCTURE_IDS) expect(guide).toContain(`"${id}"`);
+    for (const id of landingStructureIds) expect(guide).toContain(`"${id}"`);
     expect(landingGuide("document")).not.toContain(`"scene"`);
   });
 

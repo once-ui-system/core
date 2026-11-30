@@ -394,6 +394,11 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "LandingPage": {
+    "purpose": "Landing page drawn from a landing.plan.json: a structure's order, rhythm and frame around the page sections",
+    "tags": ["marketing"],
+    "pairsWith": ["HeroSection", "Sections"]
+  },
   "HoloFx": {
     "purpose": "Holographic sheen and texture over an image or card, following the pointer",
     "tags": ["effect", "marketing"],
