@@ -1,0 +1,121 @@
+---
+title: "MediaLibrary"
+summary: "A media library on any storage: folders, a searchable grid, upload, select, rename, move and delete, all through one adapter. MediaPicker is the choose-an-image dialog over it."
+updatedAt: "2026-11-30"
+docs: "once-ui/modules/mediaLibrary.mdx"
+github: "modules/media/MediaLibrary.tsx"
+navLabel: "MediaLibrary"
+navIcon: "image"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`MediaLibrary` is a full media library: a folder tree, a searchable tile grid with paging, drop to upload with progress, select one or several, rename, move (from the menu or by dragging onto a folder) and delete, with loading, empty and error states. It never fetches anything itself. Every read and write goes through an `adapter`, so the same library works on Vercel Blob, S3, R2, Supabase Storage or your own API. Import it from `@once-ui-system/core/media`.
+
+The example below runs on `createMemoryMediaAdapter()`, which keeps everything in memory, so uploads last until the page reloads.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<MediaLibraryExample />}
+  codes={[
+    {
+      language: "tsx",
+      label: "MediaLibrary",
+      code:
+`"use client";
+
+import { createMemoryMediaAdapter, MediaLibrary } from "@once-ui-system/core/media";
+import { useMemo } from "react";
+
+export function Library() {
+  const adapter = useMemo(
+    () =>
+      createMemoryMediaAdapter({
+        folders: [{ id: "brand", name: "Brand", parentId: null }],
+        assets: [
+          { id: "1", name: "still-01.jpg", src: "/images/movies/01.jpg", kind: "image", folderId: "brand" },
+        ],
+      }),
+    [],
+  );
+  return <MediaLibrary adapter={adapter} />;
+}`,
+    },
+  ]}
+/>
+
+## The adapter
+
+An adapter is an object of async functions. Only `list` is required. Each control shows only when the adapter has the method behind it, so a read-only bucket gets a browser with no upload button, and an adapter without folders gets no folder tree.
+
+| Method | What it does |
+| --- | --- |
+| `list(query)` | One page of assets for a folder and search, with a cursor for the next page. |
+| `upload(file, { folderId, onProgress })` | Stores a file and returns its asset. |
+| `remove(ids)` | Deletes assets. |
+| `move(ids, folderId)` | Moves assets to a folder (`null` is the top level). |
+| `rename(id, name)` | Renames an asset. |
+| `listFolders()`, `createFolder`, `renameFolder`, `removeFolder` | The folder tree. |
+
+Writes are optimistic: the grid changes at once and rolls back with a danger toast when the adapter throws. Each asset has an `id`, a `name`, a `src` to render, a `kind` (`image`, `video`, `audio` or `file`) and optionally the `url` an app stores when it is picked.
+
+## Selection
+
+`selectionMode` is `none`, `single` or `multiple`. Read the choice with `onSelectionChange(ids, assets)`, or control it with `selectedIds`. `accept` limits which kinds can be selected, and `onOpen` runs when an asset is opened.
+
+## MediaPicker
+
+`MediaPicker` is the "choose an image" dialog over the same library: it opens on `open`, and `onPick` gets the chosen assets.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<MediaPickerExample />}
+  codes={[
+    {
+      language: "tsx",
+      label: "MediaPicker",
+      code:
+`const [open, setOpen] = useState(false);
+
+<Button label="Choose an image" prefixIcon="image" onClick={() => setOpen(true)} />
+<MediaPicker
+  open={open}
+  onClose={() => setOpen(false)}
+  adapter={adapter}
+  accept={["image"]}
+  onPick={([asset]) => {
+    setCover(asset.url ?? asset.src);
+    setOpen(false);
+  }}
+/>`,
+    },
+  ]}
+/>
+
+Pass `multiple` to pick several. For a single upload field with no library behind it, use [`MediaUpload`](/modules/mediaUpload).
+
+## API reference
+
+<PropsTable
+  component="MediaLibrary"
+  describe={{
+    adapter: "Every read and write. Only list is required.",
+    selectionMode: "none, single or multiple.",
+    accept: "Kinds that can be selected: image, video, audio, file.",
+    readOnly: "Hides every write, whatever the adapter has.",
+    refreshKey: "Change it to list again, after a change made elsewhere.",
+    labels: "Every word the library shows, for another language.",
+  }}
+/>
+
+<PropsTable
+  component="MediaPicker"
+  describe={{
+    open: "Whether the dialog is open.",
+    onPick: "The chosen assets.",
+    multiple: "Pick several instead of one.",
+    stack: "Open over another dialog.",
+  }}
+/>

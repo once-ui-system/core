@@ -417,6 +417,19 @@ Override default styles with data attributes.
   ]}
 />
 
+## Inside your own control
+
+A Button with no `href` or `onClick` inside a control you drew yourself (a `role="button"` element with its own click handler) would be a second, empty button. Wrap it in `InsideControl` and it stays a plain element that decorates your control. A Button with `aria-hidden` stays decoration too.
+
+```tsx
+<Row role="button" tabIndex={0} onClick={openProject} padding="12" radius="l" border>
+  <Text>Launch film</Text>
+  <InsideControl>
+    <Button size="s" variant="secondary" label="Open" suffixIcon="chevronRight" />
+  </InsideControl>
+</Row>
+```
+
 ## API reference
 
 <PropsTable
