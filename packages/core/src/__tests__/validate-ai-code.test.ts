@@ -939,6 +939,21 @@ describe("api.renamed: 1.x prop names", () => {
   });
 });
 
+describe("states: Next request APIs", () => {
+  it("does not read await cookies() or await params as loading data", () => {
+    const layout = `export default async function L({ children, params }) {
+  const saved = parseSidebarCookie((await cookies()).get("x")?.value);
+  const { org } = await params;
+  return <AppShell saved={saved}>{children}</AppShell>;
+}`;
+    expect(rules(layout)).not.toContain("states.loading");
+    expect(rules(layout)).not.toContain("states.error");
+    expect(rules(`${layout}\nconst load = async () => await getItems();`)).toContain(
+      "states.loading",
+    );
+  });
+});
+
 describe("size.rem", () => {
   it("flags an icon box sized as if numbers were still rem, which 3.0 reads as px", () => {
     expect(rules(`<Row width={2} height={2} center><Icon name="check" /></Row>`)).toContain(

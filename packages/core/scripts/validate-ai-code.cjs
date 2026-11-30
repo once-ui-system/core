@@ -1867,9 +1867,14 @@ function stateIssues(source) {
   const found = [];
   if (!/return\s*\(?\s*</.test(source)) return found; // not a component file
   const has = (re) => re.test(source);
-  const asyncData = has(
-    /\bfetch\(|\bawait\s|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/,
-  );
+  // Next's request APIs (`await cookies()`, `await params`) read the request,
+  // not data: a layout restoring the sidebar from its cookie has no states.
+  const awaitsData =
+    /\bawait\s+(?!(?:cookies|headers|draftMode)\(\)|(?:props\.)?(?:params|searchParams)\b)/.test(
+      source,
+    );
+  const asyncData =
+    awaitsData || has(/\bfetch\(|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/);
   if (asyncData) {
     if (
       !has(

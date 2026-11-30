@@ -1,53 +1,59 @@
 "use client";
 
 import {
+  Avatar,
   Breadcrumbs,
   Button,
   Column,
-  Drawer,
+  Dropdown,
   Icon,
-  IconButton,
   Kbar,
   type KbarItem,
-  Logo,
+  Line,
   Nav,
-  NavGroup,
   NavItem,
   Option,
   Row,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarProvider,
+  SidebarTrigger,
   selectNavHref,
   Text,
   ThemeSwitcher,
-  User,
+  WorkspaceSwitcher,
 } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { app, nav, navLinks, user } from "../resources/app";
+import { Fragment, useState } from "react";
+import { app, nav, navLinks, user, workspaces } from "../resources/app";
 
 /**
- * The signed-in frame: top bar, sidebar and a raised content panel. Only the
- * panel scrolls; the bar and sidebar stay put. Below `s` the sidebar hides and
- * the menu button opens the same nav in a left drawer. Edit src/resources/app.ts
- * for the name, user and nav; edit this file only to change the frame itself.
+ * The signed-in frame on core's Sidebar: the workspace switcher and the fold
+ * button on top, flat nav sections split by lines, the account at the foot, an
+ * icon rail when folded (⌘B), a drawer below `s`. Only the content panel
+ * scrolls. Edit src/resources/app.ts for the name, user and nav; edit this file
+ * only to change the frame itself.
  */
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  saved,
+}: {
+  children: React.ReactNode;
+  saved?: { width?: number; collapsed?: boolean };
+}) {
   const pathname = usePathname() ?? "";
   const current = selectNavHref(
     pathname,
     navLinks.map((link) => link.href),
   );
-  // The drawer is open for the path it was opened on, so following a link in it
-  // closes it with the navigation.
-  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const [workspace, setWorkspace] = useState(workspaces[0].value);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const group = nav.find(
-    (entry) => "items" in entry && entry.items.some((l) => l.href === current),
-  );
   const page = navLinks.find((link) => link.href === current);
   const crumbs = [
     { label: app.name, href: navLinks[0].href },
-    ...(group ? [{ label: group.label }] : []),
     ...(page ? [{ label: page.label }] : []),
   ];
 
@@ -61,135 +67,109 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     icon: link.icon,
   }));
 
-  const avatar = { value: initials(user.name), src: user.avatar || undefined };
-  const account = (
-    <Column padding="4" gap="2" minWidth="12rem">
-      <Column paddingX="12" paddingY="8">
-        <Text textVariant="label-strong-s">{user.name}</Text>
-        <Text textVariant="body-default-xs" onBackground="neutral-weak">
-          {user.email}
-        </Text>
-      </Column>
-      <Option
-        value="sign-out"
-        label="Sign out"
-        prefix={<Icon name="logout" size="s" onBackground="neutral-weak" />}
-      />
-    </Column>
-  );
-
-  const sideNav = (
-    <Nav fill paddingX="8" density="compact" aria-label="Main">
-      {nav.map((entry) =>
-        "items" in entry ? (
-          <NavGroup
-            key={entry.label}
-            label={entry.label}
-            icon={entry.icon}
-            defaultOpen={entry.items.some((l) => l.href === current)}
-          >
-            {entry.items.map((link) => (
-              <NavItem
-                key={link.href}
-                href={link.href}
-                label={link.label}
-                selected={link.href === current}
-              />
-            ))}
-          </NavGroup>
-        ) : (
-          <NavItem
-            key={entry.href}
-            href={entry.href}
-            icon={entry.icon}
-            label={entry.label}
-            selected={entry.href === current}
-          />
-        ),
-      )}
-    </Nav>
-  );
-
   return (
-    <Column fill flex={1}>
-      <Row as="header" height="56" fillWidth vertical="center" paddingX="16" gap="12">
-        <Row hide s={{ hide: false }}>
-          <IconButton
-            icon="menu"
-            variant="tertiary"
-            tooltip="Menu"
-            aria-expanded={menuPath === pathname}
-            onClick={() => setMenuPath(pathname)}
-          />
-        </Row>
-        <Row minWidth="16rem" s={{ minWidth: 0 }}>
-          {/* A built-in mark until the product has a logo: then pass
-              its SVG as `icon` (and drop `monogram`). Never draw one by hand. */}
-          <Logo text={app.name} monogram size="s" href={navLinks[0].href} />
-        </Row>
-        <Row flex={1} s={{ hide: true }}>
-          <Breadcrumbs items={crumbs} />
-        </Row>
-        <Row s={{ flex: 1 }} />
-        <Button
-          size="s"
-          variant="secondary"
-          prefixIcon="search"
-          label="Search"
-          onClick={() => setSearchOpen(true)}
-        />
-        <ThemeSwitcher collapsed direction="column" />
-        {/* Name and email beside the avatar on desktop; the avatar alone on phones. */}
-        <Row s={{ hide: true }}>
-          <User
-            name={user.name}
-            subline={user.email}
-            placement="bottom-end"
-            avatarProps={avatar}
-            dropdown={account}
-          />
-        </Row>
-        <Row hide s={{ hide: false }}>
-          <User placement="bottom-end" avatarProps={avatar} dropdown={account} />
-        </Row>
-      </Row>
+    <SidebarProvider persist="app" defaultWidth={saved?.width} defaultCollapsed={saved?.collapsed}>
+      <Row fillWidth height="100dvh" padding="8" gap="8">
+        <Sidebar aria-label="Workspace" expandOnHover>
+          <SidebarHeader>
+            <Row fillWidth gap="4" vertical="center">
+              <Column flex={1} minWidth={0}>
+                <WorkspaceSwitcher
+                  items={workspaces}
+                  value={workspace}
+                  onValueChange={setWorkspace}
+                />
+              </Column>
+              <SidebarTrigger icon="sidebar" />
+            </Row>
+          </SidebarHeader>
+          <SidebarContent>
+            <Nav density="compact" tone="brand" aria-label="Main">
+              {nav.map((section, index) => (
+                <Fragment key={section.key}>
+                  {index > 0 && <Line marginY="4" background="neutral-alpha-weak" />}
+                  {section.items.map((link) => (
+                    <NavItem
+                      key={link.href}
+                      href={link.href}
+                      icon={link.icon}
+                      label={link.label}
+                      selected={link.href === current}
+                    />
+                  ))}
+                </Fragment>
+              ))}
+            </Nav>
+          </SidebarContent>
+          <SidebarFooter>
+            <Nav density="compact" aria-label="Account">
+              <Dropdown
+                placement="right-end"
+                trigger={
+                  <NavItem
+                    label={user.name}
+                    prefix={
+                      <Avatar
+                        size="xs"
+                        value={initials(user.name)}
+                        src={user.avatar || undefined}
+                      />
+                    }
+                  />
+                }
+              >
+                <Column padding="4" gap="2" minWidth="12rem">
+                  <Column paddingX="12" paddingY="8">
+                    <Text textVariant="label-strong-s">{user.name}</Text>
+                    <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                      {user.email}
+                    </Text>
+                  </Column>
+                  <Option
+                    value="sign-out"
+                    label="Sign out"
+                    prefix={<Icon name="logout" size="s" onBackground="neutral-weak" />}
+                  />
+                </Column>
+              </Dropdown>
+            </Nav>
+          </SidebarFooter>
+        </Sidebar>
 
-      <Row fill paddingX="8">
-        <Column s={{ hide: true }} maxWidth="16rem" fitHeight position="sticky" top="56">
-          {sideNav}
-        </Column>
-        <Row fill horizontal="center" topRadius="l" overflow="hidden">
-          <Row
-            as="main"
-            height="below-header"
-            overflowY="auto"
-            topRadius="l"
-            horizontal="center"
-            fillWidth
-            background="surface"
-            border
-          >
-            <Column maxWidth="xl" paddingX="24" paddingY="32" fitHeight>
-              {children}
-            </Column>
+        <Column
+          as="main"
+          flex={1}
+          minWidth={0}
+          overflowY="auto"
+          horizontal="center"
+          background="surface"
+          border
+          radius="l"
+        >
+          <Row fillWidth vertical="center" gap="8" paddingX="16" paddingY="8">
+            {/* Opens the sidebar's drawer on a phone; above `s` the sidebar is in view. */}
+            <Row hide s={{ hide: false }}>
+              <SidebarTrigger />
+            </Row>
+            <Row flex={1} minWidth={0}>
+              <Breadcrumbs items={crumbs} />
+            </Row>
+            <Button
+              size="s"
+              variant="secondary"
+              prefixIcon="search"
+              label="Search"
+              onClick={() => setSearchOpen(true)}
+            />
+            <ThemeSwitcher collapsed direction="column" />
           </Row>
-        </Row>
-      </Row>
-
-      <Drawer
-        open={menuPath === pathname}
-        onClose={() => setMenuPath(null)}
-        side="left"
-        size="s"
-        title="Menu"
-        flush
-      >
-        <Column paddingTop="64" paddingBottom="16">
-          {sideNav}
+          <Column maxWidth="xl" paddingX="24" paddingY="32" fitHeight>
+            {children}
+          </Column>
         </Column>
-      </Drawer>
+      </Row>
       <Kbar items={commands} open={searchOpen} onOpenChange={setSearchOpen} />
-    </Column>
+    </SidebarProvider>
   );
 }
 

@@ -15,21 +15,18 @@ export const user = {
   avatar: "", // an image URL, or "" for initials
 };
 
-export type NavLink = { href: string; label: string; icon?: IconName };
-export type NavEntry = NavLink | { label: string; icon: IconName; items: NavLink[] };
+// The workspaces the switcher on top of the sidebar lists. One is fine.
+export const workspaces = [{ value: "acme", label: "Acme", description: "Owner" }];
 
-// Top-level links take an icon; links inside a group take none (the group's rail
-// carries the hierarchy). Every href needs a page under src/app/(app)/.
-export const nav: NavEntry[] = [
-  { href: "/home", label: "Home", icon: "home" },
-  {
-    label: "Settings",
-    icon: "settings",
-    items: [{ href: "/settings/profile", label: "Profile" }],
-  },
+export type NavLink = { href: string; label: string; icon: IconName };
+export type NavSection = { key: string; items: NavLink[] };
+
+// Flat sections, split by a line in the sidebar. Every link takes an icon: the
+// folded sidebar is an icon rail. Every href needs a page under src/app/(app)/.
+export const nav: NavSection[] = [
+  { key: "main", items: [{ href: "/home", label: "Home", icon: "home" }] },
+  { key: "settings", items: [{ href: "/settings/profile", label: "Profile", icon: "person" }] },
 ];
 
-/** Every link in `nav`, groups flattened, in order. */
-export const navLinks: NavLink[] = nav.flatMap((entry) =>
-  "items" in entry ? entry.items : [entry],
-);
+/** Every link in `nav`, in order. */
+export const navLinks: NavLink[] = nav.flatMap((section) => section.items);
