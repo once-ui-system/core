@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.1.1",
- "generated": "2026-11-29",
+ "version": "3.2.0",
+ "generated": "2026-11-30",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -203,6 +203,7 @@
   "academicCap",
   "accessibility",
   "adjustments",
+  "archive",
   "arrowDown",
   "arrowLeft",
   "arrowRight",
@@ -210,6 +211,7 @@
   "arrowUpRight",
   "arrowsRightLeft",
   "aspectRatio",
+  "at",
   "backward",
   "ball",
   "ban",
@@ -339,6 +341,7 @@
   "presentation",
   "puzzle",
   "radialGauge",
+  "redo",
   "refresh",
   "report",
   "return",
@@ -386,6 +389,7 @@
   "truck",
   "tshirt",
   "tv",
+  "undo",
   "upload",
   "video",
   "volume",
@@ -397,7 +401,9 @@
   "window",
   "wordmark",
   "world",
-  "wrench"
+  "wrench",
+  "zoomIn",
+  "zoomOut"
  ],
  "types": {
   "AccordionItem": {
@@ -1511,7 +1517,7 @@
    "metadataBase": "!URL",
    "title": "!string",
    "description": "!string",
-   "openGraph": "!{ title: string; description: string; type: \"website\" | \"article\"; publishedTime?: string; url: string; images: { url: string; alt: string }[]; }",
+   "openGraph": "!{ title: string; description: string; type: \"website\" | \"article\"; publishedTime?: string; /** Left out by `Meta.layout`. */ url?: string; images: { url: string; alt: string }[]; }",
    "twitter": "!{ card: \"summary_large_image\"; title: string; description: string; images: string[]; }",
    "authors": "{ name: string; url?: string }[]",
    "robots": "string",
@@ -2109,6 +2115,7 @@
    "title": "ReactNode",
    "links": "!MenuLink[]"
   },
+  "MetaProps": "Meta props",
   "MotionCapability": {
    "prefersReducedMotion": "!boolean",
    "isLowEnd": "!boolean",
@@ -2363,6 +2370,14 @@
    "group": "string",
    "digit": "(position: number, length: number) => string"
   },
+  "PageTab": {
+   "href": "!string",
+   "label": "!ReactNode",
+   "value": "string",
+   "prefixIcon": "IconName",
+   "badge": "ReactNode",
+   "disabled": "boolean"
+  },
   "PaginationLabels": {
    "previous": "!string",
    "next": "!string",
@@ -2560,14 +2575,14 @@
    "code",
    "link",
    "heading",
+   "redo",
+   "undo",
    "bold",
    "italic",
    "underline",
    "strike",
    "bulletList",
-   "orderedList",
-   "undo",
-   "redo"
+   "orderedList"
   ],
   "ScalingSize": [
    "100",
@@ -3408,6 +3423,13 @@
    "m",
    "xs"
   ],
+  "TabBarMorePlace": {
+   "href": "!string",
+   "icon": "!IconName",
+   "label": "!string",
+   "selected": "boolean",
+   "badge": "number | boolean"
+  },
   "TableAction": {
    "icon": "!string",
    "label": "string",
@@ -5134,6 +5156,26 @@
     "labels": "OTPInputLabels"
    }
   },
+  "PageTabs": {
+   "group": "components",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "aria-label": "!string",
+    "tabs": "!readonly PageTab[]",
+    "value": "string",
+    "onSelect": "(tab: PageTab, event: React.MouseEvent<HTMLElement>) => void",
+    "pending": "boolean = false",
+    "look": "\"tabs\" | \"segmented\" = tabs",
+    "size": "\"s\" | \"m\" | \"l\""
+   }
+  },
   "Pagination": {
    "group": "components",
    "mixins": [
@@ -5659,7 +5701,27 @@
     "delta": "StatTileDelta",
     "chart": "ReactNode",
     "href": "string",
-    "loading": "boolean = false"
+    "loading": "boolean = false",
+    "size": "\"s\" | \"m\" = m"
+   }
+  },
+  "StatTiles": {
+   "group": "components",
+   "extends": [
+    "Grid"
+   ],
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "GridProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "columns": "1 | 2 | 3 | 4 | 5 | 6",
+    "children": "!ReactNode",
+    "gap": "SpacingToken | number | CSSUnit | \"-1\" = 12"
    }
   },
   "StatusIndicator": {
@@ -5767,6 +5829,25 @@
     "style": "React.CSSProperties",
     "aria-haspopup": "\"dialog\" | \"menu\"",
     "aria-expanded": "boolean"
+   }
+  },
+  "TabBarMore": {
+   "group": "components",
+   "props": {
+    "places": "!readonly TabBarMorePlace[]",
+    "label": "string",
+    "icon": "IconName = moreHorizontal",
+    "title": "ReactNode",
+    "footer": "ReactNode",
+    "columns": "2 | 3 | 4 = 3",
+    "open": "boolean",
+    "onOpenChange": "(open: boolean) => void",
+    "style": "React.CSSProperties",
+    "className": "string",
+    "aria-expanded": "boolean",
+    "aria-haspopup": "\"dialog\" | \"menu\"",
+    "selected": "boolean",
+    "badge": "number | boolean"
    }
   },
   "TabBarSidebarTrigger": {
@@ -6590,6 +6671,37 @@
     "border": "Colors | ColorAlpha | \"surface\" | \"transparent\" | boolean = neutral-alpha-weak"
    }
   },
+  "BreakdownList": {
+   "group": "data",
+   "importFrom": "@once-ui-system/core/data",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "data": "!readonly DataPoint[]",
+    "dataKey": "SeriesKey<DataPoint> = \"value\" as SeriesKey<T>",
+    "nameKey": "SeriesKey<DataPoint> = \"label\" as SeriesKey<T>",
+    "title": "ReactNode",
+    "headings": "readonly [ReactNode, ReactNode]",
+    "valueFormat": "ValueFormat",
+    "locale": "string",
+    "scale": "\"max\" | \"total\" = max",
+    "showShare": "boolean = false",
+    "color": "ColorValue",
+    "sort": "boolean = true",
+    "limit": "number",
+    "otherLabel": "string",
+    "prefix": "(row: DataPoint) => ReactNode",
+    "href": "(row: DataPoint) => string | undefined",
+    "loading": "boolean = false",
+    "emptyState": "ReactNode = No data yet"
+   }
+  },
   "ChartHeader": {
    "group": "data",
    "importFrom": "@once-ui-system/core/data",
@@ -6680,7 +6792,8 @@
     "dataKey": "SeriesKey<DataPoint> = \"value\" as SeriesKey<T>",
     "nameKey": "SeriesKey<DataPoint> = \"label\" as SeriesKey<T>",
     "gainColor": "ColorValue",
-    "lossColor": "ColorValue"
+    "lossColor": "ColorValue",
+    "details": "(row: DataPoint) => readonly string[]"
    }
   },
   "LinearGradient": {
@@ -6738,7 +6851,8 @@
     "columns": "!readonly (SeriesKey<DataPoint> | HeatmapColumn<DataPoint>)[]",
     "rowKey": "SeriesKey<DataPoint> = \"label\" as SeriesKey<T>",
     "color": "ColorValue",
-    "legend": "{ display?: boolean; less?: string; more?: string }"
+    "legend": "{ display?: boolean; less?: string; more?: string }",
+    "details": "(row: DataPoint, column: SeriesKey<DataPoint>) => readonly string[]"
    }
   },
   "Legend": {
@@ -6934,7 +7048,8 @@
     "toneFormat": "ValueFormat",
     "subKey": "SeriesKey<DataPoint>",
     "gainColor": "ColorValue",
-    "lossColor": "ColorValue"
+    "lossColor": "ColorValue",
+    "details": "(row: DataPoint) => readonly string[]"
    }
   },
   "CodeBlock": {
@@ -9300,6 +9415,12 @@
    "kind": "value",
    "type": "readonly string[]",
    "doc": "What `WorkingIndicator` cycles through by default."
+  },
+  "createLayoutMetadata": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(props: Omit<MetaProps, \"canonical\" | \"path\" | \"alternates\">) => GeneratedMetadata",
+   "doc": "Metadata for a layout (also `Meta.layout`): the site's title, description, base URL and social card, with no canonical, no `og:url` and no language alternates."
   },
   "reactionMotion": {
    "group": "modules",

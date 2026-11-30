@@ -1615,7 +1615,7 @@ function validate(source, spec, iconNames, options = {}) {
   ) {
     add(
       "Meta.layout",
-      "Meta.generate in a layout: its canonical URL passes down to every page without metadata of its own, so they all name the layout's URL as canonical. Call it in each page, or pass canonical: false here",
+      "Meta.generate in a layout: its canonical URL passes down to every page without metadata of its own, so they all name the layout's URL as canonical. Use Meta.layout(...) here (no canonical, no og:url) and Meta.generate in each page",
     );
   }
 

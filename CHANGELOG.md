@@ -13,6 +13,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-11-30
+
+Minor, released two days early. Everything is additive except the few default looks listed
+under **Changed**: check your screens for buttons with no handler, arrows and animated
+icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility classes),
+`fx` and `blocks` are 3.2.0 too; `blocks` now needs core 3.2 (`ScrollToTop` uses
+`InsideControl`).
+
 ### Added
 
 - **`@once-ui-system/core/agent`: an agent can read and operate the page.** `createAgent()`
@@ -24,12 +32,14 @@ item (see `ROADMAP.md`, Week 4).
   register themselves; password values come back redacted. An `allow` callback decides
   each step. `agentTools` describes the three tools as JSON Schema, and `registerTools()`
   offers them to the browser's agent over WebMCP where it exists, with a required `allow`.
+
 - **Marks that tell an agent what it may touch.** `data-agent-hidden` keeps a control or a
   whole region out of `snapshot`, `act` and `query`. `data-agent-secret` lets an agent write a
   field but never read it: its values, choices and changes come back as `[redacted]`.
   `data-agent-confirm="Deletes the project"` puts `confirm` on the entry and on the step
   `allow` is asked about, so the app can ask a person first; without `allow` the step is
   refused. Each mark also applies to everything inside the element that carries it.
+
 - **`once-ui-validate-ai-code` reports controls with no name (`a11y.name`).** An Input,
   Textarea, NumberInput, Switch, Checkbox, RadioButton, Slider, SegmentedControl, TabList or
   self-closing IconButton without `label`, `aria-label`, `aria-labelledby` (or `tooltip`,
@@ -72,6 +82,7 @@ item (see `ROADMAP.md`, Week 4).
   Claude wrote or did (a reply "via Claude", an assistant card). It idles, listens, thinks
   and speaks like every mascot, draws as a still with `mascotSvg({ seed: "claude" })`, and
   its owner is `anthropic`, so apps that guard typed names keep "claude" reserved.
+
 - **`MediaLibrary` and `MediaPicker` on `@once-ui-system/core/media`.** A media library
   that works on any storage: a folder tree (`FileTree`), a searchable tile grid with paging,
   drop to upload with progress, select one or several, rename, move (menu or drag onto a
@@ -82,16 +93,62 @@ item (see `ROADMAP.md`, Week 4).
   with a danger toast. `MediaPicker` is the "choose an image" dialog over it.
   `createMemoryMediaAdapter()` backs prototypes and tests. Ported from Aveiro's media
   library.
+
 - **`Textarea` grows from a minimum: `lines={{ min: 3 }}`.** An empty growing textarea
   starts at one row and reads as an input, so apps (and agents) set a fixed `lines` to make
   it taller, which also turned growing off and added a drag handle. `{ min }` starts it
   taller and keeps it growing; `{ min, max }` stops at `max` rows and scrolls. A number
   still fixes the height. The validator now flags a fixed `lines={n}` without `resize`.
+
 - **`NavGroup` takes `badge` and `indicator`, like `NavItem`.** A "New" on a group used to
   go inside its `label`, so it trailed the text while the items' badges sat at the row's
   right edge. The group's badge now sits at the end of its header, before the chevron, in
   the same pill as an item's (a number is a count: 0 hides it, above 9 prints 9+). In an
   icon rail it rides the menu's trigger row.
+
+- **Icons that move.** `Icon` takes `animate` and `active`: seventeen built-ins move with
+  CSS alone (check draws in, checkbox fills and ticks, bell swings, plus turns into a
+  cross, chevrons flip, arrows lean, refresh turns, eye blinks, heart fills with a beat,
+  trash lifts its lid, menu folds into a cross). Timing follows the theme's border shape
+  (new foundations tokens `--icon-motion-*`); nothing moves under reduced motion. The
+  motion comes from `once-ui-system/icons`, whose drawings now mark their moving parts.
+
+- **`InsideControl`** marks its content as part of a control you drew yourself (a
+  `role="button"` element with its own onClick): an unwired Button inside it stays a plain
+  div that decorates your control. A Button with `aria-hidden` stays decoration too.
+  `ScrollToTop` uses it for the Button it wraps.
+
+- **`PageTabs`: tabs that are links, one URL per tab.** The clicked tab is selected at once
+  and the row is `aria-busy` until `value` (read from the URL) moves to it; a navigation that
+  ends without moving gives the selection back. `onSelect` lets an app call `router.push` in a
+  transition and pass `pending`. `look="tabs" | "segmented"`, badges, and it scrolls sideways
+  on a phone.
+
+- **`TabBarMore`**, the last `TabBar` item for apps without a Sidebar drawer: a bottom sheet
+  with a tile for each remaining place (badges, the current page) and a foot slot for the
+  workspace and account. Tapping a tile closes the sheet; the item is selected when the current
+  page is on the sheet.
+
+- **`StatTile size="s"` and `StatTiles`.** A dense tile, and a strip that shows `columns`
+  across, at most 3 on a tablet and 2 on a phone.
+
+- **`BreakdownList` on `@once-ui-system/core/data`.** Ranked rows, each with its name, its
+  amount and a share bar behind it, for top pages, referrers or spend by category.
+  `scale="max" | "total"`, `showShare`, `limit` with an Other row, `prefix` and `href`.
+
+- **`details` on `Treemap`, `DivergingBars` and `Heatmap`.** `details(row)` (`details(row,
+  column)` on Heatmap) adds lines to the hover card, and they are read out in each mark's
+  accessible name too.
+
+- **`Meta.layout` / `createLayoutMetadata`**: metadata for a layout, with no canonical, no
+  `og:url` and no language alternates, so a layout never stamps one page's URL on every page
+  under it. The validator's layout rule points to it.
+
+- **26 new icons.** `undo`, `redo`, `archive`, `at`, `zoomIn`, `zoomOut`, and for venues and
+  product features `candle`, `scent`, `leaf`, `hourglass`, `weight`, `door`, `stairs`,
+  `elevator`, `sofa`, `washer`, `coffee`, `car`, `tree`, `hold`, `carabiner`, `shoe`,
+  `mountains`, `dumbbell`, `lockers` and `thermometer`, each with its solid version.
+  `RichTextEditor` now uses the built-in `undo` and `redo`.
 
 ### Changed
 
@@ -107,26 +164,12 @@ item (see `ROADMAP.md`, Week 4).
     `var(--icon-linecap)` / `var(--icon-linejoin)` style on every icon; the icon's own round
     caps stay as the fallback where foundations' CSS isn't loaded.
 
-### Fixed
-
-- **A `Map` inside a `StyleScope` paints in that scope's colours.** Routes, areas,
-  circles, 3D buildings and the dark basemap tint read their tokens on the page root, so a
-  map in a scoped section (another brand, accent or theme) drew its `tone="accent"` route
-  in the page's accent instead of the section's. They now read the tokens on the map's own
-  container.
-
-- **A `Select` no longer blinks a text cursor when clicked.** Its field is read-only, but
-  browsers still show a caret in a focused read-only input, so the field looked like it
-  wanted typing. Every read-only combobox field now hides the caret; focus still shows on
-  its border.
-
-### Changed
-
 - **Components use the icon motion.** `Accordion` flips its chevron (and turns a `plus`
   into a cross) unless `iconRotation` is set; `Select` flips its chevron; `Checkbox` draws
   its tick in when checked; `NavIcon` is `<Icon name="menu" active>`; `Button`,
   `IconButton` and `ToggleButton` move a bell, trash, refresh, eye or arrow icon on hover,
   and `ToggleButton` passes `selected` to a heart or plus.
+
 - **`Arrow` (Button `arrowIcon`, Tag `arrow`) is the `arrowRight` icon, CSS only.** A
   chevron at rest; on hover or keyboard focus of the link or button around it the shaft
   grows in. It no longer needs an `id` or `trigger` (a Button without an `id` never drew
@@ -141,27 +184,27 @@ item (see `ROADMAP.md`, Week 4).
   It never submits a form: pass `type="submit"` for that, as before. In development a
   Button that lands inside some other clickable element warns.
 
-### Added
-
-- **Icons that move.** `Icon` takes `animate` and `active`: seventeen built-ins move with
-  CSS alone (check draws in, checkbox fills and ticks, bell swings, plus turns into a
-  cross, chevrons flip, arrows lean, refresh turns, eye blinks, heart fills with a beat,
-  trash lifts its lid, menu folds into a cross). Timing follows the theme's border shape
-  (new foundations tokens `--icon-motion-*`); nothing moves under reduced motion. The
-  motion comes from `once-ui-system/icons`, whose drawings now mark their moving parts.
-
-- **`InsideControl`** marks its content as part of a control you drew yourself (a
-  `role="button"` element with its own onClick): an unwired Button inside it stays a plain
-  div that decorates your control. A Button with `aria-hidden` stays decoration too.
-  `ScrollToTop` uses it for the Button it wraps.
-
 ### Fixed
+
+- **A `Map` inside a `StyleScope` paints in that scope's colours.** Routes, areas,
+  circles, 3D buildings and the dark basemap tint read their tokens on the page root, so a
+  map in a scoped section (another brand, accent or theme) drew its `tone="accent"` route
+  in the page's accent instead of the section's. They now read the tokens on the map's own
+  container.
+
+- **A `Select` no longer blinks a text cursor when clicked.** Its field is read-only, but
+  browsers still show a caret in a focused read-only input, so the field looked like it
+  wanted typing. Every read-only combobox field now hides the caret; focus still shows on
+  its border.
 
 - **`RichTextEditor` fills its parent with `fill` or `fillHeight`.** The writing area takes
   the height the toolbar (and the link row, while it is open) leave, and scrolls, so a
   layout no longer has to measure the room and hand a height back. Doing that grew the
   editor without end once the link row opened. `minHeight` and `maxHeight` still set the
   writing area's height when the editor does not fill.
+
+- **Hover-card lines on charts are keyed by position,** so a chart whose hover card repeats
+  a line no longer warns or drops it.
 
 ## [3.1.1] - 2026-11-24
 

@@ -2,12 +2,17 @@
 
 import classNames from "clsx";
 import type React from "react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import type { IconName } from "../icons.js";
+import { Column } from "./Column.js";
+import { Drawer } from "./Drawer.js";
 import { ElementType } from "./ElementType.js";
+import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
+import { Row } from "./Row.js";
 import { useSidebar } from "./Sidebar.js";
 import styles from "./TabBar.module.scss";
+import { Text } from "./Text.js";
 import { VisuallyHidden } from "./VisuallyHidden.js";
 
 type TabBarBreakpoint = "xs" | "s" | "m" | "l";
@@ -158,5 +163,147 @@ function TabBarSidebarTrigger({ label, icon, selected, ...item }: TabBarSidebarT
 
 TabBarSidebarTrigger.displayName = "TabBarSidebarTrigger";
 
-export type { TabBarBreakpoint, TabBarItemProps, TabBarProps, TabBarSidebarTriggerProps };
-export { TabBar, TabBarItem, TabBarSidebarTrigger };
+/** One place on a TabBarMore sheet. */
+interface TabBarMorePlace {
+  href: string;
+  icon: IconName;
+  label: string;
+  /** The current page. Marks the tile, and the More item too. */
+  selected?: boolean;
+  /** As on TabBarItem: a count, or `true` for a dot. */
+  badge?: number | boolean;
+}
+
+interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "icon" | "label"> {
+  /** The places that did not fit in the bar, as a grid of tiles. */
+  places: readonly TabBarMorePlace[];
+  /** The word under the icon; More by default. */
+  label?: string;
+  /** Default `moreHorizontal`. */
+  icon?: IconName;
+  /** The sheet's heading. Defaults to `label`. */
+  title?: ReactNode;
+  /**
+   * Under the tiles: the workspace switcher, the account, Help and Feedback,
+   * whatever the Sidebar keeps at its foot.
+   */
+  footer?: ReactNode;
+  /** Tiles per row. Default 3. */
+  columns?: 2 | 3 | 4;
+  /** Open it from outside, with `onOpenChange`. Left out, the item keeps its own state. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+/**
+ * The last item of a TabBar for an app with no Sidebar drawer: opens a bottom
+ * sheet with every other place as a tile, then a foot slot for the workspace
+ * and account. Tapping a tile closes the sheet. The item is selected while the
+ * sheet is open and when the current page is one of its places.
+ */
+function TabBarMore({
+  places,
+  label: labelProp,
+  icon = "moreHorizontal",
+  title,
+  footer,
+  columns = 3,
+  open: openProp,
+  onOpenChange,
+  selected,
+  badge,
+  ...item
+}: TabBarMoreProps) {
+  const label = labelProp ?? "More";
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = openProp ?? ownOpen;
+  const setOpen = (next: boolean) => {
+    if (openProp === undefined) setOwnOpen(next);
+    onOpenChange?.(next);
+  };
+  const inside = places.some((place) => place.selected);
+  const unread = badge ?? (places.some((place) => place.badge) ? true : undefined);
+
+  return (
+    <>
+      <TabBarItem
+        icon={icon}
+        label={label}
+        selected={selected || inside || open}
+        badge={unread}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        {...item}
+      />
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        side="bottom"
+        title={title ?? label}
+        footer={footer}
+      >
+        <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
+          {places.map((place) => {
+            const count = typeof place.badge === "number" ? place.badge : 0;
+            return (
+              <Row as="li" key={place.href}>
+                <ElementType
+                  href={place.href}
+                  onClick={() => setOpen(false)}
+                  className="display-flex fill-width radius-l focus-ring text-decoration-none"
+                  aria-current={place.selected ? "page" : undefined}
+                >
+                  <Column
+                    fillWidth
+                    center
+                    gap="8"
+                    paddingX="8"
+                    paddingY="16"
+                    radius="l"
+                    background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
+                    border={place.selected ? "brand-alpha-medium" : "transparent"}
+                  >
+                    <span className={styles.icon}>
+                      <Icon
+                        name={place.icon}
+                        size="s"
+                        onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                      />
+                      {place.badge === true && <span className={styles.dot} aria-hidden="true" />}
+                      {count > 0 && (
+                        <span className={styles.count} aria-hidden="true">
+                          {count > 9 ? "9+" : count}
+                        </span>
+                      )}
+                    </span>
+                    <Text
+                      textVariant="label-default-s"
+                      align="center"
+                      onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                    >
+                      {place.label}
+                    </Text>
+                    {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                  </Column>
+                </ElementType>
+              </Row>
+            );
+          })}
+        </Grid>
+      </Drawer>
+    </>
+  );
+}
+
+TabBarMore.displayName = "TabBarMore";
+
+export type {
+  TabBarBreakpoint,
+  TabBarItemProps,
+  TabBarMorePlace,
+  TabBarMoreProps,
+  TabBarProps,
+  TabBarSidebarTriggerProps,
+};
+export { TabBar, TabBarItem, TabBarMore, TabBarSidebarTrigger };

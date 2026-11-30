@@ -25,7 +25,8 @@
   "columns": "!readonly (SeriesKey<DataPoint> | HeatmapColumn<DataPoint>)[]",
   "rowKey": "SeriesKey<DataPoint> = \"label\" as SeriesKey<T>",
   "color": "ColorValue",
-  "legend": "{ display?: boolean; less?: string; more?: string }"
+  "legend": "{ display?: boolean; less?: string; more?: string }",
+  "details": "(row: DataPoint, column: SeriesKey<DataPoint>) => readonly string[]"
  },
  "tags": [
   "data",

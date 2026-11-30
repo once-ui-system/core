@@ -62,6 +62,7 @@ export * from "./NumberInput.js";
 export * from "./OgCard.js";
 export * from "./Option.js";
 export * from "./OTPInput.js";
+export * from "./PageTabs.js";
 export * from "./Pagination.js";
 export * from "./PeerCursor.js";
 export * from "./PhotoViewer.js";

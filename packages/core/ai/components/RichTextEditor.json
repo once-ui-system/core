@@ -178,14 +178,14 @@
    "code",
    "link",
    "heading",
+   "redo",
+   "undo",
    "bold",
    "italic",
    "underline",
    "strike",
    "bulletList",
-   "orderedList",
-   "undo",
-   "redo"
+   "orderedList"
   ]
  }
 }
