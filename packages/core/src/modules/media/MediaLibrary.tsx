@@ -1059,14 +1059,14 @@ const MediaLibrary = ({
         </Column>
       )}
       <Column fill gap="12" minWidth={0} {...gridDropProps}>
-        <Row fillWidth vertical="center" gap="8" s={{ direction: "column" }}>
-          <Row vertical="center" gap="4" fillWidth>
+        <Row fillWidth vertical="center" gap="8" wrap>
+          <Row vertical="center" gap="4" flex={1} minWidth="10rem">
             <Text textVariant="heading-strong-s" truncate>
               {currentFolder?.name ?? labels.allMedia}
             </Text>
             {folderMenu}
           </Row>
-          <Row gap="8" vertical="center" fillWidth horizontal="end">
+          <Row gap="8" vertical="center" flex={1} minWidth="18rem" horizontal="end">
             <Input
               id={searchId}
               placeholder={labels.search}
