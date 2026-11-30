@@ -91,6 +91,40 @@ structure the product can't fill; `LandingPage` draws the plan.
 | `scene` | One large framed stage with the product at work, then a few short sections | Aveiro 2.0 |
 | `editorial` | A masthead, a very large headline, sections opened by a heavy rule and a label | The brand-world bench winner |
 | `document` | Numbered clauses under hairlines, a signature block at the end | Sigilio |
+| `cinema` | Dark and full-bleed, scenes with credits-style titles, closing on the credits | Frametic |
+| `tour` | A walkthrough told in scroll: the steps pass while the picture holds | Tavilio |
+
+### Presets and motion
+
+A preset is three words, one per axis: **world** (the effects, palette and
+theme: `interstellar`, `abstract`, `paper`, `nature`, `signal`, `stage`),
+**purpose** (the structure: `product`, `app`, `documentation`, `launch`) and
+**rendering** (how it is drawn: `realistic`, `cartoon`, `abstract`,
+`typographic`). `once-ui landing plan --preset interstellar,documentation,realistic`
+writes a first draft; every line left to write is marked ✎ and the check
+refuses the plan until none are.
+
+The plan's `motion` fills five slots, and the structure decides where each
+sits: **stage** (the hero's canvas effect, off-centre and bleeding off the
+frame, or the whole first screen), **proof** (`marquee` or `carousel`),
+**show** (`bento`, `pinned` scroll or a `track`), **moment** (one full-bleed
+band with an effect and a single large line) and **accents** (`reveal`,
+`count`, `letter`, `tilt`). The check keeps a page to two canvas effects,
+never on one screen, refuses motion with too few items to move, and the Moment
+leaves the page on phones. Every effect draws a still frame under reduced
+motion, and pinned scroll becomes a plain list.
+
+Core's `GradientFx` and `ParticleFx` are drawn by the kit. Once UI Pro effects
+(`BlackHole`, `Aurora`, `Eclipse`…) live in the app and are drawn through
+`renderEffect`; without them the kit draws the world's core effect in the same
+place, so the page keeps its shape.
+
+```tsx
+<LandingPage
+  plan={plan}
+  renderEffect={({ name, props }) => name === "Aurora" && <Aurora fill {...props} />}
+/>
+```
 
 ```tsx
 import { LandingPage } from "@once-ui-system/blocks";
@@ -107,7 +141,9 @@ The data half (`landingStructures`, `checkLandingPlan`, `landingGuide`, the
 worked plans in `landingExamplePlans`) has no React and is also at
 `@once-ui-system/blocks/landing`, which the CLI reads:
 `once-ui landing structures`, `once-ui landing example <structure>`,
-`once-ui landing check`.
+`once-ui landing presets`, `once-ui landing plan --preset …`,
+`once-ui landing check`. The motion slots need `@once-ui-system/fx`, now a
+peer dependency.
 
 Documentation: [docs.once-ui.com](https://docs.once-ui.com). Migrating from 2.x:
 [MIGRATING.md](https://github.com/once-ui-system/core/blob/main/MIGRATING.md).

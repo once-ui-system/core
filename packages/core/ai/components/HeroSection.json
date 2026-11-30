@@ -14,7 +14,8 @@
   "secondaryLabel": "string",
   "secondaryHref": "string",
   "image": "string",
-  "imageAlt": "string"
+  "imageAlt": "string",
+  "visual": "ReactNode"
  },
  "tags": [
   "marketing"

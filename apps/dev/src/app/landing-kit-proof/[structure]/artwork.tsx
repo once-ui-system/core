@@ -121,13 +121,7 @@ function MonthReport() {
       </Heading>
       <Column>
         {lines.map(([label, value]) => (
-          <Row
-            key={label}
-            horizontal="between"
-            paddingY="12"
-            borderBottom="neutral-alpha-weak"
-            gap="16"
-          >
+          <Row key={label} horizontal="between" paddingY="12" borderBottom gap="16">
             <Text textVariant="body-default-m">{label}</Text>
             <Text textVariant="code-default-m">{value}</Text>
           </Row>
@@ -150,10 +144,182 @@ function MonthReport() {
   );
 }
 
+/** Ember 4: the edition closing, the clock on press time and the pages filling. */
+function EditionClosing() {
+  const pages = [
+    { section: "Shipped", words: "Checkout v2 is live; payment is its own step.", done: true },
+    {
+      section: "Slipping",
+      words: "Onboarding emails move a week, tested on real sign-ups.",
+      done: true,
+    },
+    { section: "Decided", words: "Search moves to the new index in January.", done: true },
+    { section: "Asked", words: "Who owns the Safari date picker now?", done: false },
+  ];
+  return (
+    <Column fillWidth gap="24">
+      <Row horizontal="between" vertical="center" gap="16">
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          EDITION 48 · CLOSING
+        </Text>
+        <Tag size="m" tone="brand" variant="solid">
+          Press in 00:02:14
+        </Tag>
+      </Row>
+      <Column gap="1" background="neutral-alpha-weak" radius="l" overflow="hidden" border>
+        {pages.map((page) => (
+          <Row key={page.section} gap="20" padding="20" background="surface" vertical="center">
+            <Column width="6rem">
+              <Text textVariant="code-default-xs" onBackground="brand-medium">
+                {page.section.toUpperCase()}
+              </Text>
+            </Column>
+            <Text textVariant="body-default-m" onBackground="neutral-strong">
+              {page.words}
+            </Text>
+            <Row flex={1} horizontal="end">
+              <Tag size="s" tone={page.done ? "success" : "warning"}>
+                {page.done ? "Set" : "To the lead"}
+              </Tag>
+            </Row>
+          </Row>
+        ))}
+      </Column>
+    </Column>
+  );
+}
+
+/** Halden & Co: the receipt tray, filling and matched, over the paper relief. */
+function Tray() {
+  const receipts = [
+    { from: "Atlas Print", amount: "€412.00", state: "Matched" },
+    { from: "Northlight Rent", amount: "€1,850.00", state: "Matched" },
+    { from: "Copper & Pine", amount: "€86.40", state: "Matched" },
+    { from: "Train, Oslo–Bergen", amount: "€74.90", state: "Needs you" },
+  ];
+  return (
+    <Column
+      maxWidth="28rem"
+      background="surface"
+      radius="xl"
+      border
+      shadow="xl"
+      padding="24"
+      gap="16"
+    >
+      <Row horizontal="between" vertical="center">
+        <Text textVariant="heading-strong-m">The tray</Text>
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          NOVEMBER · 142 / 143
+        </Text>
+      </Row>
+      {receipts.map((receipt) => (
+        <Row
+          key={receipt.from}
+          horizontal="between"
+          vertical="center"
+          paddingY="12"
+          borderTop
+          gap="12"
+        >
+          <Column gap="2">
+            <Text textVariant="body-strong-s">{receipt.from}</Text>
+            <Text textVariant="code-default-xs" onBackground="neutral-weak">
+              {receipt.amount}
+            </Text>
+          </Column>
+          <Tag size="s" tone={receipt.state === "Matched" ? "success" : "warning"}>
+            {receipt.state}
+          </Tag>
+        </Row>
+      ))}
+    </Column>
+  );
+}
+
+/** Halden & Co: the ledger the steps scroll past, closing line by line. */
+function Ledger() {
+  const rows = [
+    ["Income", "€18,420.00", true],
+    ["Costs", "€6,135.40", true],
+    ["VAT set aside", "€2,071.80", true],
+    ["Signature", "Waiting for you", false],
+  ] as const;
+  return (
+    <Column fillWidth gap="20">
+      <Text textVariant="code-default-xs" onBackground="brand-medium">
+        LEDGER · NOVEMBER 2026
+      </Text>
+      <Heading as="p" textVariant="heading-strong-xl">
+        Closing, line by line.
+      </Heading>
+      <Column>
+        {rows.map(([label, value, done]) => (
+          <Row
+            key={label}
+            horizontal="between"
+            vertical="center"
+            paddingY="16"
+            borderBottom
+            gap="16"
+          >
+            <Text textVariant="body-default-m">{label}</Text>
+            <Row gap="12" vertical="center">
+              <Text textVariant="code-default-m">{value}</Text>
+              <Tag size="s" tone={done ? "success" : "brand"}>
+                {done ? "Closed" : "Sign"}
+              </Tag>
+            </Row>
+          </Row>
+        ))}
+      </Column>
+    </Column>
+  );
+}
+
+/** Fjell: tonight's bunks, filling as the requests come in. */
+function BunkBoard() {
+  const bunks = ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4"];
+  const taken = new Set(["A1", "A2", "A4", "B1", "B2", "B3", "C1", "C4"]);
+  return (
+    <Column fillWidth gap="16">
+      <Row horizontal="between" vertical="center">
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          TONIGHT · SKARVET HUT
+        </Text>
+        <Tag size="s" tone="brand">
+          8 of 12
+        </Tag>
+      </Row>
+      <Grid columns="4" s={{ columns: "3" }} gap="8">
+        {bunks.map((bunk) => (
+          <Column
+            key={bunk}
+            padding="16"
+            radius="m"
+            border={taken.has(bunk) ? "brand-alpha-medium" : "neutral-alpha-weak"}
+            background={taken.has(bunk) ? "brand-alpha-weak" : "neutral-alpha-weak"}
+            gap="4"
+          >
+            <Text textVariant="code-default-s">{bunk}</Text>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
+              {taken.has(bunk) ? "Booked" : "Free"}
+            </Text>
+          </Column>
+        ))}
+      </Grid>
+    </Column>
+  );
+}
+
 const pieces: Record<string, () => ReactNode> = {
   "hut-day": HutDay,
   "proof-sheet": ProofSheet,
   "month-report": MonthReport,
+  "edition-closing": EditionClosing,
+  tray: Tray,
+  ledger: Ledger,
+  "bunk-board": BunkBoard,
 };
 
 export function artwork(name: string): ReactNode {

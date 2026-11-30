@@ -1,4 +1,10 @@
-import type { LandingSectionType, LandingStructureId } from "./plan.js";
+import type {
+  LandingAccent,
+  LandingProofMotion,
+  LandingSectionType,
+  LandingShowMotion,
+  LandingStructureId,
+} from "./plan.js";
 
 // The whole-page shapes an agent picks from. Each comes from one of our own
 // pages that stood out, not from a template, and fixes what a template leaves
@@ -14,6 +20,32 @@ export interface LandingSlot {
   types: readonly LandingSectionType[];
   min: number;
   max: number;
+  /** Each section here needs at least this many items (a catalogue of one is not one). */
+  minItems?: number;
+}
+
+/**
+ * Where a structure puts its five motion slots. The plan fills them; the
+ * structure decides their place and size.
+ */
+export interface LandingStructureMotion {
+  /**
+   * The hero's canvas effect: `large` off-centre in the stage, `full` the
+   * whole first screen, `medium` beside the first step, `small` an emblem,
+   * `field` a quiet field behind the hero, `none` (the words or the collage
+   * are the hero).
+   */
+  stage: "large" | "full" | "medium" | "small" | "field" | "none";
+  /** The section types that carry Proof, and how they may move. */
+  proof: { types: readonly LandingSectionType[]; motions: readonly LandingProofMotion[] };
+  /** The section types that carry Show, and how they may move. */
+  show: { types: readonly LandingSectionType[]; motions: readonly LandingShowMotion[] };
+  /** Whether a Moment band fits: `no`, `optional`, or `yes` (the structure expects one). */
+  moment: "no" | "optional" | "yes";
+  /** The slot the Moment band goes before when the plan does not say. */
+  momentBefore?: string;
+  /** The accents that suit it. */
+  accents: readonly LandingAccent[];
 }
 
 export interface LandingStructure {
@@ -38,6 +70,8 @@ export interface LandingStructure {
   width: "s" | "m" | "l";
   /** What the frame draws around each section. */
   frame: string;
+  /** Where the five motion slots sit. */
+  motion: LandingStructureMotion;
 }
 
 const scene: LandingStructure = {
@@ -89,6 +123,14 @@ const scene: LandingStructure = {
   width: "l",
   frame:
     "The hero sits in a wide rounded stage on the surface colour, the artwork along its foot or beside the words; the sections after it stand unframed.",
+  motion: {
+    stage: "large",
+    proof: { types: ["logos", "testimonials"], motions: ["marquee", "carousel", "still"] },
+    show: { types: ["features", "gallery"], motions: ["bento", "track", "still"] },
+    moment: "optional",
+    momentBefore: "doubts",
+    accents: ["reveal", "count", "tilt"],
+  },
 };
 
 const editorial: LandingStructure = {
@@ -140,6 +182,14 @@ const editorial: LandingStructure = {
   width: "l",
   frame:
     "A masthead line over the headline; every later section opens with a heavy rule, its label on the left and a page note on the right. The headline scale goes up.",
+  motion: {
+    stage: "none",
+    proof: { types: ["testimonials"], motions: ["still", "carousel"] },
+    show: { types: ["features", "gallery"], motions: ["still", "pinned"] },
+    moment: "optional",
+    momentBefore: "rates",
+    accents: ["letter", "reveal", "count"],
+  },
 };
 
 const document: LandingStructure = {
@@ -199,6 +249,140 @@ const document: LandingStructure = {
   width: "l",
   frame:
     "Every section after the hero is a clause: § and its number with the title over a hairline, the note beside it; the last one sits on a sheet like a signature block.",
+  motion: {
+    stage: "small",
+    proof: { types: ["testimonials"], motions: ["still"] },
+    show: { types: ["features", "gallery"], motions: ["still", "pinned"] },
+    moment: "no",
+    accents: ["reveal"],
+  },
+};
+
+const cinema: LandingStructure = {
+  id: "cinema",
+  name: "Cinema",
+  from: "Frametic (the opening credits)",
+  shape:
+    "Dark and full-bleed: the effect is the whole first screen, the sections run as scenes with credits-style titles, the page closes on the credits",
+  suits:
+    "a launch: a new product, a big version, an event. Something people should feel before they read. Dark first.",
+  avoid:
+    "a product people must study before they trust it (prices, rules, records), or a page that has to work on a light theme.",
+  slots: [
+    {
+      role: "titles",
+      purpose: "The name and the promise over the full-screen effect",
+      types: ["hero"],
+      min: 1,
+      max: 1,
+    },
+    {
+      role: "scenes",
+      purpose: "What it does, one scene at a time: the pinned steps, the figures, the pictures",
+      types: ["features", "gallery", "stats", "about", "custom"],
+      min: 1,
+      max: 4,
+    },
+    {
+      role: "reviews",
+      purpose: "What the first people said",
+      types: ["testimonials", "logos"],
+      min: 0,
+      max: 2,
+    },
+    {
+      role: "credits",
+      purpose: "The date, the price, the one button",
+      types: ["cta"],
+      min: 1,
+      max: 1,
+    },
+  ],
+  layouts: {
+    hero: ["fullscreen"],
+    features: ["list", "cards"],
+    gallery: ["grid", "mosaic"],
+    stats: ["strip", "row"],
+    about: ["stacked", "split"],
+    testimonials: ["spotlight", "plain"],
+    logos: ["row"],
+    cta: ["cover", "minimal"],
+  },
+  heroArtwork: false,
+  gap: { page: "160", phone: "104" },
+  width: "l",
+  frame:
+    "Each scene opens on a centred credits line, SCENE and its number over the label in wide caps; the type scale goes up and the page closes on the credits.",
+  motion: {
+    stage: "full",
+    proof: { types: ["testimonials", "logos"], motions: ["carousel", "marquee", "still"] },
+    show: { types: ["features", "gallery"], motions: ["pinned", "track", "still"] },
+    moment: "yes",
+    momentBefore: "credits",
+    accents: ["letter", "reveal"],
+  },
+};
+
+const tour: LandingStructure = {
+  id: "tour",
+  name: "Tour",
+  from: "Tavilio (the walkthrough)",
+  shape:
+    "A walkthrough told in scroll: the promise beside the first screen, then the product one step at a time while the picture stays",
+  suits:
+    "an app people use in steps: set it up, run the day, close it out. Each step has a screen worth showing.",
+  avoid:
+    "a product with one screen or no screens (an API, a service), or one whose steps are all alike.",
+  slots: [
+    {
+      role: "start",
+      purpose: "The promise beside the first step's screen",
+      types: ["hero"],
+      min: 1,
+      max: 1,
+    },
+    { role: "trusted", purpose: "Who already uses it", types: ["logos"], min: 0, max: 1 },
+    {
+      role: "steps",
+      purpose: "The walkthrough itself: one item per step, each with its screen",
+      types: ["features", "gallery", "custom"],
+      min: 1,
+      max: 2,
+      minItems: 3,
+    },
+    {
+      role: "after",
+      purpose: "What it adds up to: figures, a voice, the price, the questions",
+      types: ["stats", "testimonials", "pricing", "faq"],
+      min: 0,
+      max: 3,
+    },
+    { role: "close", purpose: "Start the tour for real", types: ["cta"], min: 1, max: 1 },
+  ],
+  layouts: {
+    hero: ["split", "halves"],
+    logos: ["row"],
+    features: ["list", "split", "cards"],
+    gallery: ["grid"],
+    stats: ["row", "cards"],
+    testimonials: ["spotlight", "cards"],
+    pricing: ["cards", "list"],
+    faq: ["stacked", "split"],
+    cta: ["banner", "split"],
+  },
+  heroArtwork: true,
+  gap: { page: "104", phone: "64" },
+  width: "l",
+  frame:
+    "The steps are the page: each opens with STEP and its number of the whole, the picture held in place beside them as they pass.",
+  motion: {
+    stage: "medium",
+    proof: { types: ["logos"], motions: ["marquee", "still"] },
+    show: { types: ["features", "gallery"], motions: ["pinned", "track", "still"] },
+    moment: "optional",
+    momentBefore: "close",
+    accents: ["reveal", "count"],
+  },
 };
 
 /** The structures, by id. */
@@ -206,4 +390,6 @@ export const landingStructures: Record<LandingStructureId, LandingStructure> = {
   scene,
   editorial,
   document,
+  cinema,
+  tour,
 };

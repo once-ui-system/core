@@ -6,6 +6,7 @@ export * from "./FamilyFooter.js";
 export * from "./family.js";
 export * from "./LogoCloud.js";
 export * from "./landing/index.js";
+export type { LandingEffectRequest, RenderLandingEffect } from "./landing/LandingMotion.js";
 export * from "./landing/LandingPage.js";
 export * from "./MascotPanel.js";
 export * from "./ScrollToTop.js";

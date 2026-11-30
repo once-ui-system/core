@@ -11,7 +11,7 @@ import type { SectionType } from "../sections/schema.js";
 export const landingPlanVersion = 1;
 
 /** The page structures this version ships, in the order an agent reads them. */
-export const landingStructureIds = ["scene", "editorial", "document"] as const;
+export const landingStructureIds = ["scene", "editorial", "document", "cinema", "tour"] as const;
 export type LandingStructureId = (typeof landingStructureIds)[number];
 
 /** Where the product's work happens: the brand-world step, in three lines. */
@@ -73,6 +73,78 @@ export interface LandingSectionPlan {
   props?: Record<string, unknown>;
 }
 
+/**
+ * A canvas effect in one of the page's two effect slots, Stage or Moment.
+ * `effect` names a core effect (`GradientFx`, `ParticleFx`), drawn by the
+ * kit, or a Once UI Pro effect (`BlackHole`, `Aurora`, …), drawn by the app
+ * through `renderEffect`. When the app draws nothing for it, the kit draws
+ * `fallback`, or the world's own core effect.
+ */
+export interface LandingEffectPlan {
+  effect: string;
+  /** The effect's props, as it takes them: colour, `x`, `rotate`, `palette`… */
+  props?: Record<string, unknown>;
+  /** The core effect to draw without Pro: `GradientFx` or `ParticleFx`, with props. */
+  fallback?: { effect: string; props?: Record<string, unknown> };
+}
+
+/** The hero's effect: where it sits against the words. */
+export interface LandingStagePlan extends LandingEffectPlan {
+  /**
+   * `right` or `left`: off-centre, bleeding off that edge of the frame, the
+   * words on the other side. `behind`: the whole stage, the words over it.
+   */
+  side?: "right" | "left" | "behind";
+}
+
+/** The one full-bleed band between sections: an effect and a single large line. */
+export interface LandingMomentPlan extends LandingEffectPlan {
+  /** The line, set as large as the band allows. */
+  line: string;
+  /** A small line under it. */
+  note?: string;
+  /**
+   * The section it follows, by id. Without it the structure places it: before
+   * the page's last run of sections.
+   */
+  after?: string;
+}
+
+/** The small touches across the page. */
+export const landingAccentIds = ["reveal", "count", "letter", "tilt"] as const;
+export type LandingAccent = (typeof landingAccentIds)[number];
+
+/** How the Proof slot moves: logos or quotes in a loop, a turning carousel, or still. */
+export const landingProofMotions = ["marquee", "carousel", "still"] as const;
+export type LandingProofMotion = (typeof landingProofMotions)[number];
+
+/**
+ * How the Show slot moves: a bento of mixed spans, pinned scroll (the visual
+ * stays while the steps pass), a track of screens that scale toward the
+ * front, or still.
+ */
+export const landingShowMotions = ["bento", "pinned", "track", "still"] as const;
+export type LandingShowMotion = (typeof landingShowMotions)[number];
+
+/**
+ * The page's motion, in five slots. The structure decides where each sits;
+ * the plan fills a slot or leaves it out.
+ */
+export interface LandingMotion {
+  stage?: LandingStagePlan;
+  proof?: LandingProofMotion;
+  show?: LandingShowMotion;
+  moment?: LandingMomentPlan;
+  accents?: LandingAccent[];
+}
+
+/** The three words a preset is made of. See `landingPresets`. */
+export interface LandingPresetWords {
+  world: string;
+  purpose: string;
+  rendering: string;
+}
+
 export interface LandingPlan {
   $schema?: string;
   version: number;
@@ -88,5 +160,13 @@ export interface LandingPlan {
   style?: LandingStyle;
   /** Editorial's masthead line: edition, date, a time. Other structures ignore it. */
   masthead?: string[];
+  /**
+   * The preset the plan started from: world, purpose and rendering. It sets
+   * nothing by itself (`once-ui landing plan --preset` wrote the rest), but
+   * the check reads it to keep the page true to its words.
+   */
+  preset?: LandingPresetWords;
+  /** The page's motion: Stage, Proof, Show, Moment and Accents. */
+  motion?: LandingMotion;
   sections: LandingSectionPlan[];
 }

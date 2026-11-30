@@ -1,0 +1,114 @@
+// What no prop expresses in the motion slots: the masks that fade an effect
+// into the page, the bento's mixed spans, and pinned scroll letting go under
+// reduced motion. Layout, colour and spacing stay props.
+
+// Stage: the effect takes the far side of the frame and fades toward the words.
+.stageRight,
+.stageLeft {
+  width: 68%;
+}
+.stageRight {
+  right: 0;
+  mask-image: linear-gradient(to left, #000 55%, transparent);
+}
+.stageLeft {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 55%, transparent);
+}
+.stageBehind {
+  left: 0;
+  right: 0;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+@media (max-width: 768px) {
+  .stageRight,
+  .stageLeft {
+    width: 100%;
+    opacity: 0.55;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+  }
+}
+
+// The artwork stands on the stage's foot, over the effect's faded edge.
+.stageFoot {
+  background: var(--surface-background);
+}
+
+// Cinema: the field fades into the page at its foot.
+.cinemaField {
+  left: 0;
+  right: 0;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+// Or off to one side, the words free on the other.
+.cinemaRight,
+.cinemaLeft {
+  width: 72%;
+}
+.cinemaRight {
+  right: -8%;
+  mask-image: linear-gradient(to left, #000 50%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+.cinemaLeft {
+  left: -8%;
+  mask-image: linear-gradient(to right, #000 50%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 768px) {
+  .cinemaRight,
+  .cinemaLeft {
+    width: 130%;
+    opacity: 0.7;
+  }
+}
+
+// Moment: a soft scrim so the line reads on any effect.
+.momentScrim {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--page-background) 55%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+// Bento: the first pictured tile wide and tall, the next ones wide, the rest
+// one cell each, packed densely.
+.bento {
+  grid-auto-rows: minmax(13rem, auto);
+  grid-auto-flow: dense;
+}
+.bentoBig {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.bentoWide {
+  grid-column: span 2;
+}
+@media (max-width: 768px) {
+  .bentoBig,
+  .bentoWide {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+// Pinned scroll: the frame holds while the steps pass; under reduced motion
+// it lets go and the page is a plain list.
+.pinnedInline {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .pinnedInline {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinnedFrame {
+    position: static !important;
+  }
+  .pinnedStep {
+    min-height: 0 !important;
+  }
+}

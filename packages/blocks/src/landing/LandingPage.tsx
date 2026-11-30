@@ -4,15 +4,32 @@ import { HeroSection } from "../sections/HeroSection.js";
 import { sectionComponents } from "../sections/Sections.js";
 import { type SectionType, sectionSchemas } from "../sections/schema.js";
 import type { SectionBaseProps } from "../sections/shared.js";
+import { matchLandingSlots } from "./check.js";
+import {
+  CinemaStage,
+  CountingStats,
+  DocumentEmblem,
+  MomentBand,
+  ProofCarousel,
+  ProofMarquee,
+  type RenderLandingEffect,
+  SceneEffectStage,
+  ShowBento,
+  ShowPinned,
+  ShowTrack,
+  TourStage,
+} from "./LandingMotion.js";
 import styles from "./LandingPage.module.scss";
 import {
   customSectionType,
+  type LandingAccent,
   type LandingPlan,
   type LandingSectionPlan,
   type LandingStructureId,
   type LandingStyle,
   landingStructureIds,
 } from "./plan.js";
+import { RevealOnView } from "./RevealOnView.js";
 import { type LandingStructure, landingStructures } from "./structures.js";
 
 export interface LandingPageProps {
@@ -28,6 +45,16 @@ export interface LandingPageProps {
   renderCustom?: (section: LandingSectionPlan, index: number) => ReactNode;
   /** Applied to every section's links; see `SectionBaseProps.resolveHref`. */
   resolveHref?: SectionBaseProps["resolveHref"];
+  /**
+   * Draws a Once UI Pro effect the plan names in its Stage or Moment
+   * (`BlackHole`, `Aurora`…) from the app's own copy of it. Return nothing and
+   * the kit draws the world's core effect in its place.
+   *
+   * ```tsx
+   * renderEffect={({ name, props }) => name === "BlackHole" && <BlackHole {...props} />}
+   * ```
+   */
+  renderEffect?: RenderLandingEffect;
 }
 
 const str = (value: unknown) => (typeof value === "string" ? value.trim() : "");
@@ -238,11 +265,40 @@ function ClauseFrame({
   );
 }
 
+// ---------- Cinema ----------
+
+/** A scene opened like film credits: SCENE and its number over the label, centred in wide caps. */
+function CinemaFrame({
+  section,
+  number,
+  children,
+}: {
+  section: LandingSectionPlan;
+  number: number;
+  children: ReactNode;
+}) {
+  return (
+    <Column id={section.id} fillWidth horizontal="center" gap="48">
+      <Column horizontal="center" gap="12">
+        <Text textVariant="code-default-xs" onBackground="brand-medium" className={styles.credits}>
+          {`SCENE ${String(number).padStart(2, "0")}`}
+        </Text>
+        <Text textVariant="label-strong-m" onBackground="neutral-medium" className={styles.credits}>
+          {labelOf(section).toUpperCase()}
+        </Text>
+      </Column>
+      {children}
+    </Column>
+  );
+}
+
 /**
  * A landing page drawn from a `landing.plan.json`: the structure's order,
- * rhythm and frame around the blocks sections, with the product's artwork
- * and custom sections from the app. The plan is read defensively: an
- * unknown structure draws as Scene, an unknown section is left out.
+ * rhythm and frame around the blocks sections, the plan's motion in the
+ * structure's five slots, with the product's artwork, custom sections and
+ * Pro effects from the app. The plan is read defensively: an unknown
+ * structure draws as Scene, an unknown section is left out, an unknown
+ * motion is still.
  *
  * ```tsx
  * <LandingPage plan={plan} renderArtwork={(name) => name === "hut-day" && <HutDay />} />
@@ -260,44 +316,181 @@ export function LandingPage(props: LandingPageProps) {
   const { config, fonts } = scopeOf(plan);
   const masthead = Array.isArray(plan?.masthead) ? plan.masthead.map(str).filter(Boolean) : [];
 
-  const items = sections.map((section, index) => {
-    const key = section.id ?? `${index}-${section.type}`;
-    const body = (
-      <SectionBody section={section} index={index} structure={structure} props={props} />
-    );
-    if (index === 0 && section.type === "hero") {
-      if (id === "scene") return <SceneStage key={key} section={section} props={props} />;
-      return (
-        <Column key={key} id={section.id} fillWidth horizontal="center" gap="24">
-          {id === "editorial" ? <Masthead items={masthead} width={structure.width} /> : null}
-          {body}
-        </Column>
-      );
+  // The motion, as far as the structure has room for it.
+  const motion = plan?.motion && typeof plan.motion === "object" ? plan.motion : {};
+  const accents: LandingAccent[] = Array.isArray(motion.accents) ? motion.accents : [];
+  const reveal = accents.includes("reveal");
+  const stage =
+    structure.motion.stage !== "none" && motion.stage && str(motion.stage.effect)
+      ? motion.stage
+      : undefined;
+  const moment =
+    structure.motion.moment !== "no" && motion.moment && str(motion.moment.effect)
+      ? motion.moment
+      : undefined;
+  const types = sections.map((section) => str(section.type));
+  const proofAt =
+    motion.proof && motion.proof !== "still"
+      ? types.findIndex(
+          (type, index) =>
+            index > 0 &&
+            (structure.motion.proof.types as readonly string[]).includes(type) &&
+            (type === "testimonials" || type === "logos"),
+        )
+      : -1;
+  const showAt =
+    motion.show && motion.show !== "still"
+      ? types.findIndex(
+          (type, index) =>
+            index > 0 && (structure.motion.show.types as readonly string[]).includes(type),
+        )
+      : -1;
+  // The Moment goes after the section the plan names, or before the
+  // structure's slot for it.
+  let momentAt = -1;
+  if (moment) {
+    const after = str(moment.after);
+    if (after) {
+      const index = sections.findIndex((section) => section.id === after);
+      if (index >= 0) momentAt = index + 1;
     }
+    if (momentAt < 0) {
+      const runs = matchLandingSlots(structure.slots, types);
+      const run = runs?.find((r) => r.slot.role === structure.motion.momentBefore);
+      momentAt = run ? run.from : Math.max(1, sections.length - 1);
+    }
+    // Never right after the hero: the two canvases would share the screen.
+    momentAt = Math.max(2, Math.min(momentAt, sections.length));
+  }
+
+  const artworkOf = (section: LandingSectionPlan) => {
+    const name = str(section.artwork);
+    return name ? (props.renderArtwork?.(name, section) ?? null) : null;
+  };
+
+  /** The section's body: its motion when the plan gives it one, else the plain section. */
+  const bodyOf = (section: LandingSectionPlan, index: number): ReactNode => {
+    if (index === proofAt)
+      return motion.proof === "carousel" && section.type === "testimonials" ? (
+        <ProofCarousel section={section} />
+      ) : (
+        <ProofMarquee section={section} />
+      );
+    if (index === showAt) {
+      if (motion.show === "bento")
+        return (
+          <ShowBento section={section} accents={accents} renderArtwork={props.renderArtwork} />
+        );
+      if (motion.show === "pinned")
+        return <ShowPinned section={section} renderArtwork={props.renderArtwork} />;
+      if (motion.show === "track")
+        return <ShowTrack section={section} renderArtwork={props.renderArtwork} />;
+    }
+    if (section.type === "stats" && accents.includes("count"))
+      return <CountingStats section={section} />;
+    return <SectionBody section={section} index={index} structure={structure} props={props} />;
+  };
+
+  const stageProps = (section: LandingSectionPlan) =>
+    stage
+      ? {
+          plan,
+          section,
+          stage,
+          structure,
+          accents,
+          artwork: artworkOf(section),
+          renderEffect: props.renderEffect,
+          resolveHref: props.resolveHref,
+        }
+      : null;
+
+  /** The page's width and gutters for everything but the full-bleed parts. */
+  const padded = (key: string, node: ReactNode) => (
+    <Column key={key} fillWidth horizontal="center" paddingX="24" s={{ paddingX: "16" }}>
+      {node}
+    </Column>
+  );
+
+  const items: ReactNode[] = [];
+  sections.forEach((section, index) => {
+    const key = section.id ?? `${index}-${section.type}`;
+    if (index === momentAt && moment)
+      items.push(
+        <MomentBand
+          key="landing-moment"
+          plan={plan}
+          moment={moment}
+          renderEffect={props.renderEffect}
+          reveal={reveal}
+        />,
+      );
+    if (index === 0 && section.type === "hero") {
+      const sp = stageProps(section);
+      if (id === "scene")
+        items.push(
+          padded(
+            key,
+            sp ? <SceneEffectStage {...sp} /> : <SceneStage section={section} props={props} />,
+          ),
+        );
+      else if (id === "cinema" && sp) items.push(<CinemaStage key={key} {...sp} />);
+      else if (id === "tour" && sp) items.push(padded(key, <TourStage {...sp} />));
+      else
+        items.push(
+          padded(
+            key,
+            <Column id={section.id} fillWidth horizontal="center" gap="24">
+              {id === "editorial" ? <Masthead items={masthead} width={structure.width} /> : null}
+              {id === "document" && sp ? <DocumentEmblem {...sp} /> : null}
+              {bodyOf(section, index)}
+            </Column>,
+          ),
+        );
+      return;
+    }
+    let node = bodyOf(section, index);
     if (id === "editorial")
-      return (
-        <EditorialFrame key={key} section={section} page={index + 1} width={structure.width}>
-          {body}
+      node = (
+        <EditorialFrame section={section} page={index + 1} width={structure.width}>
+          {node}
         </EditorialFrame>
       );
-    if (id === "document")
-      return (
+    else if (id === "document")
+      node = (
         <ClauseFrame
-          key={key}
           section={section}
           number={index}
           width={structure.width}
           last={index === sections.length - 1}
         >
-          {body}
+          {node}
         </ClauseFrame>
       );
-    return (
-      <Column key={key} id={section.id} fillWidth horizontal="center">
-        {body}
-      </Column>
-    );
+    else if (id === "cinema")
+      node = (
+        <CinemaFrame section={section} number={index}>
+          {node}
+        </CinemaFrame>
+      );
+    else
+      node = (
+        <Column id={section.id} fillWidth horizontal="center">
+          {node}
+        </Column>
+      );
+    items.push(padded(key, reveal ? <RevealOnView>{node}</RevealOnView> : node));
   });
+  if (moment && momentAt >= sections.length)
+    items.push(
+      <MomentBand
+        key="landing-moment"
+        plan={plan}
+        moment={moment}
+        renderEffect={props.renderEffect}
+        reveal={reveal}
+      />,
+    );
 
   return (
     <StyleScope
@@ -313,10 +506,10 @@ export function LandingPage(props: LandingPageProps) {
         fillWidth
         horizontal="center"
         gap={structure.gap.page}
-        paddingX="24"
-        paddingTop={id === "scene" ? "16" : "32"}
+        paddingTop={id === "scene" ? "16" : id === "cinema" && stage ? "0" : "32"}
         paddingBottom="104"
-        s={{ gap: structure.gap.phone, paddingX: "16" }}
+        overflowX="clip"
+        s={{ gap: structure.gap.phone }}
       >
         {items}
       </Column>

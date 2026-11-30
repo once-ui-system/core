@@ -1673,6 +1673,232 @@
    "navigate": "string",
    "goTo": "string"
   },
+  "LandingAccent": [
+   "reveal",
+   "count",
+   "letter",
+   "tilt"
+  ],
+  "LandingCheckResult": {
+   "ok": "!boolean",
+   "errors": "!LandingIssue[]",
+   "warnings": "!LandingIssue[]"
+  },
+  "LandingCoreEffect": [
+   "GradientFx",
+   "ParticleFx"
+  ],
+  "LandingEffectInfo": {
+   "name": "!string",
+   "tier": "!LandingEffectTier",
+   "draws": "!string",
+   "look": "boolean",
+   "offset": "boolean",
+   "subject": "boolean"
+  },
+  "LandingEffectPlan": {
+   "effect": "!string",
+   "props": "Record<string, unknown>",
+   "fallback": "{ effect: string; props?: Record<string, unknown> }"
+  },
+  "LandingEffectRequest": {
+   "name": "!string",
+   "props": "!Record<string, unknown>",
+   "slot": "!\"stage\" | \"moment\""
+  },
+  "LandingEffectTier": [
+   "core",
+   "pro"
+  ],
+  "LandingIssue": {
+   "code": "!LandingIssueCode",
+   "path": "!string",
+   "message": "!string"
+  },
+  "LandingIssueCode": [
+   "version",
+   "plan-shape",
+   "starter-plan",
+   "world-missing",
+   "structure-unknown",
+   "section-type-unknown",
+   "custom-name-missing",
+   "layout-unknown",
+   "layout-off-structure",
+   "structure-fit",
+   "hero-artwork-missing",
+   "default-plan",
+   "repeat-adjacent",
+   "repeat-layout",
+   "repeat-type",
+   "thin-section",
+   "label-missing",
+   "style-seed",
+   "style-font",
+   "preset-unknown",
+   "draft-copy",
+   "effect-unknown",
+   "effect-off-structure",
+   "effect-budget",
+   "effect-pro",
+   "effect-look",
+   "moment-placement",
+   "motion-unknown",
+   "motion-off-structure",
+   "motion-thin",
+   "motion-unused",
+   "slot-thin"
+  ],
+  "LandingMomentPlan": {
+   "line": "!string",
+   "note": "string",
+   "after": "string",
+   "effect": "!string",
+   "props": "Record<string, unknown>",
+   "fallback": "{ effect: string; props?: Record<string, unknown> }"
+  },
+  "LandingMotion": {
+   "stage": "LandingStagePlan",
+   "proof": "LandingProofMotion",
+   "show": "LandingShowMotion",
+   "moment": "LandingMomentPlan",
+   "accents": "LandingAccent[]"
+  },
+  "LandingPlan": {
+   "$schema": "string",
+   "version": "!number",
+   "product": "!string",
+   "starter": "boolean",
+   "world": "!LandingWorld",
+   "structure": "!LandingStructureId",
+   "style": "LandingStyle",
+   "masthead": "string[]",
+   "preset": "LandingPresetWords",
+   "motion": "LandingMotion",
+   "sections": "!LandingSectionPlan[]"
+  },
+  "LandingPresetPurpose": {
+   "id": "!string",
+   "for": "!string",
+   "structures": "!readonly LandingStructureId[]"
+  },
+  "LandingPresetRendering": {
+   "id": "!string",
+   "draws": "!string",
+   "look": "!\"realistic\" | \"illustrated\" | null",
+   "border": "!NonNullable<LandingStyle[\"border\"]>",
+   "product": "!boolean",
+   "accents": "!readonly LandingAccent[]"
+  },
+  "LandingPresetWords": {
+   "world": "!string",
+   "purpose": "!string",
+   "rendering": "!string"
+  },
+  "LandingPresetWorld": {
+   "id": "!string",
+   "feel": "!string",
+   "suits": "!string",
+   "stage": "!readonly string[]",
+   "moment": "!readonly string[]",
+   "effectProps": "!Record<string, Record<string, unknown>>",
+   "fallback": "!{ effect: \"GradientFx\" | \"ParticleFx\"; props: Record<string, unknown> }",
+   "theme": "!\"dark\" | \"light\"",
+   "seeds": "!{ brand: string; accent: string; neutral: string }"
+  },
+  "LandingProofMotion": [
+   "marquee",
+   "carousel",
+   "still"
+  ],
+  "LandingSectionPlan": {
+   "id": "string",
+   "type": "!LandingSectionType",
+   "name": "string",
+   "layout": "string",
+   "label": "string",
+   "note": "string",
+   "artwork": "string",
+   "props": "Record<string, unknown>"
+  },
+  "LandingSectionType": [
+   "about",
+   "hero",
+   "custom",
+   "features",
+   "stats",
+   "gallery",
+   "testimonials",
+   "team",
+   "pricing",
+   "faq",
+   "logos",
+   "cta",
+   "contact"
+  ],
+  "LandingShowMotion": [
+   "track",
+   "still",
+   "bento",
+   "pinned"
+  ],
+  "LandingSlot": {
+   "role": "!string",
+   "purpose": "!string",
+   "types": "!readonly LandingSectionType[]",
+   "min": "!number",
+   "max": "!number",
+   "minItems": "number"
+  },
+  "LandingStagePlan": {
+   "side": "\"right\" | \"left\" | \"behind\"",
+   "effect": "!string",
+   "props": "Record<string, unknown>",
+   "fallback": "{ effect: string; props?: Record<string, unknown> }"
+  },
+  "LandingStructure": {
+   "id": "!LandingStructureId",
+   "name": "!string",
+   "from": "!string",
+   "shape": "!string",
+   "suits": "!string",
+   "avoid": "!string",
+   "slots": "!readonly LandingSlot[]",
+   "layouts": "!Partial<Record<LandingSectionType, readonly string[]>>",
+   "heroArtwork": "!boolean",
+   "gap": "!{ page: \"64\" | \"80\" | \"104\" | \"160\"; phone: \"48\" | \"64\" | \"80\" | \"104\" }",
+   "width": "!\"s\" | \"m\" | \"l\"",
+   "frame": "!string",
+   "motion": "!LandingStructureMotion"
+  },
+  "LandingStructureId": [
+   "document",
+   "scene",
+   "editorial",
+   "cinema",
+   "tour"
+  ],
+  "LandingStructureMotion": {
+   "stage": "!\"large\" | \"full\" | \"medium\" | \"small\" | \"field\" | \"none\"",
+   "proof": "!{ types: readonly LandingSectionType[]; motions: readonly LandingProofMotion[] }",
+   "show": "!{ types: readonly LandingSectionType[]; motions: readonly LandingShowMotion[] }",
+   "moment": "!\"no\" | \"optional\" | \"yes\"",
+   "momentBefore": "string",
+   "accents": "!readonly LandingAccent[]"
+  },
+  "LandingStyle": {
+   "theme": "\"light\" | \"dark\"",
+   "brandSeed": "string",
+   "accentSeed": "string",
+   "neutralSeed": "string",
+   "border": "\"rounded\" | \"playful\" | \"conservative\"",
+   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
+  },
+  "LandingWorld": {
+   "place": "!string",
+   "vibe": "string",
+   "vocabulary": "string[]"
+  },
   "LayoutContextType": {
    "currentBreakpoint": "!BreakpointKey",
    "width": "!number",
@@ -2535,6 +2761,7 @@
    "width": "!number",
    "height": "!number"
   },
+  "RenderLandingEffect": "(request: LandingEffectRequest) => ReactNode",
   "ResizeHandle": [
    "s",
    "n",
@@ -8371,6 +8598,17 @@
     "rotationInterval": "number = ANIMATION_DURATION"
    }
   },
+  "LandingPage": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "plan": "!LandingPlan",
+    "renderArtwork": "(name: string, section: LandingSectionPlan) => ReactNode",
+    "renderCustom": "(section: LandingSectionPlan, index: number) => ReactNode",
+    "resolveHref": "SectionBaseProps[\"resolveHref\"]",
+    "renderEffect": "RenderLandingEffect"
+   }
+  },
   "MascotPanelAccessories": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -9102,7 +9340,8 @@
     "secondaryLabel": "string",
     "secondaryHref": "string",
     "image": "string",
-    "imageAlt": "string"
+    "imageAlt": "string",
+    "visual": "ReactNode"
    }
   },
   "LogosSection": {
@@ -10171,6 +10410,212 @@
    "kind": "value",
    "type": "FamilyProduct[]",
    "doc": "Every Dopler product, in the order the row shows them."
+  },
+  "matchLandingSlots": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(slots: readonly LandingSlot[], types: readonly string[]) => { slot: LandingSlot; from: number; to: number }[] | null",
+   "doc": "The structure's slots matched against the section types, in order; null if they don't fit."
+  },
+  "checkLandingPlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(input: unknown) => LandingCheckResult",
+   "doc": "Checks a landing plan."
+  },
+  "formatLandingCheck": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(result: LandingCheckResult) => string",
+   "doc": "The result as lines for a terminal."
+  },
+  "landingEffects": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(entry: LandingEffectInfo) => [string, LandingEffectInfo]",
+   "doc": "Every effect a plan may name, by name."
+  },
+  "landingCoreEffects": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"GradientFx\", \"ParticleFx\"]",
+   "doc": "The core effects the kit draws itself."
+  },
+  "isCoreEffect": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(name: string) => name is LandingCoreEffect"
+  },
+  "sceneExamplePlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "LandingPlan",
+   "doc": "Fjell, a booking desk for mountain huts: the Scene structure."
+  },
+  "editorialExamplePlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "LandingPlan",
+   "doc": "Ember, the Friday update written from the week's work: the Editorial structure."
+  },
+  "documentExamplePlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "LandingPlan",
+   "doc": "Halden & Co, bookkeeping that closes a studio's month: the Document structure."
+  },
+  "cinemaExamplePlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "LandingPlan",
+   "doc": "Ember 4, launched like a premiere: the Cinema structure on a stage world."
+  },
+  "tourExamplePlan": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "LandingPlan",
+   "doc": "Halden & Co's month-end, walked through: the Tour structure, drawn illustrated."
+  },
+  "landingExamplePlans": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "{ readonly scene: LandingPlan; readonly editorial: LandingPlan; readonly document: LandingPlan; readonly cinema: LandingPlan; readonly tour: LandingPlan; }",
+   "doc": "The worked plans, by structure."
+  },
+  "landingGuide": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(only?: LandingStructureId) => string",
+   "doc": "The structures as Markdown, for a model picking one: shape, when it suits, when not, the order of its sections and the layouts each may take."
+  },
+  "landingPlanVersion": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "1",
+   "doc": "The plan format's version; a newer major is refused rather than misread."
+  },
+  "landingStructureIds": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"scene\", \"editorial\", \"document\", \"cinema\", \"tour\"]",
+   "doc": "The page structures this version ships, in the order an agent reads them."
+  },
+  "customSectionType": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "\"custom\"",
+   "doc": "A section the app draws itself: a product's own block, keyed by name."
+  },
+  "landingAccentIds": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"reveal\", \"count\", \"letter\", \"tilt\"]",
+   "doc": "The small touches across the page."
+  },
+  "landingProofMotions": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"marquee\", \"carousel\", \"still\"]",
+   "doc": "How the Proof slot moves: logos or quotes in a loop, a turning carousel, or still."
+  },
+  "landingShowMotions": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"bento\", \"pinned\", \"track\", \"still\"]",
+   "doc": "How the Show slot moves: a bento of mixed spans, pinned scroll (the visual stays while the steps pass), a track of screens that scale toward the front, or still."
+  },
+  "parseLandingPreset": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(input: string | Partial<LandingPresetWords>) => { ok: true; words: LandingPresetWords } | { ok: false; message: string }",
+   "doc": "Reads \"interstellar documentation realistic\", \"interstellar,documentation,realistic\" or `{ world, purpose, rendering }`."
+  },
+  "structureForPreset": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(words: LandingPresetWords) => LandingStructureId",
+   "doc": "The structure the words pick: the purpose's first fit, the world breaking a tie."
+  },
+  "effectForPreset": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(words: LandingPresetWords, slot: \"stage\" | \"moment\", avoid?: string) => LandingEffectPlan | undefined",
+   "doc": "An effect from the world with the rendering's look, or nothing for typographic pages."
+  },
+  "planFromPreset": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(words: LandingPresetWords, options?: { product?: string; place?: string }) => LandingPlan",
+   "doc": "A first draft of `landing.plan.json` from three words: the structure, the effects in Stage and Moment with the rendering's look, the accents, the theme and a starting palette."
+  },
+  "landingPresetGuide": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "() => string",
+   "doc": "The axes as Markdown, for `once-ui landing presets`."
+  },
+  "landingPresets": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "{ worlds: Record<string, LandingPresetWorld>; purposes: Record<string, LandingPresetPurpose>; renderings: Record<string, LandingPresetRendering>; }",
+   "doc": "The three axes and their words."
+  },
+  "landingWorldIds": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(w: LandingPresetWorld) => string"
+  },
+  "landingPurposeIds": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(p: LandingPresetPurpose) => string"
+  },
+  "landingRenderingIds": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(r: LandingPresetRendering) => string"
+  },
+  "draftMark": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "\"✎\"",
+   "doc": "Marks text an agent still has to write; the check refuses a plan that has any."
+  },
+  "landingStructures": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "Record<LandingStructureId, LandingStructure>",
+   "doc": "The structures, by id."
   },
   "randomMascotDesign": {
    "group": "blocks",

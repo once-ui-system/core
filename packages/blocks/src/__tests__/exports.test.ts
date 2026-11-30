@@ -86,6 +86,26 @@ const LANDING_KIT = [
   "landingGuide",
   "landingStructures",
   "sceneExamplePlan",
+  // Phase 2: presets, effects, motion and two more structures.
+  "cinemaExamplePlan",
+  "tourExamplePlan",
+  "draftMark",
+  "effectForPreset",
+  "isCoreEffect",
+  "landingAccentIds",
+  "landingCoreEffects",
+  "landingEffects",
+  "landingPresetGuide",
+  "landingPresets",
+  "landingProofMotions",
+  "landingPurposeIds",
+  "landingRenderingIds",
+  "landingShowMotions",
+  "landingWorldIds",
+  "matchLandingSlots",
+  "parseLandingPreset",
+  "planFromPreset",
+  "structureForPreset",
 ];
 
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */

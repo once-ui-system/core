@@ -1,14 +1,19 @@
 import { rows } from "../sections/props.js";
 import { type SectionType, sectionSchemas } from "../sections/schema.js";
+import { isCoreEffect, landingEffects } from "./effects.js";
 import {
   customSectionType,
   type LandingPlan,
   type LandingSectionPlan,
   type LandingSectionType,
   type LandingStructureId,
+  landingAccentIds,
   landingPlanVersion,
+  landingProofMotions,
+  landingShowMotions,
   landingStructureIds,
 } from "./plan.js";
+import { draftMark, landingPresets, parseLandingPreset } from "./presets.js";
 import { type LandingSlot, type LandingStructure, landingStructures } from "./structures.js";
 
 // The check an agent runs on its plan before it builds: `once-ui landing
@@ -36,7 +41,20 @@ export type LandingIssueCode =
   | "thin-section"
   | "label-missing"
   | "style-seed"
-  | "style-font";
+  | "style-font"
+  | "preset-unknown"
+  | "draft-copy"
+  | "effect-unknown"
+  | "effect-off-structure"
+  | "effect-budget"
+  | "effect-pro"
+  | "effect-look"
+  | "moment-placement"
+  | "motion-unknown"
+  | "motion-off-structure"
+  | "motion-thin"
+  | "motion-unused"
+  | "slot-thin";
 
 export interface LandingIssue {
   code: LandingIssueCode;
@@ -79,7 +97,7 @@ function look(type: string, layout: string): string {
 }
 
 /** The structure's slots matched against the section types, in order; null if they don't fit. */
-function matchSlots(
+export function matchLandingSlots(
   slots: readonly LandingSlot[],
   types: readonly string[],
 ): { slot: LandingSlot; from: number; to: number }[] | null {
@@ -262,8 +280,21 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
 
   // The whole page against the structure.
   if (structure) {
-    if (!matchSlots(structure.slots, types))
-      error("structure-fit", "sections", explainFit(structure, types));
+    const runs = matchLandingSlots(structure.slots, types);
+    if (!runs) error("structure-fit", "sections", explainFit(structure, types));
+    for (const run of runs ?? []) {
+      const least = run.slot.minItems;
+      if (!least) continue;
+      for (let index = run.from; index < run.to; index++) {
+        const count = itemCount(sections[index] as LandingSectionPlan);
+        if (count !== null && count < least)
+          error(
+            "slot-thin",
+            `sections[${index}].props`,
+            `${structure.name}'s ${run.slot.role} need ${least} or more items; this one has ${count}. Add them, or pick a structure the product can fill.`,
+          );
+      }
+    }
 
     const hero = sections[0];
     if (structure.heroArtwork && types[0] === "hero" && !str(hero?.artwork))
@@ -273,13 +304,13 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
         `${structure.name} opens on the product's own artwork. Name it in the hero's \`artwork\` and draw it with \`renderArtwork\`; without it, pick "editorial".`,
       );
 
-    if (structure.id !== "scene")
+    if (structure.id === "editorial" || structure.id === "document" || structure.id === "cinema")
       sections.forEach((section, index) => {
         if (index > 0 && !str(section.label))
           warn(
             "label-missing",
             `sections[${index}].label`,
-            `${structure.name}'s frame prints each section's \`label\`; name it in the world's words ("${structure.id === "document" ? "Payments" : "How it's printed"}"), or it falls back to "${types[index]}".`,
+            `${structure.name}'s frame prints each section's \`label\`; name it in the world's words ("${structure.id === "document" ? "Payments" : structure.id === "cinema" ? "The first season" : "How it's printed"}"), or it falls back to "${types[index]}".`,
           );
       });
   }
@@ -344,6 +375,18 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
       "Set a heading font that suits the world: every page on the default face starts to look alike.",
     );
 
+  // The motion: five slots, two canvases at most, each slot as the structure allows.
+  checkMotion(plan, structure, sections, types, error, warn);
+
+  // Copy the preset draft left for the agent to write.
+  const drafts = findDrafts(plan);
+  if (drafts.length)
+    error(
+      "draft-copy",
+      drafts[0] as string,
+      `${drafts.length} line${drafts.length === 1 ? "" : "s"} still marked ${draftMark} from the preset draft (first at ${drafts[0]}). Write them in the product's words.`,
+    );
+
   return done();
 }
 
@@ -361,4 +404,248 @@ export function formatLandingCheck(result: LandingCheckResult): string {
       : `Plan refused: ${result.errors.length} error${result.errors.length === 1 ? "" : "s"}.`,
   );
   return out.join("\n");
+}
+
+type Report = (code: LandingIssueCode, path: string, message: string) => void;
+
+/** Paths of every string in the plan still marked as preset draft. */
+function findDrafts(value: unknown, path = "plan", out: string[] = []): string[] {
+  if (typeof value === "string") {
+    if (value.includes(draftMark)) out.push(path.replace(/^plan\.?/, "") || "plan");
+  } else if (Array.isArray(value)) {
+    for (const [i, v] of value.entries()) findDrafts(v, `${path}[${i}]`, out);
+  } else if (isObject(value))
+    for (const [key, v] of Object.entries(value)) findDrafts(v, `${path}.${key}`, out);
+  return out;
+}
+
+/** The least items a moving Proof or Show needs before it reads as motion, not a gap. */
+const MOTION_LEAST: Record<string, number> = {
+  "proof:marquee": 5,
+  "proof:carousel": 3,
+  "show:bento": 4,
+  "show:pinned": 3,
+  "show:track": 3,
+};
+
+function checkEffect(
+  value: unknown,
+  path: string,
+  slot: "stage" | "moment",
+  look: string | null | undefined,
+  error: Report,
+  warn: Report,
+): string | null {
+  if (!isObject(value)) {
+    error(
+      "effect-unknown",
+      path,
+      `\`motion.${slot}\` is an object: { "effect": "BlackHole", "props": { … } }.`,
+    );
+    return null;
+  }
+  const name = str(value.effect);
+  const info = landingEffects[name];
+  if (!info) {
+    error(
+      "effect-unknown",
+      `${path}.effect`,
+      `"${name}" is not an effect the kit knows. Use one of ${Object.keys(landingEffects).join(", ")}.`,
+    );
+    return null;
+  }
+  if (info.tier === "pro") {
+    const fallback = isObject(value.fallback) ? str(value.fallback.effect) : "";
+    if (fallback && !isCoreEffect(fallback))
+      error(
+        "effect-unknown",
+        `${path}.fallback.effect`,
+        `The fallback is drawn without Pro, so it is a core effect: GradientFx or ParticleFx, not "${fallback}".`,
+      );
+    warn(
+      "effect-pro",
+      `${path}.effect`,
+      `${name} is a Once UI Pro effect: copy it into the app and draw it with \`renderEffect\`. Without it the page draws ${fallback || "the world's core effect"} in its place.`,
+    );
+  }
+  const props = isObject(value.props) ? value.props : {};
+  if (look && info.look && props.look !== undefined && props.look !== look)
+    warn(
+      "effect-look",
+      `${path}.props.look`,
+      `The preset's rendering draws effects "${look}", but ${name} is set to "${String(props.look)}".`,
+    );
+  return name;
+}
+
+function checkMotion(
+  plan: Partial<LandingPlan> & Record<string, unknown>,
+  structure: LandingStructure | null,
+  sections: LandingSectionPlan[],
+  types: string[],
+  error: Report,
+  warn: Report,
+) {
+  // The preset's words, when the plan keeps them.
+  let rendering: string | undefined;
+  if (plan.preset !== undefined) {
+    const parsed = parseLandingPreset(isObject(plan.preset) ? plan.preset : {});
+    if (!parsed.ok) error("preset-unknown", "preset", parsed.message);
+    else rendering = parsed.words.rendering;
+  }
+  const look = rendering !== undefined ? landingPresets.renderings[rendering]?.look : undefined;
+
+  const motion = plan.motion;
+  if (motion === undefined) return;
+  if (!isObject(motion)) {
+    error(
+      "motion-unknown",
+      "motion",
+      "`motion` is an object with stage, proof, show, moment and accents.",
+    );
+    return;
+  }
+
+  const canvases: string[] = [];
+  if (motion.stage !== undefined) {
+    if (structure && structure.motion.stage === "none")
+      error(
+        "effect-off-structure",
+        "motion.stage",
+        `${structure.name} has no Stage: its ${structure.id === "editorial" ? "headline" : "opening"} is the hero. Move the effect to \`motion.moment\` or drop it.`,
+      );
+    const name = checkEffect(motion.stage, "motion.stage", "stage", look, error, warn);
+    if (name) canvases.push(name);
+    const side = isObject(motion.stage) ? motion.stage.side : undefined;
+    if (side !== undefined && !["right", "left", "behind"].includes(String(side)))
+      error("motion-unknown", "motion.stage.side", '`side` is "right", "left" or "behind".');
+  }
+  if (motion.moment !== undefined) {
+    if (structure && structure.motion.moment === "no")
+      error(
+        "effect-off-structure",
+        "motion.moment",
+        `${structure.name} has no Moment band: its rhythm is the point. Leave \`motion.moment\` out.`,
+      );
+    const name = checkEffect(motion.moment, "motion.moment", "moment", look, error, warn);
+    if (name) canvases.push(name);
+    if (isObject(motion.moment)) {
+      if (!str(motion.moment.line))
+        error(
+          "motion-unknown",
+          "motion.moment.line",
+          "A Moment carries one large line: set `line`.",
+        );
+      const after = str(motion.moment.after);
+      if (after) {
+        const index = sections.findIndex((section) => section.id === after);
+        if (index < 0)
+          error("moment-placement", "motion.moment.after", `No section has the id "${after}".`);
+        else if (index === 0 && motion.stage !== undefined)
+          error(
+            "moment-placement",
+            "motion.moment.after",
+            "The Moment right after the hero puts two canvas effects on one screen. Place it after a later section.",
+          );
+      }
+    }
+  } else if (structure?.motion.moment === "yes")
+    warn(
+      "motion-unused",
+      "motion.moment",
+      `${structure.name} expects a Moment band before its ${structure.motion.momentBefore}: one effect and one large line.`,
+    );
+  if (canvases.length > 2)
+    error(
+      "effect-budget",
+      "motion",
+      "No more than two canvas effects on a page: one Stage and one Moment.",
+    );
+  if (canvases.length === 2 && canvases[0] === canvases[1])
+    warn(
+      "effect-budget",
+      "motion.moment.effect",
+      `Stage and Moment are both ${canvases[0]}; the second reads as a repeat. Take the Moment from the world's other effects.`,
+    );
+  if (rendering === "typographic" && canvases.length)
+    error(
+      "effect-off-structure",
+      motion.stage !== undefined ? "motion.stage" : "motion.moment",
+      "A typographic page has no canvas effect: its motion is in the type. Drop the effect, or pick another rendering.",
+    );
+
+  // Proof and Show: a motion the structure allows, on enough items to move.
+  const slots: ["proof" | "show", readonly string[]][] = [
+    ["proof", landingProofMotions],
+    ["show", landingShowMotions],
+  ];
+  for (const [slot, known] of slots) {
+    const value = motion[slot];
+    if (value === undefined) continue;
+    if (!known.includes(String(value))) {
+      error("motion-unknown", `motion.${slot}`, `\`${slot}\` is one of ${known.join(", ")}.`);
+      continue;
+    }
+    if (!structure) continue;
+    const allowed = structure.motion[slot];
+    if (!(allowed.motions as readonly string[]).includes(String(value))) {
+      error(
+        "motion-off-structure",
+        `motion.${slot}`,
+        `${structure.name} moves its ${slot} as ${allowed.motions.join(" or ")}, not "${String(value)}".`,
+      );
+      continue;
+    }
+    if (value === "still") continue;
+    const index = types.findIndex(
+      (type, i) =>
+        i > 0 &&
+        (allowed.types as readonly string[]).includes(type) &&
+        (slot === "show" || type === "testimonials" || type === "logos"),
+    );
+    if (index < 0) {
+      warn(
+        "motion-unused",
+        `motion.${slot}`,
+        `Nothing carries ${slot}: add a ${allowed.types.join(" or ")} section, or leave \`${slot}\` out.`,
+      );
+      continue;
+    }
+    const least = MOTION_LEAST[`${slot}:${String(value)}`];
+    const count = itemCount(sections[index] as LandingSectionPlan);
+    if (least && count !== null && count < least)
+      error(
+        "motion-thin",
+        `sections[${index}].props`,
+        `A ${String(value)} needs ${least} or more items to move; this ${types[index]} section has ${count}. Add items, or set \`${slot}\` to "still".`,
+      );
+  }
+
+  // Accents.
+  if (motion.accents !== undefined) {
+    if (!Array.isArray(motion.accents))
+      error(
+        "motion-unknown",
+        "motion.accents",
+        `\`accents\` is a list of ${landingAccentIds.join(", ")}.`,
+      );
+    else
+      motion.accents.forEach((accent, index) => {
+        if (!(landingAccentIds as readonly string[]).includes(String(accent)))
+          error(
+            "motion-unknown",
+            `motion.accents[${index}]`,
+            `"${String(accent)}" is not an accent. Use ${landingAccentIds.join(", ")}.`,
+          );
+        else if (
+          structure &&
+          !(structure.motion.accents as readonly string[]).includes(String(accent))
+        )
+          warn(
+            "motion-off-structure",
+            `motion.accents[${index}]`,
+            `${structure.name} keeps to ${structure.motion.accents.join(", ")}; "${String(accent)}" pulls against its rhythm.`,
+          );
+      });
+  }
 }

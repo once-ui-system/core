@@ -186,6 +186,9 @@ importers:
       '@once-ui-system/core':
         specifier: workspace:*
         version: link:../core
+      '@once-ui-system/fx':
+        specifier: workspace:*
+        version: link:../fx
       '@testing-library/jest-dom':
         specifier: ^7.0.0
         version: 7.0.0(@testing-library/dom@10.4.1)
