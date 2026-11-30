@@ -80,7 +80,7 @@ const NavItem = ({
       truncate={truncate}
       tone={tone}
       className={classNames(
-        variant === "minimal" && styles.quiet,
+        variant === "minimal" ? styles.quiet : selected ? !toned && styles.current : styles.row,
         !size && density === "spacious" && styles.spacious,
         className,
       )}

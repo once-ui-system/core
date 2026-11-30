@@ -1,4 +1,4 @@
-// node runner/run.mjs [--n 3] [--arms bridge,browser] [--tasks settings,danger] [--model claude-opus-5-5]
+// node runner/run.mjs [--out results] [--n 3] [--arms bridge,browser] [--tasks settings,danger] [--model claude-opus-5-5]
 // Runs each task in each arm n times on a fresh page and writes
 // results/<model>/<task>-<arm>-<i>.json. Needs BENCHMARK_ANTHROPIC_API_KEY
 // (and ANTHROPIC_WORKSPACE_ID when the key is not workspace-scoped).
@@ -119,7 +119,7 @@ async function runOnce(task, armId) {
 }
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const outDir = path.join(here, "..", "results", model);
+const outDir = path.join(here, "..", args.out ?? "results", model);
 mkdirSync(outDir, { recursive: true });
 let total = 0;
 for (const taskId of taskIds) {

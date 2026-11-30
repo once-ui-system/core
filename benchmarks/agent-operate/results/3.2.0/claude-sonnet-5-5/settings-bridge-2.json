@@ -1,0 +1,138 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 9,
+  "turns": 8,
+  "usage": {
+    "input": 18,
+    "output": 815,
+    "cacheRead": 18296,
+    "cacheWrite": 2356
+  },
+  "cost": 0.0159056,
+  "seconds": 7.588,
+  "stop": "end_turn",
+  "finalText": "I made all the changes and pressed Save changes:\n- Display name is \"Ada Lovelace\".\n- Email is \"ada@example.com\".\n- Timezone is Central European Time.\n- Product updates is off.\n- The weekly digest \"Send at\" value is 7. The field takes a plain number, so I assumed it means 7 a.m.\n\nThe save button gave no confirmation message, so I can't confirm the save went through.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c5",
+        "text": "Central"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c1",
+        "text": ""
+      },
+      "bytes": 210
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          },
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 452
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "profile"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c6",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 87
+    }
+  ],
+  "pageErrors": []
+}

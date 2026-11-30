@@ -1,0 +1,91 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 10,
+  "turns": 7,
+  "usage": {
+    "input": 16,
+    "output": 731,
+    "cacheRead": 33174,
+    "cacheWrite": 11734
+  },
+  "cost": 0.0399944,
+  "seconds": 10.754,
+  "stop": "end_turn",
+  "finalText": "I updated everything you asked for. The profile changes were saved, and the app confirmed with a \"Profile saved\" message.\n\n- **Profile:** Display name is \"Ada Lovelace\", email is ada@example.com, and timezone is Central European Time.\n- **Notifications:** Product updates is off. The weekly digest is still on and now sends at 7.\n\nThe Notifications tab has no Save button. I can't confirm the product updates and digest changes were saved, though both show the new values.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "text": "7"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2517
+    }
+  ],
+  "pageErrors": []
+}

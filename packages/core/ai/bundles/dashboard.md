@@ -354,17 +354,28 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - vert?: boolean
 - style?: React.CSSProperties
 
-### Drawer
+### Sidebar
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
-- open: boolean
-- onClose: () => void
-- side?: "left" | "right" | "top" | "bottom" = right
-- size?: "s" | "m" | "l" | "full" = m
-- title, description, footer, children?: ReactNode
-- showClose, closeOnClickaway?: boolean = true
-- closeLabel?: string = Close
-- flush?: boolean = false
-- initialFocusRef, returnFocusRef?: RefObject<HTMLElement | null>
+- collapsible?: SidebarCollapsible
+- resizable, expandOnHover, defaultCollapsed, collapsed?: boolean
+- railWidth, defaultWidth, width, minWidth, maxWidth?: number
+- labels?: { resize?: string; menu?: string }
+- mobileSide?: "left" | "bottom"
+- onWidthChange?: (width: number) => void
+- onCollapsedChange?: (collapsed: boolean) => void
+- persist?: string
+- shortcut?: string | false
+- mobileBelow?: "xs" | "s" | "m" | "l" | false
+
+### SidebarTrigger
+- icon?: IconName
+- tooltip?: ReactNode
+- size?: React.ComponentProps<typeof IconButton>["size"]
+- variant?: React.ComponentProps<typeof IconButton>["variant"] = tertiary
+- className?: string
+- style?: React.CSSProperties
+- onClick?: React.MouseEventHandler<HTMLElement>
+- labels?: { collapse?: string; expand?: string; menu?: string }
 
 ### NavItem
 Extends ToggleButton.
@@ -658,6 +669,7 @@ type ScrollerLabels = { previous?: string; next?: string }
 type SeriesConfig = { key: SeriesKey<DataPoint>; label?: string; color?: ColorValue; format?: ValueFormat }
 type SeriesKey = Extract<keyof T, string>
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
+type SidebarCollapsible = "false" | "rail" | "offcanvas"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 type Speed = "number" | "medium" | "slow" | "fast"
@@ -708,7 +720,7 @@ type ValueFormat = "number" | "compact" | "percent" | "NumberFormatOptions" | (v
 
 - Column surface recipe — not Card
 - CountFx or display-strong-s with viewport latch
-- Inside an app: the layout shell below — the pane scrolls with height="below-header", the sidebar hides at s and a Drawer holds the same nav on a phone
+- Inside an app: the layout shell below — core's Sidebar (never a hand-built one), the content panel scrolls with overflowY="auto" inside a height="100dvh" row, and below s the Sidebar is a drawer opened by a SidebarTrigger
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 
 ## Recipes
@@ -740,75 +752,57 @@ For stats, drive `CountFx` value from the same latch: `<CountFx value={seen ? 24
 
 ### 1. App shell with a sidebar
 
-The one agents get wrong most often. A dashboard built without this scrolls the
-whole document, so the header and sidebar slide away and the nav has to be
-scrolled back to.
+Core's `Sidebar` family is the frame: never hand-build one from a sticky
+`Column`, a `Drawer` and your own collapse state. It owns the width, the
+resize handle, the fold to an icon rail (⌘B, kept in a cookie) and the phone
+drawer. Mount it once, in the `layout.tsx` of the routes it frames.
 
 ```tsx
-// The drawer is open for the path it was opened on: a link in it closes it.
-const [menuPath, setMenuPath] = useState<string | null>(null);
-const menuOpen = menuPath === pathname;
-
-<Column fill horizontal="center" flex={1}>
-  <Row height="56" fillWidth vertical="center" paddingX="16" gap="8">  {/* 56px: --header-height */}
-    <Row hide s={{ hide: false }}>
-      <IconButton icon="moreHorizontal" variant="tertiary" tooltip="Menu"
-        aria-expanded={menuOpen} onClick={() => setMenuPath(pathname)} />
-    </Row>
-    {/* logo, search, account */}
-  </Row>
-  <Row fill paddingX="8">
-    <Column s={{ hide: true }} maxWidth="18rem" fitHeight position="sticky" top="56">
-      <SideNav nav={nav} pathname={pathname} />
+<SidebarProvider persist="app" defaultWidth={saved.width} defaultCollapsed={saved.collapsed}>
+  <Row fillWidth height="100dvh" padding="8" gap="8">
+    <Sidebar aria-label="Workspace" expandOnHover>
+      <SidebarHeader>
+        <Row fillWidth gap="4" vertical="center">
+          <Column flex={1} minWidth={0}>
+            <WorkspaceSwitcher items={workspaces} value={workspace} onValueChange={setWorkspace} />
+          </Column>
+          <SidebarTrigger icon="sidebar" />
+        </Row>
+      </SidebarHeader>
+      <SidebarContent>
+        <SideNav nav={nav} pathname={pathname} />
+      </SidebarContent>
+      <SidebarFooter>
+        <Nav density="compact" aria-label="Account">
+          <NavItem icon="help" label="Help" href="/help" />
+          <NavItem label={user.name} href="/account" prefix={<Avatar size="xs" src={user.avatar} />} />
+        </Nav>
+      </SidebarFooter>
+    </Sidebar>
+    <Column as="main" flex={1} minWidth={0} overflowY="auto" horizontal="center"
+      background="surface" border radius="l">
+      <Row hide s={{ hide: false }} fillWidth padding="8"><SidebarTrigger /></Row>
+      <Column maxWidth="xl" gap="m" paddingX="24" paddingY="32" fitHeight>{children}</Column>
     </Column>
-    <Row fill horizontal="center" topRadius="l" overflow="hidden">
-      <Row
-        height="below-header"
-        overflowY="auto"
-        topRadius="l"
-        horizontal="center"
-        fillWidth
-        background="surface">
-        <Column maxWidth="xl" gap="m" paddingY="32" fitHeight>
-          {children}
-        </Column>
-      </Row>
-    </Row>
   </Row>
-  <Drawer open={menuOpen} onClose={() => setMenuPath(null)} side="left" size="s" title="Menu" flush>
-    <Column paddingTop="64" paddingBottom="16">
-      <SideNav nav={nav} pathname={pathname} />
-    </Column>
-  </Drawer>
-</Column>
+</SidebarProvider>
 ```
 
-What each part is doing:
-
-- **The pane scrolls, not the page.** `height="below-header"` plus
-  `overflowY="auto"` is what keeps the header and sidebar in place. It is
-  `calc(100dvh - var(--header-height))`, written once as a utility class:
-  `dvh`, not `vh` — on mobile `vh` ignores the browser chrome and the pane runs
-  off-screen. Never restate the header height in a `calc()` of your own.
-- **`--header-height`** is 56px (`var(--static-space-56)`) by default, the
-  header this recipe uses. A shell with a different header sets it once on
-  `:root`; `height`, `minHeight` and `maxHeight` all take `"below-header"`,
-  and a mobile menu hanging from the header takes `maxHeight="below-header"`.
-- **`position="sticky" top="56"`** on the sidebar, matching the header height
-  (`top="calc(var(--header-height))"` follows a non-default one). `fitHeight`
-  so it does not stretch and fight the sticky.
-- **`topRadius="l"` + `background="surface"`** is what makes the content read as
-  a panel sitting on the page rather than the page itself. The radius is on the
-  top only, since the bottom is off-screen.
-- **`s={{ hide: true }}`** rather than a media query. The mobile nav is a
-  separate surface, not this one reflowed: a **`Drawer`** from the left,
-  holding the same `SideNav`, opened by a header button that only shows at `s`
-  (`hide s={{ hide: false }}`). Drawer brings the focus trap, scroll lock,
-  Escape and focus return a hand-made overlay misses; `flush` keeps its
-  `title` for screen readers only. Tie it to the path it was opened on, as
-  above, and following a link closes it without an effect.
-- **`maxWidth="xl"`** inside the pane. A dashboard is wider than a document;
-  `"m"` is for reading.
+- **The look:** the workspace switcher and the fold button on top, flat
+  groups split by `Line`s in the middle, help and the account at the foot.
+  Folded, it is an icon rail; `expandOnHover` peeks it open over the page.
+- **Remember it:** `saved = parseSidebarCookie(cookies().get(sidebarCookieName("app"))?.value)`
+  on the server, so the first paint has the right width.
+- **The pane scrolls, not the page:** `height="100dvh"` on the row and
+  `overflowY="auto"` on `main`; `minWidth={0}` lets wide tables scroll inside it.
+  `background="surface"` + `radius="l"` makes the content a panel on the page.
+- **Phones:** below `s` the Sidebar is a left drawer with the same children;
+  the `SidebarTrigger` in `main` opens it and following a link closes it. An
+  app used on a phone instead puts its four main places in a `TabBar` at the
+  end of `main`, a `TabBarSidebarTrigger` ("More") last, and
+  `mobileSide="bottom"` on the Sidebar.
+- A top bar is optional: breadcrumbs and a Search button that opens `Kbar`
+  (`open`, `onOpenChange`) go at the top of `main`.
 
 ## Gold example (`examples/dashboard.tsx`)
 
