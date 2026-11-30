@@ -29,7 +29,8 @@
   "toneFormat": "ValueFormat",
   "subKey": "SeriesKey<DataPoint>",
   "gainColor": "ColorValue",
-  "lossColor": "ColorValue"
+  "lossColor": "ColorValue",
+  "details": "(row: DataPoint) => readonly string[]"
  },
  "tags": [
   "data",

@@ -26,6 +26,7 @@
   "Tab",
   "TabPanel"
  ],
+ "avoid": "Tabs that change the URL: use PageTabs",
  "mixinsRef": [
   "CommonProps",
   "DisplayProps",

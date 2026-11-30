@@ -17,7 +17,8 @@
   "delta": "StatTileDelta",
   "chart": "ReactNode",
   "href": "string",
-  "loading": "boolean = false"
+  "loading": "boolean = false",
+  "size": "\"s\" | \"m\" = m"
  },
  "tags": [
   "dashboard"

@@ -183,6 +183,12 @@
    "type": "readonly string[]",
    "doc": "What `WorkingIndicator` cycles through by default."
   },
+  "createLayoutMetadata": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(props: Omit<MetaProps, \"canonical\" | \"path\" | \"alternates\">) => GeneratedMetadata",
+   "doc": "Metadata for a layout (also `Meta.layout`): the site's title, description, base URL and social card, with no canonical, no `og:url` and no language alternates."
+  },
   "reactionMotion": {
    "group": "modules",
    "kind": "function",
@@ -1447,6 +1453,16 @@
    "required": "!boolean",
    "describedBy": "string"
   },
+  "GeneratedMetadata": {
+   "metadataBase": "!URL",
+   "title": "!string",
+   "description": "!string",
+   "openGraph": "!{ title: string; description: string; type: \"website\" | \"article\"; publishedTime?: string; /** Left out by `Meta.layout`. */ url?: string; images: { url: string; alt: string }[]; }",
+   "twitter": "!{ card: \"summary_large_image\"; title: string; description: string; images: string[]; }",
+   "authors": "{ name: string; url?: string }[]",
+   "robots": "string",
+   "alternates": "{ canonical?: string; languages?: Record<string, string>; }"
+  },
   "GroupKey": [
    "body",
    "eyes",
@@ -1748,6 +1764,7 @@
    "pageSize": "number",
    "latency": "number"
   },
+  "MetaProps": "Meta props",
   "MotionCapability": {
    "prefersReducedMotion": "!boolean",
    "isLowEnd": "!boolean",
