@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { add } from "./commands/add.js";
 import { brand } from "./commands/brand.js";
 import { create } from "./commands/create.js";
+import { landing } from "./commands/landing.js";
 import { list } from "./commands/list.js";
 import { login, logout, whoami } from "./commands/login.js";
 import { migrate } from "./commands/migrate.js";
@@ -34,6 +35,10 @@ Usage
   once-ui brand list            Your saved brands
   once-ui brand pull <id> [dir] Write a saved brand into an app: logo slots, icons,
                                 once-ui.config color (brandSeed) and heading font
+  once-ui landing structures    Landing page structures, and when each suits
+  once-ui landing example <structure> [--write]
+                                A worked landing.plan.json for a structure
+  once-ui landing check [file]  Check landing.plan.json before building the page
   once-ui list                  Surfaces and slices in the current Stack release, and which you own
   once-ui login [--no-browser]  Sign in through once-ui.com in your browser
   once-ui login --token oui_…   Or save an access token (pipe one in, or set ONCE_UI_TOKEN)
@@ -68,6 +73,7 @@ async function main(argv: string[]) {
       pick: { type: "string" },
       engine: { type: "string" },
       overwrite: { type: "boolean" },
+      write: { type: "boolean" },
       css: { type: "boolean" },
       force: { type: "boolean" },
       "dry-run": { type: "boolean" },
@@ -109,6 +115,9 @@ async function main(argv: string[]) {
         dryRun: values["dry-run"],
         install: !values["no-install"],
       });
+    case "landing":
+      process.exitCode = await landing(rest, { write: values.write });
+      return;
     case "migrate":
       return migrate(rest[0], rest[1], {
         dryRun: values["dry-run"],

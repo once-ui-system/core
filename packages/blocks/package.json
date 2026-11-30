@@ -1,7 +1,7 @@
 {
   "name": "@once-ui-system/blocks",
   "version": "3.2.0",
-  "description": "Once UI blocks: Banner, Book, LogoCloud, ScrollToTop, StylePanel and StyleOverlay, compositions on top of @once-ui-system/core.",
+  "description": "Once UI blocks: Banner, Book, LogoCloud, ScrollToTop, StylePanel, StyleOverlay, page sections and the landing kit, compositions on top of @once-ui-system/core.",
   "keywords": [
     "once-ui",
     "react",
@@ -35,6 +35,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./landing": {
+      "types": "./dist/landing/index.d.ts",
+      "default": "./dist/landing/index.js"
     },
     "./package.json": "./package.json"
   },
