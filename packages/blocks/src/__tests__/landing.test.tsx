@@ -8,8 +8,8 @@ import {
   editorialExamplePlan,
   formatLandingCheck,
   LANDING_STRUCTURE_IDS,
-  type LandingPlan,
   LandingPage,
+  type LandingPlan,
   landingExamplePlans,
   landingGuide,
   landingStructures,
@@ -152,7 +152,8 @@ describe("checkLandingPlan", () => {
 
   it("warns, without refusing, on thin sections and a default font", () => {
     const plan = clone(sceneExamplePlan);
-    (plan.sections[1]?.props as { items: unknown[] }).items.splice(1);
+    const features = plan.sections[1]?.props as { items: unknown[] };
+    features.items.splice(1);
     delete plan.style?.fonts;
     const result = checkLandingPlan(plan);
     expect(result.ok).toBe(true);
