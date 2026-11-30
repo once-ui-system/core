@@ -1,6 +1,7 @@
 import classNames from "clsx";
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import type { GridBreakpointProps, GridLayoutProps, GridProps } from "../interfaces.js";
+import { warnRemMaxWidth } from "../internal/remHabit.js";
 import type { ColorScheme, ColorWeight } from "../types.js";
 import { alphaColorStyle } from "../utils/colorAlpha.js";
 import { cursorProps } from "../utils/cursor.js";
@@ -168,6 +169,8 @@ const ServerGrid = ({
   children,
   ...rest
 }: ServerGridProps & { ref?: Ref<HTMLElement> }) => {
+  warnRemMaxWidth("Grid", maxWidth);
+
   // Cascade breakpoints: larger breakpoint styles flow down to smaller ones
   // Order: xl > l > m > s > xs
   // `xl` leads the cascade; the code used to start at `l` and drop it.

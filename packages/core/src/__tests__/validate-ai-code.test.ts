@@ -974,6 +974,39 @@ describe("size.rem", () => {
     ).not.toContain("size.rem");
     expect(rules(`<Background width={4} height={4} />`)).not.toContain("size.rem");
   });
+
+  // 3.2.0 bench, t10: `maxWidth={90}` (90rem in 2.x) collapsed a page to 90 px.
+  it("flags a layout box sized with a 2.x rem number", () => {
+    const issue = issues(
+      `<Column maxWidth={90} gap="16"><Heading>Homes</Heading>{children}</Column>`,
+    ).find((i) => i.rule === "size.rem");
+    expect(issue?.message).toMatch(/maxWidth=\{90\}.*90 px.*maxWidth="90rem".*maxWidth="90"/);
+    expect(rules(`<Row maxHeight={40}><Text>x</Text></Row>`)).toContain("size.rem");
+    expect(rules(`<Column width={14}><Select id="r" label="Role" /></Column>`)).toContain(
+      "size.rem",
+    );
+    expect(rules(`<Grid minWidth={20} columns="2">{children}</Grid>`)).toContain("size.rem");
+    expect(rules(`<Column flex={1} minWidth={16}><Heading>{title}</Heading></Column>`)).toContain(
+      "size.rem",
+    );
+  });
+
+  it("leaves icon boxes, bars, px strings and large numbers alone", () => {
+    for (const source of [
+      `<Row width={32} height={32} center><Text>L</Text></Row>`,
+      `<Row width={24} height={24}><Icon name="check" /></Row>`,
+      `<Row width={96} height={8} radius="full"><Row fillHeight width={40} /></Row>`,
+      `<Column maxWidth="90rem">{children}</Column>`,
+      `<Column maxWidth="m">{children}</Column>`,
+      `<Column maxWidth={320}>{children}</Column>`,
+      `<Row minWidth={0}>{children}</Row>`,
+      `<Column width={40} />`,
+      `<Avatar size={24} />`,
+      `<Media width={48} height={48} src="/a.png" />`,
+    ]) {
+      expect(rules(source), source).not.toContain("size.rem");
+    }
+  });
 });
 
 // The rules below each name the fix for a strict-tsc error agents made on a
