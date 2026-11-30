@@ -14,18 +14,15 @@
 }
 
 // Light theme: alpha greys stacked on the light page backdrop read as dirty
-// grey-on-grey (an open group's tint under a hovered or selected row). In
-// light the open group has no fill, the rail carries the hierarchy, a row
+// grey-on-grey (an open group's tint under a hovered or selected row). An
+// open group keeps a faint tint in both themes (neutral at 5%, a third of
+// `neutral-alpha-weak`), so it is there without muddying the rows on it; a row
 // hovers to a solid light grey with no outline, and the current row of a
 // neutral nav is a white chip with a hairline, as a field is. Brand and other
 // tones keep their tinted fill, which reads clean once nothing sits under it.
-// Dark keeps the alpha fills. Doubled to outrank ToggleButton's own rules.
+// Dark keeps the alpha fills on rows. Doubled to outrank ToggleButton's own rules.
 .group {
-    background: var(--neutral-alpha-weak);
-
-    @include in-theme(light) {
-        background: var(--static-transparent);
-    }
+    background: color-mix(in srgb, var(--neutral-alpha) 5%, transparent);
 }
 
 .row.row {
