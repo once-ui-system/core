@@ -49,6 +49,18 @@ navIcon: "heatmap"
 
 The cells are emerald by default; `color` takes any palette name or CSS colour. The scale under the grid reads "Less" to "More": rename its ends with `legend={{ less: "Kevesebb", more: "Több" }}`, or hide it with `legend={{ display: false }}`.
 
+## Hover details
+
+`details(row, column)` adds lines of your own to a cell's hover card and accessible name, under its value. It gets the row and the column's key, so a cell can say what its own number is made of.
+
+```tsx
+<Heatmap
+  data={dividends}
+  columns={["Jan", "Feb", "Mar" /* … */]}
+  details={(row, month) => [`${row.payers[month] ?? 0} companies paid`]}
+/>
+```
+
 ## API reference
 
 <PropsTable

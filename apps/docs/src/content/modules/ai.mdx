@@ -263,7 +263,10 @@ readSeedWords("royal-ink-cat");
 
 Some names stand for a real identity and draw a hand-made character instead of a generated one:
 `once-ui` is the Once UI mark come alive, `quasar` is Quasar, and every Dopler product (`stack`,
-`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. Spelling, case and dashes don't
+`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. `claude` draws Claude, the
+assistant the apps work with: a flat terracotta block with tall square eyes, little arms and four
+short legs. Use it wherever an app marks what Claude wrote or did, such as a reply "via Claude" or an
+assistant card. Spelling, case and dashes don't
 matter ("Once UI", "onceui"), but the whole seed has to be the name, so `once-ui-fan` is generated as
 usual. Props you pass still win, so the owner of an identity can recolour or dress it.
 
@@ -279,6 +282,7 @@ canonical mascot only to its owner and pass `canonical={false}` to everyone else
       code:
 `<Mascot seed="once-ui" />
 <Mascot seed="quasar" mood="happy" />
+<Mascot seed="claude" state="thinking" />
 
 // A name someone typed: canonical only for the identity's owner.
 const owned = mascotIdentity(agent.name)?.owner === workspace.owner;

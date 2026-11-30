@@ -101,6 +101,36 @@ A tile fills the width it is given, so lay several out in a `Grid` or a wrapping
   ]}
 />
 
+## StatTiles and the dense size
+
+`StatTiles` lays tiles out for you: as many across as `columns` on a wide screen (by default the number of tiles, up to four), at most three on a tablet and two on a phone, so a number never wraps mid-figure. `size="s"` is a dense tile for a strip of figures above a table or chart.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <StatTiles>
+      <StatTile size="s" label="Visitors" value="8,224" delta={{ label: "+12%", direction: "up", tone: "success" }} />
+      <StatTile size="s" label="Page views" value="21,903" />
+      <StatTile size="s" label="Bounce rate" value="38%" delta={{ label: "−3%", direction: "down", tone: "success" }} />
+      <StatTile size="s" label="Avg visit" value="2m 14s" hint="last 7 days" />
+    </StatTiles>
+  }
+  codes={[
+    {
+      language: "tsx",
+      label: "StatTiles",
+      code:
+`<StatTiles>
+  <StatTile size="s" label="Visitors" value="8,224" delta={{ label: "+12%", direction: "up", tone: "success" }} />
+  <StatTile size="s" label="Page views" value="21,903" />
+  <StatTile size="s" label="Bounce rate" value="38%" delta={{ label: "−3%", direction: "down", tone: "success" }} />
+  <StatTile size="s" label="Avg visit" value="2m 14s" hint="last 7 days" />
+</StatTiles>`,
+    },
+  ]}
+/>
+
 ## Delta
 
 `delta` shows the change since the last period beside the value. Its `label` is the text, such as `"+12%"` or `"−3 since Monday"`. `direction` draws an up or down arrow, and leaving it out draws none. `tone` colours it: `success`, `danger`, `warning` or `neutral` (the default).
@@ -225,6 +255,15 @@ StatTile also takes the layout and style props of `Column` (`padding`, `radius`,
 | `chart` | `ReactNode` | | A small chart under the value, such as a `Sparkline`. |
 | `href` | `string` | | Makes the whole tile a link. |
 | `loading` | `boolean` | `false` | Draws a placeholder for the value while it loads. |
+
+### StatTiles
+
+<PropsTable
+  component="StatTiles"
+  describe={{
+    columns: "Tiles across on a wide screen. Defaults to the number of tiles, up to 4; at most 3 on a tablet and 2 on a phone.",
+  }}
+/>
 
 ### StatTileDelta
 

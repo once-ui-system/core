@@ -121,6 +121,7 @@ import {
   Spinner,
   SplitView,
   StatTile,
+  StatTiles,
   StatusIndicator,
   StyleScope,
   Submenu,
@@ -151,6 +152,7 @@ import {
 import { CodeBlock } from "@once-ui-system/core/code";
 import {
   BarChart,
+  BreakdownList,
   ChartHeader,
   DivergingBars,
   Heatmap,
@@ -346,6 +348,14 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
+import {
+  MediaLibraryExample,
+  MediaPickerExample,
+  PageTabsExample,
+  PageTabsSegmentedExample,
+  TabBarMoreExample,
+  TreemapDetailsExample,
+} from "@/product/AppGapsExamples";
 import { IconExplorer } from "@/product/IconExplorer";
 import {
   ComboboxControlledExample,
@@ -486,6 +496,14 @@ const mdxComponents = createMdxComponents({
   VoiceStatesExample,
   MascotStatesExample,
   TabBarExample,
+  TabBarMoreExample,
+  TreemapDetailsExample,
+  PageTabsExample,
+  PageTabsSegmentedExample,
+  MediaLibraryExample,
+  MediaPickerExample,
+  StatTiles,
+  BreakdownList,
   MascotSeedExample,
   MascotCubeExample,
   MascotD20Example,

@@ -47,6 +47,21 @@ navIcon: "divergingBars"
 
 Bars are drawn in the order given, so sort the rows first to rank them. `dataKey` and `nameKey` read other keys than `"value"` and `"label"`. Gains are emerald and losses orange by default; `gainColor` and `lossColor` take any palette name or CSS colour.
 
+## Hover details
+
+`details(row)` adds lines of your own to a bar's hover card and accessible name, under its value: what the number is made of, or where it came from.
+
+```tsx
+<DivergingBars
+  data={[
+    { label: "Fjell", value: 0.18, cost: "€84.70", shares: 42 },
+    { label: "Quill", value: -0.21, cost: "€25.40", shares: 65 },
+  ]}
+  valueFormat="percent"
+  details={(row) => [`Bought at ${row.cost}`, `${row.shares} shares`]}
+/>
+```
+
 ## API reference
 
 <PropsTable
