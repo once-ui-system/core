@@ -1,0 +1,72 @@
+{
+  "task": "longlist",
+  "arm": "bridge",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 5,
+  "turns": 5,
+  "usage": {
+    "input": 12,
+    "output": 329,
+    "cacheRead": 6660,
+    "cacheWrite": 0
+  },
+  "cost": 0.00398,
+  "seconds": 3.635,
+  "stop": "end_turn",
+  "finalText": "I changed the billing country from Germany to Uruguay. I didn't press \"Save changes\", so if the page needs saving, that step is still open.",
+  "calls": [
+    {
+      "name": "query",
+      "input": {
+        "text": "country"
+      },
+      "bytes": 81
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c8",
+        "text": "Uruguay"
+      },
+      "bytes": 113
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c8",
+            "action": "select",
+            "args": [
+              "uy"
+            ]
+          }
+        ]
+      },
+      "bytes": 114
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c8",
+            "action": "setValue",
+            "args": [
+              "uy"
+            ]
+          }
+        ]
+      },
+      "bytes": 124
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    }
+  ],
+  "pageErrors": []
+}

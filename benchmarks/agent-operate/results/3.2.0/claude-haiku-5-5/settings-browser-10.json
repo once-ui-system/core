@@ -1,0 +1,110 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 11,
+  "turns": 8,
+  "usage": {
+    "input": 18,
+    "output": 1185,
+    "cacheRead": 47442,
+    "cacheWrite": 11037
+  },
+  "cost": 0.002448345,
+  "seconds": 8.374,
+  "stop": "end_turn",
+  "finalText": "Your display name is now \"Ada Lovelace\", your email is \"ada@example.com\", and your timezone is Central European Time, and the profile save was confirmed. Product updates are turned off, and the weekly digest is set to send at 7.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e46",
+        "element": "Display name"
+      },
+      "bytes": 2225
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace",
+        "element": "Display name"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com",
+        "element": "Email"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58",
+        "element": "Timezone"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99",
+        "element": "Central European Time option"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17",
+        "element": "Notifications tab"
+      },
+      "bytes": 2425
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e118",
+        "element": "Product updates switch"
+      },
+      "bytes": 2405
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e143",
+        "text": "7",
+        "element": "Send at spinbutton"
+      },
+      "bytes": 2405
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e10",
+        "element": "Profile tab"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65",
+        "element": "Save changes button"
+      },
+      "bytes": 2393
+    }
+  ],
+  "pageErrors": []
+}
