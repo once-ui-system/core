@@ -187,6 +187,7 @@ Mixins: LeafProps.
 
 ### Tabs
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
+Avoid: Tabs that change the URL: use PageTabs
 - value, defaultValue?: string
 - onValueChange?: (value: string, details?: ChangeDetails) => void
 - orientation?: "horizontal" | "vertical" = horizontal

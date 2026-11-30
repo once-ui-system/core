@@ -25,7 +25,8 @@
   "dataKey": "SeriesKey<DataPoint> = \"value\" as SeriesKey<T>",
   "nameKey": "SeriesKey<DataPoint> = \"label\" as SeriesKey<T>",
   "gainColor": "ColorValue",
-  "lossColor": "ColorValue"
+  "lossColor": "ColorValue",
+  "details": "(row: DataPoint) => readonly string[]"
  },
  "tags": [
   "data",
