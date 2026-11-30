@@ -190,7 +190,7 @@ For a product's own landing page or homepage hero. The template hero (a text-eff
 
 - **World:** the place, in five words. **Vibe:** its light and mood.
 - **Type:** one display face with character (condensed, rounded, serif, extended) and a mono for metadata, never only the default sans.
-- **Palette:** a ground (near-black, a tinted dark, or paper) and ONE hot focal colour; a second only as a small accent.
+- **Palette:** from the world's own materials and light, not the category. Name three candidates far apart in hue and value (a dark, a light, a saturated ground) with their focal colour, then pick one: a ground and ONE focal colour; a second only as a small accent. Not the defaults agents converge on: violet or purple for any SaaS, cream with red or blue for a brand world.
 - **Layout:** the first screen as a picture. **Cast:** who acts in the scene (a mascot family, or the product's own objects: tickets, posters, cards), each with a job. **Signature motion:** one loop that shows the work happening.
 
 **Write three worlds and pick on purpose.** Drop the name pun (Ember: a fire, a hearth); every model reaches for it first. Drop the house default: a charcoal ground, one orange, a Fraunces headline and a tilted paper card. Prefer the world with the most objects to turn sections into, or show the person all three.
