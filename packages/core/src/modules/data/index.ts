@@ -1,4 +1,5 @@
 export * from "./BarChart.js";
+export * from "./BreakdownList.js";
 export * from "./ChartHeader.js";
 export * from "./ChartStatus.js";
 export * from "./ChartSummary.js";
