@@ -129,8 +129,14 @@ export interface MediaLibraryProps
   defaultSelectedIds?: string[];
   /** Called with the new selection and the assets it names. */
   onSelectionChange?: (ids: string[], assets: MediaAsset[]) => void;
-  /** Called on a double click, or a click with `selectionMode="none"`. */
+  /** Called on a double click, or a click with `selectionMode="none"` or `openOnClick`. */
   onOpen?: (asset: MediaAsset) => void;
+  /**
+   * With `selectionMode="multiple"`, a click opens the tile (`onOpen`) and its
+   * checkbox selects; once something is selected, a click adds to the
+   * selection instead. For a library people mostly look through.
+   */
+  openOnClick?: boolean;
   /** Folder to open first; `null` (the default) is All media. */
   defaultFolderId?: string | null;
   /** Called when another folder opens. */
@@ -211,6 +217,7 @@ function MediaTile({
   menu,
   selectLabel,
   onClick,
+  onToggle,
   onDoubleClick,
   onDragStart,
 }: {
@@ -222,6 +229,8 @@ function MediaTile({
   menu: React.ReactNode;
   selectLabel: string;
   onClick: () => void;
+  /** The checkbox's toggle, which always selects. */
+  onToggle: () => void;
   onDoubleClick: () => void;
   onDragStart: (event: React.DragEvent) => void;
 }) {
@@ -282,12 +291,16 @@ function MediaTile({
           </Row>
         )}
       </Card>
-      <Text textVariant="body-default-s" onBackground="neutral-medium" truncate>
-        {asset.name}
-      </Text>
+      {/* A picture says which file it is; only a tile drawn as a kind icon
+          needs its name under it. The name stays the tile's accessible name. */}
+      {!(showsImage || showsVideo) && (
+        <Text textVariant="body-default-s" onBackground="neutral-medium" truncate>
+          {asset.name}
+        </Text>
+      )}
       {checkbox && (hovered || selected) && !disabled && (
         <Row position="absolute" top="12" left="12" radius="s" background="overlay">
-          <Checkbox checked={selected} onCheckedChange={onClick} aria-label={selectLabel} />
+          <Checkbox checked={selected} onCheckedChange={onToggle} aria-label={selectLabel} />
         </Row>
       )}
       {menu && hovered && (
@@ -313,6 +326,7 @@ const MediaLibrary = ({
   defaultSelectedIds = [],
   onSelectionChange,
   onOpen,
+  openOnClick = false,
   defaultFolderId = null,
   onFolderChange,
   readOnly = false,
@@ -573,6 +587,14 @@ const MediaLibrary = ({
       onOpen?.(asset);
       return;
     }
+    if (openOnClick && onOpen && selectionMode === "multiple" && selection.length === 0) {
+      onOpen(asset);
+      return;
+    }
+    toggleTile(asset);
+  };
+
+  const toggleTile = (asset: MediaAsset) => {
     if (selectionMode === "single") {
       setSelection(selectionSet.has(asset.id) ? [] : [asset.id]);
       return;
@@ -841,6 +863,7 @@ const MediaLibrary = ({
             menu={tileMenu(asset)}
             selectLabel={labels.select(asset.name)}
             onClick={() => handleTileClick(asset)}
+            onToggle={() => toggleTile(asset)}
             onDoubleClick={() => onOpen?.(asset)}
             onDragStart={(event) => handleTileDragStart(asset, event)}
           />
@@ -1022,7 +1045,9 @@ const MediaLibrary = ({
           s={{ maxWidth: "100%", maxHeight: "11rem" }}
           {...sidebarDragProps}
         >
-          <Row vertical="center" horizontal="between" paddingLeft="8">
+          {/* As tall as the grid's header (search and Upload), so the two
+              headers share a centre line. */}
+          <Row vertical="center" horizontal="between" paddingLeft="8" minHeight="40">
             <Text textVariant="label-default-s" onBackground="neutral-weak">
               {labels.folders}
             </Text>
@@ -1069,6 +1094,8 @@ const MediaLibrary = ({
           <Row gap="8" vertical="center" fillWidth horizontal="end">
             <Input
               id={searchId}
+              // The Upload button's height (a default Button is 40px).
+              size="xs"
               placeholder={labels.search}
               aria-label={labels.search}
               value={search}

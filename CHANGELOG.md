@@ -13,6 +13,13 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+- `MediaLibrary` `openOnClick`: with `selectionMode="multiple"`, a click opens the tile (`onOpen`) and its checkbox selects; once something is selected, a click adds to the selection.
+
+### Changed
+- `FileTree`: a folder's disclosure chevron sits at the end of its row, so folder and file icons at one depth line up and no row is indented to make room for it.
+- `MediaLibrary`: tiles that show a picture (image, video, poster) no longer print the file name under it; the name stays the tile's accessible name. The search field is as tall as the Upload button (`size="xs"`), and the Folders header shares their centre line.
+
 ## [3.2.0] - 2026-11-30
 
 Minor, released two days early. Everything is additive except the few default looks listed
