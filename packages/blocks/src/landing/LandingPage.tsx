@@ -297,7 +297,13 @@ function CinemaFrame({
 }
 
 /**
- * A landing page drawn from a `landing.plan.json`: the structure's order,
+ * A placeholder drawn from a `landing.plan.json`: what Stack's starter shows,
+ * or a first draft to react to. A finished landing is built by hand from
+ * core primitives after the plan, with the kit's parts (`StageHeader`,
+ * `CountingStats`, `LineWave`, `ClosingCta`, `MomentBand`, `LandingEffectSlot`)
+ * where they fit: stock sections in a fixed frame read as a template.
+ *
+ * It draws the structure's order,
  * rhythm and frame around the blocks sections, the plan's motion in the
  * structure's five slots, with the product's artwork, custom sections and
  * Pro effects from the app. The plan is read defensively: an unknown

@@ -27,6 +27,10 @@ export type LandingIssueCode =
   | "version"
   | "starter-plan"
   | "world-missing"
+  | "world-object"
+  | "world-literal"
+  | "world-form"
+  | "stock-sections"
   | "structure-unknown"
   | "section-type-unknown"
   | "custom-name-missing"
@@ -78,6 +82,9 @@ const str = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 const SECTION_TYPES = Object.keys(sectionSchemas) as SectionType[];
 
+/** A hero picture that is the product's own UI. */
+const LITERAL = /\b(screen|screenshot|dashboard|mock-?up|interface|ui|app view|the app)\b/i;
+
 const PLACEHOLDER = /\b(todo|tbd|lorem|placeholder|your product|describe)\b|\{\{|<[a-z ]+>/i;
 
 /** Stack's landing in section types: hero, marquee, three surface showcases, pricing, FAQ. */
@@ -111,7 +118,10 @@ export function matchLandingSlots(
     while (
       run < current.max &&
       at + run < types.length &&
-      current.types.includes(types[at + run] as LandingSectionType)
+      // A custom section is built by hand to the world's form: it can carry
+      // any slot's job, so only the stock blocks are held to the structure.
+      (types[at + run] === customSectionType ||
+        current.types.includes(types[at + run] as LandingSectionType))
     )
       run++;
     for (let count = run; count >= current.min; count--) {
@@ -198,6 +208,27 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
       "world-missing",
       "world.place",
       'Say where the product\'s work happens in `world.place`, as a scene, not a category: "a newsroom on Friday afternoon, the week going to press", not "a SaaS for teams".',
+    );
+
+  // The hero's picture: an object from the place, drawn large, not a screen.
+  const object = str(world?.object);
+  if (!object || object.length < 12 || PLACEHOLDER.test(object))
+    error(
+      "world-object",
+      "world.object",
+      'Name the hero\'s picture in `world.object`: one object from the place, drawn large ("tonight\'s problem drawn hold by hold on the wall", "bay 14 seen from above, the car parking itself"). A picture of the product\'s screens reads literal.',
+    );
+  else if (LITERAL.test(object))
+    warn(
+      "world-literal",
+      "world.object",
+      "That picture is the product's own screen. Take the hero from the place instead (the wall, the bay, the desk) and keep screens for later sections, if at all.",
+    );
+  if (!str(world?.form))
+    warn(
+      "world-form",
+      "world.form",
+      'Say what the page is set like in `world.form` ("a topo of the hall", "a desk on graph paper", "the kerb outside arrivals"); every section then takes its shape from it rather than from a stock block.',
     );
 
   // The structure.
@@ -377,6 +408,14 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
 
   // The motion: five slots, two canvases at most, each slot as the structure allows.
   checkMotion(plan, structure, sections, types, error, warn);
+
+  // A page of stock blocks reads as a template, however good each one is.
+  if (sections.length >= 3 && !sections.some((section) => section.type === customSectionType))
+    warn(
+      "stock-sections",
+      "sections",
+      'Every section is a stock block. Build the hero and the sections that carry the world yourself from core primitives (type "custom", with a `note` saying how each is drawn); keep stock blocks for prices and questions.',
+    );
 
   // Copy the preset draft left for the agent to write.
   const drafts = findDrafts(plan);

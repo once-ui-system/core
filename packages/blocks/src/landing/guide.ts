@@ -12,7 +12,16 @@ export function landingGuide(only?: LandingStructureId): string {
   const out: string[] = [
     "# Landing structures",
     "",
-    "Write `landing.plan.json` before any copy or code: the product's world, one structure, each section with a layout. Run `once-ui landing check`, then draw it with `<LandingPage plan={plan} />` from `@once-ui-system/blocks` and spend the effort on the copy and the hero artwork.",
+    "Write `landing.plan.json` before any copy or code. It is the brief, not the page:",
+    "",
+    "- `world.place`: where the product's work happens, as a scene.",
+    "- `world.object`: the hero's picture, one object from that place drawn large (the wall with tonight's problem, the bay seen from above). Not a screen of the product: that reads literal.",
+    "- `world.form`: what the whole page is set like (a topo of the hall, a desk on graph paper, two receipts and a departures board).",
+    "- a structure for the rhythm, the effects, and each section with what it is for.",
+    "",
+    "Run `once-ui landing check`. Then build the page yourself from core primitives (`Column`, `Row`, `Grid`, `Heading`, `Text`, `StyleScope`, artwork in SVG), section by section, each taking its shape from `world.form`. Most sections of a finished page are `custom`. Use the kit's parts where they fit: `StageHeader`, `CountingStats`, `LineWave`, `ClosingCta`, `MomentBand`, `LandingEffectSlot`. `<LandingPage plan={plan} />` only draws the plan as a placeholder; stock sections in its frame read as a template.",
+    "",
+    "Worked plans built this way: `landingFreeExamplePlans` (Crux, a climbing gym; Corso, car hire; Lumo, a study app).",
     "",
   ];
   for (const id of ids) {

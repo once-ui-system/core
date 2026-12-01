@@ -13,6 +13,8 @@ export const sceneExamplePlan: LandingPlan = {
     place: "a mountain hut's front desk at dawn: bunks filling, the weather board, the trail log",
     vibe: "cold air, early light, quiet competence",
     vocabulary: ["bunk", "trail", "hut book", "first light"],
+    object: "the hut book open on the desk at first light, the weather board beside it",
+    form: "a front desk at dawn: the hut book, the weather board, the trail log",
   },
   structure: "scene",
   preset: { world: "nature", purpose: "product", rendering: "realistic" },
@@ -155,6 +157,8 @@ export const editorialExamplePlan: LandingPlan = {
       "a newsroom on Friday afternoon: the week's work filed by four desks, the update going to press",
     vibe: "printed, dry, unhurried",
     vocabulary: ["edition", "desk", "press", "proof"],
+    object: "this week's proof sheet, marked up and waiting for the lead's yes",
+    form: "a Friday newspaper: masthead, columns, corrections",
   },
   structure: "editorial",
   preset: { world: "paper", purpose: "documentation", rendering: "typographic" },
@@ -282,6 +286,8 @@ export const documentExamplePlan: LandingPlan = {
     place: "a studio's month-end on paper: the ledger closed, receipts matched, the report signed",
     vibe: "precise, calm, a little formal",
     vocabulary: ["clause", "ledger", "close", "signature"],
+    object: "the month's report on one sheet, signed at the foot",
+    form: "a contract on paper: numbered clauses, a signature block",
   },
   structure: "document",
   preset: { world: "paper", purpose: "documentation", rendering: "realistic" },
@@ -439,6 +445,8 @@ export const cinemaExamplePlan: LandingPlan = {
       "the newsroom at 16:00 on a Friday: lights down, the edition locked, the send button under one finger",
     vibe: "hushed, then a reveal",
     vocabulary: ["edition", "press", "lights down", "premiere"],
+    object: "an eclipse over the horizon as the edition goes out",
+    form: "opening credits: lights down, scenes, the credits roll",
   },
   structure: "cinema",
   preset: { world: "stage", purpose: "launch", rendering: "realistic" },
@@ -582,6 +590,8 @@ export const tourExamplePlan: LandingPlan = {
       "a studio's month-end on paper: receipts in a tray, the ledger open, the report waiting for a signature",
     vibe: "tidy, warm, a little hand-drawn",
     vocabulary: ["tray", "ledger", "close", "signature"],
+    object: "the receipt tray emptying into the ledger",
+    form: "a month-end walkthrough: tray, ledger, signature",
   },
   structure: "tour",
   preset: { world: "paper", purpose: "app", rendering: "cartoon" },
@@ -699,3 +709,201 @@ export const landingExamplePlans = {
   cinema: cinemaExamplePlan,
   tour: tourExamplePlan,
 } as const;
+
+/**
+ * Three plans whose pages were built by hand from core after the plan, the
+ * way a finished landing is made: most sections `custom`, each `note` saying
+ * how it is drawn from the world. Read them for the move from a brief to a
+ * page that could only be this product's.
+ */
+export const landingFreeExamplePlans: Record<"crux" | "corso" | "lumo", LandingPlan> = {
+  crux: {
+    version: 1,
+    product: "Crux",
+    world: {
+      place:
+        "the bouldering hall on a Thursday night: chalk in the air, a new set on the overhang, a crowd cheering a send",
+      vibe: "loud, electric, chalk-dusted",
+      vocabulary: ["problem", "send", "grade", "the set"],
+      object: "tonight's problem drawn hold by hold on the wall, the moves numbered to the top",
+      form: "a topo of the hall: the wall, a ladder of grades, the hall in section, passes as tags",
+    },
+    structure: "scene",
+    style: {
+      theme: "dark",
+      brandSeed: "#9dff3a",
+      accentSeed: "#ff4fd8",
+      neutralSeed: "#1d2a22",
+      pageBackground: "#1c2620",
+      surfaceBackground: "#233029",
+      fonts: { heading: "var(--font-heading)" },
+    },
+    motion: {
+      moment: {
+        effect: "Relief",
+        line: "Train inside. Send outside.",
+        fallback: { effect: "GradientFx", props: { speed: "slow", blur: 0.8 } },
+      },
+      accents: ["reveal", "count"],
+    },
+    sections: [
+      {
+        id: "wall",
+        type: "custom",
+        name: "wall",
+        note: "Full bleed: a grid of bolt holes, panel seams, faded holds of other problems, tonight's in neon with numbered moves rising in; the headline set huge in condensed caps beside it.",
+      },
+      {
+        id: "grades",
+        type: "custom",
+        name: "grade-ladder",
+        note: "240 problems counted up in the headline, then V0 to V10 as columns of holds, one hold per problem, in each grade's tape colour.",
+      },
+      {
+        id: "walls",
+        type: "custom",
+        name: "hall-section",
+        note: "The hall as one neon cross-section (slab, vertical, overhang, cave, lead wall with its rope), each wall's angle and height under it.",
+      },
+      {
+        id: "passes",
+        type: "custom",
+        name: "pass-tags",
+        note: "Passes as tags hanging from a rail, a coloured band and a punched hole on each, tilted until hovered.",
+      },
+      {
+        id: "first-visit",
+        type: "custom",
+        name: "three-moves",
+        note: "First visit in three moves, the numbers outlined in the brand colour.",
+      },
+      {
+        id: "close",
+        type: "cta",
+        layout: "banner",
+        props: { title: "See you on the wall tonight." },
+      },
+    ],
+  },
+  corso: {
+    version: 1,
+    product: "Corso",
+    world: {
+      place:
+        "the kerb outside arrivals at 07:40: the car already in its bay, the keys on your phone",
+      vibe: "quiet, exact, unhurried",
+      vocabulary: ["bay", "keys", "the drive", "return"],
+      object: "bay 14 seen from above, the car parking itself into it",
+      form: "the kerb outside arrivals: a road with four markers, two receipts, a departures board",
+    },
+    structure: "tour",
+    style: {
+      theme: "light",
+      brandSeed: "#1f2a44",
+      accentSeed: "#a8875a",
+      neutralSeed: "#f5f4f1",
+      border: "conservative",
+      fonts: { heading: "var(--font-heading)" },
+    },
+    motion: { accents: ["reveal", "count"] },
+    sections: [
+      {
+        id: "arrive",
+        type: "custom",
+        name: "bay",
+        note: "Thin, large headline on the left; on the right the bay from above, painted lines and the number on the asphalt, the car sliding in, a ring pinging from the roof.",
+      },
+      {
+        id: "trip",
+        type: "custom",
+        name: "road",
+        note: "One hairline road across the page with four markers: the minute, what happened, where.",
+      },
+      {
+        id: "counter",
+        type: "custom",
+        name: "receipts",
+        note: "Two receipts side by side: the counter's long one of extras, Corso's with one line.",
+      },
+      {
+        id: "fleet",
+        type: "custom",
+        name: "fleet",
+        note: "Three cars in profile, plate and spec above each, in a ruled grid.",
+      },
+      {
+        id: "prices",
+        type: "pricing",
+        layout: "list",
+        props: { title: "One price, everything in it" },
+      },
+      {
+        id: "airports",
+        type: "custom",
+        name: "departures",
+        note: "A dark close: the last line large, the fourteen airports as a departures board with cars ready.",
+      },
+    ],
+  },
+  lumo: {
+    version: 1,
+    product: "Lumo",
+    world: {
+      place:
+        "a desk at 9 pm: phone on a pile of books, a streak about to tick over, a friend texting 'quiz me?'",
+      vibe: "bright, cheeky, low-pressure",
+      vocabulary: ["streak", "deck", "study buddy", "level up"],
+      object: "the desk covered in stickers: the mascot, the streak, a flashcard, an A+ stamp",
+      form: "a student's desk on graph paper: stickers, highlighter strokes, marker drawings, sticky notes",
+    },
+    structure: "scene",
+    style: {
+      theme: "light",
+      brandSeed: "#5b4cf5",
+      accentSeed: "#b6f23a",
+      neutralSeed: "#f6f6fb",
+      border: "playful",
+      fonts: { heading: "var(--font-heading)" },
+    },
+    motion: { accents: ["reveal", "count", "tilt"] },
+    sections: [
+      {
+        id: "desk",
+        type: "custom",
+        name: "sticker-desk",
+        note: "Graph paper; the headline with highlighter strokes on two words; stickers with a white die-cut edge drifting round it.",
+      },
+      {
+        id: "how",
+        type: "custom",
+        name: "forgetting-curve",
+        note: "The forgetting curve drawn in marker, jumping back up at each review, the curve without reviews dotted below.",
+      },
+      {
+        id: "decks",
+        type: "custom",
+        name: "notes-to-decks",
+        note: "A brand-colour band: a lined notebook page turning into a fanned deck of cards.",
+      },
+      {
+        id: "race",
+        type: "custom",
+        name: "podium",
+        note: "Three mascots on a podium with tonight's scores, the winner crowned.",
+      },
+      {
+        id: "voices",
+        type: "custom",
+        name: "sticky-notes",
+        note: "Quotes as sticky notes, tilted.",
+      },
+      { id: "price", type: "pricing", layout: "cards", props: { title: "Free to start" } },
+      {
+        id: "start",
+        type: "cta",
+        layout: "banner",
+        props: { title: "Your streak starts tonight." },
+      },
+    ],
+  },
+};

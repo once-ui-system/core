@@ -4,9 +4,9 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CliError } from "../lib/api.js";
 
-// `once-ui landing …`: the landing kit's plan, read and checked with the
-// project's own @once-ui-system/blocks, so the check always matches the
-// renderer the app draws the plan with.
+// `once-ui landing …`: the landing kit's plan, the brief an agent writes
+// before building a page by hand from core, read and checked with the
+// project's own @once-ui-system/blocks.
 
 const KIT = "@once-ui-system/blocks/landing";
 const PLAN_FILE = "landing.plan.json";
@@ -57,7 +57,13 @@ export async function loadLandingKit(dir = process.cwd()): Promise<LandingKit> {
   }
 }
 
-const HELP = `once-ui landing — plan a landing page before building it
+const HELP = `once-ui landing — write the brief for a landing page before building it
+
+  The plan is the brief: the world (place, the one object the hero shows, what
+  the page is set like), the type, the palette and the sections. The page itself
+  is built by hand from core, mostly custom sections, with the kit's parts
+  (StageHeader, CountingStats, LineWave, ClosingCta, MomentBand, LandingEffectSlot)
+  where they fit.
 
   once-ui landing structures [scene|editorial|document|cinema|tour]
                                 The page structures: shape, when each suits, the
@@ -168,6 +174,10 @@ export async function landing(
     }
     const result = kit.checkLandingPlan(plan);
     console.log(kit.formatLandingCheck(result));
+    if (result.ok)
+      console.log(
+        "\nNow build the page by hand from core, section by section, as the plan's notes describe.",
+      );
     return result.ok ? 0 : 1;
   }
 

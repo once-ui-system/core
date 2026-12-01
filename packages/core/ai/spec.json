@@ -1720,6 +1720,10 @@
    "plan-shape",
    "starter-plan",
    "world-missing",
+   "world-object",
+   "world-literal",
+   "world-form",
+   "stock-sections",
    "structure-unknown",
    "section-type-unknown",
    "custom-name-missing",
@@ -1893,12 +1897,16 @@
    "accentSeed": "string",
    "neutralSeed": "string",
    "border": "\"rounded\" | \"playful\" | \"conservative\"",
+   "pageBackground": "string",
+   "surfaceBackground": "string",
    "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
   },
   "LandingWorld": {
    "place": "!string",
    "vibe": "string",
-   "vocabulary": "string[]"
+   "vocabulary": "string[]",
+   "object": "string",
+   "form": "string"
   },
   "LayoutContextType": {
    "currentBreakpoint": "!BreakpointKey",
@@ -8511,6 +8519,53 @@
     "children": "React.ReactNode"
    }
   },
+  "ClosingCta": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "section": "!LandingSectionPlan",
+    "resolveHref": "(href: string) => string",
+    "light": "boolean"
+   }
+  },
+  "CountingStats": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "section": "!LandingSectionPlan",
+    "number": "number"
+   }
+  },
+  "LandingEffectSlot": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "plan": "!LandingPlan",
+    "effect": "!LandingEffectPlan",
+    "slot": "!\"stage\" | \"moment\"",
+    "renderEffect": "RenderLandingEffect"
+   }
+  },
+  "MomentBand": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "plan": "!LandingPlan",
+    "moment": "!LandingMomentPlan",
+    "renderEffect": "RenderLandingEffect",
+    "reveal": "!boolean"
+   }
+  },
+  "StageHeader": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "eyebrow": "unknown",
+    "title": "unknown",
+    "description": "unknown",
+    "number": "number"
+   }
+  },
   "Banner": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -10512,6 +10567,13 @@
    "kind": "value",
    "type": "{ readonly scene: LandingPlan; readonly editorial: LandingPlan; readonly document: LandingPlan; readonly cinema: LandingPlan; readonly tour: LandingPlan; }",
    "doc": "The worked plans, by structure."
+  },
+  "landingFreeExamplePlans": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "Record<\"crux\" | \"corso\" | \"lumo\", LandingPlan>",
+   "doc": "Three plans whose pages were built by hand from core after the plan, the way a finished landing is made: most sections `custom`, each `note` saying how it is drawn from the world."
   },
   "landingGuide": {
    "group": "blocks",

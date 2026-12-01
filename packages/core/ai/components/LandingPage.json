@@ -117,12 +117,16 @@
    "accentSeed": "string",
    "neutralSeed": "string",
    "border": "\"rounded\" | \"playful\" | \"conservative\"",
+   "pageBackground": "string",
+   "surfaceBackground": "string",
    "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
   },
   "LandingWorld": {
    "place": "!string",
    "vibe": "string",
-   "vocabulary": "string[]"
+   "vocabulary": "string[]",
+   "object": "string",
+   "form": "string"
   },
   "RenderLandingEffect": "(request: LandingEffectRequest) => ReactNode",
   "SectionBaseProps": {

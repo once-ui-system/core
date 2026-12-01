@@ -1,11 +1,14 @@
 import type { SectionType } from "../sections/schema.js";
 
-// A landing plan is what an agent writes before it writes any copy or code:
-// the product's world, the page structure it picked, and each section with
-// its layout. `checkLandingPlan` refuses a plan that would give the same page
-// every product gets; `LandingPage` draws a working page from one that
-// passes. It is plain JSON (`landing.plan.json`), so an editor, a CLI and a
-// model all read the same file.
+// A landing plan is the brief an agent writes before it writes any copy or
+// code: the product's world (the place, the hero's object, what the page is
+// set like), the rhythm it picked, the effects and each section with what it
+// is for. `checkLandingPlan` refuses a plan that would give the same page
+// every product gets. The agent then builds the page itself from core
+// primitives, section by section, using the kit's parts where they fit;
+// `LandingPage` only draws a plan as a placeholder (Stack's starter, a first
+// draft) until that is done. It is plain JSON (`landing.plan.json`), so an
+// editor, a CLI and a model all read the same file.
 
 /** The plan format's version; a newer major is refused rather than misread. */
 export const landingPlanVersion = 1;
@@ -25,6 +28,18 @@ export interface LandingWorld {
   vibe?: string;
   /** Words from that place the page uses for its own parts: "edition", "desk", "press". */
   vocabulary?: string[];
+  /**
+   * The hero's picture: one object from the place, drawn large. "Tonight's
+   * problem drawn hold by hold on the wall", "bay 14 seen from above, the car
+   * parking itself". Not a screen of the product: that reads literal.
+   */
+  object?: string;
+  /**
+   * What the whole page is set like, so every section takes its shape from
+   * the world rather than from a stock block: "a topo of the hall", "a desk on
+   * graph paper", "two receipts and a departures board".
+   */
+  form?: string;
 }
 
 /**
@@ -56,7 +71,11 @@ export type LandingSectionType = SectionType | typeof customSectionType;
 export interface LandingSectionPlan {
   /** Stays when sections are reordered; becomes the section's anchor. */
   id?: string;
-  /** A blocks section type (`hero`, `features`, …) or `"custom"`. */
+  /**
+   * A blocks section type (`hero`, `features`, …) or `"custom"`: a section the
+   * agent builds itself from core primitives, which is what most sections of
+   * a finished page are.
+   */
   type: LandingSectionType;
   /** For `custom`: the name `renderCustom` draws it by. */
   name?: string;
@@ -68,7 +87,11 @@ export interface LandingSectionPlan {
    * clause title ("Payments").
    */
   label?: string;
-  /** The frame's other line: Editorial's page note, Document's echo. */
+  /**
+   * The frame's other line (Editorial's page note, Document's echo). On a
+   * `custom` section: how it is drawn, in a sentence ("the grades as a
+   * ladder of holds, one per problem").
+   */
   note?: string;
   /**
    * The name of hand-built artwork the app supplies through `renderArtwork`:

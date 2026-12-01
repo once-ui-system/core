@@ -64,8 +64,11 @@ describe("ai harness without spec.json", () => {
   // it to 33,189; the cap moves to 33,300. LandingPage (blocks' landing kit)
   // brings it to 33,303; the cap moves to 33,400. ComparisonSection (a
   // landing table and chart) brings it to 33,434; the cap moves to 33,500.
+  // The landing kit's parts (StageHeader, CountingStats, ClosingCta,
+  // MomentBand, LandingEffectSlot), now built with by hand, bring it to
+  // 34,090; the cap moves to 34,200.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(33_500);
+    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(34_200);
   });
 });
 

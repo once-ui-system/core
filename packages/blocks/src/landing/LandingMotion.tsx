@@ -1184,7 +1184,7 @@ export function CountingStats({
  * Two bundles of fine lines that cross and part, one in the brand colour and
  * one in the accent, drifting slowly: the figures stand on them.
  */
-function LineWave() {
+export function LineWave() {
   const lines = 36;
   const strand = (from: number, to: number, lift: number) =>
     Array.from({ length: lines }, (_, i) => {

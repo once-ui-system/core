@@ -107,6 +107,14 @@ const LANDING_KIT = [
   "parseLandingPreset",
   "planFromPreset",
   "structureForPreset",
+  // The plan as a brief: worked plans built by hand, and the parts.
+  "landingFreeExamplePlans",
+  "ClosingCta",
+  "CountingStats",
+  "LandingEffectSlot",
+  "LineWave",
+  "MomentBand",
+  "StageHeader",
 ];
 
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */
