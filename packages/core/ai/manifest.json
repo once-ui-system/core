@@ -1,6 +1,6 @@
 {
  "version": "3.2.0",
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -473,6 +473,7 @@
     "StylePanelTransition",
     "StylePanel",
     "AboutSection",
+    "ComparisonSection",
     "ContactSection",
     "CtaSection",
     "FaqSection",
@@ -561,6 +562,7 @@
     "AccountSettingsProps",
     "BannerProps",
     "BookProps",
+    "ComparisonSectionProps",
     "ContactSectionProps",
     "CtaSectionProps",
     "DemoAccountOptions",

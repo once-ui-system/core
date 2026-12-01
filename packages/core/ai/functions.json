@@ -1850,7 +1850,8 @@
    "faq",
    "logos",
    "cta",
-   "contact"
+   "contact",
+   "comparison"
   ],
   "LandingShowMotion": [
    "track",
@@ -2632,7 +2633,8 @@
    "faq",
    "logos",
    "cta",
-   "contact"
+   "contact",
+   "comparison"
   ],
   "Session": {
    "id": "!string",

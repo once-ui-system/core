@@ -348,6 +348,38 @@ export const documentExamplePlan: LandingPlan = {
       },
     },
     {
+      id: "compared",
+      type: "comparison",
+      layout: "both",
+      label: "Compared",
+      note: "Measured over a year",
+      props: {
+        title: "Closed sooner, for less than the evenings it costs you.",
+        columns: ["Halden & Co", "On your own", "A large firm"],
+        measure: "Days to close",
+        rows: [
+          {
+            label: "Month closed",
+            note: "Median, last twelve months",
+            values: "Day 5 | Day 19 | Day 11",
+          },
+          { label: "Receipts matched", note: "Without a question back", values: "97% | 71% | 88%" },
+          { label: "Who signs", values: "Your keeper | You | A partner, by stamp" },
+          { label: "Price", note: "Per month, 80 entries", values: "€190 | Your evenings | €420" },
+        ],
+        points: [
+          { label: "Jan", values: "6 | 21 | 12" },
+          { label: "Feb", values: "5 | 18 | 11" },
+          { label: "Mar", values: "5 | 24 | 13" },
+          { label: "Apr", values: "4 | 17 | 10" },
+          { label: "May", values: "5 | 20 | 11" },
+          { label: "Jun", values: "4 | 16 | 10" },
+        ],
+        footnote:
+          "Days from the month's end to a signed report, for studios of two to ten people. Demo figures.",
+      },
+    },
+    {
       id: "report",
       type: "about",
       layout: "stacked",

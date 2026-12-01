@@ -3,6 +3,7 @@
 // reads its props defensively, takes a `layout`, and is described as plain
 // data in `sectionSchemas` for an editor panel or a model.
 export * from "./AboutSection.js";
+export * from "./ComparisonSection.js";
 export * from "./ContactSection.js";
 export * from "./CtaSection.js";
 export * from "./FaqSection.js";

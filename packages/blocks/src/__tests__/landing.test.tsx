@@ -131,13 +131,15 @@ describe("checkLandingPlan", () => {
 
   it("refuses one look repeated down the page", () => {
     const plan = clone(documentExamplePlan);
-    // After the hero: features split, stats row, about stacked, pricing list, cta minimal.
+    // After the hero: features split, stats row, comparison both, about stacked,
+    // pricing list, cta minimal.
     expect(codes(plan)).not.toContain("repeat-layout");
-    (plan.sections[3] as { layout: string }).layout = "split";
-    plan.sections[4] = { type: "faq", layout: "split", label: "Terms" };
-    // Now three of the five are two columns.
+    (plan.sections[4] as { layout: string }).layout = "split";
+    plan.sections[5] = { type: "faq", layout: "split", label: "Terms" };
+    plan.sections[3] = { type: "about", layout: "split", label: "Compared" };
+    // Now four of the six are two columns.
     const issue = checkLandingPlan(plan).errors.find((i) => i.code === "repeat-layout");
-    expect(issue?.message).toContain("3 of the 5");
+    expect(issue?.message).toContain("4 of the 6");
   });
 
   it("refuses two neighbours of one type and layout", () => {
@@ -195,7 +197,7 @@ describe("LandingPage", () => {
   it("numbers Document's clauses", () => {
     render(wrap(<LandingPage plan={documentExamplePlan} renderArtwork={() => <p>report</p>} />));
     expect(screen.getByText("§ 1 · RECEIPTS")).toBeTruthy();
-    expect(screen.getByText("§ 5 · SIGNATURES")).toBeTruthy();
+    expect(screen.getByText("§ 6 · SIGNATURES")).toBeTruthy();
     expect(screen.getByText("Every one, matched")).toBeTruthy();
   });
 

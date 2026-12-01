@@ -25,6 +25,7 @@ export const faqLayouts = ["stacked", "split", "grid"] as const;
 export const logosLayouts = ["row", "grid"] as const;
 export const ctaLayouts = ["banner", "split", "minimal", "cover"] as const;
 export const contactLayouts = ["split", "cards", "centered"] as const;
+export const comparisonLayouts = ["table", "chart", "both"] as const;
 
 /**
  * One sentence per hero layout on when it suits, for a model choosing one

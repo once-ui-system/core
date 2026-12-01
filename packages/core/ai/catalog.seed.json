@@ -202,6 +202,11 @@
     "tags": ["action", "form"],
     "pairsWith": ["Button", "Dialog"]
   },
+  "ComparisonSection": {
+    "purpose": "Site section: product vs alternatives, table and chart",
+    "tags": ["marketing"],
+    "pairsWith": ["Sections"]
+  },
   "ContactSection": {
     "purpose": "Site section: contact details as links",
     "tags": ["marketing"],

@@ -1,5 +1,6 @@
 import {
   aboutLayouts,
+  comparisonLayouts,
   contactLayouts,
   ctaLayouts,
   faqLayouts,
@@ -63,7 +64,8 @@ export type SectionType =
   | "faq"
   | "logos"
   | "cta"
-  | "contact";
+  | "contact"
+  | "comparison";
 
 export interface SectionSchema {
   type: SectionType;
@@ -457,6 +459,72 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
       title: "Get in touch",
       email: "hello@example.com",
       hours: "Mon–Fri 9:00–17:00",
+    },
+  },
+  comparison: {
+    type: "comparison",
+    component: "ComparisonSection",
+    label: "Comparison",
+    description:
+      "The product beside its alternatives, measure by measure, as a table with its own column lit and a chart",
+    layouts: comparisonLayouts,
+    layoutGuide: {
+      table: "Measures that read as words or mixed units: a ruled table, the product's column lit.",
+      chart: "One measure over time or effort: the columns as lines on a chart.",
+      both: "A table of measures, then the one that moves over time as a chart under it.",
+    },
+    fields: [
+      layoutField(comparisonLayouts),
+      ...heading,
+      {
+        key: "columns",
+        kind: "textarea",
+        label: "Columns",
+        split: "lines",
+        hint: "One per line; the first is yours and stands out.",
+      },
+      { key: "measure", kind: "text", label: "What is measured" },
+      {
+        key: "rows",
+        kind: "list",
+        label: "Rows",
+        rowTitle: "label",
+        max: 12,
+        fields: [
+          { key: "label", kind: "text", label: "Measure" },
+          { key: "note", kind: "text", label: "Note" },
+          { key: "values", kind: "text", label: "Values", hint: "One per column, split by |" },
+        ],
+      },
+      {
+        key: "points",
+        kind: "list",
+        label: "Chart points",
+        rowTitle: "label",
+        max: 24,
+        when: { key: "layout", is: ["chart", "both"] },
+        fields: [
+          { key: "label", kind: "text", label: "Point" },
+          { key: "values", kind: "text", label: "Values", hint: "A number per column, split by |" },
+        ],
+      },
+      { key: "footnote", kind: "textarea", label: "Footnote" },
+      width,
+    ],
+    sample: {
+      title: "How it compares",
+      columns: ["Ours", "By hand", "The usual tool"],
+      measure: "Hours a week",
+      rows: [
+        { label: "Set-up", note: "From sign-up to first use", values: "10 min | — | 2 days" },
+        { label: "Weekly upkeep", values: "0.5 h | 4 h | 1.5 h" },
+        { label: "Price", note: "Per month", values: "€29 | Free | €60" },
+      ],
+      points: [
+        { label: "Week 1", values: "2 | 5 | 4" },
+        { label: "Week 2", values: "1 | 5 | 3" },
+        { label: "Week 3", values: "0.5 | 4 | 2" },
+      ],
     },
   },
 };

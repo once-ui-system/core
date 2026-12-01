@@ -94,7 +94,7 @@ const scene: LandingStructure = {
     {
       role: "backing",
       purpose: "Two or three short sections that back the scene up: what it does, the figures",
-      types: ["features", "stats", "gallery", "logos", "custom"],
+      types: ["features", "stats", "comparison", "gallery", "logos", "custom"],
       min: 1,
       max: 3,
     },
@@ -152,7 +152,7 @@ const editorial: LandingStructure = {
     {
       role: "stories",
       purpose: "The columns: what the product does, how it works, who it is for",
-      types: ["features", "about", "stats", "testimonials", "gallery", "custom"],
+      types: ["features", "about", "stats", "comparison", "testimonials", "gallery", "custom"],
       min: 2,
       max: 5,
     },
@@ -213,7 +213,7 @@ const document: LandingStructure = {
     {
       role: "clauses",
       purpose: "One clause per thing the product does, each with its own screen or detail",
-      types: ["features", "about", "stats", "gallery", "testimonials", "custom"],
+      types: ["features", "about", "stats", "comparison", "gallery", "testimonials", "custom"],
       min: 3,
       max: 7,
     },
@@ -279,7 +279,7 @@ const cinema: LandingStructure = {
     {
       role: "scenes",
       purpose: "What it does, one scene at a time: the pinned steps, the figures, the pictures",
-      types: ["features", "gallery", "stats", "about", "custom"],
+      types: ["features", "gallery", "stats", "comparison", "about", "custom"],
       min: 1,
       max: 4,
     },
@@ -353,7 +353,7 @@ const tour: LandingStructure = {
     {
       role: "after",
       purpose: "What it adds up to: figures, a voice, the price, the questions",
-      types: ["stats", "testimonials", "pricing", "faq"],
+      types: ["stats", "comparison", "testimonials", "pricing", "faq"],
       min: 0,
       max: 3,
     },

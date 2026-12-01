@@ -25,6 +25,7 @@ const FAMILY = [
 /** The page sections and what describes them (`sections/`). */
 const PAGE_SECTIONS = [
   "AboutSection",
+  "ComparisonSection",
   "ContactSection",
   "CtaSection",
   "FaqSection",
