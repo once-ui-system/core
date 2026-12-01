@@ -51,6 +51,7 @@ const BLOCKS = [
 /** The page sections, new in blocks with 3.0 (never in core). */
 const PAGE_SECTIONS = [
   "AboutSection",
+  "ComparisonSection",
   "ContactSection",
   "CtaSection",
   "FaqSection",
