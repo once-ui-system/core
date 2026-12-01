@@ -371,9 +371,7 @@ const CountFx = ({
         >
           {/* The strips print 0-9 per digit; read the number instead. */}
           <span aria-hidden="true" style={{ display: "contents" }}>
-            {withSeparators(
-              renderSmoothDigits(previousValueRef.current, value, animationProgress),
-            )}
+            {withSeparators(renderSmoothDigits(previousValueRef.current, value, animationProgress))}
           </span>
           <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
           {children}
