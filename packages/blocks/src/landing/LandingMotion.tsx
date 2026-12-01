@@ -3,18 +3,17 @@ import {
   Fade,
   Grid,
   Heading,
-  Icon,
-  type IconName,
   Media,
   Row,
   Scroller,
+  SmartLink,
   Tag,
   Text,
 } from "@once-ui-system/core";
 import { CountFx, GradientFx, LetterFx, ParticleFx, TiltFx } from "@once-ui-system/fx";
 import type { ReactNode } from "react";
 import { rows, text } from "../sections/props.js";
-import { SectionActions, SectionHeader, SectionIcon } from "../sections/shared.js";
+import { SectionActions, SectionIcon } from "../sections/shared.js";
 import { isCoreEffect, landingEffects } from "./effects.js";
 import styles from "./LandingMotion.module.scss";
 import type {
@@ -290,8 +289,9 @@ export function SceneEffectStage(props: StageProps) {
  * Cinema's titles: the effect is the whole first screen, edge to edge, the
  * name and the promise at its foot.
  */
-export function CinemaStage(props: StageProps) {
+export function CinemaStage(props: StageProps & { contents?: CinemaContentsItem[] }) {
   const { section, stage } = props;
+  if (stage.side !== "right" && stage.side !== "left") return <CinemaTitleCard {...props} />;
   return (
     <Column
       id={section.id}
@@ -350,6 +350,95 @@ export function CinemaStage(props: StageProps) {
             />
           </Column>
         </Column>
+      </Column>
+    </Column>
+  );
+}
+
+export interface CinemaContentsItem {
+  id?: string;
+  label: string;
+}
+
+/** A headline set in two lines that step across, the way a title card sets them. */
+function stagger(title: string): [string, string] {
+  const at = Math.max(title.indexOf(", "), title.indexOf(". "), title.indexOf(": "));
+  if (at > 0) return [title.slice(0, at + 1), title.slice(at + 2)];
+  const words = title.split(" ");
+  const half = Math.ceil(words.length / 2);
+  return [words.slice(0, half).join(" "), words.slice(half).join(" ")];
+}
+
+/**
+ * Cinema's title card, when the effect is behind: the date in spaced capitals,
+ * the headline in two stepped lines at the top of the frame, the effect's
+ * horizon under it and the page's scenes listed as a contents page with
+ * dotted leaders, the way a film's opening titles read.
+ */
+function CinemaTitleCard(props: StageProps & { contents?: CinemaContentsItem[] }) {
+  const { section, stage } = props;
+  const p = (section.props ?? {}) as Record<string, unknown>;
+  const eyebrow = str(p.eyebrow);
+  const [first, second] = stagger(str(p.title));
+  const contents = props.contents ?? [];
+  return (
+    <Column
+      id={section.id}
+      fillWidth
+      minHeight="100dvh"
+      m={{ minHeight: "48rem" }}
+      s={{ minHeight: "40rem", paddingTop: "104" }}
+      horizontal="center"
+      overflow="hidden"
+      paddingTop="160"
+      paddingBottom="64"
+      paddingX="24"
+    >
+      <Column position="absolute" top="0" left="0" fill className={styles.cinemaField}>
+        <LandingEffectSlot
+          plan={props.plan}
+          effect={stage}
+          slot="stage"
+          renderEffect={props.renderEffect}
+        />
+      </Column>
+      <Column zIndex={1} horizontal="center" gap="32" fillWidth>
+        {eyebrow ? (
+          <Text textVariant="label-strong-s" className={styles.spaced}>
+            {eyebrow.toUpperCase()}
+          </Text>
+        ) : null}
+        <Heading as="h1" textVariant="display-strong-l" className={styles.titleCard}>
+          <span className={styles.titleLineOne}>{first}</span>
+          <span className={styles.titleLineTwo}>{second}</span>
+        </Heading>
+      </Column>
+      <Column flex={1} minHeight="16rem" s={{ minHeight: "10rem" }} />
+      <Column zIndex={1} gap="40" horizontal="center" fillWidth>
+        {contents.length ? (
+          <Column as="nav" aria-label="Contents" gap="8" fillWidth maxWidth="26rem">
+            {contents.map((item, index) => (
+              <Row key={`${item.id ?? ""}-${item.label}`} gap="8" vertical="end" fillWidth>
+                <Text textVariant="code-default-s" onBackground="neutral-medium">
+                  {`[${index + 1}]`}
+                </Text>
+                <Row flex={1} className={styles.leader} />
+                <SmartLink href={item.id ? `#${item.id}` : undefined}>
+                  <Text textVariant="body-default-m">{item.label}</Text>
+                </SmartLink>
+              </Row>
+            ))}
+          </Column>
+        ) : null}
+        <SectionActions
+          center
+          size="l"
+          primaryLabel={p.primaryLabel}
+          primaryHref={p.primaryHref}
+          secondaryLabel={p.secondaryLabel}
+          secondaryHref={p.secondaryHref}
+          resolveHref={props.resolveHref}
+        />
       </Column>
     </Column>
   );
@@ -482,6 +571,67 @@ export function MomentBand({
   );
 }
 
+// ---------- Section heads ----------
+
+/**
+ * A section's head in the motion structures: a mono eyebrow behind a marker
+ * and, when the page numbers its sections, the number large and faint
+ * beside the words; the title and description read as one paragraph, the
+ * title strong and the rest quiet.
+ */
+export function StageHeader({
+  eyebrow,
+  title,
+  description,
+  number,
+}: {
+  eyebrow?: unknown;
+  title?: unknown;
+  description?: unknown;
+  number?: number;
+}) {
+  const e = str(eyebrow);
+  const t = str(title);
+  const d = str(description);
+  if (!e && !t && !d) return null;
+  const lead = (
+    <Heading as="h2" textVariant="display-default-s" wrap="balance">
+      {t}
+      {d ? (
+        <Text as="span" onBackground="neutral-weak">
+          {t ? " " : ""}
+          {d}
+        </Text>
+      ) : null}
+    </Heading>
+  );
+  if (number === undefined && !e) return <Column maxWidth="48rem">{lead}</Column>;
+  return (
+    <Row fillWidth gap="40" m={{ direction: "column", gap: "16" }}>
+      <Column gap="8" minWidth="14rem" m={{ minWidth: "0" }}>
+        {e ? (
+          <Row gap="8" vertical="center">
+            <Text textVariant="code-default-xs" onBackground="brand-medium" aria-hidden="true">
+              ▶
+            </Text>
+            <Text textVariant="code-default-xs" onBackground="neutral-medium">
+              {e.toUpperCase()}
+            </Text>
+          </Row>
+        ) : null}
+        {number !== undefined ? (
+          <Text aria-hidden="true" className={styles.ghostIndex}>
+            {String(number).padStart(2, "0")}
+          </Text>
+        ) : null}
+      </Column>
+      <Column flex={1} maxWidth="48rem">
+        {lead}
+      </Column>
+    </Row>
+  );
+}
+
 // ---------- Proof ----------
 
 /** Rows with a key each, made once, so the lists below never key by position alone. */
@@ -493,14 +643,25 @@ function keyed<T extends Record<string, unknown>>(list: T[]): (T & { key: string
 }
 
 /** Logos or quotes in a slow loop that slows further under the pointer. */
-export function ProofMarquee({ section }: { section: LandingSectionPlan }) {
+export function ProofMarquee({
+  section,
+  number,
+}: {
+  section: LandingSectionPlan;
+  number?: number;
+}) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const items = keyed(rows(p.items));
   const quotes = section.type === "testimonials";
   return (
     <Column id={section.id} fillWidth gap="32" horizontal="center">
       <Column maxWidth="l">
-        <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
+        <StageHeader
+          eyebrow={p.eyebrow}
+          title={p.title}
+          description={p.description}
+          number={number}
+        />
       </Column>
       <Scroller
         fillWidth
@@ -547,13 +708,24 @@ export function ProofMarquee({ section }: { section: LandingSectionPlan }) {
 }
 
 /** Quotes on a track: the one in front large, the others smaller beside it, dragged or stepped. */
-export function ProofCarousel({ section }: { section: LandingSectionPlan }) {
+export function ProofCarousel({
+  section,
+  number,
+}: {
+  section: LandingSectionPlan;
+  number?: number;
+}) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const items = keyed(rows(p.items));
   return (
     <Column id={section.id} fillWidth gap="40" horizontal="center">
       <Column maxWidth="l">
-        <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
+        <StageHeader
+          eyebrow={p.eyebrow}
+          title={p.title}
+          description={p.description}
+          number={number}
+        />
       </Column>
       <Column maxWidth="l">
         <Scroller
@@ -630,28 +802,32 @@ function ShowPicture({
   return item.icon ? <SectionIcon name={item.icon} /> : null;
 }
 
-/** The cells a bento's tiles cover before the last one is widened. */
+/** The cells a bento's tiles cover: the first picture four, the second two, the rest one. */
 function bentoCells(items: ShowItem[]): number {
-  let first = true;
+  let pictures = 0;
   return items.reduce((cells, item) => {
     if (!(item.artwork || item.image)) return cells + 1;
-    const size = first ? 4 : 2;
-    first = false;
-    return cells + size;
+    pictures += 1;
+    return cells + (pictures === 1 ? 4 : pictures === 2 ? 2 : 1);
   }, 0);
 }
 
 /**
- * Bento: the items as tiles of mixed spans, the first one wide and tall, so
- * the grid reads as a composition rather than a row of equals. Tilt leans
- * each tile toward the pointer.
+ * Bento: the items as scenes, not boxes. The first picture takes a tall,
+ * wide tile, its screen tipped back and running off the edge over a field of
+ * the brand's colours; the second stands tall beside it; the rest are small
+ * tiles with a lit corner. Tilt leans each tile toward the pointer, Reveal
+ * brings them in one after another.
  */
 export function ShowBento({
   section,
+  number,
   accents,
   renderArtwork,
 }: {
   section: LandingSectionPlan;
+  /** The section's place on the page, shown as a large ghost index. */
+  number?: number;
   accents: readonly LandingAccent[];
   renderArtwork?: (name: string, section: LandingSectionPlan) => ReactNode;
 }) {
@@ -659,111 +835,96 @@ export function ShowBento({
   const items = showItems(section);
   const tilt = accents.includes("tilt");
   const reveal = accents.includes("reveal");
+  let pictures = 0;
   return (
-    <Column id={section.id} maxWidth="l" gap="40">
-      <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
-      <Grid columns="3" gap="12" m={{ columns: "2" }} s={{ columns: "1" }} className={styles.bento}>
+    <Column id={section.id} maxWidth="l" gap="48">
+      <StageHeader
+        eyebrow={p.eyebrow}
+        title={p.title}
+        description={p.description}
+        number={number}
+      />
+      <Grid columns="3" gap="16" m={{ columns: "2" }} s={{ columns: "1" }} className={styles.bento}>
         {items.map((item, index) => {
-          // Tiles with a picture take the large spans; the others stay one
-          // cell, so no tile is a big empty box.
           const pictured = !!(item.artwork || item.image);
-          const big =
-            pictured && items.slice(0, index).filter((i) => i.artwork || i.image).length === 0;
+          if (pictured) pictures += 1;
+          const big = pictured && pictures === 1;
+          const tall = pictured && pictures === 2;
           // The last tile widens when the grid would otherwise end one cell short.
           const fill = index === items.length - 1 && bentoCells(items) % 3 === 2;
-          const span = pictured
-            ? big
-              ? styles.bentoBig
-              : styles.bentoWide
-            : fill
-              ? styles.bentoWide
-              : undefined;
-          // The page's last tile is the loud one: filled in the brand, the
-          // icon large behind the words.
-          const bold = !pictured && index === items.length - 1 && items.length >= 4;
-          const tile = bold ? (
-            <Column
-              fill
-              gap="12"
-              padding="32"
-              s={{ padding: "24" }}
-              radius="xl"
-              solid="brand-strong"
-              vertical="end"
-              overflow="hidden"
-              className={styles.tileBold}
-            >
-              {item.icon ? (
-                <Row position="absolute" top="24" right="24" className={styles.tileBoldIcon}>
-                  {/* A stored name, as SectionIcon takes it; an unknown one draws nothing. */}
-                  <Icon name={item.icon as IconName} size="xl" onSolid="brand-strong" />
-                </Row>
-              ) : null}
-              <Heading as="h3" textVariant="heading-strong-l" onSolid="brand-strong">
+          const span = big
+            ? styles.bentoBig
+            : tall
+              ? styles.bentoTall
+              : fill
+                ? styles.bentoWide
+                : undefined;
+          const words = (
+            <Column gap="8" zIndex={1} maxWidth={big ? "26rem" : undefined}>
+              <Heading as="h3" textVariant={big ? "heading-strong-xl" : "heading-strong-l"}>
                 {item.title}
               </Heading>
               {item.description ? (
-                <Text textVariant="body-default-m" onSolid="brand-weak" wrap="pretty">
+                <Text
+                  textVariant={big ? "body-default-l" : "body-default-m"}
+                  onBackground="neutral-weak"
+                  wrap="pretty"
+                >
                   {item.description}
                 </Text>
               ) : null}
             </Column>
-          ) : (
+          );
+          const picture = (
+            <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
+          );
+          const tile = (
             <Column
               fill
-              gap="16"
+              gap="24"
               padding="32"
               s={{ padding: "24" }}
               radius="xl"
               border
               background="surface"
-              vertical={big ? "start" : "end"}
               overflow="hidden"
+              vertical={pictured ? "start" : "end"}
+              emphasis={big ? "glow" : undefined}
               className={styles.tile}
             >
-              <Column position="absolute" top="0" left="0" fill className={styles.tileLight} />
-              {big ? (
-                <>
-                  <Column gap="8" zIndex={1} maxWidth="24rem">
-                    <Heading as="h3" textVariant="heading-strong-xl">
-                      {item.title}
-                    </Heading>
-                    {item.description ? (
-                      <Text textVariant="body-default-m" onBackground="neutral-weak" wrap="pretty">
-                        {item.description}
-                      </Text>
-                    ) : null}
-                  </Column>
-                  <Column position="absolute" fill top="0" left="0" className={styles.tileGlow} />
-                  <Column fillWidth zIndex={1} className={styles.tileScreen}>
-                    <Column fillWidth padding="20" radius="l" border background="page" shadow="xl">
-                      <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
-                    </Column>
-                  </Column>
-                </>
+              {pictured ? (
+                <Column
+                  position="absolute"
+                  top="0"
+                  left="0"
+                  fill
+                  className={index % 2 ? styles.tileFieldWarm : styles.tileField}
+                />
               ) : (
-                <>
-                  <Column fillWidth flex={1} zIndex={1}>
-                    {pictured ? (
-                      <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
-                    ) : item.icon ? (
-                      <Row className={styles.tileHalo}>
-                        <SectionIcon name={item.icon} />
-                      </Row>
-                    ) : null}
-                  </Column>
-                  <Column gap="8" zIndex={1}>
-                    <Heading as="h3" textVariant="heading-strong-m">
-                      {item.title}
-                    </Heading>
-                    {item.description ? (
-                      <Text textVariant="body-default-s" onBackground="neutral-weak" wrap="pretty">
-                        {item.description}
-                      </Text>
-                    ) : null}
-                  </Column>
-                </>
+                <Column position="absolute" top="0" left="0" fill className={styles.tileDots} />
               )}
+              {words}
+              {big ? (
+                <Column fillWidth zIndex={1} className={styles.tileScreen}>
+                  <Column fillWidth padding="20" radius="l" border background="page" shadow="xl">
+                    {picture}
+                  </Column>
+                </Column>
+              ) : tall ? (
+                <Column fillWidth flex={1} zIndex={1} vertical="end">
+                  <Column fillWidth padding="20" radius="l" border background="page" shadow="xl">
+                    {picture}
+                  </Column>
+                </Column>
+              ) : pictured ? (
+                <Column fillWidth zIndex={1}>
+                  {picture}
+                </Column>
+              ) : item.icon ? (
+                <Row position="absolute" top="32" left="32" className={styles.tileHalo}>
+                  <SectionIcon name={item.icon} />
+                </Row>
+              ) : null}
             </Column>
           );
           const leaning = tilt ? <TiltFx fill>{tile}</TiltFx> : tile;
@@ -784,11 +945,13 @@ export function ShowBento({
  */
 export function ShowPinned({
   section,
+  number,
   renderArtwork,
   stepWord = "Step",
   backdrop,
 }: {
   section: LandingSectionPlan;
+  number?: number;
   renderArtwork?: (name: string, section: LandingSectionPlan) => ReactNode;
   stepWord?: string;
   /** A slow GradientFx in the brand's colours behind the held picture. */
@@ -800,7 +963,12 @@ export function ShowPinned({
   const total = String(items.length).padStart(2, "0");
   return (
     <Column id={section.id} maxWidth="l" gap="64">
-      <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
+      <StageHeader
+        eyebrow={p.eyebrow}
+        title={p.title}
+        description={p.description}
+        number={number}
+      />
       <Row fillWidth gap="64" m={{ direction: "column", gap: "40" }}>
         <Column flex={1} gap="0">
           {items.map((item, index) => (
@@ -878,9 +1046,11 @@ export function ShowPinned({
 /** A track of screens: the one in front full size, its neighbours smaller, dragged or stepped. */
 export function ShowTrack({
   section,
+  number,
   renderArtwork,
 }: {
   section: LandingSectionPlan;
+  number?: number;
   renderArtwork?: (name: string, section: LandingSectionPlan) => ReactNode;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
@@ -888,7 +1058,12 @@ export function ShowTrack({
   return (
     <Column id={section.id} fillWidth gap="40" horizontal="center">
       <Column maxWidth="l">
-        <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
+        <StageHeader
+          eyebrow={p.eyebrow}
+          title={p.title}
+          description={p.description}
+          number={number}
+        />
       </Column>
       <Column maxWidth="xl">
         <Scroller clip markers proximity={0.1} tile={{ width: "40rem", s: { width: "20rem" } }}>
@@ -924,7 +1099,13 @@ export function ShowTrack({
 // ---------- Accents ----------
 
 /** Count: the figures count up as they come into view, the number set large. */
-export function CountingStats({ section }: { section: LandingSectionPlan }) {
+export function CountingStats({
+  section,
+  number,
+}: {
+  section: LandingSectionPlan;
+  number?: number;
+}) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const items = rows(p.items)
     .map((item, index) => {
@@ -944,34 +1125,94 @@ export function CountingStats({ section }: { section: LandingSectionPlan }) {
     .filter((s) => s.value);
   return (
     <Column id={section.id} maxWidth="l" gap="40">
-      <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
-      <Grid
-        columns={String(Math.min(4, Math.max(2, items.length))) as "2" | "3" | "4"}
-        gap="40"
-        s={{ columns: "1" }}
-      >
-        {items.map((stat) => (
-          <Column key={stat.key} gap="8" paddingTop="20" borderTop="neutral-alpha-medium">
-            <Heading as="div" textVariant="display-strong-m">
-              {Number.isFinite(stat.number) && stat.decimals === 0 ? (
-                <Row vertical="end" wrap={false}>
-                  {stat.prefix}
-                  <CountFx value={stat.number} separator="," duration={1600} effect="wheel" />
-                  {stat.suffix ? <span className={styles.statSuffix}>{stat.suffix}</span> : null}
-                </Row>
-              ) : (
-                stat.value
-              )}
-            </Heading>
-            {stat.label ? (
-              <Text textVariant="body-default-m" onBackground="neutral-weak">
-                {stat.label}
-              </Text>
-            ) : null}
-          </Column>
-        ))}
-      </Grid>
+      <StageHeader
+        eyebrow={p.eyebrow}
+        title={p.title}
+        description={p.description}
+        number={number}
+      />
+      <Column fillWidth minHeight="22rem" s={{ minHeight: "0" }} vertical="end">
+        <Column position="absolute" top="0" left="0" fill s={{ hide: true }}>
+          <LineWave />
+        </Column>
+        <Grid
+          columns={String(Math.min(4, Math.max(2, items.length))) as "2" | "3" | "4"}
+          gap="40"
+          s={{ columns: "1" }}
+          zIndex={1}
+        >
+          {items.map((stat) => (
+            <Column key={stat.key} gap="12">
+              <Heading as="div" textVariant="display-strong-l" className={styles.statFigure}>
+                {Number.isFinite(stat.number) && stat.decimals === 0 ? (
+                  <Row vertical="end" wrap={false}>
+                    {stat.prefix}
+                    {/* Simple counting: the gradient fill clips to plain text, not to wheels. */}
+                    <CountFx value={stat.number} separator="," duration={1600} />
+                    {stat.suffix ? <span className={styles.statSuffix}>{stat.suffix}</span> : null}
+                  </Row>
+                ) : (
+                  stat.value
+                )}
+              </Heading>
+              {stat.label ? (
+                <Text textVariant="body-default-l" onBackground="neutral-strong">
+                  {stat.label}
+                </Text>
+              ) : null}
+            </Column>
+          ))}
+        </Grid>
+      </Column>
     </Column>
+  );
+}
+
+/**
+ * Two bundles of fine lines that cross and part, one in the brand colour and
+ * one in the accent, drifting slowly: the figures stand on them.
+ */
+function LineWave() {
+  const lines = 36;
+  const strand = (from: number, to: number, lift: number) =>
+    Array.from({ length: lines }, (_, i) => {
+      const t = i / (lines - 1);
+      const y0 = from + t * 40;
+      const y1 = to - lift * t;
+      return `M0 ${y0} C 300 ${y0 - 30 + t * 50}, 520 ${240 - t * 30}, 760 ${220 + t * 20} S 1100 ${y1}, 1200 ${y1 - 10}`;
+    });
+  return (
+    <svg
+      viewBox="0 0 1200 420"
+      preserveAspectRatio="none"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      className={styles.lineWave}
+    >
+      <defs>
+        <linearGradient id="landing-wave-a" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="var(--accent-solid-strong)" stopOpacity="0" />
+          <stop offset="0.35" stopColor="var(--accent-solid-strong)" />
+          <stop offset="1" stopColor="var(--brand-solid-strong)" stopOpacity="0.2" />
+        </linearGradient>
+        <linearGradient id="landing-wave-b" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="var(--brand-solid-strong)" stopOpacity="0" />
+          <stop offset="0.5" stopColor="var(--brand-solid-strong)" />
+          <stop offset="1" stopColor="var(--brand-solid-strong)" stopOpacity="0.1" />
+        </linearGradient>
+      </defs>
+      <g className={styles.lineWaveA} fill="none" stroke="url(#landing-wave-a)" strokeWidth="1">
+        {strand(250, 300, 40).map((d) => (
+          <path key={d} d={d} opacity={0.55} />
+        ))}
+      </g>
+      <g className={styles.lineWaveB} fill="none" stroke="url(#landing-wave-b)" strokeWidth="1">
+        {strand(330, 120, -120).map((d) => (
+          <path key={d} d={d} opacity={0.5} />
+        ))}
+      </g>
+    </svg>
   );
 }
 
@@ -1006,6 +1247,7 @@ export function ClosingCta({
         paddingBottom="64"
         m={{ paddingX: "40", paddingTop: "104" }}
         s={{ paddingX: "24", paddingTop: "80", paddingBottom: "40" }}
+        emphasis="aura"
         className={styles.closing}
       >
         <Column position="absolute" top="0" left="0" fill className={styles.closingHorizon} />

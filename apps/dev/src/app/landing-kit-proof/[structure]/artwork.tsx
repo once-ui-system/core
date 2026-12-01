@@ -312,7 +312,59 @@ function BunkBoard() {
   );
 }
 
+/** Fjell: the pass's wind through the day, the gusty hours marked. */
+function WindBoard() {
+  const hours = [18, 22, 26, 24, 30, 38, 52, 60, 58, 44, 32, 26];
+  return (
+    <Column fillWidth gap="20">
+      <Row horizontal="between" vertical="center">
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          SKARVET PASS · WIND
+        </Text>
+        <Tag size="s" tone="warning">
+          Gusts
+        </Tag>
+      </Row>
+      <Column gap="4">
+        <Heading as="div" textVariant="display-strong-xs">
+          60 km/h
+        </Heading>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
+          From 11:00 on the pass
+        </Text>
+      </Column>
+      <Row fillWidth gap="4" vertical="end" height="8rem">
+        {hours.map((speed, hour) => (
+          <Column
+            key={`${hour + 6}h`}
+            flex={1}
+            radius="xs"
+            height={`${(speed / 60) * 8}rem`}
+            background={speed >= 44 ? "accent-strong" : "brand-alpha-medium"}
+          />
+        ))}
+      </Row>
+      <Row horizontal="between">
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          06:00
+        </Text>
+        <Text textVariant="code-default-xs" onBackground="neutral-weak">
+          17:00
+        </Text>
+      </Row>
+      <Line background="neutral-alpha-weak" />
+      <Row gap="8" vertical="center">
+        <Tag size="s" tone="brand">
+          Moved
+        </Tag>
+        <Text textVariant="body-default-s">Three parties leave at 07:00</Text>
+      </Row>
+    </Column>
+  );
+}
+
 const pieces: Record<string, () => ReactNode> = {
+  "wind-board": WindBoard,
   "hut-day": HutDay,
   "proof-sheet": ProofSheet,
   "month-report": MonthReport,

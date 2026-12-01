@@ -62,7 +62,9 @@ export const sceneExamplePlan: LandingPlan = {
       layout: "cards",
       props: {
         eyebrow: "Before first light",
-        title: "What Fjell does before you wake",
+        title: "The night shift, handled.",
+        description:
+          "Fjell fills the bunks, reads the weather and tells the next hut, so the morning starts already sorted.",
         items: [
           {
             icon: "calendar",
@@ -72,6 +74,7 @@ export const sceneExamplePlan: LandingPlan = {
           },
           {
             icon: "mountains",
+            artwork: "wind-board",
             title: "Weather",
             description: "A storm on the pass moves the morning's departures.",
           },
@@ -98,6 +101,9 @@ export const sceneExamplePlan: LandingPlan = {
       type: "stats",
       layout: "row",
       props: {
+        eyebrow: "One season",
+        title: "Kept through storms.",
+        description: "Thirty-eight huts keep their book on Fjell, signal or not.",
         items: [
           { value: "38", label: "huts on Fjell" },
           { value: "212k", label: "bunk nights booked" },
@@ -414,8 +420,8 @@ export const cinemaExamplePlan: LandingPlan = {
   motion: {
     stage: {
       effect: "Eclipse",
-      props: { look: "realistic" },
-      side: "right",
+      props: { look: "realistic", framing: "horizon" },
+      side: "behind",
       fallback: { effect: "GradientFx", props: { speed: "slow", blur: 0.5, grain: 0.45 } },
     },
     proof: "carousel",

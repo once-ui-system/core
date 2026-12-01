@@ -371,27 +371,35 @@ export function LandingPage(props: LandingPageProps) {
 
   /** The section's body: its motion when the plan gives it one, else the plain section. */
   const bodyOf = (section: LandingSectionPlan, index: number): ReactNode => {
+    // Scene and Tour number their sections in the heads; Cinema's credits do it.
+    const number = id === "scene" || id === "tour" ? index : undefined;
     if (index === proofAt)
       return motion.proof === "carousel" && section.type === "testimonials" ? (
-        <ProofCarousel section={section} />
+        <ProofCarousel section={section} number={number} />
       ) : (
-        <ProofMarquee section={section} />
+        <ProofMarquee section={section} number={number} />
       );
     if (index === showAt) {
       if (motion.show === "bento")
         return (
-          <ShowBento section={section} accents={accents} renderArtwork={props.renderArtwork} />
+          <ShowBento
+            section={section}
+            number={number}
+            accents={accents}
+            renderArtwork={props.renderArtwork}
+          />
         );
       if (motion.show === "pinned")
         return (
           <ShowPinned
             section={section}
+            number={number}
             renderArtwork={props.renderArtwork}
             backdrop={id === "cinema"}
           />
         );
       if (motion.show === "track")
-        return <ShowTrack section={section} renderArtwork={props.renderArtwork} />;
+        return <ShowTrack section={section} number={number} renderArtwork={props.renderArtwork} />;
     }
     if (
       section.type === "cta" &&
@@ -400,7 +408,7 @@ export function LandingPage(props: LandingPageProps) {
     )
       return <ClosingCta section={section} resolveHref={props.resolveHref} />;
     if (section.type === "stats" && accents.includes("count"))
-      return <CountingStats section={section} />;
+      return <CountingStats section={section} number={number} />;
     return <SectionBody section={section} index={index} structure={structure} props={props} />;
   };
 
@@ -447,7 +455,17 @@ export function LandingPage(props: LandingPageProps) {
             sp ? <SceneEffectStage {...sp} /> : <SceneStage section={section} props={props} />,
           ),
         );
-      else if (id === "cinema" && sp) items.push(<CinemaStage key={key} {...sp} />);
+      else if (id === "cinema" && sp)
+        items.push(
+          <CinemaStage
+            key={key}
+            {...sp}
+            contents={sections
+              .slice(1)
+              .filter((s) => s.type !== "cta")
+              .map((s) => ({ id: s.id, label: labelOf(s) }))}
+          />,
+        );
       else if (id === "tour" && sp) items.push(padded(key, <TourStage {...sp} />));
       else
         items.push(
@@ -522,6 +540,7 @@ export function LandingPage(props: LandingPageProps) {
         paddingTop={id === "scene" ? "16" : id === "cinema" && stage ? "0" : "32"}
         paddingBottom="104"
         overflowX="clip"
+        className={id === "scene" ? styles.rails : undefined}
         s={{ gap: structure.gap.phone }}
       >
         {items}

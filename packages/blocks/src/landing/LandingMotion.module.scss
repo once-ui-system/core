@@ -119,9 +119,13 @@
 .bentoWide {
   grid-column: span 2;
 }
+.bentoTall {
+  grid-row: span 2;
+}
 @media (max-width: 768px) {
   .bentoBig,
-  .bentoWide {
+  .bentoWide,
+  .bentoTall {
     grid-column: span 1;
     grid-row: span 1;
   }
@@ -141,14 +145,6 @@
     inset 0 1px 0 0 color-mix(in srgb, var(--brand-on-background-medium) 40%, transparent),
     0 32px 64px -24px color-mix(in srgb, var(--brand-solid-strong) 35%, transparent);
 }
-.tileLight {
-  pointer-events: none;
-  background: radial-gradient(
-    120% 80% at 0% 0%,
-    color-mix(in srgb, var(--brand-solid-strong) 14%, transparent),
-    transparent 60%
-  );
-}
 .tileHalo {
   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--brand-solid-strong) 55%, transparent));
   transform: scale(1.25);
@@ -157,14 +153,6 @@
 
 // The big tile: a brand glow under its screen, and the screen tipped back in
 // perspective, running off the tile's bottom-right edge.
-.tileGlow {
-  pointer-events: none;
-  background: radial-gradient(
-    60% 55% at 70% 85%,
-    color-mix(in srgb, var(--brand-solid-strong) 45%, transparent),
-    transparent 70%
-  );
-}
 .tileScreen {
   margin-top: auto;
   transform: perspective(1400px) rotateX(10deg) rotateY(-16deg) rotateZ(2deg) translate(14%, 18%)
@@ -182,19 +170,6 @@
   }
 }
 
-// The loud tile: a sheen across the brand fill and its icon blown up behind.
-.tileBold {
-  background-image: linear-gradient(
-    135deg,
-    color-mix(in srgb, #fff 18%, transparent) 0%,
-    transparent 45%
-  );
-}
-.tileBoldIcon {
-  opacity: 0.35;
-  transform: scale(3);
-  transform-origin: right top;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .tile,
@@ -220,4 +195,103 @@
   .pinnedStep {
     min-height: 0 !important;
   }
+}
+
+// Section heads: the section's number, large, faint and in the mono face.
+.ghostIndex {
+  font-family: var(--font-code);
+  font-size: var(--font-size-display-l);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--neutral-alpha-medium);
+}
+
+// A pictured tile stands on a field of the brand's colours that bleeds off
+// its lower edge; the next one leans warm, toward the accent.
+.tileField,
+.tileFieldWarm {
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 75%);
+}
+.tileField {
+  background:
+    radial-gradient(60% 70% at 85% 100%, var(--accent-solid-strong), transparent 70%),
+    radial-gradient(70% 80% at 25% 105%, var(--brand-solid-strong), transparent 70%),
+    radial-gradient(50% 60% at 60% 70%, color-mix(in srgb, var(--brand-solid-strong) 60%, var(--accent-solid-strong)), transparent 70%);
+  opacity: 0.85;
+}
+.tileFieldWarm {
+  background:
+    radial-gradient(70% 70% at 80% 100%, var(--brand-solid-strong), transparent 70%),
+    radial-gradient(70% 70% at 20% 90%, var(--accent-solid-strong), transparent 70%);
+  opacity: 0.8;
+}
+// The small tiles: a corner of fine dots under the icon's glow.
+.tileDots {
+  pointer-events: none;
+  background-image: radial-gradient(var(--neutral-alpha-medium) 1px, transparent 1.4px);
+  background-size: 10px 10px;
+  mask-image: radial-gradient(70% 70% at 0% 0%, #000, transparent 70%);
+}
+
+// Stats: figures in a gradient from the accent to the brand.
+.statFigure {
+  background-image: linear-gradient(100deg, var(--accent-solid-strong), var(--brand-solid-strong) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+.lineWave {
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+.lineWaveA {
+  animation: landing-wave-drift 14s ease-in-out infinite alternate;
+}
+.lineWaveB {
+  animation: landing-wave-drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes landing-wave-drift {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineWaveA,
+  .lineWaveB {
+    animation: none;
+  }
+}
+
+// Cinema's title card: two lines that step across, and the contents' dotted leaders.
+.titleCard {
+  text-align: center;
+  line-height: 1.02;
+}
+.titleLineOne,
+.titleLineTwo {
+  display: block;
+}
+.titleLineOne {
+  padding-right: 1.4em;
+}
+.titleLineTwo {
+  padding-left: 1.4em;
+}
+@media (max-width: 768px) {
+  .titleLineOne,
+  .titleLineTwo {
+    padding: 0;
+  }
+}
+.leader {
+  border-bottom: 1px dotted var(--neutral-alpha-strong);
+  margin-bottom: 0.35em;
+}
+.spaced {
+  letter-spacing: 0.14em;
 }

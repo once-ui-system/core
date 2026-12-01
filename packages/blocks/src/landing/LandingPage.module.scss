@@ -40,3 +40,15 @@
   --font-size-display-xs: clamp(1.75rem, 3.2vw, 2.75rem);
   --line-height-display-xs: 1.08;
 }
+
+// Scene's rails: two hairlines down the page along the content's edges.
+.rails {
+  background-image:
+    linear-gradient(var(--neutral-alpha-weak), var(--neutral-alpha-weak)),
+    linear-gradient(var(--neutral-alpha-weak), var(--neutral-alpha-weak));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position:
+    calc(50% - var(--responsive-width-l) / 2 - 24px) 0,
+    calc(50% + var(--responsive-width-l) / 2 + 24px) 0;
+}
