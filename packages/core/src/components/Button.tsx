@@ -21,6 +21,28 @@ import { Spinner } from "./Spinner.js";
 /** A button's appearance. 2.x's `quaternary` is `ghost`. */
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "link" | "subtle";
 
+/**
+ * A hover effect, CSS only. `pixel` fills in square by square in a scattered
+ * sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow`
+ * lights a halo, `shine` sends a streak of light across, `pulse` rings out.
+ */
+export type ButtonHover = "pixel" | "sweep" | "rise" | "glow" | "shine" | "pulse";
+
+/** The pixel fill's grid: columns × rows of squares. */
+const PIXEL_COLS = 16;
+const PIXEL_ROWS = 4;
+/**
+ * Each square's delay as a fraction of the fill: mostly left to right, with
+ * a scatter so it reads as dissolving rather than wiping. Fixed, so a button
+ * looks the same on the server and every visit.
+ */
+const PIXEL_DELAYS = Array.from({ length: PIXEL_COLS * PIXEL_ROWS }, (_, i) => {
+  const col = i % PIXEL_COLS;
+  const n = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  const scatter = n - Math.floor(n);
+  return Math.round(((col / PIXEL_COLS) * 0.6 + scatter * 0.4) * 1000) / 1000;
+});
+
 interface ButtonCommonProps extends LeafProps {
   /** How the button looks. The palette it draws in is `tone`. */
   variant?: ButtonVariant;
@@ -58,6 +80,18 @@ interface ButtonCommonProps extends LeafProps {
   id?: string;
   arrowIcon?: boolean;
   /**
+   * An effect on hover and keyboard focus, CSS only: `pixel`, `sweep`,
+   * `rise`, `glow`, `shine` or `pulse`. Under reduced motion the fills
+   * switch at once and the moving ones stay still.
+   */
+  hover?: ButtonHover;
+  /**
+   * The palette the hover draws in (its fill, and the label over the fill).
+   * Defaults to `accent` on `primary`, so the fill shows against the button's
+   * own colour, and to the button's `tone` on the rest.
+   */
+  hoverTone?: Tone;
+  /**
    * Called on a press. Typed on the element both renders (a button, or a link
    * with `href`), so an inline `(event) => …` handler is typed under strict.
    */
@@ -88,6 +122,8 @@ const Button = ({
   href,
   id,
   arrowIcon = false,
+  hover,
+  hoverTone,
   className,
   style,
   ...rest
@@ -133,6 +169,12 @@ const Button = ({
         styles[`tone-${tone ?? defaultButtonTone(variant)}`],
         styles[size],
         auto && styles.auto,
+        hover && styles.hover,
+        hover && styles[`hover-${hover}`],
+        hover &&
+          styles[
+            `hover-tone-${hoverTone ?? (variant === "primary" ? "accent" : (tone ?? defaultButtonTone(variant)))}`
+          ],
         corners === "none"
           ? "radius-none"
           : corners
@@ -152,6 +194,19 @@ const Button = ({
       style={{ ...layout.style, ...style }}
       {...props}
     >
+      {hover && hover !== "glow" && hover !== "pulse" && (
+        <span className={styles.hoverFx} aria-hidden="true">
+          {hover === "pixel" &&
+            PIXEL_DELAYS.map((delay, i) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: a fixed grid of squares
+                key={i}
+                className={styles.pixel}
+                style={{ "--pixel-delay": delay } as React.CSSProperties}
+              />
+            ))}
+        </span>
+      )}
       {prefixIcon && !loading && (
         <Icon
           name={prefixIcon}

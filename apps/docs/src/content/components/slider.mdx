@@ -248,6 +248,32 @@ Disable the slider to prevent user interaction.
   ]}
 />
 
+## Row
+
+`variant="row"` makes the whole pill the slider, for settings panels: the label sits inside on the left, the value on the right, and the fill shows the value with a thin handle at its edge, which grows while you hover or drag. Drag anywhere on the row; the arrow keys still step it. `formatValue` sets how the value reads (and what a screen reader hears); otherwise it shows at its `step`. Stack it with [`<Setting variant="pill">`](/components/setting#pill-rows) rows.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column gap="8" fillWidth maxWidth="32rem">
+      <Slider variant="row" label="Height" defaultValue={50} />
+      <Slider variant="row" label="Phase" defaultValue={2.95} max={6.28} step={0.05} />
+      <Slider variant="row" label="Opacity" defaultValue={80} />
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Slider variant="row" label="Height" defaultValue={50} />
+<Slider variant="row" label="Phase" defaultValue={2.95} max={6.28} step={0.05} />
+<Slider variant="row" label="Opacity" defaultValue={80} formatValue={(v) => \`\${v}%\`} />`,
+      language: "tsx",
+      label: "Row"
+    }
+  ]}
+/>
+
 ## Range
 
 With `range`, the slider selects a `[start, end]` pair with two thumbs on one track (2.x's `RangeSlider`). `min`, `max`, `step`, `label`, `showValue`, `disabled`, `error` and `size` work as above; the value is a pair, start first.
@@ -366,7 +392,8 @@ along, since only one of them can go each way.
   component="Slider"
   describe={{
     minDistance: "With range, the smallest gap the thumbs keep between them.",
-    formatValue: "With range, how a value reads, in the readout and to a screen reader.",
+    formatValue: "How a value reads, in the readout and to a screen reader (with range, both thumbs').",
+    variant: "\"row\": the whole pill is the slider, label inside and value on the right, for settings panels. One thumb only. Default \"default\".",
     thumbLabels: "With range, the thumbs' accessible names, start first.",
     range: "Two thumbs selecting a [start, end] pair. value, defaultValue and onValueChange then take the pair.",
     error: "Paint the slider in its error state and mark it invalid.",
