@@ -36,7 +36,7 @@ export const sceneExamplePlan: LandingPlan = {
       note: "A storm on the pass at 11:00 moves three parties before breakfast.",
       fallback: { effect: "GradientFx", props: { speed: "slow", blur: 0.9, angle: 10, seed: 4 } },
     },
-    accents: ["reveal", "count"],
+    accents: ["reveal", "count", "tilt"],
   },
   sections: [
     {
@@ -45,6 +45,8 @@ export const sceneExamplePlan: LandingPlan = {
       layout: "centered",
       artwork: "hut-day",
       props: {
+        badge: "New · Winter season opens 1 December",
+        badgeHref: "#start",
         eyebrow: "For huts above the tree line",
         title: "The hut book, kept for you.",
         description:

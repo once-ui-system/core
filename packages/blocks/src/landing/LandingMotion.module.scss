@@ -63,14 +63,47 @@
   }
 }
 
-// Moment: a soft scrim so the line reads on any effect.
+// Moment: the line sits at the band's foot, where the effect is calmest,
+// over a scrim rising from the bottom so it reads on any effect.
 .momentScrim {
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--page-background) 55%, transparent) 0%,
-    transparent 70%
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--page-background) 70%, transparent) 0%,
+    transparent 55%
   );
   pointer-events: none;
+}
+
+// A counted figure's unit (k, %, h) stands a hair off the digits.
+.statSuffix {
+  margin-left: 0.06em;
+}
+
+// Closing: the gradient field rising from the band's foot over a ruled horizon.
+.closing {
+  isolation: isolate;
+}
+.closingField {
+  pointer-events: none;
+  mask-image: radial-gradient(110% 140% at 100% 100%, #000 25%, transparent 75%);
+}
+.closingHorizon {
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    color-mix(in srgb, var(--neutral-on-background-strong) 6%, transparent) 23px,
+    color-mix(in srgb, var(--neutral-on-background-strong) 6%, transparent) 24px
+  );
+  mask-image: linear-gradient(to top, #000 0%, transparent 65%);
+}
+// The primary button carries a halo of the brand light.
+.closingActions a:first-child,
+.closingActions button:first-child {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand-solid-strong) 50%, transparent),
+    0 8px 32px -4px color-mix(in srgb, var(--brand-solid-strong) 70%, transparent);
 }
 
 // Bento: the first pictured tile wide and tall, the next ones wide, the rest
@@ -91,6 +124,82 @@
   .bentoWide {
     grid-column: span 1;
     grid-row: span 1;
+  }
+}
+
+// Bento tiles with depth: a light falling from the top-left corner and a
+// brighter top edge, so the tiles read as lit objects, not flat panels.
+.tile {
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--neutral-on-background-strong) 10%, transparent),
+    0 24px 48px -24px color-mix(in srgb, #000 60%, transparent);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.tile:hover {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--brand-on-background-medium) 40%, transparent),
+    0 32px 64px -24px color-mix(in srgb, var(--brand-solid-strong) 35%, transparent);
+}
+.tileLight {
+  pointer-events: none;
+  background: radial-gradient(
+    120% 80% at 0% 0%,
+    color-mix(in srgb, var(--brand-solid-strong) 14%, transparent),
+    transparent 60%
+  );
+}
+.tileHalo {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--brand-solid-strong) 55%, transparent));
+  transform: scale(1.25);
+  transform-origin: left top;
+}
+
+// The big tile: a brand glow under its screen, and the screen tipped back in
+// perspective, running off the tile's bottom-right edge.
+.tileGlow {
+  pointer-events: none;
+  background: radial-gradient(
+    60% 55% at 70% 85%,
+    color-mix(in srgb, var(--brand-solid-strong) 45%, transparent),
+    transparent 70%
+  );
+}
+.tileScreen {
+  margin-top: auto;
+  transform: perspective(1400px) rotateX(10deg) rotateY(-16deg) rotateZ(2deg) translate(14%, 18%)
+    scale(1.06);
+  transform-origin: left top;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile:hover .tileScreen {
+  transform: perspective(1400px) rotateX(6deg) rotateY(-10deg) rotateZ(1deg) translate(10%, 12%)
+    scale(1.06);
+}
+@media (max-width: 768px) {
+  .tileScreen {
+    transform: none;
+  }
+}
+
+// The loud tile: a sheen across the brand fill and its icon blown up behind.
+.tileBold {
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, #fff 18%, transparent) 0%,
+    transparent 45%
+  );
+}
+.tileBoldIcon {
+  opacity: 0.35;
+  transform: scale(3);
+  transform-origin: right top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tileScreen {
+    transition: none;
   }
 }
 

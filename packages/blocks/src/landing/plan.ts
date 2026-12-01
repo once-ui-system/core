@@ -69,7 +69,12 @@ export interface LandingSectionPlan {
    * product's own.
    */
   artwork?: string;
-  /** The section's props (its copy, items, buttons), as the section takes them. */
+  /**
+   * The section's props (its copy, items, buttons), as the section takes them.
+   * A hero drawn on a motion Stage also takes `badge` (and `badgeHref`): the
+   * news of the moment in the announce pill with the moving border, over the
+   * eyebrow.
+   */
   props?: Record<string, unknown>;
 }
 

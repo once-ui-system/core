@@ -7,6 +7,7 @@ import type { SectionBaseProps } from "../sections/shared.js";
 import { matchLandingSlots } from "./check.js";
 import {
   CinemaStage,
+  ClosingCta,
   CountingStats,
   DocumentEmblem,
   MomentBand,
@@ -267,7 +268,7 @@ function ClauseFrame({
 
 // ---------- Cinema ----------
 
-/** A scene opened like film credits: SCENE and its number over the label, centred in wide caps. */
+/** A scene opened like film credits: SCENE and its number over the label, in wide caps on the page's left edge. */
 function CinemaFrame({
   section,
   number,
@@ -279,7 +280,7 @@ function CinemaFrame({
 }) {
   return (
     <Column id={section.id} fillWidth horizontal="center" gap="48">
-      <Column horizontal="center" gap="12">
+      <Column maxWidth="l" gap="12">
         <Text textVariant="code-default-xs" onBackground="brand-medium" className={styles.credits}>
           {`SCENE ${String(number).padStart(2, "0")}`}
         </Text>
@@ -382,10 +383,22 @@ export function LandingPage(props: LandingPageProps) {
           <ShowBento section={section} accents={accents} renderArtwork={props.renderArtwork} />
         );
       if (motion.show === "pinned")
-        return <ShowPinned section={section} renderArtwork={props.renderArtwork} />;
+        return (
+          <ShowPinned
+            section={section}
+            renderArtwork={props.renderArtwork}
+            backdrop={id === "cinema"}
+          />
+        );
       if (motion.show === "track")
         return <ShowTrack section={section} renderArtwork={props.renderArtwork} />;
     }
+    if (
+      section.type === "cta" &&
+      index === sections.length - 1 &&
+      (id === "scene" || id === "cinema" || id === "tour")
+    )
+      return <ClosingCta section={section} resolveHref={props.resolveHref} />;
     if (section.type === "stats" && accents.includes("count"))
       return <CountingStats section={section} />;
     return <SectionBody section={section} index={index} structure={structure} props={props} />;

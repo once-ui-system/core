@@ -1,4 +1,16 @@
-import { Column, Fade, Grid, Heading, Media, Row, Scroller, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Fade,
+  Grid,
+  Heading,
+  Icon,
+  type IconName,
+  Media,
+  Row,
+  Scroller,
+  Tag,
+  Text,
+} from "@once-ui-system/core";
 import { CountFx, GradientFx, LetterFx, ParticleFx, TiltFx } from "@once-ui-system/fx";
 import type { ReactNode } from "react";
 import { rows, text } from "../sections/props.js";
@@ -110,6 +122,8 @@ export function LandingEffectSlot({
   );
 }
 
+type StageSize = "display-strong-xl" | "display-strong-l" | "display-strong-m";
+
 /** The headline, scrambled into place when the plan asks for the Letter accent. */
 function Headline({
   title,
@@ -119,7 +133,7 @@ function Headline({
 }: {
   title: string;
   accents: readonly LandingAccent[];
-  size: "display-strong-xl" | "display-strong-l";
+  size: StageSize;
   center?: boolean;
 }) {
   if (!title) return null;
@@ -142,20 +156,34 @@ function StageWords({
   accents,
   center,
   size = "display-strong-l",
+  plain,
   resolveHref,
 }: {
   section: LandingSectionPlan;
   accents: readonly LandingAccent[];
   center?: boolean;
-  size?: "display-strong-xl" | "display-strong-l";
+  size?: StageSize;
+  /** Headline and buttons only: the description is left to the page below. */
+  plain?: boolean;
   resolveHref?: (href: string) => string;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const eyebrow = str(p.eyebrow);
-  const description = str(p.description);
+  const description = plain ? "" : str(p.description);
+  const badge = str(p.badge);
+  const badgeHref = str(p.badgeHref);
   return (
     <Column gap="32" horizontal={center ? "center" : "start"} fillWidth>
       <Column gap="20" horizontal={center ? "center" : "start"} fillWidth>
+        {badge ? (
+          // The news of the moment, in the announce pill with the beam round its edge.
+          <Tag
+            variant="announce"
+            size="l"
+            label={badge}
+            href={badgeHref ? (resolveHref ? resolveHref(badgeHref) : badgeHref) : undefined}
+          />
+        ) : null}
         {eyebrow ? (
           <Text textVariant="label-default-s" onBackground="brand-medium">
             {eyebrow}
@@ -311,11 +339,12 @@ export function CinemaStage(props: StageProps) {
         s={{ paddingBottom: "48" }}
       >
         <Column maxWidth="l">
-          <Column maxWidth="40rem">
+          <Column maxWidth="52rem">
             <StageWords
               section={section}
               accents={props.accents}
-              size="display-strong-xl"
+              size="display-strong-l"
+              plain
               resolveHref={props.resolveHref}
             />
           </Column>
@@ -435,7 +464,8 @@ export function MomentBand({
       aria-label={line}
       fillWidth
       minHeight="40rem"
-      center
+      horizontal="center"
+      vertical="end"
       overflow="hidden"
       s={{ hide: true }}
       data-landing-moment
@@ -444,7 +474,7 @@ export function MomentBand({
         <LandingEffectSlot plan={plan} effect={moment} slot="moment" renderEffect={renderEffect} />
       </Column>
       <Column position="absolute" top="0" left="0" fill className={styles.momentScrim} />
-      <Column fillWidth horizontal="center" zIndex={1}>
+      <Column fillWidth horizontal="center" zIndex={1} paddingBottom="80">
         {reveal ? <RevealOnView>{words}</RevealOnView> : words}
       </Column>
     </Column>
@@ -627,6 +657,7 @@ export function ShowBento({
   const p = (section.props ?? {}) as Record<string, unknown>;
   const items = showItems(section);
   const tilt = accents.includes("tilt");
+  const reveal = accents.includes("reveal");
   return (
     <Column id={section.id} maxWidth="l" gap="40">
       <SectionHeader eyebrow={p.eyebrow} title={p.title} description={p.description} />
@@ -646,7 +677,37 @@ export function ShowBento({
             : fill
               ? styles.bentoWide
               : undefined;
-          const tile = (
+          // The page's last tile is the loud one: filled in the brand, the
+          // icon large behind the words.
+          const bold = !pictured && index === items.length - 1 && items.length >= 4;
+          const tile = bold ? (
+            <Column
+              fill
+              gap="12"
+              padding="32"
+              s={{ padding: "24" }}
+              radius="xl"
+              solid="brand-strong"
+              vertical="end"
+              overflow="hidden"
+              className={styles.tileBold}
+            >
+              {item.icon ? (
+                <Row position="absolute" top="24" right="24" className={styles.tileBoldIcon}>
+                  {/* A stored name, as SectionIcon takes it; an unknown one draws nothing. */}
+                  <Icon name={item.icon as IconName} size="xl" onSolid="brand-strong" />
+                </Row>
+              ) : null}
+              <Heading as="h3" textVariant="heading-strong-l" onSolid="brand-strong">
+                {item.title}
+              </Heading>
+              {item.description ? (
+                <Text textVariant="body-default-m" onSolid="brand-weak" wrap="pretty">
+                  {item.description}
+                </Text>
+              ) : null}
+            </Column>
+          ) : (
             <Column
               fill
               gap="16"
@@ -655,33 +716,59 @@ export function ShowBento({
               radius="xl"
               border
               background="surface"
-              vertical="end"
+              vertical={big ? "start" : "end"}
               overflow="hidden"
+              className={styles.tile}
             >
-              {pictured ? (
-                <Column fillWidth flex={1} vertical="center">
-                  <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
-                </Column>
+              <Column position="absolute" top="0" left="0" fill className={styles.tileLight} />
+              {big ? (
+                <>
+                  <Column gap="8" zIndex={1} maxWidth="24rem">
+                    <Heading as="h3" textVariant="heading-strong-xl">
+                      {item.title}
+                    </Heading>
+                    {item.description ? (
+                      <Text textVariant="body-default-m" onBackground="neutral-weak" wrap="pretty">
+                        {item.description}
+                      </Text>
+                    ) : null}
+                  </Column>
+                  <Column position="absolute" fill top="0" left="0" className={styles.tileGlow} />
+                  <Column fillWidth zIndex={1} className={styles.tileScreen}>
+                    <Column fillWidth padding="20" radius="l" border background="page" shadow="xl">
+                      <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
+                    </Column>
+                  </Column>
+                </>
               ) : (
-                <Column fillWidth flex={1}>
-                  {item.icon ? <SectionIcon name={item.icon} /> : null}
-                </Column>
+                <>
+                  <Column fillWidth flex={1} zIndex={1}>
+                    {pictured ? (
+                      <ShowPicture item={item} section={section} renderArtwork={renderArtwork} />
+                    ) : item.icon ? (
+                      <Row className={styles.tileHalo}>
+                        <SectionIcon name={item.icon} />
+                      </Row>
+                    ) : null}
+                  </Column>
+                  <Column gap="8" zIndex={1}>
+                    <Heading as="h3" textVariant="heading-strong-m">
+                      {item.title}
+                    </Heading>
+                    {item.description ? (
+                      <Text textVariant="body-default-s" onBackground="neutral-weak" wrap="pretty">
+                        {item.description}
+                      </Text>
+                    ) : null}
+                  </Column>
+                </>
               )}
-              <Column gap="8">
-                <Heading as="h3" textVariant={big ? "heading-strong-xl" : "heading-strong-m"}>
-                  {item.title}
-                </Heading>
-                {item.description ? (
-                  <Text textVariant="body-default-s" onBackground="neutral-weak" wrap="pretty">
-                    {item.description}
-                  </Text>
-                ) : null}
-              </Column>
             </Column>
           );
+          const leaning = tilt ? <TiltFx fill>{tile}</TiltFx> : tile;
           return (
             <Column key={item.key} className={span} fill>
-              {tilt ? <TiltFx fill>{tile}</TiltFx> : tile}
+              {reveal ? <RevealOnView delay={index * 90}>{leaning}</RevealOnView> : leaning}
             </Column>
           );
         })}
@@ -698,10 +785,13 @@ export function ShowPinned({
   section,
   renderArtwork,
   stepWord = "Step",
+  backdrop,
 }: {
   section: LandingSectionPlan;
   renderArtwork?: (name: string, section: LandingSectionPlan) => ReactNode;
   stepWord?: string;
+  /** A slow GradientFx in the brand's colours behind the held picture. */
+  backdrop?: boolean;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const items = showItems(section);
@@ -756,6 +846,23 @@ export function ShowPinned({
             padding="32"
             className={styles.pinnedFrame}
           >
+            {backdrop ? (
+              <GradientFx
+                position="absolute"
+                top="0"
+                left="0"
+                fill
+                speed="slow"
+                grain={0.3}
+                blur={0.7}
+                colors={[
+                  "page-background",
+                  "brand-background-strong",
+                  "brand-solid-strong",
+                  "accent-solid-medium",
+                ]}
+              />
+            ) : null}
             {pinned ??
               (items[0] ? (
                 <ShowPicture item={items[0]} section={section} renderArtwork={renderArtwork} />
@@ -849,7 +956,7 @@ export function CountingStats({ section }: { section: LandingSectionPlan }) {
                 <Row vertical="end" wrap={false}>
                   {stat.prefix}
                   <CountFx value={stat.number} separator="," duration={1600} effect="wheel" />
-                  {stat.suffix}
+                  {stat.suffix ? <span className={styles.statSuffix}>{stat.suffix}</span> : null}
                 </Row>
               ) : (
                 stat.value
@@ -863,6 +970,97 @@ export function CountingStats({ section }: { section: LandingSectionPlan }) {
           </Column>
         ))}
       </Grid>
+    </Column>
+  );
+}
+
+// ---------- Closing ----------
+
+/**
+ * The page's last word in the motion structures: a poster, not a box. The
+ * headline large and left, the buttons at its foot on the right, a light
+ * GradientFx field in the brand's colours rising from the band's foot.
+ */
+export function ClosingCta({
+  section,
+  resolveHref,
+}: {
+  section: LandingSectionPlan;
+  resolveHref?: (href: string) => string;
+}) {
+  const p = (section.props ?? {}) as Record<string, unknown>;
+  const eyebrow = str(p.eyebrow);
+  const description = str(p.description);
+  return (
+    <Column id={section.id} maxWidth="l">
+      <Column
+        as="section"
+        fillWidth
+        radius="xl"
+        border
+        background="surface"
+        overflow="hidden"
+        paddingX="64"
+        paddingTop="160"
+        paddingBottom="64"
+        m={{ paddingX: "40", paddingTop: "104" }}
+        s={{ paddingX: "24", paddingTop: "80", paddingBottom: "40" }}
+        className={styles.closing}
+      >
+        <Column position="absolute" top="0" left="0" fill className={styles.closingHorizon} />
+        <GradientFx
+          position="absolute"
+          top="0"
+          left="0"
+          fill
+          speed="slow"
+          grain={0.25}
+          blur={0.8}
+          angle={-12}
+          colors={[
+            "page-background",
+            "brand-background-strong",
+            "accent-solid-strong",
+            "brand-solid-strong",
+            "accent-solid-weak",
+          ]}
+          className={styles.closingField}
+        />
+        <Row
+          fillWidth
+          zIndex={1}
+          gap="40"
+          horizontal="between"
+          vertical="end"
+          m={{ direction: "column", vertical: "start" }}
+        >
+          <Column gap="20" maxWidth="40rem">
+            {eyebrow ? (
+              <Text textVariant="label-default-s" onBackground="brand-medium">
+                {eyebrow}
+              </Text>
+            ) : null}
+            <Heading as="h2" textVariant="display-strong-m" wrap="balance">
+              {str(p.title)}
+            </Heading>
+            {description ? (
+              <Text textVariant="body-default-l" onBackground="neutral-medium" wrap="pretty">
+                {description}
+              </Text>
+            ) : null}
+          </Column>
+          <Row className={styles.closingActions}>
+            <SectionActions
+              size="l"
+              primaryLabel={p.primaryLabel}
+              primaryHref={p.primaryHref}
+              secondaryLabel={p.secondaryLabel}
+              secondaryHref={p.secondaryHref}
+              resolveHref={resolveHref}
+            />
+          </Row>
+        </Row>
+      </Column>
     </Column>
   );
 }
