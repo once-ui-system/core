@@ -71,6 +71,23 @@ const Icon = ({
   ...rest
 }: IconProps) => {
   const { icons, solidIcons } = useIcons();
+  const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
+
+  // `replay`: each change plays the motion as an appearance ("in") once, on a
+  // fresh drawing so the animation starts over, then goes back to its trigger.
+  const [replays, setReplays] = useState(0);
+  const [replaying, setReplaying] = useState(false);
+  const lastReplay = useRef(replay);
+  useEffect(() => {
+    if (replay === lastReplay.current) return;
+    lastReplay.current = replay;
+    // A state icon (chevron, plus, heart…) shows its state with `active`.
+    if (!motion || motion === "active") return;
+    setReplays((n) => n + 1);
+    setReplaying(true);
+    const done = setTimeout(() => setReplaying(false), 1600);
+    return () => clearTimeout(done);
+  }, [replay, motion]);
   const IconComponent: IconComponent | undefined =
     (variant === "solid" ? solidIcons[name] : undefined) ?? icons[name];
 
@@ -95,29 +112,12 @@ const Icon = ({
   }
 
   // A built-in that moves: `animate` (or `active` alone) picks its trigger.
-  const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
   const ownTrigger =
     motion &&
-    (animate === true ||
-    (animate === undefined && (active !== undefined || replay !== undefined))
+    (animate === true || (animate === undefined && (active !== undefined || replay !== undefined))
       ? motion
       : animate || undefined);
 
-  // `replay`: each change plays the motion as an appearance ("in") once, on a
-  // fresh drawing so the animation starts over, then goes back to its trigger.
-  const [replays, setReplays] = useState(0);
-  const [replaying, setReplaying] = useState(false);
-  const lastReplay = useRef(replay);
-  useEffect(() => {
-    if (replay === lastReplay.current) return;
-    lastReplay.current = replay;
-    // A state icon (chevron, plus, heart…) shows its state with `active`.
-    if (!motion || motion === "active") return;
-    setReplays((n) => n + 1);
-    setReplaying(true);
-    const done = setTimeout(() => setReplaying(false), 1600);
-    return () => clearTimeout(done);
-  }, [replay, motion]);
   const trigger = replaying ? "in" : ownTrigger;
 
   // An explicit aria-label means the icon carries meaning. A label is only
