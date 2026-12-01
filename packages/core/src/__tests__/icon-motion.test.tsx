@@ -7,6 +7,7 @@ import { Arrow } from "../components/Arrow";
 import { Button } from "../components/Button";
 import { Checkbox } from "../components/Checkbox";
 import { Icon } from "../components/Icon";
+import { IconButton } from "../components/IconButton";
 import { NavIcon } from "../components/NavIcon";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { iconData } from "../icons/data";
@@ -159,5 +160,31 @@ describe("Icon replay", () => {
     rerender(<Icon name="chevronDown" replay={1} />);
     expect(iconOf(container, "chevronDown")?.getAttribute("data-animate")).toBe("active");
     expect(iconOf(container, "chevronDown")?.hasAttribute("data-active")).toBe(false);
+  });
+});
+
+describe("iconActive on buttons", () => {
+  it("turns a button's chevron instead of swapping it", () => {
+    const { container, rerender } = render(
+      <>
+        <Button suffixIcon="chevronDown" iconActive={false}>
+          More filters
+        </Button>
+        <IconButton icon="chevronDown" iconActive={false} aria-label="DNS records" />
+      </>,
+      { wrapper },
+    );
+    const chevrons = () => container.querySelectorAll('[data-icon="chevronDown"]');
+    expect(chevrons()).toHaveLength(2);
+    for (const c of chevrons()) expect(c.hasAttribute("data-active")).toBe(false);
+    rerender(
+      <>
+        <Button suffixIcon="chevronDown" iconActive>
+          More filters
+        </Button>
+        <IconButton icon="chevronDown" iconActive aria-label="DNS records" />
+      </>,
+    );
+    for (const c of chevrons()) expect(c.hasAttribute("data-active")).toBe(true);
   });
 });

@@ -58,6 +58,13 @@ interface ButtonCommonProps extends LeafProps {
   id?: string;
   arrowIcon?: boolean;
   /**
+   * The state a state icon shows (chevrons flip, `plus` turns into a cross,
+   * `heart` fills): for a button that opens or toggles something, such as
+   * `suffixIcon="chevronDown" iconActive={open}`. Swapping the icon name
+   * instead jumps; this turns it.
+   */
+  iconActive?: boolean;
+  /**
    * Called on a press. Typed on the element both renders (a button, or a link
    * with `href`), so an inline `(event) => …` handler is typed under strict.
    */
@@ -88,6 +95,7 @@ const Button = ({
   href,
   id,
   arrowIcon = false,
+  iconActive,
   className,
   style,
   ...rest
@@ -157,7 +165,7 @@ const Button = ({
           name={prefixIcon}
           size={iconSize}
           className={auto ? styles.icon : undefined}
-          {...controlIconMotion(prefixIcon)}
+          {...controlIconMotion(prefixIcon, iconActive)}
         />
       )}
       {loading && <Spinner size={size} />}
@@ -186,7 +194,7 @@ const Button = ({
           name={suffixIcon}
           size={iconSize}
           className={auto ? styles.icon : undefined}
-          {...controlIconMotion(suffixIcon)}
+          {...controlIconMotion(suffixIcon, iconActive)}
         />
       )}
     </ElementType>
