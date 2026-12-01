@@ -28,7 +28,6 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "li
  */
 export type ButtonHover = "pixel" | "sweep" | "rise" | "glow" | "shine" | "pulse";
 
-
 /**
  * A square's delay as a fraction of the fill: mostly left to right, with a
  * scatter so it reads as dissolving rather than wiping. Fixed per square, so
@@ -129,6 +128,13 @@ interface ButtonCommonProps extends LeafProps {
   id?: string;
   arrowIcon?: boolean;
   /**
+   * The state a state icon shows (chevrons flip, `plus` turns into a cross,
+   * `heart` fills): for a button that opens or toggles something, such as
+   * `suffixIcon="chevronDown" iconActive={open}`. Swapping the icon name
+   * instead jumps; this turns it.
+   */
+  iconActive?: boolean;
+  /**
    * An effect on hover and keyboard focus, CSS only: `pixel`, `sweep`,
    * `rise`, `glow`, `shine` or `pulse`. Under reduced motion the fills
    * switch at once and the moving ones stay still.
@@ -173,6 +179,7 @@ const Button = ({
   href,
   id,
   arrowIcon = false,
+  iconActive,
   hover,
   hoverTone,
   pixelSize = 12,
@@ -255,7 +262,7 @@ const Button = ({
           name={prefixIcon}
           size={iconSize}
           className={auto ? styles.icon : undefined}
-          {...controlIconMotion(prefixIcon)}
+          {...controlIconMotion(prefixIcon, iconActive)}
         />
       )}
       {loading && <Spinner size={size} />}
@@ -284,7 +291,7 @@ const Button = ({
           name={suffixIcon}
           size={iconSize}
           className={auto ? styles.icon : undefined}
-          {...controlIconMotion(suffixIcon)}
+          {...controlIconMotion(suffixIcon, iconActive)}
         />
       )}
     </ElementType>
