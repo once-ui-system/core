@@ -236,6 +236,9 @@ export function SceneEffectStage(props: StageProps) {
   const { section, stage, artwork } = props;
   const side = stage.side ?? "right";
   const behind = side === "behind";
+  // A split hero holds its artwork (a card, a board) on the effect's side,
+  // over the effect; otherwise the artwork runs along the stage's foot.
+  const split = section.layout === "split" && !!artwork && !behind;
   return (
     <Column id={section.id} maxWidth="xl" radius="xl" border background="surface" overflow="hidden">
       <Column
@@ -256,13 +259,15 @@ export function SceneEffectStage(props: StageProps) {
       <Row
         fillWidth
         zIndex={1}
-        horizontal={behind ? "center" : side === "left" ? "end" : "start"}
+        horizontal={split ? "between" : behind ? "center" : side === "left" ? "end" : "start"}
+        direction={split && side === "left" ? "row-reverse" : "row"}
+        gap="64"
         paddingTop="104"
-        paddingBottom={artwork ? "64" : "104"}
+        paddingBottom={artwork && !split ? "64" : "104"}
         paddingX="64"
-        minHeight={artwork ? undefined : "40rem"}
+        minHeight={artwork && !split ? undefined : "40rem"}
         vertical="center"
-        m={{ paddingX: "40", paddingTop: "80" }}
+        m={{ paddingX: "40", paddingTop: "80", direction: "column", gap: "48" }}
         s={{ paddingX: "20", paddingTop: "64", paddingBottom: "40" }}
         pointerEvents="none"
       >
@@ -275,8 +280,13 @@ export function SceneEffectStage(props: StageProps) {
             resolveHref={props.resolveHref}
           />
         </Column>
+        {split ? (
+          <Column flex={1} maxWidth="30rem" fillWidth pointerEvents="all" horizontal="center">
+            {artwork}
+          </Column>
+        ) : null}
       </Row>
-      {artwork ? (
+      {artwork && !split ? (
         <Column fillWidth zIndex={1} className={styles.stageFoot}>
           {artwork}
         </Column>
@@ -479,12 +489,14 @@ export function TourStage(props: StageProps) {
         padding="40"
         m={{ padding: "24" }}
       >
-        <LandingEffectSlot
-          plan={props.plan}
-          effect={stage}
-          slot="stage"
-          renderEffect={props.renderEffect}
-        />
+        <Column position="absolute" top="0" left="0" fill>
+          <LandingEffectSlot
+            plan={props.plan}
+            effect={stage}
+            slot="stage"
+            renderEffect={props.renderEffect}
+          />
+        </Column>
         {artwork ? (
           <Column zIndex={1} fillWidth>
             {artwork}
@@ -1192,14 +1204,14 @@ function LineWave() {
     >
       <defs>
         <linearGradient id="landing-wave-a" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="var(--accent-solid-strong)" stopOpacity="0" />
-          <stop offset="0.35" stopColor="var(--accent-solid-strong)" />
-          <stop offset="1" stopColor="var(--brand-solid-strong)" stopOpacity="0.2" />
+          <stop offset="0" stopColor="var(--accent-alpha)" stopOpacity="0" />
+          <stop offset="0.35" stopColor="var(--accent-alpha)" />
+          <stop offset="1" stopColor="var(--brand-alpha)" stopOpacity="0.2" />
         </linearGradient>
         <linearGradient id="landing-wave-b" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="var(--brand-solid-strong)" stopOpacity="0" />
-          <stop offset="0.5" stopColor="var(--brand-solid-strong)" />
-          <stop offset="1" stopColor="var(--brand-solid-strong)" stopOpacity="0.1" />
+          <stop offset="0" stopColor="var(--brand-alpha)" stopOpacity="0" />
+          <stop offset="0.5" stopColor="var(--brand-alpha)" />
+          <stop offset="1" stopColor="var(--brand-alpha)" stopOpacity="0.1" />
         </linearGradient>
       </defs>
       <g className={styles.lineWaveA} fill="none" stroke="url(#landing-wave-a)" strokeWidth="1">
@@ -1226,9 +1238,12 @@ function LineWave() {
 export function ClosingCta({
   section,
   resolveHref,
+  light,
 }: {
   section: LandingSectionPlan;
   resolveHref?: (href: string) => string;
+  /** The page is light: the field keeps to the brand's pale tones, never its dark solids. */
+  light?: boolean;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const eyebrow = str(p.eyebrow);
@@ -1260,13 +1275,23 @@ export function ClosingCta({
           grain={0.25}
           blur={0.8}
           angle={-12}
-          colors={[
-            "page-background",
-            "brand-background-strong",
-            "accent-solid-strong",
-            "brand-solid-strong",
-            "accent-solid-weak",
-          ]}
+          colors={
+            light
+              ? [
+                  "page-background",
+                  "brand-background-medium",
+                  "accent-background-strong",
+                  "brand-background-strong",
+                  "accent-background-medium",
+                ]
+              : [
+                  "page-background",
+                  "brand-background-strong",
+                  "--accent-alpha",
+                  "--brand-alpha",
+                  "accent-background-strong",
+                ]
+          }
           className={styles.closingField}
         />
         <Row

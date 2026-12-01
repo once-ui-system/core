@@ -75,12 +75,15 @@ function scopeOf(plan: LandingPlan): { config?: StyleScopeConfig; fonts?: Landin
   const style = plan.style;
   if (!style || typeof style !== "object") return {};
   const { fonts, theme, brandSeed, accentSeed, neutralSeed, border } = style;
+  const { pageBackground, surfaceBackground } = style;
   const config: StyleScopeConfig = {};
   if (theme === "light" || theme === "dark") config.theme = theme;
   if (str(brandSeed)) config.brandSeed = str(brandSeed);
   if (str(accentSeed)) config.accentSeed = str(accentSeed);
   if (str(neutralSeed)) config.neutralSeed = str(neutralSeed);
   if (border) config.border = border;
+  if (str(pageBackground)) config.pageBackground = str(pageBackground);
+  if (str(surfaceBackground)) config.surfaceBackground = str(surfaceBackground);
   return { config, fonts: fonts && typeof fonts === "object" ? fonts : undefined };
 }
 
@@ -406,7 +409,13 @@ export function LandingPage(props: LandingPageProps) {
       index === sections.length - 1 &&
       (id === "scene" || id === "cinema" || id === "tour")
     )
-      return <ClosingCta section={section} resolveHref={props.resolveHref} />;
+      return (
+        <ClosingCta
+          section={section}
+          resolveHref={props.resolveHref}
+          light={plan?.style?.theme === "light"}
+        />
+      );
     if (section.type === "stats" && accents.includes("count"))
       return <CountingStats section={section} number={number} />;
     return <SectionBody section={section} index={index} structure={structure} props={props} />;

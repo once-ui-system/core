@@ -37,6 +37,13 @@ export interface LandingStyle {
   accentSeed?: string;
   neutralSeed?: string;
   border?: "rounded" | "playful" | "conservative";
+  /**
+   * The page's own ground and the panels on it, when the neutral's scale is
+   * not the shade the brief asks for: a medium-dark gym, a warm paper. Any CSS
+   * colour, or a token as `--brand-background-weak`.
+   */
+  pageBackground?: string;
+  surfaceBackground?: string;
   /** Fonts per role, as a CSS `font-family` value or a `var(--…)` from next/font. */
   fonts?: { heading?: string; body?: string; label?: string; code?: string };
 }
