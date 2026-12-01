@@ -168,9 +168,10 @@ function StageWords({
   resolveHref?: (href: string) => string;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
-  const eyebrow = str(p.eyebrow);
-  const description = plain ? "" : str(p.description);
   const badge = str(p.badge);
+  // The badge takes the eyebrow's place: one small line above the headline.
+  const eyebrow = badge ? "" : str(p.eyebrow);
+  const description = plain ? "" : str(p.description);
   const badgeHref = str(p.badgeHref);
   return (
     <Column gap="32" horizontal={center ? "center" : "start"} fillWidth>

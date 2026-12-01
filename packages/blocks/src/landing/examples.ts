@@ -47,7 +47,6 @@ export const sceneExamplePlan: LandingPlan = {
       props: {
         badge: "New · Winter season opens 1 December",
         badgeHref: "#start",
-        eyebrow: "For huts above the tree line",
         title: "The hut book, kept for you.",
         description:
           "Fjell takes the bunk requests, watches the weather and tells the next hut who is on the trail. You open the door at first light.",
