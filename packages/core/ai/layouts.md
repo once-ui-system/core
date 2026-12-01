@@ -12,129 +12,86 @@ quietly wrong.
 
 ## 1. App shell with a sidebar
 
-The one agents get wrong most often. A dashboard built without this scrolls the
-whole document, so the header and sidebar slide away and the nav has to be
-scrolled back to.
+Core's `Sidebar` family is the frame: never hand-build one from a sticky
+`Column`, a `Drawer` and your own collapse state. It owns the width, the
+resize handle, the fold to an icon rail (⌘B, kept in a cookie) and the phone
+drawer. Mount it once, in the `layout.tsx` of the routes it frames.
 
 ```tsx
-// The drawer is open for the path it was opened on: a link in it closes it.
-const [menuPath, setMenuPath] = useState<string | null>(null);
-const menuOpen = menuPath === pathname;
-
-<Column fill horizontal="center" flex={1}>
-  <Row height="56" fillWidth vertical="center" paddingX="16" gap="8">  {/* 56px: --header-height */}
-    <Row hide s={{ hide: false }}>
-      <IconButton icon="moreHorizontal" variant="tertiary" tooltip="Menu"
-        aria-expanded={menuOpen} onClick={() => setMenuPath(pathname)} />
-    </Row>
-    {/* logo, search, account */}
-  </Row>
-  <Row fill paddingX="8">
-    <Column s={{ hide: true }} maxWidth="18rem" fitHeight position="sticky" top="56">
-      <SideNav nav={nav} pathname={pathname} />
+<SidebarProvider persist="app" defaultWidth={saved.width} defaultCollapsed={saved.collapsed}>
+  <Row fillWidth height="100dvh" padding="8" gap="8">
+    <Sidebar aria-label="Workspace" expandOnHover>
+      <SidebarHeader>
+        <Row fillWidth gap="4" vertical="center">
+          <Column flex={1} minWidth={0}>
+            <WorkspaceSwitcher items={workspaces} value={workspace} onValueChange={setWorkspace} />
+          </Column>
+          <SidebarTrigger icon="sidebar" />
+        </Row>
+      </SidebarHeader>
+      <SidebarContent>
+        <SideNav nav={nav} pathname={pathname} />
+      </SidebarContent>
+      <SidebarFooter>
+        <Nav density="compact" aria-label="Account">
+          <NavItem icon="help" label="Help" href="/help" />
+          <NavItem label={user.name} href="/account" prefix={<Avatar size="xs" src={user.avatar} />} />
+        </Nav>
+      </SidebarFooter>
+    </Sidebar>
+    <Column as="main" flex={1} minWidth={0} overflowY="auto" horizontal="center"
+      background="surface" border radius="l">
+      <Row hide s={{ hide: false }} fillWidth padding="8"><SidebarTrigger /></Row>
+      <Column maxWidth="xl" gap="m" paddingX="24" paddingY="32" fitHeight>{children}</Column>
     </Column>
-    <Row fill horizontal="center" topRadius="l" overflow="hidden">
-      <Row
-        height="below-header"
-        overflowY="auto"
-        topRadius="l"
-        horizontal="center"
-        fillWidth
-        background="surface">
-        <Column maxWidth="xl" gap="m" paddingY="32" fitHeight>
-          {children}
-        </Column>
-      </Row>
-    </Row>
   </Row>
-  <Drawer open={menuOpen} onClose={() => setMenuPath(null)} side="left" size="s" title="Menu" flush>
-    <Column paddingTop="64" paddingBottom="16">
-      <SideNav nav={nav} pathname={pathname} />
-    </Column>
-  </Drawer>
-</Column>
+</SidebarProvider>
 ```
 
-What each part is doing:
-
-- **The pane scrolls, not the page.** `height="below-header"` plus
-  `overflowY="auto"` is what keeps the header and sidebar in place. It is
-  `calc(100dvh - var(--header-height))`, written once as a utility class:
-  `dvh`, not `vh` — on mobile `vh` ignores the browser chrome and the pane runs
-  off-screen. Never restate the header height in a `calc()` of your own.
-- **`--header-height`** is 56px (`var(--static-space-56)`) by default, the
-  header this recipe uses. A shell with a different header sets it once on
-  `:root`; `height`, `minHeight` and `maxHeight` all take `"below-header"`,
-  and a mobile menu hanging from the header takes `maxHeight="below-header"`.
-- **`position="sticky" top="56"`** on the sidebar, matching the header height
-  (`top="calc(var(--header-height))"` follows a non-default one). `fitHeight`
-  so it does not stretch and fight the sticky.
-- **`topRadius="l"` + `background="surface"`** is what makes the content read as
-  a panel sitting on the page rather than the page itself. The radius is on the
-  top only, since the bottom is off-screen.
-- **`s={{ hide: true }}`** rather than a media query. The mobile nav is a
-  separate surface, not this one reflowed: a **`Drawer`** from the left,
-  holding the same `SideNav`, opened by a header button that only shows at `s`
-  (`hide s={{ hide: false }}`). Drawer brings the focus trap, scroll lock,
-  Escape and focus return a hand-made overlay misses; `flush` keeps its
-  `title` for screen readers only. Tie it to the path it was opened on, as
-  above, and following a link closes it without an effect.
-- **`maxWidth="xl"`** inside the pane. A dashboard is wider than a document;
-  `"m"` is for reading.
+- **The look:** the workspace switcher and the fold button on top, flat
+  groups split by `Line`s in the middle, help and the account at the foot.
+  Folded, it is an icon rail; `expandOnHover` peeks it open over the page.
+- **Remember it:** `saved = parseSidebarCookie(cookies().get(sidebarCookieName("app"))?.value)`
+  on the server, so the first paint has the right width.
+- **The pane scrolls, not the page:** `height="100dvh"` on the row and
+  `overflowY="auto"` on `main`; `minWidth={0}` lets wide tables scroll inside it.
+  `background="surface"` + `radius="l"` makes the content a panel on the page.
+- **Phones:** below `s` the Sidebar is a left drawer with the same children;
+  the `SidebarTrigger` in `main` opens it and following a link closes it. An
+  app used on a phone instead puts its four main places in a `TabBar` at the
+  end of `main`, a `TabBarSidebarTrigger` ("More") last, and
+  `mobileSide="bottom"` on the Sidebar.
+- A top bar is optional: breadcrumbs and a Search button that opens `Kbar`
+  (`open`, `onOpenChange`) go at the top of `main`.
 
 ## 2. Data-driven navigation
 
 ```tsx
-import { Nav, NavGroup, NavItem, selectNavHref } from "@once-ui-system/core";
+const current = selectNavHref(pathname, nav.flatMap((s) => s.items.map((i) => i.href)));
 
-const current = selectNavHref(pathname, nav.flatMap((i) =>
-  i.items ? i.items.map((s) => s.href) : [i.href],
-));
-
-<Nav fill paddingX="8" tone="brand" aria-label="Main">
-  {nav.map((item) =>
-    item.items ? (
-      <NavGroup
-        key={item.key}
-        label={item.label}
-        icon={item.icon}
-        defaultOpen={item.items.some((s) => s.href === current)}>
-        {item.items.map((sub) => (
-          <NavItem
-            key={sub.href}
-            href={sub.href}
-            label={sub.label}
-            badge={sub.badge}
-            selected={sub.href === current}
-          />
-        ))}
-      </NavGroup>
-    ) : (
-      <NavItem
-        key={item.href}
-        href={item.href}
-        icon={item.icon}
-        label={item.label}
-        selected={item.href === current}
-      />
-    ),
-  )}
+<Nav density="compact" tone="brand" aria-label="Product">
+  {nav.map((section, index) => (
+    <Fragment key={section.key}>
+      {index > 0 && <Line marginY="4" background="neutral-alpha-weak" />}
+      {section.items.map((item) => (
+        <NavItem key={item.href} href={item.href} icon={item.icon} label={item.label}
+          badge={item.badge} selected={item.href === current} />
+      ))}
+    </Fragment>
+  ))}
 </Nav>
 ```
 
-- **`Nav` sets the look once.** `density="compact"` for a dashboard's 32px
-  rows, `variant="subtle"` or `"minimal"` for a docs or chat sidebar,
-  `rail={false}` to drop the line down open groups. Every row inside follows.
-- **`selectNavHref` over `===` or `startsWith`.** An equality check leaves a
-  nested route (`/settings/billing/invoices/42`) with nothing highlighted; a
-  prefix check lights the parent up alongside its child. It returns the longest
-  href that matches, which is the right one.
-- **Compute `current` once** for the whole tree, not per item — a child needs to
-  know about its siblings to know it is the deepest match.
-- **`defaultOpen` from the match**, so the group holding the current page is open
-  on arrival.
-- Child items take **no icon**. The rail inside `NavGroup` carries the hierarchy;
-  a second column of icons competes with it.
+- **`selectNavHref`, once for the whole tree,** over `===` or `startsWith`:
+  it returns the longest matching href, so `/settings/billing/42` lights
+  Billing and not Settings too.
+- **Flat sections split by lines** read faster than nested groups. A section
+  that needs its own name is a `NavGroup` (`label`, `icon`,
+  `defaultOpen={items.some((i) => i.href === current)}`) whose child items
+  take no icon; in the rail it is its icon, and a click opens its rows in a
+  menu.
+- Every row has an `icon`: the rail shows only icons, and the label becomes
+  its name. `tone="brand"` tints the current row; `density="compact"` is 32px rows.
 
 ## 3. Editor shell
 

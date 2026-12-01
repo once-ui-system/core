@@ -1,0 +1,47 @@
+{
+  "task": "longlist",
+  "arm": "bridge",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 3,
+  "turns": 3,
+  "usage": {
+    "input": 8,
+    "output": 279,
+    "cacheRead": 4858,
+    "cacheWrite": 0
+  },
+  "cost": 0.00018888,
+  "seconds": 2.233,
+  "stop": "end_turn",
+  "finalText": "I set the billing country to Uruguay. I didn't press \"Save changes,\" since you didn't ask me to, so the change may need saving before it takes effect.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c8",
+            "action": "setValue",
+            "args": [
+              "Uruguay"
+            ]
+          }
+        ]
+      },
+      "bytes": 124
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    }
+  ],
+  "pageErrors": []
+}

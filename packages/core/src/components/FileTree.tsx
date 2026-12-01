@@ -228,19 +228,9 @@ const FileTree = ({
             selectItem(item);
             if (item.type === "folder" && item.children.length > 0) toggleFolder(item);
           }}
-          style={
-            { "--tree-depth": depth, "--tree-leaf": isExpandable ? 0 : 1 } as React.CSSProperties
-          }
+          style={{ "--tree-depth": depth } as React.CSSProperties}
         >
           <span className={styles.itemContent}>
-            {isExpandable && (
-              <Icon
-                name="chevronRight"
-                size="xs"
-                onBackground="neutral-weak"
-                className={classNames(styles.disclosure, isExpanded && styles.disclosureOpen)}
-              />
-            )}
             <Icon
               name={item.icon ?? (isFolder ? "folder" : "file")}
               size="xs"
@@ -251,6 +241,16 @@ const FileTree = ({
                 ? renderItem(item, { selected: isSelected, expanded: Boolean(isExpanded), depth })
                 : item.name}
             </span>
+            {/* At the row's end, so every icon at a depth lines up whether or
+                not its row can open, and no row is indented for a chevron. */}
+            {isExpandable && (
+              <Icon
+                name="chevronRight"
+                size="xs"
+                onBackground="neutral-weak"
+                className={classNames(styles.disclosure, isExpanded && styles.disclosureOpen)}
+              />
+            )}
           </span>
           {isExpandable && isExpanded && (
             // biome-ignore lint/a11y/useSemanticElements: The ARIA tree pattern requires a group around child treeitems.

@@ -1,7 +1,7 @@
 "use client";
 
 import classNames from "clsx";
-import React, { lazy, type ReactNode, Suspense } from "react";
+import React, { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
 import type { IconComponent, IconName } from "../icons.js";
@@ -38,6 +38,13 @@ interface IconProps extends LeafPropsOf<"div"> {
    */
   active?: boolean;
   /**
+   * Plays the motion once more each time this value changes: a bell that rings when the unread count goes up
+   * (`replay={unreadCount}`), a refresh that turns when new data lands. Not on
+   * the first render. For `bell`, `refresh`, `eye` and `check`; state icons
+   * keep `active`. Implies `animate`.
+   */
+  replay?: string | number;
+  /**
    * `solid` draws the filled version, for a selected tab or nav item, say.
    * Needs the solid set registered on `IconProvider` (`solidIcons`, from
    * `@once-ui-system/core/icons/solid`); without it, or for a name that has no
@@ -57,12 +64,30 @@ const Icon = ({
   tooltipPosition = "top",
   animate,
   active,
+  replay,
   variant = "line",
   className,
   style,
   ...rest
 }: IconProps) => {
   const { icons, solidIcons } = useIcons();
+  const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
+
+  // `replay`: each change plays the motion as an appearance ("in") once, on a
+  // fresh drawing so the animation starts over, then goes back to its trigger.
+  const [replays, setReplays] = useState(0);
+  const [replaying, setReplaying] = useState(false);
+  const lastReplay = useRef(replay);
+  useEffect(() => {
+    if (replay === lastReplay.current) return;
+    lastReplay.current = replay;
+    // A state icon (chevron, plus, heart…) shows its state with `active`.
+    if (!motion || motion === "active") return;
+    setReplays((n) => n + 1);
+    setReplaying(true);
+    const done = setTimeout(() => setReplaying(false), 1600);
+    return () => clearTimeout(done);
+  }, [replay, motion]);
   const IconComponent: IconComponent | undefined =
     (variant === "solid" ? solidIcons[name] : undefined) ?? icons[name];
 
@@ -87,12 +112,13 @@ const Icon = ({
   }
 
   // A built-in that moves: `animate` (or `active` alone) picks its trigger.
-  const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
-  const trigger =
+  const ownTrigger =
     motion &&
-    (animate === true || (animate === undefined && active !== undefined)
+    (animate === true || (animate === undefined && (active !== undefined || replay !== undefined))
       ? motion
       : animate || undefined);
+
+  const trigger = replaying ? "in" : ownTrigger;
 
   // An explicit aria-label means the icon carries meaning. A label is only
   // exposed on an element with a role, so a labelled icon is an image.
@@ -114,7 +140,7 @@ const Icon = ({
       style={style}
       {...rest}
     >
-      <IconComponent />
+      <IconComponent key={replays} />
     </Flex>
   );
 

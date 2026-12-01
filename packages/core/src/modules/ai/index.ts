@@ -40,4 +40,11 @@ export type { VoiceState, VoiceVisualizerProps } from "./VoiceVisualizer.js";
 export { VoiceVisualizer } from "./VoiceVisualizer.js";
 export type { WorkingIndicatorProps } from "./WorkingIndicator.js";
 export { WorkingIndicator } from "./WorkingIndicator.js";
+export {
+  WARDROBE,
+  WARDROBE_HATS,
+  WARDROBE_HELD,
+  WARDROBE_WORN,
+  type WardrobePiece,
+} from "./wardrobe.js";
 export { workingVerbs } from "./workingVerbs.js";

@@ -353,6 +353,10 @@ const ColorInput = ({
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
         fillWidth
+        // As wide as the field, but never narrower than the picker's own
+        // 18rem plus padding, so HEX / RGB / OKLCH all fit beside a narrow
+        // field. The panel is still capped at the space available on phones.
+        minWidth="19.5rem"
         open={isPickerOpen}
         onOpenChange={setIsPickerOpen}
         disableTriggerClick

@@ -811,6 +811,67 @@ function pixelBoxSize(source, tag) {
   return /<(Icon|Avatar|Text|Heading|Tag)\b|\{[^}]*\}/.test(body) ? size : 0;
 }
 
+/**
+ * A layout box sized with a 2.x rem number: `<Column maxWidth={90}>` was
+ * 90rem in 2.x and is 90 px in 3.0, which collapses a page to a sliver (the
+ * 3.2.0 bench's t10 search page). A layout width or height between 10 and
+ * 120 px is almost never meant: a max is flagged on any layout primitive,
+ * and a width, height or min only when the box holds layout (rows, headings,
+ * fields, `{children}`), so an icon or avatar box (`width={32} height={32}`
+ * around a letter) and a bar with one thin side (`width={96} height={8}`)
+ * stay alone. Returns `[[prop, n]…]`.
+ */
+const REM_LAYOUT = new Set(["Flex", "Row", "Column", "Grid", "Card"]);
+const REM_LAYOUT_SIZE =
+  /(?:^|\s)(maxWidth|maxHeight|minWidth|minHeight|width|height)=\{\s*(\d*\.?\d+)\s*\}/g;
+const REM_LAYOUT_BELOW = 120;
+const HOLDS_LAYOUT =
+  /<(Row|Column|Flex|Grid|Card|Heading|Table|Input|Textarea|Select|Form|Button|Media|Feedback|Accordion|Tabs)\b|\{\s*(?:props\.)?children\s*\}/;
+
+function elementBody(source, tag) {
+  if (tag.attrs.trimEnd().endsWith("/")) return "";
+  const name = tag.name.replace(/\./g, "\\.");
+  const re = new RegExp(`<${name}\\b|</${name}\\s*>`, "g");
+  re.lastIndex = tag.end + 1;
+  let depth = 1;
+  for (let m = re.exec(source); m; m = re.exec(source)) {
+    if (m[0].startsWith("</")) {
+      depth -= 1;
+      if (depth === 0) return source.slice(tag.end + 1, m.index);
+    } else if (
+      !source
+        .slice(m.index, tagEnd(source, m.index + m[0].length))
+        .trimEnd()
+        .endsWith("/")
+    ) {
+      depth += 1;
+    }
+  }
+  return source.slice(tag.end + 1);
+}
+
+function remLayoutSizes(source, tag) {
+  if (!REM_LAYOUT.has(tag.name)) return [];
+  const found = [...ownProps(tag.attrs).matchAll(REM_LAYOUT_SIZE)]
+    .map((m) => [m[1], Number(m[2])])
+    .filter(([, n]) => n >= REM_HABIT_BELOW && n < REM_LAYOUT_BELOW);
+  if (!found.length) return [];
+  // A bar or a rule: one side a few px (`width={96} height={8}`) is drawn in px.
+  const thin = [...ownProps(tag.attrs).matchAll(REM_LAYOUT_SIZE)].some(
+    ([, prop, n]) => !prop.startsWith("max") && Number(n) > 0 && Number(n) < REM_HABIT_BELOW,
+  );
+  let holds;
+  return found.filter(([prop]) => {
+    if (prop.startsWith("max")) return true;
+    if (thin) return false;
+    if (holds === undefined) {
+      const body = elementBody(source, tag);
+      holds = body.length > 400 || HOLDS_LAYOUT.test(body);
+    }
+    return holds;
+  });
+}
+
 const POSITIONED = /(?:^|\s)position=\{?\s*["'](?:absolute|fixed|sticky)["']\s*\}?/;
 
 /**
@@ -1585,6 +1646,19 @@ function validate(source, spec, iconNames, options = {}) {
     );
   }
 
+  const remSeen = new Set();
+  for (const tag of tags) {
+    for (const [prop, n] of remLayoutSizes(source, tag)) {
+      const key = `${tag.name}.${prop}.${n}`;
+      if (remSeen.has(key)) continue;
+      remSeen.add(key);
+      add(
+        "size.rem",
+        `<${tag.name} ${prop}={${n}}> is ${n} px in 3.0 — a bare number is on the token scale (in 2.x it was ${n}rem, ${n * 16} px). For ${n}rem write ${prop}="${n}rem"${prop === "maxWidth" ? ' (or a size token, maxWidth="m")' : ""}; for ${n} px write the string ${prop}="${n}"`,
+      );
+    }
+  }
+
   // Without the Next adapters, SmartLink, Button href, Media and the rest
   // render a plain <a> and <img>: no client navigation, no image
   // optimisation, and nothing fails to tell you so. An app that composes the
@@ -1793,9 +1867,14 @@ function stateIssues(source) {
   const found = [];
   if (!/return\s*\(?\s*</.test(source)) return found; // not a component file
   const has = (re) => re.test(source);
-  const asyncData = has(
-    /\bfetch\(|\bawait\s|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/,
-  );
+  // Next's request APIs (`await cookies()`, `await params`) read the request,
+  // not data: a layout restoring the sidebar from its cookie has no states.
+  const awaitsData =
+    /\bawait\s+(?!(?:cookies|headers|draftMode)\(\)|(?:props\.)?(?:params|searchParams)\b)/.test(
+      source,
+    );
+  const asyncData =
+    awaitsData || has(/\bfetch\(|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/);
   if (asyncData) {
     if (
       !has(

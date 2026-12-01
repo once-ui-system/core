@@ -1,6 +1,7 @@
 import classNames from "clsx";
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import type { FlexLayoutProps } from "../interfaces.js";
+import { warnRemMaxWidth } from "../internal/remHabit.js";
 import { type ColorScheme, type ColorWeight, SpacingToken, type TextVariant } from "../types.js";
 import { alphaColorStyle } from "../utils/colorAlpha.js";
 import { cursorProps } from "../utils/cursor.js";
@@ -150,6 +151,8 @@ const ServerFlex = ({
   ...rest
 }: ServerFlexProps & { ref?: Ref<HTMLElement> }) => {
   // Prop-misuse hints are for development; production logged them on every render.
+  warnRemMaxWidth("Flex", maxWidth);
+
   if (process.env.NODE_ENV !== "production" && onBackground && onSolid) {
     console.warn(
       "You cannot use both 'onBackground' and 'onSolid' props simultaneously. Only one will be applied.",

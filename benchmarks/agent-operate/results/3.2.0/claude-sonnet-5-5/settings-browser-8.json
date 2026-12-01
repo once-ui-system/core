@@ -1,0 +1,91 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 10,
+  "turns": 7,
+  "usage": {
+    "input": 16,
+    "output": 728,
+    "cacheRead": 43800,
+    "cacheWrite": 1114
+  },
+  "cost": 0.014477,
+  "seconds": 11.02,
+  "stop": "end_turn",
+  "finalText": "I changed all the settings you asked for. The notification changes don't have a Save button, so I can't confirm they were stored.\n\n- **Profile:** Display name is \"Ada Lovelace\", email is \"ada@example.com\", and timezone is Central European Time. I clicked Save, and the page showed \"Profile saved\".\n- **Notifications:** Product updates is off, and the weekly digest \"Send at\" hour is 7. The weekly digest is still on.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "text": "7"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2517
+    }
+  ],
+  "pageErrors": []
+}

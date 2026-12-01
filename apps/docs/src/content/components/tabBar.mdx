@@ -62,6 +62,37 @@ Each `TabBarItem` fills its share of the bar, its icon centred over a short labe
 </SidebarProvider>
 ```
 
+## More sheet
+
+An app with no Sidebar drawer ends the bar with `TabBarMore`. It opens a bottom sheet with a tile for each place that did not fit (with badges and the current page marked), then a `footer` slot for the workspace switcher and the account. Tapping a tile closes the sheet, and the More item is selected while the sheet is open or the current page is one of its places.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<TabBarMoreExample />}
+  codes={[
+    {
+      language: "tsx",
+      label: "TabBarMore",
+      code:
+`<TabBar aria-label="Product">
+  <TabBarItem href="/home" icon="home" label="Home" selected={path === "/home"} />
+  <TabBarItem href="/clients" icon="person" label="Clients" selected={path === "/clients"} />
+  <TabBarItem href="/contracts" icon="document" label="Contracts" badge={2} />
+  <TabBarMore
+    places={[
+      { href: "/projects", icon: "folder", label: "Projects", selected: path === "/projects" },
+      { href: "/finances", icon: "barChart", label: "Finances" },
+      { href: "/settings", icon: "settings", label: "Settings", badge: true },
+      { href: "/help", icon: "help", label: "Help" },
+    ]}
+    footer={<WorkspaceSwitcher {...workspaces} />}
+  />
+</TabBar>`,
+    },
+  ]}
+/>
+
 ## Room for the bar
 
 The bar sits over the page, so it leaves a `spacer` of its own height where it is rendered: put it at the end of the scrolling column and the last content never hides under it. The spacer shows and hides with the bar, and both leave room for the phone's safe area at the bottom. Pass `spacer={false}` when your layout already makes room.
@@ -98,5 +129,18 @@ The bar is a `nav`; give it an `aria-label`. The current item carries `aria-curr
     label: "The word under the icon. Default More.",
     icon: "Default moreHorizontal.",
     selected: "Selected while the drawer is open; pass it when the page is one only the drawer lists.",
+  }}
+/>
+
+<PropsTable
+  component="TabBarMore"
+  describe={{
+    places: "The places that did not fit, as tiles: href, icon, label, and optionally selected and badge.",
+    label: "The word under the icon. Default More.",
+    icon: "Default moreHorizontal.",
+    title: "The sheet's heading. Defaults to label.",
+    footer: "Under the tiles: the workspace, the account, Help.",
+    columns: "Tiles per row. Default 3.",
+    open: "Control the sheet from outside, with onOpenChange.",
   }}
 />

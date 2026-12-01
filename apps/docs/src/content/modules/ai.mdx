@@ -263,7 +263,10 @@ readSeedWords("royal-ink-cat");
 
 Some names stand for a real identity and draw a hand-made character instead of a generated one:
 `once-ui` is the Once UI mark come alive, `quasar` is Quasar, and every Dopler product (`stack`,
-`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. Spelling, case and dashes don't
+`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. `claude` draws Claude, the
+assistant the apps work with: a flat terracotta block with tall square eyes, little arms and four
+short legs. Use it wherever an app marks what Claude wrote or did, such as a reply "via Claude" or an
+assistant card. Spelling, case and dashes don't
 matter ("Once UI", "onceui"), but the whole seed has to be the name, so `once-ui-fan` is generated as
 usual. Props you pass still win, so the owner of an identity can recolour or dress it.
 
@@ -279,6 +282,7 @@ canonical mascot only to its owner and pass `canonical={false}` to everyone else
       code:
 `<Mascot seed="once-ui" />
 <Mascot seed="quasar" mood="happy" />
+<Mascot seed="claude" state="thinking" />
 
 // A name someone typed: canonical only for the identity's owner.
 const owned = mascotIdentity(agent.name)?.owner === workspace.owner;
@@ -293,7 +297,7 @@ mascotSvg({ seed: "sigilio" }); // the same character in an OG image`,
 
 ### Accessories
 
-Nine built-in accessories, flat and chunky so they read at avatar size: `antenna`, `bow`, `beanie`,
+Nine built-in accessories (and the trade wardrobe below), flat and chunky so they read at avatar size: `antenna`, `bow`, `beanie`,
 `headphones`, `sprout`, `helmet`, `crown`, `catEars` and `partyHat`. Each one is placed from the body's
 own outline, a drawn `bodyPath` included, so it fits a block, an egg or a circle (ears grow out of the
 head instead of floating over it), and moves and squashes with it. Pass a list to wear
@@ -318,6 +322,41 @@ body's 200 × 200 box.
 <Mascot surface="flat" accessory={["crown", "bow"]} accessoryColor="#ffd24d" />`,
       language: "tsx",
       label: "Accessories",
+    },
+  ]}
+/>
+
+#### Trade wardrobe
+
+Dress the mascot for a line of work. Hats: `cap`, `hardHat`, `chefHat`, `beret`, `topHat`, `gradCap`,
+`headband`. Worn: `glasses` (on the face, so they follow the gaze), `scarf`, `bowTie`, `apron`, `badge`.
+Held, one in each hand: `box`, `wrench`, `cup`, `pottedPlant`, `laptop`, `paintbrush`, `book`, `camera`,
+`shoppingBag`, `dumbbell`, `scissors`, `key`. `accessoryColor` also takes one color per piece, and
+`accessoryMark` sets up to three letters on the pieces with room for them (a cap, a box, an apron, a
+badge, a bag, a book, a cup, a laptop lid), so a mover's mascot can carry its own boxes. Seed words reach
+them too: `mover` brings the cap and a box, `barista` an apron and a cup.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row gap="24" center wrap>
+      <Mascot size="m" surface="flat" accessory={["cap", "box"]} accessoryMark="HS" color="#ff7a1a" roundness={0.2} />
+      <Mascot size="m" surface="flat" accessory={["chefHat", "apron", "cup"]} accessoryColor={{ apron: "#2b6cb0", cup: "#2b6cb0" }} accessoryMark="FJ" color="#f6c453" />
+      <Mascot size="m" surface="flat" accessory={["beret", "paintbrush"]} color="#ff9ec4" roundness={1} />
+      <Mascot size="m" surface="flat" accessory={["glasses", "laptop"]} color="#7c5cff" mouth="smile" />
+      <Mascot size="m" surface="flat" accessory={["headband", "dumbbell"]} color="#5ab8ff" mouth="smile" />
+    </Row>
+  }
+  codes={[
+    {
+      code: `<Mascot
+  accessory={["cap", "box"]}
+  accessoryColor={{ cap: "#ff7a1a", box: "#c98b4f" }}
+  accessoryMark="HS"
+/>`,
+      language: "tsx",
+      label: "Wardrobe",
     },
   ]}
 />

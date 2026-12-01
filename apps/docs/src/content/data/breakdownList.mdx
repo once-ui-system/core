@@ -1,0 +1,124 @@
+---
+title: "BreakdownList"
+summary: "Ranked rows with a share bar behind each: top pages, referrers, spend by category."
+updatedAt: "2026-11-30"
+docs: "once-ui/data/breakdownList.mdx"
+github: "modules/data/BreakdownList.tsx"
+navLabel: "BreakdownList"
+navIcon: "barChart"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`BreakdownList` shows the parts of a whole as a ranked list: each row a name and an amount, with a bar behind it as long as its share. It reads as a list, not a chart. Every amount is written, so the bar is never the only cue. Use it for top pages, referrers, countries or spend by category, where the names matter as much as the sizes. Import it from `@once-ui-system/core/data`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <BreakdownList
+      title="Top pages"
+      headings={["Page", "Visitors"]}
+      data={[
+        { label: "/", value: 4210 },
+        { label: "/pricing", value: 1830 },
+        { label: "/docs/getting-started", value: 1204 },
+        { label: "/blog/launch-week", value: 640 },
+        { label: "/contact", value: 210 },
+        { label: "/careers", value: 90 },
+        { label: "/legal", value: 40 },
+      ]}
+      limit={5}
+      showShare
+      valueFormat="compact"
+      padding="16"
+      radius="l"
+      border
+    />
+  }
+  codes={[
+    {
+      language: "tsx",
+      label: "BreakdownList",
+      code:
+`import { BreakdownList } from "@once-ui-system/core/data";
+
+<BreakdownList
+  title="Top pages"
+  headings={["Page", "Visitors"]}
+  data={pages}
+  limit={5}
+  showShare
+  valueFormat="compact"
+  href={(row) => \`/analytics/pages?path=\${row.label}\`}
+/>`,
+    },
+  ]}
+/>
+
+## Scale
+
+`scale="max"` (the default) makes the largest item a full bar, so the ranking reads at a glance. `scale="total"` makes each bar its share of the whole, which suits a breakdown that adds up to 100%, such as money by currency.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <BreakdownList
+      title="Holdings by currency"
+      data={[
+        { label: "EUR", value: 2737999 },
+        { label: "USD", value: 1407178 },
+        { label: "HUF", value: 470185 },
+      ]}
+      scale="total"
+      showShare
+      color="emerald"
+      valueFormat={{ style: "currency", currency: "HUF", maximumFractionDigits: 0 }}
+      locale="hu-HU"
+      padding="16"
+      radius="l"
+      border
+    />
+  }
+  codes={[
+    {
+      language: "tsx",
+      label: "Share of the whole",
+      code:
+`<BreakdownList
+  title="Holdings by currency"
+  data={byCurrency}
+  scale="total"
+  showShare
+  color="emerald"
+  valueFormat={{ style: "currency", currency: "HUF", maximumFractionDigits: 0 }}
+  locale="hu-HU"
+/>`,
+    },
+  ]}
+/>
+
+## Rows
+
+- `limit` shows that many rows and folds the rest into one row named by `otherLabel` ("Other").
+- `sort={false}` keeps the order you give instead of largest first.
+- `prefix(row)` puts a favicon, flag or icon before the name.
+- `href(row)` makes a row a link, such as to the filtered view.
+- `loading` draws placeholder rows, and `emptyState` replaces "No data yet".
+
+## API reference
+
+<PropsTable
+  component="BreakdownList"
+  describe={{
+    data: "One row per item.",
+    dataKey: "The row key of each amount. Default value.",
+    nameKey: "The row key that names each item. Default label.",
+    headings: "Column headings over the names and the amounts.",
+    scale: "max (default): the largest item is a full bar. total: each bar is its share of the whole.",
+    showShare: "Writes each item's share beside its amount.",
+    limit: "Show this many rows and fold the rest into one.",
+    href: "Makes a row a link.",
+  }}
+/>

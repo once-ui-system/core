@@ -8,125 +8,125 @@
  * fails with everything else rather than going quietly stale in a markdown file.
  *
  * Read `ai/layouts.md` for what each decision is for — the scrolling pane, the
- * sticky offset, the mobile drawer, why nav selection needs the longest match
- * rather than an equality check.
+ * rail, the phone drawer, why nav selection needs the longest match rather
+ * than an equality check.
  */
-import type { IconName } from "@once-ui-system/core";
+import type { IconName, WorkspaceSwitcherItem } from "@once-ui-system/core";
 import {
+  Avatar,
   Column,
-  Drawer,
-  IconButton,
+  Line,
   Nav,
-  NavGroup,
   NavItem,
   Row,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarProvider,
+  SidebarTrigger,
   SplitView,
   selectNavHref,
+  WorkspaceSwitcher,
 } from "@once-ui-system/core";
 import { Scrubber } from "@once-ui-system/core/media";
-import { useState } from "react";
+import { Fragment } from "react";
 
 export const Shell = ({
   children,
   nav,
   pathname,
+  workspaces,
+  workspace,
+  onWorkspaceChange,
+  user,
+  saved,
 }: {
   children: React.ReactNode;
-  nav: Item[];
+  nav: Section[];
   pathname: string;
-}) => {
-  // The drawer is open for the path it was opened on, so following one of its
-  // links closes it with the navigation — no effect watching the pathname.
-  const [menuPath, setMenuPath] = useState<string | null>(null);
-  const menuOpen = menuPath === pathname;
-
-  return (
-    <Column fill horizontal="center" flex={1}>
-      <Row height="56" fillWidth vertical="center" paddingX="16" gap="8">
-        <Row hide s={{ hide: false }}>
-          <IconButton
-            icon="moreHorizontal"
-            variant="tertiary"
-            tooltip="Menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuPath(pathname)}
-          />
-        </Row>
-        {/* logo, search, account */}
-      </Row>
-      <Row fill paddingX="8">
-        <Column s={{ hide: true }} maxWidth="18rem" fitHeight position="sticky" top="56">
-          <SideNav nav={nav} pathname={pathname} />
-        </Column>
-        <Row fill horizontal="center" topRadius="l" overflow="hidden">
-          <Row
-            height="below-header"
-            overflowY="auto"
-            topRadius="l"
-            horizontal="center"
-            fillWidth
-            background="surface"
-          >
-            <Column maxWidth="xl" gap="m" paddingY="32" fitHeight>
-              {children}
+  workspaces: WorkspaceSwitcherItem[];
+  workspace: string;
+  onWorkspaceChange: (value: string) => void;
+  user: { name: string; avatar?: string };
+  // parseSidebarCookie(cookie) on the server, so the first paint has the right width.
+  saved?: { width?: number; collapsed?: boolean };
+}) => (
+  <SidebarProvider persist="app" defaultWidth={saved?.width} defaultCollapsed={saved?.collapsed}>
+    <Row fillWidth height="100dvh" padding="8" gap="8">
+      <Sidebar aria-label="Workspace" expandOnHover>
+        <SidebarHeader>
+          <Row fillWidth gap="4" vertical="center">
+            <Column flex={1} minWidth={0}>
+              <WorkspaceSwitcher
+                items={workspaces}
+                value={workspace}
+                onValueChange={onWorkspaceChange}
+              />
             </Column>
+            <SidebarTrigger icon="sidebar" />
           </Row>
-        </Row>
-      </Row>
-      <Drawer
-        open={menuOpen}
-        onClose={() => setMenuPath(null)}
-        side="left"
-        size="s"
-        title="Menu"
-        flush
-      >
-        <Column paddingTop="64" paddingBottom="16">
+        </SidebarHeader>
+        <SidebarContent>
           <SideNav nav={nav} pathname={pathname} />
+        </SidebarContent>
+        <SidebarFooter>
+          <Nav density="compact" aria-label="Account">
+            <NavItem icon="help" label="Help" href="/help" />
+            <NavItem
+              label={user.name}
+              href="/account"
+              prefix={<Avatar size="xs" src={user.avatar} value={user.name[0]} />}
+            />
+          </Nav>
+        </SidebarFooter>
+      </Sidebar>
+      <Column
+        as="main"
+        flex={1}
+        minWidth={0}
+        overflowY="auto"
+        horizontal="center"
+        background="surface"
+        border
+        radius="l"
+      >
+        <Row hide s={{ hide: false }} fillWidth padding="8">
+          <SidebarTrigger />
+        </Row>
+        <Column maxWidth="xl" gap="m" paddingX="24" paddingY="32" fitHeight>
+          {children}
         </Column>
-      </Drawer>
-    </Column>
-  );
-};
+      </Column>
+    </Row>
+  </SidebarProvider>
+);
 
-type Sub = { href: string; label: string; badge?: number };
-type Item = { key: string; label: string; icon?: IconName; href?: string; items?: Sub[] };
+type Link = { href: string; label: string; icon: IconName; badge?: number };
+type Section = { key: string; items: Link[] };
 
-export const SideNav = ({ nav, pathname }: { nav: Item[]; pathname: string }) => {
+export const SideNav = ({ nav, pathname }: { nav: Section[]; pathname: string }) => {
   const current = selectNavHref(
     pathname,
-    nav.flatMap((i) => (i.items ? i.items.map((s) => s.href) : [i.href!])),
+    nav.flatMap((section) => section.items.map((item) => item.href)),
   );
   return (
-    <Nav fill paddingX="8" tone="brand" aria-label="Main">
-      {nav.map((item) =>
-        item.items ? (
-          <NavGroup
-            key={item.key}
-            label={item.label}
-            icon={item.icon}
-            defaultOpen={item.items.some((s) => s.href === current)}
-          >
-            {item.items.map((sub) => (
-              <NavItem
-                key={sub.href}
-                href={sub.href}
-                label={sub.label}
-                badge={sub.badge}
-                selected={sub.href === current}
-              />
-            ))}
-          </NavGroup>
-        ) : (
-          <NavItem
-            key={item.href}
-            href={item.href}
-            icon={item.icon}
-            label={item.label}
-            selected={item.href === current}
-          />
-        ),
-      )}
+    <Nav density="compact" tone="brand" aria-label="Product">
+      {nav.map((section, index) => (
+        <Fragment key={section.key}>
+          {index > 0 && <Line marginY="4" background="neutral-alpha-weak" />}
+          {section.items.map((item) => (
+            <NavItem
+              key={item.href}
+              href={item.href}
+              icon={item.icon}
+              label={item.label}
+              badge={item.badge}
+              selected={item.href === current}
+            />
+          ))}
+        </Fragment>
+      ))}
     </Nav>
   );
 };

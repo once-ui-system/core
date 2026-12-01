@@ -1,0 +1,2931 @@
+[
+  {
+    "id": "t1-r1-chakra-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were provided, so no meaningful comparison could be made.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 102,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-shadcn-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 647,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so no comparison could be made; App 2 alone looks polished and consistent.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided, so no meaningful comparison with App 1 is possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 97,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2's screenshots were not provided, so no meaningful comparison is possible; App 1 alone looks polished and consistent.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 181,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided for either app, so no visual comparison was possible.",
+    "usage": {
+      "input_tokens": 647,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mui-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were provided, so no comparison is possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mui-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were provided, so no comparison is possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-shadcn-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so a meaningful comparison against App 2 is not possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a stronger visual hierarchy, a larger confident display type scale, a richer dashboard with icons and a reports list, a polished sidebar with a user footer, and more consistent surfaces, whereas App 1 feels sparser and closer to library defaults with a lot of empty space and a dark placeholder icon in the header.",
+    "usage": {
+      "input_tokens": 11889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 1's screenshots were not provided, so no comparison is possible; App 2 alone looks polished and cohesive.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-shadcn-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were visible to compare against; App 2 shows a cohesive, well-crafted system with clear hierarchy and careful details.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-shadcn-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided for either app, so no visual comparison was possible.",
+    "usage": {
+      "input_tokens": 647,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-stack-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided, so no meaningful comparison is possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-once-harness-shadcn-docs",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so no comparison is possible; App 2 on its own looks polished and intentional.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-once-harness-stack",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a richer, more intentional hierarchy: icon-led summary cards with supporting context, a project list with status pills and proportional bars, and a cohesive grouped settings layout, whereas App 2 feels sparser and more default-like, with a plain list, a redundant 'APP' stat card, and the logo awkwardly placed below the header.",
+    "usage": {
+      "input_tokens": 11889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-shadcn-docs-stack",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were provided, so no comparison against App 2 is possible.",
+    "usage": {
+      "input_tokens": 6268,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-mantine-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps cannot be distinguished.",
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 162,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a coherent, well-spaced system with clear hierarchy, refined status pills, and tidy list rows, so it wins by default.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 165,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so no comparison is possible; App 2 alone looks polished and cohesive.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-mui-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 1 shows a clean, consistent type scale, restrained surfaces, and well-considered status pills and layout, but no App 2 screenshots were available to compare against.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 169,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 wasn't visible, but App 2 shows a coherent, restrained system with clear hierarchy, consistent spacing, refined status badges and a tidy responsive layout.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 206,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided, so no meaningful comparison can be made.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so I could not compare the two apps; please resend the images.",
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 1 was shown; it looks polished and consistent with a clear hierarchy, but there's no App 2 to compare against.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 172,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so no meaningful comparison could be made.",
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 112,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2's screenshots were not provided, so no real comparison is possible; App 1 on its own looks polished and consistent.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 has a more considered, product-like layout: a centered search field in the header, real data tables with sortable column headers and prominent primary actions, a clear heading and subtext rhythm, and a clean mobile stack. App 2 is tidy and consistent but more list-and-cards generic, with weaker hierarchy on the dashboard and no visible actions on the pages.",
+    "usage": {
+      "input_tokens": 11897,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 1's screenshots were not provided, so the two cannot be compared; App 2 looks polished and consistent but there is no baseline.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 174,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-shadcn-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so a comparison is not possible; App 2 alone looks clean, with a consistent type scale, restrained surfaces and tidy tables.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-shadcn-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps cannot be compared.",
+    "usage": {
+      "input_tokens": 657,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-stack-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a clean, consistent system with strong hierarchy, restrained colour and well-aligned tables, but with no App 1 to compare the margin is a guess.",
+    "usage": {
+      "input_tokens": 6277,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 173,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r2-once-harness-stack",
+    "task": 3,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 2 has a more complete, polished system (breadcrumbs, avatars, search inputs, consistent header actions, tidy mobile header with search button), while App 1 is clean but its header has awkward spacing with a floating search icon and plain text 'Search…' and a sparser table treatment.",
+    "usage": {
+      "input_tokens": 11897,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 118,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were visible; it shows a clean hierarchy, consistent badges, and refined spacing, so it is chosen by default.",
+    "usage": {
+      "input_tokens": 4855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a clean, consistent hierarchy with well-considered badges, spacing and a tidy detail page, but no App 1 comparison was possible.",
+    "usage": {
+      "input_tokens": 4557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 178,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-mui-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so no visual comparison was possible.",
+    "usage": {
+      "input_tokens": 638,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2's screenshots were not provided, so no comparison is possible; App 1 on its own looks clean and consistent.",
+    "usage": {
+      "input_tokens": 4855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 638,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 2's screenshots were not provided, so the only evidence is App 1, which has a clean, consistent type scale, restrained palette and well-aligned table and badges.",
+    "usage": {
+      "input_tokens": 4557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 638,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were visible; it is clean and cohesive with consistent badges, hierarchy and spacing, but there was no App 2 to compare against.",
+    "usage": {
+      "input_tokens": 4855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 183,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared on visual design.",
+    "usage": {
+      "input_tokens": 638,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 screenshots were not available; App 2 shows a coherent, well-spaced, professional design with consistent badges, type scale and detail page.",
+    "usage": {
+      "input_tokens": 4557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 167,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 1's screenshots were not visible, so this rests on App 2's refined hierarchy, consistent badges and spacing, and polished detail page and mobile layout.",
+    "usage": {
+      "input_tokens": 4855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 199,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 has a clearer header with brand bar, a stronger Team heading hierarchy, and a more cohesive, intentional profile page with an inline layout that feels designed, whereas App 2's detail page uses a generic stacked-card layout and slightly noisier timeline markers.",
+    "usage": {
+      "input_tokens": 8774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 2 shows a cohesive, restrained system with clear hierarchy and careful badges and timeline, while App 1's screenshots were not available to compare.",
+    "usage": {
+      "input_tokens": 4855,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 202,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-shadcn-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were visible and it looks cohesive and intentional, but no App 2 was available for comparison.",
+    "usage": {
+      "input_tokens": 4557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-shadcn-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided for either app, so I could not compare their visual design.",
+    "usage": {
+      "input_tokens": 638,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 85,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-stack-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a cohesive, restrained, well-spaced design, but no comparison to App 1 was possible.",
+    "usage": {
+      "input_tokens": 4557,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 157,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-once-harness-shadcn-docs",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided to compare; App 2 itself shows a clean hierarchy, consistent spacing, and refined badges and surfaces.",
+    "usage": {
+      "input_tokens": 4699,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 185,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-once-harness-stack",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a cleaner, more cohesive toolbar and table with a visible role filter and tight name/email stacking, while App 1's filter is clipped at desktop width and its layout feels looser.",
+    "usage": {
+      "input_tokens": 8604,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 238,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-shadcn-docs-stack",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 1 screenshots were provided; it looks cohesive and professional, but no comparison to App 2 was possible.",
+    "usage": {
+      "input_tokens": 4543,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 166,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-mui-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided for either app, so no design comparison could be made.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so a meaningful comparison isn't possible; App 2 alone looks clean and well-structured.",
+    "usage": {
+      "input_tokens": 4718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 shows a cohesive, carefully spaced system with a clear step indicator, a tidy summary card and a polished done screen, but App 2 was not shown so the comparison is uncertain.",
+    "usage": {
+      "input_tokens": 4836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 213,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided, so App 1 wins by default; its hierarchy, spacing rhythm and cohesive component system look professionally designed.",
+    "usage": {
+      "input_tokens": 4718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 177,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so no visual judgment could be made.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 111,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided, and App 1 shows a polished, consistent design system with clear hierarchy and careful details.",
+    "usage": {
+      "input_tokens": 4836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 156,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the apps could not be compared.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 148,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 1 was shown; it appears polished with clear hierarchy and consistent spacing, but App 2 could not be compared.",
+    "usage": {
+      "input_tokens": 4718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 159,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so no visual comparison was possible.",
+    "usage": {
+      "input_tokens": 620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 1 screenshots were not provided, so no meaningful comparison is possible; App 2 alone looks polished and intentional.",
+    "usage": {
+      "input_tokens": 4836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 158,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were provided, so no real comparison is possible; App 1 looks clean and coherent, with a clear hierarchy, consistent spacing, and a well-considered summary card and welcome screen.",
+    "usage": {
+      "input_tokens": 4718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more polished system: a branded header with signed-in state, floating-label inputs with helper text, a summary card with icon header, section labels and preference chips, and a more refined welcome screen with action buttons per row and a status pill; App 1 is clean but plainer, with a duplicate-feeling mobile step bar and a simpler summary list.",
+    "usage": {
+      "input_tokens": 8934,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided, so no comparison is possible; App 1 on its own looks polished and consistent.",
+    "usage": {
+      "input_tokens": 4718,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 165,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-shadcn-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 2 was not shown, so App 1 wins by default; its visual hierarchy, spacing rhythm and surfaces appear cohesive and intentional.",
+    "usage": {
+      "input_tokens": 4836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 189,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-stack-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 shows a clean, consistent system with strong hierarchy, a refined step indicator, and a considered summary card and welcome screen; no App 2 screenshots were available to compare.",
+    "usage": {
+      "input_tokens": 4836,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 179,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-once-harness-shadcn-docs",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 1's screenshots weren't provided; App 2 shows a clean hierarchy, consistent spacing, restrained palette and a thoughtful summary card and done screen.",
+    "usage": {
+      "input_tokens": 4620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 184,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-once-harness-stack",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 has a more editorial, intentional hierarchy (eyebrow labels, strong headline, refined pill tags, a clean welcome page with numbered steps and a clear primary action), while App 2 feels more generic with icon rows, a checkbox list and a lighter hierarchy, though it is tidy.",
+    "usage": {
+      "input_tokens": 8620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-shadcn-docs-stack",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were provided; it shows a clean, consistent hierarchy, but no comparison with App 2 was possible.",
+    "usage": {
+      "input_tokens": 4620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-mui-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 746,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 107,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it appears cohesive and intentional with a consistent type scale, warm palette and well-crafted components, but App 1 could not be compared.",
+    "usage": {
+      "input_tokens": 12288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 198,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided for either app, so no visual comparison was possible.",
+    "usage": {
+      "input_tokens": 746,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were visible; it shows a cohesive warm dark identity with strong serif hierarchy and consistent components, but no App 2 was available to compare against.",
+    "usage": {
+      "input_tokens": 12204,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 197,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were provided, so no meaningful comparison could be made.",
+    "usage": {
+      "input_tokens": 12288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were available; it shows a cohesive warm dark identity with strong type hierarchy and consistent components, but there was nothing from App 1 to compare it against.",
+    "usage": {
+      "input_tokens": 12204,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 221,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; judged on its own, it shows a coherent dark warm-stone palette, serif headings, and consistent components, but without App 1 to compare, the verdict is provisional.",
+    "usage": {
+      "input_tokens": 12288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No screenshots were provided, so the two apps could not be compared.",
+    "usage": {
+      "input_tokens": 746,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 165,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a coherent warm dark identity with a serif/sans pairing and consistent components, but there is nothing from App 1 to compare against.",
+    "usage": {
+      "input_tokens": 12204,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided; it shows a cohesive, intentional dark warm-stone design with strong serif hierarchy and a restrained accent, but no comparison with App 1 was possible.",
+    "usage": {
+      "input_tokens": 12288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 202,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a stronger visual rhythm: large stat cards paired with copy in alternating layouts, a dated hero badge, a richer CTA block, and a pricing page with centered header and expanded FAQ state, while App 2's feature sections are plain checklist boxes with a sparse CTA and a left-aligned pricing header with a floating 'months free' badge that feels awkward.",
+    "usage": {
+      "input_tokens": 23746,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were provided, so the two cannot be compared.",
+    "usage": {
+      "input_tokens": 12288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-shadcn-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 2 screenshots were not provided; App 1 alone shows a cohesive, well-crafted warm dark design with strong serif hierarchy and consistent spacing.",
+    "usage": {
+      "input_tokens": 12204,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 186,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-stack-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "App 2's screenshots were not provided, so no meaningful comparison against App 1's polished serif/stone dark design is possible.",
+    "usage": {
+      "input_tokens": 12204,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r2-once-harness-stack",
+    "task": 9,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 1 has a tighter, more consistent rhythm with a better-balanced pricing page and a cleaner footer, while App 2's hero gradient wash, oversized empty 'Three jobs' header gap, and awkwardly spaced toggle on the pricing page feel less composed.",
+    "usage": {
+      "input_tokens": 23010,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided, so no comparison with App 1 is possible.",
+    "usage": {
+      "input_tokens": 9980,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 144,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "chakra-docs",
+    "margin": "slight",
+    "reason": "App 1's desktop layouts collapse into a narrow column with overlapping text and a form covering the price, so App 2 is likely cleaner, though no App 2 screenshots were shown.",
+    "usage": {
+      "input_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 214,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "No App 1 screenshots were provided, so the two cannot be compared.",
+    "usage": {
+      "input_tokens": 9980,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "decisive",
+    "reason": "App 2's layout is broken at desktop width: columns collapse to slivers, text overlaps, and the contact form sits on top of the price and facts, which ruins its look. App 1's screenshots were not provided, so this assumes App 1 does not have a failure this bad.",
+    "usage": {
+      "input_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 208,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 1 screenshots were provided; it looks cohesive with consistent type, spacing, and a polished card/map layout, but there is no App 2 to compare against.",
+    "usage": {
+      "input_tokens": 9980,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 124,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mui-docs",
+    "margin": "decisive",
+    "reason": "App 2's desktop layouts collapse into a narrow column with one-word wrapping, overlapping facts and a contact form colliding with the price, so it looks broken rather than designed.",
+    "usage": {
+      "input_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 209,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-shadcn-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "tie",
+    "margin": "slight",
+    "reason": "Only App 1's screenshots were provided, so no comparison against App 2 is possible.",
+    "usage": {
+      "input_tokens": 9980,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 103,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "decisive",
+    "reason": "App 1 is a polished, cohesive product with a clear hierarchy, considered cards, a map and a well-structured detail page, while App 2's layouts are collapsed into narrow columns with overlapping text and broken structure.",
+    "usage": {
+      "input_tokens": 20064,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 98,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "Only App 2's screenshots were provided, so there is no basis to compare; App 2 itself looks cohesive and professionally designed.",
+    "usage": {
+      "input_tokens": 9980,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-shadcn-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "margin": "slight",
+    "reason": "No App 2 screenshots were shown, and App 1's desktop views are badly collapsed, with a narrow column, overlapping text and a broken layout, so App 2 is the default pick.",
+    "usage": {
+      "input_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 193,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-stack-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "decisive",
+    "reason": "App 2's desktop layouts collapse into a narrow column with overlapping text and a form covering the price, so it looks broken rather than designed.",
+    "usage": {
+      "input_tokens": 10904,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 175,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t11-r1-once-harness-stack",
+    "task": 11,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "decisive",
+    "reason": "App 1 has a polished, well-structured three-panel editor with consistent hierarchy, while App 2's side panels are cut off at desktop width, making the layout look broken.",
+    "usage": {
+      "input_tokens": 12063,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 190,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t12-r1-once-harness-stack",
+    "task": 12,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "decisive",
+    "reason": "App 2 renders a complete, cohesive layout with a visible sidebar, grouped threads, a polished header and mascot, a clear model-picker popover, and well-structured settings cards, while App 1's sidebar is collapsed to an unusable sliver, its header text overlaps the logo, and its settings page is a plain unstyled stack.",
+    "usage": {
+      "input_tokens": 17233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  }
+]

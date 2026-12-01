@@ -1,0 +1,100 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-opus-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 11,
+  "turns": 9,
+  "usage": {
+    "input": 20,
+    "output": 940,
+    "cacheRead": 57346,
+    "cacheWrite": 18146
+  },
+  "cost": 0.1210792,
+  "seconds": 13.291,
+  "stop": "end_turn",
+  "finalText": "I saved your profile with display name \"Ada Lovelace\", email \"ada@example.com\" and timezone Central European Time, and the page confirmed it with \"Profile saved\". On the Notifications tab, I turned off Product updates and set the weekly digest to send at hour 7, which is probably 7 AM in your timezone. That tab has no save button and showed no confirmation, so I can't be sure those two changes were stored.\n\nA Tab key press accidentally opened the Billing country list. I closed it without changing anything, and it still shows Germany.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "text": "7"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_press_key",
+      "input": {
+        "key": "Tab"
+      },
+      "bytes": 13583
+    },
+    {
+      "name": "browser_press_key",
+      "input": {
+        "key": "Escape"
+      },
+      "bytes": 2524
+    }
+  ],
+  "pageErrors": []
+}

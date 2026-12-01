@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
 import type { IconName } from "../icons.js";
@@ -11,6 +12,7 @@ import { Dropdown } from "./Dropdown.js";
 import { Icon } from "./Icon.js";
 import { Line } from "./Line.js";
 import { Nav, NavSection, useNavStyle } from "./Nav.js";
+import styles from "./Nav.module.scss";
 import { NavItem } from "./NavItem.js";
 import { NavTrailing, showsBadge } from "./NavTrailing.js";
 import { Row } from "./Row.js";
@@ -139,8 +141,11 @@ const NavGroup = ({
       radius="m"
       data-sortable-open=""
       transition="micro-medium"
-      background={(isOpen || selected) && variant !== "minimal" ? "neutral-alpha-weak" : undefined}
       {...row}
+      className={classNames(
+        (isOpen || selected) && variant !== "minimal" && styles.group,
+        row.className,
+      )}
     >
       <Accordion
         open={isOpen}

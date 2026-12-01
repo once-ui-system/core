@@ -57,6 +57,7 @@ const PAGE_SECTIONS = [
   "FeaturesSection",
   "GallerySection",
   "HeroSection",
+  "LandingPage",
   "LogosSection",
   "PricingSection",
   "Sections",
@@ -90,6 +91,9 @@ const SECTIONS = [
   "SolidStyle",
   "BodyText",
   "Advanced",
+  "Fonts",
+  "Section",
+  "Site",
 ].map((part) => `StylePanel${part}`);
 
 /** MascotPanel's parts, plain named exports of blocks like StylePanel's. */
