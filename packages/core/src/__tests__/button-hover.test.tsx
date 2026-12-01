@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import type React from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Button } from "../components/Button";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
@@ -8,8 +8,25 @@ import { expectNoAxeViolations } from "../test/axe";
 /**
  * `hover` adds a CSS-only effect on hover and focus. What the component owns:
  * the effect's class and palette, a decorative layer that a screen reader
- * never hears, and the pixel grid drawn the same on every render.
+ * never hears, and a pixel grid of square tiles that covers the button and
+ * dissolves the same way on every render.
  */
+
+// jsdom lays nothing out: give every element a button's box.
+const box = { offsetWidth: 192, offsetHeight: 48 };
+const saved: Record<string, PropertyDescriptor | undefined> = {};
+beforeEach(() => {
+  for (const [key, value] of Object.entries(box)) {
+    saved[key] = Object.getOwnPropertyDescriptor(HTMLElement.prototype, key);
+    Object.defineProperty(HTMLElement.prototype, key, { configurable: true, get: () => value });
+  }
+});
+afterEach(() => {
+  for (const key of Object.keys(box)) {
+    const d = saved[key];
+    if (d) Object.defineProperty(HTMLElement.prototype, key, d);
+  }
+});
 
 const wrapper = ({ children }: { children: React.ReactNode }) => (
   <LayoutProvider>{children}</LayoutProvider>
@@ -32,8 +49,24 @@ describe("Button hover", () => {
     const button = screen.getByRole("button", { name: "Get Jupiter, $15" });
     expect(button.className).toMatch(/hover-pixel/);
     const layer = button.querySelector('[aria-hidden="true"]');
+    // 192 × 48 at the default 12px: 16 × 4 squares
     expect(layer?.children.length).toBe(64);
     await expectNoAxeViolations(container);
+  });
+
+  it("sizes the squares with pixelSize, rounding up to cover the edge", () => {
+    render(
+      <Button hover="pixel" pixelSize={20}>
+        Big squares
+      </Button>,
+      { wrapper },
+    );
+    const button = screen.getByRole("button", { name: "Big squares" });
+    const layer = button.querySelector<HTMLElement>('[aria-hidden="true"]');
+    expect(layer?.style.getPropertyValue("--pixel-size")).toBe("20px");
+    // ceil(192 / 20) × ceil(48 / 20) = 10 × 3
+    expect(layer?.children.length).toBe(30);
+    expect(button.getAttribute("pixelSize")).toBeNull();
   });
 
   it("is the same grid on every render, so server and client agree", () => {

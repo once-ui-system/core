@@ -355,7 +355,7 @@ Buttons can function as links when provided with an `href` property.
 
 ## Hover effects
 
-`hover` adds an effect on hover and keyboard focus, CSS only: `pixel` fills in square by square in a scattered sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow` lights a halo, `shine` sends a streak of light across, `pulse` rings out from the edge. `hoverTone` picks its palette; it defaults to `accent` on a primary button, so the fill shows against the button's own colour, and to the button's `tone` on the rest. Under reduced motion the fills switch at once and nothing moves. Hover the buttons to see them.
+`hover` adds an effect on hover and keyboard focus, CSS only: `pixel` fills in square by square in a scattered sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow` lights a layered halo that is hottest at the edge, `shine` reveals a lit layer behind a soft edge that sharpens as it travels (as `RevealFx` does), `pulse` rings out from the edge. `pixelSize` sets the pixel fill's square in px (12 by default). `hoverTone` picks its palette; it defaults to `accent` on a primary button, so the fill shows against the button's own colour, and to the button's `tone` on the rest. Under reduced motion the fills switch at once and nothing moves. Hover the buttons to see them.
 
 <CodeBlock
   marginTop="16"
@@ -366,6 +366,10 @@ Buttons can function as links when provided with an `href` property.
         <Button hover="pixel" size="l" rounded suffixIcon="arrowRight">Get Jupiter, $15</Button>
         <Button hover="sweep" size="l" variant="secondary" rounded suffixIcon="arrowRight">Sweep</Button>
         <Button hover="rise" size="l" variant="secondary" hoverTone="brand">Rise</Button>
+      </Row>
+      <Row gap="16" wrap horizontal="center">
+        <Button hover="pixel" pixelSize={6} size="l" variant="secondary" hoverTone="accent">Fine, 6px</Button>
+        <Button hover="pixel" pixelSize={24} size="l" variant="secondary" hoverTone="accent">Chunky, 24px</Button>
       </Row>
       <Row gap="16" wrap horizontal="center">
         <Button hover="glow" size="l" variant="secondary" hoverTone="accent">Glow</Button>
@@ -380,6 +384,8 @@ Buttons can function as links when provided with an `href` property.
 `<Button hover="pixel" size="l" rounded suffixIcon="arrowRight">Get Jupiter, $15</Button>
 <Button hover="sweep" size="l" variant="secondary" rounded suffixIcon="arrowRight">Sweep</Button>
 <Button hover="rise" size="l" variant="secondary" hoverTone="brand">Rise</Button>
+<Button hover="pixel" pixelSize={6} size="l" variant="secondary" hoverTone="accent">Fine, 6px</Button>
+<Button hover="pixel" pixelSize={24} size="l" variant="secondary" hoverTone="accent">Chunky, 24px</Button>
 <Button hover="glow" size="l" variant="secondary" hoverTone="accent">Glow</Button>
 <Button hover="shine" size="l" tone="accent">Shine</Button>
 <Button hover="pulse" size="l" variant="secondary" hoverTone="brand">Pulse</Button>`,
@@ -476,6 +482,7 @@ A Button with no `href` or `onClick` inside a control you drew yourself (a `role
     href: "Renders an anchor instead of a button.",
     hover: "An effect on hover and focus, CSS only: pixel, sweep, rise, glow, shine or pulse. Still under reduced motion.",
     hoverTone: "The palette the hover draws in. Defaults to accent on primary and to the button's tone on the rest.",
+    pixelSize: "The pixel hover's square, in px. Defaults to 12.",
   }}
   content={[
     ["...ButtonHTMLAttributes"]

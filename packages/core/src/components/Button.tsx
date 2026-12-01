@@ -2,7 +2,7 @@
 
 import classNames from "clsx";
 import type React from "react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { accessibleName, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
@@ -24,24 +24,75 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "li
 /**
  * A hover effect, CSS only. `pixel` fills in square by square in a scattered
  * sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow`
- * lights a halo, `shine` sends a streak of light across, `pulse` rings out.
+ * lights a halo, `shine` reveals a lit layer through a soft, travelling edge, `pulse` rings out.
  */
 export type ButtonHover = "pixel" | "sweep" | "rise" | "glow" | "shine" | "pulse";
 
-/** The pixel fill's grid: columns × rows of squares. */
-const PIXEL_COLS = 16;
-const PIXEL_ROWS = 4;
+/** The pixel fill's square, in px, unless `pixelSize` sets another. */
+const PIXEL_SIZE = 12;
+
 /**
- * Each square's delay as a fraction of the fill: mostly left to right, with
- * a scatter so it reads as dissolving rather than wiping. Fixed, so a button
- * looks the same on the server and every visit.
+ * A square's delay as a fraction of the fill: mostly left to right, with a
+ * scatter so it reads as dissolving rather than wiping. Fixed per square, so
+ * a button dissolves the same way every visit.
  */
-const PIXEL_DELAYS = Array.from({ length: PIXEL_COLS * PIXEL_ROWS }, (_, i) => {
-  const col = i % PIXEL_COLS;
-  const n = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+function pixelDelay(col: number, row: number, cols: number) {
+  const n = Math.sin((row * 97 + col) * 12.9898 + 78.233) * 43758.5453;
   const scatter = n - Math.floor(n);
-  return Math.round(((col / PIXEL_COLS) * 0.6 + scatter * 0.4) * 1000) / 1000;
-});
+  return Math.round(((col / Math.max(cols, 1)) * 0.6 + scatter * 0.4) * 1000) / 1000;
+}
+
+/**
+ * The squares of the pixel hover, as many as the button needs at `size`.
+ * Counted after mount, from the layer's own size, so the squares stay square
+ * whatever the button's width.
+ */
+function PixelFill({ size }: { size: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [grid, setGrid] = useState<{ cols: number; rows: number } | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const cols = Math.max(1, Math.ceil(el.offsetWidth / size));
+      const rows = Math.max(1, Math.ceil(el.offsetHeight / size));
+      setGrid((g) => (g && g.cols === cols && g.rows === rows ? g : { cols, rows }));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [size]);
+
+  return (
+    <span
+      ref={ref}
+      className={styles.hoverFx}
+      aria-hidden="true"
+      style={
+        {
+          "--pixel-size": `${size}px`,
+          "--pixel-cols": grid?.cols ?? 1,
+        } as React.CSSProperties
+      }
+    >
+      {grid &&
+        Array.from({ length: grid.cols * grid.rows }, (_, i) => {
+          const col = i % grid.cols;
+          const row = Math.floor(i / grid.cols);
+          return (
+            <span
+              key={`${col}-${row}`}
+              className={styles.pixel}
+              style={{ "--pixel-delay": pixelDelay(col, row, grid.cols) } as React.CSSProperties}
+            />
+          );
+        })}
+    </span>
+  );
+}
 
 interface ButtonCommonProps extends LeafProps {
   /** How the button looks. The palette it draws in is `tone`. */
@@ -91,6 +142,8 @@ interface ButtonCommonProps extends LeafProps {
    * own colour, and to the button's `tone` on the rest.
    */
   hoverTone?: Tone;
+  /** The `pixel` hover's square, in px. Defaults to 12. */
+  pixelSize?: number;
   /**
    * Called on a press. Typed on the element both renders (a button, or a link
    * with `href`), so an inline `(event) => …` handler is typed under strict.
@@ -124,6 +177,7 @@ const Button = ({
   arrowIcon = false,
   hover,
   hoverTone,
+  pixelSize = PIXEL_SIZE,
   className,
   style,
   ...rest
@@ -194,18 +248,9 @@ const Button = ({
       style={{ ...layout.style, ...style }}
       {...props}
     >
-      {hover && hover !== "glow" && hover !== "pulse" && (
-        <span className={styles.hoverFx} aria-hidden="true">
-          {hover === "pixel" &&
-            PIXEL_DELAYS.map((delay, i) => (
-              <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: a fixed grid of squares
-                key={i}
-                className={styles.pixel}
-                style={{ "--pixel-delay": delay } as React.CSSProperties}
-              />
-            ))}
-        </span>
+      {hover === "pixel" && <PixelFill size={pixelSize} />}
+      {(hover === "sweep" || hover === "rise" || hover === "shine") && (
+        <span className={styles.hoverFx} aria-hidden="true" />
       )}
       {prefixIcon && !loading && (
         <Icon

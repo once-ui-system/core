@@ -358,10 +358,14 @@ $solid-tokens: brand, danger, neutral;
   transition: color 1ms linear calc(var(--button-hover-time) * 0.45);
 }
 
+// Square tiles from the top left; the last row and column run past the
+// edge and are clipped.
 .hover-pixel .hoverFx {
   display: grid;
-  grid-template-columns: repeat(16, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-auto-flow: row;
+  grid-template-columns: repeat(var(--pixel-cols), var(--pixel-size));
+  grid-auto-rows: var(--pixel-size);
+  align-content: start;
 }
 
 .pixel {
@@ -414,39 +418,67 @@ $solid-tokens: brand, danger, neutral;
   }
 }
 
-// glow: a halo in the hover colour.
+// glow: light from the edge, layered like a real glow: a hot, tight core
+// that falls off through wider and fainter halos, and a little light inside.
 .hover-glow {
+  transition:
+    box-shadow calc(var(--button-hover-time) * 1.2) ease-out,
+    border-color var(--button-hover-time) ease-out;
+
   @include on {
+    border-color: color-mix(in srgb, var(--button-hover-fill) 60%, white);
     box-shadow:
+      inset 0 0 var(--static-space-12) color-mix(in srgb, var(--button-hover-fill) 35%, transparent),
       0 0 0 1px var(--button-hover-fill),
-      0 0 var(--static-space-24) 0 color-mix(in srgb, var(--button-hover-fill) 55%, transparent),
-      0 0 var(--static-space-64) var(--static-space-4)
-        color-mix(in srgb, var(--button-hover-fill) 25%, transparent);
+      0 0 2px 1px color-mix(in srgb, var(--button-hover-fill) 70%, white),
+      0 0 6px 1px var(--button-hover-fill),
+      0 0 var(--static-space-16) 0 color-mix(in srgb, var(--button-hover-fill) 70%, transparent),
+      0 0 var(--static-space-32) var(--static-space-2)
+        color-mix(in srgb, var(--button-hover-fill) 40%, transparent),
+      0 0 var(--static-space-64) var(--static-space-8)
+        color-mix(in srgb, var(--button-hover-fill) 18%, transparent),
+      0 0 var(--static-space-128) var(--static-space-16) color-mix(in srgb, var(--button-hover-fill) 8%, transparent);
   }
 }
 
-// shine: a streak of light crosses once. Light, whatever the tone: it shows
-// on a dark or coloured button, not on a white one.
+// shine: a reveal, as RevealFx draws one. A bright edge travels across and
+// leaves the button lit behind it, blurred at first and sharpening as it
+// lands. Light, whatever the tone: it shows on a dark
+// or coloured button, not on a white one.
+.hover-shine {
+  --button-hover-time: 720ms;
+}
+
+// Drawn on a pseudo-element so the layer's own clip trims the blur.
 .hover-shine .hoverFx::before {
   content: "";
   position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: 60%;
+  inset: 0;
+  // Lit to the left of a bright edge, clear to its right. The image is
+  // 2.5 button-widths wide, so moving it from 100% to 0 carries the edge from
+  // just off the left side to just off the right, and leaves the lit part.
   background: linear-gradient(
-    105deg,
-    transparent 20%,
-    rgb(255 255 255 / 0.4) 50%,
-    transparent 80%
-  );
-  transform: translateX(-120%);
+      100deg,
+      rgb(255 255 255 / 0.14) 0%,
+      rgb(255 255 255 / 0.14) 44%,
+      rgb(255 255 255 / 0.6) 48%,
+      rgb(255 255 255 / 0) 52%
+    )
+    100% 0 / 250% 100% no-repeat;
+  filter: blur(var(--static-space-8));
+  opacity: 0;
+  transition:
+    background-position var(--button-hover-time) cubic-bezier(0.22, 1, 0.36, 1),
+    filter var(--button-hover-time) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity calc(var(--button-hover-time) * 0.3) ease-out;
 }
 
 .hover-shine {
   @include on {
     .hoverFx::before {
-      transform: translateX(220%);
-      transition: transform calc(var(--button-hover-time) * 2) cubic-bezier(0.4, 0, 0.2, 1);
+      background-position: 0 0;
+      filter: blur(0);
+      opacity: 1;
     }
   }
 }
@@ -487,7 +519,7 @@ $solid-tokens: brand, danger, neutral;
   }
 
   .hover-shine .hoverFx::before {
-    display: none;
+    filter: none;
   }
 
   .hover-pulse::after {
