@@ -914,7 +914,8 @@ function AccessoriesGroup({
         <Row label={labels.rows.accessoryColor}>
           <OptionalColor
             name={labels.rows.accessoryColor}
-            value={value.accessoryColor}
+            // One colour for every piece; per-piece colours (from Brand Kit) show as unset.
+            value={typeof value.accessoryColor === "string" ? value.accessoryColor : undefined}
             fallback="#ffc93c"
             onChange={(accessoryColor) => set({ accessoryColor })}
           />

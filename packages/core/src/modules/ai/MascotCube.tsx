@@ -161,6 +161,7 @@ export function MascotCube({ props, fallback }: { props: MascotProps; fallback: 
     face,
     accessory: _accessory,
     accessoryColor: _accessoryColor,
+    accessoryMark: _accessoryMark,
     shadow: _shadow,
     medium: _medium,
     faceAccessory: _faceAccessory,
