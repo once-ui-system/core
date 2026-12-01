@@ -37,6 +37,13 @@ interface SliderFieldProps extends LeafProps {
    * 2.x look, l when spacious).
    */
   size?: TShirtSizes;
+  /**
+   * `"row"` makes the whole pill the slider, for settings panels: the label
+   * sits inside on the left and the value on the right, the fill shows the
+   * value and a thin handle marks it. Drag anywhere on the row; the arrow
+   * keys step it as before. One thumb only: a `range` slider ignores it.
+   */
+  variant?: "default" | "row";
 }
 
 /** One thumb on a native range input: the default. */
@@ -57,6 +64,8 @@ interface SingleSliderProps
   /** Called with the value once a change is done: on pointer release, and
    *  after each key that moves the thumb. For work too heavy for every step. */
   onValueCommit?: (value: number) => void;
+  /** How the value reads beside the label, such as `(v) => \`${v}%\``. */
+  formatValue?: (value: number) => string;
 }
 
 /**
@@ -137,6 +146,8 @@ const SingleSlider = ({
   error = false,
   errorMessage: _errorMessage,
   size: _size,
+  variant = "default",
+  formatValue,
   sizeClassName,
   footer,
   describedBy,
@@ -202,6 +213,86 @@ const SingleSlider = ({
     }
   }, [isDragging]);
 
+  const shown = formatValue ? formatValue(current) : String(round(current, step));
+  const input = (
+    <input
+      ref={ref || sliderRef}
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={current}
+      onChange={handleChange}
+      onPointerUp={handlePointerUp}
+      onKeyUp={handleKeyUp}
+      onMouseDown={(e) => {
+        setIsDragging(true);
+        onMouseDown?.(e);
+      }}
+      disabled={disabled}
+      className={styles.input}
+      // The visible label names the input, unless the caller named it
+      // another way: aria-labelledby would override an aria-label.
+      // Inside a Setting row with no label of its own, the row's label.
+      aria-labelledby={props["aria-label"] ? undefined : label ? labelId : outerLabelId}
+      aria-valuetext={formatValue ? shown : undefined}
+      aria-invalid={error || undefined}
+      aria-describedby={
+        [props["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined
+      }
+      {...props}
+    />
+  );
+
+  if (variant === "row") {
+    return (
+      <Column
+        {...leaf}
+        fillWidth={fillWidth}
+        gap="8"
+        className={classNames(
+          styles.container,
+          sizeClassName,
+          { [styles.error]: error },
+          className,
+        )}
+        style={style}
+      >
+        <Row
+          fillWidth
+          vertical="center"
+          horizontal="between"
+          gap="12"
+          className={classNames(styles.row, {
+            [styles.disabled]: disabled,
+            [styles.dragging]: isDragging,
+          })}
+        >
+          <div className={styles.rowFill} style={{ width: `${percentage}%` }} />
+          <div
+            className={styles.rowHandle}
+            style={{ left: `clamp(var(--static-space-24), ${percentage}%, 100%)` }}
+          />
+          {label && (
+            <Text id={labelId} textVariant="label-strong-m" className={styles.rowText} truncate>
+              {label}
+            </Text>
+          )}
+          <Text
+            textVariant="label-default-m"
+            onBackground="neutral-weak"
+            className={styles.rowText}
+            style={{ marginLeft: "auto" }}
+          >
+            {shown}
+          </Text>
+          {input}
+        </Row>
+        {footer}
+      </Column>
+    );
+  }
+
   return (
     <Column
       {...leaf}
@@ -219,7 +310,7 @@ const SingleSlider = ({
           )}
           {showValue && (
             <Text textVariant="label-default-s" onBackground="neutral-medium">
-              {current}
+              {formatValue ? shown : current}
             </Text>
           )}
         </Row>
@@ -235,37 +326,18 @@ const SingleSlider = ({
         <div className={styles.track}>
           <div className={styles.fill} style={{ width: `${percentage}%` }} />
         </div>
-        <input
-          ref={ref || sliderRef}
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={current}
-          onChange={handleChange}
-          onPointerUp={handlePointerUp}
-          onKeyUp={handleKeyUp}
-          onMouseDown={(e) => {
-            setIsDragging(true);
-            onMouseDown?.(e);
-          }}
-          disabled={disabled}
-          className={styles.input}
-          // The visible label names the input, unless the caller named it
-          // another way: aria-labelledby would override an aria-label.
-          // Inside a Setting row with no label of its own, the row's label.
-          aria-labelledby={props["aria-label"] ? undefined : label ? labelId : outerLabelId}
-          aria-invalid={error || undefined}
-          aria-describedby={
-            [props["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined
-          }
-          {...props}
-        />
+        {input}
         <div className={styles.thumb} style={{ left: `${percentage}%` }} />
       </Row>
       {footer}
     </Column>
   );
+};
+
+/** A value as its step reads it: 2.95 with a 0.05 step, 60 with 1, no float dust. */
+const round = (value: number, step: number) => {
+  const places = Math.min(4, (String(step).split(".")[1] ?? "").length);
+  return Number(value.toFixed(places));
 };
 
 SingleSlider.displayName = "SingleSlider";
@@ -308,7 +380,14 @@ const SliderImpl = ({
   };
 
   if (props.range) {
-    const { range: _range, error: _error, errorMessage: _message, size: _size, ...rest } = props;
+    const {
+      range: _range,
+      error: _error,
+      errorMessage: _message,
+      size: _size,
+      variant: _variant,
+      ...rest
+    } = props;
     return (
       <RangeSlider {...rest} {...shared} invalid={invalid} ref={ref as React.Ref<HTMLDivElement>} />
     );
