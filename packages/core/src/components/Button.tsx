@@ -28,8 +28,6 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "li
  */
 export type ButtonHover = "pixel" | "sweep" | "rise" | "glow" | "shine" | "pulse";
 
-/** The pixel fill's square, in px, unless `pixelSize` sets another. */
-const PIXEL_SIZE = 12;
 
 /**
  * A square's delay as a fraction of the fill: mostly left to right, with a
@@ -177,7 +175,7 @@ const Button = ({
   arrowIcon = false,
   hover,
   hoverTone,
-  pixelSize = PIXEL_SIZE,
+  pixelSize = 12,
   className,
   style,
   ...rest
