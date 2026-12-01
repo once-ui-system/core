@@ -24,7 +24,7 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "li
 /**
  * A hover effect, CSS only. `pixel` fills in square by square in a scattered
  * sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow`
- * lights a halo, `shine` reveals a lit layer through a soft, travelling edge, `pulse` rings out.
+ * lights a halo, `shine` sends a light sweep across, `pulse` rings out.
  */
 export type ButtonHover = "pixel" | "sweep" | "rise" | "glow" | "shine" | "pulse";
 
