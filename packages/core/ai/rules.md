@@ -311,6 +311,13 @@ useEffect(() => {
 
 Without this, mount-timed animations play while still off-screen and the user scrolls into an already-finished state.
 
+29b. **Icon motion answers what the person did**, never decorates. Core's controls already move their icons (Button, IconButton and ToggleButton on hover, Accordion and Select chevrons, Checkbox ticks, NavIcon). Where you show a state yourself:
+
+- One icon follows it with `active`: `<Icon name="chevronDown" active={open} />`, `plus` for add-then-cancel, `heart` for liked. Never swap icons for a state (`open ? "chevronUp" : "chevronDown"`): a swap jumps, `active` turns.
+- A `check` with `animate` when a save or a copy lands (mount it then), next to the words that say so. One per action.
+- A bell rings when something new arrives: `<Icon name="bell" replay={unreadCount} />`. `replay` plays an icon's motion once each time the value changes.
+- Never on page load, never a loop, at most one icon answering one action. Icons in lists, stats, empty states and nav labels stay still.
+
 ## Imports
 
 30. Most things come from the package root, but these modules do not, because

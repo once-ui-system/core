@@ -73,6 +73,7 @@ Absolute layers always: `position="absolute" top="0" left="0" fill pointerEvents
 - `RevealFx translateY`: a number is the token scale (`16` = 1rem); prefer `"8"`–`"16"` tokens
 - Viewport-reveal with `useInViewport` + latch into `RevealFx revealed`; `CountFx` driven by `value`, no trigger prop
 - Animate all siblings in a set or none — never one lone animated card
+- Icon motion answers what the person did: one icon with `active={open}` (chevrons, `plus`, `heart`, `menu`), never a swap like `open ? "chevronUp" : "chevronDown"`; `check` with `animate` when a save or copy lands; a bell with `replay={unreadCount}`. Button, IconButton, ToggleButton, Accordion, Select and Checkbox already move theirs. Never on load, never a loop, decorative icons (lists, stats, empty states) stay still
 
 ## Components
 
