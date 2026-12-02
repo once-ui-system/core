@@ -20,8 +20,9 @@
     "Tag",
     "Icon"
   ],
-  "recipes": ["hero-matrix-strip", "highlighted-card-glow", "blob-ambient-panel"],
+  "recipes": [],
   "screens": ["StyleScope", "LogoCloud", "Drawer"],
+  "omit": ["Input", "Avatar", "Dialog"],
   "example": "examples/pricing.tsx",
   "blocks": {
     "manifest": "examples/blocks/manifest.json",
@@ -41,8 +42,8 @@
     "RevealFx.primaryContent"
   ],
   "quality": {
-    "sectionGap": "104",
-    "tierPanel": "Column background=\"surface\" border radius=\"l\" — not Card",
-    "highlightedTier": "border=\"brand-alpha-medium\" + Background gradient glow"
+    "sectionGap": "Sections 104 apart (`gap=\"104\"` on the page column)",
+    "tierPanel": "Each tier is a `Column background=\"surface\" border radius=\"l\"`, not a Card",
+    "highlightedTier": "The highlighted tier: `border=\"brand-alpha-medium\"` and a Background gradient glow, nothing else"
   }
 }

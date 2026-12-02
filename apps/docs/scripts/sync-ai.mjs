@@ -27,6 +27,8 @@ cpSync(source, target, { recursive: true });
 const tooling = join(source, "tooling");
 if (existsSync(tooling)) {
   for (const entry of readdirSync(tooling)) {
+    // tooling/README.md tells an agent it is in the wrong folder; not at /ai/.
+    if (entry === "README.md") continue;
     cpSync(join(tooling, entry), join(target, entry), { recursive: true, force: false });
   }
 }

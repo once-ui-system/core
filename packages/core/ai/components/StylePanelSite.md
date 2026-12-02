@@ -27,7 +27,7 @@ type Density = "normal" | "compact" | "spacious"
 // type NeutralColor is one of these strings: slate sand gray rose mint dusk
 type ScalingSize = "100" | "90" | "110" | "95" | "105"
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
-type ScrollerLabels = { previous?: string; next?: string }
+// type ScrollerLabels: optional strings previous next
 type SolidStyle = "flat" | "plastic" | "glow"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
@@ -48,12 +48,12 @@ type StylePanelSchemeRow = "brand" | "accent"
 type StylePanelSize = "s" | "m"
 type StylePanelSwatchLabels = { shape?: (name: string) => string; scheme?: (name: string, row: StylePanelSchemeRow) => string; neutral?: (name: string) => string }
 type StylePanelSwatchLayout = "wrap" | "scroll"
-type StylePanelTileLabels = { sample?: string }
+// type StylePanelTileLabels: optional strings sample
 type StylePanelValue = { theme?: Theme; border?: BorderStyle; brand?: Schemes | "custom"; accent?: Schemes | "custom"; neutral?: NeutralColor | "custom"; solid?: SolidType; solidStyle?: SolidStyle; surface?: SurfaceStyle; scaling?: ScalingSize; density?: Density; transition?: TransitionStyle; bodySize?: BodySize; bodyLineHeight?: BodyLineHeight; chartMode?: ChartMode; brandSeed?: string; accentSeed?: string; neutralSeed?: string }
 type StyleRowProps = { label?: ReactNode | false; hint?: ReactNode | false }
 type SurfaceStyle = "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
-type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
+// type ThemeSwitcherLabels: optional strings system dark light
 type TransitionStyle = "none" | "all" | "micro" | "macro"
 ```
 

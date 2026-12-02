@@ -85,8 +85,6 @@ Absolute layers: `position="absolute" top="0" left="0" fill pointerEvents="none"
 | Keyboard shortcut | `useHotkeys("mod+k", fn)` + `Kbd keys="mod+k" label="Search"` + `aria-keyshortcuts` |
 | Screen-reader text, skip link | `VisuallyHidden` (`<VisuallyHidden as="a" href="#main" focusable>`) |
 | Native attributes | Every component takes its element's own: `aria-*`, `id`, `role`, `onClick`; `type` on `Button`; `value`, `onChange`, `type` on `Input` |
-| Formatted text | `RichTextEditor` from `/richtext` (HTML value; works in a `Field`), never `contentEditable` or Markdown in a `Textarea` |
-| MDX content | `mdxComponents` / `createMdxComponents` from `/mdx` |
 | Multi-part component | List prop (`items`, `columns`, `options`) for same-shaped data, else named parts (`SortableItem`); never `Sortable.Item` |
 
 
@@ -153,13 +151,11 @@ Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProp
 
 ### Heading
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - wrap?: CSSProperties["textWrap"] = balance
 - opacity?: Opacity
 
 ### Text
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - opacity?: Opacity
 
 ### Background
@@ -238,21 +234,6 @@ Extends Scroller.
 - fillWidth, sliding, scroll?: boolean = true
 - semantics?: "tabs" | "radio" = tabs
 - style?: React.CSSProperties
-
-### Scroller
-- children?: React.ReactNode
-- direction?: "row" | "column"
-- fadeColor?: BaseColor
-- onItemClick, onActiveChange?: (index: number) => void
-- radius?: RadiusSize
-- labels?: ScrollerLabels
-- auto?: boolean | ScrollerAuto
-- controlPlacement?: ScrollTrackControlPlacement
-- infinite, draggable, clip?: boolean
-- markers?: boolean | "top" | "bottom"
-- step, active?: number
-- proximity?: boolean | number
-- tile?: React.ComponentProps<typeof Column>
 
 ### Tag
 Avoid: Passing the same text as label and children — the children are dropped
@@ -606,7 +587,6 @@ Mixins: LeafProps.
 
 ```ts
 type BarWidth = number | "s" | "xl" | "l" | "m" | "xs" | "fill"
-type BaseColor = Exclude<ColorValue, string & {}> | "page" | "surface" | "overlay" | "transparent"
 type BlendMode = "color" | "screen" | "normal" | "multiply" | "overlay" | "darken" | "lighten" | "difference" | "exclusion" | "hue" | "saturation" | "luminosity" | `color-${"dodge" | "burn"}` | "hard-light" | "soft-light" | "plus-lighter"
 type BlurSize = "s" | "xl" | "l" | "m" | "xs"
 type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
@@ -625,7 +605,7 @@ type ChartThreshold = { value?: number; from?: number; to?: number; label: strin
 type ChartVariant = "flat" | "outline" | "gradient"
 type ColorAlpha = `${"neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success" | `${"neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success"}-${"strong" | "medium" | "weak"}` | `${"neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success"}-alpha-${"strong" | "medium" | "weak"}`}/${number}`
 // type ColorScheme is one of these strings: neutral brand accent info danger warning success
-type ColorValue = Exclude<BaseColor, "page" | "surface" | "overlay" | "transparent"> | string & {}
+type ColorValue = Colors | string & {}
 type ColorWeight = "strong" | "medium" | "weak"
 type Colors = Exclude<ColorValue, string & {}>
 type ColumnHide = Partial<Record<BreakpointKey, boolean>>
@@ -656,16 +636,12 @@ type MaskProps = Mask props
 type PresetsConfig = { display: boolean; granularity: "year" | "month" | "week" }
 type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
-type ScrollTrackControlPlacement = `${"top" | "bottom"}-${"end" | "start" | "center" | "between"}`
-type ScrollerAuto = { speed?: Speed; hover?: "slow" | "pause" | "none"; reverse?: boolean; gap?: number | string }
-type ScrollerLabels = { previous?: string; next?: string }
 type SeriesConfig = { key: SeriesKey<DataPoint>; label?: string; color?: ColorValue; format?: ValueFormat }
 type SeriesKey = Extract<keyof T, string>
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SidebarCollapsible = false | "rail" | "offcanvas"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
-type Speed = number | "medium" | "slow" | "fast"
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
 type SurfaceStyle = "filled" | "translucent"
@@ -684,7 +660,7 @@ type TextType = "body" | "code" | "label" | "display" | "heading"
 type TextVariant = `${"body" | "code" | "label" | "display" | "heading"}-${"strong" | "default" | "normal" | "medium"}-${"xl" | "xs" | "s" | "l" | "m"}`
 type TextWeight = "strong" | "default" | "normal" | "medium"
 type Theme = "dark" | "light" | "system"
-type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
+// type ThemeSwitcherLabels: optional strings system dark light
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
 type UserSelect = "text" | "auto" | "none" | "all"

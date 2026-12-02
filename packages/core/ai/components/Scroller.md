@@ -22,7 +22,7 @@ type BaseColor = "page" | "surface" | "overlay" | "transparent" | `${"neutral" |
 // type RadiusSize is one of these strings: s xl l m xs none full
 type ScrollTrackControlPlacement = `${"top" | "bottom"}-${"end" | "start" | "center" | "between"}`
 type ScrollerAuto = { speed?: Speed; hover?: "slow" | "pause" | "none"; reverse?: boolean; gap?: number | string }
-type ScrollerLabels = { previous?: string; next?: string }
+// type ScrollerLabels: optional strings previous next
 type Speed = number | "medium" | "slow" | "fast"
 ```
 

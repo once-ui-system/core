@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * Byte budgets for what an agent reads: AGENTS.md, one bundle and a few
  * component slices. Every later turn of a run re-sends them, so a few KB here
  * cost tens of KB a run. Each budget is the size the harness diet (December
- * 2026) left plus about 5%. Growing past one is a choice: cut something, or raise the budget here
+ * 2026, second round: pricing and app-shell cut again) left plus about 5%. Growing past one is a choice: cut something, or raise the budget here
  * and say what the bytes buy.
  */
 const ROOT = path.join(__dirname, "..", "..");
@@ -21,19 +21,19 @@ const over = (file: string, budget: number) => {
 };
 
 const BUNDLES: Record<string, number> = {
-  "app-shell": 46_300,
-  auth: 33_400,
-  chat: 47_000,
-  dashboard: 54_200,
-  "docs-page": 33_200,
-  editor: 41_300,
-  "list-page": 46_100,
-  "map-app": 44_700,
-  "marketing-hero": 46_000,
-  page: 41_000,
-  pricing: 49_600,
-  roadmap: 37_100,
-  settings: 47_600,
+  "app-shell": 44_300,
+  auth: 32_600,
+  chat: 46_200,
+  dashboard: 52_600,
+  "docs-page": 32_400,
+  editor: 40_400,
+  "list-page": 44_600,
+  "map-app": 43_200,
+  "marketing-hero": 45_300,
+  page: 39_600,
+  pricing: 44_100,
+  roadmap: 36_200,
+  settings: 46_800,
 };
 
 const SLICE_MAX = 6_800;
@@ -43,6 +43,24 @@ const SLICE_TOTAL = 309_000;
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
     expect(over(path.join(ROOT, "AGENTS.md"), 4_500)).toBeNull();
+  });
+
+  // One December 2026 run listed ai/tooling and read spec.json and four more
+  // tool files: 8.8% of the round's input. The folder opens with a README
+  // that sends an agent back.
+  it("sends an agent that lists ai/tooling back to AGENTS.md", () => {
+    const readme = readFileSync(path.join(AI, "tooling", "README.md"), "utf8");
+    expect(readme).toMatch(/^# ai\/tooling: for tools, not for agents/);
+    expect(readme).toContain("AGENTS.md");
+    expect(size(path.join(AI, "tooling", "README.md"))).toBeLessThan(1_000);
+  });
+
+  it("starts AGENTS.md with the read list", () => {
+    const lines = readFileSync(path.join(ROOT, "AGENTS.md"), "utf8").split("\n");
+    expect(lines[2]).toMatch(
+      /^\*\*Read in one step, by path, no folder listings:\*\* `ai\/bundles\//,
+    );
+    expect(lines[2]).toContain("Never `ai/tooling/`");
   });
 
   it("keeps the component index small", () => {

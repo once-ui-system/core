@@ -54,7 +54,7 @@ Mixins: LeafProps.
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
-type ComboboxLabels = { loading?: string }
+// type ComboboxLabels: optional strings loading
 type ComboboxOption = Omit<OptionProps, "selected" | "highlighted" | "onClick" | "href">
 // type FieldSize is one of these strings: s xl l m xs xxs
 type NavigationLayout = "grid" | "row" | "column"

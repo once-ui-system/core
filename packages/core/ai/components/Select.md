@@ -55,7 +55,7 @@ type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
 type NavigationLayout = "grid" | "row" | "column"
 type OptionProps = Option props
 type Placement = "top" | "right" | "bottom" | "left" | `${"top" | "right" | "bottom" | "left"}-${"end" | "start"}`
-type SelectLabels = { search?: string; clear?: string }
+// type SelectLabels: optional strings search clear
 type SelectOptionType = Omit<OptionProps, "selected">
 ```
 

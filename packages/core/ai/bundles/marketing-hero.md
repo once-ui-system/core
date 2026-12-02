@@ -106,8 +106,6 @@ Absolute layers: `position="absolute" top="0" left="0" fill pointerEvents="none"
 | Keyboard shortcut | `useHotkeys("mod+k", fn)` + `Kbd keys="mod+k" label="Search"` + `aria-keyshortcuts` |
 | Screen-reader text, skip link | `VisuallyHidden` (`<VisuallyHidden as="a" href="#main" focusable>`) |
 | Native attributes | Every component takes its element's own: `aria-*`, `id`, `role`, `onClick`; `type` on `Button`; `value`, `onChange`, `type` on `Input` |
-| Formatted text | `RichTextEditor` from `/richtext` (HTML value; works in a `Field`), never `contentEditable` or Markdown in a `Textarea` |
-| MDX content | `mdxComponents` / `createMdxComponents` from `/mdx` |
 | Multi-part component | List prop (`items`, `columns`, `options`) for same-shaped data, else named parts (`SortableItem`); never `Sortable.Item` |
 
 
@@ -167,13 +165,11 @@ Use instead of Flex with direction="row".
 
 ### Heading
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - wrap?: CSSProperties["textWrap"] = balance
 - opacity?: Opacity
 
 ### Text
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - opacity?: Opacity
 
 ### Button
@@ -526,7 +522,7 @@ type TextVariant = `${"body" | "code" | "label" | "display" | "heading"}-${"stro
 type TextWeight = "strong" | "default" | "normal" | "medium"
 type Theme = "dark" | "light" | "system"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }
-type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
+// type ThemeSwitcherLabels: optional strings system dark light
 type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string>> | SchemeScaleByTheme
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
@@ -553,9 +549,9 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 ## Quality bar
 
-- 104
-- display-strong-l
-- label-default-s onBackground="brand-medium"
+- Sections 104 apart (`gap="104"` on the page column)
+- Hero heading `textVariant="display-strong-l"`
+- Eyebrow `textVariant="label-default-s" onBackground="brand-medium"`
 - A direction card and a world before code; the gold example below is the template hero, one option, not the default
 
 ## Recipes

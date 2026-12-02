@@ -42,9 +42,9 @@
     "StyleScope.paint"
   ],
   "quality": {
-    "sectionGap": "104",
-    "heroHeading": "display-strong-l",
-    "eyebrow": "label-default-s onBackground=\"brand-medium\"",
+    "sectionGap": "Sections 104 apart (`gap=\"104\"` on the page column)",
+    "heroHeading": "Hero heading `textVariant=\"display-strong-l\"`",
+    "eyebrow": "Eyebrow `textVariant=\"label-default-s\" onBackground=\"brand-medium\"`",
     "world": "A direction card and a world before code; the gold example below is the template hero, one option, not the default"
   }
 }

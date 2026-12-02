@@ -17,6 +17,6 @@ Command palette opened with ⌘K: searchable sections of links and actions
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarFilter = (items: KbarItem[], query: string) => KbarItem[]
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
-type KbarLabels = { dialog?: string; results?: string; noResults?: string; navigate?: string; goTo?: string }
+// type KbarLabels: optional strings dialog results noResults navigate goTo
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 ```

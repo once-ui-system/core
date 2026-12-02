@@ -20,5 +20,5 @@ Workspace or org switcher: current pinned, groups, search; bottom sheet on phone
 ```ts
 type WorkspaceSwitcherGroup = { id: string; label: string }
 type WorkspaceSwitcherItem = { value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }
-type WorkspaceSwitcherLabels = { title?: string; current?: string; search?: string; noMatch?: string; empty?: string; loading?: string; pick?: string; create?: string }
+// type WorkspaceSwitcherLabels: optional strings title current search noMatch empty loading pick create
 ```

@@ -67,8 +67,6 @@ Static panel (pricing tiers, stats, settings sections): `<Column background="sur
 | Keyboard shortcut | `useHotkeys("mod+k", fn)` + `Kbd keys="mod+k" label="Search"` + `aria-keyshortcuts` |
 | Screen-reader text, skip link | `VisuallyHidden` (`<VisuallyHidden as="a" href="#main" focusable>`) |
 | Native attributes | Every component takes its element's own: `aria-*`, `id`, `role`, `onClick`; `type` on `Button`; `value`, `onChange`, `type` on `Input` |
-| Formatted text | `RichTextEditor` from `/richtext` (HTML value; works in a `Field`), never `contentEditable` or Markdown in a `Textarea` |
-| MDX content | `mdxComponents` / `createMdxComponents` from `/mdx` |
 | Multi-part component | List prop (`items`, `columns`, `options`) for same-shaped data, else named parts (`SortableItem`); never `Sortable.Item` |
 
 
@@ -100,7 +98,6 @@ Every type a prop names is defined in the slice's (or bundle's) `types`.
 - `Row`, `Column` and `Grid` have no `span`: a child spanning grid columns uses `style={{ gridColumn: "span 2" }}`.
 - `variant` is appearance (Button: `primary | secondary | tertiary | ghost | link`), `tone` the palette (`brand | accent | neutral | info | success | warning | danger`) on Button, IconButton, Tag, Feedback, Toast and `addToast`. Text/Heading take `textVariant`. Badge and Chip are `Tag` (`variant="announce"`; `selected`/`onRemove` make a toggle).
 - `Checkbox`, `Switch` and `RadioButton` take `checked` + `onCheckedChange(checked)`; `onChange` is their input's native event.
-- Never wrap primary content (headlines, prices, KPIs, CTAs) in `RevealFx`: it stays blurred until the reveal ends.
 
 
 ### Defaults — omit these
@@ -126,13 +123,11 @@ Use instead of Flex with direction="row".
 
 ### Heading
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - wrap?: CSSProperties["textWrap"] = balance
 - opacity?: Opacity
 
 ### Text
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
 - opacity?: Opacity
 
 ### SidebarProvider
@@ -583,7 +578,7 @@ type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarFilter = (items: KbarItem[], query: string) => KbarItem[]
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
-type KbarLabels = { dialog?: string; results?: string; noResults?: string; navigate?: string; goTo?: string }
+// type KbarLabels: optional strings dialog results noResults navigate goTo
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LogoSource = string | { light: string; dark: string; }
 type NavDensity = "normal" | "compact" | "spacious"
@@ -609,13 +604,13 @@ type TextVariant = `${"body" | "code" | "label" | "display" | "heading"}-${"stro
 type TextWeight = "strong" | "default" | "normal" | "medium"
 type Theme = "dark" | "light" | "system"
 type ThemeProviderState = { theme: Theme; resolvedTheme: "light" | "dark"; setTheme: (theme: Theme) => void }
-type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
+// type ThemeSwitcherLabels: optional strings system dark light
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
 type UserSelect = "text" | "auto" | "none" | "all"
 type WorkspaceSwitcherGroup = { id: string; label: string }
 type WorkspaceSwitcherItem = { value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }
-type WorkspaceSwitcherLabels = { title?: string; current?: string; search?: string; noMatch?: string; empty?: string; loading?: string; pick?: string; create?: string }
+// type WorkspaceSwitcherLabels: optional strings title current search noMatch empty loading pick create
 ```
 
 ## Gotchas
@@ -629,7 +624,6 @@ type WorkspaceSwitcherLabels = { title?: string; current?: string; search?: stri
 - Write 3.0 prop names, not 1.x or 2.x ones from memory: open (not isOpen), checked (not isChecked), SegmentedControl value/onValueChange/defaultValue (not selected/onToggle/defaultSelected), Tag tone (not scheme or variant), Button tone="danger" (not variant="danger"), Text/Heading textVariant (not variant), field size/prefix/suffix/corners (not height/hasPrefix/hasSuffix/radius), Table onSelectedChange (not onSelectionChange), CodeBlock collapsible (not isCollapsible). The validator names the 3.0 prop.
 - No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
-- overflow="hidden" on full-bleed sections clips glows into hard bands — only use when parent has radius.
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
 
@@ -643,6 +637,8 @@ type WorkspaceSwitcherLabels = { title?: string; current?: string; search?: stri
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 
 ## Gold example
+
+These files are not in your project. Write each one your code imports, at your project's own paths, in your final reply.
 
 `ai/starters/app/src/components/AppShell.tsx`
 
@@ -678,13 +674,6 @@ import { usePathname } from "next/navigation";
 import { Fragment, useState } from "react";
 import { app, nav, navLinks, user, workspaces } from "../resources/app";
 
-/**
- * The signed-in frame on core's Sidebar: the workspace switcher and the fold
- * button on top, flat nav sections split by lines, the account at the foot, an
- * icon rail when folded (⌘B), a drawer below `s`. Only the content panel
- * scrolls. Edit src/resources/app.ts for the name, user and nav; edit this file
- * only to change the frame itself.
- */
 export function AppShell({
   children,
   saved,
@@ -836,12 +825,8 @@ const initials = (name: string) =>
 ```tsx
 import type { IconName } from "@once-ui-system/core";
 
-// Everything the shell shows that is about your product. Edit this file; the
-// shell, the breadcrumb and the command palette all read from it.
-
 export const app = {
   name: "Acme",
-  // Page titles read "<Page> · Acme"; see `metadata` in src/app/layout.tsx.
   description: "The Acme app",
 };
 
@@ -851,20 +836,16 @@ export const user = {
   avatar: "", // an image URL, or "" for initials
 };
 
-// The workspaces the switcher on top of the sidebar lists. One is fine.
 export const workspaces = [{ value: "acme", label: "Acme", description: "Owner" }];
 
 export type NavLink = { href: string; label: string; icon: IconName };
 export type NavSection = { key: string; items: NavLink[] };
 
-// Flat sections, split by a line in the sidebar. Every link takes an icon: the
-// folded sidebar is an icon rail. Every href needs a page under src/app/(app)/.
 export const nav: NavSection[] = [
   { key: "main", items: [{ href: "/home", label: "Home", icon: "home" }] },
   { key: "settings", items: [{ href: "/settings/profile", label: "Profile", icon: "person" }] },
 ];
 
-/** Every link in `nav`, in order. */
 export const navLinks: NavLink[] = nav.flatMap((section) => section.items);
 ```
 
@@ -875,10 +856,6 @@ import { parseSidebarCookie, sidebarCookieName } from "@once-ui-system/core";
 import { cookies } from "next/headers";
 import { AppShell } from "../../components/AppShell";
 
-// Every route in this folder renders inside the shell. It is mounted here, once,
-// so the sidebar's width and fold survive navigation. The cookie gives the first
-// paint the width the person left it at. A route outside the shell (sign-in, a
-// landing page) goes outside (app)/.
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const saved = parseSidebarCookie((await cookies()).get(sidebarCookieName("app"))?.value);
   return <AppShell saved={saved}>{children}</AppShell>;

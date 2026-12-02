@@ -31,8 +31,8 @@ Mixins: LeafProps.
 ```ts
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
-type ColorInputLabels = { remove?: string; adjustOpacity?: string; opacity?: string }
-type ColorPickerLabels = { area?: string; hue?: string; alpha?: string; eyeDropper?: string; format?: string; red?: string; green?: string; blue?: string; swatches?: string; brand?: string; accent?: string; neutral?: string }
+// type ColorInputLabels: optional strings remove adjustOpacity opacity
+// type ColorPickerLabels: optional strings area hue alpha eyeDropper format red green blue swatches brand accent neutral
 // type FieldSize is one of these strings: s xl l m xs xxs
 ```
 

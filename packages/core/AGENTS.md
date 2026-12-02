@@ -1,10 +1,8 @@
 # @once-ui-system/core — agent harness
 
-For writing Once UI code. Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`). Every file you read is re-sent on every later turn, so:
+**Read in one step, by path, no folder listings:** `ai/bundles/<task>.md` (one, from the table) + `ai/components/<Name>.md` (each component it lacks) + the project files you will change. Never `ai/tooling/`. Then write every file in your final reply, each under its path.
 
-1. **Read every file you need in one step, listing no folders: the paths are below.** That is one bundle from the table, `ai/components/<Name>.md` for each component it lacks (the last column names what other screens use; `ai/index.md` lists every component), and the project files you will change (in a Next.js app at least `src/app/layout.tsx`).
-2. **Read one bundle, never two.** It is complete: rules, props, types, gotchas, quality bar, gold example. Never open `ai/tooling/`: it is for tools.
-3. **Write every file in your final reply**, including any you described earlier.
+Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`). Every file you read is re-sent on every later turn: one bundle, never two (it is complete: rules, props, types, gotchas, quality bar, gold example); the last column names the slices other screens use, and `ai/index.md` lists every component. In a Next.js app read at least `src/app/layout.tsx`. Write every file you import, including any you described earlier.
 
 <!-- tasks:start -->
 | Bundle | For | Adds | Other screens use |

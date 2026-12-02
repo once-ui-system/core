@@ -12,7 +12,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 
 ```ts
 type Theme = "dark" | "light" | "system"
-type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
+// type ThemeSwitcherLabels: optional strings system dark light
 ```
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

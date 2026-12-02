@@ -115,11 +115,19 @@ describe("ai task bundles as one Markdown read", () => {
         components: string[];
         gotchas?: string[];
         example?: string | string[];
+        omit?: string[];
       };
       const md = readFileSync(path.join(AI, "bundles", `${id}.md`), "utf8");
       const gotchas = read("gotchas.json") as Record<string, { rule: string; inRules?: boolean }>;
-      for (const name of [...task.components, "Button", "IconButton", "Input", "Dialog"]) {
+      // `omit` drops a common component the task's screens never use.
+      const common = ["Button", "IconButton", "Input", "Dialog"].filter(
+        (name) => !task.omit?.includes(name),
+      );
+      for (const name of [...task.components, ...common]) {
         if (Object.hasOwn(spec.components, name)) expect(md).toContain(`\n### ${name}`);
+      }
+      for (const name of task.omit ?? []) {
+        if (!task.components.includes(name)) expect(md).not.toContain(`\n### ${name}\n`);
       }
       // The end of each rule: the start may point at a file the bundle replaces.
       // A gotcha the rules already state is in the bundle once, as a rule.

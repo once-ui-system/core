@@ -20,7 +20,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type FamilyFooterBrand = { name: string; logo?: ReactNode; href?: string; tagline?: ReactNode; action?: { label: string; href: string }; extra?: ReactNode }
 type FamilyFooterColumn = { title: string; links: FamilyFooterLink[] }
-type FamilyFooterLabels = { moreFrom?: string; productBy?: string; builtWith?: string; family?: string; navigation?: string; legal?: string }
+// type FamilyFooterLabels: optional strings moreFrom productBy builtWith family navigation legal
 type FamilyFooterLink = { label: string; href: string; tag?: string }
 type FamilyFooterSocial = { icon: IconName; label: string; href: string }
 type FamilyParent = { name: string; href: string; mark?: string | ReactNode; legalHref?: string }

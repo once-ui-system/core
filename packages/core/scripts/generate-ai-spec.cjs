@@ -1560,12 +1560,18 @@ const BASE_BUNDLE = {
 // carries every parent a component extends, except the layout primitives,
 // whose props are the mixins it already lists.
 const LAYOUT_PARENTS = new Set(["Flex", "Row", "Column", "Grid", "Text"]);
+// SegmentedControl extends Scroller for its overflow, but no run in the
+// 3.2.0 or December 2026 benchmarks set a Scroller prop on one; Scroller's
+// section and its types were over 1 KB of every bundle with a
+// SegmentedControl. A task that scrolls content names Scroller itself.
+const SKIPPED_PARENTS = new Set(["Scroller"]);
 function withParents(names, slices) {
   const out = [];
   const add = (name) => {
     if (out.includes(name) || !slices[name]) return;
     out.push(name);
-    for (const parent of slices[name].extends ?? []) if (!LAYOUT_PARENTS.has(parent)) add(parent);
+    for (const parent of slices[name].extends ?? [])
+      if (!LAYOUT_PARENTS.has(parent) && !SKIPPED_PARENTS.has(parent)) add(parent);
   };
   for (const name of names) add(name);
   return out;
@@ -1712,6 +1718,16 @@ const typeLine = (name, rawType, context = {}) => {
     const component = name.replace(/BreakpointProps$/, "");
     return `// type ${name}: an object of these ${component} props, all optional (padding* is padding, paddingX, paddingTop and the rest):\n// ${familyKeys(type).join(" ")}`;
   }
+  // A component's `labels` (its UI strings, for another language) is a bag
+  // of optional strings an app rarely sets: its keys, without the types.
+  const labelKeys =
+    /Labels$/.test(name) &&
+    type &&
+    typeof type === "object" &&
+    !Array.isArray(type) &&
+    Object.values(type).every((v) => v === "string") &&
+    Object.keys(type);
+  if (labelKeys) return `// type ${name}: optional strings ${labelKeys.join(" ")}`;
   if (name === "IconName" && Array.isArray(type) && type.every((n) => /^[\w-]+$/.test(n))) {
     return `// type IconName is one of these names, and only these:\n// ${type.join(" ")}`;
   }
@@ -1791,7 +1807,11 @@ function componentSection(name, slice, level = "###", { elideLayoutMixins = fals
     lines.push(`Mixins: ${mixinList}.`);
   }
   if (slice.preferOver) lines.push(`Use instead of ${slice.preferOver}.`);
-  if (slice.avoid) lines.push(`Avoid: ${slice.avoid}`);
+  // In a bundle, the rules' Types section already says which layout props
+  // Text and Heading take; the slice keeps it for readers without a bundle.
+  if (slice.avoid && !(elideLayoutMixins && /^Layout props:/.test(slice.avoid))) {
+    lines.push(`Avoid: ${slice.avoid}`);
+  }
   if (slice.call) lines.push(`Call: \`${slice.call}\``);
   lines.push(...propLines(slice.props));
   if (slice.returns) lines.push(`Returns: ${JSON.stringify(slice.returns)}`);
@@ -1804,6 +1824,10 @@ function componentSection(name, slice, level = "###", { elideLayoutMixins = fals
 // the rows for the entry points the bundle's components come from, plus the
 // two every Next.js app meets (`/next`, `/config`).
 const DECORATIVE = new Set(["Background", "Mask", "Animation"]);
+const SCOPED_ROWS = [
+  [/^\| Formatted text \|/, ["RichTextEditor", "Textarea"]],
+  [/^\| MDX content \|/, ["MdxHeading", "HeadingNav", "CodeBlock"]],
+];
 function scopedRules(rulesBody, names, slices) {
   const specifiers = new Set(["@once-ui-system/core/next", "@once-ui-system/core/config"]);
   for (const name of names) if (slices[name]?.importFrom) specifiers.add(slices[name].importFrom);
@@ -1811,22 +1835,45 @@ function scopedRules(rulesBody, names, slices) {
     (name) => DECORATIVE.has(name) || slices[name]?.importFrom === "@once-ui-system/fx",
   );
   const sections = rulesBody.trim().split(/\n(?=## )/);
-  return sections
-    .filter((section) => decorated || !/^## (Decoration|Motion)\b/.test(section))
-    .map((section) => {
-      if (!section.startsWith("## Imports")) return section;
-      return section
-        .split("\n")
-        .filter((line) => {
-          const cells = line.split("|");
-          if (cells.length < 4 || /^\|\s*-/.test(line) || /\|\s*From\s*\|/.test(line)) return true;
-          const from = [...cells[2].matchAll(/`(@once-ui-system\/[\w/-]+)`/g)].map((m) => m[1]);
-          return from.some((s) => specifiers.has(s));
-        })
-        .join("\n");
-    })
-    .join("\n\n")
-    .replace(/^## /gm, "### ");
+  return (
+    sections
+      .filter((section) => decorated || !/^## (Decoration|Motion)\b/.test(section))
+      // A rule about an effect (`RevealFx` and primary content) waits for a bundle with one.
+      .map((section) =>
+        decorated
+          ? section
+          : section
+              .split("\n")
+              .filter((line) => !/^- .*`\w+Fx`/.test(line))
+              .join("\n"),
+      )
+      // Rows of the Components table that point at an editor, MDX or a sortable
+      // list ride only where the bundle has one; `ai/index.md` lists them all.
+      .map((section) =>
+        section
+          .split("\n")
+          .filter((line) => {
+            const row = SCOPED_ROWS.find(([pattern]) => pattern.test(line));
+            return !row || row[1].some((name) => names.includes(name));
+          })
+          .join("\n"),
+      )
+      .map((section) => {
+        if (!section.startsWith("## Imports")) return section;
+        return section
+          .split("\n")
+          .filter((line) => {
+            const cells = line.split("|");
+            if (cells.length < 4 || /^\|\s*-/.test(line) || /\|\s*From\s*\|/.test(line))
+              return true;
+            const from = [...cells[2].matchAll(/`(@once-ui-system\/[\w/-]+)`/g)].map((m) => m[1]);
+            return from.some((s) => specifiers.has(s));
+          })
+          .join("\n");
+      })
+      .join("\n\n")
+      .replace(/^## /gm, "### ")
+  );
 }
 
 // A gold example as the bundle carries it: the full file stays in
@@ -1878,7 +1925,13 @@ function bundleMarkdown(task, context, index = "") {
   // what every later call re-sent; their slices, read in the same step as
   // this bundle, cost a tenth of that and only when the app has the screen.
   const screens = (task.screens ?? []).filter((name) => slices[name]);
-  const names = withParents([...new Set([...task.components, ...COMMON_COMPONENTS])], slices);
+  // `omit` drops common components the task's screens never use (a pricing
+  // page has no form field, avatar or dialog); a task's own list wins.
+  const omit = new Set((task.omit ?? []).filter((name) => !task.components.includes(name)));
+  const names = withParents(
+    [...new Set([...task.components, ...COMMON_COMPONENTS])].filter((name) => !omit.has(name)),
+    slices,
+  );
   const mixins = {};
   const types = {};
   const sections = [];
@@ -1916,7 +1969,8 @@ function bundleMarkdown(task, context, index = "") {
       const full = path.join(starter ? OUT_DIR : TOOL_DIR, file);
       if (!fs.existsSync(full)) return null;
       const code = fs.readFileSync(full, "utf8").trim();
-      return { file, starter, code: starter ? code : exampleSkeleton(code, ts).trim() };
+      // A starter's comments restate the quality bar; its code rides whole.
+      return { file, starter, code: exampleSkeleton(code, starter ? null : ts).trim() };
     })
     .filter(Boolean);
 
@@ -2002,6 +2056,14 @@ function bundleMarkdown(task, context, index = "") {
   if (layouts.length) out.push("", "## Layout shell", "", ...layouts);
   if (examples.length) {
     out.push("", "## Gold example");
+    // In the December 2026 runs apps imported `@/components/AppShell` and
+    // `@/lib/data` without writing them, and each cost a repair round.
+    if (examples.some((e) => e.starter)) {
+      out.push(
+        "",
+        "These files are not in your project. Write each one your code imports, at your project's own paths, in your final reply.",
+      );
+    }
     for (const { file, starter, code } of examples) {
       // A starter file is named by its path, since it is the file to write
       // (in an app, under `src/`); a tooling example by nothing an agent
@@ -2217,13 +2279,15 @@ function syncDocsPublic() {
   if (!fs.existsSync(path.dirname(docsAi))) return;
   fs.rmSync(docsAi, { recursive: true, force: true });
   copyDir(OUT_DIR, docsAi);
-  copyDir(TOOL_DIR, docsAi, { keep: true });
+  // tooling/README.md tells an agent it is in the wrong folder; at /ai/ it
+  // would say so about the right one.
+  copyDir(TOOL_DIR, docsAi, { keep: true, skip: ["README.md"] });
   console.log(`Synced AI artifacts -> ${path.relative(ROOT, docsAi)}`);
 }
 
 // A mirror: what the source no longer has is removed from the copy too,
 // unless `keep` merges the source into what is already there.
-function copyDir(src, dest, { keep = false } = {}) {
+function copyDir(src, dest, { keep = false, skip = [] } = {}) {
   if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
   if (!keep) {
     for (const name of fs.readdirSync(dest)) {
@@ -2232,6 +2296,7 @@ function copyDir(src, dest, { keep = false } = {}) {
     }
   }
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (skip.includes(entry.name)) continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) copyDir(srcPath, destPath, { keep });
