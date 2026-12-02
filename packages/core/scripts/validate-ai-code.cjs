@@ -17,7 +17,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const SPEC_PATH = path.join(ROOT, "ai", "spec.json");
+const SPEC_PATH = path.join(ROOT, "ai", "tooling", "spec.json");
 
 function loadSpec() {
   if (!fs.existsSync(SPEC_PATH)) return { components: {}, tokens: {} };
@@ -1622,7 +1622,7 @@ function validate(source, spec, iconNames, options = {}) {
     for (const where of unknown) {
       add(
         "Icon.names",
-        `Unknown icon name in ${where} — use a name from iconNames in spec.json, or register it by augmenting IconLibraryOverrides`,
+        `Unknown icon name in ${where} — use a name from the IconName type in your bundle, or register it by augmenting IconLibraryOverrides`,
       );
     }
   }

@@ -1,0 +1,62 @@
+{
+  "id": "app-shell",
+  "title": "App shell",
+  "description": "Signed-in frame: core's Sidebar, WorkspaceSwitcher on top, flat nav split by lines, account at the foot, icon rail, phone drawer or TabBar",
+  "components": [
+    "Column",
+    "Row",
+    "Heading",
+    "Text",
+    "SidebarProvider",
+    "Sidebar",
+    "SidebarHeader",
+    "SidebarContent",
+    "SidebarFooter",
+    "SidebarTrigger",
+    "WorkspaceSwitcher",
+    "Nav",
+    "NavGroup",
+    "NavItem",
+    "TabBar",
+    "TabBarItem",
+    "TabBarSidebarTrigger",
+    "Breadcrumbs",
+    "Kbar",
+    "Dropdown",
+    "Option",
+    "Line",
+    "Avatar",
+    "Icon"
+  ],
+  "functions": ["selectNavHref", "useSidebar", "useTheme"],
+  "recipes": [],
+  "screens": ["Table", "SegmentedControl", "Select", "Switch", "Setting", "StatTile"],
+  "example": [
+    "starters/app/src/components/AppShell.tsx",
+    "starters/app/src/resources/app.ts",
+    "starters/app/src/app/(app)/layout.tsx"
+  ],
+  "blocks": {
+    "manifest": "examples/blocks/manifest.json",
+    "primary": ["Sidebar1", "Header1"],
+    "compose": ["Dashboard1", "Table1"]
+  },
+  "gotchas": [
+    "Icon.motion",
+    "layout.shorthands",
+    "layout.defaults",
+    "Icon.names",
+    "layout.responsiveProps",
+    "size.rem",
+    "spacing.tokens",
+    "layout.noSpanOrType"
+  ],
+  "quality": {
+    "frame": "Core's Sidebar family, mounted once in the `layout.tsx` of the routes it frames, never a hand-built sticky Column with its own collapse state: SidebarProvider (persist, the cookie read on the server for the first paint), Sidebar, SidebarHeader, SidebarContent, SidebarFooter",
+    "look": "WorkspaceSwitcher and a SidebarTrigger icon=\"sidebar\" on top; flat Nav sections split by Line in the middle; Help and the account (NavItem with an Avatar prefix) at the foot",
+    "current": "`selectNavHref` picks the one highlighted item; every row has an icon, so the folded rail stays usable",
+    "phone": "Below s the Sidebar is a drawer opened by a SidebarTrigger in the content; an app used on a phone adds a TabBar with a TabBarSidebarTrigger and mobileSide=\"bottom\"",
+    "pane": "The content panel scrolls, not the page: height=\"100dvh\" on the frame row, overflowY=\"auto\" and minWidth={0} on main, background=\"surface\" radius=\"l\"",
+    "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone=\"danger\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data"
+  }
+}

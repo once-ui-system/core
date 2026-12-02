@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import spec from "../../ai/spec.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * The spec resolved a component's props but not the types those props named.

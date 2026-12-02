@@ -266,10 +266,10 @@ function extract(text) {
  */
 const repo = path.resolve(root, "..", "..");
 const AGENT_DOCS = [
-  "packages/core/ai/rules.md",
-  "packages/core/ai/rules.compact.md",
-  "packages/core/ai/recipes.md",
-  "packages/core/ai/layouts.md",
+  "packages/core/ai/tooling/rules.md",
+  "packages/core/ai/tooling/rules.compact.md",
+  "packages/core/ai/tooling/recipes.md",
+  "packages/core/ai/tooling/layouts.md",
   "packages/core/README.md",
   "packages/core/AGENTS.md",
   "README.md",
@@ -706,8 +706,8 @@ function run() {
     })),
     // Gotchas are JSON, but their rules quote tags the same way.
     {
-      rel: "packages/core/ai/gotchas.json",
-      file: path.join(repo, "packages/core/ai/gotchas.json"),
+      rel: "packages/core/ai/tooling/gotchas.json",
+      file: path.join(repo, "packages/core/ai/tooling/gotchas.json"),
       read: extractInline,
     },
   ];
