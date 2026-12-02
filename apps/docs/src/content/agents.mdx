@@ -39,7 +39,7 @@ The bridge has no setup per control. Input, Textarea, Select, Checkbox, Switch, 
 | --- | --- |
 | `snapshot()` | Each control's `ref`, `component`, `label`, state (`value`, `checked`, `open`, `theme`) and the `actions` it takes now. |
 | `act({ steps })` | Runs the steps in order and stops at the first that fails. Each result lists what `changed`, from and to. |
-| `query({ text, within, from })` | The choices of one list that match `text`, or the controls whose name or choices match it. |
+| `query({ text, within, from })` | The choices of one list that match `text`, or the controls whose name or choices match it. Case and accents are ignored and part of a word is enough (`"urug"` finds Uruguay): exact names come first, then names with a word that starts with `text`, then names that hold it anywhere. A choice's value matches only whole. |
 
 A step names its control by `ref` or by its label, and a choice in a list by its value or its label. Every action runs through the control's own code path, the one a click or a keypress takes. Validation, controlled state and your callbacks behave as they do for a person.
 
