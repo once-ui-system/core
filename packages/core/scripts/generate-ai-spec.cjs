@@ -1,5 +1,5 @@
 /**
- * Generates ai/spec.json — a compressed, machine-readable description of every
+ * Generates ai/tooling/spec.json — a compressed, machine-readable description of every
  * exported component: own props (with types and defaults), shared prop mixins
  * (encoded once), and token aliases.
  *
@@ -24,8 +24,13 @@ const SRC = path.join(ROOT, "src");
 const FX_SRC = path.join(ROOT, "..", "fx", "src");
 const BLOCKS_SRC = path.join(ROOT, "..", "blocks", "src");
 const SOURCE_ROOTS = [SRC, FX_SRC, BLOCKS_SRC];
+// Agents read `ai/` (AGENTS.md's bundles, the Markdown slices, the index and
+// the starter); everything only tools read (the spec, the catalog, the JSON
+// slices and bundles) and the hand-written sources live in `ai/tooling/`, so
+// an agent listing `ai/` does not wander into them.
 const OUT_DIR = path.join(ROOT, "ai");
-const OUT_FILE = path.join(OUT_DIR, "spec.json");
+const TOOL_DIR = path.join(OUT_DIR, "tooling");
+const OUT_FILE = path.join(TOOL_DIR, "spec.json");
 
 // The subpath barrels are listed separately because they are not re-exported
 // from the root: `code` and `media` pull in prismjs and compressorjs, which a
@@ -1191,10 +1196,10 @@ async function main() {
     functions,
   };
 
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(TOOL_DIR, { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify(spec, null, 1));
 
-  emitArtifacts(spec, pkg.version, entryTypes);
+  emitArtifacts(spec, pkg.version, entryTypes, ts);
 
   const count = Object.keys(components).length;
   console.log(
@@ -1207,7 +1212,8 @@ async function main() {
 }
 
 /** Post-process Row/Column and emit sliced agent artifacts */
-function emitArtifacts(spec, version, entryTypes) {
+function emitArtifacts(spec, version, entryTypes, ts) {
+  ICON_NAMES = spec.iconNames ?? [];
   const shorthands = {
     fill: { replaces: "fillWidth fillHeight", on: ["Row", "Column", "Flex", "Grid"] },
     fit: { replaces: "fitWidth fitHeight", on: ["Row", "Column", "Flex", "Grid"] },
@@ -1236,7 +1242,7 @@ function emitArtifacts(spec, version, entryTypes) {
   // the fallback below quietly turned all 140 purposes into "X component" —
   // a catalog that tells an agent nothing — so a missing seed entry is now
   // reported, as is an entry for a component that no longer exists.
-  const seedPath = path.join(OUT_DIR, "catalog.seed.json");
+  const seedPath = path.join(TOOL_DIR, "catalog.seed.json");
   const seed = fs.existsSync(seedPath) ? JSON.parse(fs.readFileSync(seedPath, "utf8")) : {};
   const unseeded = Object.keys(spec.components).filter((name) => !seed[name]?.purpose);
   const stale = Object.keys(seed).filter((name) => !spec.components[name]);
@@ -1249,12 +1255,10 @@ function emitArtifacts(spec, version, entryTypes) {
     );
   }
 
-  // The catalog is half of the bootstrap every agent loads, so it says only
-  // what picking a component needs: its purpose, where it is imported from
-  // when that is not the root, and the one-line warnings. Tags, pairings and
-  // `extends` used to ride here too and made it 40 KB, read in full on every
-  // benchmark run; they live in the slices now, read only for the components
-  // an agent actually uses.
+  // The catalog is for tools now (the MCP server's search, the docs). An
+  // agent picks components from `index.md`, a tenth of its size: in the
+  // 3.2.0 benchmark 12 of 13 runs opened this file (13.7k tokens) and then
+  // re-sent it on every later call.
   const catalog = { version, generated: spec.generated, components: {} };
   for (const [name, entry] of Object.entries(spec.components)) {
     const meta = seed[name] || {};
@@ -1275,12 +1279,8 @@ function emitArtifacts(spec, version, entryTypes) {
   const entries = Object.entries(catalog.components).map(
     ([name, entry]) => `  ${JSON.stringify(name)}: ${JSON.stringify(entry)}`,
   );
-  // The icon vocabulary rides in the catalog too. It used to live only in
-  // spec.json, so an agent that needed one icon name read the whole spec
-  // (about 37k tokens) to find it — most of what an agent read in the 2.1
-  // benchmark pilot. A hundred names on one line cost a few hundred tokens.
   fs.writeFileSync(
-    path.join(OUT_DIR, "catalog.json"),
+    path.join(TOOL_DIR, "catalog.json"),
     `{\n "version": ${JSON.stringify(catalog.version)},\n "generated": ${JSON.stringify(catalog.generated)},\n "iconNames": ${JSON.stringify(spec.iconNames)},\n "components": {\n${entries.join(",\n")}\n }\n}`,
   );
 
@@ -1305,8 +1305,10 @@ function emitArtifacts(spec, version, entryTypes) {
     return Object.fromEntries([...found].sort().map((name) => [name, spec.types[name]]));
   };
 
-  const componentsDir = path.join(OUT_DIR, "components");
-  fs.mkdirSync(componentsDir, { recursive: true });
+  // The JSON slices are for tools (the docs, tests, the MCP server). Agents
+  // read the Markdown slices in `ai/components/`, written below.
+  const jsonDir = path.join(TOOL_DIR, "components");
+  fs.mkdirSync(jsonDir, { recursive: true });
   const slices = {};
   for (const [name, entry] of Object.entries(spec.components)) {
     const meta = seed[name] || {};
@@ -1330,20 +1332,20 @@ function emitArtifacts(spec, version, entryTypes) {
     const types = typesFor([entry.props, entry.returns]);
     if (Object.keys(types).length) slice.types = types;
     slices[name] = slice;
-    fs.writeFileSync(path.join(componentsDir, `${name}.json`), JSON.stringify(slice, null, 1));
+    fs.writeFileSync(path.join(jsonDir, `${name}.json`), JSON.stringify(slice, null, 1));
   }
   // A slice for a component the spec no longer has (removed or renamed
   // since it was written) would still be read as the API: drop it.
-  for (const file of fs.readdirSync(componentsDir)) {
+  for (const file of fs.readdirSync(jsonDir)) {
     if (file.endsWith(".json") && !(file.slice(0, -5) in spec.components)) {
-      fs.rmSync(path.join(componentsDir, file));
+      fs.rmSync(path.join(jsonDir, file));
     }
   }
 
   // What the slices point at instead of spec.json: the design tokens, mixins
   // and shorthands, and the hooks and functions with the types they name.
   fs.writeFileSync(
-    path.join(OUT_DIR, "tokens.json"),
+    path.join(TOOL_DIR, "tokens.json"),
     JSON.stringify(
       { tokens: spec.tokens, mixins: spec.mixins, shorthands: spec.shorthands },
       null,
@@ -1351,9 +1353,25 @@ function emitArtifacts(spec, version, entryTypes) {
     ),
   );
   fs.writeFileSync(
-    path.join(OUT_DIR, "functions.json"),
+    path.join(TOOL_DIR, "functions.json"),
     JSON.stringify({ functions: spec.functions, types: typesFor(spec.functions) }, null, 1),
   );
+
+  const gotchas = JSON.parse(fs.readFileSync(path.join(TOOL_DIR, "gotchas.json"), "utf8"));
+
+  // The agent's slices: one component in the bundles' Markdown, without the
+  // mixins. A JSON slice repeated its mixins in full (`resolvedMixins`), 65%
+  // of the slice bytes read in the 3.2.0 benchmark, though every bundle
+  // already lists them once.
+  const mdDir = path.join(OUT_DIR, "components");
+  fs.rmSync(mdDir, { recursive: true, force: true });
+  fs.mkdirSync(mdDir, { recursive: true });
+  for (const name of Object.keys(spec.components)) {
+    fs.writeFileSync(
+      path.join(mdDir, `${name}.md`),
+      sliceMarkdown(name, slices, seed, gotchas, typesFor, spec.mixins),
+    );
+  }
 
   // One file per task: the hand-written bundle in tasks/ with every slice,
   // type, mixin and gotcha it names folded in. An agent loop re-sends all it
@@ -1362,16 +1380,20 @@ function emitArtifacts(spec, version, entryTypes) {
   // benchmark). Mixins and types are shared by many slices, so they are
   // listed once at the top instead of once per component.
   const bundlesDir = path.join(OUT_DIR, "bundles");
-  fs.rmSync(bundlesDir, { recursive: true, force: true });
-  fs.mkdirSync(bundlesDir, { recursive: true });
-  const gotchas = JSON.parse(fs.readFileSync(path.join(OUT_DIR, "gotchas.json"), "utf8"));
+  const bundlesJsonDir = path.join(TOOL_DIR, "bundles");
+  for (const dir of [bundlesDir, bundlesJsonDir]) {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+  }
   // The rules ride inside every Markdown bundle, minus their opening
   // paragraphs about which files to load, which a bundle reader has done.
-  const rulesCompact = fs.readFileSync(path.join(OUT_DIR, "rules.compact.md"), "utf8");
+  const rulesCompact = fs.readFileSync(path.join(TOOL_DIR, "rules.compact.md"), "utf8");
   const rulesBody = rulesCompact.slice(rulesCompact.indexOf("\n## ") + 1);
-  const taskIndex = JSON.parse(fs.readFileSync(path.join(OUT_DIR, "tasks/index.json"), "utf8"));
+  const taskIndex = JSON.parse(fs.readFileSync(path.join(TOOL_DIR, "tasks/index.json"), "utf8"));
+  const index = indexMarkdown(spec, seed);
+  const context = { slices, gotchas, typesFor, rulesBody, functions: spec.functions, ts };
   for (const { id, file } of taskIndex.tasks) {
-    const task = JSON.parse(fs.readFileSync(path.join(OUT_DIR, file), "utf8"));
+    const task = JSON.parse(fs.readFileSync(path.join(TOOL_DIR, file), "utf8"));
     const components = {};
     const mixins = {};
     const types = {};
@@ -1397,19 +1419,18 @@ function emitArtifacts(spec, version, entryTypes) {
           .map((name) => [name, types[name]]),
       ),
     };
-    fs.writeFileSync(path.join(bundlesDir, `${id}.json`), JSON.stringify(bundle));
-    fs.writeFileSync(
-      path.join(bundlesDir, `${id}.md`),
-      bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, spec.functions),
-    );
+    fs.writeFileSync(path.join(bundlesJsonDir, `${id}.json`), JSON.stringify(bundle));
+    fs.writeFileSync(path.join(bundlesDir, `${id}.md`), bundleMarkdown(task, context));
   }
   // The bundle for a page no task matches: the rules and the common
   // components, so the fallback is one read plus the slices a page adds,
-  // instead of the rules, the catalog and then a slice or two per turn.
+  // instead of the rules, the catalog and then a slice or two per turn. It
+  // ends with the index, so it also says what else ships.
   fs.writeFileSync(
     path.join(bundlesDir, `${BASE_BUNDLE.id}.md`),
-    bundleMarkdown(BASE_BUNDLE, slices, gotchas, typesFor, rulesBody, spec.functions),
+    bundleMarkdown(BASE_BUNDLE, context, index),
   );
+  fs.writeFileSync(path.join(OUT_DIR, "index.md"), index);
   writeAgentsTaskTable(taskIndex);
 
   // Which specifier each export comes from. The rules say it in prose; this
@@ -1434,37 +1455,46 @@ function emitArtifacts(spec, version, entryTypes) {
     imports[specifier] = row;
   }
 
+  // Paths are relative to `ai/`. Agents read AGENTS.md, one bundle and a few
+  // slices; everything under `tooling/` is for tools.
   const manifest = {
     version,
     generated: spec.generated,
     imports,
+    root: "ai/",
     files: {
-      spec: "spec.json (the full machine spec, for tooling; agents read bundles and slices)",
-      catalog: "catalog.json",
-      tokens: "tokens.json",
-      functions: "functions.json",
+      index: "index.md",
       bundles: "bundles/",
-      rules: "rules.compact.md",
-      rulesFull: "rules.md",
-      recipes: "recipes.md",
-      layouts: "layouts.md",
-      gotchas: "gotchas.json",
-      tasks: "tasks/index.json",
-      examples: "examples/",
-      blocks: "examples/blocks/manifest.json",
       components: "components/",
+      starters: "starters/app/",
+      spec: "tooling/spec.json (the full machine spec, for tooling; agents read bundles and slices)",
+      catalog: "tooling/catalog.json",
+      tokens: "tooling/tokens.json",
+      functions: "tooling/functions.json",
+      rules: "tooling/rules.compact.md",
+      rulesFull: "tooling/rules.md",
+      recipes: "tooling/recipes.md",
+      layouts: "tooling/layouts.md",
+      gotchas: "tooling/gotchas.json",
+      tasks: "tooling/tasks/index.json",
+      examples: "tooling/examples/",
+      blocks: "tooling/examples/blocks/manifest.json",
+      componentsJson: "tooling/components/",
     },
-    // Without a task bundle, an agent starts from the rules and the catalog.
-    bootstrap: ["rules.compact.md", "catalog.json"],
-    resolve: "tasks/index.json",
+    // Without a task bundle, an agent starts from the page bundle, which has
+    // the rules, the common components and the index of every component.
+    bootstrap: ["bundles/page.md"],
+    resolve: "tooling/tasks/index.json",
     // The task's bundle has the rules, the task and every slice, type and
     // gotcha it names, and the gold example, so one read replaces the
     // bootstrap, the task file, its slices and the example. The JSON copy is
     // for tooling.
     bundle: "bundles/{id}.md",
-    bundleJson: "bundles/{id}.json",
+    bundleJson: "tooling/bundles/{id}.json",
+    slice: "components/{Name}.md",
+    sliceJson: "tooling/components/{Name}.json",
   };
-  fs.writeFileSync(path.join(OUT_DIR, "manifest.json"), JSON.stringify(manifest, null, 1));
+  fs.writeFileSync(path.join(TOOL_DIR, "manifest.json"), JSON.stringify(manifest, null, 1));
 
   syncDocsPublic();
   console.log(`AI artifacts: catalog + ${Object.keys(spec.components).length} component slices`);
@@ -1473,7 +1503,10 @@ function emitArtifacts(spec, version, entryTypes) {
 // Components nearly every page reaches for whatever its task. In the 2.1.0
 // benchmark, 116 of 200 slice reads after a bundle were for a component the
 // bundle lacked, most of them these; each read added a turn that re-sent
-// everything read so far.
+// everything read so far. Logo, Feedback and ThemeSwitcher joined in 3.2.1:
+// the rules ask for the first two on every page, and the three were the
+// slices read most often beside a bundle in the 3.2.0 benchmark (10–13 of 26
+// runs, usually in a turn of their own).
 const COMMON_COMPONENTS = [
   "Column",
   "Row",
@@ -1484,13 +1517,15 @@ const COMMON_COMPONENTS = [
   "IconButton",
   "Icon",
   "Input",
-  "Textarea",
   "Tag",
   "Badge",
   "Avatar",
   "Dialog",
   "Skeleton",
   "VisuallyHidden",
+  "Logo",
+  "Feedback",
+  "ThemeSwitcher",
 ];
 
 const COMMON_HOOKS = ["useToast"];
@@ -1503,11 +1538,20 @@ const BASE_BUNDLE = {
   id: "page",
   title: "Any other page",
   description:
-    "The rules and the components nearly every page uses, with their types and gotchas. Read it with the `components/<Name>.json` slices your page adds, in one step",
+    "The rules and the components nearly every page uses, with their types and gotchas, and an index of every component. Read it with the `ai/components/<Name>.md` slices your page adds, in one step",
   // A form page with no task bundle (an onboarding wizard in the dry runs)
   // opened these slices with or after this bundle; as JSON slices they cost
   // several times their Markdown, and after it a turn that re-sent it.
-  components: ["Switch", "SegmentedControl", "Select", "Checkbox", "Card"],
+  components: [
+    "Textarea",
+    "Switch",
+    "SegmentedControl",
+    "Select",
+    "Checkbox",
+    "Card",
+    "ProgressBar",
+    "Drawer",
+  ],
 };
 
 // A slice lists only its own props: NavItem's `href` and `selected` live on
@@ -1542,8 +1586,33 @@ const propLines = (props) =>
   );
 
 // A member that is already a type expression (`string & {}`, a template
-// literal) stays as it is; anything else is a literal value.
-const literal = (v) => (/^["`]|[ &|(]/.test(v) ? v : JSON.stringify(v));
+// literal, `ArrayLike<number>`), a keyword (`string`, `null`) or a named type
+// (`Date`, `StyleSpecification`: every capitalised member in the spec is one)
+// stays as it is; anything else is a literal value. Until 3.2.1 `string` and
+// `Date` came out quoted, so `LogoSource` read as the literal "string".
+const TS_KEYWORDS = new Set([
+  "string",
+  "number",
+  "boolean",
+  "undefined",
+  "null",
+  "bigint",
+  "unknown",
+  "any",
+  "never",
+  "object",
+  "symbol",
+  "true",
+  "false",
+]);
+const isTypeMember = (v) =>
+  /^["`]|[ &|(<[{]/.test(v) || TS_KEYWORDS.has(v) || /^[A-Z][\w.]*$/.test(v);
+const literal = (v) => (isTypeMember(v) ? v : JSON.stringify(v));
+
+// The icon names, for BuiltInIconName: the spec writes that type as
+// `keyof typeof iconData`, which tells an agent nothing, while the rules send
+// it to "the IconName type below" for the names. Set by emitArtifacts.
+let ICON_NAMES = [];
 
 // Token unions like TextVariant are every combination of a few parts
 // ("label-default-xl", "label-default-l", …): 2 KB spelled out, one line as
@@ -1561,9 +1630,27 @@ function compressUnion(values) {
       .map((p) => (p.length === 1 ? p[0] : `\${${p.map((x) => JSON.stringify(x)).join(" | ")}}`))
       .join("-")}\``;
   };
-  const plain = values.filter((v) => !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(v));
-  const dashed = values.filter((v) => !plain.includes(v));
-  const out = plain.map(literal);
+  // Template members that differ only in their head (`brand/${number}`,
+  // `accent/${number}` …, the 1.4 KB ColorAlpha) share one template with the
+  // heads as a union: the same set of strings.
+  const templated = [];
+  const byTail = new Map();
+  for (const v of values) {
+    const m = /^`([\w-]+)(\/\$\{number\}|-\$\{number\})`$/.exec(v);
+    if (!m) continue;
+    if (!byTail.has(m[2])) byTail.set(m[2], []);
+    byTail.get(m[2]).push([v, m[1]]);
+  }
+  const merged = new Set();
+  for (const [tail, group] of byTail) {
+    if (group.length < 3) continue;
+    templated.push(`\`\${${compressUnion(group.map(([, head]) => head))}}${tail}\``);
+    for (const [v] of group) merged.add(v);
+  }
+  const rest = values.filter((v) => !merged.has(v));
+  const plain = rest.filter((v) => !/^[a-z0-9]+(-[a-z0-9]+)+$/.test(v));
+  const dashed = rest.filter((v) => !plain.includes(v));
+  const out = [...plain.map(literal), ...templated];
   const byCount = Map.groupBy(dashed, (v) => v.split("-").length);
   for (const group of byCount.values()) {
     const whole = product(group);
@@ -1587,8 +1674,36 @@ const familyKeys = (keys) =>
     .filter((k) => !keys.some((base) => k !== base && new RegExp(`^${base}[A-Z]`).test(k)))
     .map((k) => (keys.some((o) => o !== k && new RegExp(`^${k}[A-Z]`).test(o)) ? `${k}*` : k));
 
-const typeLine = (name, type, context = {}) => {
+// The spec spells a `ReactNode` member out as React's own union, quoted
+// ("undefined" | "null" | … | "Iterable<ReactNode>"): wrong as TypeScript
+// and four times as long. ChatTime is `ReactNode | Date`.
+const REACT_NODE_PARTS = [
+  "undefined",
+  "null",
+  "string",
+  "number",
+  "bigint",
+  "false",
+  "true",
+  "Iterable<ReactNode>",
+  "ReactPortal",
+  "Promise<AwaitedReactNode>",
+];
+const isReactElementMember = (v) =>
+  /^ReactElement<unknown, string \| JSXElementConstructor/.test(v);
+function foldReactNode(type) {
+  const core = REACT_NODE_PARTS.slice(0, 9);
+  if (!core.every((part) => type.includes(part)) || !type.some(isReactElementMember)) return type;
+  const rest = type.filter((v) => !REACT_NODE_PARTS.includes(v) && !isReactElementMember(v));
+  return ["ReactNode", ...rest];
+}
+
+const typeLine = (name, rawType, context = {}) => {
   const { mixins = {}, types = {} } = context;
+  const type = Array.isArray(rawType) ? foldReactNode(rawType) : rawType;
+  if (type !== rawType) {
+    return `type ${name} = ${type.map((v, i) => (i === 0 || /^[A-Z]/.test(v) ? v : literal(v))).join(" | ")}`;
+  }
   if (
     Array.isArray(type) &&
     /^\w+BreakpointProps$/.test(name) &&
@@ -1600,9 +1715,19 @@ const typeLine = (name, type, context = {}) => {
   if (name === "IconName" && Array.isArray(type) && type.every((n) => /^[\w-]+$/.test(n))) {
     return `// type IconName is one of these names, and only these:\n// ${type.join(" ")}`;
   }
+  if (name === "BuiltInIconName" && context.iconList === false) {
+    return "// type BuiltInIconName: the icon names listed under Types in every bundle";
+  }
+  if (name === "BuiltInIconName" && ICON_NAMES.length) {
+    return `// type BuiltInIconName is one of these names, and only these:\n// ${ICON_NAMES.join(" ")}`;
+  }
   // A long union of plain words or numbers spends most of its tokens on
   // quotes and pipes; as a word list, like IconName, it is about half.
-  if (Array.isArray(type) && type.length >= 6 && type.every((v) => /^-?[\w]+$/.test(v))) {
+  if (
+    Array.isArray(type) &&
+    type.length >= 6 &&
+    type.every((v) => /^-?[\w]+$/.test(v) && !TS_KEYWORDS.has(v) && !/^[A-Z]/.test(v))
+  ) {
     return `// type ${name} is one of these strings: ${type.join(" ")}`;
   }
   if (Array.isArray(type)) {
@@ -1644,6 +1769,100 @@ const typeLine = (name, type, context = {}) => {
   return `type ${name} = ${[...spread, ...(fields.length || !spread.length ? [shape] : [])].join(" & ")}`;
 };
 
+// Most components are a Flex underneath and take all six layout mixins. A
+// bundle says so once instead of on two dozen components.
+const LAYOUT_MIXINS = "CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps";
+
+/** A component's own section: its import, parents, mixins and props. */
+function componentSection(name, slice, level = "###", { elideLayoutMixins = false } = {}) {
+  let head = `${level} ${name}`;
+  if (slice.importFrom) head += ` (from \`${slice.importFrom}\`)`;
+  const lines = [head];
+  if (slice.extends?.length) {
+    const preset = slice.preset
+      ? ` with ${Object.entries(slice.preset)
+          .map(([k, v]) => `${k}="${v}"`)
+          .join(" ")}`
+      : "";
+    lines.push(`Extends ${slice.extends.join(", ")}${preset}.`);
+  }
+  const mixinList = slice.mixins?.join(", ");
+  if (mixinList && !(elideLayoutMixins && mixinList === LAYOUT_MIXINS)) {
+    lines.push(`Mixins: ${mixinList}.`);
+  }
+  if (slice.preferOver) lines.push(`Use instead of ${slice.preferOver}.`);
+  if (slice.avoid) lines.push(`Avoid: ${slice.avoid}`);
+  if (slice.call) lines.push(`Call: \`${slice.call}\``);
+  lines.push(...propLines(slice.props));
+  if (slice.returns) lines.push(`Returns: ${JSON.stringify(slice.returns)}`);
+  return lines.join("\n");
+}
+
+// The rule sections a task needs. Decoration and Motion (2.5k characters)
+// went unused by every app task in the 3.2.0 benchmark, so they ride only in
+// bundles that carry an effect or a decorative layer; the Imports table keeps
+// the rows for the entry points the bundle's components come from, plus the
+// two every Next.js app meets (`/next`, `/config`).
+const DECORATIVE = new Set(["Background", "Mask", "Animation"]);
+function scopedRules(rulesBody, names, slices) {
+  const specifiers = new Set(["@once-ui-system/core/next", "@once-ui-system/core/config"]);
+  for (const name of names) if (slices[name]?.importFrom) specifiers.add(slices[name].importFrom);
+  const decorated = names.some(
+    (name) => DECORATIVE.has(name) || slices[name]?.importFrom === "@once-ui-system/fx",
+  );
+  const sections = rulesBody.trim().split(/\n(?=## )/);
+  return sections
+    .filter((section) => decorated || !/^## (Decoration|Motion)\b/.test(section))
+    .map((section) => {
+      if (!section.startsWith("## Imports")) return section;
+      return section
+        .split("\n")
+        .filter((line) => {
+          const cells = line.split("|");
+          if (cells.length < 4 || /^\|\s*-/.test(line) || /\|\s*From\s*\|/.test(line)) return true;
+          const from = [...cells[2].matchAll(/`(@once-ui-system\/[\w/-]+)`/g)].map((m) => m[1]);
+          return from.some((s) => specifiers.has(s));
+        })
+        .join("\n");
+    })
+    .join("\n\n")
+    .replace(/^## /gm, "### ");
+}
+
+// A gold example as the bundle carries it: the full file stays in
+// `tooling/examples/` for the validator and the tests. Its comments restate
+// the task and the quality bar, which the bundle has, and a mock-data array
+// shows its shape with two rows as well as with twelve, so those go; every
+// state, handler, component and prop stays.
+function exampleSkeleton(code, ts) {
+  let text = code
+    .replace(/^[ \t]*\/\*\*[\s\S]*?\*\/[ \t]*\n/gm, "")
+    .replace(/^[ \t]*\/\/(?! @ts-|biome-ignore).*\n/gm, "")
+    .replace(/\n{3,}/g, "\n\n");
+  if (!ts) return text;
+  const source = ts.createSourceFile("example.tsx", text, ts.ScriptTarget.Latest, true);
+  const cuts = [];
+  const visit = (node) => {
+    if (ts.isArrayLiteralExpression(node) && node.elements.length > 2) {
+      const records = node.elements.every(
+        (e) => ts.isObjectLiteralExpression(e) || ts.isArrayLiteralExpression(e),
+      );
+      if (records && node.getText(source).length > 240) {
+        const from = node.elements[1].getEnd();
+        const to = node.elements.at(-1).getEnd();
+        cuts.push([from, to, node.elements.length - 2]);
+        return;
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  for (const [from, to, count] of cuts.sort((a, b) => b[0] - a[0])) {
+    text = `${text.slice(0, from)}, /* …${count} more like these */${text.slice(to)}`;
+  }
+  return text;
+}
+
 // The task as one Markdown file an agent reads once and then writes from:
 // the rules, every component it names plus the common ones, their mixins
 // and types, the gotchas, the quality bar and the gold example. In the 2.1.0
@@ -1651,31 +1870,21 @@ const typeLine = (name, type, context = {}) => {
 // re-sent 20k–60k tokens of docs to fetch one or two more files; that tail,
 // not any one file, was most of the 3.7x total over shadcn/ui. JSON keys and
 // escaped quotes cost tokens too, and tags or pairings help no one writing.
-function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = {}) {
+function bundleMarkdown(task, context, index = "") {
+  const { slices, gotchas, typesFor, rulesBody, functions = {}, ts } = context;
+  // The components the screens around this one need (a settings or list
+  // screen beside an app shell, a hero beside a pricing page). In the 3.2.0
+  // benchmark 11 of 26 runs opened a second bundle for them, which doubled
+  // what every later call re-sent; their slices, read in the same step as
+  // this bundle, cost a tenth of that and only when the app has the screen.
+  const screens = (task.screens ?? []).filter((name) => slices[name]);
   const names = withParents([...new Set([...task.components, ...COMMON_COMPONENTS])], slices);
   const mixins = {};
   const types = {};
   const sections = [];
   for (const name of names) {
     const slice = slices[name];
-    let head = `### ${name}`;
-    if (slice.importFrom) head += ` (from \`${slice.importFrom}\`)`;
-    const lines = [head];
-    if (slice.extends?.length) {
-      const preset = slice.preset
-        ? ` with ${Object.entries(slice.preset)
-            .map(([k, v]) => `${k}="${v}"`)
-            .join(" ")}`
-        : "";
-      lines.push(`Extends ${slice.extends.join(", ")}${preset}.`);
-    }
-    if (slice.mixins?.length) lines.push(`Mixins: ${slice.mixins.join(", ")}.`);
-    if (slice.preferOver) lines.push(`Use instead of ${slice.preferOver}.`);
-    if (slice.avoid) lines.push(`Avoid: ${slice.avoid}`);
-    if (slice.call) lines.push(`Call: \`${slice.call}\``);
-    lines.push(...propLines(slice.props));
-    if (slice.returns) lines.push(`Returns: ${JSON.stringify(slice.returns)}`);
-    sections.push(lines.join("\n"));
+    sections.push(componentSection(name, slice, "###", { elideLayoutMixins: true }));
     Object.assign(mixins, slice.resolvedMixins);
     Object.assign(types, slice.types);
   }
@@ -1686,20 +1895,32 @@ function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = 
 
   const nameSet = new Set(names);
   // A gotcha the rules already state (`inRules`) stays in gotchas.json for
-  // readers without a bundle; in a bundle it would be the rules twice.
+  // readers without a bundle; in a bundle it would be the rules twice. A
+  // gotcha rides with the component it is about, its first: one that only
+  // mentions Heading (StyleScope's heading font) or Button (Arrow's trigger)
+  // waits for StyleScope or Arrow.
   const gotchaIds = [
     ...new Set([
       ...(task.gotchas ?? []),
-      ...Object.keys(gotchas).filter((id) => gotchas[id].components?.some((c) => nameSet.has(c))),
+      ...Object.keys(gotchas).filter((id) => nameSet.has(gotchas[id].components?.[0])),
     ]),
   ].filter((id) => gotchas[id] && !gotchas[id].inRules);
 
-  let example = "";
-  if (task.example) {
-    const examplePath = path.join(OUT_DIR, task.example);
-    if (fs.existsSync(examplePath)) example = fs.readFileSync(examplePath, "utf8").trim();
-  }
+  // A gold example is one file or several (the app shell's starter: the
+  // frame, its data and the layout that mounts it). Starter files are what
+  // the agent writes, so they ride whole; a tooling example as a skeleton.
+  const examples = [task.example ?? []]
+    .flat()
+    .map((file) => {
+      const starter = file.startsWith("starters/");
+      const full = path.join(starter ? OUT_DIR : TOOL_DIR, file);
+      if (!fs.existsSync(full)) return null;
+      const code = fs.readFileSync(full, "utf8").trim();
+      return { file, starter, code: starter ? code : exampleSkeleton(code, ts).trim() };
+    })
+    .filter(Boolean);
 
+  const hasQuality = task.quality && Object.keys(task.quality).length;
   const out = [
     `# ${task.title}`,
     "",
@@ -1707,13 +1928,20 @@ function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = 
     "",
     // Name only what the file holds: the base page bundle has no quality bar
     // or gold example, and promising them sent agents looking for both.
-    `This file is complete for this task: ${joinList([
-      "the rules (all of `rules.compact.md`)",
+    `This file is complete: ${joinList([
+      "the rules",
       "the props, mixins and types of every component below",
-      "every gotcha for these components",
-      ...(task.quality && Object.keys(task.quality).length ? ["the quality bar"] : []),
-      ...(example ? ["a gold example"] : []),
-    ])}. Write the page from it; reading the rules, catalog, gotchas, manifest or examples again only adds cost. Open \`components/<Name>.json\` only for a component not listed here, and then every one you need in a single step.`,
+      "their gotchas",
+      ...(hasQuality ? ["the quality bar"] : []),
+      ...(examples.length ? ["a gold example"] : []),
+      ...(index ? ["an index of every component"] : []),
+    ])}. It is the one bundle you read: a second one doubles what every later turn re-sends. For a component it lacks, read \`ai/components/<Name>.md\`, in the same step as this file${
+      screens.some((n) => !names.includes(n))
+        ? `; the other screens of such an app usually need ${joinList(
+            screens.filter((n) => !names.includes(n)).map((n) => `\`${n}\``),
+          )}`
+        : ""
+    }. Never open \`ai/tooling/\`. Put every file you write in your final reply.`,
     "",
     // A step that comes before any code (the brand-world direction card for a
     // landing page) goes first, not with the recipes at the end, where an
@@ -1724,11 +1952,11 @@ function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = 
     }),
     "## Rules",
     "",
-    rulesBody.trim().replace(/^## /gm, "### "),
+    scopedRules(rulesBody, names, slices),
     "",
     "## Components",
     "",
-    "Props marked `?` are optional; `= x` is the default; `- a, b?: T` is two props of type `T`. A component's mixins add the props listed under Mixins.",
+    `\`?\` optional, \`= x\` default, \`- a, b?: T\` two props of type \`T\`. Mixins add the props listed under Mixins; a component without a Mixins line takes all six layout mixins (${LAYOUT_MIXINS}).`,
     "",
     sections.join("\n\n"),
     "",
@@ -1753,20 +1981,14 @@ function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = 
     ...Object.keys(types)
       .filter((name) => !mixins[name])
       .sort()
-      // A type that is also a mixin is listed under Mixins already, prop by
-      // prop; writing its fields out again here doubled the longest entries.
-      .map((name) =>
-        mixins[name]
-          ? `type ${name} = the ${name} mixin above`
-          : typeLine(name, types[name], { mixins, types }),
-      ),
+      .map((name) => typeLine(name, types[name], { mixins, types })),
     "```",
     "",
     "## Gotchas",
     "",
     ...gotchaIds.map((id) => `- ${gotchas[id].rule}`),
   ];
-  if (task.quality && Object.keys(task.quality).length) {
+  if (hasQuality) {
     out.push("", "## Quality bar", "", ...Object.values(task.quality).map((q) => `- ${q}`));
   }
   const recipes = (task.recipes ?? [])
@@ -1778,17 +2000,140 @@ function bundleMarkdown(task, slices, gotchas, typesFor, rulesBody, functions = 
     .map((ref) => markdownSection(...ref.split("#")))
     .filter(Boolean);
   if (layouts.length) out.push("", "## Layout shell", "", ...layouts);
-  if (example) {
-    out.push("", `## Gold example (\`${task.example}\`)`, "", "```tsx", example, "```");
+  if (examples.length) {
+    out.push("", "## Gold example");
+    for (const { file, starter, code } of examples) {
+      // A starter file is named by its path, since it is the file to write
+      // (in an app, under `src/`); a tooling example by nothing an agent
+      // would go and open.
+      if (starter || examples.length > 1) {
+        out.push("", starter ? `\`ai/${file}\`` : `\`${path.basename(file)}\``);
+      }
+      out.push("", "```tsx", code, "```");
+    }
+  }
+  if (index) out.push("", index.replace(/^# .*\n/, "## Every component\n").trim());
+  return selfContained(`${out.join("\n")}\n`);
+}
+
+// One component as an agent reads it beside a bundle: the bundle's format,
+// the parents it extends (their props are this one's too), the types its
+// props name and its own gotchas. The mixins are named, not repeated: every
+// bundle lists them under Mixins.
+function sliceMarkdown(name, slices, seed, gotchas, typesFor, allMixins) {
+  const slice = slices[name];
+  const names = withParents([name], slices);
+  const purpose = seed[name]?.purpose;
+  const [head, ...body] = componentSection(name, slice, "#").split("\n");
+  const out = [
+    [head, ...(purpose ? [purpose] : []), ...body].join("\n"),
+    ...names.slice(1).flatMap((parent) => ["", componentSection(parent, slices[parent], "##")]),
+  ];
+  const types = typesFor(names.map((n) => [slices[n].props, slices[n].returns]));
+  const typeNames = Object.keys(types).filter((t) => !allMixins[t]);
+  if (typeNames.length) {
+    out.push(
+      "",
+      "## Types",
+      "",
+      "```ts",
+      ...typeNames.sort().map((t) => typeLine(t, types[t], { types, iconList: false })),
+      "```",
+    );
+  }
+  const own = Object.entries(gotchas).filter(
+    ([, g]) => !g.inRules && g.components?.[0] && names.includes(g.components[0]),
+  );
+  if (own.length) out.push("", "## Gotchas", "", ...own.map(([, g]) => `- ${g.rule}`));
+  if (slice.mixins?.length) {
+    out.push(
+      "",
+      "Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).",
+    );
   }
   return selfContained(`${out.join("\n")}\n`);
+}
+
+// The index an agent checks before writing a component of its own: every
+// component by need, in one line per group. It replaces catalog.json in the
+// agent's view (33 KB, 13.7k tokens, opened in 12 of 13 benchmark runs).
+const INDEX_GROUPS = [
+  ["layout", "Layout"],
+  ["typography", "Text"],
+  ["action", "Actions"],
+  ["form", "Forms and inputs"],
+  ["overlay", "Overlays and menus"],
+  ["navigation", "Navigation"],
+  ["feedback", "Loading, empty and alerts"],
+  ["content", "Lists and disclosure"],
+  ["media", "Images, media and brand marks"],
+  ["profile", "People"],
+  ["data", "Charts and data"],
+  ["dashboard", "Charts and data"],
+  ["chat", "Chat and assistants"],
+  ["ai", "Chat and assistants"],
+  ["map", "Maps"],
+  ["calendar", "Dates"],
+  ["settings", "Settings"],
+  ["theme", "Theme"],
+  ["provider", "Providers"],
+  ["docs", "Docs and MDX"],
+  ["mdx", "Docs and MDX"],
+  ["marketing", "Landing page sections"],
+  ["effect", "Effects and motion"],
+  ["decoration", "Decoration"],
+  ["canvas", "Canvas"],
+  ["3d", "3D scenes"],
+  ["collaboration", "Collaboration"],
+  ["social", "Collaboration"],
+];
+const INDEX_FOLD = {
+  control: "form",
+  surface: "layout",
+  basics: "typography",
+  accessibility: "utility",
+  seo: "provider",
+};
+
+function indexMarkdown(spec, seed) {
+  const label = new Map(INDEX_GROUPS);
+  const order = [...new Set(INDEX_GROUPS.map(([, l]) => l)), "Other"];
+  const groups = new Map(order.map((l) => [l, []]));
+  for (const [name, entry] of Object.entries(spec.components)) {
+    const meta = seed[name] ?? {};
+    if (meta.partOf) continue;
+    let tag = meta.tags?.[0] ?? "";
+    tag = INDEX_FOLD[tag] ?? tag;
+    groups.get(label.get(tag) ?? "Other").push([name, entry.importFrom]);
+  }
+  const short = (specifier) =>
+    specifier.replace("@once-ui-system/core", "").replace("@once-ui-system/", "") || specifier;
+  const lines = [];
+  for (const [group, items] of groups) {
+    if (!items.length) continue;
+    items.sort(([a], [b]) => a.localeCompare(b));
+    const froms = new Set(items.map(([, f]) => f ?? ""));
+    const shared = froms.size === 1 && [...froms][0] ? [...froms][0] : "";
+    const list = items
+      .map(([name, from]) => (from && !shared ? `${name} (${short(from)})` : name))
+      .join(", ");
+    lines.push(`- **${group}**${shared ? ` (from \`${short(shared)}\`)` : ""}: ${list}`);
+  }
+  return [
+    "# Every component",
+    "",
+    `Use what ships before writing your own. Each has a slice at \`ai/components/<Name>.md\`; read the ones you need in one step. Every bundle already has ${joinList(COMMON_COMPONENTS.filter((name) => spec.components[name]))}. Imports are from \`@once-ui-system/core\`, except: \`(/data)\` is \`@once-ui-system/core/data\` (likewise every \`/path\`), and \`(fx)\` and \`(blocks)\` are the packages \`@once-ui-system/fx\` and \`@once-ui-system/blocks\`.`,
+    "",
+    ...lines,
+    "",
+  ].join("\n");
 }
 
 // One `## ` section of a hand-written Markdown file, demoted to `### `, found
 // by a task's recipe id ("reveal-stagger" for "## 7. Reveal stagger (entry,
 // not ambient)") or layout anchor ("1-app-shell-with-a-sidebar").
 function markdownSection(file, id) {
-  const text = fs.readFileSync(path.join(OUT_DIR, file), "utf8");
+  const text = fs.readFileSync(path.join(TOOL_DIR, file), "utf8");
   const sections = text.split(/\n(?=## )/).slice(1);
   const words = id.toLowerCase().split("-");
   const slug = (heading) =>
@@ -1826,9 +2171,10 @@ function selfContained(text) {
     .replace(/the tokens in `tokens\.json`/g, "the SpacingToken values below")
     .replace(/the layouts\.md shell/g, "the layout shell below")
     .replace(/ \(rules\.md #[\d–-]+\)/g, "")
+    .replace(/ Phone header, plan canvas, selection: `ai\/(?:tooling\/)?layouts\.md`\./g, "")
     .replace(
       /the manifest's\n`imports` lists every entry point with its exports, and each slice, catalog\nentry and `functions\.json` entry says `importFrom` when it is not the root:/,
-      "each component below says where it\ncomes from when it is not the root:",
+      "each component says where it\ncomes from when it is not the root:",
     );
 }
 
@@ -1846,35 +2192,49 @@ function writeAgentsTaskTable(taskIndex) {
   // bundle, instead of in a turn after it that re-sends the whole bundle.
   const common = new Set([...COMMON_COMPONENTS, ...LAYOUT_PARENTS]);
   const rows = taskIndex.tasks.map(({ id, file }) => {
-    const task = JSON.parse(fs.readFileSync(path.join(OUT_DIR, file), "utf8"));
-    const adds = task.components.filter((name) => !common.has(name)).join(", ");
-    return `| \`ai/bundles/${id}.md\` | ${task.title}: ${task.description} | ${adds} |`;
+    const task = JSON.parse(fs.readFileSync(path.join(TOOL_DIR, file), "utf8"));
+    const adds = task.components.filter((name) => !common.has(name));
+    const screens = (task.screens ?? []).filter(
+      (name) => !common.has(name) && !adds.includes(name),
+    );
+    return `| \`ai/bundles/${id}.md\` | ${task.title} | ${adds.join(", ")} | ${screens.join(", ")} |`;
   });
   rows.push(
-    `| \`ai/bundles/${BASE_BUNDLE.id}.md\` | ${BASE_BUNDLE.title}: ${BASE_BUNDLE.description} | ${COMMON_COMPONENTS.join(", ")}; this bundle alone also has ${BASE_BUNDLE.components.join(", ")} |`,
+    `| \`ai/bundles/${BASE_BUNDLE.id}.md\` | ${BASE_BUNDLE.title}, and the index of every component | ${BASE_BUNDLE.components.join(", ")} | |`,
   );
-  const table = ["| Bundle | For | Adds |", "|---|---|---|", ...rows].join("\n");
+  const table = ["| Bundle | For | Adds | Other screens use |", "|---|---|---|---|", ...rows].join(
+    "\n",
+  );
   const next = `${text.slice(0, text.indexOf(start) + start.length)}\n${table}\n${text.slice(text.indexOf(end))}`;
   if (next !== text) fs.writeFileSync(agentsPath, next);
 }
 
+// The docs host serves the harness at docs.once-ui.com/ai/. It mirrors `ai/`
+// and also serves the tooling files at their pre-3.2.1 URLs (ai/spec.json,
+// ai/catalog.json, ai/tasks/…), which prompts, llms.txt and other repos link.
 function syncDocsPublic() {
   const docsAi = path.join(ROOT, "../../apps/docs/public/ai");
   if (!fs.existsSync(path.dirname(docsAi))) return;
+  fs.rmSync(docsAi, { recursive: true, force: true });
   copyDir(OUT_DIR, docsAi);
+  copyDir(TOOL_DIR, docsAi, { keep: true });
   console.log(`Synced AI artifacts -> ${path.relative(ROOT, docsAi)}`);
 }
 
-// A mirror: what the source no longer has is removed from the copy too.
-function copyDir(src, dest) {
+// A mirror: what the source no longer has is removed from the copy too,
+// unless `keep` merges the source into what is already there.
+function copyDir(src, dest, { keep = false } = {}) {
   if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
-  for (const name of fs.readdirSync(dest)) {
-    if (!fs.existsSync(path.join(src, name))) fs.rmSync(path.join(dest, name), { recursive: true });
+  if (!keep) {
+    for (const name of fs.readdirSync(dest)) {
+      if (!fs.existsSync(path.join(src, name)))
+        fs.rmSync(path.join(dest, name), { recursive: true });
+    }
   }
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
-    if (entry.isDirectory()) copyDir(srcPath, destPath);
+    if (entry.isDirectory()) copyDir(srcPath, destPath, { keep });
     else fs.copyFileSync(srcPath, destPath);
   }
 }

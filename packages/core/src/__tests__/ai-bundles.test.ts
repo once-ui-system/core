@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import spec from "../../ai/spec.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * In the 2.1.0-rc.0 benchmark an agent opened the 131 KB `spec.json` in 50
@@ -9,8 +9,11 @@ import spec from "../../ai/spec.json";
  * and it read the 40 KB catalog and a dozen slices one call at a time. These
  * keep the harness an agent reads self-contained and small.
  */
+// The JSON the tools read is under ai/tooling/; the Markdown an agent reads
+// (bundles, slices) is under ai/.
 const AI = path.join(__dirname, "..", "..", "ai");
-const read = (file: string) => JSON.parse(readFileSync(path.join(AI, file), "utf8"));
+const TOOLING = path.join(AI, "tooling");
+const read = (file: string) => JSON.parse(readFileSync(path.join(TOOLING, file), "utf8"));
 const types = spec.types as unknown as Record<string, unknown>;
 const typeNames = (value: unknown) =>
   [...JSON.stringify(value ?? null).matchAll(/[A-Za-z_][A-Za-z0-9_]*/g)]
@@ -18,7 +21,7 @@ const typeNames = (value: unknown) =>
     .filter((word) => Object.hasOwn(types, word));
 
 type Slice = { props?: unknown; returns?: unknown; types?: Record<string, unknown> };
-const slices = readdirSync(path.join(AI, "components")).map(
+const slices = readdirSync(path.join(TOOLING, "components")).map(
   (file) => [file, read(`components/${file}`) as Slice] as const,
 );
 const index = read("tasks/index.json") as { tasks: { id: string; file: string }[] };
@@ -33,10 +36,15 @@ describe("ai harness without spec.json", () => {
   it("never sends an agent to spec.json from a slice, a bundle or the compact rules", () => {
     for (const [file, slice] of slices)
       expect([file, JSON.stringify(slice)]).not.toContain("spec.json");
+    for (const file of readdirSync(path.join(AI, "components"))) {
+      expect([file, readFileSync(path.join(AI, "components", file), "utf8")]).not.toContain(
+        "spec.json",
+      );
+    }
     for (const file of readdirSync(path.join(AI, "bundles"))) {
       expect(readFileSync(path.join(AI, "bundles", file), "utf8")).not.toMatch(/see spec\.json/);
     }
-    const rules = readFileSync(path.join(AI, "rules.compact.md"), "utf8");
+    const rules = readFileSync(path.join(TOOLING, "rules.compact.md"), "utf8");
     expect(rules.match(/spec\.json/g)).toHaveLength(1);
     expect(rules).toMatch(/Never open `spec\.json`/);
   });
@@ -63,8 +71,10 @@ describe("ai harness without spec.json", () => {
   // PageTabs, TabBarMore, StatTiles and BreakdownList (3.2's app gaps) move
   // it to 33,189; the cap moves to 33,300. LandingPage (blocks' landing kit)
   // brings it to 33,303; the cap moves to 33,400.
+  // Agents no longer load the catalog (ai/index.md replaced it), but the
+  // docs site, the MCP server and the studio still do.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(AI, "catalog.json")).size).toBeLessThan(33_400);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(33_400);
   });
 });
 
@@ -101,7 +111,11 @@ describe("ai task bundles as one Markdown read", () => {
   it.each(index.tasks.map((t) => [t.id, t.file] as const))(
     "%s carries the rules, its components, the common ones, its gotchas and its example",
     (id, file) => {
-      const task = read(file) as { components: string[]; gotchas?: string[]; example?: string };
+      const task = read(file) as {
+        components: string[];
+        gotchas?: string[];
+        example?: string | string[];
+      };
       const md = readFileSync(path.join(AI, "bundles", `${id}.md`), "utf8");
       const gotchas = read("gotchas.json") as Record<string, { rule: string; inRules?: boolean }>;
       for (const name of [...task.components, "Button", "IconButton", "Input", "Dialog"]) {
@@ -114,11 +128,12 @@ describe("ai task bundles as one Markdown read", () => {
         else expect(md).toContain(gotchas[id].rule.slice(-60));
       }
       expect(md).toContain("## Layout");
-      if (task.example) expect(md).toContain(`## Gold example (\`${task.example}\`)`);
+      if (task.example) expect(md).toContain("## Gold example");
       expect(md).not.toMatch(/see spec\.json/);
-      // 50,000 until the 3.1 components moved into 3.0; 60,000 characters is
-      // about 15,000 tokens, still well inside one file read for an agent.
-      expect(md.length).toBeLessThan(60_000);
+      // 50,000 until the 3.1 components moved into 3.0, then 60,000. The
+      // harness diet scoped the rules and cut the examples to their skeleton;
+      // ai-harness-budget.test.ts holds each bundle to its own size.
+      expect(md.length).toBeLessThan(55_000);
     },
   );
 

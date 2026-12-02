@@ -39,16 +39,16 @@ function bundleTable() {
 const PROJECT_AGENTS_SECTION = `${MARKER_START}
 ## Once UI codegen harness
 
-Before generating Once UI code, pick the task bundle below closest to what you are building and read it, with any
-project files you need, in one step. A bundle is complete (rules, component props, types, gotchas and a gold example),
-so write from it; open \`ai/components/<Name>.json\` only for a component it does not list, all in one step. When
-nothing fits, start from \`node_modules/@once-ui-system/core/AGENTS.md\`. Never open \`ai/spec.json\`.
+Before generating Once UI code, read in one step, by path and listing no folders: the one task bundle below closest
+to what you are building, \`node_modules/@once-ui-system/core/ai/components/<Name>.md\` for each component it does not
+list, and the project files you will change. A bundle is complete (rules, component props, types, gotchas and a gold
+example), so write from it, and put every file you write in your final reply. Read one bundle, never two, and never
+open \`ai/tooling/\` (it is for tools). When nothing fits, start from \`node_modules/@once-ui-system/core/AGENTS.md\`.
 
 New signed-in app (sidebar, top bar, content panel)? Start from the working starter instead of writing the root
-layout and shell: copy \`ai/starters/app/src/.\` into \`src/\` with the command in "Starting an app" (it finds the
-package even when a workspace hoists it), then edit
-\`src/resources/app.ts\` (name, user, nav) and \`src/resources/once-ui.config.ts\` (theme), and add pages under
-\`src/app/(app)/\`. Details: "Starting an app" in \`node_modules/@once-ui-system/core/AGENTS.md\`.
+layout and shell: \`node_modules/@once-ui-system/core/ai/starters/app/README.md\` has the copy command (it finds the
+package even when a workspace hoists it); then edit \`src/resources/app.ts\` (name, user, nav) and
+\`src/resources/once-ui.config.ts\` (theme), and add pages under \`src/app/(app)/\`.
 
 ${bundleTable()}Validate: \`npx once-ui-validate-ai-code path/to/file.tsx\`
 

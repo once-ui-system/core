@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import spec from "../../ai/spec.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * Components whose dependency is an optional peer ship as a lazy shell

@@ -9,13 +9,15 @@
     "ignoreUnknown": false,
     "includes": [
       "**",
-      "!ai/catalog.json",
-      "!ai/manifest.json",
-      "!ai/spec.json",
+      "!ai/tooling/catalog.json",
+      "!ai/tooling/manifest.json",
+      "!ai/tooling/spec.json",
+      "!ai/tooling/components",
+      "!ai/tooling/bundles",
+      "!ai/tooling/tokens.json",
+      "!ai/tooling/functions.json",
       "!ai/components",
       "!ai/bundles",
-      "!ai/tokens.json",
-      "!ai/functions.json",
       "!src/data/emoji-data.json"
     ]
   },

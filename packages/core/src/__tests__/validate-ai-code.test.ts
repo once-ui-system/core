@@ -1310,7 +1310,7 @@ describe("ship, not screenshot", () => {
   it("finds nothing in the gold examples", () => {
     for (const file of ["chat", "map-app", "editor", "list-page", "dashboard"]) {
       const src = fs.readFileSync(
-        path.join(__dirname, "..", "..", "ai", "examples", `${file}.tsx`),
+        path.join(__dirname, "..", "..", "ai", "tooling", "examples", `${file}.tsx`),
         "utf8",
       );
       const found = rules(src).filter((r) => /^(components|states|data)\./.test(r));
@@ -1364,7 +1364,7 @@ describe("a11y.name wording", () => {
 
 describe("a11y.name in what the bundles ship", () => {
   it("finds no unnamed control in any example or block", () => {
-    const dir = path.join(__dirname, "..", "..", "ai", "examples");
+    const dir = path.join(__dirname, "..", "..", "ai", "tooling", "examples");
     const files = [
       ...fs.readdirSync(dir).filter((f) => f.endsWith(".tsx")),
       ...fs

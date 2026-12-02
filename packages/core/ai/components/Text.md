@@ -1,0 +1,13 @@
+# Text
+Body, label and display text with variant, weight and colour tokens
+Mixins: CommonProps, LeafProps, TextProps.
+Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
+- opacity?: Opacity
+
+## Types
+
+```ts
+// type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100
+```
+
+Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

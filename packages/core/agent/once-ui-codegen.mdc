@@ -9,8 +9,8 @@ alwaysApply: false
 Before generating or editing Once UI UI code in this project:
 
 1. Read `node_modules/@once-ui-system/core/AGENTS.md`: it lists the task bundles
-2. Read the closest bundle, `ai/bundles/{id}.md`, with any project files you need, in one step. It is complete (rules, component props, types, gotchas and a gold example), so write from it
-3. Open `ai/components/<Name>.json` only for a component the bundle does not list, all in one step. Never open `ai/spec.json`
+2. Read the closest bundle, `ai/bundles/{id}.md`, with `ai/components/<Name>.md` for each component it does not list and the project files you will change, in one step, by path (no folder listings). The bundle is complete (rules, component props, types, gotchas and a gold example), so write from it. Read one bundle, never two; never open `ai/tooling/`
+3. Put every file you write in your final reply
 4. Validate output: `npx once-ui-validate-ai-code path/to/file.tsx`
 
 ## Next.js apps
