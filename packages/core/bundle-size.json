@@ -123,5 +123,9 @@
   "./scene": 30123,
   "./mdx": 93699,
   "./richtext": 31440,
+  "./catalog": 12411,
+  "./catalog/react": 143553,
+  "./catalog/json-render": 144907,
+  "./catalog/a2ui": 149672,
   "./icons/solid": 14784
 }

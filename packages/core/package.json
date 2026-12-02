@@ -570,6 +570,22 @@
       "types": "./dist/modules/richtext/index.d.ts",
       "default": "./dist/modules/richtext/index.js"
     },
+    "./catalog": {
+      "types": "./dist/modules/catalog/index.d.ts",
+      "default": "./dist/modules/catalog/index.js"
+    },
+    "./catalog/react": {
+      "types": "./dist/modules/catalog/react.d.ts",
+      "default": "./dist/modules/catalog/react.js"
+    },
+    "./catalog/json-render": {
+      "types": "./dist/modules/catalog/json-render.d.ts",
+      "default": "./dist/modules/catalog/json-render.js"
+    },
+    "./catalog/a2ui": {
+      "types": "./dist/modules/catalog/a2ui.d.ts",
+      "default": "./dist/modules/catalog/a2ui.js"
+    },
     "./icons/solid": {
       "types": "./dist/icons/solid.d.ts",
       "default": "./dist/icons/solid.js"
@@ -577,7 +593,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm clean && pnpm sync-foundations && pnpm generate-emoji-data && pnpm generate-ai-spec && tsc --project tsconfig.build.json && node scripts/flatten-barrels.mjs && pnpm copy-files && pnpm build:css && pnpm build:css-modules",
+    "build": "pnpm clean && pnpm sync-foundations && pnpm generate-emoji-data && pnpm generate-ai-spec && pnpm generate-runtime-catalog && tsc --project tsconfig.build.json && node scripts/flatten-barrels.mjs && pnpm copy-files && pnpm build:css && pnpm build:css-modules",
     "sync-foundations": "node scripts/sync-foundations.cjs scss",
     "build:css": "node scripts/sync-foundations.cjs css",
     "build:css-modules": "node scripts/compile-css-modules.cjs",
@@ -600,7 +616,8 @@
     "generate-ai-spec": "node scripts/generate-ai-spec.cjs",
     "init-agent": "node scripts/init-agent.cjs",
     "validate-ai-code": "node scripts/validate-ai-code.cjs",
-    "generate-icons": "node scripts/generate-icons.mjs"
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "generate-runtime-catalog": "node scripts/generate-runtime-catalog.cjs"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
@@ -618,7 +635,12 @@
     "prismjs": "^1.30.0",
     "react": ">=19",
     "react-dom": ">=19",
-    "three": ">=0.160.0"
+    "three": ">=0.160.0",
+    "@a2ui/react": ">=0.17.0 <1",
+    "@a2ui/web_core": ">=0.17.0 <1",
+    "@json-render/core": ">=0.23.0 <1",
+    "@json-render/react": ">=0.23.0 <1",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "next": {
@@ -647,11 +669,30 @@
     },
     "three": {
       "optional": true
+    },
+    "@a2ui/react": {
+      "optional": true
+    },
+    "@a2ui/web_core": {
+      "optional": true
+    },
+    "@json-render/core": {
+      "optional": true
+    },
+    "@json-render/react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@a2ui/react": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
     "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "2.5.6",
+    "@json-render/core": "0.23.2",
+    "@json-render/react": "0.23.2",
     "@once-ui-system/foundations": "workspace:*",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
@@ -677,7 +718,8 @@
     "three": "0.186.1",
     "typescript": "6.0.3",
     "vite": "^7.3.7",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "@types/react": "19.2.17",

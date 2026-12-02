@@ -14,6 +14,7 @@
     "scene": 10,
     "calendar": 11,
     "richTextEditor": 12,
-    "mediaLibrary": 13
+    "mediaLibrary": 13,
+    "runtimeCatalog": 14
   }
 }

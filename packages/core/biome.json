@@ -18,7 +18,8 @@
       "!ai/tooling/functions.json",
       "!ai/components",
       "!ai/bundles",
-      "!src/data/emoji-data.json"
+      "!src/data/emoji-data.json",
+      "!src/modules/catalog/catalog.generated.ts"
     ]
   },
   "formatter": {

@@ -106,6 +106,10 @@ describe("the 3.0 exports map", () => {
       "./scene",
       "./mdx",
       "./richtext",
+      "./catalog",
+      "./catalog/react",
+      "./catalog/json-render",
+      "./catalog/a2ui",
       "./icons/solid",
       "./package.json",
     ]);

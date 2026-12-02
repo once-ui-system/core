@@ -14,6 +14,7 @@ item (see `ROADMAP.md`, Week 4).
 ## [Unreleased]
 
 ### Added
+- Runtime catalog: Once UI as a component catalog for interfaces an agent sends at runtime. `@once-ui-system/core/catalog` holds 50 components with a JSON Schema for each one's props (generated from the spec by `scripts/generate-runtime-catalog.cjs`, data props only, enums from the spec), `sanitizeProps` and `catalogPrompt()`, and runs on the server. `./catalog/json-render` is a json-render catalog and registry (`onceCatalog`, `onceRegistry`, `validateOnceSpec`; `press` events are json-render actions, form fields bind with `$bindState`); `./catalog/a2ui` is an A2UI 1.0 catalog for `@a2ui/react` (`onceA2uiCatalog`, `onceA2uiCatalogDocument()`, and `onceBasicCatalog`, A2UI's basic catalog drawn with Once UI); `./catalog/react` renders a plain nested tree. Every prop an agent sends is checked first: no functions, `style`, `className`, unknown props or unsafe URLs reach a component, and unknown components render nothing. The protocols are optional peer dependencies (`@json-render/core`, `@json-render/react`, `zod` 4; `@a2ui/react`, `@a2ui/web_core`); the main entry is unchanged. Charts, the map and the mascot load the first time a surface places one.
 - `MediaLibrary` `openOnClick`: with `selectionMode="multiple"`, a click opens the tile (`onOpen`) and its checkbox selects; once something is selected, a click adds to the selection.
 
 ### Changed
