@@ -19,9 +19,9 @@ This file is complete: the rules, the props, mixins and types of every component
 | `width={32}` (token: `32` = `"32"` = 2rem), `maxWidth="40rem"` | `maxWidth={40}` for 40rem (2.x; `40` is now 2.5rem) |
 | `border` | `border="neutral-alpha-weak"` |
 | `<Logo wordmark={{ light, dark }} />` | a `<Logo showIn="dark">` and a `<Logo showIn="light">` |
-| `<Column paddingX="8"><Text>…</Text></Column>` | `<Text paddingX="8">`: Text and Heading take no padding |
-| `<Grid columns="2">` of `<Column vertical="center">` cells | `<Grid vertical="center">`: Grid has no `vertical`, `horizontal` or `center` |
-| `<Skeleton shape="line" size="s" />`, `height="48"` | `<Skeleton height="s">`, `height="3"` (not a token) |
+| `<Column paddingX="8"><Text>…</Text></Column>` | `paddingX` on a `Text`: Text and Heading take no padding |
+| `<Grid columns="2">` of `<Column vertical="center">` cells | `vertical="center"` on a `Grid`: Grid has no `vertical`, `horizontal` or `center` |
+| `<Skeleton shape="line" size="s" />`, `height="48"` | `height="s"` or `height="3"` on a `Skeleton` (not a token) |
 
 - Units: a number on any size, spacing or offset prop is the **token scale** (`16` = `"16"` = 1rem, scaled by `data-scaling`); any CSS length string passes through (`"320px"` never scales, `"50%"`, `"100dvh"`). `Mask`/`Background` percentages are strings (`x="50%"`)
 - App-wide control size: `density: "compact" | "normal" | "spacious"` in the config `style`, not `size="s"` on every Button; `size` only where one control differs
