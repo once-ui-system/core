@@ -19,6 +19,9 @@ This file is complete: the rules, the props, mixins and types of every component
 | `width={32}` (token: `32` = `"32"` = 2rem), `maxWidth="40rem"` | `maxWidth={40}` for 40rem (2.x; `40` is now 2.5rem) |
 | `border` | `border="neutral-alpha-weak"` |
 | `<Logo wordmark={{ light, dark }} />` | a `<Logo showIn="dark">` and a `<Logo showIn="light">` |
+| `<Column paddingX="8"><Text>…</Text></Column>` | `<Text paddingX="8">`: Text and Heading take no padding |
+| `<Grid columns="2">` of `<Column vertical="center">` cells | `<Grid vertical="center">`: Grid has no `vertical`, `horizontal` or `center` |
+| `<Skeleton shape="line" size="s" />`, `height="48"` | `<Skeleton height="s">`, `height="3"` (not a token) |
 
 - Units: a number on any size, spacing or offset prop is the **token scale** (`16` = `"16"` = 1rem, scaled by `data-scaling`); any CSS length string passes through (`"320px"` never scales, `"50%"`, `"100dvh"`). `Mask`/`Background` percentages are strings (`x="50%"`)
 - App-wide control size: `density: "compact" | "normal" | "spacious"` in the config `style`, not `size="s"` on every Button; `size` only where one control differs
@@ -83,7 +86,8 @@ comes from when it is not the root:
 Naming one of these from the root does not resolve — except `defineConfig`
 (on both) and `LayoutProvider`, which resolves and then silently renders plain
 `<a>` and `<img>` in a Next.js app. `IconName` is a real union, so an unregistered icon
-name is a type error — take names (the IconName type below). Brand marks
+name is a type error — take names (the IconName type below). A theme toggle's
+icons are `light` and `dark` (no `sun`, `moon`); a clock is `time`. Brand marks
 are not in the set: an app registers them by augmenting `IconLibraryOverrides`.
 
 
@@ -92,7 +96,7 @@ are not in the set: an app registers them by augmenting `IconLibraryOverrides`.
 Every type a prop names is defined in the slice's (or bundle's) `types`.
 
 - Responsive `xl`/`l`/`m`/`s`/`xs` props exist only on `Flex`, `Row`, `Column` and `Grid`; `Text` and `Heading` take only `s={{ hide: true }}`. Leaves (`Button`, fields and controls, `Text`, `Heading`, `Icon`, `Avatar`, `Kbd`…) take only margins, `flex`, `fillWidth`, `position` and offsets, `className` and `style`: padding, background, border, radius, sizes and breakpoints go on a wrapper Row or Column.
-- `vertical`/`horizontal`: `start | center | end | between | around | even | stretch` — no `baseline` (write `style={{ alignItems: "baseline" }}`).
+- `vertical`/`horizontal` (Flex, Row, Column; not Grid): `start | center | end | between | around | even | stretch`, and `vertical="baseline"` for text on one baseline.
 - Spacing (`gap`, `padding`, …) takes the SpacingToken values below: `"4"`, `"8"`, `"12"`, `"16"`, `"20"`, `"24"`, `"32"`, `"40"`… — no `"6"` or `"10"`.
 - `as` on `Flex`/`Row`/`Column`/`Grid` types the element: `<Column as="form" onSubmit={…}>`, `<Row as="button" type="submit">`; `as="ul"`/`"ol"` drops bullets, `as="button"` the button chrome. Other components take no `as`.
 - `Row`, `Column` and `Grid` have no `span`: a child spanning grid columns uses `style={{ gridColumn: "span 2" }}`.

@@ -1,7 +1,7 @@
 # Heading
 Semantic h1–h6 with display and heading variants
 Mixins: CommonProps, LeafProps, TextProps.
-Avoid: Layout props: it takes padding, margin, flex and s={{ hide }} but no other breakpoint props, border, radius or background; wrap it in a Row for those. A key cap is Kbd
+Avoid: Layout props: it takes margin, flex and s={{ hide }} but no padding, other breakpoint props, border, radius or background; wrap it in a Column for those. A key cap is Kbd
 - wrap?: CSSProperties["textWrap"] = balance
 - opacity?: Opacity
 
