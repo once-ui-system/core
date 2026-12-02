@@ -20,6 +20,9 @@ item (see `ROADMAP.md`, Week 4).
 - `FileTree`: a folder's disclosure chevron sits at the end of its row, so folder and file icons at one depth line up and no row is indented to make room for it.
 - `MediaLibrary`: tiles that show a picture (image, video, poster) no longer print the file name under it; the name stays the tile's accessible name. The search field is as tall as the Upload button (`size="xs"`), and the Folders header shares their centre line.
 
+### Fixed
+- Agent bridge (`@once-ui-system/core/agent`): `query` matched whole words only, so `"Urug"` found nothing in a country list. It now matches part of a word, ignoring case and accents, and lists the best matches first: an exact name (or a choice's whole value), then a name with a word that starts with the text, then a name that holds it anywhere. Paging (50 at a time) and the redaction of `data-agent-secret` lists are unchanged. The `query` tool's description in `agentTools` says so.
+
 ## [3.2.0] - 2026-11-30
 
 Minor, released two days early. Everything is additive except the few default looks listed
