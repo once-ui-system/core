@@ -13,6 +13,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-03
+
+Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Only core
+changes. Apps that use the catalog's map call `registerCatalogMap()` from the new
+`@once-ui-system/core/catalog/map` entry (see Fixed).
+
 ### Fixed
 
 - Runtime catalog: importing `@once-ui-system/core/catalog/react`, `/json-render` or `/a2ui` made `maplibre-gl` required. The map views were lazy-loaded, but a bundler resolves lazy imports at build time, so `next build` failed with "Can't resolve 'maplibre-gl'" in apps that never place a map. The map views now live in `@once-ui-system/core/catalog/map`: an app that wants maps in agent surfaces installs maplibre-gl and calls `registerCatalogMap()` from it once, on the client. Without it, a `Map` an agent sends shows a notice saying so. A test keeps every other catalog entry from reaching maplibre-gl.
