@@ -6,7 +6,7 @@ import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
 import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
-import type { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
+import type { ColorScheme, ColorWeight, TShirtSizes, Tone } from "../types.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -51,6 +51,20 @@ interface IconProps extends LeafPropsOf<"div"> {
    * solid version, the line icon is drawn.
    */
   variant?: "line" | "solid";
+  /**
+   * Draws the icon in a box, for a feature list, a stat, an empty state or a
+   * panel's section heading: the box you would otherwise build from a `Row`
+   * with padding, radius and a background. `solid` fills it in the tone,
+   * `transparent` is a tinted box with a hairline, `gradient` runs the tone's
+   * solid from light to deep. The box grows with `size` and its corners follow
+   * the theme's radius. Colour it with `tone`; `onBackground` and `onSolid`
+   * still recolour the glyph.
+   */
+  box?: boolean | "tint" | "outline" | "solid" | "gradient";
+  /** The box's shape: `square` follows the theme's radius, `circle` is round. */
+  shape?: "square" | "circle";
+  /** The palette of the `box` (default `neutral`). Ignored without `box`. */
+  tone?: Tone;
 }
 
 const Icon = ({
@@ -66,11 +80,15 @@ const Icon = ({
   active,
   replay,
   variant = "line",
+  box: boxProp,
+  shape = "square",
+  tone = "neutral",
   className,
   style,
   ...rest
 }: IconProps) => {
   const { icons, solidIcons } = useIcons();
+  const box = boxProp === true ? "tint" : boxProp || undefined;
   const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
 
   // `replay`: each change plays the motion as an appearance ("in") once, on a
@@ -130,7 +148,16 @@ const Icon = ({
       fit
       as="span"
       ref={ref}
-      className={classNames(colorClass, styles.icon, styles[size], className)}
+      className={classNames(
+        box && !onBackground && !onSolid ? undefined : colorClass,
+        styles.icon,
+        styles[size],
+        box && styles.box,
+        className,
+      )}
+      data-box={box}
+      data-tone={box ? tone : undefined}
+      data-shape={box ? shape : undefined}
       aria-hidden={label ? undefined : "true"}
       aria-label={label}
       role={label ? "img" : undefined}
