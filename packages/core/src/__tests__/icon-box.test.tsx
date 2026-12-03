@@ -5,9 +5,11 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Icon } from "../components/Icon";
+import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
 
-const span = (node: React.ReactElement) => render(node).container.firstElementChild as HTMLElement;
+const span = (node: React.ReactElement) =>
+  render(<LayoutProvider>{node}</LayoutProvider>).container.firstElementChild as HTMLElement;
 
 describe("Icon box", () => {
   it("draws no box by default", () => {
@@ -32,6 +34,29 @@ describe("Icon box", () => {
   it("lets onBackground still recolour the glyph", () => {
     const el = span(<Icon name="sparkle" box="transparent" onBackground="accent-strong" />);
     expect(el.className).toContain("accent-on-background-strong");
+  });
+
+  it("takes box true as a tint", () => {
+    expect(span(<Icon name="sparkle" box />).dataset.box).toBe("tint");
+  });
+
+  it("draws a circle with shape", () => {
+    expect(span(<Icon name="sparkle" box shape="circle" />).dataset.shape).toBe("circle");
+    expect(span(<Icon name="sparkle" />).dataset.shape).toBeUndefined();
+  });
+
+  it("overrides the fill and hairline, alpha syntax included", () => {
+    const el = span(
+      <Icon name="sparkle" box="tint" background="brand/12" border="accent-alpha-medium" />,
+    );
+    expect(el.style.getPropertyValue("--icon-box-background")).toContain("var(--brand-alpha)");
+    expect(el.style.getPropertyValue("--icon-box-background")).toContain("12%");
+    expect(el.style.getPropertyValue("--icon-box-border")).toBe("var(--accent-alpha-medium)");
+  });
+
+  it("ignores background without a box", () => {
+    const el = span(<Icon name="sparkle" background="brand/12" />);
+    expect(el.style.getPropertyValue("--icon-box-background")).toBe("");
   });
 
   it("stays decorative", async () => {

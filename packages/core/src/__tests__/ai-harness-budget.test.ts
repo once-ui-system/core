@@ -26,7 +26,9 @@ const BUNDLES: Record<string, number> = {
   chat: 46_200,
   dashboard: 52_600,
   "docs-page": 32_400,
-  editor: 40_400,
+  // +600 (Dec 2026): Icon box, the props and its gotcha, which replace the
+  // Row-around-an-Icon boxes agents hand-built in the editor's media list.
+  editor: 41_000,
   "list-page": 44_600,
   "map-app": 43_200,
   "marketing-hero": 45_300,

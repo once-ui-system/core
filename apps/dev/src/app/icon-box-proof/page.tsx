@@ -60,7 +60,15 @@ function Board({ theme }: { theme: "dark" | "light" }) {
           <Label>C · In use: the editor's media list</Label>
           <Row gap="24" s={{ direction: "column" }}>
             {(["tint", "outline"] as const).map((box) => (
-              <Column key={box} width="20rem" gap="4" padding="8" radius="l" border background="surface">
+              <Column
+                key={box}
+                width="20rem"
+                gap="4"
+                padding="8"
+                radius="l"
+                border
+                background="surface"
+              >
                 {media.map((m) => (
                   <Row key={m.name} gap="12" padding="8" vertical="center">
                     <Icon name={m.icon} box={box} tone={m.tone} size="s" />

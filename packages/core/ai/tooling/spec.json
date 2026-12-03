@@ -5087,7 +5087,12 @@
     "animate": "boolean | IconMotionTrigger",
     "active": "boolean",
     "replay": "string | number",
-    "variant": "\"line\" | \"solid\" = line"
+    "variant": "\"line\" | \"solid\" = line",
+    "box": "boolean | \"tint\" | \"outline\" | \"solid\" | \"gradient\"",
+    "shape": "\"square\" | \"circle\" = square",
+    "tone": "Tone = neutral",
+    "background": "Colors | ColorAlpha",
+    "border": "Colors | ColorAlpha"
    }
   },
   "IconButton": {

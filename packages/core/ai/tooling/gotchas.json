@@ -59,6 +59,10 @@
     "inRules": true,
     "components": ["Icon", "Button", "IconButton"]
   },
+  "Icon.box": {
+    "rule": "An icon in a tinted, outlined or filled square or circle is <Icon box tone=\"brand\" /> (box=\"outline\"|\"solid\"|\"gradient\", shape=\"circle\"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.",
+    "components": ["Icon"]
+  },
   "Icon.cast": {
     "rule": "Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.",
     "components": ["Icon", "IconButton", "Button"]

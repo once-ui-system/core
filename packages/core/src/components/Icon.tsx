@@ -6,7 +6,8 @@ import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
 import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
-import type { ColorScheme, ColorWeight, TShirtSizes, Tone } from "../types.js";
+import type { ColorAlpha, ColorScheme, Colors, ColorWeight, Tone, TShirtSizes } from "../types.js";
+import { roleColor } from "../utils/colorAlpha.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -65,6 +66,14 @@ interface IconProps extends LeafPropsOf<"div"> {
   shape?: "square" | "circle";
   /** The palette of the `box` (default `neutral`). Ignored without `box`. */
   tone?: Tone;
+  /**
+   * The box's fill, over what `box` and `tone` give it: a role colour or a
+   * colour at an opacity (`"brand/12"`, `"accent-alpha-weak"`). Ignored
+   * without `box`.
+   */
+  background?: Colors | ColorAlpha;
+  /** The box's hairline colour, as `background`. */
+  border?: Colors | ColorAlpha;
 }
 
 const Icon = ({
@@ -83,6 +92,8 @@ const Icon = ({
   box: boxProp,
   shape = "square",
   tone = "neutral",
+  background,
+  border,
   className,
   style,
   ...rest
@@ -164,7 +175,17 @@ const Icon = ({
       data-icon={trigger ? name : undefined}
       data-animate={trigger}
       data-active={trigger && active ? "" : undefined}
-      style={style}
+      style={
+        box && (background || border)
+          ? ({
+              ...(background && {
+                "--icon-box-background": roleColor("background", background),
+              }),
+              ...(border && { "--icon-box-border": roleColor("border", border) }),
+              ...style,
+            } as React.CSSProperties)
+          : style
+      }
       {...rest}
     >
       <IconComponent key={replays} />

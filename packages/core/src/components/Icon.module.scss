@@ -321,35 +321,39 @@ $controls: "a, button, [role='button'], [role='link'], [role='menuitem'], [role=
 
     &[data-shape="circle"] { --icon-box-radius: var(--radius-full); }
 
+    // The tone names its colours once; each style picks from them.
     @each $tone in neutral, brand, accent, info, danger, warning, success {
         &[data-tone="#{$tone}"] {
-            &[data-box="tint"] {
-                --icon-box-background: var(--#{$tone}-alpha-weak);
-                --icon-box-color: var(--#{$tone}-on-background-medium);
-            }
-
-            &[data-box="outline"] {
-                --icon-box-background: var(--surface-background);
-                --icon-box-border: var(--#{$tone}-alpha-medium);
-                --icon-box-color: var(--#{$tone}-on-background-medium);
-            }
-
-            &[data-box="solid"] {
-                --icon-box-background: var(--#{$tone}-solid-strong);
-                --icon-box-border: var(--#{$tone}-border-strong);
-                --icon-box-color: var(--#{$tone}-on-solid-strong);
-            }
-
-            &[data-box="gradient"] {
-                --icon-box-background: linear-gradient(
-                    160deg,
-                    var(--#{$tone}-solid-medium) 0%,
-                    var(--#{$tone}-solid-strong) 100%
-                );
-                --icon-box-border: var(--#{$tone}-border-strong);
-                --icon-box-color: var(--#{$tone}-on-solid-strong);
-                box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.24);
-            }
+            --ib-tint: var(--#{$tone}-alpha-weak);
+            --ib-line: var(--#{$tone}-alpha-medium);
+            --ib-on: var(--#{$tone}-on-background-medium);
+            --ib-solid: var(--#{$tone}-solid-strong);
+            --ib-solid-light: var(--#{$tone}-solid-medium);
+            --ib-solid-line: var(--#{$tone}-border-strong);
+            --ib-on-solid: var(--#{$tone}-on-solid-strong);
         }
+    }
+
+    &[data-box="tint"] {
+        --icon-box-background: var(--ib-tint);
+        --icon-box-color: var(--ib-on);
+    }
+
+    &[data-box="outline"] {
+        --icon-box-background: var(--surface-background);
+        --icon-box-border: var(--ib-line);
+        --icon-box-color: var(--ib-on);
+    }
+
+    &[data-box="solid"],
+    &[data-box="gradient"] {
+        --icon-box-background: var(--ib-solid);
+        --icon-box-border: var(--ib-solid-line);
+        --icon-box-color: var(--ib-on-solid);
+    }
+
+    &[data-box="gradient"] {
+        --icon-box-background: linear-gradient(160deg, var(--ib-solid-light), var(--ib-solid));
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.24);
     }
 }
