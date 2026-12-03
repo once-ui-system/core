@@ -20,8 +20,11 @@ import {
   onceRegistry,
   validateOnceSpec,
 } from "../modules/catalog/json-render.js";
+import { registerCatalogMap } from "../modules/catalog/map.js";
 import type { CatalogNode } from "../modules/catalog/react.js";
 import { AppProviders } from "../test/appProviders.js";
+
+registerCatalogMap();
 
 const names = Object.keys(RUNTIME_CATALOG.components);
 

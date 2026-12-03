@@ -30,6 +30,21 @@ npm install @json-render/core @json-render/react zod
 npm install @a2ui/react @a2ui/web_core
 ```
 
+`Map` and `MapMarkers` need `maplibre-gl`, so they live in an entry of their own. To let agents place maps, install it and register the map views once, in a client module the surface renders under:
+
+```bash
+npm install maplibre-gl
+```
+
+```tsx
+"use client";
+import { registerCatalogMap } from "@once-ui-system/core/catalog/map";
+
+registerCatalogMap();
+```
+
+Without it the app builds without maplibre-gl, and a `Map` an agent sends shows a short notice instead.
+
 `@once-ui-system/core/catalog` itself needs neither: it holds the schema, the checks and the prompt, and runs on the server.
 
 ## json-render
