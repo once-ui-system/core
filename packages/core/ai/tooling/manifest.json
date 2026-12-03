@@ -423,6 +423,8 @@
     "EffectType",
     "FlipFxProps",
     "GradientFxProps",
+    "ParticleFocus",
+    "ParticleShape",
     "ShineFxProps",
     "TypeFxProps"
    ]

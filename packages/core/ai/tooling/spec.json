@@ -2524,6 +2524,17 @@
    "last": "!string",
    "perPage": "!string"
   },
+  "ParticleFocus": {
+   "x": "number",
+   "y": "number",
+   "radius": "number"
+  },
+  "ParticleShape": [
+   "star",
+   "ring",
+   "diamond",
+   "readonly ShapePoint[]"
+  ],
   "PeerCursorData": {
    "id": "!string",
    "name": "!string",
@@ -3079,6 +3090,9 @@
    "m",
    "xs"
   ],
+  "ShapePoint": {
+   "[key: number]": "number"
+  },
   "SidebarCollapsible": [
    "false",
    "rail",
@@ -8379,6 +8393,15 @@
     "intensity": "number = 20",
     "opacity": "DisplayProps[\"opacity\"] = 100",
     "reducedMotion": "boolean | \"auto\" = auto",
+    "shape": "ParticleShape",
+    "gather": "number = 0.6",
+    "focus": "ParticleFocus",
+    "sparks": "number = 0",
+    "sparkColor": "ColorValue = accent-on-background-weak",
+    "twinkle": "boolean = true",
+    "glow": "boolean = false",
+    "orbits": "boolean = false",
+    "entrance": "boolean = false",
     "className": "string",
     "style": "React.CSSProperties",
     "children": "React.ReactNode"

@@ -216,7 +216,7 @@
   "HoloFx": {"purpose":"Holographic sheen and texture over an image or card, following the pointer","importFrom":"@once-ui-system/fx"},
   "LetterFx": {"purpose":"Scrambles text through random characters before settling on it","importFrom":"@once-ui-system/fx"},
   "MatrixFx": {"purpose":"Canvas dot-matrix field with reveal, flicker and an optional bulge wave","importFrom":"@once-ui-system/fx"},
-  "ParticleFx": {"purpose":"Drifting particles that can react to the pointer, as an ambient layer","importFrom":"@once-ui-system/fx"},
+  "ParticleFx": {"purpose":"Ambient particles that gather into a shape and react to the pointer","importFrom":"@once-ui-system/fx"},
   "RevealFx": {"purpose":"Slide-and-fade entrance for a block; delay and speed in ms — one coherent set per page","importFrom":"@once-ui-system/fx"},
   "ShineFx": {"purpose":"Shine sweeping across text; speed in ms","importFrom":"@once-ui-system/fx"},
   "TiltFx": {"purpose":"3D tilt following the pointer, for cards and previews","importFrom":"@once-ui-system/fx"},
