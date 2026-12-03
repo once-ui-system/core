@@ -51,6 +51,7 @@
     "statCard": "Column surface recipe — not Card",
     "kpiNumber": "CountFx or display-strong-s with viewport latch",
     "shell": "Inside an app: the layout shell below — core's Sidebar (never a hand-built one), the content panel scrolls with overflowY=\"auto\" inside a height=\"100dvh\" row, and below s the Sidebar is a drawer opened by a SidebarTrigger",
+    "frame": "Inset panes: the shell takes padding=\"8\" gap=\"8\" on the page background; header, toolbar and side panels sit on the page with no dividers; the working area (main) is one pane, background=\"surface\" radius=\"l\" overflow=\"hidden\", no border. Never split regions with borderBottom or borderLeft",
     "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone=\"danger\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data"
   }
 }

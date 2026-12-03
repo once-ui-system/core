@@ -9,6 +9,10 @@
 //   overlap   in-flow text drawn over an in-flow image or media box that is
 //             not its own background (an image that overflowed its box)
 //   empty     a large visible surface (a card, a panel) with nothing in it
+//   frame     (style, desktop, full-screen apps only) a region split off by a
+//             one-sided border running most of the viewport, or a working
+//             area flush to the viewport's edge or with square corners,
+//             where the inset-pane rule asks for rounded panes with a gap
 //
 // Intended overlays are not defects: absolutely positioned badges and
 // captions, text inside the media box it sits on, map markers, collapsed
@@ -17,6 +21,8 @@
 // Recorded on every render (gates.json `render.layout`). It gates only with
 // `--layout-gate` or BENCH_LAYOUT_GATE=1 (off by default, so earlier results
 // stay comparable); a failure then goes to the repair loop like any gate.
+// `frame` findings are a style rule, not a defect: always recorded, and they
+// gate only with `--frame-gate` or BENCH_FRAME_GATE=1.
 
 export const LAYOUT_VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },
@@ -33,10 +39,17 @@ export const LAYOUT_THRESHOLDS = {
   overlapElements: 2,
   emptyAreaFraction: 0.06, // of the viewport's area
   emptyMinSide: 120,
+  frameMinViewport: 1024, // the frame check runs at desktop widths only
+  frameRuleFraction: 0.6, // a one-sided border at least this share of the viewport
+  framePaneFraction: 0.3, // the working area covers at least this share of it
+  frameInsetPx: 4, // a pane this close to the viewport's edge is flush
 };
 
 export const layoutGateOn = () =>
   process.argv.includes("--layout-gate") || process.env.BENCH_LAYOUT_GATE === "1";
+
+export const frameGateOn = () =>
+  process.argv.includes("--frame-gate") || process.env.BENCH_FRAME_GATE === "1";
 
 /** Runs in the page. Returns the findings; `defects` are the ones that gate. */
 function inPage(T) {
@@ -292,6 +305,42 @@ function inPage(T) {
     return true;
   });
 
+  // 5. Inset panes (style): a full-screen app at desktop width should frame
+  // its working area as a rounded pane inset from the edges, not split the
+  // screen with one-sided borders.
+  const frame = [];
+  const fullScreen = document.documentElement.scrollHeight <= vh + 4 && vw >= T.frameMinViewport;
+  if (fullScreen) {
+    const px = (v) => parseFloat(v) || 0;
+    const drawn = (s, side) => px(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== "none" && !/rgba\(\d+, \d+, \d+, 0\)/.test(s[`border${side}Color`]);
+    const opaque = (s) => s.backgroundColor && s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent";
+    const rules = [];
+    let pane = null;
+    for (const el of all) {
+      if (SKIP.has(el.tagName) || el === document.body || hidden(el) || inMap(el)) continue;
+      const r0 = el.getBoundingClientRect();
+      if (r0.width < 2 || r0.height < 2) continue;
+      const s = style(el);
+      const sides = ["Top", "Right", "Bottom", "Left"].filter((side) => drawn(s, side));
+      if (sides.length && sides.length < 4) {
+        const vertical = sides.some((side) => side === "Left" || side === "Right");
+        const span = vertical ? r0.height / vh : r0.width / vw;
+        if (span >= T.frameRuleFraction) rules.push({ el, side: sides[0].toLowerCase() });
+      }
+      const a = r0.width * r0.height;
+      if (opaque(s) && a >= T.framePaneFraction * vw * vh && !(r0.width >= vw - 2 && r0.height >= vh - 2)) {
+        if (!pane || a > pane.a) pane = { el, r: r0, s, a };
+      }
+    }
+    const outer = rules.filter((x) => !rules.some((y) => y !== x && y.el.contains(x.el)));
+    if (outer.length) frame.push(`frame: ${outer.length} regions split by a one-sided border across the screen (${outer.slice(0, 3).map((x) => `${x.side} on ${describe(x.el)}`).join("; ")}); use a gap and rounded panes`);
+    if (pane) {
+      const flush = pane.r.left < T.frameInsetPx || pane.r.right > vw - T.frameInsetPx || pane.r.bottom > vh - T.frameInsetPx;
+      const square = px(pane.s.borderTopLeftRadius) < 4 && px(pane.s.borderTopRightRadius) < 4;
+      if (flush || square) frame.push(`frame: the working area ${describe(pane.el)} ${Math.round(pane.r.width)}x${Math.round(pane.r.height)} is ${[flush && "flush to the viewport's edge", square && "square-cornered"].filter(Boolean).join(" and ")}; inset it as a rounded pane`);
+    }
+  }
+
   const defects = [];
   if (overflowPx > T.overflowPx) {
     defects.push(`overflow: the page is ${overflowPx}px wider than the ${vw}px viewport (${overflowers.slice(0, 3).map((o) => describe(o.el)).join("; ")})`);
@@ -324,6 +373,8 @@ function inPage(T) {
     squeezed_panes: squeezedPanes.length,
     overlaps: overlaps.length,
     empty: emptyTop.length,
+    full_screen: fullScreen,
+    frame,
     defects,
   };
 }

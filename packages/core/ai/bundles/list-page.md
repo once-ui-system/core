@@ -604,6 +604,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Offer the way back (clear the filter), not only 'No results'
 - Icon actions with tooltips; destructive ones take tone="danger"
 - Records with a location: a Map beside the list (MapMarkers with cluster, activeId = the hovered row, bounds = the results' positions); it stacks under the list at s
+- Inset panes: the shell takes padding="8" gap="8" on the page background; header, toolbar and side panels sit on the page with no dividers; the working area (the table, or the list and its map) is one pane, background="surface" radius="l" overflow="hidden", no border. Never split regions with borderBottom or borderLeft
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
