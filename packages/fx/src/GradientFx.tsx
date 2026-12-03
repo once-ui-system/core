@@ -42,6 +42,19 @@ const DEFAULT_COLORS = [
 
 const MAX_STOPS = 6;
 
+/** How long a new palette takes to blend in, in ms. */
+const BLEND_MS = 1200;
+
+/** The palette the shader draws: the current ramp, and the one it is blending from. */
+interface PaletteState {
+  colors: string[];
+  palette: Float32Array;
+  from: string[];
+  fromPalette: Float32Array;
+  /** When the blend began, on the `performance.now()` clock. */
+  start: number;
+}
+
 const clamp01 = (value: number, fallback: number) =>
   Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : fallback;
 
@@ -62,6 +75,9 @@ uniform float u_grain;
 uniform float u_frame;
 uniform vec3 u_colors[${MAX_STOPS}];
 uniform float u_count;
+uniform vec3 u_from[${MAX_STOPS}];
+uniform float u_fromCount;
+uniform float u_mix;
 
 vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
 
@@ -94,12 +110,12 @@ float hash12(vec2 p) {
   return fract((p3.x + p3.y) * p3.z);
 }
 
-vec3 ramp(float t) {
-  float x = clamp(t, 0.0, 1.0) * (u_count - 1.0);
-  vec3 color = u_colors[0];
+vec3 ramp(vec3 stops[${MAX_STOPS}], float count, float t) {
+  float x = clamp(t, 0.0, 1.0) * (count - 1.0);
+  vec3 color = stops[0];
   for (int i = 1; i < ${MAX_STOPS}; i++) {
-    if (float(i) < u_count) {
-      color = mix(color, u_colors[i], smoothstep(0.0, 1.0, clamp(x - float(i - 1), 0.0, 1.0)));
+    if (float(i) < count) {
+      color = mix(color, stops[i], smoothstep(0.0, 1.0, clamp(x - float(i - 1), 0.0, 1.0)));
     }
   }
   return color;
@@ -131,7 +147,8 @@ void main() {
   float v = 0.48 + n * 0.55 + light;
   v = smoothstep(0.0, 1.0, v);
 
-  vec3 color = ramp(v);
+  // While the palette changes, the old ramp blends into the new one.
+  vec3 color = mix(ramp(u_from, u_fromCount, v), ramp(u_colors, u_count, v), u_mix);
 
   // Film grain, a fresh pattern each frame; and a hair of dither against banding.
   float g = hash12(gl_FragCoord.xy + u_frame * vec2(37.0, 17.0)) - 0.5;
@@ -196,8 +213,24 @@ const GradientFx = ({
         ? false
         : shouldAnimate && !prefersReducedMotionNow();
 
-  // One shader per look; a new palette, softness or seed sets it up again.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: colorsKey stands for colors
+  // The latest props, read by the running shader each frame, so a new
+  // palette, softness, angle or seed changes the field without rebuilding it.
+  const live = useRef({ colors, grain, blur, angle, seed });
+  live.current = { colors, grain, blur, angle, seed };
+  const paletteRef = useRef<PaletteState | null>(null);
+  const handleRef = useRef<ReturnType<typeof createShaderStage>>(null);
+
+  const readPalette = (container: HTMLElement, list: string[]) => {
+    const flat = new Float32Array(MAX_STOPS * 3);
+    list.forEach((c, i) => {
+      const rgb = rgbOf(canvasColor(container, c)) ?? [0, 0, 0];
+      flat.set(rgb, i * 3);
+    });
+    return flat;
+  };
+
+  // One shader for the life of the component; only switching motion on or off sets it up again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the other props are read live from `live`
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -207,23 +240,21 @@ const GradientFx = ({
       return;
     }
 
-    const readPalette = () => {
-      const flat = new Float32Array(MAX_STOPS * 3);
-      colors.forEach((c, i) => {
-        const rgb = rgbOf(canvasColor(container, c)) ?? [0, 0, 0];
-        flat.set(rgb, i * 3);
-      });
-      return flat;
+    const first = live.current.colors;
+    const firstPalette = readPalette(container, first);
+    const state: PaletteState = {
+      colors: first,
+      palette: firstPalette,
+      from: first,
+      fromPalette: firstPalette,
+      start: Number.NEGATIVE_INFINITY,
     };
-    let palette = readPalette();
+    paletteRef.current = state;
     let frameCount = 0;
-    const radians = (angle * Math.PI) / 180;
-    const dir: [number, number] = [Math.cos(radians), -Math.sin(radians)];
-    const offset: [number, number] = [seeded(seed, 1) * 40 - 20, seeded(seed, 2) * 40 - 20];
 
     const handle = createShaderStage(canvas, container, {
       fragment: FRAGMENT,
-      startTime: seeded(seed, 3) * 60,
+      startTime: seeded(live.current.seed, 3) * 60,
       onReady: () => setReady(true),
       onLost: () => {
         setReady(false);
@@ -231,38 +262,88 @@ const GradientFx = ({
       },
       frame: (stage, time) => {
         const { gl, uniform } = stage;
+        const now = live.current;
+        const radians = (now.angle * Math.PI) / 180;
+        const progress = Math.min(1, Math.max(0, (performance.now() - state.start) / BLEND_MS));
         frameCount = (frameCount + 1) % 997;
         gl.uniform2f(uniform("u_res"), stage.width, stage.height);
         gl.uniform1f(uniform("u_time"), time);
-        gl.uniform2f(uniform("u_offset"), offset[0], offset[1]);
-        gl.uniform2f(uniform("u_dir"), dir[0], dir[1]);
-        gl.uniform1f(uniform("u_soft"), blur);
-        gl.uniform1f(uniform("u_grain"), grain);
+        gl.uniform2f(
+          uniform("u_offset"),
+          seeded(now.seed, 1) * 40 - 20,
+          seeded(now.seed, 2) * 40 - 20,
+        );
+        gl.uniform2f(uniform("u_dir"), Math.cos(radians), -Math.sin(radians));
+        gl.uniform1f(uniform("u_soft"), now.blur);
+        gl.uniform1f(uniform("u_grain"), now.grain);
         gl.uniform1f(uniform("u_frame"), motion ? frameCount : 0);
-        gl.uniform3fv(uniform("u_colors"), palette);
-        gl.uniform1f(uniform("u_count"), colors.length);
+        gl.uniform3fv(uniform("u_colors"), state.palette);
+        gl.uniform1f(uniform("u_count"), state.colors.length);
+        gl.uniform3fv(uniform("u_from"), state.fromPalette);
+        gl.uniform1f(uniform("u_fromCount"), state.from.length);
+        gl.uniform1f(uniform("u_mix"), progress * progress * (3 - 2 * progress));
       },
     });
     if (!handle) {
       setWebgl(false);
       return;
     }
+    handleRef.current = handle;
     setWebgl(true);
     handle.setRate(speed);
     if (motion) handle.play();
     else handle.paint();
 
     const unwatch = watchTheme(() => {
-      palette = readPalette();
+      state.palette = readPalette(container, state.colors);
+      state.fromPalette = readPalette(container, state.from);
       if (!motion) handle.paint();
     });
 
     return () => {
       unwatch();
       handle.stop();
+      handleRef.current = null;
+      paletteRef.current = null;
       setReady(false);
     };
-  }, [colorsKey, speed, grain, blur, angle, seed, motion]);
+  }, [motion]);
+
+  // A new palette blends in from the one on screen; held still, it changes at once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: colorsKey stands for colors
+  useEffect(() => {
+    const state = paletteRef.current;
+    const container = containerRef.current;
+    if (!state || !container || state.colors.join("|") === colorsKey) return;
+    // Caught mid-blend, start from what is on screen: with the same number of
+    // stops that is the two ramps mixed stop by stop; otherwise the newer one.
+    const progress = Math.min(1, Math.max(0, (performance.now() - state.start) / BLEND_MS));
+    const eased = progress * progress * (3 - 2 * progress);
+    if (eased < 1 && state.from.length === state.colors.length) {
+      state.fromPalette = state.fromPalette.map((c, i) => c + (state.palette[i] - c) * eased);
+    } else {
+      state.fromPalette = state.palette;
+    }
+    state.from = state.colors;
+    state.colors = colors;
+    state.palette = readPalette(container, colors);
+    state.start = motion ? performance.now() : Number.NEGATIVE_INFINITY;
+    if (!motion) handleRef.current?.paint();
+  }, [colorsKey]);
+
+  useEffect(() => {
+    handleRef.current?.setRate(speed);
+  }, [speed]);
+
+  // Held still, the field is drawn again when its look changes (the shader
+  // reads the new values live; the first still is drawn at setup).
+  const lookKey = `${grain}|${blur}|${angle}|${seed}`;
+  const drawnLook = useRef(lookKey);
+  useEffect(() => {
+    if (drawnLook.current === lookKey) return;
+    drawnLook.current = lookKey;
+    if (!motion) handleRef.current?.paint();
+  }, [lookKey, motion]);
 
   // The CSS look: one blob per colour after the ground, placed by the seed.
   const blobs = colors.slice(1).map((color, i) => {
