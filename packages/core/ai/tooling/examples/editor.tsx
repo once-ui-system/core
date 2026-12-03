@@ -27,13 +27,16 @@ import {
   ToggleButton,
   useToast,
 } from "@once-ui-system/core";
-import { Scrubber } from "@once-ui-system/core/media";
+import { Scrubber, ScrubberWaveform } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useState } from "react";
 
 type Track = NonNullable<React.ComponentProps<typeof Scrubber>["tracks"]>[number];
 
 // Scrubber times are milliseconds: its ruler and clock read them as m:ss.
 const DURATION = 30_000;
+
+// Loudness 0 to 1 per slice; real peaks come from decoding the audio file.
+const peaks = Array.from({ length: 120 }, (_, i) => 0.3 + 0.6 * Math.abs(Math.sin(i * 0.37)));
 
 const sampleTracks: Track[] = [
   {
@@ -50,7 +53,16 @@ const sampleTracks: Track[] = [
   {
     id: "audio",
     tone: "accent",
-    blocks: [{ id: "music", start: 0, end: 30000, label: "Music", locked: true }],
+    blocks: [
+      {
+        id: "music",
+        start: 0,
+        end: 30000,
+        label: "Music",
+        locked: true,
+        content: <ScrubberWaveform peaks={peaks} tone="accent" />,
+      },
+    ],
   },
 ];
 

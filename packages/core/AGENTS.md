@@ -15,7 +15,7 @@ Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`
 | `ai/bundles/auth.md` | Auth flow | OTPInput, Media, SmartLink, Line | Checkbox |
 | `ai/bundles/roadmap.md` | Product roadmap | Card, StatusIndicator, User, Scroller | Select, Drawer |
 | `ai/bundles/list-page.md` | List / table page | SegmentedControl, Select, Table, Dropdown, Option, Map, MapMarkers, MapPin, MapPopup | Breadcrumbs, Timeline, Drawer |
-| `ai/bundles/editor.md` | Editor shell | SplitView, Scrubber, ToggleButton, Media, MediaVideoPlayer | Drawer, SegmentedControl, ProgressBar |
+| `ai/bundles/editor.md` | Editor shell | SplitView, Scrubber, ScrubberWaveform, ToggleButton, Media, MediaVideoPlayer | Drawer, SegmentedControl, ProgressBar |
 | `ai/bundles/docs-page.md` | Docs or blog article | Breadcrumbs, HeadingNav, MdxHeading, CodeBlock | Drawer |
 | `ai/bundles/app-shell.md` | App shell | SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarTrigger, WorkspaceSwitcher, Nav, NavGroup, NavItem, TabBar, TabBarItem, TabBarSidebarTrigger, Breadcrumbs, Kbar, Dropdown, Option, Line | Table, SegmentedControl, Select, Switch, Setting, StatTile |
 | `ai/bundles/map-app.md` | Map app | Map, MapMarkers, MapPin, MapPopup, MapCircle, Card, SegmentedControl, Timeline, Drawer | Select |
