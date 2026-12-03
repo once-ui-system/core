@@ -1,5 +1,5 @@
 # Grid
-CSS grid with columns per breakpoint and every Flex prop; `masonry` flows uneven items down columns
+CSS grid with columns per breakpoint, no vertical (centre in a cell's Column); `masonry` flows uneven items down columns
 Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.
 - as?: ElementType
 - position?: CSSProperties["position"] = relative
