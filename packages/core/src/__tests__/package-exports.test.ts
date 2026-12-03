@@ -110,6 +110,7 @@ describe("the 3.0 exports map", () => {
       "./catalog/react",
       "./catalog/json-render",
       "./catalog/a2ui",
+      "./catalog/map",
       "./icons/solid",
       "./package.json",
     ]);

@@ -586,6 +586,10 @@
       "types": "./dist/modules/catalog/a2ui.d.ts",
       "default": "./dist/modules/catalog/a2ui.js"
     },
+    "./catalog/map": {
+      "types": "./dist/modules/catalog/map.d.ts",
+      "default": "./dist/modules/catalog/map.js"
+    },
     "./icons/solid": {
       "types": "./dist/icons/solid.d.ts",
       "default": "./dist/icons/solid.js"
