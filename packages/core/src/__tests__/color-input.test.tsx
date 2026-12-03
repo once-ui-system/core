@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ColorInput } from "../components/ColorInput";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 /**
  * ColorInput wraps a native colour field. It reports a hex string, or an
@@ -20,7 +21,7 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 
 const ControlledColor = ({
   initial = "",
-  onChange,
+  onValueChange,
   ...props
 }: { initial?: string } & Partial<React.ComponentProps<typeof ColorInput>>) => {
   const [value, setValue] = useState(initial);
@@ -29,9 +30,9 @@ const ControlledColor = ({
       id="brand"
       label="Brand colour"
       value={value}
-      onChange={(next) => {
+      onValueChange={(next) => {
         setValue(next);
-        onChange?.(next);
+        onValueChange?.(next);
       }}
       {...props}
     />
@@ -47,10 +48,10 @@ describe("ColorInput", () => {
   });
 
   it("reports the picked colour as hex and shows it", () => {
-    const onChange = vi.fn();
-    render(<ControlledColor onChange={onChange} />, { wrapper });
+    const onValueChange = vi.fn();
+    render(<ControlledColor onValueChange={onValueChange} />, { wrapper });
     fireEvent.change(field(), { target: { value: "#ff8800" } });
-    expect(onChange).toHaveBeenCalledWith("#ff8800");
+    expect(onValueChange).toHaveBeenCalledWith("#ff8800");
     expect(screen.getByText("#ff8800")).toBeInTheDocument();
   });
 
@@ -61,14 +62,21 @@ describe("ColorInput", () => {
   });
 
   it("with supportAlpha, reports rgba() and keeps the opacity it started with", () => {
-    const onChange = vi.fn();
-    render(<ControlledColor supportAlpha initial="rgba(51, 102, 153, 0.5)" onChange={onChange} />, {
-      wrapper,
-    });
+    const onValueChange = vi.fn();
+    render(
+      <ControlledColor
+        supportAlpha
+        initial="rgba(51, 102, 153, 0.5)"
+        onValueChange={onValueChange}
+      />,
+      {
+        wrapper,
+      },
+    );
     expect(field().value).toBe("#336699");
 
     fireEvent.change(field(), { target: { value: "#ff0000" } });
-    expect(onChange).toHaveBeenCalledWith("rgba(255, 0, 0, 0.5)");
+    expect(onValueChange).toHaveBeenCalledWith("rgba(255, 0, 0, 0.5)");
   });
 
   it("with supportAlpha, shows hex and the opacity below 100%, hex alone at 100%", () => {
@@ -84,8 +92,8 @@ describe("ColorInput", () => {
   });
 
   it("clears the colour with the remove button", () => {
-    const onChange = vi.fn();
-    render(<ControlledColor initial="#336699" onChange={onChange} />, { wrapper });
+    const onValueChange = vi.fn();
+    render(<ControlledColor initial="#336699" onValueChange={onValueChange} />, { wrapper });
     // jsdom 30 throws computing styles inside this field's suffix (its calc()
     // width). So no visibility check on the query (`hidden: true`; nothing is
     // hidden) and a bare click event rather than user-event, whose hover opens
@@ -93,14 +101,28 @@ describe("ColorInput", () => {
     const remove = () => screen.queryByRole("button", { name: "Remove", hidden: true });
 
     fireEvent.click(remove() as HTMLElement);
-    expect(onChange).toHaveBeenCalledWith("");
+    expect(onValueChange).toHaveBeenCalledWith("");
     expect(screen.queryByText("#336699")).toBeNull();
     expect(remove()).toBeNull();
   });
 
-  it("reopens the picker from the swatch", async () => {
+  it("opens Once UI's picker from the field, and a pick reports its colour", async () => {
+    const onValueChange = vi.fn();
+    render(<ControlledColor initial="#336699" onValueChange={onValueChange} />, { wrapper });
+    fireEvent.click(field());
+    const dialog = await screen.findByRole("dialog", { name: "Brand colour", hidden: true });
+    const hex = dialog.querySelector<HTMLInputElement>("input:not([type=color])");
+    expect(hex).not.toBeNull();
+    fireEvent.change(hex as HTMLInputElement, { target: { value: "#ff0000" } });
+    fireEvent.keyDown(hex as HTMLInputElement, { key: "Enter" });
+    expect(onValueChange).toHaveBeenLastCalledWith("#ff0000");
+    // The dialog is named after the field too, so find the field by its id.
+    expect((document.getElementById("brand") as HTMLInputElement).value).toBe("#ff0000");
+  });
+
+  it('with picker="native", reopens the browser\'s picker from the swatch', async () => {
     const user = userEvent.setup();
-    render(<ControlledColor initial="#336699" />, { wrapper });
+    render(<ControlledColor initial="#336699" picker="native" />, { wrapper });
     const click = vi.spyOn(field(), "click");
     const swatch = document.querySelector<HTMLElement>(".prefix");
     expect(swatch).not.toBeNull();
@@ -125,9 +147,12 @@ describe("ColorInput", () => {
   // The forwarded ref used to be ignored in favour of an internal one.
   it("forwards its ref to the input", () => {
     const ref = createRef<HTMLInputElement>();
-    render(<ColorInput ref={ref} id="brand" label="Brand colour" value="" onChange={vi.fn()} />, {
-      wrapper,
-    });
+    render(
+      <ColorInput ref={ref} id="brand" label="Brand colour" value="" onValueChange={vi.fn()} />,
+      {
+        wrapper,
+      },
+    );
     expect(ref.current).toBe(field());
   });
 
@@ -136,22 +161,24 @@ describe("ColorInput", () => {
   // of bug as NumberInput's (ROADMAP W2).
   it("follows its value prop after mount", () => {
     const { rerender } = render(
-      <ColorInput id="brand" label="Brand colour" value="#336699" onChange={vi.fn()} />,
+      <ColorInput id="brand" label="Brand colour" value="#336699" onValueChange={vi.fn()} />,
       { wrapper },
     );
-    rerender(<ColorInput id="brand" label="Brand colour" value="#ff0000" onChange={vi.fn()} />);
+    rerender(
+      <ColorInput id="brand" label="Brand colour" value="#ff0000" onValueChange={vi.fn()} />,
+    );
     expect(field().value).toBe("#ff0000");
     expect(screen.getByText("#ff0000")).toBeInTheDocument();
 
     // A reset from outside clears it, swatch and text included.
-    rerender(<ColorInput id="brand" label="Brand colour" value="" onChange={vi.fn()} />);
+    rerender(<ColorInput id="brand" label="Brand colour" value="" onValueChange={vi.fn()} />);
     expect(screen.queryByText("#ff0000")).toBeNull();
     expect(screen.queryByRole("button", { name: "Remove", hidden: true })).toBeNull();
   });
 
   it("follows an rgba() value's opacity", () => {
-    const onChange = vi.fn();
-    const props = { id: "brand", label: "Brand colour", supportAlpha: true, onChange };
+    const onValueChange = vi.fn();
+    const props = { id: "brand", label: "Brand colour", supportAlpha: true, onValueChange };
     const { rerender } = render(<ColorInput {...props} value="rgba(51, 102, 153, 0.5)" />, {
       wrapper,
     });
@@ -160,18 +187,18 @@ describe("ColorInput", () => {
 
     // The next pick keeps the opacity that came in with the value.
     fireEvent.change(field(), { target: { value: "#00ff00" } });
-    expect(onChange).toHaveBeenLastCalledWith("rgba(0, 255, 0, 0.25)");
+    expect(onValueChange).toHaveBeenLastCalledWith("rgba(0, 255, 0, 0.25)", changeDetails);
   });
 
   it("keeps the user's pick when the parent passes it back, or never does", () => {
-    const onChange = vi.fn();
-    render(<ControlledColor initial="#336699" onChange={onChange} />, { wrapper });
+    const onValueChange = vi.fn();
+    render(<ControlledColor initial="#336699" onValueChange={onValueChange} />, { wrapper });
     fireEvent.change(field(), { target: { value: "#ff8800" } });
     expect(field().value).toBe("#ff8800");
 
-    // A parent that ignores onChange keeps passing the same value.
+    // A parent that ignores onValueChange keeps passing the same value.
     const { container } = render(
-      <ColorInput id="other" label="Other colour" value="#336699" onChange={vi.fn()} />,
+      <ColorInput id="other" label="Other colour" value="#336699" onValueChange={vi.fn()} />,
       { wrapper },
     );
     const other = container.querySelector<HTMLInputElement>("#other") as HTMLInputElement;

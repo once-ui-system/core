@@ -1,5 +1,4 @@
 import {
-  AutoScroll,
   Background,
   Button,
   Column,
@@ -9,9 +8,15 @@ import {
   Line,
   Logo,
   Row,
+  Scroller,
   Text,
 } from "@once-ui-system/core";
 import { Sidebar1 } from "./Sidebar1";
+
+const wordmark = {
+  light: "/trademarks/wordmark-light.svg",
+  dark: "/trademarks/wordmark-dark.svg",
+};
 
 const section = {
   title: "Advanced design made simple",
@@ -24,14 +29,14 @@ const tiles = {
       title: "Templates",
       description: "Quick start with pre-built templates",
       media: (
-        <AutoScroll>
-          <Logo wordmark={"/trademarks/wordmark-light.svg"} />
-          <Line vert />
-          <Logo wordmark={"/trademarks/wordmark-light.svg"} />
-          <Line vert />
-          <Logo wordmark={"/trademarks/wordmark-light.svg"} />
-          <Line vert />
-        </AutoScroll>
+        <Scroller auto fadeColor="surface" gap="32" vertical="center">
+          {Array.from({ length: 6 }, (_, index) => (
+            <Row key={index} gap="32" vertical="center">
+              <Logo wordmark={wordmark} />
+              <Line vert height="24" />
+            </Row>
+          ))}
+        </Scroller>
       ),
     },
     {
@@ -67,9 +72,9 @@ const tiles = {
       media: (
         <Row fill paddingLeft="48">
           <Sidebar1
-            minWidth={16}
+            minWidth="16rem"
             marginTop="48"
-            border="neutral-strong"
+            border="neutral-alpha-medium"
             tabIndex={-1}
             aria-hidden="true"
           />
@@ -80,22 +85,17 @@ const tiles = {
       title: "Community",
       description: "Join our community to get help and share knowledge",
       media: (
-        <Row padding="56" radius="full" border="neutral-strong">
+        <Row padding="56" radius="full" border="neutral-alpha-medium">
           <Row
             padding="40"
             radius="full"
-            border="neutral-strong"
+            border="neutral-alpha-medium"
             onBackground="neutral-strong"
             horizontal="center"
           >
-            <Icon
-              padding="24"
-              radius="full"
-              border="neutral-strong"
-              onBackground="neutral-strong"
-              name="discord"
-              size="xl"
-            />
+            <Row fit padding="24" radius="full" border="neutral-alpha-medium">
+              <Icon onBackground="neutral-strong" name="discord" size="xl" />
+            </Row>
           </Row>
         </Row>
       ),
@@ -105,8 +105,8 @@ const tiles = {
       description: "Once UI's mission is to make design accessible to everyone",
       media: (
         <Column align="center" gap="12">
-          <Heading variant="display-strong-m">5,540+</Heading>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Heading textVariant="display-strong-m">5,540+</Heading>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             Commits this year
           </Text>
         </Column>
@@ -119,10 +119,10 @@ export const Bento2: React.FC<React.ComponentProps<typeof Column>> = ({ ...flex 
   return (
     <Column fillWidth horizontal="center" gap="40" {...flex}>
       <Column fillWidth paddingX="l" gap="8">
-        <Heading as="h2" variant="display-strong-m">
+        <Heading as="h2" textVariant="display-strong-m">
           {section.title}
         </Heading>
-        <Text onBackground="neutral-weak" variant="body-default-l">
+        <Text onBackground="neutral-weak" textVariant="body-default-l">
           {section.description}
         </Text>
       </Column>
@@ -134,8 +134,8 @@ export const Bento2: React.FC<React.ComponentProps<typeof Column>> = ({ ...flex 
           mask={{ cursor: true }}
           gradient={{
             display: true,
-            x: 25,
-            y: 25,
+            x: "25%",
+            y: "25%",
             colorStart: "brand-solid-medium",
             colorEnd: "accent-solid-medium",
           }}
@@ -159,18 +159,16 @@ export const Bento2: React.FC<React.ComponentProps<typeof Column>> = ({ ...flex 
                 radius="xl"
               >
                 <Column fillWidth gap="8" padding="l">
-                  <Heading as="h3" variant="heading-strong-l">
+                  <Heading as="h3" textVariant="heading-strong-l">
                     {tile.title}
                   </Heading>
                   <Text onBackground="neutral-weak" wrap="balance">
                     {tile.description}
                   </Text>
                 </Column>
-                <Row fillWidth height={20} paddingLeft="m">
+                <Row fillWidth height="20rem" paddingLeft="m">
                   <Row
-                    theme="light"
-                    themeSolid="contrast"
-                    background="page"
+                    background="surface"
                     fill
                     center
                     topLeftRadius="xl"

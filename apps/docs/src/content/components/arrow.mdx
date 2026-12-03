@@ -1,42 +1,71 @@
 ---
 title: "Arrow"
-summary: "The Arrow component provides an animated arrow that responds to hover events on specified trigger elements."
-updatedAt: "2025-05-04"
+summary: "An animated arrow: a chevron at rest whose shaft grows in while the link, button or card around it is hovered or focused."
+updatedAt: "2026-11-25"
 docs: "once-ui/components/arrow.mdx"
 github: "components/Arrow.tsx"
 navLabel: "Arrow"
 navIcon: "components"
 ---
 
-A decorative arrow component that animates when a specified trigger element is hovered. It's useful for creating visual cues and enhancing interactive elements with subtle animations.
+A decorative arrow, the cue on a card or link that the whole surface goes somewhere. It is the built-in `arrowRight` icon: its head rests as a chevron, and while the link, button or `data-arrow-trigger` element around it is hovered or keyboard-focused, the shaft grows in and the head moves forward. CSS only, with the [icon motion](/components/icon#motion) timing for the theme's border shape. `Button` (`arrowIcon`) and `Tag` (`arrow`) draw the same arrow themselves; use `Arrow` on its own for anything else, such as a whole-card link or a hover card.
 
 <CodeBlock
   marginTop="16"
   marginBottom="24"
   preview={
     <Column gap="16" horizontal="center">
-      <Row id="arrow-trigger-1" padding="16" fitWidth radius="m" vertical="center">
+      <Row data-arrow-trigger padding="16" fitWidth radius="m" vertical="center" gap="8">
         Simple usage
-        <Arrow trigger="#arrow-trigger-1" scale={1} />
+        <Arrow scale={1} />
       </Row>
-      <Row id="arrow-trigger-2" padding="16" fitWidth radius="m" vertical="center" solid="brand-medium" onSolid="brand-strong">
+      <Row data-arrow-trigger padding="16" fitWidth radius="m" vertical="center" gap="8" solid="brand-medium" onSolid="brand-strong">
         Customized usage
-        <Arrow trigger="#arrow-trigger-2" color="onSolid" scale={1.2} />
+        <Arrow color="onSolid" scale={1.2} />
       </Row>
-    </Column>  }
+    </Column>
+  }
   codes={[
     {
       code:
-`<Row id="arrow-trigger-1">
-    Simple usage
-    <Arrow trigger="#arrow-trigger-1" scale={1} />
-  </Row>
-  <Row id="arrow-trigger-2">
-    Customized usage
-    <Arrow trigger="#arrow-trigger-2" color="onSolid" scale={1.2} />
+`<Row data-arrow-trigger vertical="center" gap="8">
+  Simple usage
+  <Arrow scale={1} />
+</Row>
+<Row data-arrow-trigger vertical="center" gap="8" solid="brand-medium" onSolid="brand-strong">
+  Customized usage
+  <Arrow color="onSolid" scale={1.2} />
 </Row>`,
       language: "tsx",
       label: "Arrow"
+    }
+  ]}
+/>
+
+## On a card
+
+A card with `href` is a link, so the arrow follows it with nothing to wire. The arrow takes Flex's layout props, so `position`, `top` and `right` pin it to a corner (a number is on the token scale, as the spacing step of the same name is).
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Card href="#" position="relative" padding="24" radius="l" maxWidth="xs" direction="column" gap="4">
+      <Text textVariant="heading-strong-s">Read the case study</Text>
+      <Text onBackground="neutral-weak">How a team of two shipped in a week.</Text>
+      <Arrow position="absolute" top="24" right="24" />
+    </Card>
+  }
+  codes={[
+    {
+      code:
+`<Card href="/stories/case-study" position="relative" padding="24" radius="l" direction="column" gap="4">
+  <Text textVariant="heading-strong-s">Read the case study</Text>
+  <Text onBackground="neutral-weak">How a team of two shipped in a week.</Text>
+  <Arrow position="absolute" top="24" right="24" />
+</Card>`,
+      language: "tsx",
+      label: "Card"
     }
   ]}
 />
@@ -46,9 +75,9 @@ A decorative arrow component that animates when a specified trigger element is h
 <PropsTable
   component="Arrow"
   describe={{
-    trigger: "CSS selector for the element it points from. It follows that element's hover.",
-    scale: "Arrow size, as a multiplier.",
-    color: "Whether it draws for a background or a solid surface.",
+    trigger: "Optional CSS selector for an element that is not around the arrow but should draw it on hover.",
+    scale: "Arrow size, as a multiplier of its 16px box.",
+    color: "Whether it draws for a background or on a solid surface.",
   }}
   content={[
     ["style"],
@@ -56,9 +85,9 @@ A decorative arrow component that animates when a specified trigger element is h
   ]}
 />
 
-## Usage Notes
+## Usage notes
 
-- The `trigger` prop must be a valid CSS selector (e.g., `#element-id`, `.element-class`)
-- The arrow will animate when the user hovers over the element specified by the trigger selector
-- Use the `scale` prop to adjust the size of the arrow to fit your design
-- The `color` prop allows you to choose between styles optimized for light or dark backgrounds
+- The arrow follows the closest link, button, `role="button"`/`"link"` or `data-arrow-trigger` element around it, on hover and on keyboard focus. Pass `trigger` (a CSS selector, on the page when the arrow mounts) only for an element elsewhere; that path follows the pointer alone.
+- The arrow is decorative and hidden from assistive technology; the trigger element carries the link or action.
+- For a button or a tag, use `Button arrowIcon` or `Tag arrow`.
+- Under `prefers-reduced-motion`, or a theme with micro transitions off, it stays a chevron and the shaft appears without moving.

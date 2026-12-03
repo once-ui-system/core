@@ -37,15 +37,15 @@ npm install @once-ui-system/core
 
 ## AI codegen harness
 
-This package includes an agent-first harness under `ai/` for generating Once UI code with minimal context: about 28KB of bootstrap plus one bundle per task.
+This package includes an agent-first harness under `ai/` for generating Once UI code with minimal context: `AGENTS.md` (about 4KB, it maps tasks to bundles) plus the one bundle the task needs.
 
 | Resource | Path |
 |----------|------|
-| Entry point | `@once-ui-system/core/ai/manifest.json` |
-| Compact rules | `@once-ui-system/core/ai/rules.compact.md` |
-| Component catalog | `@once-ui-system/core/ai/catalog.json` |
-| Task index | `@once-ui-system/core/ai/tasks/index.json` |
-| Task bundles (rules, slices, types, gotchas and example in one read) | `@once-ui-system/core/ai/bundles/{id}.md` |
+| Start here | `@once-ui-system/core/AGENTS.md` |
+| Task bundles (scoped rules, components, types, gotchas and a gold example in one read) | `@once-ui-system/core/ai/bundles/{id}.md` |
+| Every component, one line each | `@once-ui-system/core/ai/index.md` |
+| One component | `@once-ui-system/core/ai/components/{Name}.md` |
+| For tools: manifest, spec, catalog, tasks, JSON slices and bundles | `@once-ui-system/core/ai/tooling/` (the old `ai/manifest.json`, `ai/catalog.json`… export paths still resolve) |
 
 **One-time setup in your app** (writes project `AGENTS.md`, `CLAUDE.md` and a Cursor rule):
 

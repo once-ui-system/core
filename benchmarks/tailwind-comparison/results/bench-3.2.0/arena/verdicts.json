@@ -1,0 +1,3974 @@
+[
+  {
+    "id": "t1-r1-chakra-docs-mantine-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 1 has a restrained, cohesive system with tasteful delta pills, a clean sidebar, a consistent type scale and sensible information density, while App 2 leans on colorful icon tiles, pill badges and a default-blue button that feel more like a template, with a header that spans oddly over the sidebar.",
+    "usage": {
+      "input_tokens": 12239,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-mui-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 2 shows a more refined, cohesive system with subtle badges, delta indicators, restrained neutral surfaces, and tidy spacing, while App 1 reads as default Material components with heavier borders, a stock bar chart, and a more generic card layout.",
+    "usage": {
+      "input_tokens": 12505,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, polished system — distinct sidebar with icons and section labels, rich KPI cards with trend chips, a recent-projects list, and mono key badges and a well-structured settings page — whereas App 1 is sparser, with plain cards, heavy empty space, and a blank-feeling dashboard.",
+    "usage": {
+      "input_tokens": 12071,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-shadcn-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a restrained monochrome palette, a consistent type scale, and well-aligned two-column settings with a clear active-state treatment, whereas App 2 leans on default blue buttons, colored pill badges, and heavier library-default styling with weaker hierarchy.",
+    "usage": {
+      "input_tokens": 12267,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 shows a more distinctive, considered system (large display type, tinted nav groups, contained white content surface, pill status badges, sortable table headers, tabbed settings) while App 1 is a clean but generic library-default dashboard with stock blue buttons and uniform cards.",
+    "usage": {
+      "input_tokens": 12071,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-chakra-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, polished system: tinted page background with white elevated cards, icon-tagged summary cards, uppercase table headers, dotted status pills, a consistent indigo accent, and a refined sidebar with collapse and user footer, whereas App 1 looks flatter and more default, with plain bordered cards, generic blue buttons, and a cruder settings form.",
+    "usage": {
+      "input_tokens": 12239,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 148,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-mui-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system (soft tinted icon chips, pill status badges, monospace keys, consistent hairline borders and tight spacing), whereas App 2 reads as Material defaults with a stock bar chart, plain outlined chips, and an empty padded table footer.",
+    "usage": {
+      "input_tokens": 12491,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 has a richer, more cohesive system: colour-coded icon tiles on the summary cards, well-structured status pills, a balanced settings form with clear sections, and consistent spacing. App 2 is cleaner but sparser, with a mostly empty dashboard, a mismatched dark icon button in the header, and a Save button awkwardly beside the timezone field.",
+    "usage": {
+      "input_tokens": 12057,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 145,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-shadcn-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a restrained monochrome system with a consistent type scale, tasteful grouping, and purposeful details (soon badge, mono keys, filter field), while App 2 leans on library-default blue highlights, rainbow pastel icon chips, and a default blue button that read as generic.",
+    "usage": {
+      "input_tokens": 12253,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a more distinctive, restrained monochrome system with a custom type scale, tinted nav groups, a considered settings sub-nav and pill-style tags, while App 2 reads as a generic component-library dashboard with default blue buttons, pastel icon tiles, and a sparse settings page.",
+    "usage": {
+      "input_tokens": 12057,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mantine-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, refined system: subtle surfaces, tidy section labels in the sidebar, a clean monospaced key treatment, restrained status pills, and a better-composed settings form and projects table, while App 1 relies on default-feeling bright blue, colored icon tiles, and heavier uniform cards.",
+    "usage": {
+      "input_tokens": 12225,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mui-docs-once-harness",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more restrained, cohesive system with refined surfaces, consistent rounded components, and a tasteful monochrome palette, while App 2 leans on stock Material defaults (default blue buttons, bright primary-colored chart, standard toggles, outlined fields) and a sparse empty-looking table footer.",
+    "usage": {
+      "input_tokens": 12323,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mui-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a more distinctive, cohesive look with a tinted rounded sidebar, soft surfaces, bold typographic hierarchy and refined pill badges, whereas App 2 reads as default Material UI (stock blue button, uppercase labels, generic cards and a stray empty table area).",
+    "usage": {
+      "input_tokens": 12323,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-mui-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a refined, cohesive system with considered type scale, tinted icon chips, soft status pills, and a tidy sidebar with user footer, whereas App 2 reads as Material defaults with a stock blue palette, default toggles/outlined fields, and an awkward empty gap in the projects table.",
+    "usage": {
+      "input_tokens": 12491,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-shadcn-docs",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system: a clean sidebar with grouped labels, a well-structured dashboard with a useful 'Recently updated' list, a tidy mono-key project table, and a centered settings form with consistent toggles, while App 2 feels sparser with large empty areas, a stray icon button in the header, and a nav that looks more default-styled.",
+    "usage": {
+      "input_tokens": 12085,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a stronger hierarchy with a larger display heading, richer content (reports list, busiest-project card), a more cohesive sidebar with a user footer, and a more distinctive typeface, whereas App 1 feels sparser and more template-like with empty space and a generic header.",
+    "usage": {
+      "input_tokens": 11889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-once-harness-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a cohesive indigo-accented system with tinted icon chips, a clear section hierarchy, polished status pills and a well-organized settings form, whereas App 2 feels more generic with plain outlined cards, a grey sidebar, large empty areas, and awkward settings layout (misaligned Save button beside the timezone field).",
+    "usage": {
+      "input_tokens": 12057,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-shadcn-docs-stack",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a more distinctive, intentional system (large display headings, inset white content panel on a tinted shell, nested nav with tree lines, status pills with dots, sortable table headers, settings sub-navigation), while App 1 reads as a polished but generic default dashboard of stacked bordered cards.",
+    "usage": {
+      "input_tokens": 12085,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-shadcn-docs-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more restrained, cohesive monochrome system with considered details (filter input, switch toggles, centered settings column, refined typographic hierarchy), while App 2 relies on stock indigo accents, default checkboxes, and generic card styling that feels more template-like.",
+    "usage": {
+      "input_tokens": 12253,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r1-stack-tailwind-memory",
+    "task": 1,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 shows a distinctive, considered identity with a bold type scale, tinted nested nav groups, a pill-based settings sub-nav and a refined projects table, while App 2 reads as a polished but generic Tailwind/shadcn-style template with uniform cards and default indigo accents.",
+    "usage": {
+      "input_tokens": 12057,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-once-harness-shadcn-docs",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 shows a more considered, product-like system: nested nav groups with a tinted active state, informative summary cards, a data-rich project list with status dots and bars, filter tabs and search, and richer form fields, while App 1 is clean but reads as generic stacked cards with a bare layout and a mobile view missing a brand header.",
+    "usage": {
+      "input_tokens": 12185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-once-harness-stack",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a richer, more considered hierarchy (icon-labelled stat cards, status pills with progress bars, tidy breadcrumb header, consistent card surfaces), while App 2 feels sparser and more generic, with a heavier sidebar and a lopsided mobile header.",
+    "usage": {
+      "input_tokens": 11889,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t1-r2-shadcn-docs-stack",
+    "task": 1,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 reads as a cohesive, restrained product shell with tidy sidebar, consistent card/table surfaces, and refined hierarchy, while App 1 has heavy grey nested nav blocks, an oversized 'APP' stat that looks odd, and less polished surfaces and spacing.",
+    "usage": {
+      "input_tokens": 12185,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-mantine-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive system—sidebar navigation, tinted icon chips on stat cards, pill status badges, uppercase labels and a richer dashboard—while App 1 is clean but reads as plainer, generic stacked cards on a blank page.",
+    "usage": {
+      "input_tokens": 12247,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 108,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-mui-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system: subtle surface tones, soft tinted status pills, avatar+email member cells, a dedicated primary action button, and a well-considered mobile layout with icon tabs and descriptive stat captions, whereas App 2 reads as more default-styled with outlined pills, uppercase nav, and a plainer table and stat treatment.",
+    "usage": {
+      "input_tokens": 12135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 145,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, polished system: a proper data table with typographic hierarchy, colored status pills, a primary action button, and a well-structured mobile tab nav, whereas App 2 is a more generic sidebar-plus-card-list layout with uniform rows and a clumsy 'open the palette to invite' instruction.",
+    "usage": {
+      "input_tokens": 12093,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 132,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more considered product layout: a sidebar with a user footer, status pills with dots, a tailored dashboard with two-column panels and a keyboard-hint card, and consistent spacing and surfaces. App 2 is cleaner but more generic, with a plain top nav, flat stat cards and a mostly empty page.",
+    "usage": {
+      "input_tokens": 12429,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 130,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a more distinctive, cohesive system (sidebar nav, rounded surfaces, bold stat numerals, dot-status pills, sort affordances) with confident hierarchy, whereas App 1 reads as a clean but generic top-nav dashboard with standard stacked cards and default-feeling badges.",
+    "usage": {
+      "input_tokens": 12093,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-chakra-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a more distinctive, cohesive system (indigo accent, project key chips, tinted table headers, tighter hierarchy, sensible mobile header with labeled search), while App 1 reads as clean but generic stacked cards and plain tables with a hidden-away search icon on mobile.",
+    "usage": {
+      "input_tokens": 12135,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 118,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-mui-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mantine-docs",
+    "margin": "decisive",
+    "reason": "App 2 has a real app shell (sidebar with icons, themed header, icon-tinted stat cards, avatar-led member rows, tonal status pills, a tips panel) that reads as a designed product, whereas App 1 is a plain text nav with bordered boxes and default-looking tables.",
+    "usage": {
+      "input_tokens": 12093,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 119,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more polished, cohesive system with iconified stat cards, a richer dashboard composition, well-structured data tables with status pills and a theme toggle, while App 1 is plainer with sparse, generic stacked cards and large empty areas.",
+    "usage": {
+      "input_tokens": 12051,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 105,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more restrained, cohesive system: neutral palette, consistent card/table rhythm, well-considered hierarchy with primary actions and a tidy mobile tab bar, whereas App 2 leans on generic pastel icon tiles, tinted pill badges and a default-looking highlighted nav with emptier, less refined layouts.",
+    "usage": {
+      "input_tokens": 12387,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, restrained system: a centered search with shortcut keys, a clean sidebar and soft surface, bold stat typography with helpful sublabels, and tidy tables with considered status pills and sort affordances. App 1 relies on more generic icon-tiled cards, library-default blue highlights and a less distinctive layout.",
+    "usage": {
+      "input_tokens": 12051,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mantine-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more complete product shell (sidebar, icon-led stat cards, avatar initials in member rows, theme toggle, status pills) with a consistent system and good hierarchy, while App 1 is clean but sparser and more generic with a large empty page and plainer tables.",
+    "usage": {
+      "input_tokens": 12093,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-once-harness",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a considered app shell with sidebar, breadcrumb, a refined type hierarchy, avatar-badged list rows and stat cards with supporting captions, while App 2 reads as a generic top-nav page with default-looking bordered boxes, a stark blue avatar, and plainer tables.",
+    "usage": {
+      "input_tokens": 11939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a refined sidebar shell, a deliberate type and spacing scale, richer composed dashboard content (action buttons, sublabels, helper card), and member rows with avatars and subtitles, whereas App 2 reads as a generic top-nav, default-blue, uniform-table layout.",
+    "usage": {
+      "input_tokens": 12275,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a considered sidebar layout, softer surfaces with rounded cards, a strong type scale, and richer dashboard content (stat subtext, status dots, create/invite buttons), while App 2 feels like a plain default top-nav with generic bordered boxes and a stock blue accent.",
+    "usage": {
+      "input_tokens": 11939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-mui-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive visual system: tinted stat cards with subtext, project-key chips, a stacked name/email layout in members, a polished header and a well-crafted mobile layout. App 2 relies on plain bordered boxes, uppercase default-feeling nav, outlined pills, and a more generic, library-default look.",
+    "usage": {
+      "input_tokens": 11981,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-shadcn-docs",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, product-like system: structured data tables, a dashboard with clear hierarchy and purposeful actions, a tidy sidebar with user footer, and a well-organized mobile tab nav, whereas App 1 is a plainer stack of list rows and cards with a weaker hierarchy and less considered mobile layout.",
+    "usage": {
+      "input_tokens": 12233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 uses a tighter, more considered system (real data tables with sortable headers, clear primary actions, a prominent centered search field, richer card copy), while App 2 reads as more generic stacked lists with a redundant breadcrumb and a mobile header that crowds the layout.",
+    "usage": {
+      "input_tokens": 11897,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-once-harness-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a tighter, more cohesive system (tabular projects/members tables with refined status pills, tinted stat cards, indigo accent, tidy header nav) while App 2 reads as a generic sidebar-plus-big-white-card layout with a cramped Ctrl/K keycap pair and uniform list rows.",
+    "usage": {
+      "input_tokens": 11939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-shadcn-docs-stack",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system: restrained palette, a clear type scale, well-composed tables with avatars and monospace key chips, a helpful two-column dashboard, and a mobile layout with a tidy tab nav. App 2 is clean but looks more generic, with a default pale-blue active nav, sparse content and a plainer table treatment.",
+    "usage": {
+      "input_tokens": 12233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-shadcn-docs-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, restrained system (sidebar with user footer, consistent monochrome palette, avatars, status dots, mono key tags, coherent action buttons and a richer dashboard hierarchy), while App 1 feels like a simpler default top-nav layout with generic stacked cards and a sparse, unfinished page body.",
+    "usage": {
+      "input_tokens": 12275,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r1-stack-tailwind-memory",
+    "task": 3,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a more considered system: sidebar nav with a floating content surface, stronger type hierarchy with large headings, refined monochrome palette with restrained accents, tidy tables with sortable headers and primary action buttons, and a coherent mobile layout; App 1 is clean but reads as a more generic top-nav card-and-table template.",
+    "usage": {
+      "input_tokens": 11939,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t3-r2-once-harness-stack",
+    "task": 3,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 2 has a more complete, cohesive system—breadcrumbs, avatars with initials, search inputs on tables, a clear primary action per page, and tidier right-aligned numeric columns—while App 1 is clean but sparser, with a floating header search that feels disconnected and uneven alignments.",
+    "usage": {
+      "input_tokens": 11897,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-mantine-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "chakra-docs",
+    "margin": "slight",
+    "reason": "App 2 has a cohesive branded header, a warm orange accent, cleaner soft status badges, a well-balanced two-column detail page, and a mobile layout where the toolbar sits within a card, while App 1 feels more bare with a default blue button, cramped mobile badge truncation, and a plain stacked detail page, though its avatar colour coding and outlined status pills are nice touches.",
+    "usage": {
+      "input_tokens": 8734,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 150,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-mui-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 2 has a cohesive branded header, softer tinted badges, a consistent type scale, a well-composed two-column detail page with activity timeline, and a considered warm accent—whereas App 1 reads as default Material UI with saturated colored avatars, a stock blue button, outlined pill badges, and a plainer stacked detail layout.",
+    "usage": {
+      "input_tokens": 9290,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, branded system (orange accent, soft tinted badges, header with logo and theme toggle, contained card layout, side-by-side profile and activity on detail) while App 2 feels more generic with outlined pill badges, blue link names, an unbranded plain page, and a mostly empty oversized avatar on the detail page.",
+    "usage": {
+      "input_tokens": 8924,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a restrained monochrome palette with tight type hierarchy, refined pill badges (with a single red accent for Suspended), a clean breadcrumb/header, and a mobile layout that stacks name, email and status gracefully, while App 2 leans on a generic orange primary, multi-coloured tinted badges, a visible filter panel that feels library-default, and a phone table that clips the status column.",
+    "usage": {
+      "input_tokens": 8724,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, restrained monochrome system with a confident type scale, consistent outlined badges with status dots, a well-structured profile and timeline, and better use of whitespace, whereas App 1 relies on a default-feeling orange primary, pastel filled pills, and a more generic card layout with a sparse detail page.",
+    "usage": {
+      "input_tokens": 8626,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-chakra-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, polished system (indigo accent, tinted colored avatars, status dots in badges, tidy toolbar and a well-organized detail card with iconography), while App 1 feels flatter with grey avatars, a harsh orange CTA and a plainer, more default-looking layout.",
+    "usage": {
+      "input_tokens": 8682,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-mui-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system (soft tinted pill badges, subtle borders, tighter type hierarchy, a richer detail page with a profile grid and timeline) while App 2 reads as default Material components with generic saturated avatars and a plain detail layout, and its mobile view drops the Status column from the table.",
+    "usage": {
+      "input_tokens": 9248,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more polished system with tinted role pills and avatars, an uppercase eyebrow, a dedicated email column, and a richer detail page with a proper timeline and profile grid, while App 1 reads as restrained but plainer, with default-feeling grey avatars, stacked label-value rows, and a mobile layout that clips the status column.",
+    "usage": {
+      "input_tokens": 8882,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a restrained monochrome system with consistent badges, a mobile layout that reflows cleanly into stacked rows, and a considered two-column detail page, whereas App 2 relies on a default blue button, a rainbow of pastel avatar and badge colours, and a cramped mobile table with truncated badges.",
+    "usage": {
+      "input_tokens": 8682,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 127,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a stronger visual hierarchy with colour-coded avatars, tinted role badges, a well-structured detail page with a timeline and a clear header card, whereas App 1 is more monochrome and sparse with grey initials, uniform plain badges, and a bare detail page.",
+    "usage": {
+      "input_tokens": 8584,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mantine-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a cohesive system with a branded header, tinted page surface, elevated cards, softer rounded badges, and a richer detail page with icons and a tidy activity list, whereas App 1 uses a default-blue button, harsh uppercase badges, and a plain white page with a generic timeline.",
+    "usage": {
+      "input_tokens": 8640,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 121,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-once-harness",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a restrained neutral palette, consistent badge system, thoughtful detail page with a timeline and profile table, and a coherent type scale, while App 2 leans on default Material blue buttons, saturated multi-colour avatars, and a generic stacked-card detail page.",
+    "usage": {
+      "input_tokens": 9438,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a restrained monochrome palette, refined badges, tighter type scale, and a thoughtful two-column detail page with iconography and timeline, feeling like a bespoke product, whereas App 1 reads as default Material UI with a stock blue button, saturated colored avatars, and a plain stacked detail page.",
+    "usage": {
+      "input_tokens": 9238,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a restrained monochrome palette, a coherent header, neutral colour-coded dot badges, refined typography and an intentional timeline on the detail page, while App 1 leans on default Material styling with a generic blue button, saturated avatars and filled badges.",
+    "usage": {
+      "input_tokens": 9140,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-mui-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a cohesive system: a branded top bar, a tinted page background, soft-tinted pill badges with status dots, softly shadowed rounded cards, and a richer detail page with icons and a back link. App 1 reads as stock Material defaults with a default-blue button, saturated solid badges and a plain white page; its mobile layout is tidier, but App 2's mobile table clips the role badges.",
+    "usage": {
+      "input_tokens": 9196,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-shadcn-docs",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a tighter, more restrained system (monochrome badges with a single red accent for suspended, balanced two-column detail page with icons and a timeline, a mobile layout that reflows into a clean stacked table), whereas App 2 uses blue link names everywhere, many colored dot badges, an oversized avatar, plain stacked cards, and a mobile table that clips the status column.",
+    "usage": {
+      "input_tokens": 8872,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 has a proper branded header, a clearer title/description/CTA hierarchy, and a more cohesive, refined detail page, while App 2 feels slightly more generic with a loose 'Showing' line and a detail page that stacks plain cards.",
+    "usage": {
+      "input_tokens": 8774,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 105,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-once-harness-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive branded system (logo header, indigo accent, tinted avatars, soft colored badges, well-structured profile card with icons) while App 2 feels more like stark default styling with gray avatars, outlined pills, bare blue links, and a very large placeholder avatar on the detail page.",
+    "usage": {
+      "input_tokens": 8830,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 124,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-shadcn-docs-stack",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "reason": "App 2 has a cleaner, more refined system with restrained neutral badges, a solid owner pill, a single accent for suspended status, tidy header/toolbar and a well-composed two-column detail page; its mobile layout adapts the table gracefully. App 1 is competent but feels more default, with blue link names, a header bar, heavier chrome, a plainer detail page, and a mobile table that gets clipped.",
+    "usage": {
+      "input_tokens": 8574,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-shadcn-docs-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 uses a restrained monochrome system with a single red accent for the Suspended state, a clean table, a tight type scale, and a mobile layout that stacks status under the name without clipping. App 1 leans on a default-looking purple/blue palette with many colourful badges and avatars, and on mobile its table clips the role column and hides status.",
+    "usage": {
+      "input_tokens": 8630,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r1-stack-tailwind-memory",
+    "task": 5,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, polished system: colored avatars, harmonious role/status badges, a clear header hierarchy and a well-structured profile card, whereas App 2 uses default blue links, grey placeholder avatars, an oversized empty avatar on the detail page and a flatter, more generic look.",
+    "usage": {
+      "input_tokens": 8532,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-once-harness-shadcn-docs",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, restrained system with a well-structured two-column detail page, clean badge treatment, and a thoughtfully adapted mobile layout, while App 2 has an oversized avatar, default-link blue names, a role filter cut off on desktop, and a clipped status column on mobile.",
+    "usage": {
+      "input_tokens": 8730,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-once-harness-stack",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a cleaner, better-aligned toolbar and a tighter name/email cell hierarchy, while App 1's role filter is clipped off the edge on desktop.",
+    "usage": {
+      "input_tokens": 8604,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 296,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t5-r2-shadcn-docs-stack",
+    "task": 5,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a stronger hierarchy and cleaner badges (dark Owner, red Suspended as the only accent), more purposeful layout on the detail page, and a mobile table that reflows cleanly, while App 1 has a flatter, more uniform look with dotted badge noise, default-blue links, and a mobile table that clips Status.",
+    "usage": {
+      "input_tokens": 8574,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-mantine-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "mantine-docs",
+    "margin": "slight",
+    "reason": "App 2 has a cleaner, more cohesive layout with a well-aligned horizontal stepper spanning the full width and a polished summary card with grouped sections, whereas App 1's stacked stepper with long rules looks awkward and its welcome page feels more generic.",
+    "usage": {
+      "input_tokens": 8830,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 110,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-mui-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "mui-docs",
+    "margin": "clear",
+    "reason": "App 2 has a cohesive, polished system: branded header, a well-aligned horizontal stepper, a profile-style summary card, a helpful prefill banner, and a clean done screen with a progress bar, while App 1's stepper is awkward (misaligned lines at desktop, stacked vertically) and its layout feels more default and loosely spaced.",
+    "usage": {
+      "input_tokens": 8802,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a cohesive system: a logo header, a segmented progress bar with icons, floating-label inputs, a refined summary card with section labels, and an icon-led checklist on the welcome screen. App 1's stepper is cramped, with lines awkwardly offset and no labels on mobile, and its blue default-looking button and plain stacked cards feel generic.",
+    "usage": {
+      "input_tokens": 8830,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a cohesive monochrome system, a clean horizontal step indicator with connecting lines, a well-aligned two-column layout with an iconified summary card, and polished mobile stacking; App 2 has a broken-looking stepper (stacked labels with misaligned lines running across the page), uneven spacing, and a default blue-button feel.",
+    "usage": {
+      "input_tokens": 8858,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-chakra-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a cleaner step-indicator bar, a tighter type scale, restrained black/neutral surfaces and a well-structured summary card, whereas App 2's stepper is awkwardly stacked with misaligned connector lines and relies on default blue buttons and generic form styling.",
+    "usage": {
+      "input_tokens": 8948,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-mui-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a stronger visual hierarchy, with a proper page header, a richer step indicator with labels and subtitles, a well-structured summary card with grouped sections and a step badge, and a more refined, cohesive type and spacing system; App 1 is a Material-default look with a sparse, loosely arranged summary and less polish.",
+    "usage": {
+      "input_tokens": 8788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system (black primary buttons, a tidy progress-bar stepper, outlined icon tiles, preference pills, and a considered welcome checklist with action buttons), whereas App 2 relies on default blue buttons, generic cards, and a plainer layout with a lot of unused space.",
+    "usage": {
+      "input_tokens": 8816,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, cohesive system (monochrome palette, logo mark, iconographic summary list, softer surfaces, progress bar on the done screen) while App 1 leans on default blue buttons, a plain page, and a left-aligned done screen with generic spinner icons.",
+    "usage": {
+      "input_tokens": 8844,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 116,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 shows a more distinctive, cohesive system—brand mark, black primary buttons, refined typography, tidy hairline dividers, and a richer, better-structured welcome screen—while App 2 leans on default blue buttons, generic card layouts, and a sparse welcome screen with an awkward 'Back to onboarding' CTA.",
+    "usage": {
+      "input_tokens": 8934,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mantine-docs-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive system: a branded logo header, a soft tinted page with elevated white cards, a distinctive indigo accent, a well-structured summary panel with small-caps labels and dividers, and a polished done screen with a bordered checklist. App 2 uses default-looking blue buttons on a plain white page with flat outlined boxes, and a sparser, more generic welcome screen.",
+    "usage": {
+      "input_tokens": 8882,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-once-harness",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a cohesive custom system (refined black/blue palette, segmented progress bar, pill chips, tidy type scale and spacing, polished welcome page), whereas App 2 reads as default Material UI with a stock blue button, generic stepper and plain cards.",
+    "usage": {
+      "input_tokens": 8788,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 112,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a restrained monochrome palette, a refined type scale, soft elevated cards with consistent spacing, iconography in the summary and an intentional checklist, while App 1 reads as default Material UI with a stock blue button, generic info banner and plainer cards.",
+    "usage": {
+      "input_tokens": 8816,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 111,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 2 has a stronger type scale with a confident headline, a refined neutral palette with black primary buttons, a full-width segmented progress bar, and a well-structured summary card with grouped dividers and a polished welcome screen, whereas App 1 reads as default Material components with a stock blue button, a small stepper, and a plainer done screen.",
+    "usage": {
+      "input_tokens": 8906,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-mui-docs-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, polished system, with a richer step indicator carrying sublabels, a consistent indigo accent, refined card surfaces, a well-structured summary panel and a considered mobile layout. App 2 reads as default Material-style components with a generic blue button and placeholder avatar, and its step indicator and mobile header feel less deliberate.",
+    "usage": {
+      "input_tokens": 8854,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-shadcn-docs",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more distinctive, cohesive system (segmented progress bar, floating-label inputs, colored section labels, tag chips, a polished welcome list with icon tiles) while App 2 reads as a competent but generic centered-card template with plain stepper and checkbox list.",
+    "usage": {
+      "input_tokens": 8844,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more polished system: floating-label inputs, a branded header with signed-in status, a summary card with an icon header and section labels with pill chips, and a welcome page with icon rows and per-step actions; App 1 feels plainer, with a dull page title, more generic cards and a mobile step indicator that loses its labels.",
+    "usage": {
+      "input_tokens": 8934,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 127,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-once-harness-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more distinctive, cohesive system (monochrome palette with blue accents, segmented progress bar, floating-label inputs, icon-led summary sections and preference chips, a refined welcome page with icon tiles), while App 2 reads as a competent but generic indigo-button/white-card template with a plain list summary and a more default-feeling done screen.",
+    "usage": {
+      "input_tokens": 8882,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-shadcn-docs-stack",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive system — icon-led summary rows, connected stepper with a focus ring, proper labels with placeholder examples and helper text, and a polished checklist done screen — whereas App 1 feels more generic with a plain step bar, bare inputs, and a Back button shown on step 1.",
+    "usage": {
+      "input_tokens": 8962,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-shadcn-docs-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more refined monochrome system with a clear page title, iconified summary rows, pill badges, a progress bar and polished welcome screen, while App 1 relies on a default-feeling indigo palette with plainer text-only summary and a less cohesive layout (e.g., its mobile step labels crowd the row).",
+    "usage": {
+      "input_tokens": 8910,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 126,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r1-stack-tailwind-memory",
+    "task": 8,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a more distinctive, restrained monochrome palette, a stronger typographic hierarchy with a bold headline, and a thoughtful done screen with icons and tags, while App 2 reads as a polished but generic default-indigo SaaS template with uniform cards.",
+    "usage": {
+      "input_tokens": 9000,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-once-harness-shadcn-docs",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "slight",
+    "reason": "App 1 has a more restrained, cohesive system—a clear numbered stepper with inline labels, a richer welcome screen with owner/theme chips and icon-led checklist, and tidy typographic hierarchy—whereas App 2 is clean but feels more generic, with a greyed Back button that looks oddly heavy and a sparser welcome page.",
+    "usage": {
+      "input_tokens": 8854,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-once-harness-stack",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 shows a more editorial, intentional hierarchy (eyebrow labels, bold headline, tag chips, numbered next steps with dividers, clean labelled summary), while App 2 leans on generic icon rows, a default checkbox list, and filled-in-looking placeholder inputs that feel more template-like.",
+    "usage": {
+      "input_tokens": 8620,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t8-r2-shadcn-docs-stack",
+    "task": 8,
+    "run": 2,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "slight",
+    "reason": "App 1 has a more distinctive, confident type scale (large bold headline, eyebrow label, segmented progress bars) and a tighter, more intentional composition with purposeful accent color, while App 2 reads as cleaner but more generic library-style cards with uniform spacing.",
+    "usage": {
+      "input_tokens": 8854,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 113,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-mantine-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more intentional, product-like design: left-aligned editorial hero, alternating feature sections with illustrative mockups (funnel bars, issue ticket, checklist), a warm stone palette, and a polished pricing page with a primary CTA in the header and yearly-price detail, whereas App 1 feels more generic with a stacked logo list, bullet-only cards, and sparser pricing.",
+    "usage": {
+      "input_tokens": 23126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-mui-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "mui-docs",
+    "margin": "clear",
+    "reason": "App 2 has a stronger visual hierarchy, with a left-aligned hero, large serif stat callouts that anchor each feature section, tinted alternating section bands, a proper bordered comparison table and boxed FAQ items, so it feels designed; App 1 is cleaner but sparser, with a stacked left-aligned logo list that looks unfinished and flat feature panels.",
+    "usage": {
+      "input_tokens": 24114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, intentional design — subtle hero gradient, a centered inline logo row, tidy feature rows with dividers, a bordered CTA panel, a fuller footer, and a polished segmented pricing toggle and table — whereas App 1 stacks its customer logos in a left-aligned column that leaves the section looking unfinished and has a thinner footer.",
+    "usage": {
+      "input_tokens": 23790,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a stronger composition: left-aligned hero with an orange eyebrow, a customer-logo row in a single line, numbered alternating feature sections divided by hairlines, a proper multi-column footer, and a more coherent warm-stone card surface. App 1's vertically stacked logo list looks unfinished, and its centered layout is more generic.",
+    "usage": {
+      "input_tokens": 22750,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 139,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a richer, more considered hero (warm gradient, badge, large serif headline), proper stat cards that add visual interest to the feature sections, a horizontal logo row, and a framed CTA band, whereas App 2 stacks customer logos in a left-aligned column, leaves the hero plain, and uses generic bordered checklist boxes.",
+    "usage": {
+      "input_tokens": 23706,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-chakra-docs-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 2 has a stronger, more intentional layout (left-aligned editorial hero, icon-led alternating feature rows, inline logo row, CTA band, visible theme toggle, yearly prices that actually update) while App 1's centered hero is generic, its logos stack vertically leaving empty space, and its pricing table is more cramped.",
+    "usage": {
+      "input_tokens": 22386,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 133,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-mui-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 fills its feature sections with purposeful product visuals (a signup funnel, a ticket card, a setup checklist), a closing CTA and a more refined, consistent pricing page; App 1 relies on large, mostly empty stat cards and has an unbalanced hero with a lot of dead space.",
+    "usage": {
+      "input_tokens": 23490,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 feels more intentional: left-aligned editorial hero, real product mockups (funnel bars, issue ticket, setup checklist) that give the feature sections concrete visual substance, and a tidy pricing page with a highlighted comparison column and clear yearly savings details; App 1 relies on repetitive checkmark list cards and a muddier hero gradient.",
+    "usage": {
+      "input_tokens": 23166,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 shows richer, more intentional craft — a live funnel chart, an issue-ticket card and a setup checklist carry real hierarchy, and it keeps a warm stone-grey surface palette — whereas App 2 is cleaner but sparser, with generic bullet-in-box cards, near-black surfaces, and a slightly more template-like feel.",
+    "usage": {
+      "input_tokens": 22126,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 140,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 shows richer, more purposeful craft: real product mockups (funnel chart, ticket card, setup checklist) paired with feature copy, a stone-grey palette with disciplined orange accents, and a highlighted Team plan with a considered yearly state; App 2 is sparser, leaning on large stat boxes and a near-black palette that feels flatter and more generic, with the hero and pricing sections less visually grounded.",
+    "usage": {
+      "input_tokens": 23082,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 163,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mantine-docs-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 1 shows richer, more intentional design: product mockups (funnel chart, ticket card) in the feature sections, a clear eyebrow/heading/body/bullets hierarchy, a well-designed pricing table with highlighted Team column and yearly savings notes, whereas App 2 relies on repetitive icon-plus-bullet-list blocks that feel more templated and generic.",
+    "usage": {
+      "input_tokens": 21762,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 149,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-once-harness",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mui-docs",
+    "margin": "clear",
+    "reason": "App 1 shows a stronger visual hierarchy and a more deliberate system: large serif stat callouts paired with feature copy, a clear toggle with a highlighted Team card, and a polished comparison table with a tinted Team column. App 2 is competent but looks more generic, with plain list boxes, a left-aligned pricing hero, and a bare comparison table.",
+    "usage": {
+      "input_tokens": 24154,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 142,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "mui-docs",
+    "margin": "slight",
+    "reason": "App 2 has a more confident, varied rhythm (subtle hero glow, alternating surface bands, large serif stat callouts, an underlined active nav, and a richer pricing hero with eyebrow and helper text), while App 1 is clean but flatter and more uniform, with an empty hero right side and a plain accordion.",
+    "usage": {
+      "input_tokens": 23114,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mui-docs",
+    "margin": "clear",
+    "reason": "App 1 has a stronger hierarchy and a more consistent system: uppercase tracked eyebrows, sharp 4px-radius cards, a clearly highlighted Team plan with a proper toggle switch, and alternating section surfaces that give the page rhythm; App 2 is more muted and generic, with a hero that feels sparse, low-contrast body text, and a monthly/yearly control that reads as a flat segmented bar rather than a polished component.",
+    "usage": {
+      "input_tokens": 24070,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-mui-docs-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mui-docs",
+    "margin": "clear",
+    "reason": "App 1 shows stronger hierarchy and intentional detail: eyebrow labels, a warm hero glow, large orange stat callouts that balance the feature sections, pricing cards with clear price/billing hierarchy, a centered comparison table with a highlighted Team column, and a toggle that gives clear feedback. App 2 is clean but plainer, with bare bullet-list boxes, a left-aligned table and a hero with empty space.",
+    "usage": {
+      "input_tokens": 22750,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 167,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-shadcn-docs",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more disciplined, editorial look with consistent spacing, a well-built yearly/monthly toggle and highlighted Team card, and a clean comparison table, whereas App 2's pricing page has a stretched full-width segmented control, an orphaned 'months free' badge, a plain left-aligned table, and a muddy brown hero gradient that feels less intentional.",
+    "usage": {
+      "input_tokens": 22790,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a stronger visual hierarchy with big serif stat cards that give each feature section a focal point, a more structured pricing page (centered hero, eyebrow labels, open FAQ item), and a cleaner mobile layout, while App 2's feature sections are just plain checklist boxes and its pricing hero is left-aligned with a stray detached '2 months free' badge.",
+    "usage": {
+      "input_tokens": 23746,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 147,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-once-harness-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more refined editorial feel with a warm hero gradient, centered composition, tasteful eyebrow labels, and polished pricing cards with a subtle highlighted Team card, while App 2 relies on generic orange icon tiles, a flat layout, and a plainer hero with empty right half.",
+    "usage": {
+      "input_tokens": 22426,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 123,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-shadcn-docs-stack",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 shows more intentional craft: a warm gradient hero with a pill badge, large serif stat cards paired with each feature section, and a well-bordered pricing layout with a highlighted Team card, whereas App 2 leaves an empty right half in the hero and relies on plain checklist boxes and flatter, more default-looking surfaces.",
+    "usage": {
+      "input_tokens": 22706,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 135,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-shadcn-docs-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 shows a more considered system: richer neutral surfaces, numbered feature sections, a centred comparison table with a highlighted Team column, a refined pill-style toggle, a fuller footer, and a clean serif-question FAQ accordion, whereas App 1 feels flatter with more uniform stacked cards and a plainer header and footer.",
+    "usage": {
+      "input_tokens": 21386,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r1-stack-tailwind-memory",
+    "task": 9,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, editorial feel: a centered hero with a warm gradient glow, large stat cards, a considered type scale with generous spacing, and a polished pricing layout with a segmented toggle and highlighted Team card, whereas App 2 reads as a simpler, more generic left-aligned layout with plain list boxes and icon squares.",
+    "usage": {
+      "input_tokens": 22342,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 138,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t9-r2-once-harness-stack",
+    "task": 9,
+    "run": 2,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "slight",
+    "reason": "App 1 has a cleaner, more cohesive hierarchy with a tidy hero, evenly balanced alternating feature rows and a well-aligned pricing page, while App 2 has an awkward empty 'Three jobs' header gap, a heavy hero gradient, and a looser pricing toggle with a detached badge.",
+    "usage": {
+      "input_tokens": 23010,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-mantine-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mantine-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, cohesive system: a tidy single-row filter bar with a proper type scale, sophisticated gradient skyline placeholders, dark price pills on the map, and a polished detail page with a clean contact card, whereas App 1's flat clip-art houses with saturated colors and a heavy green slider feel more generic and childish.",
+    "usage": {
+      "input_tokens": 20284,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 137,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-mui-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "mui-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive look with soft gradient placeholders, restrained teal accent, tidy facts tiles and consistent spacing, whereas App 2 reads as default Material UI components (blue buttons, outlined fields, generic slider) with repetitive identical illustrations.",
+    "usage": {
+      "input_tokens": 17828,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "once-harness"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, branded system (logo header, illustrated house placeholders, energy-rating bar chart, feature chips, refined contact card with clear hierarchy), while App 1 feels more generic with plain gradient placeholders, a plainer header, and a default-looking form.",
+    "usage": {
+      "input_tokens": 18256,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 118,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-shadcn-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "chakra-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more polished, cohesive system (logo header, refined dropdown with checkmarks, richer illustrated placeholders, clear type hierarchy, tidy detail page with contact info and save button), whereas App 1 feels plainer with abstract gradient placeholders, a cramped header, and a default-looking teal form.",
+    "usage": {
+      "input_tokens": 17696,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "chakra-docs",
+    "margin": "decisive",
+    "reason": "App 2 has a polished, coherent layout with a clear hierarchy, refined cards, a working map beside the list, and a well-structured detail page. App 1's desktop layout is collapsed into a narrow column with overlapping labels, clipped content, and a broken-looking page.",
+    "usage": {
+      "input_tokens": 19180,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-chakra-docs-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "chakra-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "chakra-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, refined system: muted, tasteful placeholder illustrations, dark price-pill markers on the map, a compact header with theme toggle, and a polished detail page with price-per-m² and a clean contact card, whereas App 1's saturated gradient-and-bar placeholders and more generic stacking feel louder and less considered.",
+    "usage": {
+      "input_tokens": 20064,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 139,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-mui-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "mui-docs"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, branded system with a consistent green accent, richer varied illustration, well-organized gallery grid, and polished details (badges, reset, saved count, two-column cards), whereas App 1 feels like default Material components with repetitive identical placeholders and a plainer layout.",
+    "usage": {
+      "input_tokens": 20740,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "once-harness"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive, polished system—richer illustrated placeholders, a stronger detail page with a well-organized facts grid, chip-style features, a bar-style energy rating, and a distinctive contact card—whereas App 1 feels more generic with plain stacked cards and a simpler detail layout.",
+    "usage": {
+      "input_tokens": 21168,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 125,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-shadcn-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more refined, cohesive system—roomier cards with a clear title/price hierarchy, neutral black primary, tidy filter bar with labelled selects, and a cleaner detail page with proper icons and an elegant contact card—whereas App 1 feels busier and more template-like with crowded cards, a green-heavy palette, and a cramped price slider.",
+    "usage": {
+      "input_tokens": 20608,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "stack"
+    ],
+    "shown_first": "mantine-docs",
+    "winner": "mantine-docs",
+    "margin": "decisive",
+    "reason": "App 1 has a polished, coherent system with a clear filter bar, well-structured cards, a real map, and a cleanly laid-out detail page, while App 2's layout is collapsed into a narrow column with overlapping text and broken structure.",
+    "usage": {
+      "input_tokens": 22092,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 102,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mantine-docs-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mantine-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "mantine-docs",
+    "margin": "clear",
+    "reason": "App 2 has a more polished, cohesive system: a full-height map beside the list, a price slider, clear type badges and illustrated house placeholders, and a detail page with labeled gallery, breadcrumb and a well-structured contact card. App 1's repeated bar-chart gradient placeholders, small crammed map and generic filter row feel more default and less intentional.",
+    "usage": {
+      "input_tokens": 22976,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 141,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-once-harness",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "once-harness"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, cohesive system (restrained dark buttons, subtle pill chips, clear hierarchy on detail page with key-facts cards, energy bar chart, tidy filter bar), while App 2 leans on default Material-style components (default blue button, outlined selects, generic slider and rating chips) that feel library-assembled.",
+    "usage": {
+      "input_tokens": 18712,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 136,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-shadcn-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "shadcn-docs"
+    ],
+    "shown_first": "shadcn-docs",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 1 has a more refined, restrained system (consistent card styling, subtle typography, tidy filter bar, thoughtful detail-page layout with stat tiles and a clean contact card), whereas App 2 leans on default Material-style components (blue slider, outlined selects, uppercase blue button) and generic repeated illustrations that feel assembled from library defaults.",
+    "usage": {
+      "input_tokens": 18152,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "stack"
+    ],
+    "shown_first": "mui-docs",
+    "winner": "mui-docs",
+    "margin": "decisive",
+    "reason": "App 1 has a coherent, polished layout with a clear filter bar, well-proportioned cards beside a working map, and a tidy detail page, whereas App 2's layout collapses into a narrow broken column with overlapping text and unreadable content.",
+    "usage": {
+      "input_tokens": 19636,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-mui-docs-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "mui-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "clear",
+    "reason": "App 1 has a cohesive teal brand, abstract bar-chart placeholders with tidy badges, restrained typography and a calmer, more intentional layout; App 2 reads as Material UI defaults with default blue, a heavy slider/outlined fields, and a single-column list that wastes space beside the map.",
+    "usage": {
+      "input_tokens": 20520,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 122,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-shadcn-docs",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "shadcn-docs"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 1 has a more cohesive, intentional system: warm illustrated placeholders with a consistent palette, stronger detail-page hierarchy (key facts grid, feature chips, energy bar chart with highlighted rating, contact card), and a single-column list on desktop that pairs nicely with the map; App 2 feels more generic with mismatched colorful placeholders and a plainer detail page.",
+    "usage": {
+      "input_tokens": 18580,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 153,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "once-harness",
+    "margin": "decisive",
+    "reason": "App 1 presents a polished, coherent system with a clear filter bar, well-structured cards, an integrated map and a clean detail page, while App 2 is collapsed into a narrow column with overlapping text and broken layout that ruins its look.",
+    "usage": {
+      "input_tokens": 20064,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 100,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-once-harness-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "once-harness",
+    "margin": "clear",
+    "reason": "App 2 has a more cohesive system: illustrated house placeholders, clean type hierarchy, a polished energy-rating bar chart, tidy key-facts grid, feature chips, and a proper header with saved count, whereas App 1 uses generic bar-chart gradient placeholders, tighter cramped cards, and a plainer, more default-feeling detail page.",
+    "usage": {
+      "input_tokens": 20948,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 143,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-shadcn-docs-stack",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "shadcn-docs",
+    "margin": "decisive",
+    "reason": "App 2 has a polished, coherent layout with a clear type hierarchy, well-styled cards, a working map and a refined detail page, while App 1 renders as collapsed, overlapping, unstyled columns that look broken.",
+    "usage": {
+      "input_tokens": 19504,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 97,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-shadcn-docs-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "shadcn-docs",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "shadcn-docs",
+    "margin": "clear",
+    "reason": "App 2 feels more polished and intentional: its illustrated house placeholders, cleaner filter bar with custom dropdowns, neat pill-style badges and well-structured detail page with a clear price/save row read as a coherent product, while App 1's generic bar-chart gradients, default-looking selects and plain layouts look more templated.",
+    "usage": {
+      "input_tokens": 20388,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 129,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t10-r1-stack-tailwind-memory",
+    "task": 10,
+    "run": 1,
+    "arms": [
+      "stack",
+      "tailwind-memory"
+    ],
+    "shown_first": "tailwind-memory",
+    "winner": "tailwind-memory",
+    "margin": "decisive",
+    "reason": "App 1 is a polished, coherent product with a clear grid, consistent cards, a refined teal brand, and a well-structured detail page, while App 2's layout is collapsed into a narrow sliver with overlapping text and broken columns at every width.",
+    "usage": {
+      "input_tokens": 21872,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 104,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t11-r1-once-harness-stack",
+    "task": 11,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "stack",
+    "winner": "stack",
+    "margin": "decisive",
+    "reason": "App 1 presents a polished, complete three-panel editor with consistent type and spacing, while App 2's side panels are clipped to slivers, ruining the desktop layout.",
+    "usage": {
+      "input_tokens": 12063,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 170,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  },
+  {
+    "id": "t12-r1-once-harness-stack",
+    "task": 12,
+    "run": 1,
+    "arms": [
+      "once-harness",
+      "stack"
+    ],
+    "shown_first": "once-harness",
+    "winner": "stack",
+    "margin": "decisive",
+    "reason": "App 2 has a complete, polished layout with a proper sidebar, consistent type and spacing, well-structured settings cards and a refined model picker, while App 1's sidebar is collapsed into a broken-looking sliver with overlapping header text and a sparse, unfinished feel.",
+    "usage": {
+      "input_tokens": 17233,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 114,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  }
+]

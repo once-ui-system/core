@@ -3,11 +3,12 @@ import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Modal } from "../components/Modal";
+import { Dialog } from "../components/Dialog";
 import { resetScrollLockState } from "../components/ScrollLock";
 import { Select } from "../components/Select";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 import { resetDialogState } from "../test/dialogTestUtils";
 import { failOnConsoleError } from "../test/failOnConsoleError";
 import { clearLastOpenedDropdown } from "../utils/dropdownState";
@@ -48,14 +49,14 @@ describe("an uncontrolled Select", () => {
   it("shows the option picked and reports it once", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" options={options} onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" options={options} onValueChange={onSelect} />, {
       wrapper: wrap,
     });
 
     expect(field()).toHaveValue("");
     await open(user);
     await user.click(option("Bravo"));
-    expect(onSelect.mock.calls).toEqual([["b"]]);
+    expect(onSelect.mock.calls.map((call) => call.slice(0, 1))).toEqual([["b"]]);
     expect(field()).toHaveValue("Bravo");
 
     await open(user);
@@ -66,7 +67,7 @@ describe("an uncontrolled Select", () => {
   it("keeps a multiple Select's list, adding and removing", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" multiple options={options} onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" multiple options={options} onValueChange={onSelect} />, {
       wrapper: wrap,
     });
 
@@ -76,7 +77,11 @@ describe("an uncontrolled Select", () => {
     expect(field()).toHaveValue("2 options selected");
     await user.click(option("Bravo"));
     expect(field()).toHaveValue("Alpha");
-    expect(onSelect.mock.calls).toEqual([[["b"]], [["b", "a"]], [["a"]]]);
+    expect(onSelect.mock.calls.map((call) => call.slice(0, 1))).toEqual([
+      [["b"]],
+      [["b", "a"]],
+      [["a"]],
+    ]);
     expect(option("Alpha")).toHaveAttribute("aria-selected", "true");
     expect(option("Bravo")).toHaveAttribute("aria-selected", "false");
   });
@@ -86,13 +91,13 @@ describe("a controlled Select", () => {
   it("shows its value and stays on it when the parent does not take the pick", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" options={options} value="a" onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" options={options} value="a" onValueChange={onSelect} />, {
       wrapper: wrap,
     });
     expect(field()).toHaveValue("Alpha");
     await open(user);
     await user.click(option("Bravo"));
-    expect(onSelect).toHaveBeenCalledWith("b");
+    expect(onSelect).toHaveBeenCalledWith("b", changeDetails);
     expect(field()).toHaveValue("Alpha");
   });
 
@@ -115,20 +120,20 @@ describe("Select options", () => {
         id="s"
         label="Pick"
         options={[{ value: "a", label: "Alpha", onClick }, ...options.slice(1)]}
-        onSelect={onSelect}
+        onValueChange={onSelect}
       />,
       { wrapper: wrap },
     );
     await open(user);
     await user.click(option("Alpha"));
     expect(onClick.mock.calls).toEqual([["a"]]);
-    expect(onSelect.mock.calls).toEqual([["a"]]);
+    expect(onSelect.mock.calls.map((call) => call.slice(0, 1))).toEqual([["a"]]);
   });
 
   it("does not pick a disabled option from a click", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" options={options} onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" options={options} onValueChange={onSelect} />, {
       wrapper: wrap,
     });
     await open(user);
@@ -141,14 +146,14 @@ describe("Select options", () => {
   it("picks the last enabled option with End, then Enter", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" options={options} onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" options={options} onValueChange={onSelect} />, {
       wrapper: wrap,
     });
     await user.tab();
     await user.keyboard("{ArrowDown}");
     await waitFor(() => expect(isOpen()).toBe(true));
     await user.keyboard("{End}{Enter}");
-    expect(onSelect.mock.calls).toEqual([["b"]]);
+    expect(onSelect.mock.calls.map((call) => call.slice(0, 1))).toEqual([["b"]]);
   });
 });
 
@@ -210,7 +215,7 @@ describe("a searchable Select", () => {
   it("filters case-insensitively and picks the first match with Enter", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<Select id="s" label="Pick" searchable options={options} onSelect={onSelect} />, {
+    render(<Select id="s" label="Pick" searchable options={options} onValueChange={onSelect} />, {
       wrapper: wrap,
     });
     await open(user);
@@ -219,7 +224,7 @@ describe("a searchable Select", () => {
     await user.keyboard("BRA");
     expect(screen.getAllByRole("option").map((el) => el.textContent)).toEqual(["Bravo"]);
     await user.keyboard("{Enter}");
-    expect(onSelect.mock.calls).toEqual([["b"]]);
+    expect(onSelect.mock.calls.map((call) => call.slice(0, 1))).toEqual([["b"]]);
     expect(field()).toHaveValue("Bravo");
   });
 });
@@ -231,9 +236,9 @@ describe("Select in a Modal", () => {
     const Harness = () => {
       const [open, setOpen] = useState(true);
       return (
-        <Modal open={open} onClose={() => setOpen(false)} title="Settings">
+        <Dialog variant="sheet" open={open} onClose={() => setOpen(false)} title="Settings">
           <Select id="s" label="Pick" options={options} />
-        </Modal>
+        </Dialog>
       );
     };
     render(<Harness />, { wrapper: wrap });

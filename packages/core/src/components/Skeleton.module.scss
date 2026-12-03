@@ -1,19 +1,55 @@
+/* The pulse animates opacity, which the compositor runs off the main thread.
+   It used to animate background-color between two tokens, which no compositor
+   can run: every skeleton on the page cost a style recalc on every frame, for
+   as long as the page loaded (a dashboard with ~230 table skeletons spent
+   2.7 s in style recalc on a 4x-throttled CPU, 0.8 s with opacity).
+
+   One iteration holds $skeleton-cycles pulses. React listens for
+   `animationiteration` on its root, and while a page has that listener
+   Chromium ticks every running animation on the main thread around each
+   iteration boundary, composited or not; a 1.5 s iteration meant a style
+   recalc of every skeleton many times a second. Forty pulses per iteration
+   moves the boundary to once a minute. `ease-in-out` applies to each
+   keyframe segment, so each half pulse still eases. */
+$skeleton-pulse: 1.5s;
+$skeleton-cycles: 40;
+$skeleton-step: 2.5%; // 100% / $skeleton-cycles
+
 @keyframes skeleton-loading {
-    0% {
-        background-color: var(--neutral-background-strong);
-    }
-    50% {
-        background-color: var(--neutral-background-medium);
+    @for $i from 0 through $skeleton-cycles - 1 {
+        #{$i * $skeleton-step} {
+            opacity: 1;
+        }
+        #{($i + 0.5) * $skeleton-step} {
+            opacity: 0.6;
+        }
     }
     100% {
-        background-color: var(--neutral-background-strong);
+        opacity: 1;
     }
 }
 
-.skeleton {
+@mixin pulse {
     animation-name: skeleton-loading;
-    animation-duration: 1.5s;
+    animation-timing-function: ease-in-out;
+    animation-duration: $skeleton-pulse * $skeleton-cycles;
     animation-iteration-count: infinite;
+}
+
+/* A group pulses as one, and the skeletons in it hold still: Table animates
+   each skeleton row instead of every cell in it, a quarter of the
+   animations for the same look. Internal for now. */
+.group {
+    @include pulse;
+}
+
+.skeleton {
+    background-color: var(--neutral-background-strong);
+    @include pulse;
+
+    .group & {
+        animation: none;
+    }
 
     &.block {
         width: 100%;
@@ -79,5 +115,113 @@
             height: var(--static-space-160);
             min-height: var(--static-space-160);
         }
+    }
+}
+
+/* effect="generating": a dot matrix that lights up. A fine grid of dim dots
+   covers the box; soft brand and accent fields drift underneath on their own
+   slow paths, and only show through a second, larger grid of dots, so the
+   dots they pass under swell and take their colour. The grids hold still and
+   only the fields move (transform), so the compositor runs it: no filter, no
+   per-frame paint. Reduced motion keeps one still frame. Children sit above
+   all of it. */
+/* Each field wanders the whole box, corner to corner, on a path of its own;
+   the component starts every field at a random point of its path, so two
+   skeletons side by side never light up in step. */
+@keyframes skeleton-drift-a {
+    0% { transform: translate3d(-55%, -45%, 0) scale(1); }
+    25% { transform: translate3d(50%, -35%, 0) scale(1.2); }
+    50% { transform: translate3d(35%, 45%, 0) scale(0.9); }
+    75% { transform: translate3d(-45%, 30%, 0) scale(1.1); }
+    100% { transform: translate3d(-55%, -45%, 0) scale(1); }
+}
+
+@keyframes skeleton-drift-b {
+    0% { transform: translate3d(45%, 40%, 0) scale(1.1); }
+    25% { transform: translate3d(-50%, 25%, 0) scale(0.9); }
+    50% { transform: translate3d(-30%, -45%, 0) scale(1.2); }
+    75% { transform: translate3d(55%, -30%, 0) scale(1); }
+    100% { transform: translate3d(45%, 40%, 0) scale(1.1); }
+}
+
+@keyframes skeleton-drift-c {
+    0% { transform: translate3d(0%, 50%, 0) scale(1); }
+    25% { transform: translate3d(-55%, -10%, 0) scale(1.15); }
+    50% { transform: translate3d(10%, -50%, 0) scale(0.9); }
+    75% { transform: translate3d(55%, 15%, 0) scale(1.1); }
+    100% { transform: translate3d(0%, 50%, 0) scale(1); }
+}
+
+.skeleton.generating {
+    --skeleton-dot-pitch: var(--static-space-12);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    animation: none;
+    background-color: var(--neutral-background-weak);
+
+    /* The resting grid: small, dim dots everywhere. */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: radial-gradient(
+            circle at center,
+            var(--neutral-alpha-medium) 0 1px,
+            transparent 1.5px
+        );
+        background-size: var(--skeleton-dot-pitch) var(--skeleton-dot-pitch);
+        background-position: center;
+    }
+}
+
+/* The fields show only through larger dots on the same grid. */
+.mist {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(circle at center, #000 0 1.75px, transparent 2.5px);
+    mask-image: radial-gradient(circle at center, #000 0 1.75px, transparent 2.5px);
+    -webkit-mask-size: var(--skeleton-dot-pitch) var(--skeleton-dot-pitch);
+    mask-size: var(--skeleton-dot-pitch) var(--skeleton-dot-pitch);
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.field {
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 60%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--skeleton-field) 0%, var(--skeleton-field) 25%, transparent 100%);
+    will-change: transform;
+    animation: skeleton-drift-a 13s linear infinite;
+
+    &:nth-child(1) {
+        --skeleton-field: var(--brand-color-strong, var(--brand-solid-strong));
+    }
+    &:nth-child(2) {
+        --skeleton-field: var(--accent-color-strong, var(--accent-solid-strong));
+        animation-name: skeleton-drift-b;
+    }
+    &:nth-child(3) {
+        --skeleton-field: var(--brand-color-medium, var(--brand-solid-medium));
+        animation-name: skeleton-drift-c;
+    }
+}
+
+.group .generating .field {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field {
+        animation: none;
     }
 }

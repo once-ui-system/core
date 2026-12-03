@@ -8,7 +8,7 @@ import {
   Icon,
   type IconName,
   Line,
-  Pulse,
+  StatusIndicator,
   Row,
   Schemes,
   Skeleton,
@@ -152,6 +152,14 @@ const NavigationItemComponent: React.FC<{
   // This ensures the section is open when arriving at a page within this section
   const shouldBeOpen = isSelected || hasActiveChild || isParentPath || isPathWithinSection;
 
+  // Opens when navigation lands inside the section, and the reader can still
+  // fold it away. (In 2.x a bare `open` on Accordion did both; in 3.0 `open`
+  // controls it, so the state lives here.)
+  const [open, setOpen] = useState(shouldBeOpen);
+  useEffect(() => {
+    setOpen(shouldBeOpen);
+  }, [shouldBeOpen]);
+
   if (item.children) {
     return (
       <Row
@@ -172,7 +180,8 @@ const NavigationItemComponent: React.FC<{
               paddingRight="16"
               size="s"
               radius="s"
-              open={shouldBeOpen}
+              open={open}
+              onOpenChange={setOpen}
               title={
                 <Row fillWidth vertical="center" textVariant="label-default-m" paddingLeft="4">
                   {item.title}
@@ -219,16 +228,17 @@ const NavigationItemComponent: React.FC<{
       className={depth === 0 ? styles.navigation : undefined}
       href={`/${correctedSlug}`}
     >
-      <Row fillWidth horizontal="between" vertical="center">
-        <Row
-          overflow="hidden"
-          gap="8"
+      <Row fillWidth horizontal="between" vertical="center" gap="8" style={{ minWidth: 0 }}>
+        {/* A text box, not a Row: an ellipsis needs the text in a block, and
+            the tag beside it keeps its size while the title gives way. */}
+        <Text
+          truncate
           onBackground="neutral-strong"
           textVariant={`label-${isSelected ? "strong" : "default"}-${depth === 0 ? "m" : "s"}`}
-          style={{ textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+          style={{ minWidth: 0 }}
         >
-          {item.label || item.title}
-        </Row>
+          {item.navLabel || item.label || item.title}
+        </Text>
         {(() => {
           /* Availability outranks recency. Something can be both new and
              unreleased, and in a column this narrow only one of the two fits —
@@ -238,7 +248,7 @@ const NavigationItemComponent: React.FC<{
           if (item.status) {
             const { tag, scheme } = AVAILABILITY[item.status];
             return (
-              <Tag scheme={scheme} size="s">
+              <Tag tone={scheme} size="s" style={{ flexShrink: 0 }}>
                 {tag}
               </Tag>
             );
@@ -252,24 +262,22 @@ const NavigationItemComponent: React.FC<{
              green, which is both unreadable and the whole meaning resting on
              colour. The dot stays as the thing that catches the eye; the word
              says which it is. */
-          const recency = (variant: ColorScheme | undefined) => (
+          /* One dot for every tag, whatever the page's front matter says: the
+             pages' own `navTagVariant` mixed tones the dot could not paint
+             (`cyan` drew nothing) and the age fade turned it grey or orange,
+             so three "New" items in a row looked like three different
+             things. The tag still disappears after 60 days. */
+          if (item.updatedAt) {
+            const age = Date.now() - new Date(item.updatedAt).getTime();
+            if (age > 60 * 24 * 60 * 60 * 1000) return null;
+          }
+          return (
             <Row gap="4" vertical="center" flex={0}>
-              <Pulse scheme={variant} size="s" />
-              <Text variant="label-default-xs" onBackground="neutral-medium">
+              <StatusIndicator pulse tone="brand" size="s" />
+              <Text textVariant="label-default-xs" onBackground="neutral-medium">
                 {item.navTag}
               </Text>
             </Row>
-          );
-
-          if (!item.updatedAt) return recency(item.navTagVariant);
-          const age = Date.now() - new Date(item.updatedAt).getTime();
-          if (age > 60 * 24 * 60 * 60 * 1000) return null;
-          return recency(
-            age > 30 * 24 * 60 * 60 * 1000
-              ? "neutral"
-              : age > 20 * 24 * 60 * 60 * 1000
-                ? "warning"
-                : item.navTagVariant,
           );
         })()}
       </Row>
@@ -322,8 +330,8 @@ const ResourceLinkComponent: React.FC<{
       </Row>
       {tag && (
         <Row gap="4" vertical="center" flex={0}>
-          <Pulse scheme="brand" size="s" />
-          <Text variant="label-default-xs" onBackground="neutral-medium">
+          <StatusIndicator pulse tone="brand" size="s" />
+          <Text textVariant="label-default-xs" onBackground="neutral-medium">
             {tag}
           </Text>
         </Row>

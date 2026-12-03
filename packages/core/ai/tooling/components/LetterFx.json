@@ -1,0 +1,31 @@
+{
+ "name": "LetterFx",
+ "group": "fx",
+ "importFrom": "@once-ui-system/fx",
+ "props": {
+  "children": "!ReactNode",
+  "trigger": "\"hover\" | \"instant\" | \"custom\" = hover",
+  "speed": "Speed = medium",
+  "charset": "string | string[] = defaultCharset",
+  "onTrigger": "(triggerFn: () => void) => void",
+  "className": "string",
+  "style": "React.CSSProperties"
+ },
+ "tags": [
+  "effect",
+  "marketing"
+ ],
+ "pairsWith": [
+  "Heading",
+  "Column"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "Speed": [
+   "number",
+   "medium",
+   "slow",
+   "fast"
+  ]
+ }
+}

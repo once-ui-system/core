@@ -1,0 +1,34 @@
+{
+ "name": "Toast",
+ "group": "components",
+ "props": {
+  "className": "string",
+  "tone": "!Tone",
+  "showIcon": "boolean = true",
+  "onClose": "() => void",
+  "action": "React.ReactNode",
+  "children": "!React.ReactNode",
+  "duration": "number = 6000",
+  "announce": "boolean = true"
+ },
+ "tags": [
+  "feedback"
+ ],
+ "pairsWith": [
+  "ToastProvider",
+  "useToast"
+ ],
+ "avoid": "Rendering it directly — call addToast from useToast",
+ "mixinsRef": [],
+ "types": {
+  "Tone": [
+   "neutral",
+   "brand",
+   "accent",
+   "info",
+   "danger",
+   "warning",
+   "success"
+  ]
+ }
+}

@@ -5,10 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Flex } from "../components/Flex";
 import { Grid } from "../components/Grid";
-import { MasonryGrid } from "../components/MasonryGrid";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import type { SpacingToken } from "../types";
-import { STATIC_SPACING_TOKENS, sizeValue } from "../utils/layoutClasses";
+import { STATIC_SPACING_TOKENS, sizeValue, tokenLength as t } from "../utils/layoutClasses";
 
 /**
  * `ServerFlex`, `ClientFlex` and `ServerGrid` each kept their own list of the
@@ -50,7 +49,7 @@ describe("size tokens", () => {
     }
     expect(sizeValue("m", "width")).toBe("var(--responsive-width-m)");
     expect(sizeValue("m", "height")).toBe("var(--responsive-height-m)");
-    expect(sizeValue(12, "width")).toBe("12rem");
+    expect(sizeValue(12, "width")).toBe(t(12));
     expect(sizeValue("50%", "width")).toBe("50%");
     expect(sizeValue("calc(100% - 1rem)", "height")).toBe("calc(100% - 1rem)");
     expect(sizeValue("73", "width")).toBeUndefined();
@@ -61,12 +60,13 @@ describe("size tokens", () => {
   it("writes every step as a Flex size on the server", () => {
     for (const token of STATIC_SPACING_TOKENS) {
       const t = token as SpacingToken;
-      const style = styleOf(
-        renderToStaticMarkup(<Flex width={t} height={t} minWidth={t} maxHeight={t} />),
-      );
+      const html = renderToStaticMarkup(<Flex width={t} height={t} minWidth={t} maxHeight={t} />);
+      const style = styleOf(html);
       expect(style, token).toContain(`width:var(--static-space-${token})`);
       expect(style, token).toContain(`height:var(--static-space-${token})`);
-      expect(style, token).toContain(`min-width:var(--static-space-${token})`);
+      // `minWidth="0"` is the `min-width-0` class rather than an inline value.
+      if (token === "0") expect(html, token).toContain("min-width-0");
+      else expect(style, token).toContain(`min-width:var(--static-space-${token})`);
       expect(style, token).toContain(`max-height:var(--static-space-${token})`);
     }
   });
@@ -90,12 +90,12 @@ describe("size tokens", () => {
     expect(flex.style.minHeight).toBe("var(--static-space-72)");
   });
 
-  it("writes 72 as a MasonryGrid gap", () => {
+  it("writes 72 as a masonry Grid gap", () => {
     const { container } = render(
       <LayoutProvider>
-        <MasonryGrid gap="72">
+        <Grid masonry gap="72">
           <span>a</span>
-        </MasonryGrid>
+        </Grid>
       </LayoutProvider>,
     );
     const grid = container.querySelector(".display-flex") as HTMLElement;

@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
-import gotchas from "../../ai/gotchas.json";
-import spec from "../../ai/spec.json";
+import gotchas from "../../ai/tooling/gotchas.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * A gotcha is one rule an agent reads next to the components it names. A
- * component name the spec does not have points the agent at nothing, and the
- * 2.1 behaviour fixes need their notes so agents stop writing the workarounds
- * (toast refs, remount keys, local pickers) the apps carried.
+ * component name the spec does not have points the agent at nothing. The 2.1
+ * behaviour fixes keep their notes so agents stop writing the workarounds
+ * (toast refs, remount keys, local pickers) the apps carried, worded as what to
+ * do now: a "Fixed in" history lesson costs every bundle bytes and teaches
+ * nothing.
  */
 type Gotcha = { rule: string; components: string[] };
 const entries = Object.entries(gotchas as Record<string, Gotcha>);
@@ -25,8 +27,12 @@ describe("ai gotchas", () => {
     "NumberInput.value",
     "Select.closed",
     "Button.trigger",
-    "ContextMenu.contents",
-  ])("%s says what 2.1 fixed", (id) => {
-    expect((gotchas as Record<string, Gotcha>)[id]?.rule).toMatch(/^Fixed in 2\.1: /);
+    "Dropdown.contents",
+  ])("%s keeps its note, worded as what to do", (id) => {
+    expect((gotchas as Record<string, Gotcha>)[id]?.rule).toBeTruthy();
+  });
+
+  it("words no rule as version history", () => {
+    expect(entries.filter(([, g]) => /^Fixed in/.test(g.rule)).map(([id]) => id)).toEqual([]);
   });
 });

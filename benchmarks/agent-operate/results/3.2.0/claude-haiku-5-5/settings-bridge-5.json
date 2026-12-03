@@ -1,0 +1,189 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 14,
+  "turns": 8,
+  "usage": {
+    "input": 18,
+    "output": 1067,
+    "cacheRead": 22937,
+    "cacheWrite": 4516
+  },
+  "cost": 0.0013291700000000002,
+  "seconds": 6.212,
+  "stop": "end_turn",
+  "finalText": "Your settings are updated and saved: display name is \"Ada Lovelace\", email is \"ada@example.com\", timezone is Central European Time, product updates are off, and the weekly digest is set to send at 7. I re-opened the notifications tab after saving and the changes are still there.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setOpen",
+            "args": [
+              true
+            ]
+          }
+        ]
+      },
+      "bytes": 328
+    },
+    {
+      "name": "query",
+      "input": {
+        "text": "Central European"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          }
+        ]
+      },
+      "bytes": 119
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1323
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c5",
+            "action": "setOpen",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 237
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "profile"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c6",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 87
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1073
+    }
+  ],
+  "pageErrors": []
+}

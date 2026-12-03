@@ -2,30 +2,15 @@
 
 .navIcon {
     @include touch.target;
+    color: var(--neutral-on-background-strong);
 }
 
-.line {
-    background-color: var(--neutral-on-background-strong);
-    height: 1px;
-    width: var(--static-space-24);
-    transition: transform 0.3s ease;
-    position: absolute;
-    left: 50%;
-    top: 50%;
+// The menu icon: caps and joins from the theme, like every built-in icon.
+.glyph {
+    display: inline-flex;
 
-    &:first-child {
-        transform: translateX(-50%) translateY(calc(-1 * var(--static-space-4)));
+    svg {
+        stroke-linecap: var(--icon-linecap, round);
+        stroke-linejoin: var(--icon-linejoin, round);
     }
-    
-    &:last-child {
-        transform: translateX(-50%) translateY(var(--static-space-4));
-    }    
-}
-
-.active:first-child {
-    transform: translateX(-50%) translateY(0) rotate(45deg);
-}
-
-.active:last-child {
-    transform: translateX(-50%) translateY(0) rotate(-45deg);
 }

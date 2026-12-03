@@ -1,0 +1,92 @@
+{
+ "name": "Dropdown",
+ "group": "components",
+ "props": {
+  "fillWidth": "boolean",
+  "minWidth": "number | CSSUnit",
+  "maxWidth": "number | CSSUnit",
+  "minHeight": "number | CSSUnit",
+  "placement": "Placement",
+  "trigger": "!ReactNode",
+  "children": "ReactNode",
+  "openOn": "\"click\" | \"hover\" | \"contextmenu\" = click",
+  "openDelay": "number",
+  "closeDelay": "number",
+  "disabled": "boolean",
+  "contents": "boolean",
+  "selectedOption": "string",
+  "style": "React.CSSProperties",
+  "className": "string",
+  "onSelect": "(value: string) => void",
+  "closeAfterClick": "boolean",
+  "handleArrowNavigation": "boolean",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void",
+  "nested": "boolean",
+  "navigationLayout": "NavigationLayout",
+  "columns": "number | string",
+  "optionsCount": "number",
+  "dropdownId": "string",
+  "disableTriggerClick": "boolean",
+  "alignSelected": "boolean",
+  "onFocusCapture": "React.FocusEventHandler<HTMLDivElement>",
+  "onBlurCapture": "React.FocusEventHandler<HTMLDivElement>"
+ },
+ "tags": [
+  "overlay",
+  "navigation",
+  "action"
+ ],
+ "pairsWith": [
+  "Option",
+  "Submenu",
+  "Button",
+  "Column"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "CSSUnit": [
+   "`${number}px`",
+   "`${number}rem`",
+   "`${number}em`",
+   "`${number}ch`",
+   "`${number}%`",
+   "`${number}vh`",
+   "`${number}vw`",
+   "`${number}dvh`",
+   "`${number}dvw`",
+   "`${number}svh`",
+   "`${number}svw`",
+   "`${number}lvh`",
+   "`${number}lvw`",
+   "`${number}vmin`",
+   "`${number}vmax`",
+   "`${number}cqw`",
+   "`${number}cqh`",
+   "`calc(${string})`",
+   "`min(${string})`",
+   "`max(${string})`",
+   "`clamp(${string})`",
+   "`var(${string})`"
+  ],
+  "NavigationLayout": [
+   "grid",
+   "row",
+   "column"
+  ],
+  "Placement": [
+   "top",
+   "right",
+   "bottom",
+   "left",
+   "top-end",
+   "top-start",
+   "right-end",
+   "right-start",
+   "bottom-end",
+   "bottom-start",
+   "left-end",
+   "left-start"
+  ]
+ }
+}

@@ -3,7 +3,7 @@ title: "Design system for AI coding agents"
 docs: "once-ui/ai-coding"
 github: "packages/core/src/components/ai-coding.mdx"
 navLabel: "AI coding"
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-02"
 summary: "Once UI is an agentic design system: compact rules, a component catalog, task bundles and gold examples that Claude, Cursor and other coding agents follow."
 navIcon: "code"
 ---
@@ -14,22 +14,23 @@ Once UI is an [agentic design system](https://once-ui.com/agentic-design-system)
 
 ## Agent harness (recommended for codegen)
 
-For **writing UI code**, use the harness — not full doc pages. Bootstrap plus one task bundle is about 45–50KB, read in two or three steps.
+For **writing UI code**, use the harness — not full doc pages. An agent reads `AGENTS.md` and one Markdown task bundle, in one step: about 45KB in all.
 
 | Artifact | URL | When to load |
 |----------|-----|--------------|
-| Manifest | [/ai/manifest.json](/ai/manifest.json) | Entry point — lists all harness files, and in `imports` every entry point (`/data`, `/code`, `/media`, `/mdx`, `/next`, `/config`) with its exports |
-| Compact rules | [/ai/rules.compact.md](/ai/rules.compact.md) | Always, before any UI task (~7KB) |
-| Component catalog | [/ai/catalog.json](/ai/catalog.json) | Pick components by purpose; also lists the icon names |
-| Task index | [/ai/tasks/index.json](/ai/tasks/index.json) | Match user intent → a task id (`pricing`, `dashboard`…) |
-| Task bundle | [/ai/bundles/pricing.json](/ai/bundles/pricing.json) | One file per task: the task, every component slice it names, their types, mixins and gotchas |
-| Component slice | [/ai/components/Grid.json](/ai/components/Grid.json) | Only for a component the bundle doesn't have — one file per component, with its types and `importFrom` when it is not on the package root |
-| Tokens | [/ai/tokens.json](/ai/tokens.json) | Design tokens, mixins and layout shorthands |
-| Functions | [/ai/functions.json](/ai/functions.json) | The hooks and helpers (`useHotkeys`, `defineConfig`, `createMdxComponents`, the OG route handlers) with their signatures and types |
-| Spec | [/ai/spec.json](/ai/spec.json) | Everything above in one 131KB file, for tooling. Agents don't need it |
-| Gold example | [/ai/examples/*.tsx](/ai/examples/marketing-hero.tsx) | Mimic structure for the task type |
-| Pro blocks | [/ai/examples/blocks/manifest.json](/ai/examples/blocks/manifest.json) | Production-quality composition references |
-| Gotchas | [/ai/gotchas.json](/ai/gotchas.json) | When using Background, Card, RevealFx, Fade, and for the behaviour fixed in 2.1 (Toast, NumberInput, Select, ContextMenu) |
+| Task bundle | [/ai/bundles/pricing.md](/ai/bundles/pricing.md) | The one file an agent reads: the rules scoped to the task, every component it needs with props and types, gotchas, the quality bar and a gold example skeleton. `AGENTS.md` maps tasks to bundles; `page.md` is the default |
+| Component index | [/ai/index.md](/ai/index.md) | Every component in one line each, grouped by purpose (also at the end of `page.md`) |
+| Component slice | [/ai/components/Grid.md](/ai/components/Grid.md) | Only for a component the bundle doesn't have, read with the bundle |
+| Manifest | [/ai/manifest.json](/ai/manifest.json) | For tools: lists every harness file, and in `imports` every entry point (`/data`, `/code`, `/media`, `/mdx`, `/next`, `/config`) with its exports |
+| Compact rules | [/ai/rules.compact.md](/ai/rules.compact.md) | For a system prompt; the bundles carry the same rules |
+| Component catalog | [/ai/catalog.json](/ai/catalog.json) | For tools: each component's purpose and import path |
+| Task index | [/ai/tasks/index.json](/ai/tasks/index.json) | For tools: intent → task id (`pricing`, `dashboard`…) |
+| JSON bundle and slice | [/ai/bundles/pricing.json](/ai/bundles/pricing.json), [/ai/components/Grid.json](/ai/components/Grid.json) | For tools: the same content as structured data |
+| Tokens, functions, spec | [/ai/tokens.json](/ai/tokens.json), [/ai/functions.json](/ai/functions.json), [/ai/spec.json](/ai/spec.json) | For tools. Agents don't need them |
+| Gold examples, Pro blocks | [/ai/examples/blocks/manifest.json](/ai/examples/blocks/manifest.json) | Full examples and production composition references |
+| Gotchas | [/ai/gotchas.json](/ai/gotchas.json) | For tools; each bundle carries its own |
+
+In the npm package the tool-only files live under `ai/tooling/`; the export map and these URLs keep their old paths.
 
 **npm imports** (version-pinned):
 
@@ -40,47 +41,69 @@ npx once-ui-init-agent   # writes AGENTS.md, CLAUDE.md and a Cursor rule in your
 
 ```tsx
 // Conceptual — read in your agent environment
-// @once-ui-system/core/ai/manifest.json
-// @once-ui-system/core/ai/rules.compact.md
-// @once-ui-system/core/ai/bundles/pricing.json
+// node_modules/@once-ui-system/core/AGENTS.md
+// node_modules/@once-ui-system/core/ai/bundles/pricing.md
 ```
 
 Machine-readable discovery: `onceUi` field in `@once-ui-system/core` `package.json`.
 
 **Workflow:**
 
-1. Load `rules.compact.md` and `catalog.json`
-2. Resolve intent → pick a task from `tasks/index.json` and read its bundle (e.g. `bundles/pricing.json`). Read everything you need in one step: an agent re-sends every file it has read on each later turn
-3. Fetch a component slice only for a component the bundle doesn't have
-4. Read the gold example for structure; for production fidelity, read matching **Pro blocks** from `examples/blocks/manifest.json`
-5. Generate code
-6. Validate: `npx once-ui-validate-ai-code path/to/file.tsx` (in a Next.js app it also checks that `LayoutProvider` comes from `@once-ui-system/core/next`)
+1. Read `AGENTS.md`, pick the one bundle that fits (`ai/bundles/page.md` when none does)
+2. Read that bundle, a slice (`ai/components/<Name>.md`) for each component it lacks and the files you will change, all in one step: an agent re-sends every file it has read on each later turn. Read one bundle, never two
+3. Generate code, and put every file in the final reply
+4. Validate: `npx once-ui-validate-ai-code path/to/file.tsx` (in a Next.js app it also checks that `LayoutProvider` comes from `@once-ui-system/core/next`)
 
-## MCP Server (exploratory docs)
+## MCP server
 
-For **how does X work?** questions, agents can pull docs through [Context7's MCP server](https://context7.com/once-ui-system/core).
+Once UI ships its own MCP server in `@once-ui-system/core`. It runs on your machine over stdio and answers from the harness of the version you install: no account, no network, nothing hosted.
 
-To configure it:
-
-1. Open `mcp_config.json` in File / Preferences / Settings / Plugins
-
-2. Add the following configuration:
+Add it to your agent's MCP config (`.mcp.json` for Claude Code, `.cursor/mcp.json` for Cursor, `mcp_config.json` for Windsurf):
 
 ```json
 {
   "mcpServers": {
-    "context7": {
+    "once-ui": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
+      "args": ["-y", "-p", "@once-ui-system/core@next", "once-ui-mcp"]
     }
   }
 }
 ```
 
-3. Restart your IDE
-4. Run: `get-library-docs /once-ui-system/core`
+Drop `@next` once 3.0 is the `latest` release. In a project that already has the package installed, `"command": "npx", "args": ["once-ui-mcp"]` uses that copy.
 
-Use Context7 for exploration. Use the harness for codegen.
+| Tool | What it returns |
+| --- | --- |
+| `search_components` | Components for a need ("date range", "toast"), with the entry point to import each from |
+| `get_component` | A component's import, props with types and defaults, what it pairs with, and its gotchas |
+| `get_type` | What a type or inherited prop group allows: `TShirtSizes`, `IconName`, `SpacingProps` |
+| `get_task` | The task bundles: components, recipes and a worked example for a whole page |
+| `get_rules` | The codegen rules, compact or full |
+| `validate_code` | The checks of `once-ui-validate-ai-code`, on code the agent just wrote |
+| `get_brand` | The app's own brand, read from its files: schemes, exact colour, fonts, logo files with the `<Logo>` to render them, the mascot. Run from the app's root, or pass `dir` |
+
+## Hosted MCP on once-ui.com
+
+The local server above knows the library. The hosted one at `https://once-ui.com/api/mcp` works with your Once UI account: it generates and saves brands with Brand Kit, and directs films with [Once UI Film](/film). It signs in with OAuth: your agent finds the sign-in on its own and you approve it once on once-ui.com. The CLI's `once-ui login` token works too.
+
+```bash
+claude mcp add --transport http once-ui https://once-ui.com/api/mcp
+```
+
+Other agents take the URL as a remote MCP connector.
+
+| Tool | What it does |
+| --- | --- |
+| `generate_brand`, `refine_brand`, `get_generation` | Generate a brand from a description, refine a generation, read one back |
+| `save_brand`, `list_brands`, `get_brand`, `delete_brand` | Your saved brands |
+| `get_allowance` | How many generations you have left today |
+| `film_list_scenes` | Film's scenes with their props, the house rules and example films |
+| `film_check` | Checks a film.json: scene names, props, timing, length |
+| `film_my_mascot` | Your own mascot, ready to star in the `mascot` scene |
+| `film_open` | A link that opens the film in Studio to play, tweak and render |
+
+For open questions about the docs, [Context7](https://context7.com/once-ui-system/core) also indexes them (`npx -y @upstash/context7-mcp@latest`, then `get-library-docs /once-ui-system/core`).
 
 ## Syntax advantage
 

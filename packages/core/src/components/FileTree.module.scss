@@ -15,15 +15,12 @@
 }
 
 /* Indent with a margin so the highlight starts at the row's own depth and
-   every row stretches to the same right edge. Files have no disclosure
-   chevron, so their indent also covers its width and gap, keeping their icon
-   aligned with sibling folders' icons and the padding equal on both sides. */
+   every row stretches to the same right edge. The disclosure chevron sits at
+   the row's end, so a folder that opens and a file beside it start their icon
+   at the same place and nothing is indented to make room for it. */
 .item > .itemContent {
   min-height: var(--static-space-32);
-  margin-inline-start: calc(
-    (var(--tree-depth) - 1) * var(--static-space-20) + var(--tree-leaf, 0) *
-      (var(--static-space-12) + var(--static-space-8))
-  );
+  margin-inline-start: calc((var(--tree-depth) - 1) * var(--static-space-20));
   padding-inline: var(--static-space-8);
 }
 
@@ -68,6 +65,7 @@
 }
 
 .label {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

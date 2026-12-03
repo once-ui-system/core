@@ -1,0 +1,19 @@
+{
+ "name": "VisuallyHidden",
+ "group": "components",
+ "props": {
+  "children": "ReactNode",
+  "focusable": "boolean = false",
+  "className": "string",
+  "style": "React.CSSProperties",
+  "as": "ElementType = span"
+ },
+ "tags": [
+  "accessibility"
+ ],
+ "pairsWith": [
+  "Button",
+  "SmartLink"
+ ],
+ "mixinsRef": []
+}

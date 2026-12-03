@@ -45,10 +45,25 @@ navTagVariant: "success"
 
 - The label's `htmlFor` points at the control's `id`. The control keeps its own `id`; a control without one gets a generated id.
 - `aria-describedby` lists the control's own description first, then the error, then the hint.
-- While `error` is set the control is `aria-invalid`. `Input`, `Textarea` and the fields built on them, such as `Select`, `PasswordInput` and `NumberInput`, also draw their error styling, with no separate `error` prop.
+- While `error` is set the control is `aria-invalid`. `Input` (with any `type`, `"password"` included), `Textarea` and the fields built on them, such as `Select` and `NumberInput`, also draw their error styling, with no separate `error` prop.
 - `required` adds `aria-required` and an asterisk after the label. The asterisk is hidden from screen readers so it is not read out twice.
 
 The hint stays visible while the error shows, so the instruction is still there when the user goes back to fix the value.
+
+## Field or Input alone
+
+`Input` and `Textarea` work on their own: a floating `label` inside the box, and `description` and `errorMessage` under it at the same 16px inset as the text. That suits a single field, like a search box or a settings row.
+
+In a form, wrap each control in a `Field`. The label sits above the box, the hint and error start under the label, and every control in the form, `Select` or a custom picker included, looks the same. `FormErrorSummary` links to the ids a `Field` wires.
+
+Inside a `Field`, give the label, hint and error to the `Field` and leave the control's own `label`, `description` and `errorMessage` unset. Set both and you get two labels, and messages at two different insets; in development the control warns in the console.
+
+```tsx
+// One label, messages under it
+<Field label="Email" hint="We never share it" error={errors.email}>
+  <Input id="email" />
+</Field>
+```
 
 ## Any control
 
@@ -78,7 +93,7 @@ A `Field` takes `span` like any other field, and lays out in a `Form` grid. With
         <Input id="field-last" />
       </Field>
       <Field label="Bio" hint="Shown on your profile." span={2}>
-        <Textarea id="field-bio" lines={3} />
+        <Textarea id="field-bio" lines={{ min: 3 }} />
       </Field>
     </Form>
   }
@@ -89,7 +104,7 @@ A `Field` takes `span` like any other field, and lays out in a `Form` grid. With
     <Field label="First name"><Input id="first" /></Field>
     <Field label="Last name"><Input id="last" /></Field>
     <Field label="Bio" hint="Shown on your profile." span={2}>
-        <Textarea id="bio" lines={3} />
+        <Textarea id="bio" lines={{ min: 3 }} />
     </Field>
 </Form>`,
       language: "tsx",

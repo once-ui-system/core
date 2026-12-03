@@ -5,15 +5,16 @@
  * package, so its live examples render with the components that version
  * ships. The stable build is the site itself; every other version is
  * deployed separately and mounted under its `path` (docs.once-ui.com/beta,
- * docs.once-ui.com/v1) by a rewrite to its `origin`. That build runs with
- * `basePath` set to the same path, so its links, assets and API calls stay
- * inside it.
+ * docs.once-ui.com/v1) by a rewrite to its `origin`. A mounted build runs
+ * with `basePath` set to the same path, so its links, assets and API calls
+ * stay inside it. A version that is not mounted yet is served at the root of
+ * its own `origin`, so its build has no `basePath`: see `basePath` below.
  *
  * This file is plain JavaScript because next.config.mjs reads it to set
  * `basePath` and the rewrites. `versions.ts` adds the types.
  *
  * `CURRENT_VERSION` says which entry this build is. It is the one line a
- * version branch changes: the 3.0 branch sets it to "3".
+ * version branch changes: main is "3", the stable 3.0 docs.
  */
 
 /** The public address of the docs. Every version is reached through it. */
@@ -23,24 +24,25 @@ export const SITE_URL = process.env.NEXT_PUBLIC_DOCS_SITE_URL || "https://docs.o
 export const VERSIONS = [
   {
     id: "3",
-    label: "3.0 beta",
-    npmTag: "next",
-    status: "beta",
-    path: "/beta",
-    origin: "https://next.docs.once-ui.com",
-    branch: "feat/3-0-breaking-cleanup",
-    published: true,
-    mounted: false,
-    samePaths: true,
-  },
-  {
-    id: "2",
-    label: "2.x",
+    label: "3.0",
     npmTag: "latest",
     status: "stable",
     path: "",
     origin: SITE_URL,
     branch: "main",
+    published: true,
+    mounted: true,
+    samePaths: true,
+  },
+  {
+    // The frozen 2.x docs, built from `docs-v2` (cut from v2.8.0) with
+    // basePath /v2, mounted here like 1.x.
+    id: "2",
+    label: "2.x",
+    status: "legacy",
+    path: "/v2",
+    origin: "https://v2.docs.once-ui.com",
+    branch: "docs-v2",
     published: true,
     mounted: true,
     samePaths: true,
@@ -58,9 +60,15 @@ export const VERSIONS = [
   },
 ];
 
-export const CURRENT_VERSION = process.env.NEXT_PUBLIC_DOCS_VERSION || "2";
+export const CURRENT_VERSION = process.env.NEXT_PUBLIC_DOCS_VERSION || "3";
 
 export const currentVersion = VERSIONS.find((v) => v.id === CURRENT_VERSION) ?? VERSIONS[0];
+
+/**
+ * This build's `basePath`: the version's `path` once the stable site mounts
+ * it there, "" while it is served at the root of its own `origin`.
+ */
+export const basePath = currentVersion.mounted ? currentVersion.path : "";
 
 /**
  * Where a version's build answers. A test or preview run can point one at

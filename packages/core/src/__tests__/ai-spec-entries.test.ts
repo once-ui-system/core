@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import manifest from "../../ai/manifest.json";
-import spec from "../../ai/spec.json";
+import manifest from "../../ai/tooling/manifest.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * 2.1 added three entry points (`/mdx`, `/config`, and the OG handlers on
@@ -25,7 +25,7 @@ const functions = (spec as unknown as { functions: Record<string, Fn> }).functio
 const types = spec.types as unknown as Record<string, unknown>;
 const imports = (manifest as unknown as { imports: Record<string, Row> }).imports;
 const slice = (name: string) =>
-  path.join(__dirname, "..", "..", "ai", "components", `${name}.json`);
+  path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`);
 
 const MDX = "@once-ui-system/core/mdx";
 const NEXT = "@once-ui-system/core/next";
@@ -85,19 +85,13 @@ describe("harness entry points", () => {
     expect((components.LayoutProvider as { extends?: string[] }).extends).toBeUndefined();
   });
 
-  it.each([
-    "Tabs",
-    "TabList",
-    "Tab",
-    "TabPanel",
-    "Drawer",
-    "VisuallyHidden",
-    "Breadcrumbs",
-    "KeyTip",
-  ])("has %s on the root", (name) => {
-    expect(components[name]).toBeDefined();
-    expect(components[name].importFrom).toBeUndefined();
-  });
+  it.each(["Tabs", "TabList", "Tab", "TabPanel", "Drawer", "VisuallyHidden", "Breadcrumbs", "Kbd"])(
+    "has %s on the root",
+    (name) => {
+      expect(components[name]).toBeDefined();
+      expect(components[name].importFrom).toBeUndefined();
+    },
+  );
 
   it("tells an agent in the manifest which specifier holds what", () => {
     expect(imports[MDX]).toMatchObject({ peer: "prismjs" });
@@ -108,11 +102,32 @@ describe("harness entry points", () => {
     expect(imports[NEXT].exports).toEqual(
       expect.arrayContaining(["LayoutProvider", "createOgFetchRoute", "createOgProxyRoute"]),
     );
-    expect(imports[CONFIG].exports).toEqual(["defineConfig"]);
+    expect(imports[CONFIG].exports).toEqual(["defineConfig", "themePreset", "themePresets"]);
     expect(imports[CONFIG].types).toContain("OnceUIConfig");
-    expect(imports["@once-ui-system/core/components/<Name>"].exports).toEqual([
+    // 3.0 (B2, F9): no `./components/*` subpath; the players live on `./media`
+    // beside Scrubber, CompareImage and MediaUpload, and EmojiPicker on `./emoji`.
+    expect(Object.keys(imports).filter((specifier) => specifier.includes("/components"))).toEqual(
+      [],
+    );
+    expect(imports["@once-ui-system/core/media"]).toMatchObject({ peer: "compressorjs" });
+    expect([...(imports["@once-ui-system/core/media"].exports ?? [])].sort()).toEqual([
+      "CompareImage",
       "MediaAudioPlayer",
+      "MediaLibrary",
+      "MediaPicker",
+      "MediaUpload",
       "MediaVideoPlayer",
+      "Scrubber",
+      "ScrubberFilmstrip",
+      "ScrubberWaveform",
+      "createMemoryMediaAdapter",
+      "formatMediaSize",
+      "mediaKindOfFile",
     ]);
+    expect(imports["@once-ui-system/core/media"].types).toEqual(
+      expect.arrayContaining(["MediaAudioPlayerProps", "ScrubberProps", "MediaUploadProps"]),
+    );
+    expect(imports["@once-ui-system/core/emoji"].exports).toEqual(["EmojiPicker"]);
+    expect(imports["@once-ui-system/core/emoji"].types).toEqual(["EmojiPickerProps"]);
   });
 });

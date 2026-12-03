@@ -43,16 +43,24 @@ export const Hero5: React.FC<React.ComponentProps<typeof Row>> = ({ ...flex }) =
           slide: (
             <Row fill>
               <Media src={src} alt={title} />
-              <Row position="absolute" fill padding="xl" horizontal="center" vertical="end">
-                <Fade position="absolute" bottom="0" to="top" fillWidth height={12} />
+              <Row
+                position="absolute"
+                top="0"
+                left="0"
+                fill
+                padding="xl"
+                horizontal="center"
+                vertical="end"
+              >
+                <Fade position="absolute" bottom="0" to="top" fillWidth height="12rem" />
                 <Row themeBorder="rounded" position="absolute" top="20" right="20" zIndex={1} fit>
                   <Button size="s" href={href} prefixIcon="cart" weight="default">
                     {cta}
                   </Button>
                 </Row>
                 <Column align="center" gap="16">
-                  <Heading variant="display-strong-l">{title}</Heading>
-                  <Text onBackground="neutral-weak" variant="heading-default-l">
+                  <Heading textVariant="display-strong-l">{title}</Heading>
+                  <Text onBackground="neutral-weak" textVariant="heading-default-l">
                     {subtitle}
                   </Text>
                 </Column>

@@ -8,6 +8,7 @@ import { SegmentedControl } from "../components/SegmentedControl";
 import styles from "../components/SegmentedControl.module.scss";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 const wrap = ({ children }: { children: React.ReactNode }) => (
   <LayoutProvider>{children}</LayoutProvider>
@@ -21,7 +22,7 @@ const buttons = [
 /** No `aria-controls` pointing at panels that do not exist (ROADMAP W3). */
 describe("SegmentedControl accessibility", () => {
   it("sets no aria-controls when no panel id is given", async () => {
-    const { container } = render(<SegmentedControl buttons={buttons} onChange={() => {}} />, {
+    const { container } = render(<SegmentedControl buttons={buttons} onValueChange={() => {}} />, {
       wrapper: wrap,
     });
 
@@ -39,7 +40,7 @@ describe("SegmentedControl accessibility", () => {
             { value: "monthly", label: "Monthly", "aria-controls": "monthly-panel" },
             { value: "yearly", label: "Yearly", "aria-controls": "yearly-panel" },
           ]}
-          onChange={() => {}}
+          onValueChange={() => {}}
         />
         <div id="monthly-panel" role="tabpanel" aria-label="Monthly prices" />
         <div id="yearly-panel" role="tabpanel" aria-label="Yearly prices" hidden />
@@ -57,14 +58,14 @@ describe("SegmentedControl accessibility", () => {
   it("moves between segments with the arrow keys and selects with Enter", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<SegmentedControl buttons={buttons} onChange={onChange} />, { wrapper: wrap });
+    render(<SegmentedControl buttons={buttons} onValueChange={onChange} />, { wrapper: wrap });
 
     await user.tab();
     expect(screen.getByRole("tab", { name: "Monthly" })).toHaveFocus();
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Yearly" })).toHaveFocus();
     await user.keyboard("{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith("yearly");
+    expect(onChange).toHaveBeenLastCalledWith("yearly", undefined, changeDetails);
     expect(screen.getByRole("tab", { name: "Yearly" })).toHaveAttribute("aria-selected", "true");
   });
 });
@@ -100,7 +101,7 @@ describe("SegmentedControl keeps the selected option in view", () => {
       .mock.calls.map(([options]) => (options as ScrollToOptions).left);
 
   it("scrolls the strip, not the page, to a selected option out of view", () => {
-    render(<SegmentedControl buttons={six} value="e" onChange={vi.fn()} />, { wrapper: wrap });
+    render(<SegmentedControl buttons={six} value="e" onValueChange={vi.fn()} />, { wrapper: wrap });
     // "e" spans 400–500px; its right edge lands 40px short of the strip's 200px.
     expect(scrolledBy()).toEqual([500 - 160]);
     // The strip that moved is the Scroller's scrolling row, around the options' row.
@@ -109,9 +110,12 @@ describe("SegmentedControl keeps the selected option in view", () => {
   });
 
   it("has no axe violations once it overflows and shows a scroll button", async () => {
-    const { container } = render(<SegmentedControl buttons={six} value="a" onChange={vi.fn()} />, {
-      wrapper: wrap,
-    });
+    const { container } = render(
+      <SegmentedControl buttons={six} value="a" onValueChange={vi.fn()} />,
+      {
+        wrapper: wrap,
+      },
+    );
     expect(await screen.findByRole("button", { name: "Scroll Next" })).toBeInTheDocument();
     // The button sits beside the tablist, not inside it: a tablist owns only tabs.
     expect(screen.getByRole("tablist")).not.toContainElement(
@@ -121,7 +125,7 @@ describe("SegmentedControl keeps the selected option in view", () => {
   });
 
   it("leaves a strip alone when the selected option is in view", () => {
-    render(<SegmentedControl buttons={six} value="a" onChange={vi.fn()} />, { wrapper: wrap });
+    render(<SegmentedControl buttons={six} value="a" onValueChange={vi.fn()} />, { wrapper: wrap });
     // "a" spans 0–100px at the start of the strip, where there is no
     // Previous button to clear.
     expect(scrolledBy()).toEqual([]);
@@ -131,7 +135,7 @@ describe("SegmentedControl keeps the selected option in view", () => {
 describe("SegmentedControl's name", () => {
   it("goes to the tablist", async () => {
     const { container } = render(
-      <SegmentedControl aria-label="Billing period" buttons={buttons} onChange={vi.fn()} />,
+      <SegmentedControl aria-label="Billing period" buttons={buttons} onValueChange={vi.fn()} />,
       { wrapper: wrap },
     );
     expect(screen.getByRole("tablist", { name: "Billing period" })).toContainElement(
@@ -144,7 +148,9 @@ describe("SegmentedControl's name", () => {
 describe("Scroller", () => {
   it("forwards its ref, as SegmentedControl's does", () => {
     const ref = createRef<HTMLDivElement>();
-    render(<SegmentedControl ref={ref} buttons={buttons} onChange={vi.fn()} />, { wrapper: wrap });
+    render(<SegmentedControl ref={ref} buttons={buttons} onValueChange={vi.fn()} />, {
+      wrapper: wrap,
+    });
     expect(ref.current).toContainElement(screen.getByRole("tab", { name: "Monthly" }));
   });
 });
@@ -157,7 +163,7 @@ describe("Scroller", () => {
 describe("SegmentedControl without scrolling", () => {
   it("renders no Scroller, and its options share the row and may shrink", () => {
     const { container } = render(
-      <SegmentedControl scroll={false} buttons={buttons} onChange={vi.fn()} />,
+      <SegmentedControl scroll={false} buttons={buttons} onValueChange={vi.fn()} />,
       { wrapper: wrap },
     );
     expect(container.querySelector(`.${scrollerStyles.scroller}`)).toBeNull();
@@ -170,7 +176,7 @@ describe("SegmentedControl without scrolling", () => {
   });
 
   it("keeps the scroll strip by default", () => {
-    const { container } = render(<SegmentedControl buttons={buttons} onChange={vi.fn()} />, {
+    const { container } = render(<SegmentedControl buttons={buttons} onValueChange={vi.fn()} />, {
       wrapper: wrap,
     });
     expect(container.querySelector(`.${scrollerStyles.scroller}`)).not.toBeNull();
@@ -180,7 +186,12 @@ describe("SegmentedControl without scrolling", () => {
 
   it("does not share the row when fillWidth is off", () => {
     render(
-      <SegmentedControl scroll={false} fillWidth={false} buttons={buttons} onChange={vi.fn()} />,
+      <SegmentedControl
+        scroll={false}
+        fillWidth={false}
+        buttons={buttons}
+        onValueChange={vi.fn()}
+      />,
       { wrapper: wrap },
     );
     const tab = screen.getByRole("tab", { name: "Monthly" });
@@ -198,17 +209,17 @@ describe("SegmentedControl without scrolling", () => {
         scroll={false}
         aria-label="Billing period"
         buttons={buttons}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper: wrap },
     );
     expect(ref.current).toContainElement(screen.getByRole("tablist", { name: "Billing period" }));
     await user.click(screen.getByRole("tab", { name: "Yearly" }));
-    expect(onChange).toHaveBeenCalledWith("yearly", expect.anything());
+    expect(onChange).toHaveBeenCalledWith("yearly", expect.anything(), changeDetails);
     expect(screen.getByRole("tab", { name: "Yearly" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("is uncontrolled without onChange, starting from defaultValue", async () => {
+  it("is uncontrolled without onValueChange, starting from defaultValue", async () => {
     const user = userEvent.setup();
     render(<SegmentedControl scroll={false} buttons={buttons} defaultValue="yearly" />, {
       wrapper: wrap,
@@ -285,32 +296,73 @@ describe("SegmentedControl's sliding background", () => {
     expect(screen.getByRole("tab", { name: "Yearly" })).toHaveClass(styles.onPill);
   });
 
-  it("stays out of compact and sliding={false}, where the option keeps its own background", () => {
-    for (const props of [{ compact: true }, { sliding: false }]) {
-      const { container, unmount } = render(<SegmentedControl buttons={buttons} {...props} />, {
-        wrapper: wrap,
-      });
-      expect(pillOf(container)).toBeNull();
-      expect(screen.getByRole("tab", { name: "Monthly" })).not.toHaveClass(styles.onPill);
-      unmount();
-    }
+  it("stays out of sliding={false}, where the option keeps its own background", () => {
+    const { container } = render(<SegmentedControl buttons={buttons} sliding={false} />, {
+      wrapper: wrap,
+    });
+    expect(pillOf(container)).toBeNull();
+    expect(screen.getByRole("tab", { name: "Monthly" })).not.toHaveClass(styles.onPill);
+  });
+
+  it("slides in compact too, inside a bordered track", () => {
+    const { container } = render(<SegmentedControl buttons={buttons} compact />, { wrapper: wrap });
+    expect(pillOf(container)).not.toBeNull();
+    expect(screen.getByRole("tablist")).toHaveClass("neutral-border-alpha-weak", "padding-2");
+  });
+
+  it("takes the pill's corners from a radius token, not a computed style", () => {
+    const { container } = render(
+      <SegmentedControl buttons={buttons.map((b) => ({ ...b, radius: "s" as const }))} />,
+      { wrapper: wrap },
+    );
+    expect((pillOf(container) as HTMLElement).style.borderRadius).toBe("var(--radius-s)");
   });
 });
 
 describe("SegmentedControl rail radius", () => {
-  it("follows the options' size plus its 4px padding", () => {
+  const rail = (container: HTMLElement) =>
+    container.querySelector(`.${styles.rail}`) as HTMLElement;
+  const two = (extra: Record<string, unknown>) => [
+    { value: "a", label: "A", ...extra },
+    { value: "b", label: "B", ...extra },
+  ];
+
+  it("nests round the options' radius token plus the 4px padding", () => {
     for (const size of ["s", "m", "l"] as const) {
-      const { container, unmount } = render(
-        <SegmentedControl
-          buttons={[
-            { value: "a", label: "A", size },
-            { value: "b", label: "B", size },
-          ]}
-        />,
-        { wrapper: wrap },
-      );
-      expect(container.querySelector(`.radius-${size}-4`)).not.toBeNull();
+      const { container, unmount } = render(<SegmentedControl buttons={two({ size })} />, {
+        wrapper: wrap,
+      });
+      const style = rail(container).style;
+      expect(style.getPropertyValue("--segmented-control-inner")).toBe(`var(--radius-${size})`);
+      expect(style.getPropertyValue("--segmented-control-pad")).toBe("var(--static-space-4)");
       unmount();
     }
+  });
+
+  it("nests round small options in compact too, by 2px instead of a fixed l", () => {
+    const { container } = render(<SegmentedControl compact buttons={two({ size: "s" })} />, {
+      wrapper: wrap,
+    });
+    const style = rail(container).style;
+    expect(style.getPropertyValue("--segmented-control-inner")).toBe("var(--radius-s)");
+    expect(style.getPropertyValue("--segmented-control-pad")).toBe("var(--static-space-2)");
+    expect(container.querySelector(".radius-l")).toBeNull();
+  });
+
+  it("follows an explicit radius over the size, and none", () => {
+    const { container, rerender } = render(
+      <SegmentedControl buttons={two({ size: "l", radius: "xs" })} />,
+      { wrapper: wrap },
+    );
+    expect(rail(container).style.getPropertyValue("--segmented-control-inner")).toBe(
+      "var(--radius-xs)",
+    );
+    rerender(<SegmentedControl buttons={two({ radius: "none" })} />);
+    expect(rail(container).style.getPropertyValue("--segmented-control-inner")).toBe("0px");
+  });
+
+  it("leaves the inner radius to CSS (and the density) when the options have no size", () => {
+    const { container } = render(<SegmentedControl buttons={two({})} />, { wrapper: wrap });
+    expect(rail(container).style.getPropertyValue("--segmented-control-inner")).toBe("");
   });
 });

@@ -93,3 +93,15 @@ describe("NavIcon", () => {
     await expectNoAxeViolations(container);
   });
 });
+
+describe("NavIcon glyph", () => {
+  it("draws the menu icon's three lines and marks the open state", () => {
+    const { container, rerender } = render(<NavIcon active={false} />, { wrapper });
+    const icon = container.querySelector('[data-icon="menu"]');
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelectorAll("path")).toHaveLength(3);
+    expect(icon).not.toHaveAttribute("data-active");
+    rerender(<NavIcon active />);
+    expect(container.querySelector('[data-icon="menu"]')).toHaveAttribute("data-active");
+  });
+});

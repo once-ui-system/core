@@ -135,10 +135,12 @@ describe("CodeBlock interaction", () => {
     expect(document.body.style.overflow).toBe("hidden");
     expect(screen.getAllByRole("button", { name: "Exit fullscreen" }).length).toBeGreaterThan(0);
     await user.keyboard("{Escape}");
-    await waitFor(() =>
-      expect(screen.queryAllByRole("button", { name: "Exit fullscreen" })).toHaveLength(0),
-    );
-    expect(document.body.style.overflow).toBe("");
+    // The portal unmounts first and the effect cleanup restores the page's
+    // overflow after it, so wait for both rather than read overflow at once.
+    await waitFor(() => {
+      expect(screen.queryAllByRole("button", { name: "Exit fullscreen" })).toHaveLength(0);
+      expect(document.body.style.overflow).toBe("");
+    });
   });
 
   it("expands a collapsed block on View code", async () => {
@@ -147,7 +149,7 @@ describe("CodeBlock interaction", () => {
     render(
       <CodeBlock
         compact
-        isCollapsible
+        collapsible
         maxLines={3}
         codes={[{ code: long, language: "ts", label: "Long" }]}
       />,

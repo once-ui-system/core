@@ -1,6 +1,17 @@
 "use client";
 
-import { Button, Column, Row, SegmentedControl, Tag, Text, useToast } from "@once-ui-system/core";
+import { StyleOverlay } from "@once-ui-system/blocks";
+import {
+  Button,
+  Column,
+  Icon,
+  IconButton,
+  Row,
+  SegmentedControl,
+  Tag,
+  Text,
+  useToast,
+} from "@once-ui-system/core";
 import { CodeBlock } from "@once-ui-system/core/code";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { harness } from "@/resources/prompts";
@@ -38,6 +49,11 @@ export interface BlockExampleDef {
   previewHeight?: PreviewHeight;
   /** Title/description fallback for examples that have no entry in resources/blocks.js */
   meta?: ExampleMeta;
+  /**
+   * Full-bleed preview: skip the Sections/Misc frame padding so a block's own
+   * background reaches the frame's edges. Defaults to the page's `bleed`.
+   */
+  bleed?: boolean;
 }
 
 interface BlockPageProps {
@@ -47,6 +63,8 @@ interface BlockPageProps {
   reloadButton?: boolean;
   /** Default preview sizing for all examples on the page; "fixed" for previews that fill their frame (dashboards, sidebars) */
   previewHeight?: PreviewHeight;
+  /** Full-bleed previews for every example on the page (heroes, backgrounds): no frame padding. */
+  bleed?: boolean;
 }
 
 export interface ExampleMeta {
@@ -110,7 +128,7 @@ ${sources}`;
  */
 function renderBlock(example: BlockExampleDef, framed: boolean, isFixed: boolean) {
   const rendered = <BlockErrorBoundary key={example.id}>{example.render()}</BlockErrorBoundary>;
-  if (!framed) return rendered;
+  if (!framed || example.bleed) return rendered;
   return (
     <Row
       fillWidth
@@ -119,7 +137,7 @@ function renderBlock(example: BlockExampleDef, framed: boolean, isFixed: boolean
       horizontal="center"
       vertical="start"
       center={false}
-      minHeight={24}
+      minHeight="24rem"
       padding="l"
     >
       {rendered}
@@ -134,7 +152,7 @@ function BuiltWith({ sources }: { sources: string[] }) {
   if (!components.length) return null;
   return (
     <Row flex={1} minWidth={0} wrap gap="8" vertical="center">
-      <Text variant="label-default-s" onBackground="neutral-weak" marginRight="4">
+      <Text textVariant="label-default-s" onBackground="neutral-weak" marginRight="4">
         Built with
       </Text>
       {components.map((name) => {
@@ -232,9 +250,9 @@ function BlockExample({
     const prompt = buildBlockPrompt(title, description, codes.slice(1));
     try {
       await navigator.clipboard.writeText(prompt);
-      addToast({ variant: "success", message: `Prompt for ${title} copied` });
+      addToast({ tone: "success", message: `Prompt for ${title} copied` });
     } catch {
-      addToast({ variant: "danger", message: "Couldn't copy to the clipboard" });
+      addToast({ tone: "danger", message: "Couldn't copy to the clipboard" });
     }
   };
 
@@ -244,7 +262,7 @@ function BlockExample({
     selectedTab !== 0 ? undefined : inView ? (
       renderBlock(example, framed, isFixed)
     ) : (
-      <Row fillWidth minHeight={24} />
+      <Row fillWidth minHeight="24rem" />
     );
 
   // Content-sized on the preview tab (capped at 80vh); the code view and
@@ -274,7 +292,19 @@ function BlockExample({
       <CodeBlock
         className={styles.frame}
         lineNumbers
-        styleButton
+        actions={
+          <StyleOverlay>
+            <IconButton
+              size="m"
+              variant="tertiary"
+              tooltip="Style"
+              tooltipPosition="bottom"
+              aria-label="Open the style panel"
+            >
+              <Icon name="sparkle" size="s" onBackground="neutral-weak" />
+            </IconButton>
+          </StyleOverlay>
+        }
         reloadButton={reloadButton}
         fullscreenButton
         copyButton
@@ -296,14 +326,20 @@ function BlockExample({
 
 export function BlockPage({
   category,
-  examples,
+  examples: pageExamples,
   reloadButton,
   previewHeight = "auto",
+  bleed = false,
 }: BlockPageProps) {
   const meta = findCategoryMeta(category);
   const framed = FRAMED_GROUPS.has(findCategoryGroup(category) ?? "");
   const groupTitle = findCategoryGroupTitle(category);
 
+  // A page-wide `bleed` applies to every example that does not set its own.
+  const examples: BlockExampleDef[] = pageExamples.map((example) => ({
+    ...example,
+    bleed: example.bleed ?? bleed,
+  }));
   const exampleById = new Map(examples.map((example) => [example.id, example]));
   const metaByTitle = new Map((meta?.examples ?? []).map((entry) => [entry.title, entry]));
 
@@ -407,13 +443,13 @@ export function BlockPage({
       aside={
         browsable ? (
           <Row gap="16" vertical="center" wrap>
-            <Text variant="label-default-s" onBackground="neutral-weak">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
               {ordered.length} variants
             </Text>
             <SegmentedControl
               fillWidth={false}
               value={mode}
-              onChange={(value) => setMode(value as ViewMode)}
+              onValueChange={(value) => setMode(value as ViewMode)}
               buttons={[
                 { value: "focus", label: "Focus" },
                 { value: "all", label: "All blocks" },

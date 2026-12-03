@@ -6,12 +6,9 @@ alwaysApply: false
 
 # Once UI codegen harness
 
-Before generating or editing Once UI UI code in this project:
+Work in as few turns as you can. Before writing Once UI code, read every file you need in one step, by path, with all the read calls in that one turn and no folder listings: `node_modules/@once-ui-system/core/AGENTS.md`, the one bundle from its table that fits the task (`node_modules/@once-ui-system/core/ai/bundles/<task>.md`), `node_modules/@once-ui-system/core/ai/components/<Name>.md` for each component it lacks, and the project files you will change. Read one bundle, never two. Never open `node_modules/@once-ui-system/core/ai/tooling/`: it is for tools. Then write every file of the app in your final reply, each under its path, including any file you described or planned earlier.
 
-1. Read `node_modules/@once-ui-system/core/AGENTS.md`: it lists the task bundles
-2. Read the closest bundle, `ai/bundles/{id}.md`, with any project files you need, in one step. It is complete (rules, component props, types, gotchas and a gold example), so write from it
-3. Open `ai/components/<Name>.json` only for a component the bundle does not list, all in one step. Never open `ai/spec.json`
-4. Validate output: `npx once-ui-validate-ai-code path/to/file.tsx`
+Validate output: `npx once-ui-validate-ai-code path/to/file.tsx`
 
 ## Next.js apps
 
@@ -24,7 +21,3 @@ renders `SmartLink`, `Button href`, `Media` and the rest as plain `<a>` and `<im
 - Use `Flex direction="column"` when `Column` works; same for `Row`
 - Use `fillWidth fillHeight` when `fill` works
 - Use `Card` for static panels (use the surface recipe on `Column`)
-
-## Remote fallback
-
-https://docs.once-ui.com/ai/manifest.json

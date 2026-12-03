@@ -1,0 +1,58 @@
+{
+ "name": "DataThemeProvider",
+ "group": "contexts",
+ "props": {
+  "children": "!ReactNode",
+  "variant": "ChartVariant",
+  "mode": "ChartMode",
+  "height": "number | CSSUnit",
+  "axis": "{ stroke: string; }",
+  "tick": "{ fill: string; fontSize: number; line: boolean; }"
+ },
+ "tags": [
+  "provider",
+  "data"
+ ],
+ "pairsWith": [
+  "ThemeProvider",
+  "LineChart",
+  "BarChart"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "CSSUnit": [
+   "`${number}px`",
+   "`${number}rem`",
+   "`${number}em`",
+   "`${number}ch`",
+   "`${number}%`",
+   "`${number}vh`",
+   "`${number}vw`",
+   "`${number}dvh`",
+   "`${number}dvw`",
+   "`${number}svh`",
+   "`${number}svw`",
+   "`${number}lvh`",
+   "`${number}lvw`",
+   "`${number}vmin`",
+   "`${number}vmax`",
+   "`${number}cqw`",
+   "`${number}cqh`",
+   "`calc(${string})`",
+   "`min(${string})`",
+   "`max(${string})`",
+   "`clamp(${string})`",
+   "`var(${string})`"
+  ],
+  "ChartMode": [
+   "categorical",
+   "divergent",
+   "sequential"
+  ],
+  "ChartVariant": [
+   "flat",
+   "outline",
+   "gradient"
+  ]
+ }
+}

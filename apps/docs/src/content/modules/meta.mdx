@@ -16,7 +16,7 @@ function:
 <CodeBlock
   marginTop="16"
   marginBottom="24"
-  codeHeight={20}
+  codeHeight="20rem"
   lineNumbers
   codes={[
     {
@@ -38,6 +38,35 @@ export async function generateMetadata() {
   ]}
 />
 
+## Canonical URL
+
+Each page names its own URL, `baseURL` plus `path`, as canonical, so search
+engines index one address for it. Pass `canonical` to name another, or
+`canonical: false` to leave the tag out.
+
+Call <InlineCode>Meta.generate</InlineCode> in pages, not in a layout. Next
+passes a layout's metadata down to every page that has none of its own, so a
+layout's canonical would make each of those pages name the layout's URL. A layout
+that sets site-wide metadata uses `Meta.layout` (below), which leaves the
+canonical, `og:url` and alternates out. `once-ui-validate-ai-code` flags a
+layout that calls `Meta.generate`.
+
+## Layout metadata
+
+For a layout, use <InlineCode>Meta.layout</InlineCode> (also exported as `createLayoutMetadata`): the site's title, description, base URL and social card, with no canonical, no `og:url` and no language alternates. Pages under it that call `Meta.generate` with their own `path` set those.
+
+```tsx
+// app/layout.tsx
+export async function generateMetadata() {
+  return Meta.layout({
+    title: "Acme",
+    description: "Invoices that send themselves.",
+    baseURL: "https://acme.com",
+    image: "/og.jpg",
+  });
+}
+```
+
 ## Advanced setup
 
 For larger sites, store your metadata in a central configuration file to maintain
@@ -50,7 +79,7 @@ Store your site-wide metadata in a configuration file:
 <CodeBlock
   marginTop="16"
   marginBottom="24"
-  codeHeight={20}
+  codeHeight="20rem"
   lineNumbers
   codes={[
     {
@@ -82,7 +111,7 @@ Reference the configuration in your pages:
 <CodeBlock
   marginTop="16"
   marginBottom="24"
-  codeHeight={20}
+  codeHeight="20rem"
   lineNumbers
   codes={[
     {
@@ -136,7 +165,7 @@ The `Meta.generate` function will generate all necessary meta tags for SEO and s
 <CodeBlock
   marginTop="16"
   marginBottom="24"
-  codeHeight={30}
+  codeHeight="30rem"
   lineNumbers
   codes={[
     {
@@ -149,6 +178,8 @@ The `Meta.generate` function will generate all necessary meta tags for SEO and s
 <meta property="og:title" content="Once UI: Build the future">
 <meta property="og:description" content="An open-source design system for indie creators to ship like teams of 10+ alone.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://once-ui.com">
+
 <meta property="og:url" content="https://once-ui.com">
 <meta property="og:image" content="https://once-ui.com/images/cover.jpg">
 

@@ -1,0 +1,37 @@
+{
+ "name": "MapPin",
+ "group": "map",
+ "importFrom": "@once-ui-system/core/map",
+ "props": {
+  "children": "React.ReactNode",
+  "prefix": "React.ReactNode",
+  "icon": "IconName",
+  "variant": "\"pill\" | \"icon\" | \"dot\"",
+  "active": "boolean = false",
+  "tone": "MapTone",
+  "href": "string",
+  "onClick": "(event: React.MouseEvent<HTMLElement>) => void"
+ },
+ "tags": [
+  "map",
+  "location"
+ ],
+ "pairsWith": [
+  "MapMarker",
+  "MapMarkers"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "MapTone": [
+   "neutral",
+   "brand",
+   "accent",
+   "info",
+   "danger",
+   "warning",
+   "success"
+  ]
+ }
+}

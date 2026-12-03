@@ -1,0 +1,55 @@
+{
+ "name": "Kbar",
+ "group": "modules",
+ "props": {
+  "items": "!KbarItem[]",
+  "children": "React.ReactNode",
+  "size": "TShirtSizes",
+  "placeholder": "string",
+  "filter": "KbarFilter",
+  "labels": "KbarLabels",
+  "open": "boolean",
+  "defaultOpen": "boolean = false",
+  "onOpenChange": "(open: boolean) => void"
+ },
+ "tags": [
+  "navigation",
+  "overlay"
+ ],
+ "pairsWith": [
+  "Kbd",
+  "Dialog"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "KbarFilter": "(items: KbarItem[], query: string) => KbarItem[]",
+  "KbarItem": {
+   "id": "!string",
+   "name": "!string",
+   "section": "!string",
+   "shortcut": "string[]",
+   "keywords": "string",
+   "href": "string",
+   "perform": "() => void",
+   "icon": "IconName",
+   "description": "ReactNode",
+   "placeholder": "string"
+  },
+  "KbarLabels": {
+   "dialog": "string",
+   "results": "string",
+   "noResults": "string",
+   "navigate": "string",
+   "goTo": "string"
+  },
+  "TShirtSizes": [
+   "s",
+   "xl",
+   "l",
+   "m",
+   "xs"
+  ]
+ }
+}

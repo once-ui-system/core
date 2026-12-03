@@ -10,12 +10,12 @@ import {
   Icon,
   IconButton,
   type IconName,
-  MatrixFx,
   Media,
   Row,
   Tag,
   Text,
 } from "@once-ui-system/core";
+import { MatrixFx } from "@once-ui-system/fx";
 
 const social = [
   { icon: "github" as const, href: "#" },
@@ -29,7 +29,7 @@ const featured = {
     "How a single theme file keeps complex brand systems predictable across dozens of surfaces.",
   publishedAt: "Jul 8, 2026",
   tag: "Design",
-  image: "/images/products/docs-02.jpg",
+  image: "/images/backgrounds/7.jpg",
   author: { name: "Ryan Ford", avatar: "/images/creators/ryan.jpg" },
 };
 
@@ -111,11 +111,13 @@ function ResourceCard({
         }}
       >
         <Column paddingY="20" paddingX="24" gap="8" align="center" horizontal="center">
-          <Icon name={icon} size="s" padding="8" radius="m" border marginBottom="12" />
-          <Heading as="h2" variant="heading-strong-xl">
+          <Row fit padding="8" radius="m" border marginBottom="12">
+            <Icon name={icon} size="s" />
+          </Row>
+          <Heading as="h2" textVariant="heading-strong-xl">
             {title}
           </Heading>
-          <Text variant="body-default-s" onBackground="neutral-weak">
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
             {description}
           </Text>
         </Column>
@@ -129,7 +131,7 @@ export const Blog4 = (flex: React.ComponentProps<typeof Column>) => {
     <Column fillWidth horizontal="center" paddingY="24" gap="56" {...flex}>
       <Column maxWidth="l" gap="40" paddingX="16">
         <Row fillWidth horizontal="between" vertical="center" paddingX="8">
-          <Heading variant="heading-strong-xl">Blog</Heading>
+          <Heading textVariant="heading-strong-xl">Blog</Heading>
           <Row gap="8">
             {social.map((item) => (
               <IconButton
@@ -152,27 +154,36 @@ export const Blog4 = (flex: React.ComponentProps<typeof Column>) => {
               src={featured.image}
               alt={`Cover image of ${featured.title}`}
             />
-            <Column
-              fill
+            <Background
               position="absolute"
-              vertical="end"
-              padding="32"
-              gap="12"
-              background="overlay"
-            >
-              <Tag scheme="brand" size="s">
+              top="0"
+              left="0"
+              fill
+              pointerEvents="none"
+              gradient={{
+                display: true,
+                x: "50%",
+                y: "100%",
+                width: 640,
+                height: 340,
+                colorStart: "page-background",
+                colorEnd: "static-transparent",
+              }}
+            />
+            <Column fill position="absolute" top="0" left="0" vertical="end" padding="32" gap="12">
+              <Tag tone="brand" size="s">
                 {featured.tag}
               </Tag>
-              <Heading as="h2" variant="display-strong-xs">
+              <Heading as="h2" textVariant="display-strong-xs">
                 {featured.title}
               </Heading>
-              <Text variant="body-default-m" onBackground="neutral-weak" wrap="balance">
+              <Text textVariant="body-default-m" onBackground="neutral-weak" wrap="balance">
                 {featured.excerpt}
               </Text>
               <Row gap="12" vertical="center">
                 <Avatar src={featured.author.avatar} size="s" />
-                <Text variant="label-default-s">{featured.author.name}</Text>
-                <Text variant="label-default-s" onBackground="neutral-weak">
+                <Text textVariant="label-default-s">{featured.author.name}</Text>
+                <Text textVariant="label-default-s" onBackground="neutral-weak">
                   {featured.publishedAt}
                 </Text>
               </Row>
@@ -187,9 +198,9 @@ export const Blog4 = (flex: React.ComponentProps<typeof Column>) => {
         </Row>
 
         <Column fillWidth gap="24">
-          <Heading as="h2" paddingX="8">
-            Recent posts
-          </Heading>
+          <Column paddingX="8">
+            <Heading as="h2">Recent posts</Heading>
+          </Column>
           <Grid fillWidth columns={2} gap="56" s={{ columns: 1 }}>
             {posts.map((post) => (
               <Card
@@ -212,19 +223,19 @@ export const Blog4 = (flex: React.ComponentProps<typeof Column>) => {
                 <Column gap="8" paddingX="8">
                   <Row gap="8" vertical="center">
                     <Tag size="s">{post.tag}</Tag>
-                    <Text variant="label-default-s" onBackground="neutral-weak">
+                    <Text textVariant="label-default-s" onBackground="neutral-weak">
                       {post.publishedAt}
                     </Text>
                   </Row>
-                  <Heading as="h3" variant="heading-strong-m">
+                  <Heading as="h3" textVariant="heading-strong-m">
                     {post.title}
                   </Heading>
-                  <Text variant="body-default-s" onBackground="neutral-weak" wrap="balance">
+                  <Text textVariant="body-default-s" onBackground="neutral-weak" wrap="balance">
                     {post.excerpt}
                   </Text>
                   <Row gap="8" vertical="center">
                     <Avatar src={post.author.avatar} size="xs" />
-                    <Text variant="label-default-s">{post.author.name}</Text>
+                    <Text textVariant="label-default-s">{post.author.name}</Text>
                   </Row>
                 </Column>
               </Card>

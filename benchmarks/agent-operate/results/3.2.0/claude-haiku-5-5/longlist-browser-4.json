@@ -1,0 +1,53 @@
+{
+  "task": "longlist",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 5,
+  "turns": 4,
+  "usage": {
+    "input": 10,
+    "output": 316,
+    "cacheRead": 19122,
+    "cacheWrite": 14651
+  },
+  "cost": 0.002181595,
+  "seconds": 3.174,
+  "stop": "end_turn",
+  "finalText": "The billing country is now set to Uruguay, changed from Germany. The page shows no separate save button for this field, so I didn't look for one.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e76",
+        "element": "Billing country combobox"
+      },
+      "bytes": 13263
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 13256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e1164",
+        "element": "Uruguay option"
+      },
+      "bytes": 2225
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    }
+  ],
+  "pageErrors": []
+}

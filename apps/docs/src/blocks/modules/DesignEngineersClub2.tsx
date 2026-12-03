@@ -4,15 +4,13 @@ import {
   type Flex,
   Heading,
   Icon,
-  LetterFx,
   Mask,
   Media,
-  ParticleFx,
   Row,
   SmartLink,
   Text,
-  TiltFx,
 } from "@once-ui-system/core";
+import { LetterFx, ParticleFx, TiltFx } from "@once-ui-system/fx";
 
 import type { ReactNode } from "react";
 
@@ -53,7 +51,7 @@ export function DesignEngineersClub2({ children, ...flex }: DesignEngineersClub2
           left="0"
           fillWidth
           interactive
-          speed={1}
+          speed={3.33}
           density={20}
           intensity={40}
           color="brand-on-background-strong"
@@ -67,7 +65,7 @@ export function DesignEngineersClub2({ children, ...flex }: DesignEngineersClub2
           left="0"
           fillWidth
           interactive
-          speed={1}
+          speed={3.33}
           size="1"
           density={40}
           intensity={40}
@@ -79,6 +77,8 @@ export function DesignEngineersClub2({ children, ...flex }: DesignEngineersClub2
           radius="xl"
           pointerEvents="none"
           position="absolute"
+          top="0"
+          left="0"
           m={{
             position: "relative",
           }}
@@ -95,17 +95,17 @@ export function DesignEngineersClub2({ children, ...flex }: DesignEngineersClub2
             <Column fill gap="40" horizontal="center" vertical="between">
               <Row gap="m" vertical="center">
                 <Icon name="discord" />
-                <Text variant="label-default-s">/</Text>
-                <Text variant="label-default-s">Once UI</Text>
+                <Text textVariant="label-default-s">/</Text>
+                <Text textVariant="label-default-s">Once UI</Text>
               </Row>
               <Column gap="4" fillWidth horizontal="center">
-                <Heading align="center" as="h2" variant="display-strong-xs">
+                <Heading align="center" as="h2" textVariant="display-strong-xs">
                   Design Engineers Club
                 </Heading>
                 <Text
                   align="center"
                   onBackground="neutral-medium"
-                  variant="heading-default-xs"
+                  textVariant="heading-default-xs"
                   wrap="balance"
                 >
                   Break boundaries. Build with intention.
@@ -119,7 +119,7 @@ export function DesignEngineersClub2({ children, ...flex }: DesignEngineersClub2
                       pointerEvents: "all",
                     }}
                   >
-                    <Text variant="code-default-s">
+                    <Text textVariant="code-default-s">
                       <LetterFx>Join 1k+ creators</LetterFx>
                     </Text>
                   </Button>

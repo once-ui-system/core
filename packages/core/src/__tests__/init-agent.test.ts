@@ -5,7 +5,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const require = createRequire(import.meta.url);
-const { run, MARKER_START, MARKER_END } = require("../../scripts/init-agent.js");
+const { run, MARKER_START, MARKER_END } = require("../../scripts/init-agent.cjs");
 
 type Result = { path: string; status: string; reason?: string };
 
@@ -39,8 +39,37 @@ describe("once-ui-init-agent", () => {
       expect(text.startsWith(`# ${file}`)).toBe(true);
       expect(text).toContain(MARKER_START);
       expect(text).toContain(MARKER_END);
-      expect(text).toContain("ai/manifest.json");
     }
+  });
+
+  // Agents broke these rules when AGENTS.md alone stated them and kept them
+  // as an instruction (December 2026 benchmark), so the section an agent
+  // loads with the project states them first, short, with the paths to read.
+  it("leads with the reading rules and the paths to read", () => {
+    const dir = project();
+    run({ cwd: dir });
+    for (const file of ["AGENTS.md", "CLAUDE.md", ".cursor/rules/once-ui-codegen.mdc"]) {
+      const text = read(dir, file);
+      for (const rule of [
+        "Work in as few turns as you can",
+        "in one step, by path",
+        "no folder listings",
+        "node_modules/@once-ui-system/core/AGENTS.md",
+        "node_modules/@once-ui-system/core/ai/components/<Name>.md",
+        "Read one bundle, never two",
+        "Never open `node_modules/@once-ui-system/core/ai/tooling/`",
+        "write every file of the app in your final reply, each under its path",
+      ]) {
+        expect(text, `${file}: ${rule}`).toContain(rule);
+      }
+    }
+    const section = read(dir, "CLAUDE.md");
+    expect(section).toContain(
+      "`node_modules/@once-ui-system/core/ai/bundles/app-shell.md` | App shell |",
+    );
+    expect(section.indexOf("Work in as few turns")).toBeLessThan(section.indexOf("| Bundle |"));
+    // Short enough to sit in every session's context.
+    expect(Buffer.byteLength(section)).toBeLessThan(3_000);
   });
 
   it("points a Next.js app at the /next LayoutProvider", () => {

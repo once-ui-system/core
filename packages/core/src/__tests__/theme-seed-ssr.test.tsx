@@ -7,7 +7,7 @@ import { ThemeInit } from "../components/ThemeInit";
 import { ThemeProvider } from "../contexts/ThemeProvider";
 import {
   customSchemeProperties,
-  generateColorScheme,
+  generateSeededScheme,
   schemeAlphaVariants,
 } from "../utils/colorScheme";
 
@@ -50,7 +50,7 @@ describe("ThemeInit renders a seeded scheme on the server", () => {
     expect(css?.startsWith("html:root{")).toBe(true);
     expect(markup.indexOf("<style")).toBeLessThan(markup.indexOf("<script"));
 
-    const scheme = generateColorScheme(SEED);
+    const scheme = generateSeededScheme(SEED);
     if (!scheme) throw new Error("seed did not parse");
     const expected: Record<string, string> = {};
     for (const [weight, value] of Object.entries(scheme)) {
@@ -123,7 +123,13 @@ describe("the properties are the ones the CSS reads", () => {
       const block = tokens.match(new RegExp(`\\[data-${scheme}="custom"\\]\\s*\\{([^}]*)\\}`));
       if (!block) throw new Error(`no [data-${scheme}="custom"] block`);
       const read = [...block[1].matchAll(/var\((--scheme-[\w-]+)\)/g)].map((m) => m[1]).sort();
-      const written = Object.keys(customSchemeProperties({ [scheme]: SEED })).sort();
+      // A pale seed adds its own solids and on-solid text (brand and accent).
+      const written = [
+        ...new Set([
+          ...Object.keys(customSchemeProperties({ [scheme]: SEED })),
+          ...Object.keys(customSchemeProperties({ [scheme]: "#d4f43c" })),
+        ]),
+      ].sort();
       expect(written).toEqual(read);
     }
   });

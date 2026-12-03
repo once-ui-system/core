@@ -1,0 +1,53 @@
+{
+  "task": "longlist",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 4,
+  "turns": 4,
+  "usage": {
+    "input": 10,
+    "output": 400,
+    "cacheRead": 13006,
+    "cacheWrite": 7560
+  },
+  "cost": 0.0012760599999999999,
+  "seconds": 6.469,
+  "stop": "end_turn",
+  "finalText": "The billing country is now set to Uruguay, changed from Germany. I didn't touch the API key or webhook URL fields.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e76",
+        "element": "Billing country combobox"
+      },
+      "bytes": 13263
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e76",
+        "text": "Uruguay",
+        "submit": true
+      },
+      "error": true,
+      "bytes": 38
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e1164",
+        "element": "Uruguay option"
+      },
+      "bytes": 2225
+    }
+  ],
+  "pageErrors": []
+}

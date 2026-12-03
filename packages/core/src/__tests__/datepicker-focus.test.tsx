@@ -4,6 +4,7 @@ import type React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { DatePicker } from "../components/DatePicker";
 import { LayoutProvider } from "../contexts/LayoutProvider";
+import { changeDetails } from "../test/changeDetails";
 
 /**
  * DatePicker focused its selected day on a timer once it was ready and on
@@ -34,7 +35,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
 
 describe("DatePicker focus", () => {
   it("takes no focus as it mounts", async () => {
-    render(<DatePicker value={jan(5)} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
     await settle();
     expect(document.body).toHaveFocus();
@@ -44,7 +45,7 @@ describe("DatePicker focus", () => {
     render(
       <>
         <input aria-label="Name" />
-        <DatePicker value={jan(5)} onChange={vi.fn()} />
+        <DatePicker value={jan(5)} onValueChange={vi.fn()} />
       </>,
       { wrapper },
     );
@@ -55,11 +56,11 @@ describe("DatePicker focus", () => {
   });
 
   it("takes no focus when its value is changed from outside", async () => {
-    const { rerender } = render(<DatePicker value={jan(5)} onChange={vi.fn()} />, { wrapper });
+    const { rerender } = render(<DatePicker value={jan(5)} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
     await settle();
 
-    rerender(<DatePicker value={new Date(2026, 2, 10)} onChange={vi.fn()} />);
+    rerender(<DatePicker value={new Date(2026, 2, 10)} onValueChange={vi.fn()} />);
     await day(new Date(2026, 2, 10));
     await settle();
     expect(document.body).toHaveFocus();
@@ -67,7 +68,7 @@ describe("DatePicker focus", () => {
 
   it("keeps focus on the month buttons as they change the month", async () => {
     const user = userEvent.setup();
-    render(<DatePicker value={jan(5)} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
 
     await user.click(screen.getByRole("button", { name: "Next month" }));
@@ -85,7 +86,7 @@ describe("DatePicker focus", () => {
 
   it("keeps focus on the year selector once a year is picked from its list", async () => {
     const user = userEvent.setup();
-    render(<DatePicker value={jan(5)} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
     await settle();
 
@@ -106,7 +107,7 @@ describe("DatePicker focus", () => {
   it("starts the keys from the day focus is on, and keeps focus on a day picked with them", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<DatePicker value={jan(5)} onChange={onChange} />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={onChange} />, { wrapper });
     const fifth = await day(jan(5));
     act(() => fifth.focus());
 
@@ -115,7 +116,7 @@ describe("DatePicker focus", () => {
     await user.keyboard("{ArrowDown}");
     await waitFor(async () => expect(await day(jan(12))).toHaveFocus());
     await user.keyboard("{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith(jan(12));
+    expect(onChange).toHaveBeenLastCalledWith(jan(12), changeDetails);
 
     // The pick redraws the grid, and focus comes back to the picked day.
     await waitFor(async () => expect(await day(jan(12))).toHaveFocus());
@@ -138,7 +139,7 @@ describe("DatePicker focus", () => {
       early.disconnect();
     });
     early.observe(document.body, { childList: true, subtree: true });
-    render(<DatePicker value={jan(5)} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={vi.fn()} />, { wrapper });
     await waitFor(async () => expect(await day(jan(5))).toHaveFocus());
     await settle();
 
@@ -147,24 +148,21 @@ describe("DatePicker focus", () => {
   });
 
   it("with autoFocus, focuses the selected day as it appears", async () => {
-    render(<DatePicker value={jan(5)} onChange={vi.fn()} autoFocus />, { wrapper });
+    render(<DatePicker value={jan(5)} onValueChange={vi.fn()} autoFocus />, { wrapper });
     const fifth = await day(jan(5));
     await waitFor(() => expect(fifth).toHaveFocus());
   });
 
   it("with autoFocus, focuses the first day that can be picked when none is selected", async () => {
-    render(
-      <DatePicker
-        onChange={vi.fn()}
-        autoFocus
-        currentMonth={0}
-        currentYear={2026}
-        onMonthChange={vi.fn()}
-        minDate={jan(3)}
-      />,
-      { wrapper },
-    );
-    const third = await day(jan(3));
-    await waitFor(() => expect(third).toHaveFocus());
+    // With no date the picker shows this month: pin the clock to January 2026.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(jan(1));
+    try {
+      render(<DatePicker onValueChange={vi.fn()} autoFocus minDate={jan(3)} />, { wrapper });
+      const third = await day(jan(3));
+      await waitFor(() => expect(third).toHaveFocus());
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

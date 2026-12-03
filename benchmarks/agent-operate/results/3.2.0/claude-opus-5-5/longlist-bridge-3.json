@@ -1,0 +1,44 @@
+{
+  "task": "longlist",
+  "arm": "bridge",
+  "model": "claude-opus-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 2,
+  "turns": 3,
+  "usage": {
+    "input": 8,
+    "output": 141,
+    "cacheRead": 3045,
+    "cacheWrite": 230
+  },
+  "cost": 0.004611,
+  "seconds": 2.088,
+  "stop": "end_turn",
+  "finalText": "I changed the billing country from Germany to Uruguay.",
+  "calls": [
+    {
+      "name": "query",
+      "input": {
+        "text": "billing country"
+      },
+      "bytes": 81
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c8",
+            "action": "setValue",
+            "args": [
+              "Uruguay"
+            ]
+          }
+        ]
+      },
+      "bytes": 124
+    }
+  ],
+  "pageErrors": []
+}

@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { SegmentedControl } from "../components/SegmentedControl";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 const wrap = ({ children }: { children: React.ReactNode }) => (
   <LayoutProvider>{children}</LayoutProvider>
@@ -35,7 +36,7 @@ describe("SegmentedControl: interaction", () => {
           aria-label="View"
           buttons={views}
           defaultValue="grid"
-          onChange={vi.fn()}
+          onValueChange={vi.fn()}
         />
         <button type="button">After</button>
       </>,
@@ -51,7 +52,7 @@ describe("SegmentedControl: interaction", () => {
   });
 
   it("selects the first segment without value or defaultValue", () => {
-    render(<SegmentedControl aria-label="View" buttons={views} onChange={vi.fn()} />, {
+    render(<SegmentedControl aria-label="View" buttons={views} onValueChange={vi.fn()} />, {
       wrapper: wrap,
     });
     expect(tab("List")).toHaveAttribute("aria-selected", "true");
@@ -60,7 +61,7 @@ describe("SegmentedControl: interaction", () => {
   it("moves focus with the arrows, wrapping, and selects only on Enter or Space", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<SegmentedControl aria-label="View" buttons={views} onChange={onChange} />, {
+    render(<SegmentedControl aria-label="View" buttons={views} onValueChange={onChange} />, {
       wrapper: wrap,
     });
     await user.tab();
@@ -75,7 +76,7 @@ describe("SegmentedControl: interaction", () => {
     expect(tab("Grid")).toHaveFocus();
     await user.keyboard(" ");
     expect(onChange).toHaveBeenCalledTimes(1);
-    expect(onChange).toHaveBeenLastCalledWith("grid");
+    expect(onChange).toHaveBeenLastCalledWith("grid", undefined, changeDetails);
     expect(tab("Grid")).toHaveAttribute("aria-selected", "true");
     expect(tab("Grid")).toHaveAttribute("tabindex", "0");
     expect(tab("List")).toHaveAttribute("tabindex", "-1");
@@ -84,7 +85,7 @@ describe("SegmentedControl: interaction", () => {
   it("reports a click with its value and the click event", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<SegmentedControl aria-label="View" buttons={views} onChange={onChange} />, {
+    render(<SegmentedControl aria-label="View" buttons={views} onValueChange={onChange} />, {
       wrapper: wrap,
     });
     await user.click(tab("Board"));
@@ -99,7 +100,12 @@ describe("SegmentedControl: interaction", () => {
       const [value, setValue] = useState("list");
       return (
         <>
-          <SegmentedControl aria-label="View" buttons={views} value={value} onChange={setValue} />
+          <SegmentedControl
+            aria-label="View"
+            buttons={views}
+            value={value}
+            onValueChange={setValue}
+          />
           <button type="button" onClick={() => setValue("board")}>
             Reset to board
           </button>
@@ -122,7 +128,7 @@ describe("SegmentedControl: interaction", () => {
       <SegmentedControl
         aria-label="View"
         buttons={[views[0], { ...views[1], disabled: true }, views[2]]}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper: wrap },
     );
@@ -147,13 +153,13 @@ describe("SegmentedControl: interaction", () => {
       <SegmentedControl
         aria-label="View"
         buttons={[views[0], { ...views[1], onClick }]}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper: wrap },
     );
     await user.click(tab("Grid"));
     expect(onClick).toHaveBeenCalledTimes(1);
-    expect(onChange).toHaveBeenCalledWith("grid", expect.anything());
+    expect(onChange).toHaveBeenCalledWith("grid", expect.anything(), changeDetails);
     expect(tab("Grid")).toHaveAttribute("aria-selected", "true");
   });
 
@@ -166,7 +172,7 @@ describe("SegmentedControl: interaction", () => {
         aria-label="Density"
         buttons={views}
         defaultValue="grid"
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper: wrap },
     );
@@ -181,10 +187,10 @@ describe("SegmentedControl: interaction", () => {
     await user.keyboard("{ArrowRight}");
     expect(radio("Board")).toHaveFocus();
     expect(radio("Board")).toHaveAttribute("aria-checked", "true");
-    expect(onChange).toHaveBeenLastCalledWith("board");
+    expect(onChange).toHaveBeenLastCalledWith("board", undefined, changeDetails);
     await user.keyboard("{ArrowRight}");
     expect(radio("List")).toHaveFocus();
-    expect(onChange).toHaveBeenLastCalledWith("list");
+    expect(onChange).toHaveBeenLastCalledWith("list", undefined, changeDetails);
     expect(group).toContainElement(radio("List"));
     await expectNoAxeViolations(container);
   });

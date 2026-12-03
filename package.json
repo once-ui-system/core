@@ -21,7 +21,7 @@
     "typecheck:core": "pnpm --filter @once-ui-system/core typecheck",
     "test": "pnpm test:codemod && turbo test",
     "test:core": "pnpm --filter @once-ui-system/core test",
-    "test:codemod": "node --test scripts/codemod-2.0.test.mjs",
+    "test:codemod": "node --test scripts/*.test.mjs",
     "clean": "turbo clean",
     "clean:core": "pnpm --filter @once-ui-system/core clean",
     "start": "turbo start"
@@ -39,6 +39,7 @@
   },
   "pnpm": {
     "overrides": {
+      "next@15": "^15.5.29",
       "postcss": "^8.5.23",
       "ws": "^8.21.1",
       "flatted": "^3.4.3",

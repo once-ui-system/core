@@ -3,12 +3,13 @@ import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { type DateRange, DateRangePicker } from "../components/DateRangePicker";
+import { DatePicker, type DateRange } from "../components/DatePicker";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { axeViolations, expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 /**
- * DateRangePicker picks a range in clicks: the first sets the start, the
+ * DatePicker range picks a range in clicks: the first sets the start, the
  * second the end (in either order, earliest first), and a third starts over.
  * It opens on the month of `value.startDate`, follows `value` when the parent
  * changes it, shows two months side by side with `dual`, and refuses days
@@ -42,9 +43,9 @@ const showing = (month: string, year: string) => {
   expect(screen.getAllByText(year).length).toBeGreaterThan(0);
 };
 
-describe("DateRangePicker", () => {
+describe("DatePicker range", () => {
   it("opens on the month of the start date", async () => {
-    render(<DateRangePicker value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range value={january} onValueChange={vi.fn()} />, { wrapper });
     expect(await day(jan(31))).toBeInTheDocument();
     showing("January", "2026");
   });
@@ -52,42 +53,61 @@ describe("DateRangePicker", () => {
   it("sets the start on the first click and the end on the second", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<DateRangePicker value={{ startDate: jan(1), endDate: jan(2) }} onChange={onChange} />, {
-      wrapper,
-    });
+    render(
+      <DatePicker range value={{ startDate: jan(1), endDate: jan(2) }} onValueChange={onChange} />,
+      {
+        wrapper,
+      },
+    );
     // A complete range is there, so the first click starts a new one.
     await user.click(await day(jan(12)));
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(12), endDate: undefined });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(12), endDate: undefined },
+      changeDetails,
+    );
     await user.click(await day(jan(20)));
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(12), endDate: jan(20) });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(12), endDate: jan(20) },
+      changeDetails,
+    );
   });
 
   it("starts from nothing: the first click sets the start", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<DateRangePicker onChange={onChange} />, { wrapper });
+    render(<DatePicker range onValueChange={onChange} />, { wrapper });
     // Without a value it opens on the current month.
     const now = new Date();
     const third = new Date(now.getFullYear(), now.getMonth(), 3);
     await user.click(await day(third));
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: third, endDate: undefined });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: third, endDate: undefined },
+      changeDetails,
+    );
   });
 
   it("puts the earlier date first when the second click is before the start", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker value={{ startDate: jan(20), endDate: undefined }} onChange={onChange} />,
+      <DatePicker
+        range
+        value={{ startDate: jan(20), endDate: undefined }}
+        onValueChange={onChange}
+      />,
       {
         wrapper,
       },
     );
     await user.click(await day(jan(8)));
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(8), endDate: jan(20) });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(8), endDate: jan(20) },
+      changeDetails,
+    );
   });
 
   it("marks the days of the range", async () => {
-    render(<DateRangePicker value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range value={january} onValueChange={vi.fn()} />, { wrapper });
     const inRange = async (date: Date) =>
       /alpha-weak/.test((await day(date)).parentElement?.className ?? "");
     const marks = [];
@@ -97,14 +117,15 @@ describe("DateRangePicker", () => {
 
   it("follows `value` when the parent changes it, moving to its month", async () => {
     const onChange = vi.fn();
-    const { rerender } = render(<DateRangePicker value={january} onChange={onChange} />, {
+    const { rerender } = render(<DatePicker range value={january} onValueChange={onChange} />, {
       wrapper,
     });
     await day(jan(5));
     rerender(
-      <DateRangePicker
+      <DatePicker
+        range
         value={{ startDate: new Date(2026, 4, 1), endDate: new Date(2026, 4, 3) }}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
     );
     expect(await day(new Date(2026, 4, 31))).toBeInTheDocument();
@@ -114,7 +135,7 @@ describe("DateRangePicker", () => {
 
   it("moves between months with the month buttons", async () => {
     const user = userEvent.setup();
-    render(<DateRangePicker value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range value={january} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
     await user.click(screen.getByRole("button", { name: "Next month" }));
     expect(await day(new Date(2026, 1, 28))).toBeInTheDocument();
@@ -128,7 +149,12 @@ describe("DateRangePicker", () => {
 
   it("shows two consecutive months with `dual`, one arrow on each outer side", async () => {
     render(
-      <DateRangePicker dual value={{ startDate: jan(5), endDate: undefined }} onChange={vi.fn()} />,
+      <DatePicker
+        range
+        months={2}
+        value={{ startDate: jan(5), endDate: undefined }}
+        onValueChange={vi.fn()}
+      />,
       {
         wrapper,
       },
@@ -145,25 +171,35 @@ describe("DateRangePicker", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker
-        dual
+      <DatePicker
+        range
+        months={2}
         value={{ startDate: jan(28), endDate: undefined }}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper },
     );
     await user.click(await day(new Date(2026, 1, 3)));
-    expect(onChange).toHaveBeenLastCalledWith({
-      startDate: jan(28),
-      endDate: new Date(2026, 1, 3),
-    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      {
+        startDate: jan(28),
+        endDate: new Date(2026, 1, 3),
+      },
+      changeDetails,
+    );
   });
 
   it("disables the days outside minDate and maxDate", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker value={january} onChange={onChange} minDate={jan(3)} maxDate={jan(25)} />,
+      <DatePicker
+        range
+        value={january}
+        onValueChange={onChange}
+        minDate={jan(3)}
+        maxDate={jan(25)}
+      />,
       { wrapper },
     );
     expect(await day(jan(2))).toBeDisabled();
@@ -179,7 +215,7 @@ describe("DateRangePicker", () => {
   // selectors were DropdownWrapper triggers inside another interactive
   // element ("nested-interactive"). See datepicker-grid.test.tsx.
   it("has no axe violations", async () => {
-    const { container } = render(<DateRangePicker value={january} onChange={vi.fn()} />, {
+    const { container } = render(<DatePicker range value={january} onValueChange={vi.fn()} />, {
       wrapper,
     });
     await day(jan(5));
@@ -189,10 +225,11 @@ describe("DateRangePicker", () => {
   it("has no axe violations with `dual`, mid-selection", async () => {
     const user = userEvent.setup();
     const { container } = render(
-      <DateRangePicker
-        dual
+      <DatePicker
+        range
+        months={2}
         value={{ startDate: jan(28), endDate: undefined }}
-        onChange={vi.fn()}
+        onValueChange={vi.fn()}
       />,
       { wrapper },
     );
@@ -207,7 +244,7 @@ describe("DateRangePicker", () => {
   // A calendar whose month is the caller's (currentMonth, currentYear and
   // onMonthChange) no longer follows its value.
   it("shows the next month beside a range that ends in the same month", async () => {
-    render(<DateRangePicker dual value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range months={2} value={january} onValueChange={vi.fn()} />, { wrapper });
     expect(await day(new Date(2026, 1, 28))).toBeInTheDocument();
     showing("January", "2026");
     showing("February", "2026");
@@ -223,13 +260,16 @@ describe("DateRangePicker", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     // Not echoed back as `value`: the picker's own state moves on alone.
-    render(<DateRangePicker dual value={january} onChange={onChange} />, { wrapper });
+    render(<DatePicker range months={2} value={january} onValueChange={onChange} />, { wrapper });
     await user.click(await day(new Date(2026, 1, 10)));
 
-    expect(onChange).toHaveBeenLastCalledWith({
-      startDate: new Date(2026, 1, 10),
-      endDate: undefined,
-    });
+    expect(onChange).toHaveBeenLastCalledWith(
+      {
+        startDate: new Date(2026, 1, 10),
+        endDate: undefined,
+      },
+      changeDetails,
+    );
     expect(screen.getByRole("grid", { name: "January 2026" })).toBeInTheDocument();
     expect(screen.getByRole("grid", { name: "February 2026" })).toBeInTheDocument();
     // The new start is marked in the calendar that shows it.
@@ -241,7 +281,7 @@ describe("DateRangePicker", () => {
 
   it("moves both calendars of a dual picker together", async () => {
     const user = userEvent.setup();
-    render(<DateRangePicker dual value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range months={2} value={january} onValueChange={vi.fn()} />, { wrapper });
     await day(jan(5));
     await user.click(screen.getByRole("button", { name: "Next month" }));
     expect(await day(new Date(2026, 2, 31))).toBeInTheDocument();
@@ -251,7 +291,7 @@ describe("DateRangePicker", () => {
 
   // A calendar's month and year lists set that calendar's month alone. In a
   // dual picker the two came apart (or showed one month twice), and the
-  // arrows then moved on from the month DateRangePicker still had.
+  // arrows then moved on from the month DatePicker range still had.
   describe("the month and year lists of a dual picker", () => {
     const grids = () => screen.getAllByRole("grid").map((grid) => grid.getAttribute("aria-label"));
     const pick = async (
@@ -268,7 +308,7 @@ describe("DateRangePicker", () => {
 
     it("move both calendars from the first calendar's lists", async () => {
       const user = userEvent.setup();
-      render(<DateRangePicker dual value={january} onChange={vi.fn()} />, { wrapper });
+      render(<DatePicker range months={2} value={january} onValueChange={vi.fn()} />, { wrapper });
       await day(jan(5));
 
       await pick(user, yearButtons()[0], "2027");
@@ -288,7 +328,7 @@ describe("DateRangePicker", () => {
 
     it("move the first calendar to the month before from the second calendar's lists", async () => {
       const user = userEvent.setup();
-      render(<DateRangePicker dual value={january} onChange={vi.fn()} />, { wrapper });
+      render(<DatePicker range months={2} value={january} onValueChange={vi.fn()} />, { wrapper });
       await day(jan(5));
 
       await pick(user, yearButtons()[1], "2025");
@@ -307,7 +347,7 @@ describe("DateRangePicker", () => {
 
     it("keep a single calendar's arrows in step with the lists", async () => {
       const user = userEvent.setup();
-      render(<DateRangePicker value={january} onChange={vi.fn()} />, { wrapper });
+      render(<DatePicker range value={january} onValueChange={vi.fn()} />, { wrapper });
       await day(jan(5));
 
       await pick(user, yearButtons()[0], "2028");
@@ -317,10 +357,10 @@ describe("DateRangePicker", () => {
     });
   });
 
-  // DateRangePicker took a ref through forwardRef but never attached it.
+  // DatePicker range took a ref through forwardRef but never attached it.
   it("forwards its ref to the root", async () => {
     const ref = createRef<HTMLDivElement>();
-    render(<DateRangePicker ref={ref} value={january} onChange={vi.fn()} />, { wrapper });
+    render(<DatePicker range ref={ref} value={january} onValueChange={vi.fn()} />, { wrapper });
     expect(ref.current).toContainElement(await day(jan(5)));
   });
 });

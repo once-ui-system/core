@@ -1,14 +1,14 @@
 ---
 title: "PieChart"
-summary: "A versatile component for displaying pie charts with interactive features, including hover effects, click events, and custom styling options. It supports various customization options including different chart types, color schemes, and interactive features."
-updatedAt: "2025-05-14"
+summary: "Show parts of a whole as a pie or a donut: slices from name and value rows, per-slice colours, ring size and position, and a legend beside it."
+updatedAt: "2026-11-12"
 docs: "once-ui/data/pieChart.mdx"
 github: "modules/data/PieChart.tsx"
 navLabel: "PieChart"
 navIcon: "pieChart"
 ---
 
-The `PieChart` component provides a way to display pie charts with interactive features, including hover effects, click events, and custom styling options. It supports various customization options including different chart types, color schemes, and interactive features.
+`PieChart` draws one slice per row of `data`, sized by its value and named by its name. Use it for the share of a few parts in one whole: two to five slices. Past that the small ones become slivers, so keep the biggest and group the rest as "Other" ([recipe](/data/recipes#top-n-and-other)), or use a horizontal [`BarChart`](/data/barChart). It takes the [props every chart shares](/data/setup#props-every-chart-shares) except `xKey`, `axis` and `grid`, and the ones on this page.
 
 <PieChart
   marginTop="16"
@@ -35,20 +35,52 @@ The `PieChart` component provides a way to display pie charts with interactive f
 />
 
       
-<PieChart
+## Slice colours
+
+Slices take the palette in order, spread as far apart as their count allows. To colour a slice yourself, give its row a `color`: a palette hue, a token or any CSS colour. Useful when a slice has a meaning, such as `"gray"` for "Other" or the brand for your own product. `series.color` doesn't colour a pie.
+
+<CodeBlock
   marginTop="16"
   marginBottom="24"
-  series={{
-    key: "value",
-    color: "green"
-  }}
-  data = {[
-    { name: 'Category A', value: 400 },
-    { name: 'Category B', value: 300 },
-    { name: 'Category C', value: 300 },
-    { name: 'Category D', value: 200 }
+  previewPadding="none"
+  preview={
+    <PieChart
+      border="transparent"
+      title="Market share"
+      height="20rem"
+      ring={{ inner: 55, outer: 70 }}
+      legend={{ display: true, position: "top-left", direction: "column" }}
+      valueFormat="percent"
+      series={{ key: "value", label: "Share" }}
+      data={[
+        { name: "Us", value: 0.38, color: "brand" },
+        { name: "Competitor A", value: 0.27, color: "blue" },
+        { name: "Competitor B", value: 0.21, color: "orange" },
+        { name: "Other", value: 0.14, color: "gray" }
+      ]}
+    />
+  }
+  codes={[
+    {
+      code:
+`<PieChart
+  title="Market share"
+  ring={{ inner: 55, outer: 70 }}
+  valueFormat="percent"
+  series={{ key: "value", label: "Share" }}
+  data={[
+    { name: "Us", value: 0.38, color: "brand" },
+    { name: "Competitor A", value: 0.27, color: "blue" },
+    { name: "Competitor B", value: 0.21, color: "orange" },
+    { name: "Other", value: 0.14, color: "gray" },
+  ]}
+/>`,
+      language: "tsx",
+      label: "Slice colours"
+    }
   ]}
 />
+
 ## Ring
 
 `ring` sets the inner and outer radius as percentages of the available space.
@@ -73,6 +105,30 @@ total or a label goes.
 
 Keep `outer` under 100 — the arc is drawn inside the panel, and a value at 100
 leaves no room for the labels around it.
+
+### Gaps and rounded slices
+
+A ring's slices sit 2px apart and round their corners by 4px. `gap` and
+`cornerRadius` change both, in pixels; set them to `0` for touching, square
+slices, the look before 3.1. A full pie (`inner: 0`) ignores them.
+
+<PieChart
+  marginTop="16"
+  marginBottom="24"
+  title="Wider gaps, rounder slices"
+  description="gap={6} cornerRadius={8}"
+  ring={{ inner: 55, outer: 70 }}
+  gap={6}
+  cornerRadius={8}
+  legend={{ display: true, position: "top-left", direction: "column" }}
+  series={{ key: "value" }}
+  data={[
+    { name: "Direct", value: 4200 },
+    { name: "Search", value: 3100 },
+    { name: "Social", value: 1800 },
+    { name: "Referral", value: 900 }
+  ]}
+/>
 
 ## Naming the slices
 
@@ -119,6 +175,8 @@ crowded against it.
   exclude={["data-viz-style"]}
   describe={{
     ring: "Inner and outer radius as percentages. inner: 0 is a solid pie.",
+    gap: "Room between a ring's slices, in px. Default 2; a full pie ignores it.",
+    cornerRadius: "How much a ring's slices round their corners, in px. Default 4; 0 for square.",
     dataKey: "Field holding the number that sizes each slice.",
     nameKey: "Field holding the slice label.",
     origo: "Centre of the pie within the panel, as percentages.",

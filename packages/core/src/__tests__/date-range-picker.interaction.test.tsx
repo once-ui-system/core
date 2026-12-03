@@ -3,9 +3,10 @@ import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { type DateRange, DateRangePicker } from "../components/DateRangePicker";
+import { DatePicker, type DateRange } from "../components/DatePicker";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 const wrap = ({ children }: { children: React.ReactNode }) => (
   <LayoutProvider>{children}</LayoutProvider>
@@ -35,9 +36,10 @@ describe("DateRangePicker: interaction", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker
+      <DatePicker
+        range
         value={{ startDate: jan(5), endDate: undefined }}
-        onChange={onChange}
+        onValueChange={onChange}
         autoFocus
       />,
       { wrapper: wrap },
@@ -46,7 +48,10 @@ describe("DateRangePicker: interaction", () => {
     await user.keyboard("{ArrowRight}{ArrowRight}");
     expect(await day(jan(7))).toHaveFocus();
     await user.keyboard("{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(5), endDate: jan(7) });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(5), endDate: jan(7) },
+      changeDetails,
+    );
   });
 
   // Picking the start changes the first calendar's `value`, which remounted
@@ -55,35 +60,46 @@ describe("DateRangePicker: interaction", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker
+      <DatePicker
+        range
         value={{ startDate: jan(5), endDate: jan(9) }}
-        onChange={onChange}
+        onValueChange={onChange}
         autoFocus
       />,
       { wrapper: wrap },
     );
     await waitFor(async () => expect(await day(jan(5))).toHaveFocus(), { timeout: 3000 });
     await user.keyboard("{ArrowRight}{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(6), endDate: undefined });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(6), endDate: undefined },
+      changeDetails,
+    );
     await waitFor(async () => expect(await day(jan(6))).toHaveFocus(), { timeout: 3000 });
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(6), endDate: jan(13) });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(6), endDate: jan(13) },
+      changeDetails,
+    );
   });
 
   it("starts a new range on the next pick after a complete one", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker
+      <DatePicker
+        range
         value={{ startDate: jan(5), endDate: jan(9) }}
-        onChange={onChange}
+        onValueChange={onChange}
         autoFocus
       />,
       { wrapper: wrap },
     );
     await waitFor(async () => expect(await day(jan(5))).toHaveFocus());
     await user.keyboard("{ArrowDown}{Enter}");
-    expect(onChange).toHaveBeenLastCalledWith({ startDate: jan(12), endDate: undefined });
+    expect(onChange).toHaveBeenLastCalledWith(
+      { startDate: jan(12), endDate: undefined },
+      changeDetails,
+    );
   });
 
   it("drives a controlled parent through start, end and a fresh start", async () => {
@@ -92,7 +108,7 @@ describe("DateRangePicker: interaction", () => {
       const [range, setRange] = useState<DateRange>({ startDate: jan(1), endDate: jan(2) });
       return (
         <>
-          <DateRangePicker value={range} onChange={setRange} />
+          <DatePicker range value={range} onValueChange={setRange} />
           <output>
             {range.startDate?.getDate() ?? "-"}/{range.endDate?.getDate() ?? "-"}
           </output>
@@ -113,11 +129,12 @@ describe("DateRangePicker: interaction", () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
-      <DateRangePicker
+      <DatePicker
+        range
         value={{ startDate: jan(10), endDate: undefined }}
         minDate={jan(8)}
         maxDate={jan(20)}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
       { wrapper: wrap },
     );
@@ -129,7 +146,7 @@ describe("DateRangePicker: interaction", () => {
 
   it("has no axe violations with a full range", async () => {
     const { container } = render(
-      <DateRangePicker value={{ startDate: jan(5), endDate: jan(9) }} onChange={vi.fn()} />,
+      <DatePicker range value={{ startDate: jan(5), endDate: jan(9) }} onValueChange={vi.fn()} />,
       { wrapper: wrap },
     );
     await day(jan(9));

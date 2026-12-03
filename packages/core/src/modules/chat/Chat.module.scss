@@ -222,14 +222,28 @@
     outline-offset: -2px;
   }
 
+  /* The open conversation carries the brand, as a selected row does
+     everywhere, and its weak text steps up a level: the weak ink on a
+     tinted row read below 4.5:1. */
   &.selected {
-    background: var(--neutral-alpha-medium);
-    border-color: var(--neutral-alpha-medium);
+    background: var(--brand-alpha-weak);
+    border-color: var(--brand-alpha-medium);
+
+    :global(.neutral-on-background-weak) {
+      color: var(--neutral-on-background-medium);
+    }
   }
 }
 
 .conversationText {
   min-width: 0;
+}
+
+/* The preview line is as tall as the unread badge whether or not the
+   badge shows, so opening a conversation (which clears its count) does
+   not shrink the row. */
+.conversationPreview {
+  min-height: 1.25rem;
 }
 
 .unread {

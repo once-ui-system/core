@@ -1,14 +1,14 @@
 ---
 title: "ColorInput"
-summary: "ColorInput provides a user-friendly color picker with hex value display and visual color preview."
-updatedAt: "2026-10-11"
+summary: "ColorInput is a colour field with a hex value and a swatch that opens Once UI's ColorPicker."
+updatedAt: "2026-11-28"
 docs: "once-ui/form-controls/colorInput.mdx"
 github: "components/ColorInput.tsx"
 navLabel: "ColorInput"
 navIcon: "switch"
 ---
 
-The `ColorInput` component provides an enhanced color picker that displays the selected color as a visual preview alongside its hex value. It extends the standard HTML color input with a more user-friendly interface.
+The `ColorInput` component provides an enhanced color picker that displays the selected color as a visual preview alongside its hex value. A click opens [ColorPicker](/form-controls/colorPicker) in a dropdown, the same on every browser.
 
 <CodeBlock
   marginTop="16"
@@ -27,7 +27,7 @@ const handleColorChange = (value: string) => {
     id="color-input-example"
     label="Brand Color"
     value={colorValue}
-    onChange={handleColorChange}
+    onValueChange={handleColorChange}
 />`,
       language: "tsx",
       label: "ColorInput"
@@ -39,13 +39,13 @@ const handleColorChange = (value: string) => {
 
 - **Color Preview**: Shows a visual preview of the selected color
 - **Hex Value Display**: Displays the hex code of the selected color
-- **Native Color Picker**: Uses the browser's native color picker for selection
+- **Once UI's picker**: Opens `ColorPicker`, with HEX, RGB and OKLCH, an eyedropper and the theme's colours. `picker="native"` uses the browser's picker instead
 - **Reset Option**: Includes a button to clear the selected color
-- **Alpha Support**: Optional opacity/transparency control via dropdown slider
+- **Alpha Support**: Optional opacity, on the picker's opacity track
 
 ## Alpha support
 
-Enable alpha channel (transparency) control by setting `supportAlpha` to true. This adds an opacity button that opens a dropdown with a slider to adjust transparency from 0-100%.
+Enable alpha channel (transparency) control by setting `supportAlpha` to true. The picker gains an opacity track; with `picker="native"`, an opacity button opens a slider instead.
 
 <CodeBlock
   marginTop="16"
@@ -64,7 +64,7 @@ const handleColorChange = (value: string) => {
     id="color-input-alpha-example"
     label="Brand Color"
     value={colorValue}
-    onChange={handleColorChange}
+    onValueChange={handleColorChange}
     supportAlpha
 />`,
       language: "tsx",
@@ -75,24 +75,25 @@ const handleColorChange = (value: string) => {
 
 When `supportAlpha` is enabled:
 - The value is automatically converted to `rgba(r, g, b, a)` format
-- An opacity icon appears in the input suffix
-- Clicking the icon opens a dropdown with a slider (0-100% opacity)
+- The picker shows an opacity track (with `picker="native"`, an opacity button in the suffix opens a slider)
 - The color preview shows transparency
-- The display text shows RGBA values
+- The display text shows the hex and the opacity below 100%
 
 ## Localisation
 
 `label` and `description` are yours to translate. The field's own controls
 take `labels`: `remove` for the clear button ("Remove"), `adjustOpacity` for
 the opacity button ("Adjust opacity") and `opacity` for its slider
-("Opacity"). Whatever you leave out stays English.
+("Opacity"), both with `picker="native"`. The picker's own text is
+`pickerLabels` (see [ColorPicker](/form-controls/colorPicker)). Whatever you
+leave out stays English.
 
 ```tsx
 <ColorInput
   id="brand-colour"
   label={t("brandColour")}
   value={colour}
-  onChange={setColour}
+  onValueChange={setColour}
   labels={{ remove: t("remove") }}
 />
 ```
@@ -115,7 +116,7 @@ the opacity button ("Adjust opacity") and `opacity` for its slider
     label="Brand Color"
     size="xxs"
     value={color}
-    onChange={setColor}
+    onValueChange={setColor}
 />`,
       language: "tsx",
       label: "Toolbar size"
@@ -130,9 +131,16 @@ The `ColorInput` component extends the standard `Input` component props with the
 <PropsTable
   component="ColorInput"
   describe={{
-    value: "The current colour, as hex or rgba. Controlled — pair it with onChange.",
-    onChange: "Receives the colour string directly, not a DOM event.",
+    value: "The current colour, as hex or rgba, controlled. Leave it out and the field keeps its own.",
+    defaultValue: "The starting colour when `value` is left out.",
+    onValueChange: "Receives the colour string after a pick, an opacity change or a clear (\"\"). Was onChange in 2.x.",
     supportAlpha: "Adds an opacity slider and switches the value to rgba().",
     labels: "The clear and opacity controls' text, to translate them.",
+    picker: "\"once\" (default) opens ColorPicker in a dropdown; \"native\" opens the browser's picker.",
+    swatches: "Colours the picker offers after the theme's, with picker=\"once\".",
+    pickerLabels: "The picker's text, to translate it.",
   }}
+  content={[
+    ["onChange", "ChangeEventHandler", "-", "The native change event of the colour input, as on Input."]
+  ]}
 />
