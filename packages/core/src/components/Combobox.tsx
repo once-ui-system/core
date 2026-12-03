@@ -281,7 +281,6 @@ const Combobox = ({
             aria-label={rest["aria-label"] || rest.label || rest.placeholder || "Suggestions"}
             aria-busy={loading || undefined}
             fillWidth
-            gap="2"
           >
             {matches.map((option, index) => (
               <Option
