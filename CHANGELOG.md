@@ -15,13 +15,21 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [3.3.1] - 2026-12-03
 
-Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Only core
-changes. Apps that use the catalog's map call `registerCatalogMap()` from the new
-`@once-ui-system/core/catalog/map` entry (see Fixed).
+Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Apps that
+use the catalog's map call `registerCatalogMap()` from the new
+`@once-ui-system/core/catalog/map` entry (see Fixed). Three UI fixes that were ready ride
+along. Only core is released; foundations, blocks and fx stay where they are.
 
 ### Fixed
 
 - Runtime catalog: importing `@once-ui-system/core/catalog/react`, `/json-render` or `/a2ui` made `maplibre-gl` required. The map views were lazy-loaded, but a bundler resolves lazy imports at build time, so `next build` failed with "Can't resolve 'maplibre-gl'" in apps that never place a map. The map views now live in `@once-ui-system/core/catalog/map`: an app that wants maps in agent surfaces installs maplibre-gl and calls `registerCatalogMap()` from it once, on the client. Without it, a `Map` an agent sends shows a notice saying so. A test keeps every other catalog entry from reaching maplibre-gl.
+- **`TabBar` tabs no longer turn brand-coloured.** A tab with an `href` is a link, and the
+  global link colour outranked the bar's own, so every tab but the current one showed in
+  brand ink (brand-strong on hover). Tabs keep the neutral ink, the current one strong.
+- **Drags follow the pointer.** `CompareImage`'s image sides trailed the handle by 0.3 s,
+  because `Media` eased `all` properties, `clip-path` included; Media now eases only
+  `transform` and `border-radius`, so enlarging animates as before. `SplitView`'s divider
+  gets the Sidebar's edge.
 
 ## [3.3.0] - 2026-12-03
 
@@ -280,10 +288,6 @@ icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility
   Button that lands inside some other clickable element warns.
 
 ### Fixed
-
-- **`TabBar` tabs no longer turn brand-coloured.** A tab with an `href` is a link, and the
-  global link colour outranked the bar's own, so every tab but the current one showed in
-  brand ink (brand-strong on hover). Tabs keep the neutral ink, the current one strong.
 
 - **A `Map` inside a `StyleScope` paints in that scope's colours.** Routes, areas,
   circles, 3D buildings and the dark basemap tint read their tokens on the page root, so a
