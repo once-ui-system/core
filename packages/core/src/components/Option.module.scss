@@ -27,6 +27,15 @@
     border-radius: max(0rem, calc(min(var(--radius-l), 1.375rem) - 0.25rem));
 }
 
+// Two options in a row keep 2px between them, as Select's list always had,
+// wherever the list is: a menu an app writes as a padded Column of Options
+// (a Dropdown's actions) had none, and the hover fills ran into each other.
+// A margin, not the parent's gap, so it reaches lists core does not draw;
+// :where() keeps it overridable.
+:where(.option + .option) {
+    margin-top: var(--static-space-2);
+}
+
 .option {
     border-color: var(--static-transparent);
   
