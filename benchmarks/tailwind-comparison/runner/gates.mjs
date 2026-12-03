@@ -14,7 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
 import { brandCheck, pageWeight, styleDiscipline } from "./design-metrics.mjs";
-import { ROOT, WORK, armByLetter, config, editableFiles, interactions, replacesAnything, routesOf, shotName, taskById, views } from "./lib.mjs";
+import { LAYOUT_VIEWPORTS, layoutCheck, layoutGateOn } from "./layout-check.mjs";
+import { ROOT, WORK, armByLetter, config, editableFiles, interactions, replacesAnything, routeSlug, routesOf, shotName, taskById, views } from "./lib.mjs";
 
 // The pre-installed Chromium's folder carries its build number; take whichever is there.
 const CHROMIUM =
@@ -313,7 +314,34 @@ async function renderView(browser, origin, view, vp, outDir) {
   }
 }
 
-async function renderGate(letter, dir, outDir, task) {
+// The layout check (layout-check.mjs) on one route at one width: its own
+// context, so the gate's other viewports and scripted interactions stay as
+// they were. A screenshot of the viewport goes with it.
+async function renderLayout(browser, origin, route, vp, outDir) {
+  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${origin}${route}`, { waitUntil: "load", timeout: 30_000 });
+    await settle(page);
+    const r = await layoutCheck(page);
+    const file = `layout-${routeSlug(route) ? `${routeSlug(route)}-` : ""}${vp.width}.jpg`;
+    await page.screenshot({ path: path.join(outDir, file), type: "jpeg", quality: 60 }).catch(() => {});
+    // Sideways overflow: the view a visitor gets after scrolling right.
+    if (r.overflow_px > 0) {
+      await page.evaluate((x) => window.scrollTo(x, 0), r.overflow_px);
+      const scrolled = file.replace(/\.jpg$/, "-scrolled.jpg");
+      await page.screenshot({ path: path.join(outDir, scrolled), type: "jpeg", quality: 60 }).catch(() => {});
+      return { ...r, file, scrolled };
+    }
+    return { ...r, file };
+  } catch (e) {
+    return { error: e.message.split("\n")[0], defects: [] };
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function renderGate(letter, dir, outDir, task, { layoutOnly = false } = {}) {
   const routes = routesOf(taskById(task));
   const port = PORTS[letter];
   const origin = `http://127.0.0.1:${port}`;
@@ -342,7 +370,7 @@ async function renderGate(letter, dir, outDir, task) {
       args: proxy ? [`--proxy-server=${proxy}`, "--proxy-bypass-list=127.0.0.1;localhost"] : [],
     });
     try {
-      for (const route of routes) {
+      for (const route of layoutOnly ? [] : routes) {
         for (const vp of config.viewports) {
           const r = await renderOne(browser, origin, route, vp, outDir, task);
           if (route === "/" || routes.length === 1) {
@@ -364,12 +392,25 @@ async function renderGate(letter, dir, outDir, task) {
       }
       // The task's named views (Pro set, rebrand): each at every viewport, for
       // the side-by-side gallery. After the gate's checks; never gated.
-      for (const v of views[String(task)] ?? []) {
+      for (const v of layoutOnly ? [] : (views[String(task)] ?? [])) {
         for (const vp of config.viewports) {
           result.views ??= {};
           result.views[`${v.name} ${vp.name}`] = await renderView(browser, origin, v, vp, outDir);
         }
       }
+      // Layout defects (layout-check.mjs) at 1440 and 390 px on every route:
+      // always recorded; they fail the gate only with --layout-gate.
+      result.layout = { gated: layoutGateOn(), checks: {}, defects: [] };
+      for (const route of routes) {
+        for (const vp of LAYOUT_VIEWPORTS) {
+          const r = await renderLayout(browser, origin, route, vp, outDir);
+          result.layout.checks[`${route} ${vp.width}`] = r;
+          const where = routes.length > 1 ? `${route} ` : "";
+          for (const d of r.defects) result.layout.defects.push(`[${where}${vp.width}px] layout ${d}`);
+          if (r.error) result.layout.defects.push(`[${where}${vp.width}px] layout check failed: ${r.error}`);
+        }
+      }
+      if (result.layout.gated) result.errors.push(...result.layout.defects);
     } finally {
       await browser.close();
     }
@@ -445,6 +486,20 @@ export async function runGates(letter, code, outDir, task = null) {
   }
   res.passed = true;
   return finish();
+}
+
+// The layout check alone on files that already passed the gates (calibration,
+// layout-calibrate.mjs): write, build, start, check. No typecheck, axe or views.
+export async function layoutOnly(letter, files, outDir, task) {
+  fs.mkdirSync(outDir, { recursive: true });
+  const dir = workdir(letter);
+  const written = writeFiles(letter, dir, typeof files === "string" ? { "app/page.tsx": files } : files, taskById(task));
+  if (written.error) return { error: written.error };
+  fs.rmSync(path.join(dir, ".next"), { recursive: true, force: true });
+  const build = run("npx", ["next", "build"], dir, 600_000);
+  if (!build.ok) return { error: `build failed: ${build.output.slice(-1500)}` };
+  const r = await renderGate(letter, dir, outDir, task, { layoutOnly: true });
+  return r.layout ?? { error: r.errors.join("\n") };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
