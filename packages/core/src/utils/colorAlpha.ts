@@ -67,21 +67,6 @@ export function roleColorAlpha(role: Role, value: unknown): string | undefined {
   return color ? withAlpha(color, alpha) : undefined;
 }
 
-/**
- * A role prop's value as a CSS colour, with or without an opacity:
- * `"brand-medium"`, `"accent-alpha-weak"`, `"brand/12"`, `"surface"`,
- * `"transparent"`. `undefined` for a value it can't read.
- */
-export function roleColor(role: Role, value: unknown): string | undefined {
-  if (typeof value !== "string") return undefined;
-  if (value === "transparent") return "transparent";
-  const [base, alpha] = splitAlpha(value);
-  if (base === "gradient" && role === "background") return gradientValue(alpha ?? 100);
-  const color = roleVariable(role, base);
-  if (!color) return undefined;
-  return alpha === undefined ? color : withAlpha(color, alpha);
-}
-
 /** The brand-to-accent gradient, at an opacity when one is given. */
 export function gradientValue(alpha = 100): string {
   const from = withAlpha("var(--brand-color-strong)", alpha);

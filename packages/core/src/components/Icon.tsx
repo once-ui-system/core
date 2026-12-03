@@ -6,8 +6,8 @@ import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
 import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
+import { splitAlpha, withAlpha } from "../internal/alpha.js";
 import type { ColorAlpha, ColorScheme, Colors, ColorWeight, Tone, TShirtSizes } from "../types.js";
-import { roleColor } from "../utils/colorAlpha.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -74,6 +74,24 @@ interface IconProps extends LeafPropsOf<"div"> {
   background?: Colors | ColorAlpha;
   /** The box's hairline colour, as `background`. */
   border?: Colors | ColorAlpha;
+}
+
+/**
+ * A box colour as CSS: `"brand-medium"` reads the role's own token
+ * (`--brand-background-medium`, `--brand-border-medium`), `"brand-alpha-weak"`
+ * the alpha token, and an opacity after a slash mixes either, or the tone
+ * itself (`"brand/12"`), with transparent. Kept here rather than importing
+ * utils/colorAlpha, which every Icon would then carry.
+ */
+function boxColor(role: "background" | "border", value: string): string {
+  const [base, alpha] = splitAlpha(value);
+  const [tone, step, weight] = base.split("-");
+  const color = !step
+    ? `var(--${tone}-alpha)`
+    : step === "alpha"
+      ? `var(--${tone}-alpha-${weight})`
+      : `var(--${tone}-${role}-${step})`;
+  return alpha === undefined ? color : withAlpha(color, alpha);
 }
 
 const Icon = ({
@@ -179,9 +197,9 @@ const Icon = ({
         box && (background || border)
           ? ({
               ...(background && {
-                "--icon-box-background": roleColor("background", background),
+                "--icon-box-background": boxColor("background", background),
               }),
-              ...(border && { "--icon-box-border": roleColor("border", border) }),
+              ...(border && { "--icon-box-border": boxColor("border", border) }),
               ...style,
             } as React.CSSProperties)
           : style
