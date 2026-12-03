@@ -20,10 +20,16 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 function fakeWebGL({ available = true } = {}) {
   const twoD = fakeCanvasContext();
   const draws = vi.fn();
+  const programs = vi.fn(() => ({}));
+  /** The last value each float uniform was set to, by name. */
+  const floats = new Map<string, number>();
   const gl = new Proxy({} as Record<string | symbol, unknown>, {
     get(_target, prop) {
       if (prop === "then") return undefined;
       if (prop === "drawArrays") return draws;
+      if (prop === "createProgram") return programs;
+      if (prop === "getUniformLocation") return (_program: unknown, name: string) => name;
+      if (prop === "uniform1f") return (name: string, value: number) => floats.set(name, value);
       if (prop === "isContextLost") return () => false;
       if (prop === "getShaderParameter" || prop === "getProgramParameter") return () => true;
       if (prop === "getAttribLocation") return () => 0;
@@ -37,7 +43,7 @@ function fakeWebGL({ available = true } = {}) {
       : available
         ? gl
         : null) as unknown as HTMLCanvasElement["getContext"]);
-  return { draws };
+  return { draws, programs, floats };
 }
 
 describe("GradientFx", () => {
@@ -102,6 +108,29 @@ describe("GradientFx", () => {
     render(<GradientFx />, { wrapper });
     expect(draws).toHaveBeenCalledTimes(1);
     expect(frames.pending()).toHaveLength(0);
+  });
+
+  it("blends a new palette in without setting the shader up again", () => {
+    const { programs, floats } = fakeWebGL();
+    const frames = controlAnimationFrames();
+    let now = 1000;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    const { rerender, container } = render(<GradientFx colors={["#000", "#123", "#456"]} />, {
+      wrapper,
+    });
+    frames.step(1);
+    expect(floats.get("u_mix")).toBe(1);
+    rerender(<GradientFx colors={["#000", "#f40", "#fc0"]} />);
+    frames.step(1, 40);
+    expect(programs).toHaveBeenCalledTimes(1);
+    expect(container.querySelector("canvas")?.getAttribute("data-ready")).toBe("true");
+    expect(floats.get("u_mix")).toBe(0);
+    now += 600;
+    frames.step(1, 40);
+    expect(floats.get("u_mix")).toBeCloseTo(0.5, 2);
+    now += 600;
+    frames.step(1, 40);
+    expect(floats.get("u_mix")).toBe(1);
   });
 
   it("stops its loop on unmount", () => {

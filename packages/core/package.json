@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "publishConfig": {
     "access": "public"
   },
@@ -585,6 +585,10 @@
     "./catalog/a2ui": {
       "types": "./dist/modules/catalog/a2ui.d.ts",
       "default": "./dist/modules/catalog/a2ui.js"
+    },
+    "./catalog/map": {
+      "types": "./dist/modules/catalog/map.d.ts",
+      "default": "./dist/modules/catalog/map.js"
     },
     "./icons/solid": {
       "types": "./dist/icons/solid.d.ts",

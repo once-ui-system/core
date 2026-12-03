@@ -119,4 +119,18 @@ describe("CompareImage: pointer", () => {
     fireEvent.mouseMove(document, { clientX: 200 });
     expect(handle()).toHaveAttribute("aria-valuenow", "50");
   });
+
+  it("moves its images with the handle, never eased behind it", () => {
+    // Media eased `all` its styles over 0.3s, the clip-path included, so the
+    // images trailed the handle on every drag.
+    const { container } = render(<Compare />, { wrapper });
+    box(container);
+    fireEvent.mouseDown(grip());
+    fireEvent.mouseMove(document, { clientX: 200 });
+    for (const img of screen.getAllByRole("img")) {
+      const media = img.closest("[style*='clip-path']") as HTMLElement;
+      expect(media.style.transition).toContain("transform");
+      expect(media.style.transition).not.toMatch(/\ball\b|clip-path/);
+    }
+  });
 });

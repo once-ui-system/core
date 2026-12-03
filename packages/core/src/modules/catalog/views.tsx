@@ -193,8 +193,31 @@ function SegmentedControlView(view: CatalogViewProps) {
 }
 
 /**
- * Charts, the map and the mascot load the first time a surface places one, so
- * a surface of forms and tables does not ship a chart engine or a map.
+ * Views that live in an entry of their own because they need an optional peer
+ * (the map needs maplibre-gl). Importing that entry registers them here.
+ */
+const registered: Record<string, CatalogView> = {};
+
+/** Adds views to the catalog's renderers; `registerCatalogMap()` calls it. */
+export function registerCatalogViews(views: Record<string, CatalogView>) {
+  Object.assign(registered, views);
+}
+
+function RegisteredView({ name, view }: { name: string; view: CatalogViewProps }) {
+  const View = registered[name];
+  if (View) return <>{View(view)}</>;
+  return (
+    <Feedback
+      tone="warning"
+      title={`${name} is not available`}
+      description="Install maplibre-gl and call registerCatalogMap() from @once-ui-system/core/catalog/map."
+    />
+  );
+}
+
+/**
+ * Charts and the mascot load the first time a surface places one, so
+ * a surface of forms and tables does not ship a chart engine.
  */
 const heavy = (name: keyof typeof import("./views.lazy.js"), height = 160) => {
   const Lazy = lazy(() => import("./views.lazy.js").then((module) => ({ default: module[name] })));
@@ -299,8 +322,8 @@ export const catalogViews: Record<string, CatalogView> = {
   Sparkline: ({ props }) => <Sparkline {...(props as Loose)} />,
   Timeline: ({ props }) => <Timeline {...(props as Loose)} />,
 
-  Map: heavy("MapViewView", 320),
-  MapMarkers: heavy("MapMarkersView", 0),
+  Map: (view) => <RegisteredView name="Map" view={view} />,
+  MapMarkers: (view) => <RegisteredView name="MapMarkers" view={view} />,
 
   ChatMessage: ({ props, children }) => {
     const { text: body, time, ...rest } = props as Loose;
