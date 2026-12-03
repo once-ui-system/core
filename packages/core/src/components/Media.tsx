@@ -122,7 +122,10 @@ const Media = ({
       transform: isEnlarged
         ? `translate(${translateX}px, ${translateY}px) scale(${scale})`
         : "translate(0, 0) scale(1)",
-      transition: "all 0.3s ease-in-out",
+      // Only the enlarge move eases. `all` also eased whatever a parent set
+      // through `style` (CompareImage's clip-path), so the images trailed
+      // the handle by 0.3s on every drag.
+      transition: "transform 0.3s ease-in-out, border-radius 0.3s ease-in-out",
       zIndex: isEnlarged ? 10 : undefined,
     };
   };

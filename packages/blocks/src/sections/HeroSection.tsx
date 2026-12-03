@@ -1,4 +1,5 @@
 import { Column, Fade, Media, Row } from "@once-ui-system/core";
+import type { ReactNode } from "react";
 import { heroLayouts } from "./layouts.js";
 import { choice, text } from "./props.js";
 import {
@@ -16,6 +17,12 @@ export interface HeroSectionProps extends SectionBaseProps {
   secondaryHref?: string;
   image?: string;
   imageAlt?: string;
+  /**
+   * Drawn where the layout puts its picture, in place of `image`: a product's
+   * own artwork (a live scene, a document, a proof sheet). On `fullscreen` and
+   * `cover` it fills the frame behind the words.
+   */
+  visual?: ReactNode;
 }
 
 // The page's opening: eyebrow, headline, lead, two buttons and a picture,
@@ -27,6 +34,7 @@ export function HeroSection(props: HeroSectionProps) {
   const width = sectionWidth(props.width);
   const image = text(props.image);
   const alt = text(props.imageAlt);
+  const visual = props.visual ?? null;
   const centered = layout === "centered";
   // The layouts where the words carry the screen set the headline one size up.
   const display = layout === "fullscreen" || layout === "editorial";
@@ -59,7 +67,9 @@ export function HeroSection(props: HeroSectionProps) {
         <Column horizontal="center" gap="32">
           {words}
         </Column>
-        {image && (
+        {visual ? (
+          <Column fillWidth>{visual}</Column>
+        ) : image ? (
           <Media
             priority
             src={image}
@@ -69,7 +79,7 @@ export function HeroSection(props: HeroSectionProps) {
             border
             sizes="(max-width: 1280px) 100vw, 1280px"
           />
-        )}
+        ) : null}
       </SectionShell>
     );
   }
@@ -89,9 +99,14 @@ export function HeroSection(props: HeroSectionProps) {
           vertical="end"
           radius="xl"
           overflow="hidden"
-          background={image ? "surface" : "brand-alpha-weak"}
+          background={image || visual ? "surface" : "brand-alpha-weak"}
         >
-          {image && (
+          {visual ? (
+            <Column position="absolute" top="0" left="0" fill>
+              {visual}
+            </Column>
+          ) : null}
+          {image && !visual && (
             <>
               <Media
                 position="absolute"
@@ -149,7 +164,12 @@ export function HeroSection(props: HeroSectionProps) {
             {words}
           </Column>
         </Column>
-        {image && (
+        {visual ? (
+          <Column flex={1} vertical="center" m={{ flex: "0" }}>
+            {visual}
+          </Column>
+        ) : null}
+        {image && !visual && (
           <Column flex={1} minHeight="24rem" m={{ flex: "0" }} s={{ minHeight: "20rem" }}>
             <Media
               position="absolute"
@@ -200,7 +220,8 @@ export function HeroSection(props: HeroSectionProps) {
             resolveHref={props.resolveHref}
           />
         </Row>
-        {image && (
+        {visual ? <Column fillWidth>{visual}</Column> : null}
+        {image && !visual && (
           <Media
             priority
             src={image}
@@ -228,9 +249,14 @@ export function HeroSection(props: HeroSectionProps) {
           radius="xl"
           border
           overflow="hidden"
-          background={image ? "surface" : "brand-alpha-weak"}
+          background={image || visual ? "surface" : "brand-alpha-weak"}
         >
-          {image && (
+          {visual ? (
+            <Column position="absolute" top="0" left="0" fill>
+              {visual}
+            </Column>
+          ) : null}
+          {image && !visual && (
             <>
               <Media
                 position="absolute"
@@ -278,7 +304,12 @@ export function HeroSection(props: HeroSectionProps) {
           <Column flex={1} m={{ flex: "0" }} gap="32">
             {words}
           </Column>
-          {image && (
+          {visual ? (
+            <Column flex={1} m={{ flex: "0" }} fillWidth>
+              {visual}
+            </Column>
+          ) : null}
+          {image && !visual && (
             <Media
               flex={1}
               priority
@@ -301,7 +332,12 @@ export function HeroSection(props: HeroSectionProps) {
         <Column flex={1} m={{ flex: "0" }} gap="32">
           {words}
         </Column>
-        {image && (
+        {visual ? (
+          <Column flex={1} m={{ flex: "0" }} fillWidth>
+            {visual}
+          </Column>
+        ) : null}
+        {image && !visual && (
           <Media
             flex={1}
             priority

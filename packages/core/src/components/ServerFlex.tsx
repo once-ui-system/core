@@ -1,6 +1,7 @@
 import classNames from "clsx";
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import type { FlexLayoutProps } from "../interfaces.js";
+import { warnRemMaxWidth } from "../internal/remHabit.js";
 import { type ColorScheme, type ColorWeight, SpacingToken, type TextVariant } from "../types.js";
 import { alphaColorStyle } from "../utils/colorAlpha.js";
 import { cursorProps } from "../utils/cursor.js";
@@ -10,6 +11,7 @@ import {
   elementReset,
   hiddenAboveBreakpoints,
   isCSSUnit,
+  isZeroLength,
   offsetClasses,
   offsetValue,
   scrollsOn,
@@ -17,6 +19,7 @@ import {
   spacingClass,
   spacingClasses,
   spacingValue,
+  textClasses,
   themeAttributes,
   translateTransform,
   withTokenLengths,
@@ -148,6 +151,8 @@ const ServerFlex = ({
   ...rest
 }: ServerFlexProps & { ref?: Ref<HTMLElement> }) => {
   // Prop-misuse hints are for development; production logged them on every render.
+  warnRemMaxWidth("Flex", maxWidth);
+
   if (process.env.NODE_ENV !== "production" && onBackground && onSolid) {
     console.warn(
       "You cannot use both 'onBackground' and 'onSolid' props simultaneously. Only one will be applied.",
@@ -222,8 +227,10 @@ const ServerFlex = ({
   };
 
   const cursorProp = cursorProps(cursor);
+  const text = textClasses(align, undefined);
 
   let classes = classNames(
+    ...text.classes,
     inline ? "display-inline-flex" : "display-flex",
     elementReset(Component),
     position && `position-${position}`,
@@ -317,8 +324,9 @@ const ServerFlex = ({
     fitWidth && "fit-width",
     fitHeight && "fit-height",
     fill && "fill",
-    fillWidth && !minWidth && "min-width-0",
-    fillHeight && !minHeight && "min-height-0",
+    // `minWidth={0}` is the class too, not an inline `min-width: 0px`.
+    ((fillWidth && !minWidth) || isZeroLength(minWidth)) && "min-width-0",
+    ((fillHeight && !minHeight) || isZeroLength(minHeight)) && "min-height-0",
     fill && "min-height-0",
     fill && "min-width-0",
     (fillWidth || maxWidth) && "fill-width",
@@ -482,13 +490,13 @@ const ServerFlex = ({
     maxWidth: ["xs", "s", "m", "l", "xl"].includes(maxWidth as string)
       ? undefined
       : sizeValue(maxWidth, "width"),
-    minWidth: sizeValue(minWidth, "width"),
-    minHeight: sizeValue(minHeight, "height"),
+    minWidth: isZeroLength(minWidth) ? undefined : sizeValue(minWidth, "width"),
+    minHeight: isZeroLength(minHeight) ? undefined : sizeValue(minHeight, "height"),
     maxHeight: sizeValue(maxHeight, "height"),
     width: sizeValue(width, "width"),
     height: sizeValue(height, "height"),
     aspectRatio: aspectRatio,
-    textAlign: align,
+    ...text.style,
     cursor: cursorProp.style,
     ...numericSpacingStyle({
       padding,

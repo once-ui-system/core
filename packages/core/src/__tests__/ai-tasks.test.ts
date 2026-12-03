@@ -1,21 +1,22 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import gotchas from "../../ai/gotchas.json";
-import spec from "../../ai/spec.json";
+import gotchas from "../../ai/tooling/gotchas.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * Every path and name a task bundle hands an agent has to exist. The chat
  * bundle named `examples/chat.tsx`, which was never written, and nothing
  * noticed: an agent that followed it read a 404.
  */
-const AI = path.join(__dirname, "..", "..", "ai");
+const AI = path.join(__dirname, "..", "..", "ai", "tooling");
 const read = (file: string) => JSON.parse(readFileSync(path.join(AI, file), "utf8"));
 
 type Task = {
   id: string;
   components: string[];
-  example?: string;
+  screens?: string[];
+  example?: string | string[];
   gotchas?: string[];
   layout?: string | string[];
   blocks?: { manifest?: string; primary?: string[]; compose?: string[]; patterns?: string[] };
@@ -39,13 +40,19 @@ describe("ai task bundles", () => {
     "%s names only components the spec has",
     (_, task) => {
       expect(task.components.filter((name) => !components[name])).toEqual([]);
+      expect((task.screens ?? []).filter((name) => !components[name])).toEqual([]);
     },
   );
 
   it.each(tasks.map(({ task }) => [task.id, task] as const))(
     "%s points at an example, gotchas and blocks that exist",
     (_, task) => {
-      if (task.example) expect(existsSync(path.join(AI, task.example))).toBe(true);
+      // A starter file (the app shell's gold example) is under ai/, the
+      // examples under ai/tooling/.
+      for (const file of [task.example ?? []].flat()) {
+        const root = file.startsWith("starters/") ? path.join(AI, "..") : AI;
+        expect(existsSync(path.join(root, file)), file).toBe(true);
+      }
       const known = gotchas as Record<string, unknown>;
       expect((task.gotchas ?? []).filter((id) => !known[id])).toEqual([]);
       const named = [

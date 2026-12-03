@@ -351,8 +351,8 @@ function inline(text) {
 const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (invokedDirectly) {
   const pages = readPages();
-  const spec = JSON.parse(readFileSync(join(aiDir, "spec.json"), "utf8"));
-  const rules = readFileSync(join(aiDir, "rules.md"), "utf8");
+  const spec = JSON.parse(readFileSync(join(aiDir, "tooling", "spec.json"), "utf8"));
+  const rules = readFileSync(join(aiDir, "tooling", "rules.md"), "utf8");
   const index = buildIndex(pages);
   const full = buildFull(pages, spec, rules);
   writeFileSync(join(root, "public", "llms.txt"), index);

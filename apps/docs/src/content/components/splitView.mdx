@@ -122,7 +122,7 @@ SplitView also supports vertical orientation for top-bottom layouts.
 
 ## Customization
 
-You can customize the resize handle size, appearance, and set minimum/maximum split ratios.
+Set where the divider starts and how far it may move.
 
 <CodeBlock
   marginTop="16"
@@ -135,9 +135,9 @@ You can customize the resize handle size, appearance, and set minimum/maximum sp
       maxSplit={0.8}
       leftPanel={
         <Column fillWidth padding="20" gap="12" border="surface" background="surface" radius="l">
-          <Text textVariant="heading-strong-m">Custom Handle</Text>
+          <Text textVariant="heading-strong-m">Even split</Text>
           <Text onBackground="neutral-weak">
-            This split view uses a custom handle size and background color.
+            This split view starts at half and moves between 20% and 80%.
           </Text>
         </Column>
       }
@@ -162,7 +162,7 @@ You can customize the resize handle size, appearance, and set minimum/maximum sp
     maxSplit={0.8}
     leftPanel={
       <Column fillWidth padding="20" gap="12" border="surface" background="surface" radius="l">
-        <Text textVariant="heading-strong-m">Custom Handle</Text>
+        <Text textVariant="heading-strong-m">Even split</Text>
       </Column>
     }
     rightPanel={
@@ -216,4 +216,4 @@ the tabs are named, or `collapseBelow={false}` to keep the split at every size.
 - **Responsive**: collapses to tabs on small screens rather than shrinking two
   panes past usefulness
 - **Constraints**: Set min/max split ratios to prevent panels from becoming too small
-- **Visual Feedback**: Handle changes color when being dragged for better UX
+- **Divider**: a hairline between the panes, drawn like the Sidebar's resize edge: a 9px grab area, and a 2px line that shows on hover, on focus and while dragging. It follows the pointer with no easing

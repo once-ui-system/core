@@ -13,6 +13,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { useAgentControl } from "../internal/agentRegistry.js";
+import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
 import { ToggleButton, type ToggleButtonProps } from "./ToggleButton.js";
@@ -75,7 +77,7 @@ interface TabsProps extends Omit<React.ComponentProps<typeof Column>, "onChange"
    */
   defaultValue?: string;
   /** Called with the newly selected tab's `value`. Not called for the tab already selected. */
-  onValueChange?: (value: string) => void;
+  onValueChange?: (value: string, details?: ChangeDetails) => void;
   /**
    * Which arrow keys move between tabs: Left and Right for `horizontal`, Up and
    * Down for `vertical`. Also lays the list out beside the panels instead of above them.
@@ -122,8 +124,8 @@ const Tabs = ({
   const select = useCallback(
     (next: string) => {
       if (next === current) return;
+      if (!reportChange(onValueChange, next)) return;
       if (!controlled) setUncontrolled(next);
-      onValueChange?.(next);
     },
     [current, controlled, onValueChange],
   );
@@ -186,6 +188,27 @@ const TabList = ({ ref, children, onKeyDown, ...flex }: TabListProps) => {
   const { value, controlled, orientation, activation, select, adopt } = useTabsContext("TabList");
   const listRef = useRef<HTMLDivElement | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
+
+  useAgentControl({
+    kind: "tabs",
+    element: () => listRef.current,
+    state: () => ({ value }),
+    choices: () =>
+      listRef.current
+        ? enabledTabs(listRef.current).map((tab) => ({
+            value: tab.dataset.value ?? "",
+            label: tab.textContent?.replace(/\s+/g, " ").trim() || (tab.dataset.value ?? ""),
+          }))
+        : [],
+    actions: {
+      setValue: (next) => {
+        const list = listRef.current;
+        const tab = list && enabledTabs(list).find((t) => t.dataset.value === String(next));
+        if (!tab) throw new Error(`No tab ${String(next)}: query the tabs for their choices.`);
+        select(String(next));
+      },
+    },
+  });
 
   const setRefs = useCallback(
     (node: HTMLDivElement | null) => {

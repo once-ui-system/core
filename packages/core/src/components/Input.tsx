@@ -11,6 +11,8 @@ import React, {
 } from "react";
 import { useDebounce } from "../hooks/useDebounce.js";
 import type { LeafProps } from "../interfaces.js";
+import { typeInto, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
+import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import type { FieldSize } from "../types.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
@@ -64,7 +66,7 @@ interface InputProps
   cursor?: undefined | "interactive";
   /** Receives the field's text on every change, after the native `onChange`.
    *  The field is controlled only when `value` is set. */
-  onValueChange?: (value: string) => void;
+  onValueChange?: (value: string, details?: ChangeDetails) => void;
   /** Checks the field's text, controlled or not, a second after it last changed. */
   validate?: (value: ReactNode) => ReactNode | null;
   loading?: boolean;
@@ -155,10 +157,29 @@ const Input = ({
   // `value` when controlled, nothing when not.
   const styledValue = controlled ? debouncedValue : undefined;
 
+  const [fieldRef, setFieldRef] = useOwnRef(ref);
+  const secret = props.type === "password";
+  useAgentControl({
+    kind: "input",
+    element: () => fieldRef.current,
+    // A password's value never reaches an agent; it can still type one.
+    state: () => ({ value: secret && text ? "[redacted]" : text }),
+    disabled: () => Boolean(props.disabled || props.readOnly),
+    actions: {
+      setValue: (next) => typeInto(fieldRef.current, String(next ?? "")),
+      clear: () => typeInto(fieldRef.current, ""),
+    },
+  });
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (!controlled) setOwnText(event.target.value);
     onChange?.(event);
-    onValueChange?.(event.target.value);
+    const next = event.target.value;
+    if (!reportChange(onValueChange, next, event)) {
+      // Refused: an uncontrolled field puts back what it held.
+      if (!controlled) event.target.value = ownText;
+      return;
+    }
+    if (!controlled) setOwnText(next);
   };
 
   const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
@@ -295,7 +316,7 @@ const Input = ({
           <input
             {...props}
             type={revealable && revealed ? "text" : props.type}
-            ref={ref}
+            ref={setFieldRef}
             id={id}
             placeholder={shownPlaceholder}
             onFocus={handleFocus}

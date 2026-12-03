@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import manifest from "../../ai/manifest.json";
-import spec from "../../ai/spec.json";
+import manifest from "../../ai/tooling/manifest.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * 2.1 added three entry points (`/mdx`, `/config`, and the OG handlers on
@@ -25,7 +25,7 @@ const functions = (spec as unknown as { functions: Record<string, Fn> }).functio
 const types = spec.types as unknown as Record<string, unknown>;
 const imports = (manifest as unknown as { imports: Record<string, Row> }).imports;
 const slice = (name: string) =>
-  path.join(__dirname, "..", "..", "ai", "components", `${name}.json`);
+  path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`);
 
 const MDX = "@once-ui-system/core/mdx";
 const NEXT = "@once-ui-system/core/next";
@@ -113,11 +113,16 @@ describe("harness entry points", () => {
     expect([...(imports["@once-ui-system/core/media"].exports ?? [])].sort()).toEqual([
       "CompareImage",
       "MediaAudioPlayer",
+      "MediaLibrary",
+      "MediaPicker",
       "MediaUpload",
       "MediaVideoPlayer",
       "Scrubber",
       "ScrubberFilmstrip",
       "ScrubberWaveform",
+      "createMemoryMediaAdapter",
+      "formatMediaSize",
+      "mediaKindOfFile",
     ]);
     expect(imports["@once-ui-system/core/media"].types).toEqual(
       expect.arrayContaining(["MediaAudioPlayerProps", "ScrubberProps", "MediaUploadProps"]),

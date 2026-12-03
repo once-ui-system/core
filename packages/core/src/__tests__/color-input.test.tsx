@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ColorInput } from "../components/ColorInput";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
+import { changeDetails } from "../test/changeDetails";
 
 /**
  * ColorInput wraps a native colour field. It reports a hex string, or an
@@ -105,9 +106,23 @@ describe("ColorInput", () => {
     expect(remove()).toBeNull();
   });
 
-  it("reopens the picker from the swatch", async () => {
+  it("opens Once UI's picker from the field, and a pick reports its colour", async () => {
+    const onValueChange = vi.fn();
+    render(<ControlledColor initial="#336699" onValueChange={onValueChange} />, { wrapper });
+    fireEvent.click(field());
+    const dialog = await screen.findByRole("dialog", { name: "Brand colour", hidden: true });
+    const hex = dialog.querySelector<HTMLInputElement>("input:not([type=color])");
+    expect(hex).not.toBeNull();
+    fireEvent.change(hex as HTMLInputElement, { target: { value: "#ff0000" } });
+    fireEvent.keyDown(hex as HTMLInputElement, { key: "Enter" });
+    expect(onValueChange).toHaveBeenLastCalledWith("#ff0000");
+    // The dialog is named after the field too, so find the field by its id.
+    expect((document.getElementById("brand") as HTMLInputElement).value).toBe("#ff0000");
+  });
+
+  it('with picker="native", reopens the browser\'s picker from the swatch', async () => {
     const user = userEvent.setup();
-    render(<ControlledColor initial="#336699" />, { wrapper });
+    render(<ControlledColor initial="#336699" picker="native" />, { wrapper });
     const click = vi.spyOn(field(), "click");
     const swatch = document.querySelector<HTMLElement>(".prefix");
     expect(swatch).not.toBeNull();
@@ -172,7 +187,7 @@ describe("ColorInput", () => {
 
     // The next pick keeps the opacity that came in with the value.
     fireEvent.change(field(), { target: { value: "#00ff00" } });
-    expect(onValueChange).toHaveBeenLastCalledWith("rgba(0, 255, 0, 0.25)");
+    expect(onValueChange).toHaveBeenLastCalledWith("rgba(0, 255, 0, 0.25)", changeDetails);
   });
 
   it("keeps the user's pick when the parent passes it back, or never does", () => {

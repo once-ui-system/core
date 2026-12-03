@@ -17,3 +17,7 @@ results/bench-v4-cc/**/*.jpg
 results/bench-v4-cc/blind/
 results/bench-v5-iter/**/*.jpg
 results/bench-v5-iter/blind/
+results/bench-3.2.0/**/*.jpg
+results/bench-3.2.0/blind/
+results/bench-3.2.0/docs-src.tgz
+results/bench-3.2.0/raw/

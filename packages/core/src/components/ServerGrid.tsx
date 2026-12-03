@@ -1,6 +1,7 @@
 import classNames from "clsx";
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import type { GridBreakpointProps, GridLayoutProps, GridProps } from "../interfaces.js";
+import { warnRemMaxWidth } from "../internal/remHabit.js";
 import type { ColorScheme, ColorWeight } from "../types.js";
 import { alphaColorStyle } from "../utils/colorAlpha.js";
 import { cursorProps } from "../utils/cursor.js";
@@ -9,6 +10,7 @@ import {
   elementReset,
   hiddenAboveBreakpoints,
   isCSSUnit,
+  isZeroLength,
   offsetClasses,
   offsetValue,
   scrollsOn,
@@ -16,6 +18,7 @@ import {
   spacingClass,
   spacingClasses,
   spacingValue,
+  textClasses,
   themeAttributes,
   translateTransform,
   withTokenLengths,
@@ -166,6 +169,8 @@ const ServerGrid = ({
   children,
   ...rest
 }: ServerGridProps & { ref?: Ref<HTMLElement> }) => {
+  warnRemMaxWidth("Grid", maxWidth);
+
   // Cascade breakpoints: larger breakpoint styles flow down to smaller ones
   // Order: xl > l > m > s > xs
   // `xl` leads the cascade; the code used to start at `l` and drop it.
@@ -210,7 +215,10 @@ const ServerGrid = ({
 
   const cursorProp = cursorProps(cursor);
 
+  const text = textClasses(align, undefined);
+
   let classes = classNames(
+    ...text.classes,
     position && `position-${position}`,
     inline ? "display-inline-grid" : "display-grid",
     elementReset(Component),
@@ -224,6 +232,8 @@ const ServerGrid = ({
     (fillHeight || maxHeight) && "fill-height",
     height === BELOW_HEADER && "height-below-header",
     minHeight === BELOW_HEADER && "min-height-below-header",
+    isZeroLength(minWidth) && "min-width-0",
+    isZeroLength(minHeight) && "min-height-0",
     maxHeight === BELOW_HEADER && "max-height-below-header",
     minColumnWidthValue ? "grid-columns-auto-fit" : columns && `grid-columns-${columns}`,
     // Taken out of the props here, so it never reaches the DOM as a `rows`
@@ -341,13 +351,13 @@ const ServerGrid = ({
     maxWidth: ["xs", "s", "m", "l", "xl"].includes(maxWidth as string)
       ? undefined
       : sizeValue(maxWidth, "width"),
-    minWidth: sizeValue(minWidth, "width"),
-    minHeight: sizeValue(minHeight, "height"),
+    minWidth: isZeroLength(minWidth) ? undefined : sizeValue(minWidth, "width"),
+    minHeight: isZeroLength(minHeight) ? undefined : sizeValue(minHeight, "height"),
     maxHeight: sizeValue(maxHeight, "height"),
     width: sizeValue(width, "width"),
     height: sizeValue(height, "height"),
     aspectRatio: aspectRatio,
-    textAlign: align,
+    ...text.style,
     cursor: cursorProp.style,
     ...numericSpacingStyle({
       padding,

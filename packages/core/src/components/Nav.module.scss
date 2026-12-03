@@ -1,3 +1,5 @@
+@use "../styles/nearest-theme.scss" as *;
+
 // A minimal nav marks the current row by weight and contrast, not a fill.
 // Hover and focus still tint it, so the row reads as interactive. Doubled
 // to outrank ToggleButton's own `.button.selected`.
@@ -7,6 +9,48 @@
         &:not(:hover):not(:focus-visible) {
             background: var(--static-transparent);
             border-color: var(--static-transparent);
+        }
+    }
+}
+
+// Light theme: alpha greys stacked on the light page backdrop read as dirty
+// grey-on-grey (an open group's tint under a hovered or selected row). An
+// open group keeps a faint tint in both themes (neutral at 5%, a third of
+// `neutral-alpha-weak`), so it is there without muddying the rows on it; a row
+// hovers to a solid light grey with no outline, and the current row of a
+// neutral nav is a white chip with a hairline, as a field is. Brand and other
+// tones keep their tinted fill, which reads clean once nothing sits under it.
+// Dark keeps the alpha fills on rows. Doubled to outrank ToggleButton's own rules.
+.group {
+    background: color-mix(in srgb, var(--neutral-alpha) 5%, transparent);
+}
+
+.row.row {
+    @include in-theme(light) {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover:not([data-disabled]) {
+                background: var(--neutral-background-medium);
+                border-color: var(--static-transparent);
+            }
+        }
+
+        &[aria-expanded="true"]:not([data-disabled]) {
+            background: var(--neutral-background-medium);
+            border-color: var(--static-transparent);
+        }
+    }
+}
+
+.current.current {
+    @include in-theme(light) {
+        background: var(--neutral-background-weak);
+        border-color: var(--neutral-alpha-weak);
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover:not([data-disabled]) {
+                background: var(--neutral-background-weak);
+                border-color: var(--neutral-alpha-medium);
+            }
         }
     }
 }

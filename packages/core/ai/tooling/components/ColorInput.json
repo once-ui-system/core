@@ -1,0 +1,86 @@
+{
+ "name": "ColorInput",
+ "group": "components",
+ "extends": [
+  "Input"
+ ],
+ "mixins": [
+  "LeafProps"
+ ],
+ "props": {
+  "value": "string",
+  "defaultValue": "string",
+  "onValueChange": "(value: string, details?: ChangeDetails) => void",
+  "supportAlpha": "boolean = false",
+  "labels": "ColorInputLabels",
+  "picker": "\"once\" | \"native\" = once",
+  "swatches": "string[]",
+  "pickerLabels": "ColorPickerLabels"
+ },
+ "tags": [
+  "form",
+  "settings"
+ ],
+ "pairsWith": [
+  "Input",
+  "Setting",
+  "ColorPicker"
+ ],
+ "mixinsRef": [
+  "LeafProps"
+ ],
+ "tokensRef": "see tokens.json",
+ "resolvedMixins": {
+  "LeafProps": {
+   "margin": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginTop": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginBottom": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginX": "SpacingToken | number | CSSUnit | \"auto\"",
+   "marginY": "SpacingToken | number | CSSUnit | \"auto\"",
+   "flex": "FlexValue",
+   "fillWidth": "boolean",
+   "position": "CSSProperties[\"position\"]",
+   "top": "SpacingToken | number | CSSUnit",
+   "right": "SpacingToken | number | CSSUnit",
+   "bottom": "SpacingToken | number | CSSUnit",
+   "left": "SpacingToken | number | CSSUnit",
+   "className": "string",
+   "style": "CSSProperties"
+  }
+ },
+ "types": {
+  "ChangeDetails": {
+   "source": "!ChangeSource",
+   "event": "Event",
+   "cancel": "!() => void",
+   "canceled": "!boolean"
+  },
+  "ChangeSource": [
+   "pointer",
+   "keyboard",
+   "agent",
+   "programmatic"
+  ],
+  "ColorInputLabels": {
+   "remove": "string",
+   "adjustOpacity": "string",
+   "opacity": "string"
+  },
+  "ColorPickerLabels": {
+   "area": "string",
+   "hue": "string",
+   "alpha": "string",
+   "eyeDropper": "string",
+   "format": "string",
+   "red": "string",
+   "green": "string",
+   "blue": "string",
+   "swatches": "string",
+   "brand": "string",
+   "accent": "string",
+   "neutral": "string"
+  }
+ }
+}

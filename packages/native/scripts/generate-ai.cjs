@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 const AI = path.join(ROOT, "ai");
 const AGENTS = path.join(ROOT, "AGENTS.md");
-const WEB_CATALOG = path.join(ROOT, "..", "core", "ai", "catalog.json");
+const WEB_CATALOG = path.join(ROOT, "..", "core", "ai", "tooling", "catalog.json");
 const PACKAGE = "@once-ui-system/native";
 const CHECK = process.argv.includes("--check");
 

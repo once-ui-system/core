@@ -56,10 +56,13 @@ describe("ColorInput: interaction", () => {
   });
 
   it("names the clear and opacity buttons, in the labels it is given", () => {
+    // The opacity button belongs to the browser's picker; Once UI's has its
+    // own opacity track.
     render(
       <Controlled
         initial="rgba(17, 34, 51, 0.4)"
         supportAlpha
+        picker="native"
         labels={{ remove: "Entfernen", adjustOpacity: "Deckkraft anpassen" }}
       />,
       { wrapper: wrap },

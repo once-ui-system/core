@@ -74,6 +74,16 @@ const fixtures: Record<string, Record<string, unknown>> = {
     ],
   },
   StatTile: { label: "Open jobs", value: "128" },
+  StatTiles: { children: "tiles" },
+  PageTabs: {
+    "aria-label": "Views",
+    tabs: [
+      { href: "/a", label: "A" },
+      { href: "/b", label: "B" },
+    ],
+    value: "/a",
+  },
+  TabBarMore: { places: [{ href: "/settings", icon: "settings", label: "Settings" }] },
   Combobox: {
     id: "combobox",
     label: "City",
@@ -117,6 +127,7 @@ const fixtures: Record<string, Record<string, unknown>> = {
   Icon: { name: "check" },
   Logo: { wordmark: "/logo.svg" },
   ProgressBar: { value: 40 },
+  MediaLibrary: { adapter: { list: async () => ({ items: [] }) } },
   Toast: { tone: "success", children: "Saved" },
   LinearGauge: { value: 40 },
   ChartSummary: { series: [{ key: "a" }], data: [{ label: "Jan", a: 1 }] },
@@ -148,6 +159,12 @@ const fixtures: Record<string, Record<string, unknown>> = {
     ],
   },
   Heatmap: { data: [{ label: "2026", Jan: 1, Feb: 2 }], columns: ["Jan", "Feb"] },
+  BreakdownList: {
+    data: [
+      { label: "/", value: 3 },
+      { label: "/pricing", value: 1 },
+    ],
+  },
   DivergingBars: {
     data: [
       { label: "A", value: 1 },

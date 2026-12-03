@@ -1,0 +1,118 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-opus-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 7,
+  "turns": 6,
+  "usage": {
+    "input": 14,
+    "output": 742,
+    "cacheRead": 11547,
+    "cacheWrite": 1627
+  },
+  "cost": 0.025340400000000003,
+  "seconds": 10.501,
+  "stop": "end_turn",
+  "finalText": "I set your display name to \"Ada Lovelace\", your email to \"ada@example.com\" and your timezone to Central European Time, then saved them. I also turned off Product updates and changed the Weekly digest \"Send at\" time from 9 to 7. That field only takes a number, so I couldn't set AM or PM, and the Notifications tab has no Save button, so I couldn't confirm those two changes stuck.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "query",
+      "input": {
+        "text": "Central",
+        "within": "c5"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "query",
+      "input": {
+        "text": "",
+        "within": "c1"
+      },
+      "bytes": 210
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          },
+          {
+            "ref": "c6",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 397
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,186 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 15,
+  "turns": 10,
+  "usage": {
+    "input": 22,
+    "output": 1257,
+    "cacheRead": 30882,
+    "cacheWrite": 4657
+  },
+  "cost": 0.001521645,
+  "seconds": 7.406,
+  "stop": "end_turn",
+  "finalText": "I set the display name to \"Ada Lovelace\", the email to \"ada@example.com\", and the timezone to Central European Time, then saved the profile. I also turned off Product updates and set the Weekly digest send time to 7 on the Notifications tab. There's no save button on that tab, so I pressed \"Save changes\" on the Profile tab again after those edits, but I couldn't confirm that the notification changes persisted.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setOpen",
+            "args": [
+              true
+            ]
+          }
+        ]
+      },
+      "bytes": 328
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "Timezone",
+        "text": "Central European"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          }
+        ]
+      },
+      "bytes": 119
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1323
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c1"
+      },
+      "bytes": 210
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c6",
+            "action": "press"
+          },
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 208
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1073
+    },
+    {
+      "name": "query",
+      "input": {
+        "text": "Save"
+      },
+      "bytes": 2
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "profile"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c6",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 87
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    }
+  ],
+  "pageErrors": []
+}

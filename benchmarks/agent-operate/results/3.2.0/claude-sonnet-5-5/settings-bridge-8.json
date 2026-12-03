@@ -1,0 +1,138 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 9,
+  "turns": 8,
+  "usage": {
+    "input": 18,
+    "output": 774,
+    "cacheRead": 18285,
+    "cacheWrite": 2345
+  },
+  "cost": 0.015467,
+  "seconds": 7.534,
+  "stop": "end_turn",
+  "finalText": "I made all five changes and pressed Save changes. The display name is now \"Ada Lovelace\", the email is ada@example.com, and the timezone is Central European Time. Product updates is off, and the weekly digest \"Send at\" value is 7. The page didn't show a save confirmation, so I can't say for certain the save went through.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "Timezone",
+        "text": "Central"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "Settings sections",
+        "text": ""
+      },
+      "bytes": 210
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          },
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 452
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "profile"
+            ]
+          }
+        ]
+      },
+      "bytes": 142
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c6",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 87
+    }
+  ],
+  "pageErrors": []
+}

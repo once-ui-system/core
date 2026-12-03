@@ -1,0 +1,131 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 14,
+  "turns": 8,
+  "usage": {
+    "input": 18,
+    "output": 1389,
+    "cacheRead": 57749,
+    "cacheWrite": 14211
+  },
+  "cost": 0.003050165,
+  "seconds": 10.072,
+  "stop": "end_turn",
+  "finalText": "Your profile is saved with display name \"Ada Lovelace\", email \"ada@example.com\", and timezone Central European Time. Product updates is off and the weekly digest is set to send at 7. The notification changes have no separate save button and were still showing after I switched tabs, but I didn't see a confirmation for them, so it's worth a quick check that they stuck.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e46",
+        "element": "Display name textbox"
+      },
+      "bytes": 2225
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58",
+        "element": "Timezone combobox"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99",
+        "element": "Central European Time option"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17",
+        "element": "Notifications tab"
+      },
+      "bytes": 2425
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e118",
+        "element": "Product updates switch"
+      },
+      "bytes": 2405
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e143",
+        "element": "Send at spinbutton"
+      },
+      "bytes": 2405
+    },
+    {
+      "name": "browser_press_key",
+      "input": {
+        "key": "Backspace"
+      },
+      "bytes": 2400
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e143",
+        "element": "Send at spinbutton",
+        "text": "7"
+      },
+      "bytes": 2405
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e10",
+        "element": "Profile tab"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65",
+        "element": "Save changes button"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17",
+        "element": "Notifications tab"
+      },
+      "bytes": 2524
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,100 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+/**
+ * Byte budgets for what an agent reads: AGENTS.md, one bundle and a few
+ * component slices. Every later turn of a run re-sends them, so a few KB here
+ * cost tens of KB a run. Each budget is the size the harness diet (December
+ * 2026, second round: pricing and app-shell cut again) left plus about 5%. Growing past one is a choice: cut something, or raise the budget here
+ * and say what the bytes buy.
+ */
+const ROOT = path.join(__dirname, "..", "..");
+const AI = path.join(ROOT, "ai");
+const size = (file: string) => statSync(file).size;
+
+const over = (file: string, budget: number) => {
+  const bytes = size(file);
+  return bytes <= budget
+    ? null
+    : `${path.relative(ROOT, file)} is ${bytes.toLocaleString("en")} bytes, over its budget of ${budget.toLocaleString("en")} (about ${Math.round(bytes / 2.3).toLocaleString("en")} tokens). Trim it in its source (scripts/generate-ai-spec.cjs, ai/tooling/rules.md, the task file) or raise the budget in ai-harness-budget.test.ts and say why.`;
+};
+
+const BUNDLES: Record<string, number> = {
+  "app-shell": 44_300,
+  auth: 32_600,
+  chat: 46_200,
+  dashboard: 52_600,
+  "docs-page": 32_400,
+  editor: 40_400,
+  "list-page": 44_600,
+  "map-app": 43_200,
+  "marketing-hero": 45_300,
+  page: 39_600,
+  pricing: 44_100,
+  roadmap: 36_200,
+  settings: 46_800,
+};
+
+const SLICE_MAX = 6_800;
+const SLICE_MEDIAN = 800;
+const SLICE_TOTAL = 309_000;
+
+describe("ai harness byte budgets", () => {
+  it("keeps AGENTS.md small", () => {
+    expect(over(path.join(ROOT, "AGENTS.md"), 4_500)).toBeNull();
+  });
+
+  // One December 2026 run listed ai/tooling and read spec.json and four more
+  // tool files: 8.8% of the round's input. The folder opens with a README
+  // that sends an agent back.
+  it("sends an agent that lists ai/tooling back to AGENTS.md", () => {
+    const readme = readFileSync(path.join(AI, "tooling", "README.md"), "utf8");
+    expect(readme).toMatch(/^# ai\/tooling: for tools, not for agents/);
+    expect(readme).toContain("AGENTS.md");
+    expect(size(path.join(AI, "tooling", "README.md"))).toBeLessThan(1_000);
+  });
+
+  it("starts AGENTS.md with the read list", () => {
+    const lines = readFileSync(path.join(ROOT, "AGENTS.md"), "utf8").split("\n");
+    expect(lines[2]).toMatch(
+      /^\*\*Read in one step, by path, no folder listings:\*\* `ai\/bundles\//,
+    );
+    expect(lines[2]).toContain("Never `ai/tooling/`");
+  });
+
+  it("keeps the component index small", () => {
+    expect(over(path.join(AI, "index.md"), 4_650)).toBeNull();
+  });
+
+  it("has a budget for every bundle and nothing else", () => {
+    const ids = readdirSync(path.join(AI, "bundles"))
+      .filter((f) => f.endsWith(".md"))
+      .map((f) => f.slice(0, -3));
+    expect(ids.sort(), "a new bundle needs a budget in ai-harness-budget.test.ts").toEqual(
+      Object.keys(BUNDLES).sort(),
+    );
+  });
+
+  it.each(Object.entries(BUNDLES))("keeps bundles/%s.md within budget", (id, budget) => {
+    expect(over(path.join(AI, "bundles", `${id}.md`), budget)).toBeNull();
+  });
+
+  it("keeps the component slices small", () => {
+    const dir = path.join(AI, "components");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".md"));
+    expect(files.length).toBeGreaterThan(0);
+    expect(files.map((f) => over(path.join(dir, f), SLICE_MAX)).filter(Boolean)).toEqual([]);
+    const sizes = files.map((f) => size(path.join(dir, f))).sort((a, b) => a - b);
+    const median = sizes[Math.floor(sizes.length / 2)];
+    expect(
+      median,
+      `the median slice is ${median} bytes, over its budget of ${SLICE_MEDIAN}`,
+    ).toBeLessThanOrEqual(SLICE_MEDIAN);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    expect(
+      total,
+      `the slices total ${total} bytes, over their budget of ${SLICE_TOTAL}`,
+    ).toBeLessThanOrEqual(SLICE_TOTAL);
+  });
+});

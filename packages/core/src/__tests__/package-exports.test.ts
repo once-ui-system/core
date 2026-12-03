@@ -102,9 +102,16 @@ describe("the 3.0 exports map", () => {
       "./emoji",
       "./media",
       "./map",
+      "./agent",
       "./scene",
       "./mdx",
       "./richtext",
+      "./catalog",
+      "./catalog/react",
+      "./catalog/json-render",
+      "./catalog/a2ui",
+      "./catalog/map",
+      "./icons/solid",
       "./package.json",
     ]);
   });

@@ -137,12 +137,24 @@ export interface MascotProps extends MascotLook, Omit<LeafPropsOf<"div">, "child
   canonical?: boolean;
   /**
    * Something it wears, moving with the body. A built-in one (`antenna`, `bow`, `beanie`,
-   * `headphones`, `sprout`, `helmet`, `crown`, `catEars`, `partyHat`), several at once as a
-   * list, or your own SVG drawn in the body's 200 × 200 box. Built-ins fit any body shape.
+   * `headphones`, `sprout`, `helmet`, `crown`, `catEars`, `partyHat`), a piece of the trade
+   * wardrobe (hats: `cap`, `hardHat`, `chefHat`, `beret`, `topHat`, `gradCap`, `headband`;
+   * worn: `glasses`, `scarf`, `bowTie`, `apron`, `badge`; held, at most two: `box`, `wrench`,
+   * `cup`, `pottedPlant`, `laptop`, `paintbrush`, `book`, `camera`, `shoppingBag`, `dumbbell`,
+   * `scissors`, `key`), several at once as a list, or your own SVG drawn in the body's
+   * 200 × 200 box. Built-ins fit any body shape.
    */
   accessory?: MascotAccessory | MascotAccessory[] | React.ReactNode;
-  /** One color for the built-in accessories, in place of each one's own. */
-  accessoryColor?: string;
+  /**
+   * The built-in accessories' color, in place of each one's own: one for all, or one per
+   * piece, such as `{ cap: "#ff7a1a", box: "#c98b4f" }`.
+   */
+  accessoryColor?: string | Partial<Record<MascotAccessory, string>>;
+  /**
+   * A short mark, up to three letters, set on the pieces with room for one: a cap's front,
+   * a box, an apron, a badge, a bag, a book, a cup or a laptop's lid.
+   */
+  accessoryMark?: string;
   /** The soft shadow on the floor under the mascot. On by default; `false` hides it. */
   shadow?: boolean;
   /**
@@ -492,6 +504,8 @@ type Worn = {
   back?: React.ReactNode;
   paint?: React.ReactNode;
   on?: React.ReactNode;
+  /** Built-ins worn on the face (glasses), riding the face layer. */
+  face?: React.ReactNode;
   front?: React.ReactNode;
 };
 
@@ -511,6 +525,7 @@ function mergeWorn(builtIn: Worn, own?: Worn): Worn {
     back: both(builtIn.back, own.back),
     paint: own.paint,
     on: both(builtIn.on, own.on),
+    face: builtIn.face,
     front: both(builtIn.front, own.front),
   };
 }
@@ -542,6 +557,7 @@ const FlatMascot = ({
   personality,
   accessory,
   accessoryColor,
+  accessoryMark,
   shadow = true,
   medium = "vector",
   layers,
@@ -613,10 +629,23 @@ const FlatMascot = ({
       ? readSeedWords(seed).accessory
       : undefined);
   const builtIn = (Array.isArray(wearing) ? wearing : [wearing]).filter(isMascotAccessory);
-  const worn: Worn = builtIn.length
+  const spread = Math.min(29 * look.eyeSpacing, body.halfWidth - 22);
+  const eyeY = 96 + clamp(look.eyeHeight, -1, 1) * 30;
+  const fit = builtIn.length
+    ? {
+        ...accessoryBody(body, outline, look.roundness),
+        face: {
+          eyeY,
+          spread,
+          eyeSize: look.eyeSize,
+          mouthY: eyeY + 34 * Math.max(0.8, look.eyeSize),
+        },
+      }
+    : undefined;
+  const worn: Worn = fit
     ? // Built-ins and your own layers together: a crown from the list over a hand-drawn cape.
       mergeWorn(
-        accessoryLayers(builtIn, accessoryBody(body, outline, look.roundness), accessoryColor),
+        accessoryLayers(builtIn, fit, accessoryColor, accessoryMark),
         layers?.length ? identityLayers(layers, `url(#${id}-clip)`) : undefined,
       )
     : layers?.length && accessory === undefined
@@ -624,8 +653,6 @@ const FlatMascot = ({
       : identity && accessory === undefined
         ? identityLayers(identity.layers, `url(#${id}-clip)`)
         : { back: null, on: wearing, front: null };
-  const spread = Math.min(29 * look.eyeSpacing, body.halfWidth - 22);
-  const eyeY = 96 + clamp(look.eyeHeight, -1, 1) * 30;
   const tile = look.eyes === "tile";
   const target = mediumTarget(medium);
   const filter = target === "none" ? undefined : `url(#${id}-medium)`;
@@ -877,6 +904,7 @@ const FlatMascot = ({
                         laugh={glyph === "laugh"}
                       />
                     </g>
+                    {worn.face && <g className={styles.onFace}>{worn.face}</g>}
                     {faceAccessory && <g className={styles.onFace}>{faceAccessory}</g>}
                   </g>
                   <KawaiiLayer

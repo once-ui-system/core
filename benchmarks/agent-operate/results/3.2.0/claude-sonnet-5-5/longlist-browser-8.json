@@ -1,0 +1,41 @@
+{
+  "task": "longlist",
+  "arm": "browser",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 3,
+  "turns": 4,
+  "usage": {
+    "input": 10,
+    "output": 199,
+    "cacheRead": 20033,
+    "cacheWrite": 0
+  },
+  "cost": 0.0040133,
+  "seconds": 4.017,
+  "stop": "end_turn",
+  "finalText": "I changed the Billing country from Germany to Uruguay. The Billing and API section has no save button of its own, and I didn't click \"Save changes\" in the Profile section, so I can't confirm the change is saved.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e76"
+      },
+      "bytes": 13263
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e1164"
+      },
+      "bytes": 2225
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,11 +1,13 @@
 "use client";
 
 import classNames from "clsx";
-import React, { ReactNode, useEffect } from "react";
-import { IconName } from "../icons.js";
+import type React from "react";
+import { type ReactNode, useEffect } from "react";
+import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { defaultButtonTone } from "../internal/buttonTone.js";
-import { Tone, TShirtSizes } from "../types.js";
+import { controlIconMotion } from "../internal/controlIconMotion.js";
+import type { Tone, TShirtSizes } from "../types.js";
 import { dev } from "../utils/devLogger.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import type { ButtonVariant } from "./Button.js";
@@ -21,6 +23,13 @@ import { Tooltip } from "./Tooltip.js";
 
 interface IconButtonCommonProps extends LeafProps {
   icon?: IconName;
+  /**
+   * The state a state icon shows (chevrons flip, `plus` turns into a cross,
+   * `heart` fills): for a button that opens or toggles something, such as
+   * `icon="chevronDown" iconActive={open}`. Swapping the icon name
+   * instead jumps; this turns it.
+   */
+  iconActive?: boolean;
   id?: string;
   /**
    * Left out, the theme's `density` picks it: s when compact, m when normal
@@ -67,6 +76,7 @@ type AnchorProps = IconButtonCommonProps &
 const IconButton = ({
   ref,
   icon = "refresh",
+  iconActive,
   size: sizeProp,
   id,
   corners,
@@ -152,7 +162,7 @@ const IconButton = ({
         ) : children ? (
           children
         ) : (
-          <Icon name={icon} size="s" />
+          <Icon name={icon} size="s" {...controlIconMotion(icon, iconActive)} />
         )}
       </Flex>
     </ElementType>

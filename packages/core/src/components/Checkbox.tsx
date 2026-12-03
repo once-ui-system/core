@@ -1,8 +1,11 @@
 "use client";
 
 import classNames from "clsx";
-import React, { useId } from "react";
+import type React from "react";
+import { useId, useRef, useState } from "react";
 import type { LeafProps } from "../interfaces.js";
+import { useAgentControl } from "../internal/agentRegistry.js";
+import type { ChangeDetails } from "../internal/changeDetails.js";
 import {
   type ControlChromeProps,
   describedBy,
@@ -14,7 +17,7 @@ import { useControllableState } from "../internal/useControllableState.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
-import { InteractiveDetails, InteractiveDetailsProps } from "./InteractiveDetails.js";
+import { InteractiveDetails, type InteractiveDetailsProps } from "./InteractiveDetails.js";
 import styles from "./SharedInteractiveStyles.module.scss";
 
 interface CheckboxProps
@@ -38,7 +41,7 @@ interface CheckboxProps
   indeterminate?: boolean;
   /** Called with the state the checkbox moves to: `true` when it becomes
    *  ticked. */
-  onCheckedChange?: (checked: boolean) => void;
+  onCheckedChange?: (checked: boolean, details?: ChangeDetails) => void;
   hoverable?: boolean;
 }
 
@@ -73,6 +76,19 @@ const Checkbox = ({
     onChange: onCheckedChange,
   });
   const { setRef, activate, relay } = useHiddenInput(ref);
+  const controlRef = useRef<HTMLDivElement>(null);
+  useAgentControl({
+    kind: "checkbox",
+    element: () => controlRef.current,
+    state: () => ({ checked: isChecked }),
+    disabled: () => Boolean(disabled),
+    actions: {
+      setChecked: (next) => {
+        if (Boolean(next) !== isChecked) activate();
+      },
+      toggle: () => activate(),
+    },
+  });
   const { aria, native } = splitAria(rest);
   const chrome = useControlChrome({ size: sizeProp, error, errorMessage });
   const labelId = useId();
@@ -81,8 +97,11 @@ const Checkbox = ({
 
   // Every change goes through the native input, so its `onChange` hears
   // the same event a plain checkbox would send.
+  // The tick draws itself in when a person checks the box, not on page load.
+  const [toggled, setToggled] = useState(false);
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (disabled) return;
+    setToggled(true);
     setIsChecked(event.target.checked);
     onChange?.(event);
   };
@@ -127,6 +146,7 @@ const Checkbox = ({
         style={{
           borderRadius: "min(var(--static-space-4), var(--radius-xs))",
         }}
+        ref={controlRef}
         role="checkbox"
         tabIndex={0}
         cursor={disabled ? "not-allowed" : undefined}
@@ -158,7 +178,13 @@ const Checkbox = ({
       >
         {isChecked && !indeterminate && (
           <Flex className={styles.icon}>
-            <Icon onSolid="brand-strong" name="check" size="xs" />
+            {/* Mounted on check, so it draws itself in. */}
+            <Icon
+              onSolid="brand-strong"
+              name="check"
+              size="xs"
+              animate={toggled ? "in" : undefined}
+            />
           </Flex>
         )}
         {indeterminate && (

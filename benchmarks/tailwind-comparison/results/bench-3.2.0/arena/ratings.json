@@ -1,0 +1,76 @@
+{
+  "games": 137,
+  "position_bias_first_wins": 0.5182481751824818,
+  "ratings": [
+    {
+      "arm": "shadcn-docs",
+      "letter": "C",
+      "elo": 1236,
+      "low": 1126,
+      "high": 1389,
+      "wins": 33,
+      "losses": 8,
+      "ties": 0
+    },
+    {
+      "arm": "stack",
+      "letter": "S",
+      "elo": 1073,
+      "low": 964,
+      "high": 1196,
+      "wins": 27,
+      "losses": 19,
+      "ties": 0
+    },
+    {
+      "arm": "mantine-docs",
+      "letter": "T",
+      "elo": 1037,
+      "low": 933,
+      "high": 1149,
+      "wins": 20,
+      "losses": 16,
+      "ties": 0
+    },
+    {
+      "arm": "once-harness",
+      "letter": "A",
+      "elo": 994,
+      "low": 891,
+      "high": 1111,
+      "wins": 21,
+      "losses": 25,
+      "ties": 0
+    },
+    {
+      "arm": "tailwind-memory",
+      "letter": "D",
+      "elo": 993,
+      "low": 895,
+      "high": 1097,
+      "wins": 17,
+      "losses": 18,
+      "ties": 0
+    },
+    {
+      "arm": "chakra-docs",
+      "letter": "K",
+      "elo": 892,
+      "low": 755,
+      "high": 991,
+      "wins": 12,
+      "losses": 23,
+      "ties": 0
+    },
+    {
+      "arm": "mui-docs",
+      "letter": "M",
+      "elo": 775,
+      "low": 581,
+      "high": 887,
+      "wins": 7,
+      "losses": 28,
+      "ties": 0
+    }
+  ]
+}

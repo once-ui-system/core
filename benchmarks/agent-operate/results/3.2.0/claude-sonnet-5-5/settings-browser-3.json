@@ -1,0 +1,86 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 9,
+  "turns": 6,
+  "usage": {
+    "input": 14,
+    "output": 692,
+    "cacheRead": 28699,
+    "cacheWrite": 4475
+  },
+  "cost": 0.0210054,
+  "seconds": 9.55,
+  "stop": "end_turn",
+  "finalText": "I made all the changes you asked for.\n\n- **Profile:** I set your display name to \"Ada Lovelace\", your email to \"ada@example.com\" and your timezone to Central European Time. I clicked Save, and the app showed \"Profile saved\".\n- **Notifications:** I turned off product updates and set the weekly digest to send at 7.\n\nThe Notifications tab has no Save button, so I assumed those two changes apply automatically. The app gave no confirmation for them.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "text": "7"
+      },
+      "bytes": 2524
+    }
+  ],
+  "pageErrors": []
+}

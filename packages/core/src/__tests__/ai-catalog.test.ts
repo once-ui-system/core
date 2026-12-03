@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import catalog from "../../ai/catalog.json";
-import seed from "../../ai/catalog.seed.json";
-import spec from "../../ai/spec.json";
+import catalog from "../../ai/tooling/catalog.json";
+import seed from "../../ai/tooling/catalog.seed.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * The catalog is half of the bootstrap an agent loads, and its purposes are

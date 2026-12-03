@@ -71,6 +71,7 @@
 [data-scaling="95"]
 [data-scaling]
 [data-solid-style="cartoon"]
+[data-solid-style="flat"]
 [data-solid-style="glow"]
 [data-solid-style="plastic"]
 [data-solid="color"]

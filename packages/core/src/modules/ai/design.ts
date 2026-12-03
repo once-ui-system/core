@@ -44,7 +44,10 @@ export interface MascotDesign {
    * box (the same layers canonical mascots wear). Drawn when `accessory` is unset.
    */
   layers?: MascotIdentityLayer[];
-  accessoryColor?: string;
+  /** The built-ins' color: one for all, or one per piece by name. */
+  accessoryColor?: string | Partial<Record<MascotAccessory, string>>;
+  /** Up to three letters set on pieces with room for one (a cap, a box, an apron). */
+  accessoryMark?: string;
   /** How it works: the flat mascot (unset), or the 3D `cube` or `d20`. */
   working?: "cube" | "d20";
   /** With `working`: the sides of the cube or die. */
@@ -187,6 +190,24 @@ function accessories(value: unknown): MascotAccessory[] | undefined {
   return names.length ? names : undefined;
 }
 
+function accessoryColors(value: unknown): MascotDesign["accessoryColor"] {
+  if (typeof value === "string") return color(value);
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const out: Partial<Record<MascotAccessory, string>> = {};
+  for (const [name, hex] of Object.entries(value as Record<string, unknown>)) {
+    const c = color(hex);
+    if (isMascotAccessory(name) && c) out[name] = c;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** A mark of one to three letters or digits, or nothing. */
+function mark(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const text = value.trim().slice(0, 3);
+  return /^[\p{L}\p{N}&+.]{1,3}$/u.test(text) ? text : undefined;
+}
+
 /**
  * Reads a stored, posted or AI-written design and returns one that is safe to
  * render. Takes an object or a JSON string; anything it does not recognise is
@@ -225,7 +246,8 @@ export function parseMascotDesign(input: unknown): MascotDesign {
     personality: oneOf(PERSONALITIES, r.personality),
     accessory: accessories(r.accessory),
     layers: layers(r.layers),
-    accessoryColor: color(r.accessoryColor),
+    accessoryColor: accessoryColors(r.accessoryColor),
+    accessoryMark: mark(r.accessoryMark),
     working: oneOf(WORKING, r.working),
     sides: sides(r.sides),
     face: oneOf(FACES, r.face),

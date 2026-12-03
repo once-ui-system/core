@@ -194,6 +194,32 @@ Two things to avoid. Do not annotate the registry as
 `IconName` and lets every typo through. And do not list the names by hand; the
 list will fall out of date.
 
+## Solid icons
+
+Every built-in icon has a filled version for `<Icon variant="solid">`. They live
+in their own entry, `@once-ui-system/core/icons/solid`, because `Icon` looks icons
+up by name at runtime and nothing in the registry can be tree-shaken: an app that
+never imports the entry never ships them. Pass them as `solidIcons`, merged with
+filled icons of your own if you have some.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { IconProvider } from "@once-ui-system/core";
+import { solidIconLibrary } from "@once-ui-system/core/icons/solid";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <IconProvider solidIcons={solidIconLibrary}>{children}</IconProvider>;
+}`,
+      language: "tsx",
+      label: "Register the solid set"
+    }
+  ]}
+/>
+
 ## Default icons
 
 

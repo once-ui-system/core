@@ -1,10 +1,12 @@
 "use client";
 
 import type React from "react";
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import type { IconName } from "../icons.js";
+import type { GridSize } from "../types.js";
 import { Card } from "./Card.js";
 import { Column } from "./Column.js";
+import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
 import { Row } from "./Row.js";
 import { Skeleton } from "./Skeleton.js";
@@ -40,6 +42,11 @@ interface StatTileProps extends Omit<React.ComponentProps<typeof Column>, "child
   href?: string;
   /** Draws a placeholder for the value while it loads. */
   loading?: boolean;
+  /**
+   * `m` (default) for a dashboard's key figures; `s` for a dense strip of
+   * many: tighter padding and a smaller value.
+   */
+  size?: "s" | "m";
 }
 
 /**
@@ -57,13 +64,23 @@ const StatTile = ({
   chart,
   href,
   loading = false,
+  size = "m",
   ...rest
 }: StatTileProps) => {
   const deltaTone = delta?.tone ?? "neutral";
+  const small = size === "s";
+  const frame = {
+    gap: small ? "8" : "12",
+    padding: small ? "12" : "20",
+    radius: small ? "m" : "l",
+  } as const;
   const body = (
     <>
       <Row fillWidth horizontal="between" vertical="center" gap="8">
-        <Text textVariant="label-default-s" onBackground="neutral-weak">
+        <Text
+          textVariant={small ? "label-default-xs" : "label-default-s"}
+          onBackground="neutral-weak"
+        >
           {label}
         </Text>
         {icon && <Icon name={icon} size="xs" onBackground="neutral-weak" />}
@@ -71,14 +88,22 @@ const StatTile = ({
       <Column gap="4" fillWidth>
         <Row gap="8" vertical="end" wrap>
           {loading ? (
-            <Skeleton shape="line" width={96} height={32} aria-label="Loading" />
+            <Skeleton
+              shape="line"
+              width={small ? 64 : 96}
+              height={small ? 24 : 32}
+              aria-label="Loading"
+            />
           ) : (
-            <Text textVariant="display-strong-xs" style={{ fontVariantNumeric: "tabular-nums" }}>
+            <Text
+              textVariant={small ? "heading-strong-l" : "display-strong-xs"}
+              style={{ fontVariantNumeric: "tabular-nums" }}
+            >
               {value}
             </Text>
           )}
           {delta && !loading && (
-            <Row gap="2" vertical="center" paddingBottom="4">
+            <Row gap="2" vertical="center" paddingBottom={small ? "2" : "4"}>
               {delta.direction && (
                 <Icon
                   name={delta.direction === "up" ? "arrowUp" : "arrowDown"}
@@ -109,9 +134,7 @@ const StatTile = ({
         href={href}
         fillWidth
         direction="column"
-        gap="12"
-        padding="20"
-        radius="l"
+        {...frame}
         border="neutral-alpha-medium"
         {...(rest as Omit<React.ComponentProps<typeof Card>, "children">)}
       >
@@ -121,15 +144,7 @@ const StatTile = ({
   }
 
   return (
-    <Column
-      fillWidth
-      gap="12"
-      padding="20"
-      radius="l"
-      border="neutral-alpha-medium"
-      background="surface"
-      {...rest}
-    >
+    <Column fillWidth {...frame} border="neutral-alpha-medium" background="surface" {...rest}>
       {body}
     </Column>
   );
@@ -137,5 +152,37 @@ const StatTile = ({
 
 StatTile.displayName = "StatTile";
 
-export type { StatTileDelta, StatTileProps };
-export { StatTile };
+interface StatTilesProps extends Omit<React.ComponentProps<typeof Grid>, "columns"> {
+  /** Tiles side by side on a wide screen. Defaults to the number of tiles, up to 4. */
+  columns?: 1 | 2 | 3 | 4 | 5 | 6;
+  children: ReactNode;
+}
+
+/**
+ * A strip of StatTiles: as many across as `columns` on a wide screen, at most
+ * three on a tablet and two on a phone, so a number never wraps mid-figure.
+ */
+const StatTiles = ({ columns, children, gap = "12", ...rest }: StatTilesProps) => {
+  const count = Children.toArray(children).filter(Boolean).length;
+  const wide = columns ?? Math.max(1, Math.min(4, count));
+  const tablet = Math.min(wide, 3);
+  const phone = Math.min(wide, 2);
+  const size = (n: number) => String(n) as GridSize;
+  return (
+    <Grid
+      fillWidth
+      columns={size(wide)}
+      gap={gap}
+      m={tablet < wide ? { columns: size(tablet) } : undefined}
+      s={phone < tablet ? { columns: size(phone) } : undefined}
+      {...rest}
+    >
+      {children}
+    </Grid>
+  );
+};
+
+StatTiles.displayName = "StatTiles";
+
+export type { StatTileDelta, StatTileProps, StatTilesProps };
+export { StatTile, StatTiles };

@@ -1,6 +1,16 @@
 "use client";
 
-import { Column, SegmentedControl, Setting, Slider, Switch, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Dropdown,
+  Option,
+  SegmentedControl,
+  Setting,
+  Slider,
+  Switch,
+  Text,
+} from "@once-ui-system/core";
 import { useState } from "react";
 
 export function SettingBasicExample() {
@@ -85,6 +95,60 @@ export function SettingAxesExample() {
             ),
           },
         ]}
+      />
+    </Column>
+  );
+}
+
+export function SettingPillExample() {
+  const [shape, setShape] = useState("Wave");
+  const [height, setHeight] = useState(50);
+  const [glow, setGlow] = useState(57);
+  const [phase, setPhase] = useState(2.95);
+  const [animate, setAnimate] = useState(true);
+  const [speed, setSpeed] = useState(60);
+
+  return (
+    <Column fillWidth gap="8" maxWidth="32rem">
+      <Setting variant="pill" label="Shape">
+        <Dropdown
+          placement="bottom-end"
+          selectedOption={shape}
+          onSelect={setShape}
+          trigger={
+            <Button size="s" variant="tertiary" suffixIcon="chevronDown" aria-label="Shape">
+              {shape}
+            </Button>
+          }
+        >
+          <Column padding="4" gap="2" minWidth={10}>
+            {["Wave", "Arc", "Step"].map((o) => (
+              <Option key={o} value={o} label={o} />
+            ))}
+          </Column>
+        </Dropdown>
+      </Setting>
+      <Slider variant="row" label="Height" value={height} onValueChange={setHeight} />
+      <Slider variant="row" label="Glow" value={glow} onValueChange={setGlow} />
+      <Slider
+        variant="row"
+        label="Phase"
+        value={phase}
+        min={0}
+        max={6.28}
+        step={0.05}
+        onValueChange={setPhase}
+      />
+      <Setting variant="pill" label="Animate background">
+        <Switch checked={animate} onCheckedChange={() => setAnimate(!animate)} />
+      </Setting>
+      <Slider
+        variant="row"
+        label="Motion speed"
+        value={speed}
+        onValueChange={setSpeed}
+        formatValue={(v) => `${v}%`}
+        disabled={!animate}
       />
     </Column>
   );

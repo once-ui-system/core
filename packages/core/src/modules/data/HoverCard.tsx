@@ -6,7 +6,7 @@ import styles from "./Magnitude.module.css";
 /** What a mark's hover card says: a title and a line per fact. */
 export interface ChartCardContent {
   title: string;
-  lines: string[];
+  lines: readonly string[];
 }
 
 /**
@@ -43,8 +43,10 @@ export function useHoverCard(enabled = true) {
   const layer: ReactNode = card ? (
     <div className={styles.card} style={{ left: card.x, top: card.y }} aria-hidden="true">
       <div className={styles.cardTitle}>{card.title}</div>
-      {card.lines.map((line) => (
-        <div key={line} className={styles.cardLine}>
+      {card.lines.map((line, i) => (
+        // Lines can repeat ("—"), so the position is the key.
+        // biome-ignore lint/suspicious/noArrayIndexKey: lines have no identity of their own
+        <div key={i} className={styles.cardLine}>
           {line}
         </div>
       ))}

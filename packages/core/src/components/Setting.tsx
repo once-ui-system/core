@@ -28,10 +28,10 @@ import { Tooltip } from "./Tooltip.js";
  * wrapped in a `display: contents` span, which names it without taking part
  * in the row's layout.
  */
-function renderLabel(label: React.ReactNode, id?: string) {
+function renderLabel(label: React.ReactNode, id?: string, strong = false) {
   if (typeof label === "string" || typeof label === "number") {
     return (
-      <Text id={id} wrap="nowrap" textVariant="label-default-s">
+      <Text id={id} wrap="nowrap" textVariant={strong ? "label-strong-m" : "label-default-s"}>
         {label}
       </Text>
     );
@@ -57,6 +57,12 @@ interface SettingRowProps extends React.ComponentProps<typeof Flex> {
   controlWidth?: number | CSSUnit;
   /** The control. */
   children?: React.ReactNode;
+  /**
+   * `"pill"`: a filled, fully rounded row with a larger label and no border,
+   * the shape of `<Slider variant="row">`, so selects, switches and row
+   * sliders stack into one settings panel (a Column with `gap="8"`).
+   */
+  variant?: "default" | "pill";
 }
 
 const SettingRow = ({
@@ -64,11 +70,13 @@ const SettingRow = ({
   description,
   info,
   controlWidth = "14rem",
+  variant = "default",
   children,
   ...flex
 }: SettingRowProps) => {
   const hasLabel = Boolean(label || description);
   const labelId = useId();
+  const pill = variant === "pill";
   return (
     <Row
       fillWidth
@@ -76,15 +84,20 @@ const SettingRow = ({
       gap="12"
       vertical="center"
       horizontal="between"
-      radius="l"
-      border
+      radius={pill ? "full" : "l"}
+      border={!pill}
+      background={pill ? "neutral-alpha-weak" : undefined}
+      // the row slider's height, so the two kinds of row line up in a stack
+      minHeight={pill ? "48" : undefined}
+      paddingLeft={pill ? "12" : undefined}
+      paddingRight={pill ? "12" : undefined}
       wrap
       {...flex}
     >
       {hasLabel && (
         <Column gap="4" paddingLeft="8" paddingRight="4" paddingY="4">
           <Row vertical="center" gap="8">
-            {label && renderLabel(label, labelId)}
+            {label && renderLabel(label, labelId, pill)}
             {info && <Tooltip content={info} />}
           </Row>
           {description && (

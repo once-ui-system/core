@@ -1,0 +1,109 @@
+---
+title: "PageTabs"
+summary: "Tabs that are links: one URL per tab, selected at once on click and busy until the next page arrives."
+updatedAt: "2026-11-30"
+docs: "once-ui/components/pageTabs.mdx"
+github: "components/PageTabs.tsx"
+navLabel: "PageTabs"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`PageTabs` is a row of tabs where each tab is its own page: a route (`/projects/42/payments`) or a search param (`?tab=payments`). The selection lives in the URL, so it survives a reload and can be shared. Use [`Tabs`](/components/tabs) for panels that switch in place on one page.
+
+The clicked tab is selected at once, before the server has rendered the next page, and the row is `aria-busy` until `value` (read from the URL) moves to it. A navigation that ends without moving `value` gives the selection back. A row wider than its box scrolls sideways on a phone instead of wrapping.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<PageTabsExample />}
+  codes={[
+    {
+      language: "tsx",
+      label: "PageTabs",
+      code:
+`"use client";
+
+import { PageTabs } from "@once-ui-system/core";
+import { usePathname, useRouter } from "next/navigation";
+import { useTransition } from "react";
+
+export function ProjectTabs({ base }: { base: string }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <PageTabs
+      aria-label="Project views"
+      value={pathname}
+      pending={pending}
+      tabs={[
+        { href: \`\${base}/contracts\`, label: "Contracts" },
+        { href: \`\${base}/payments\`, label: "Payments", badge: 3 },
+        { href: \`\${base}/files\`, label: "Files" },
+      ]}
+      onSelect={(tab, event) => {
+        event.preventDefault();
+        startTransition(() => router.push(tab.href));
+      }}
+    />
+  );
+}`,
+    },
+  ]}
+/>
+
+Without `onSelect`, each tab is a plain link through the app's Link adapter, and the clicked tab still shows as selected until `value` changes. `onSelect` with `event.preventDefault()` lets you navigate in a transition and pass its `isPending` as `pending`. Cmd-click and middle-click still open the page in a new tab.
+
+## Matching the current page
+
+A tab is selected when `value` equals its `value`, or its `href` when it has none. Read `value` from the URL: `usePathname()` for routes, a search param for `?tab=` views. Give a tab a `value` when its `href` carries more than the match needs, such as a query string.
+
+## Segmented look
+
+`look="segmented"` draws the same links inside a bordered rail, for a page's views in a toolbar.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<PageTabsSegmentedExample />}
+  codes={[
+    {
+      language: "tsx",
+      label: "Segmented",
+      code:
+`<PageTabs
+  aria-label="Range"
+  look="segmented"
+  size="s"
+  value={range}
+  tabs={[
+    { href: "?range=day", value: "day", label: "Day" },
+    { href: "?range=week", value: "week", label: "Week" },
+    { href: "?range=month", value: "month", label: "Month" },
+  ]}
+/>`,
+    },
+  ]}
+/>
+
+## Accessibility
+
+The row is a `nav` named by `aria-label`. The current tab carries `aria-current="page"`, and the row reports `aria-busy` while the next page renders. A badge is read with its tab's label.
+
+## API reference
+
+<PropsTable
+  component="PageTabs"
+  describe={{
+    "aria-label": "What the row navigates, for a screen reader: \"Project views\", \"Finances\".",
+    tabs: "Each tab's href, label, and optionally value, prefixIcon, badge and disabled.",
+    value: "The current page's tab: its value or href, read from the URL.",
+    onSelect: "Runs on a click before the link follows. Call event.preventDefault() to navigate yourself.",
+    pending: "The next page is rendering: pass a transition's isPending.",
+    look: "tabs (default): ghost buttons. segmented: inside a bordered rail.",
+    size: "The buttons' size. Defaults to the theme's density.",
+  }}
+/>
