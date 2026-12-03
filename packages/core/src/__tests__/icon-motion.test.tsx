@@ -7,6 +7,7 @@ import { Arrow } from "../components/Arrow";
 import { Button } from "../components/Button";
 import { Checkbox } from "../components/Checkbox";
 import { Icon } from "../components/Icon";
+import { IconButton } from "../components/IconButton";
 import { NavIcon } from "../components/NavIcon";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { iconData } from "../icons/data";
@@ -139,5 +140,51 @@ describe("components on icon motion", () => {
       { wrapper },
     );
     expect(container.querySelectorAll("svg [data-part]")).toHaveLength(2);
+  });
+});
+
+describe("Icon replay", () => {
+  it("keeps its own trigger until the value changes, then plays once as an appearance", () => {
+    const { container, rerender } = render(<Icon name="bell" replay={0} />, { wrapper });
+    const bell = () => iconOf(container, "bell");
+    expect(bell()?.getAttribute("data-animate")).toBe("hover");
+    const first = bell()?.querySelector("svg");
+    rerender(<Icon name="bell" replay={1} />);
+    expect(bell()?.getAttribute("data-animate")).toBe("in");
+    // a fresh drawing, so the animation starts over
+    expect(bell()?.querySelector("svg")).not.toBe(first);
+  });
+
+  it("leaves a state icon to its active prop", () => {
+    const { container, rerender } = render(<Icon name="chevronDown" replay={0} />, { wrapper });
+    rerender(<Icon name="chevronDown" replay={1} />);
+    expect(iconOf(container, "chevronDown")?.getAttribute("data-animate")).toBe("active");
+    expect(iconOf(container, "chevronDown")?.hasAttribute("data-active")).toBe(false);
+  });
+});
+
+describe("iconActive on buttons", () => {
+  it("turns a button's chevron instead of swapping it", () => {
+    const { container, rerender } = render(
+      <>
+        <Button suffixIcon="chevronDown" iconActive={false}>
+          More filters
+        </Button>
+        <IconButton icon="chevronDown" iconActive={false} aria-label="DNS records" />
+      </>,
+      { wrapper },
+    );
+    const chevrons = () => container.querySelectorAll('[data-icon="chevronDown"]');
+    expect(chevrons()).toHaveLength(2);
+    for (const c of chevrons()) expect(c.hasAttribute("data-active")).toBe(false);
+    rerender(
+      <>
+        <Button suffixIcon="chevronDown" iconActive>
+          More filters
+        </Button>
+        <IconButton icon="chevronDown" iconActive aria-label="DNS records" />
+      </>,
+    );
+    for (const c of chevrons()) expect(c.hasAttribute("data-active")).toBe(true);
   });
 });

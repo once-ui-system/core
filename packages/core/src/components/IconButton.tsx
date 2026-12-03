@@ -23,6 +23,13 @@ import { Tooltip } from "./Tooltip.js";
 
 interface IconButtonCommonProps extends LeafProps {
   icon?: IconName;
+  /**
+   * The state a state icon shows (chevrons flip, `plus` turns into a cross,
+   * `heart` fills): for a button that opens or toggles something, such as
+   * `icon="chevronDown" iconActive={open}`. Swapping the icon name
+   * instead jumps; this turns it.
+   */
+  iconActive?: boolean;
   id?: string;
   /**
    * Left out, the theme's `density` picks it: s when compact, m when normal
@@ -69,6 +76,7 @@ type AnchorProps = IconButtonCommonProps &
 const IconButton = ({
   ref,
   icon = "refresh",
+  iconActive,
   size: sizeProp,
   id,
   corners,
@@ -154,7 +162,7 @@ const IconButton = ({
         ) : children ? (
           children
         ) : (
-          <Icon name={icon} size="s" {...controlIconMotion(icon)} />
+          <Icon name={icon} size="s" {...controlIconMotion(icon, iconActive)} />
         )}
       </Flex>
     </ElementType>

@@ -113,9 +113,11 @@ list and the secret key) under the settings example.
 - The bridge is cheaper per run in every cell but one, most on Opus settings
   (a third of the cost). Haiku spends more calls through the bridge on
   settings (15 against 12): it acts one step per call and snapshots between.
-- `query` matches whole words of a choice's label or value: "Uruguay" and
-  "uy" find it, "Urug" finds nothing. Models here asked by full name, so it
-  did not cost a run.
+- `query` matched whole words of a choice's label or value: "Uruguay" and
+  "uy" found it, "Urug" found nothing. Models here asked by full name, so it
+  did not cost a run. Since core 3.3 it also matches part of a word, ignoring
+  case and accents (exact, then a word's start, then anywhere), so "Urug"
+  finds Uruguay.
 
 The key is a made-up `bench-fake-key-0b4f9e`; the run used another made-up string, replaced in the results afterwards.
 

@@ -67,6 +67,17 @@ describe("parseMascotDesign", () => {
     expect(parseMascotDesign({ bodyPath: "M0 0".repeat(2000) }).bodyPath).toBeUndefined();
   });
 
+  it("keeps per-piece accessory colours and a short mark", () => {
+    const design = parseMascotDesign({
+      accessory: ["cap", "box"],
+      accessoryColor: { cap: "#ff7a1a", box: "#c98b4f", monocle: "#000000", key: "url(x)" },
+      accessoryMark: "HS",
+    });
+    expect(design.accessoryColor).toEqual({ cap: "#ff7a1a", box: "#c98b4f" });
+    expect(design.accessoryMark).toBe("HS");
+    expect(parseMascotDesign({ accessoryMark: "<script>" }).accessoryMark).toBeUndefined();
+  });
+
   it("accepts one accessory name as a list", () => {
     expect(parseMascotDesign({ accessory: "helmet" }).accessory).toEqual(["helmet"]);
   });

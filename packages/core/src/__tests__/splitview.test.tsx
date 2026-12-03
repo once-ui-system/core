@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { SplitView } from "../components/SplitView";
@@ -26,15 +26,19 @@ describe("SplitView", () => {
     expect(screen.getByRole("separator", { name: "Resize panels" })).toBeInTheDocument();
   });
 
-  it("draws its handle 4px thick, not the width of a gutter that has none", () => {
-    // The gutter's padding leaves its content box zero wide, so a handle that
-    // filled it showed only its border. jsdom lays nothing out: check the
-    // handle's own size instead.
+  it("draws its divider as a hairline that lights while dragged, like the Sidebar's edge", () => {
+    // It used to be a 12px gutter with a grey pill. Now it is one pixel with a
+    // wider grab area, and the line shows while the pointer holds it.
     render(<SplitView {...panels} />, { wrapper: wrap });
-    const handle = screen.getByRole("separator").firstElementChild as HTMLElement;
-    expect(handle.style.width).toBe("var(--static-space-4)");
-    expect(handle.style.height).toBe("8rem");
-    expect(handle).not.toHaveClass("fill-width");
+    const sep = screen.getByRole("separator");
+    expect(sep.childElementCount).toBe(0);
+    expect(sep).not.toHaveAttribute("data-dragging");
+    // jsdom has no pointer capture.
+    sep.setPointerCapture = () => {};
+    fireEvent.pointerDown(sep, { pointerId: 1, clientX: 10, clientY: 10 });
+    expect(sep).toHaveAttribute("data-dragging");
+    fireEvent.pointerUp(document, { pointerId: 1 });
+    expect(sep).not.toHaveAttribute("data-dragging");
   });
 
   it("honours defaultSplit, minSplit and maxSplit", () => {

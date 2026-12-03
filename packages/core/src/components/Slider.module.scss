@@ -98,16 +98,19 @@
 .xs {
   --slider-thumb: var(--static-space-12);
   --slider-track: var(--static-space-2);
+  --slider-row: var(--static-space-32);
 }
 
 @mixin s {
   --slider-thumb: 14px;
   --slider-track: 3px;
+  --slider-row: var(--static-space-40);
 }
 
 @mixin l {
   --slider-thumb: var(--static-space-20);
   --slider-track: 6px;
+  --slider-row: 56px;
 }
 
 .s {
@@ -132,6 +135,88 @@
 .xl {
   --slider-thumb: var(--static-space-24);
   --slider-track: var(--static-space-8);
+  --slider-row: var(--static-space-64);
+}
+
+// variant="row": the whole pill is the slider. The fill shows the value, a
+// thin handle marks its edge and grows while the row is hovered or dragged.
+.row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--slider-row, var(--static-space-48));
+  padding-inline: var(--static-space-20);
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-alpha-weak);
+  cursor: ew-resize;
+  transition: background-color 0.15s ease-out;
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: var(--cursor-disabled, not-allowed);
+  }
+}
+
+.rowFill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--neutral-alpha-medium);
+  pointer-events: none;
+  transition: background-color 0.15s ease-out;
+}
+
+.rowHandle {
+  position: absolute;
+  top: 50%;
+  width: var(--static-space-2);
+  height: 36%;
+  // Just inside the fill's rounded end; at 0 it stays inside the pill.
+  transform: translate(calc(-1 * var(--static-space-12)), -50%);
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-on-background-weak);
+  pointer-events: none;
+  transition:
+    width 0.12s ease-out,
+    background-color 0.12s ease-out;
+}
+
+// Label and value sit over the fill and let the drag through.
+.rowText {
+  position: relative;
+  pointer-events: none;
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .row:not(.disabled):hover .rowFill {
+    background-color: var(--neutral-alpha-strong);
+  }
+
+  .row:not(.disabled):hover .rowHandle {
+    width: var(--static-space-4);
+    background-color: var(--neutral-on-background-strong);
+  }
+}
+
+.row.dragging .rowFill {
+  background-color: var(--neutral-alpha-strong);
+}
+
+.row.dragging .rowHandle {
+  width: var(--static-space-4);
+  background-color: var(--neutral-on-background-strong);
+}
+
+.row:has(.input:focus-visible) {
+  outline: var(--static-space-2) solid var(--brand-alpha-medium);
+  outline-offset: var(--static-space-2);
+}
+
+.error .rowFill {
+  background-color: var(--danger-alpha-medium);
 }
 
 .message {

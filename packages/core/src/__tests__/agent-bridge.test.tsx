@@ -230,3 +230,92 @@ describe("agent marks", () => {
     expect(onDelete).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("agent query matching", () => {
+  const countries = [
+    { value: "ax", label: "Åland Islands" },
+    { value: "ci", label: "Côte d'Ivoire" },
+    { value: "cw", label: "Curaçao" },
+    { value: "is", label: "Iceland" },
+    { value: "ie", label: "Ireland" },
+    { value: "pl", label: "Poland" },
+    { value: "uy", label: "Uruguay" },
+    { value: "uz", label: "Uzbekistan" },
+  ];
+  const Billing = () => (
+    <section>
+      <h2>Billing</h2>
+      <Select id="country" label="Country" value="pl" options={countries} />
+      <div data-agent-secret="">
+        <Select
+          id="vault"
+          label="Recovery code"
+          value="r1"
+          options={[
+            { value: "r1", label: "Uruguay alpha 7731" },
+            { value: "r2", label: "Ural bravo 2209" },
+          ]}
+        />
+      </div>
+    </section>
+  );
+  const labels = (result: ReturnType<ReturnType<typeof createAgent>["query"]>) =>
+    Array.isArray(result) ? result.flatMap((entry) => entry.items.map((item) => item.label)) : [];
+
+  it("finds a choice by the start of its name, or by its whole value", () => {
+    const agent = createAgent();
+    render(<Billing />, { wrapper: wrap });
+    expect(labels(agent.query({ within: "Country", text: "Urug" }))).toEqual(["Uruguay"]);
+    expect(labels(agent.query({ within: "Country", text: "uy" }))).toEqual(["Uruguay"]);
+  });
+
+  it("ignores case and accents", () => {
+    const agent = createAgent();
+    render(<Billing />, { wrapper: wrap });
+    expect(labels(agent.query({ within: "Country", text: "URUG" }))).toEqual(["Uruguay"]);
+    expect(labels(agent.query({ within: "Country", text: "curacao" }))).toEqual(["Curaçao"]);
+    expect(labels(agent.query({ within: "Country", text: "cote d" }))).toEqual(["Côte d'Ivoire"]);
+    expect(labels(agent.query({ within: "Country", text: "ÅLAND" }))).toEqual(["Åland Islands"]);
+  });
+
+  it("ranks an exact match, then a word's start, then anywhere in the name", () => {
+    const agent = createAgent();
+    render(<Billing />, { wrapper: wrap });
+    // Curaçao comes first in the list, but holds "ur" only inside a word.
+    expect(labels(agent.query({ within: "Country", text: "ur" }))).toEqual(["Uruguay", "Curaçao"]);
+    expect(labels(agent.query({ within: "Country", text: "is" }))).toEqual([
+      "Iceland",
+      "Åland Islands",
+      "Uzbekistan",
+    ]);
+    expect(labels(agent.query({ within: "Country", text: "Ireland" }))).toEqual(["Ireland"]);
+  });
+
+  it("finds the control by part of a choice, and keeps secret lists' choices out", () => {
+    const agent = createAgent();
+    render(<Billing />, { wrapper: wrap });
+    const found = agent.query({ text: "Urug" });
+    expect(Array.isArray(found) && found.map((entry) => entry.label)).toEqual(["Country"]);
+    expect(JSON.stringify(found)).not.toMatch(/alpha|bravo|7731|2209/);
+    expect(agent.query({ within: "Recovery code", text: "Ura" })).toEqual([
+      expect.objectContaining({ label: "Recovery code", items: [], more: 0 }),
+    ]);
+    expect(JSON.stringify(agent.query({}))).not.toMatch(/7731|2209/);
+  });
+
+  it("pages partial matches 50 at a time", () => {
+    const zones = Array.from({ length: 120 }, (_, i) => ({
+      value: `z${i}`,
+      label: `Zone ${String(i).padStart(3, "0")}`,
+    }));
+    const agent = createAgent();
+    render(<Select id="zone" label="Zone" value="z0" options={zones} />, { wrapper: wrap });
+    const first = agent.query({ within: "Zone", text: "zon" });
+    expect(Array.isArray(first) && first[0].items).toHaveLength(50);
+    expect(Array.isArray(first) && first[0].more).toBe(70);
+    const last = agent.query({ within: "Zone", text: "zon", from: 100 });
+    expect(labels(last)).toHaveLength(20);
+    expect(labels(last)[0]).toBe("Zone 100");
+    expect(Array.isArray(last) && last[0].more).toBe(0);
+  });
+});

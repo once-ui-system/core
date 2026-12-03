@@ -73,7 +73,7 @@ export interface AgentQueryResult {
   ref: string;
   component: string;
   label: string | null;
-  /** Up to 50 matching choices. */
+  /** Up to 50 matching choices, best match first. */
   items: AgentChoice[];
   /** How many more matched beyond those. */
   more: number;
@@ -95,7 +95,12 @@ export interface Agent {
   snapshot: () => AgentEntry[];
   /** Run steps in order; stops at the first that fails. */
   act: (input: { steps: AgentStep[] }) => Promise<AgentActResult>;
-  /** Find a list's choices (`within`), or the controls whose name or choices match `text`. */
+  /**
+   * Find a list's choices (`within`), or the controls whose name or choices
+   * match `text`. Matching ignores case and accents and takes part of a word:
+   * an exact name first, then a name with a word that starts with `text`, then
+   * one that holds it anywhere. A choice's value matches only whole.
+   */
   query: (input: {
     text?: string;
     within?: string;
@@ -120,6 +125,39 @@ function namedBy(name: string | null, wanted: string): boolean {
   if (!name) return false;
   const have = ` ${fold(name)} `;
   return have.includes(` ${fold(wanted)} `);
+}
+
+const EXACT = 0;
+const PREFIX = 1;
+const SUBSTRING = 2;
+
+/**
+ * How well `name` matches `wanted` (already folded, not empty), lower is
+ * better: `0` when it is `wanted`, `1` when one of its words starts with it,
+ * `2` when it holds it anywhere, `undefined` when it does not match.
+ */
+function rank(name: string | null | undefined, wanted: string): number | undefined {
+  if (!name) return undefined;
+  const have = fold(name);
+  if (have === wanted) return EXACT;
+  if (` ${have}`.includes(` ${wanted}`)) return PREFIX;
+  if (have.includes(wanted)) return SUBSTRING;
+  return undefined;
+}
+
+/** A choice's rank: by its label, or exact by its value. */
+function rankChoice(choice: AgentChoice, wanted: string): number | undefined {
+  if (fold(choice.value) === wanted) return EXACT;
+  return rank(choice.label, wanted);
+}
+
+/** Keep what ranked and sort it best first, keeping the list's order within a rank. */
+function ranked<T>(list: T[], rankOf: (entry: T) => number | undefined): T[] {
+  return list
+    .map((entry, at) => ({ entry, at, rank: rankOf(entry) }))
+    .filter((found): found is { entry: T; at: number; rank: number } => found.rank !== undefined)
+    .sort((a, b) => a.rank - b.rank || a.at - b.at)
+    .map((found) => found.entry);
 }
 
 function shown(el: HTMLElement | null): boolean {
@@ -350,11 +388,11 @@ export function createAgent(options: CreateAgentOptions = {}): Agent {
 
   const query: Agent["query"] = ({ text, within, kind, from = 0 }) => {
     const all = live().filter((item) => !kind || (item.spec?.kind ?? "section") === kind);
+    const wanted = text ? fold(text) : "";
+    const choicesOf = (item: Live) => (item.secret ? [] : (item.spec?.choices?.() ?? []));
     const pick = (item: Live): AgentQueryResult => {
-      const choices = item.secret ? [] : (item.spec?.choices?.() ?? []);
-      const matching = text
-        ? choices.filter((c) => namedBy(c.label, text) || c.value === text)
-        : choices;
+      const choices = choicesOf(item);
+      const matching = wanted ? ranked(choices, (choice) => rankChoice(choice, wanted)) : choices;
       return {
         ref: item.ref,
         component: item.spec?.kind ?? "section",
@@ -368,14 +406,15 @@ export function createAgent(options: CreateAgentOptions = {}): Agent {
       if (typeof item === "string") return { error: item };
       return [pick(item)];
     }
-    if (!text) return all.map(pick);
-    return all
-      .filter(
-        (item) =>
-          namedBy(item.label, text) ||
-          (!item.secret && (item.spec?.choices?.() ?? []).some((c) => namedBy(c.label, text))),
-      )
-      .map(pick);
+    if (!wanted) return all.map(pick);
+    return ranked(all, (item) => {
+      const ranks = [
+        rank(item.label, wanted),
+        ...choicesOf(item).map((c) => rankChoice(c, wanted)),
+      ];
+      const hits = ranks.filter((r): r is number => r !== undefined);
+      return hits.length ? Math.min(...hits) : undefined;
+    }).map(pick);
   };
 
   return { snapshot, act, query };

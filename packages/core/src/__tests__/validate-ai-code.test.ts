@@ -658,6 +658,21 @@ describe("Icon.names", () => {
     expect(rules(`<Tag suffixIcon={"github"} label="x" />`)).toContain("Icon.names");
   });
 
+  it("checks each branch of a conditional name and names the built-in icon", () => {
+    const found = issues(`<IconButton icon={dark ? "sun" : "moon"} aria-label="Theme" />`)
+      .filter((issue) => issue.rule === "Icon.names")
+      .map((issue) => issue.message);
+    expect(found).toEqual([
+      'Unknown icon name in IconButton icon="sun" — the built-in icon for it is "light"',
+      'Unknown icon name in IconButton icon="moon" — the built-in icon for it is "dark"',
+    ]);
+    expect(rules(`<Icon name={done && "check"} />`)).not.toContain("Icon.names");
+    // What the condition compares is not an icon name.
+    expect(rules(`<Tag prefixIcon={s === "Suspended" ? "ban" : undefined} />`)).not.toContain(
+      "Icon.names",
+    );
+  });
+
   it("accepts the names the package ships", () => {
     expect(rules(`<Icon name="check" /><IconButton icon="close" />`)).not.toContain("Icon.names");
     expect(rules(`<Button prefixIcon="plus" suffixIcon="chevronDown">Add</Button>`)).not.toContain(
@@ -832,10 +847,84 @@ describe("layout.leafProps: G2 leaves take a small prop set", () => {
     ]);
   });
 
+  it("shows Text padding on its wrapper, and hide in the breakpoint object", () => {
+    expect(leaf('<Text paddingX="8" paddingY="4">a</Text>')).toEqual([
+      expect.stringContaining('(<Column paddingX="8"><Text>…</Text></Column>)'),
+    ]);
+    expect(leaf("<Text hide>a</Text>")).toEqual([
+      "Text takes no hide prop: hide it below a breakpoint with s={{ hide: true }} (or m, l), and leave out what is never shown",
+    ]);
+    expect(leaf("<Text s={{ hide: true }}>a</Text>")).toEqual([]);
+  });
+
   it("leaves the kept props, a leaf's own props, values and layout components alone", () => {
     expect(
       leaf(
         '<Row padding="8" hide s={{ hide: false }}><Button fillWidth marginTop="8" aria-label="padding" style={{ padding: 2 }}>a</Button><Text opacity={60} onBackground="neutral-weak" flex={1}>a</Text><Kbd keys="mod+k" marginLeft="4" /></Row>',
+      ),
+    ).toEqual([]);
+  });
+});
+
+// The commonest first-attempt type errors of the December 2026 benchmark runs.
+describe("layout.gridAlign and layout.gap: Grid takes no flex alignment", () => {
+  it("names vertical, horizontal and center on a Grid, at a breakpoint too", () => {
+    const found = issues(
+      `<Grid columns="2" gap="48" vertical="center" s={{ columns: 1, horizontal: "start" }}>a</Grid>`,
+    ).filter((issue) => issue.rule === "layout.gridAlign");
+    expect(found.map((issue) => issue.message)).toEqual([
+      expect.stringMatching(
+        /^Grid takes no vertical, horizontal: .*<Column vertical="center"> as the cell/,
+      ),
+    ]);
+    expect(rules(`<Grid columns="2" center>a</Grid>`)).toContain("layout.gridAlign");
+  });
+
+  it("does not offer center for a Grid, nor rewrite one", () => {
+    const source = `<Grid columns="2" horizontal="center" vertical="center">a</Grid>`;
+    expect(rules(source)).not.toContain("layout.shorthands");
+    expect(fixed(source)).toBe(source);
+  });
+
+  it("leaves a Grid's own props and a centred Column cell alone", () => {
+    expect(
+      rules(
+        `<Grid columns="2" gap="48" s={{ columns: 1 }} minColumnWidth={208}><Column vertical="center">a</Column></Grid>`,
+      ),
+    ).not.toContain("layout.gridAlign");
+  });
+
+  it("names columnGap and rowGap, which no layout component takes", () => {
+    expect(rules(`<Row wrap gap="16" columnGap="24">a</Row>`)).toContain("layout.gap");
+    expect(rules(`<Grid columns="3" rowGap="8">a</Grid>`)).toContain("layout.gridAlign");
+  });
+});
+
+describe("Skeleton.length: width and height are lengths", () => {
+  const found = (source: string) =>
+    issues(source)
+      .filter((issue) => issue.rule === "Skeleton.length")
+      .map((issue) => issue.message);
+
+  it("points a t-shirt height at size", () => {
+    expect(found(`<Skeleton shape="line" width="14rem" height="s" />`)).toEqual([
+      expect.stringMatching(/^Skeleton height="s" is not a length: a line's height is size="s"/),
+    ]);
+    expect(found(`<Skeleton width="m" />`)).toEqual([
+      expect.stringMatching(/^Skeleton width="m" is not a length/),
+    ]);
+  });
+
+  it("names the token for a 2.x rem count", () => {
+    expect(found(`<Skeleton shape="block" height="3" fillWidth />`)).toEqual([
+      expect.stringMatching(/height="3" is not a spacing token .*height="48" or "3rem"$/),
+    ]);
+  });
+
+  it("leaves tokens, numbers and CSS lengths alone", () => {
+    expect(
+      found(
+        `<Skeleton shape="line" size="s" width="60%" /><Skeleton height="48" width={160} /><Skeleton height="2" maxWidth="m" />`,
       ),
     ).toEqual([]);
   });
@@ -1048,12 +1137,16 @@ describe("layout.alignValues", () => {
     ).toBe(`<Row horizontal="between" vertical={"end"} s={{ horizontal: "around" }}>x</Row>`);
   });
 
-  it("points baseline at the style it takes, without a fix", () => {
-    const issue = issues(`<Row vertical="baseline" gap="8">x</Row>`).find(
+  it("points horizontal baseline at vertical, without a fix", () => {
+    const issue = issues(`<Row horizontal="baseline" gap="8">x</Row>`).find(
       (i) => i.rule === "layout.alignValues",
     );
-    expect(issue?.message).toMatch(/no "baseline".*alignItems: "baseline"/);
+    expect(issue?.message).toMatch(/horizontal has no "baseline".*vertical="baseline"/);
     expect(issue?.fix).toBeUndefined();
+  });
+
+  it("takes vertical baseline, which FlexProps types", () => {
+    expect(rules(`<Row vertical="baseline" gap="8">x</Row>`)).not.toContain("layout.alignValues");
   });
 
   it("turns a bare between into the main axis: horizontal on a Row, vertical on a Column", () => {
@@ -1310,7 +1403,7 @@ describe("ship, not screenshot", () => {
   it("finds nothing in the gold examples", () => {
     for (const file of ["chat", "map-app", "editor", "list-page", "dashboard"]) {
       const src = fs.readFileSync(
-        path.join(__dirname, "..", "..", "ai", "examples", `${file}.tsx`),
+        path.join(__dirname, "..", "..", "ai", "tooling", "examples", `${file}.tsx`),
         "utf8",
       );
       const found = rules(src).filter((r) => /^(components|states|data)\./.test(r));
@@ -1364,7 +1457,7 @@ describe("a11y.name wording", () => {
 
 describe("a11y.name in what the bundles ship", () => {
   it("finds no unnamed control in any example or block", () => {
-    const dir = path.join(__dirname, "..", "..", "ai", "examples");
+    const dir = path.join(__dirname, "..", "..", "ai", "tooling", "examples");
     const files = [
       ...fs.readdirSync(dir).filter((f) => f.endsWith(".tsx")),
       ...fs

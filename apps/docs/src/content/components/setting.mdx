@@ -129,6 +129,37 @@ two rows that read as unrelated settings.
   ]}
 />
 
+## Pill rows
+
+`variant="pill"` draws the row filled and fully rounded, with a larger label and no border: the shape of [`<Slider variant="row">`](/components/slider#row), where the whole row is the slider. Stack them in a Column with `gap="8"` for a settings panel where selects, switches and sliders read as one list.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<SettingPillExample />}
+  codes={[
+    {
+      code:
+`<Column fillWidth gap="8">
+  <Setting variant="pill" label="Shape">
+    <Dropdown selectedOption={shape} onSelect={setShape} trigger={<Button size="s" variant="tertiary" suffixIcon="chevronDown">{shape}</Button>}>
+      …
+    </Dropdown>
+  </Setting>
+  <Slider variant="row" label="Height" value={height} onValueChange={setHeight} />
+  <Slider variant="row" label="Phase" value={phase} max={6.28} step={0.05} onValueChange={setPhase} />
+  <Setting variant="pill" label="Animate background">
+    <Switch checked={animate} onCheckedChange={() => setAnimate(!animate)} />
+  </Setting>
+  <Slider variant="row" label="Motion speed" value={speed} onValueChange={setSpeed} formatValue={(v) => \`\${v}%\`} />
+</Column>`,
+      language: "tsx",
+      label: "Pill rows"
+    }
+  ]}
+/>
+
 ## API reference
 
 ### Setting
@@ -144,6 +175,7 @@ two rows that read as unrelated settings.
     control: "Makes a group: the control in its header, usually a Switch gating the body.",
     open: "Makes a group: its body shows only while open is true.",
     axes: "Puts one control per axis side by side in one row: { label, control }[]. Takes no children.",
+    variant: "\"pill\": a filled, fully rounded row with a larger label and no border, to stack with <Slider variant=\"row\">. Default \"default\".",
     axisWidth: "With axes, the least width of each axis before the row wraps: a number is on the token scale (16 = 1rem), a string a CSS length. Default \"13rem\".",
   }}
 />

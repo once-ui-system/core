@@ -274,3 +274,273 @@ $solid-tokens: brand, danger, neutral;
   height: var(--static-space-56);
   gap: var(--static-space-12);
 }
+
+// `hover`: an effect on hover and keyboard focus, CSS only. `hover-tone-*`
+// sets the palette it draws in; the effects read these two colours.
+@mixin hover-tone($tone) {
+  --button-hover-fill: var(--#{$tone}-solid-medium);
+  --button-hover-on: var(--#{$tone}-on-solid-strong);
+}
+
+.hover-tone-brand {
+  @include hover-tone(brand);
+}
+.hover-tone-accent {
+  @include hover-tone(accent);
+}
+.hover-tone-neutral {
+  @include hover-tone(neutral);
+}
+.hover-tone-info {
+  @include hover-tone(info);
+}
+.hover-tone-success {
+  @include hover-tone(success);
+}
+.hover-tone-warning {
+  @include hover-tone(warning);
+}
+.hover-tone-danger {
+  @include hover-tone(danger);
+}
+
+.hover {
+  --button-hover-time: 360ms;
+  isolation: isolate;
+
+  // The label and icons sit over the fill.
+  > :not(.hoverFx) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// The layer the fills draw in, clipped to the button's own corners.
+.hoverFx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// The fills change the label's colour to read on them.
+.hover-sweep,
+.hover-rise {
+  > :not(.hoverFx) {
+    transition: color var(--button-hover-time) ease-out;
+  }
+}
+
+// Hover only where the pointer can hover (a tap would leave it stuck on);
+// keyboard focus shows the same effect everywhere.
+@mixin on {
+  @media (hover: hover) {
+    &:not([data-disabled]):hover {
+      @content;
+    }
+  }
+  &:not([data-disabled]):focus-visible {
+    @content;
+  }
+}
+
+// pixel: squares fill in, mostly left to right, scattered. Slower than the
+// wipes, so the dissolve reads.
+.hover-pixel {
+  --button-hover-time: 560ms;
+}
+
+// The label switches colour once about half the squares are in, so it stays
+// readable over a fill that is half one colour and half the other.
+.hover-pixel > :not(.hoverFx) {
+  transition: color 1ms linear calc(var(--button-hover-time) * 0.45);
+}
+
+// Square tiles from the top left; the last row and column run past the
+// edge and are clipped.
+.hover-pixel .hoverFx {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(var(--pixel-cols), var(--pixel-size));
+  grid-auto-rows: var(--pixel-size);
+  align-content: start;
+}
+
+.pixel {
+  background: var(--button-hover-fill);
+  opacity: 0;
+  // Leaving, the squares go out in the reverse order they came in.
+  transition: opacity 1ms linear calc((1 - var(--pixel-delay)) * var(--button-hover-time));
+}
+
+.hover-pixel {
+  @include on {
+    color: var(--button-hover-on);
+
+    > :not(.hoverFx) {
+      color: var(--button-hover-on);
+    }
+
+    .pixel {
+      opacity: 1;
+      transition-delay: calc(var(--pixel-delay) * var(--button-hover-time));
+    }
+  }
+}
+
+// sweep: a fill wipes across from the start.
+.hover-sweep .hoverFx,
+.hover-rise .hoverFx {
+  background: var(--button-hover-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--button-hover-time) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+// rise: a fill rises from the bottom.
+.hover-rise .hoverFx {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+
+.hover-sweep,
+.hover-rise {
+  @include on {
+    > :not(.hoverFx) {
+      color: var(--button-hover-on);
+    }
+
+    .hoverFx {
+      transform: none;
+    }
+  }
+}
+
+// glow: light from the edge, layered like a real glow: a hot, tight core
+// that falls off through wider and fainter halos, and a little light inside.
+.hover-glow {
+  transition:
+    box-shadow calc(var(--button-hover-time) * 1.2) ease-out,
+    border-color var(--button-hover-time) ease-out;
+
+  @include on {
+    border-color: color-mix(in srgb, var(--button-hover-fill) 60%, white);
+    box-shadow:
+      inset 0 0 var(--static-space-12) color-mix(in srgb, var(--button-hover-fill) 35%, transparent),
+      0 0 0 1px var(--button-hover-fill),
+      0 0 2px 1px color-mix(in srgb, var(--button-hover-fill) 70%, white),
+      0 0 6px 1px var(--button-hover-fill),
+      0 0 var(--static-space-16) 0 color-mix(in srgb, var(--button-hover-fill) 70%, transparent),
+      0 0 var(--static-space-32) var(--static-space-2)
+        color-mix(in srgb, var(--button-hover-fill) 40%, transparent),
+      0 0 var(--static-space-64) var(--static-space-8)
+        color-mix(in srgb, var(--button-hover-fill) 18%, transparent),
+      0 0 var(--static-space-128) var(--static-space-16) color-mix(in srgb, var(--button-hover-fill) 8%, transparent);
+  }
+}
+
+// shine: a light sweep. A thin, white-hot line, slanted, crosses once with
+// a soft glow around it and horizontal streaks of light trailing behind it,
+// tinted by the hover tone. It leaves nothing behind. Light, whatever the
+// tone: it shows on a dark or coloured button, not on a white one.
+.hover-shine {
+  --button-hover-time: 900ms;
+  --button-shine-tint: color-mix(in srgb, var(--button-hover-fill) 45%, white);
+}
+
+.hover-shine .hoverFx::before {
+  content: "";
+  position: absolute;
+  inset-block: -20%;
+  left: 0;
+  width: 60%;
+  background:
+    // the line: white at its heart, the tint at its edges
+    linear-gradient(
+      90deg,
+      transparent 80.5%,
+      var(--button-shine-tint) 82.5%,
+      white 83.5%,
+      var(--button-shine-tint) 84.5%,
+      transparent 86.5%
+    ),
+    // the glow it throws, wider and fainter
+    linear-gradient(
+      90deg,
+      transparent 55%,
+      color-mix(in srgb, var(--button-shine-tint) 35%, transparent) 83.5%,
+      transparent 100%
+    ),
+    // the streaks: uneven horizontal bands of light
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      color-mix(in srgb, var(--button-shine-tint) 45%, transparent) 2px,
+      transparent 5px,
+      transparent 7px,
+      color-mix(in srgb, var(--button-shine-tint) 22%, transparent) 9px,
+      transparent 12px,
+      color-mix(in srgb, var(--button-shine-tint) 32%, transparent) 15px,
+      transparent 19px
+    );
+  // the streaks trail off behind the line and stop just past it
+  mask-image: linear-gradient(90deg, transparent 0%, black 80%, black 86%, transparent 100%);
+  transform: translateX(-110%) skewX(-24deg);
+  opacity: 0;
+}
+
+.hover-shine {
+  @include on {
+    .hoverFx::before {
+      opacity: 1;
+      transform: translateX(200%) skewX(-24deg);
+      transition: transform var(--button-hover-time) cubic-bezier(0.45, 0, 0.25, 1);
+    }
+  }
+}
+
+// pulse: a ring goes out from the edge and fades.
+.hover-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 var(--button-hover-fill);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hover-pulse {
+  @include on {
+    &::after {
+      animation: button-pulse calc(var(--button-hover-time) * 3) ease-out infinite;
+    }
+  }
+}
+
+@keyframes button-pulse {
+  0% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 0 var(--button-hover-fill);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 var(--static-space-12) var(--button-hover-fill);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover {
+    --button-hover-time: 0ms;
+  }
+
+  .hover-shine .hoverFx::before {
+    filter: none;
+  }
+
+  .hover-pulse::after {
+    animation: none !important;
+  }
+}

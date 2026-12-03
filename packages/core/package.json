@@ -1,14 +1,14 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.2.0",
+  "version": "3.3.1",
   "publishConfig": {
     "access": "public"
   },
   "files": [
     "dist",
     "ai",
-    "!ai/catalog.seed.json",
-    "!ai/eval-tasks.md",
+    "!ai/tooling/catalog.seed.json",
+    "!ai/tooling/eval-tasks.md",
     "agent",
     "AGENTS.md",
     "scripts/init-agent.cjs",
@@ -40,12 +40,13 @@
   },
   "homepage": "https://docs.once-ui.com",
   "onceUi": {
-    "harness": "./ai/manifest.json",
+    "harness": "./ai/tooling/manifest.json",
+    "agents": "./AGENTS.md",
     "bootstrap": [
-      "./ai/rules.compact.md",
-      "./ai/catalog.json"
+      "./ai/bundles/page.md"
     ],
-    "tasks": "./ai/tasks/index.json",
+    "index": "./ai/index.md",
+    "tasks": "./ai/tooling/tasks/index.json",
     "validate": "./scripts/validate-ai-code.cjs",
     "initAgent": "./scripts/init-agent.cjs",
     "docs": "https://docs.once-ui.com/once-ui/ai-coding"
@@ -504,21 +505,26 @@
       "types": "./dist/next/index.d.ts",
       "default": "./dist/next/index.js"
     },
-    "./ai/manifest.json": "./ai/manifest.json",
-    "./ai/spec.json": "./ai/spec.json",
-    "./ai/catalog.json": "./ai/catalog.json",
-    "./ai/tokens.json": "./ai/tokens.json",
-    "./ai/functions.json": "./ai/functions.json",
+    "./ai/index.md": "./ai/index.md",
+    "./ai/bundles/*.json": "./ai/tooling/bundles/*.json",
     "./ai/bundles/*": "./ai/bundles/*",
-    "./ai/gotchas.json": "./ai/gotchas.json",
-    "./ai/rules.compact.md": "./ai/rules.compact.md",
-    "./ai/rules.md": "./ai/rules.md",
-    "./ai/recipes.md": "./ai/recipes.md",
-    "./ai/layouts.md": "./ai/layouts.md",
-    "./ai/tasks/*": "./ai/tasks/*",
+    "./ai/components/*.json": "./ai/tooling/components/*.json",
     "./ai/components/*": "./ai/components/*",
-    "./ai/examples/*": "./ai/examples/*",
-    "./ai/examples/blocks/*": "./ai/examples/blocks/*",
+    "./ai/starters/*": "./ai/starters/*",
+    "./ai/tooling/*": "./ai/tooling/*",
+    "./ai/manifest.json": "./ai/tooling/manifest.json",
+    "./ai/spec.json": "./ai/tooling/spec.json",
+    "./ai/catalog.json": "./ai/tooling/catalog.json",
+    "./ai/tokens.json": "./ai/tooling/tokens.json",
+    "./ai/functions.json": "./ai/tooling/functions.json",
+    "./ai/gotchas.json": "./ai/tooling/gotchas.json",
+    "./ai/rules.compact.md": "./ai/tooling/rules.compact.md",
+    "./ai/rules.md": "./ai/tooling/rules.md",
+    "./ai/recipes.md": "./ai/tooling/recipes.md",
+    "./ai/layouts.md": "./ai/tooling/layouts.md",
+    "./ai/tasks/*": "./ai/tooling/tasks/*",
+    "./ai/examples/*": "./ai/tooling/examples/*",
+    "./ai/examples/blocks/*": "./ai/tooling/examples/blocks/*",
     "./AGENTS.md": "./AGENTS.md",
     "./data": {
       "types": "./dist/modules/data/index.d.ts",
@@ -564,6 +570,26 @@
       "types": "./dist/modules/richtext/index.d.ts",
       "default": "./dist/modules/richtext/index.js"
     },
+    "./catalog": {
+      "types": "./dist/modules/catalog/index.d.ts",
+      "default": "./dist/modules/catalog/index.js"
+    },
+    "./catalog/react": {
+      "types": "./dist/modules/catalog/react.d.ts",
+      "default": "./dist/modules/catalog/react.js"
+    },
+    "./catalog/json-render": {
+      "types": "./dist/modules/catalog/json-render.d.ts",
+      "default": "./dist/modules/catalog/json-render.js"
+    },
+    "./catalog/a2ui": {
+      "types": "./dist/modules/catalog/a2ui.d.ts",
+      "default": "./dist/modules/catalog/a2ui.js"
+    },
+    "./catalog/map": {
+      "types": "./dist/modules/catalog/map.d.ts",
+      "default": "./dist/modules/catalog/map.js"
+    },
     "./icons/solid": {
       "types": "./dist/icons/solid.d.ts",
       "default": "./dist/icons/solid.js"
@@ -571,7 +597,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm clean && pnpm sync-foundations && pnpm generate-emoji-data && pnpm generate-ai-spec && tsc --project tsconfig.build.json && node scripts/flatten-barrels.mjs && pnpm copy-files && pnpm build:css && pnpm build:css-modules",
+    "build": "pnpm clean && pnpm sync-foundations && pnpm generate-emoji-data && pnpm generate-ai-spec && pnpm generate-runtime-catalog && tsc --project tsconfig.build.json && node scripts/flatten-barrels.mjs && pnpm copy-files && pnpm build:css && pnpm build:css-modules",
     "sync-foundations": "node scripts/sync-foundations.cjs scss",
     "build:css": "node scripts/sync-foundations.cjs css",
     "build:css-modules": "node scripts/compile-css-modules.cjs",
@@ -583,7 +609,7 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "test": "vitest run",
-    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./css/styles.css ./css/tokens.css ./tailwind.css ./AGENTS.md ./ai/rules.compact.md ./ai/rules.md ./ai/recipes.md ./ai/layouts.md",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./css/styles.css ./css/tokens.css ./tailwind.css ./AGENTS.md ./ai/index.md ./ai/rules.compact.md ./ai/rules.md ./ai/recipes.md ./ai/layouts.md",
     "test:watch": "vitest",
     "check:size": "node scripts/bundle-size.mjs",
     "typecheck": "tsc --noEmit",
@@ -594,7 +620,8 @@
     "generate-ai-spec": "node scripts/generate-ai-spec.cjs",
     "init-agent": "node scripts/init-agent.cjs",
     "validate-ai-code": "node scripts/validate-ai-code.cjs",
-    "generate-icons": "node scripts/generate-icons.mjs"
+    "generate-icons": "node scripts/generate-icons.mjs",
+    "generate-runtime-catalog": "node scripts/generate-runtime-catalog.cjs"
   },
   "dependencies": {
     "@floating-ui/react-dom": "^2.1.9",
@@ -612,7 +639,12 @@
     "prismjs": "^1.30.0",
     "react": ">=19",
     "react-dom": ">=19",
-    "three": ">=0.160.0"
+    "three": ">=0.160.0",
+    "@a2ui/react": ">=0.17.0 <1",
+    "@a2ui/web_core": ">=0.17.0 <1",
+    "@json-render/core": ">=0.23.0 <1",
+    "@json-render/react": ">=0.23.0 <1",
+    "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
     "next": {
@@ -641,11 +673,30 @@
     },
     "three": {
       "optional": true
+    },
+    "@a2ui/react": {
+      "optional": true
+    },
+    "@a2ui/web_core": {
+      "optional": true
+    },
+    "@json-render/core": {
+      "optional": true
+    },
+    "@json-render/react": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@a2ui/react": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
     "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "2.5.6",
+    "@json-render/core": "0.23.2",
+    "@json-render/react": "0.23.2",
     "@once-ui-system/foundations": "workspace:*",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
@@ -671,7 +722,8 @@
     "three": "0.186.1",
     "typescript": "6.0.3",
     "vite": "^7.3.7",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "@types/react": "19.2.17",
