@@ -95,22 +95,27 @@ const current = selectNavHref(pathname, nav.flatMap((s) => s.items.map((i) => i.
 
 ## 3. Editor shell
 
-Two panes and a timeline — the shape of a video editor, a page builder, a
-diff view. The `editor` bundle's gold example is the whole page
-around it: toolbar, layer list, canvas and a working timeline.
+Two panes, an inspector and a timeline — the shape of a video editor, a page
+builder, a diff view. The `editor` bundle's gold example is the whole page
+around it: toolbar, layer list, canvas, inspector and a working timeline.
 
 ```tsx
 <Column fill>
-  <SplitView
-    fill
-    leftPanel={<Column fill overflowY="auto">{/* layers, blocks, files */}</Column>}
-    rightPanel={<Column fill overflowY="auto">{/* canvas, preview */}</Column>}
-    defaultSplit={0.28}
-    minSplit={0.2}
-    maxSplit={0.6}
-    collapseBelow="s"
-    labels={{ left: "Layers", right: "Canvas" }}
-  />
+  <Row fill>
+    <SplitView
+      flex={1}
+      leftPanel={<Column fill overflowY="auto">{/* layers, blocks, files */}</Column>}
+      rightPanel={<Column fill overflowY="auto">{/* canvas, preview */}</Column>}
+      defaultSplit={0.28}
+      minSplit={0.2}
+      maxSplit={0.6}
+      collapseBelow="s"
+      labels={{ left: "Layers", right: "Canvas" }}
+    />
+    <Column width="18rem" overflowY="auto" borderLeft m={{ hide: true }}>
+      {/* inspector; below m, a Drawer */}
+    </Column>
+  </Row>
   <Scrubber
     duration={duration}
     value={time}
@@ -127,7 +132,11 @@ around it: toolbar, layer list, canvas and a working timeline.
   `labels` is what they say. Without it the tabs are unlabelled.
 - **`onGestureStart` pauses playback.** Scrubbing while playing fights the
   playhead — the drag sets a time, playback immediately moves it.
-- **The timeline is a sibling of the split, not inside it.** It spans both panes,
+- **A third pane sits beside the SplitView, not in a tab.** SplitView splits
+  two; the inspector is a `width="18rem"` Column (a string: `width={18}` is
+  18 px) and the SplitView takes `flex={1}`, the rest. `fill` there would claim
+  100% and squeeze the inspector. Below `m` it hides and opens in a `Drawer`.
+- **The timeline is a sibling of the split, not inside it.** It spans every pane,
   and putting it in one makes the divider drag it.
 
 ## 4. App header on a phone

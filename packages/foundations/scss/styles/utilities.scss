@@ -114,3 +114,15 @@
     --emphasis-angle: 360deg;
   }
 }
+
+// A column that scrolls keeps its children at their own height, as a block
+// scroll area would. Every Once UI box is a flex item, and a flex item that
+// hides its overflow (a card that clips its photo to the radius, a Media) may
+// shrink to nothing: in a scrolling list, a dozen such cards squash into the
+// pane's height and their text is cut off instead of the list scrolling. A
+// child that opts in to shrinking (`fillHeight`, `fill`, `minHeight={0}`, a
+// `flex` value) still does: `:where()` keeps this at no specificity.
+:where(.flex-column, .flex-column-reverse):where(.overflow-y-auto, .overflow-y-scroll, .overflow-auto, .overflow-scroll)
+  > :where(:not(.min-height-0)) {
+  flex-shrink: 0;
+}

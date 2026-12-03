@@ -2,8 +2,9 @@
 
 /**
  * Gold example: editor shell
- * Target: a toolbar, two panes that scroll on their own, and a timeline that
- * spans both — the shape of a video editor, a page builder or a diff view.
+ * Target: a toolbar, two panes that scroll on their own, an inspector beside
+ * them, and a timeline that spans all three — the shape of a video editor, a
+ * page builder or a diff view.
  *
  * `ai/tooling/layouts.md` §3 says why each piece sits where it does: overflow on the
  * panels and not the SplitView, labels for the tabs it collapses into, the
@@ -144,46 +145,62 @@ export function EditorExample() {
         <IconButton icon="download" variant="secondary" tooltip="Export" />
       </Row>
 
-      <SplitView
-        fill
-        defaultSplit={0.28}
-        minSplit={0.2}
-        maxSplit={0.6}
-        collapseBelow="s"
-        labels={{ left: "Layers", right: "Canvas" }}
-        leftPanel={
-          <Column fill overflowY="auto" padding="8" gap="4">
-            {blocks.length === 0 && (
-              <Column padding="16" gap="8">
-                <Text textVariant="label-strong-s">No clips yet</Text>
-                <Text textVariant="body-default-s" onBackground="neutral-weak">
-                  Add a clip to start the timeline.
+      {/* SplitView splits two panes; the inspector is a third, fixed one beside it. */}
+      <Row fill>
+        <SplitView
+          flex={1}
+          defaultSplit={0.28}
+          minSplit={0.2}
+          maxSplit={0.6}
+          collapseBelow="s"
+          labels={{ left: "Layers", right: "Canvas" }}
+          leftPanel={
+            <Column fill overflowY="auto" padding="8" gap="4">
+              {blocks.length === 0 && (
+                <Column padding="16" gap="8">
+                  <Text textVariant="label-strong-s">No clips yet</Text>
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
+                    Add a clip to start the timeline.
+                  </Text>
+                </Column>
+              )}
+              {blocks.map((block) => (
+                <ToggleButton
+                  key={block.id}
+                  fillWidth
+                  horizontal="start"
+                  selected={block.id === selected}
+                  onClick={() => setSelected(block.id)}
+                >
+                  {block.label}
+                </ToggleButton>
+              ))}
+            </Column>
+          }
+          rightPanel={
+            <Column fill overflowY="auto" padding="24" center background="surface">
+              <Column
+                maxWidth="40rem"
+                aspectRatio="16/9"
+                radius="l"
+                border
+                background="page"
+                center
+              >
+                <Text textVariant="label-default-s" onBackground="neutral-weak">
+                  {current ? current.label : "Nothing selected"}
                 </Text>
               </Column>
-            )}
-            {blocks.map((block) => (
-              <ToggleButton
-                key={block.id}
-                fillWidth
-                horizontal="start"
-                selected={block.id === selected}
-                onClick={() => setSelected(block.id)}
-              >
-                {block.label}
-              </ToggleButton>
-            ))}
-          </Column>
-        }
-        rightPanel={
-          <Column fill overflowY="auto" padding="24" center background="surface">
-            <Column maxWidth="40rem" aspectRatio="16/9" radius="l" border background="page" center>
-              <Text textVariant="label-default-s" onBackground="neutral-weak">
-                {current ? current.label : "Nothing selected"}
-              </Text>
             </Column>
-          </Column>
-        }
-      />
+          }
+        />
+        <Column width="18rem" overflowY="auto" padding="16" gap="8" borderLeft m={{ hide: true }}>
+          <Text textVariant="label-strong-s">{current ? current.label : "Inspector"}</Text>
+          <Text textVariant="body-default-s" onBackground="neutral-weak">
+            {current ? `${current.start / 1000}s to ${current.end / 1000}s` : "Select a clip."}
+          </Text>
+        </Column>
+      </Row>
 
       <Column fillWidth paddingX="12" paddingY="8" borderTop>
         <Scrubber
