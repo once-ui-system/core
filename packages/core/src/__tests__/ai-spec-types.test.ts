@@ -74,6 +74,7 @@ const NOT_A_TYPE = new Set([
   "Toggle",
   // the chat components' default labels
   "Attach",
+  "Jump",
   "Message",
   "Messages",
   "Preview",

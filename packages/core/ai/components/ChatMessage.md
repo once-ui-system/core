@@ -13,6 +13,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - grouped?: boolean = false
 - stack?: "start" | "middle" | "end"
 - variant?: "bubble" | "plain" = bubble
+- actionsPlacement?: "side" | "below" = side
 
 ## Types
 

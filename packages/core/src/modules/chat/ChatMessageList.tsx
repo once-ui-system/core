@@ -13,8 +13,11 @@ import {
   useImperativeHandle,
   useLayoutEffect,
   useRef,
+  useState,
 } from "react";
 import { Column } from "../../components/Column.js";
+import { IconButton } from "../../components/IconButton.js";
+import { Row } from "../../components/Row.js";
 import styles from "./Chat.module.scss";
 import { ChatMessage, type ChatMessageProps } from "./ChatMessage.js";
 
@@ -39,6 +42,15 @@ export interface ChatMessageListProps extends React.ComponentProps<typeof Column
   /** The longest gap, in minutes, between two messages that still stack.
    *  Only `Date` times are compared; any other time stacks. */
   stackWithin?: number;
+  /**
+   * A button that floats over the bottom of the list while the reader is
+   * scrolled away from the newest message, and scrolls back down. It shows a
+   * dot when something new arrived meanwhile. On by default with
+   * `stickToBottom`.
+   */
+  jumpToLatest?: boolean;
+  /** The jump button's accessible name and tooltip. */
+  jumpLabel?: string;
 }
 
 const isMessage = (node: ReactNode): node is ReactElement<ChatMessageProps> =>
@@ -81,6 +93,8 @@ const ChatMessageList = ({
   "aria-label": ariaLabel = "Messages",
   stack = false,
   stackWithin = 5,
+  jumpToLatest,
+  jumpLabel = "Jump to latest",
   children,
   className,
   onScroll,
@@ -90,6 +104,9 @@ const ChatMessageList = ({
   useImperativeHandle(ref, () => listRef.current as HTMLDivElement);
   const pinned = useRef(true);
   const atStart = useRef(false);
+  const showJump = jumpToLatest ?? stickToBottom;
+  const [away, setAway] = useState(false);
+  const [missed, setMissed] = useState(false);
 
   const scrollToBottom = useCallback(() => {
     const list = listRef.current;
@@ -105,6 +122,7 @@ const ChatMessageList = ({
     scrollToBottom();
     const observer = new MutationObserver(() => {
       if (pinned.current) scrollToBottom();
+      else setMissed(true);
     });
     observer.observe(list, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
@@ -121,6 +139,8 @@ const ChatMessageList = ({
   const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
     const list = event.currentTarget;
     pinned.current = list.scrollHeight - list.scrollTop - list.clientHeight <= EDGE;
+    setAway(!pinned.current);
+    if (pinned.current) setMissed(false);
     const nearStart = list.scrollTop <= EDGE;
     if (nearStart && !atStart.current) onReachStart?.();
     atStart.current = nearStart;
@@ -144,6 +164,38 @@ const ChatMessageList = ({
       {...flex}
     >
       {stack ? stackMessages(children, stackWithin) : children}
+      {showJump && away && (
+        <Row fillWidth horizontal="center" aria-live="off" className={styles.jump}>
+          <Column position="relative">
+            <IconButton
+              icon="arrowDown"
+              variant="secondary"
+              tooltip={jumpLabel}
+              aria-label={jumpLabel}
+              onClick={() => {
+                const list = listRef.current;
+                if (!list) return;
+                pinned.current = true;
+                setAway(false);
+                setMissed(false);
+                list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
+              }}
+            />
+            {missed && (
+              <Column
+                position="absolute"
+                top="0"
+                right="0"
+                width="8"
+                height="8"
+                radius="full"
+                solid="brand-strong"
+                aria-hidden
+              />
+            )}
+          </Column>
+        </Row>
+      )}
     </Column>
   );
 };

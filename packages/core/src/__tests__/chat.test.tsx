@@ -50,6 +50,30 @@ describe("ChatMessage", () => {
     expect(screen.getByText("Ana").parentElement?.textContent).toBe("Ana9:05");
   });
 
+  it("puts actions under the message with actionsPlacement below", () => {
+    const { container, rerender } = render(
+      <ChatMessage variant="plain" actions={<button type="button">Copy</button>}>
+        Answer
+      </ChatMessage>,
+    );
+    const row = container.firstElementChild as HTMLElement;
+    // Side: a sibling of the body, beside the message.
+    expect(screen.getByRole("button", { name: "Copy" }).parentElement?.parentElement).toBe(row);
+    rerender(
+      <ChatMessage
+        variant="plain"
+        actionsPlacement="below"
+        actions={<button type="button">Copy</button>}
+      >
+        Answer
+      </ChatMessage>,
+    );
+    // Below: inside the body, after the text.
+    const holder = screen.getByRole("button", { name: "Copy" }).parentElement as HTMLElement;
+    expect(holder.parentElement).not.toBe(row);
+    expect(holder.parentElement?.textContent).toBe("AnswerCopy");
+  });
+
   it("renders a Date as a <time> with an ISO dateTime", () => {
     const sent = new Date("2026-10-17T09:05:00Z");
     const { container } = render(<ChatMessage time={sent}>Hi</ChatMessage>);

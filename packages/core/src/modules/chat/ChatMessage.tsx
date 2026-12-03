@@ -65,6 +65,12 @@ export interface ChatMessageProps extends Omit<React.ComponentProps<typeof Row>,
   footer?: ReactNode;
   /** Controls that appear while the message is hovered or has focus, such as reply or copy. */
   actions?: ReactNode;
+  /**
+   * Where `actions` sit: `"side"` (the default) beside the message, as a team
+   * chat floats them; `"below"` in a row under it, as AI assistants place
+   * copy and regenerate, so a long answer keeps the full width.
+   */
+  actionsPlacement?: "side" | "below";
 }
 
 /**
@@ -89,6 +95,7 @@ const ChatMessage = ({
   attachments,
   footer,
   actions,
+  actionsPlacement = "side",
   className,
   ...flex
 }: ChatMessageProps) => {
@@ -192,8 +199,17 @@ const ChatMessage = ({
         {attachments}
         {footer}
         {meta}
+        {actions && actionsPlacement === "below" && (
+          <Row
+            gap="4"
+            vertical="center"
+            className={classNames(styles.actions, styles.actionsBelow)}
+          >
+            {actions}
+          </Row>
+        )}
       </Column>
-      {actions && (
+      {actions && actionsPlacement === "side" && (
         <Row gap="4" vertical="center" className={styles.actions}>
           {actions}
         </Row>
