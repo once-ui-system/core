@@ -14,6 +14,10 @@
     "clean": "rimraf .next"
   },
   "dependencies": {
+    "@a2ui/react": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
+    "@json-render/core": "0.23.2",
+    "@json-render/react": "0.23.2",
     "@once-ui-system/blocks": "workspace:*",
     "@once-ui-system/core": "workspace:*",
     "@once-ui-system/foundations": "workspace:*",
@@ -22,7 +26,8 @@
     "clsx": "^2.1.1",
     "next": "16.4.6",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
