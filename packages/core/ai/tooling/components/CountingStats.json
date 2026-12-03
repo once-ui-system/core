@@ -1,0 +1,45 @@
+{
+ "name": "CountingStats",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "section": "!LandingSectionPlan",
+  "number": "number"
+ },
+ "tags": [
+  "marketing",
+  "effect"
+ ],
+ "pairsWith": [
+  "StageHeader"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "LandingSectionPlan": {
+   "id": "string",
+   "type": "!LandingSectionType",
+   "name": "string",
+   "layout": "string",
+   "label": "string",
+   "note": "string",
+   "artwork": "string",
+   "props": "Record<string, unknown>"
+  },
+  "LandingSectionType": [
+   "about",
+   "hero",
+   "custom",
+   "features",
+   "stats",
+   "gallery",
+   "testimonials",
+   "team",
+   "pricing",
+   "faq",
+   "logos",
+   "cta",
+   "contact",
+   "comparison"
+  ]
+ }
+}

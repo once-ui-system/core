@@ -1,0 +1,18 @@
+{
+ "name": "StageHeader",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "eyebrow": "unknown",
+  "title": "unknown",
+  "description": "unknown",
+  "number": "number"
+ },
+ "tags": [
+  "marketing"
+ ],
+ "pairsWith": [
+  "CountingStats"
+ ],
+ "mixinsRef": []
+}

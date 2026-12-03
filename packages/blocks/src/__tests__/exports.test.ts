@@ -25,6 +25,7 @@ const FAMILY = [
 /** The page sections and what describes them (`sections/`). */
 const PAGE_SECTIONS = [
   "AboutSection",
+  "ComparisonSection",
   "ContactSection",
   "CtaSection",
   "FaqSection",
@@ -86,6 +87,34 @@ const LANDING_KIT = [
   "landingGuide",
   "landingStructures",
   "sceneExamplePlan",
+  // Phase 2: presets, effects, motion and two more structures.
+  "cinemaExamplePlan",
+  "tourExamplePlan",
+  "draftMark",
+  "effectForPreset",
+  "isCoreEffect",
+  "landingAccentIds",
+  "landingCoreEffects",
+  "landingEffects",
+  "landingPresetGuide",
+  "landingPresets",
+  "landingProofMotions",
+  "landingPurposeIds",
+  "landingRenderingIds",
+  "landingShowMotions",
+  "landingWorldIds",
+  "matchLandingSlots",
+  "parseLandingPreset",
+  "planFromPreset",
+  "structureForPreset",
+  // The plan as a brief: worked plans built by hand, and the parts.
+  "landingFreeExamplePlans",
+  "ClosingCta",
+  "CountingStats",
+  "LandingEffectSlot",
+  "LineWave",
+  "MomentBand",
+  "StageHeader",
 ];
 
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */

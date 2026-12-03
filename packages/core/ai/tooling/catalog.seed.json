@@ -202,6 +202,11 @@
     "tags": ["action", "form"],
     "pairsWith": ["Button", "Dialog"]
   },
+  "ComparisonSection": {
+    "purpose": "Site section: product vs alternatives, table and chart",
+    "tags": ["marketing"],
+    "pairsWith": ["Sections"]
+  },
   "ContactSection": {
     "purpose": "Site section: contact details as links",
     "tags": ["marketing"],
@@ -394,8 +399,33 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "StageHeader": {
+    "purpose": "Landing part: section head, eyebrow, ghost index, two-tone title",
+    "tags": ["marketing"],
+    "pairsWith": ["CountingStats"]
+  },
+  "CountingStats": {
+    "purpose": "Landing part: figures counting up over a line wave",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["StageHeader"]
+  },
+  "ClosingCta": {
+    "purpose": "Landing part: closing poster on a gradient field",
+    "tags": ["marketing"],
+    "pairsWith": ["MomentBand"]
+  },
+  "MomentBand": {
+    "purpose": "Landing part: full-bleed effect band under one line",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["LandingEffectSlot"]
+  },
+  "LandingEffectSlot": {
+    "purpose": "Landing part: a plan's stage or moment effect, with fallback",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["MomentBand"]
+  },
   "LandingPage": {
-    "purpose": "Landing page drawn from a landing.plan.json",
+    "purpose": "Placeholder from a landing.plan.json; build the real page by hand",
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },

@@ -38,6 +38,9 @@ Usage
   once-ui landing structures    Landing page structures, and when each suits
   once-ui landing example <structure> [--write]
                                 A worked landing.plan.json for a structure
+  once-ui landing presets       The three preset axes: world, purpose, rendering
+  once-ui landing plan --preset <world,purpose,rendering> [--product Name] [--write]
+                                A first draft of landing.plan.json from three words
   once-ui landing check [file]  Check landing.plan.json before building the page
   once-ui list                  Surfaces and slices in the current Stack release, and which you own
   once-ui login [--no-browser]  Sign in through once-ui.com in your browser
@@ -74,6 +77,8 @@ async function main(argv: string[]) {
       engine: { type: "string" },
       overwrite: { type: "boolean" },
       write: { type: "boolean" },
+      preset: { type: "string" },
+      product: { type: "string" },
       css: { type: "boolean" },
       force: { type: "boolean" },
       "dry-run": { type: "boolean" },
@@ -116,7 +121,11 @@ async function main(argv: string[]) {
         install: !values["no-install"],
       });
     case "landing":
-      process.exitCode = await landing(rest, { write: values.write });
+      process.exitCode = await landing(rest, {
+        write: values.write,
+        preset: values.preset,
+        product: values.product,
+      });
       return;
     case "migrate":
       return migrate(rest[0], rest[1], {

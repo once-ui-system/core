@@ -62,6 +62,7 @@
   },
   "peerDependencies": {
     "@once-ui-system/core": "^3.3.0",
+    "@once-ui-system/fx": "^3.2.0",
     "react": ">=19",
     "react-dom": ">=19"
   },
@@ -69,6 +70,7 @@
     "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "2.5.6",
     "@once-ui-system/core": "workspace:*",
+    "@once-ui-system/fx": "workspace:*",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",

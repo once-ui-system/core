@@ -70,11 +70,14 @@ describe("ai harness without spec.json", () => {
   // zoomIn and zoomOut (6 names) bring it to 32,731; the cap moves to 32,800.
   // PageTabs, TabBarMore, StatTiles and BreakdownList (3.2's app gaps) move
   // it to 33,189; the cap moves to 33,300. LandingPage (blocks' landing kit)
-  // brings it to 33,303; the cap moves to 33,400.
+  // brings it to 33,303; the cap moves to 33,400. ComparisonSection (a
+  // landing table and chart) and the landing kit's parts (StageHeader,
+  // CountingStats, ClosingCta, MomentBand, LandingEffectSlot) bring it to
+  // 34,117; the cap moves to 34,200.
   // Agents no longer load the catalog (ai/index.md replaced it), but the
   // docs site, the MCP server and the studio still do.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(33_400);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(34_200);
   });
 });
 
