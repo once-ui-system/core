@@ -133,16 +133,8 @@ export function EditorExample() {
   const current = blocks.find((block) => block.id === selected);
 
   return (
-    <Column fillWidth height="100dvh">
-      <Row
-        fillWidth
-        horizontal="between"
-        vertical="center"
-        gap="8"
-        paddingX="12"
-        paddingY="8"
-        borderBottom
-      >
+    <Column fillWidth height="100dvh" padding="8" gap="8">
+      <Row fillWidth horizontal="between" vertical="center" gap="8" paddingX="8">
         <Row gap="8" vertical="center">
           <IconButton
             icon={playing ? "pause" : "play"}
@@ -158,7 +150,7 @@ export function EditorExample() {
       </Row>
 
       {/* SplitView splits two panes; the inspector is a third, fixed one beside it. */}
-      <Row fill>
+      <Row fill gap="8">
         <SplitView
           flex={1}
           defaultSplit={0.28}
@@ -190,7 +182,7 @@ export function EditorExample() {
             </Column>
           }
           rightPanel={
-            <Column fill overflowY="auto" padding="24" center background="surface">
+            <Column fill overflowY="auto" padding="24" center background="surface" radius="l">
               <Column
                 maxWidth="40rem"
                 aspectRatio="16/9"
@@ -206,7 +198,7 @@ export function EditorExample() {
             </Column>
           }
         />
-        <Column width="18rem" overflowY="auto" padding="16" gap="8" borderLeft m={{ hide: true }}>
+        <Column width="18rem" overflowY="auto" padding="16" gap="8" m={{ hide: true }}>
           <Text textVariant="label-strong-s">{current ? current.label : "Inspector"}</Text>
           <Text textVariant="body-default-s" onBackground="neutral-weak">
             {current ? `${current.start / 1000}s to ${current.end / 1000}s` : "Select a clip."}
@@ -214,7 +206,7 @@ export function EditorExample() {
         </Column>
       </Row>
 
-      <Column fillWidth paddingX="12" paddingY="8" borderTop>
+      <Column fillWidth paddingX="8">
         <Scrubber
           duration={DURATION}
           value={time}

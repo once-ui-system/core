@@ -88,7 +88,6 @@ export const Shell = ({
         overflowY="auto"
         horizontal="center"
         background="surface"
-        border
         radius="l"
       >
         <Row hide s={{ hide: false }} fillWidth padding="8">

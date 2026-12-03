@@ -141,37 +141,40 @@ export function MapAppExample() {
   };
 
   return (
-    <Column fill height="100dvh">
-      <Map
-        fill
-        bounds={shown.map((j) => j.position)}
-        defaultViewport={{ center: [19.0402, 47.4979], zoom: 12 }}
-      >
-        <MapMarkers
-          items={shown}
-          activeId={selectedId ?? undefined}
-          cluster
-          renderItem={(job) => (
-            // Type as the icon, status as the tone, both at rest; the name only when selected.
-            <MapPin
-              icon={job.kind}
-              tone={STATUS[job.status].tone}
-              active={job.id === selectedId}
-              onClick={() => setSelectedId(job.id)}
-              aria-label={`${job.title}, ${STATUS[job.status].label}`}
-            >
-              {job.id === selectedId ? job.title : undefined}
-            </MapPin>
-          )}
-        />
-        {selected && (
-          <MapCircle
-            position={selected.position}
-            radius={selected.radius}
-            tone={STATUS[selected.status].tone}
+    <Column fill height="100dvh" padding="8">
+      {/* The map is the one inset pane; the page shows around it. */}
+      <Column fill radius="l" overflow="hidden">
+        <Map
+          fill
+          bounds={shown.map((j) => j.position)}
+          defaultViewport={{ center: [19.0402, 47.4979], zoom: 12 }}
+        >
+          <MapMarkers
+            items={shown}
+            activeId={selectedId ?? undefined}
+            cluster
+            renderItem={(job) => (
+              // Type as the icon, status as the tone, both at rest; the name only when selected.
+              <MapPin
+                icon={job.kind}
+                tone={STATUS[job.status].tone}
+                active={job.id === selectedId}
+                onClick={() => setSelectedId(job.id)}
+                aria-label={`${job.title}, ${STATUS[job.status].label}`}
+              >
+                {job.id === selectedId ? job.title : undefined}
+              </MapPin>
+            )}
           />
-        )}
-      </Map>
+          {selected && (
+            <MapCircle
+              position={selected.position}
+              radius={selected.radius}
+              tone={STATUS[selected.status].tone}
+            />
+          )}
+        </Map>
+      </Column>
 
       {/* The list floats over the map; on a phone it becomes the bottom sheet. */}
       <Column

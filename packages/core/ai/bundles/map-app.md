@@ -538,10 +538,10 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 ## Quality bar
 
-- The Map fills the screen (fill, height="100dvh"); lists and details float over it as panels (background="surface", border, radius="l", shadow="l", position="absolute" with offsets), never a map in a card beside a table
+- The Map is the working pane: the shell takes padding="8" gap="8" on the page background and the Map fills a Column with radius="l" overflow="hidden", no border; lists and details float over it as panels (background="surface", border, radius="l", shadow="l", position="absolute" with offsets), never a map in a card beside a table
 - MapMarkers with cluster and activeId; MapPin tone carries status with a text label too; selecting in the list frames the item on the map
 - Logo in the panel header; status as Tags with tone and words, urgent ones danger
-- On a phone the list panel becomes a bottom sheet (s={{ … }} on the panel) or a Drawer; the map stays full-bleed
+- On a phone the list panel becomes a bottom sheet (s={{ … }} on the panel) or a Drawer; the map keeps its pane
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
@@ -671,36 +671,39 @@ export function MapAppExample() {
   };
 
   return (
-    <Column fill height="100dvh">
-      <Map
-        fill
-        bounds={shown.map((j) => j.position)}
-        defaultViewport={{ center: [19.0402, 47.4979], zoom: 12 }}
-      >
-        <MapMarkers
-          items={shown}
-          activeId={selectedId ?? undefined}
-          cluster
-          renderItem={(job) => (
-            <MapPin
-              icon={job.kind}
-              tone={STATUS[job.status].tone}
-              active={job.id === selectedId}
-              onClick={() => setSelectedId(job.id)}
-              aria-label={`${job.title}, ${STATUS[job.status].label}`}
-            >
-              {job.id === selectedId ? job.title : undefined}
-            </MapPin>
-          )}
-        />
-        {selected && (
-          <MapCircle
-            position={selected.position}
-            radius={selected.radius}
-            tone={STATUS[selected.status].tone}
+    <Column fill height="100dvh" padding="8">
+      {/* The map is the one inset pane; the page shows around it. */}
+      <Column fill radius="l" overflow="hidden">
+        <Map
+          fill
+          bounds={shown.map((j) => j.position)}
+          defaultViewport={{ center: [19.0402, 47.4979], zoom: 12 }}
+        >
+          <MapMarkers
+            items={shown}
+            activeId={selectedId ?? undefined}
+            cluster
+            renderItem={(job) => (
+              <MapPin
+                icon={job.kind}
+                tone={STATUS[job.status].tone}
+                active={job.id === selectedId}
+                onClick={() => setSelectedId(job.id)}
+                aria-label={`${job.title}, ${STATUS[job.status].label}`}
+              >
+                {job.id === selectedId ? job.title : undefined}
+              </MapPin>
+            )}
           />
-        )}
-      </Map>
+          {selected && (
+            <MapCircle
+              position={selected.position}
+              radius={selected.radius}
+              tone={STATUS[selected.status].tone}
+            />
+          )}
+        </Map>
+      </Column>
 
       {/* The list floats over the map; on a phone it becomes the bottom sheet. */}
       <Column

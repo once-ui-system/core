@@ -693,6 +693,7 @@ type ValueFormat = number | "compact" | "percent" | NumberFormatOptions | (value
 - Column surface recipe — not Card
 - CountFx or display-strong-s with viewport latch
 - Inside an app: the layout shell below — core's Sidebar (never a hand-built one), the content panel scrolls with overflowY="auto" inside a height="100dvh" row, and below s the Sidebar is a drawer opened by a SidebarTrigger
+- Inset panes: the shell takes padding="8" gap="8" on the page background; header, toolbar and side panels sit on the page with no dividers; the working area (main) is one pane, background="surface" radius="l" overflow="hidden", no border. Never split regions with borderBottom or borderLeft
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 
 ## Recipes
@@ -752,7 +753,7 @@ drawer. Mount it once, in the `layout.tsx` of the routes it frames.
       </SidebarFooter>
     </Sidebar>
     <Column as="main" flex={1} minWidth={0} overflowY="auto" horizontal="center"
-      background="surface" border radius="l">
+      background="surface" radius="l">
       <Row hide s={{ hide: false }} fillWidth padding="8"><SidebarTrigger /></Row>
       <Column maxWidth="xl" gap="m" paddingX="24" paddingY="32" fitHeight>{children}</Column>
     </Column>
@@ -768,6 +769,10 @@ drawer. Mount it once, in the `layout.tsx` of the routes it frames.
 - **The pane scrolls, not the page:** `height="100dvh"` on the row and
   `overflowY="auto"` on `main`; `minWidth={0}` lets wide tables scroll inside it.
   `background="surface"` + `radius="l"` makes the content a panel on the page.
+- **Inset panes, not ruled regions:** the frame's `padding="8" gap="8"` lets
+  the page show around the panes. The sidebar and any top bar sit on the page;
+  the working area is the one pane, with no `border`. Never split regions
+  with `borderBottom` or `borderLeft`: the gap and the radius divide them.
 - **Phones:** below `s` the Sidebar is a left drawer with the same children;
   the `SidebarTrigger` in `main` opens it and following a link closes it. An
   app used on a phone instead puts its four main places in a `TabBar` at the

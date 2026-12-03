@@ -295,22 +295,6 @@ Mixins: LeafProps.
 - reveal, fillWidth?: boolean = true
 - span?: number
 
-### Tag
-Avoid: Passing the same text as label and children — the children are dropped
-- tone?: Tone
-- variant?: "default" | "gradient" | "announce" | "solid" = default
-- size?: TShirtSizes
-- label?: string = ""
-- prefixIcon, suffixIcon?: IconName
-- dot, arrow, selected, interactive?: boolean
-- href?: string
-- effect?: boolean = variant === "announce"
-- onClick?: MouseEventHandler<HTMLDivElement>
-- onRemove?: () => void
-- removeButtonProps?: Partial<IconButtonProps>
-- as?: "div" | "span"
-- children?: ReactNode
-
 ### Dialog
 - open: boolean
 - onClose: () => void
@@ -466,7 +450,6 @@ type CursorPresetValue = "rounded" | "dot" | "system" | "soft"
 // type GridBreakpointProps: an object of these Grid props, all optional (padding* is padding, paddingX, paddingTop and the rest):
 // style textVariant background solid border* radius shadow padding* margin* gap top right bottom left width height maxWidth minWidth minHeight maxHeight fit* fill* aspectRatio onBackground onSolid align hide pointerEvents position overflow* scrollbar transition opacity zIndex columns rows
 // type GridSize is one of these strings: 1 2 3 4 8 12 5 6 7 9 10 11
-type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
@@ -501,10 +484,8 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
 - A Button or IconButton passed as a Dropdown trigger renders a real <button type="button"> with aria-haspopup and aria-expanded, reachable by keyboard. Pass it as trigger as is; never add type="button" or a no-op onClick, or wrap it in a focusable Row, to make it one.
-- Pass a Tag's text once, as label or as children — with both, the children are dropped. Badge and Chip are Tag in 3.0.
 - Write 3.0 prop names, not 1.x or 2.x ones from memory: open (not isOpen), checked (not isChecked), SegmentedControl value/onValueChange/defaultValue (not selected/onToggle/defaultSelected), Tag tone (not scheme or variant), Button tone="danger" (not variant="danger"), Text/Heading textVariant (not variant), field size/prefix/suffix/corners (not height/hasPrefix/hasSuffix/radius), Table onSelectedChange (not onSelectionChange), CodeBlock collapsible (not isCollapsible). The validator names the 3.0 prop.
 - No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
-- Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
@@ -512,9 +493,10 @@ type UserSelect = "text" | "auto" | "none" | "all"
 ## Quality bar
 
 - The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own
+- Inset panes: padding="8" gap="8" on the page; toolbar, layers, inspector and timeline sit on the page, no dividers; the canvas is the one pane, background="surface" radius="l", no border
 - overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m, never a tab on desktop
 - Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
-- IconButtons with tooltips in a Row with borderBottom; one primary action at most
+- IconButtons with tooltips in a Row on the page above the panes; one primary action at most
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
@@ -527,19 +509,19 @@ builder, a diff view. The `editor` bundle's gold example is the whole page
 around it: toolbar, layer list, canvas, inspector and a working timeline.
 
 ```tsx
-<Column fill>
-  <Row fill>
+<Column fill padding="8" gap="8">
+  <Row fill gap="8">
     <SplitView
       flex={1}
       leftPanel={<Column fill overflowY="auto">{/* layers, blocks, files */}</Column>}
-      rightPanel={<Column fill overflowY="auto">{/* canvas, preview */}</Column>}
+      rightPanel={<Column fill overflowY="auto" background="surface" radius="l">{/* canvas */}</Column>}
       defaultSplit={0.28}
       minSplit={0.2}
       maxSplit={0.6}
       collapseBelow="s"
       labels={{ left: "Layers", right: "Canvas" }}
     />
-    <Column width="18rem" overflowY="auto" borderLeft m={{ hide: true }}>
+    <Column width="18rem" overflowY="auto" m={{ hide: true }}>
       {/* inspector; below m, a Drawer */}
     </Column>
   </Row>
@@ -684,16 +666,8 @@ export function EditorExample() {
   const current = blocks.find((block) => block.id === selected);
 
   return (
-    <Column fillWidth height="100dvh">
-      <Row
-        fillWidth
-        horizontal="between"
-        vertical="center"
-        gap="8"
-        paddingX="12"
-        paddingY="8"
-        borderBottom
-      >
+    <Column fillWidth height="100dvh" padding="8" gap="8">
+      <Row fillWidth horizontal="between" vertical="center" gap="8" paddingX="8">
         <Row gap="8" vertical="center">
           <IconButton
             icon={playing ? "pause" : "play"}
@@ -709,7 +683,7 @@ export function EditorExample() {
       </Row>
 
       {/* SplitView splits two panes; the inspector is a third, fixed one beside it. */}
-      <Row fill>
+      <Row fill gap="8">
         <SplitView
           flex={1}
           defaultSplit={0.28}
@@ -741,7 +715,7 @@ export function EditorExample() {
             </Column>
           }
           rightPanel={
-            <Column fill overflowY="auto" padding="24" center background="surface">
+            <Column fill overflowY="auto" padding="24" center background="surface" radius="l">
               <Column
                 maxWidth="40rem"
                 aspectRatio="16/9"
@@ -757,7 +731,7 @@ export function EditorExample() {
             </Column>
           }
         />
-        <Column width="18rem" overflowY="auto" padding="16" gap="8" borderLeft m={{ hide: true }}>
+        <Column width="18rem" overflowY="auto" padding="16" gap="8" m={{ hide: true }}>
           <Text textVariant="label-strong-s">{current ? current.label : "Inspector"}</Text>
           <Text textVariant="body-default-s" onBackground="neutral-weak">
             {current ? `${current.start / 1000}s to ${current.end / 1000}s` : "Select a clip."}
@@ -765,7 +739,7 @@ export function EditorExample() {
         </Column>
       </Row>
 
-      <Column fillWidth paddingX="12" paddingY="8" borderTop>
+      <Column fillWidth paddingX="8">
         <Scrubber
           duration={DURATION}
           value={time}

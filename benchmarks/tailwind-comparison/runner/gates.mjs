@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
 import { brandCheck, pageWeight, styleDiscipline } from "./design-metrics.mjs";
-import { LAYOUT_VIEWPORTS, layoutCheck, layoutGateOn } from "./layout-check.mjs";
+import { LAYOUT_VIEWPORTS, frameGateOn, layoutCheck, layoutGateOn } from "./layout-check.mjs";
 import { ROOT, WORK, armByLetter, config, editableFiles, interactions, replacesAnything, routeSlug, routesOf, shotName, taskById, views } from "./lib.mjs";
 
 // The pre-installed Chromium's folder carries its build number; take whichever is there.
@@ -400,7 +400,8 @@ async function renderGate(letter, dir, outDir, task, { layoutOnly = false } = {}
       }
       // Layout defects (layout-check.mjs) at 1440 and 390 px on every route:
       // always recorded; they fail the gate only with --layout-gate.
-      result.layout = { gated: layoutGateOn(), checks: {}, defects: [] };
+      // Inset-pane findings (style): recorded, gating only with --frame-gate.
+      result.layout = { gated: layoutGateOn(), frame_gated: frameGateOn(), checks: {}, defects: [], frame: [] };
       for (const route of routes) {
         for (const vp of LAYOUT_VIEWPORTS) {
           const r = await renderLayout(browser, origin, route, vp, outDir);
@@ -408,9 +409,11 @@ async function renderGate(letter, dir, outDir, task, { layoutOnly = false } = {}
           const where = routes.length > 1 ? `${route} ` : "";
           for (const d of r.defects) result.layout.defects.push(`[${where}${vp.width}px] layout ${d}`);
           if (r.error) result.layout.defects.push(`[${where}${vp.width}px] layout check failed: ${r.error}`);
+          for (const f of r.frame ?? []) result.layout.frame.push(`[${where}${vp.width}px] ${f}`);
         }
       }
       if (result.layout.gated) result.errors.push(...result.layout.defects);
+      if (result.layout.frame_gated) result.errors.push(...result.layout.frame);
     } finally {
       await browser.close();
     }
