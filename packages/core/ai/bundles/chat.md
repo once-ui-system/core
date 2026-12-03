@@ -126,6 +126,8 @@ An app sets the theme first: `brand` or `brandSeed`, `neutral`, `solid: "color"`
 - aria-label?: string
 - stack?: boolean = false
 - stackWithin?: number = 5
+- jumpToLatest?: boolean
+- jumpLabel?: string = Jump to latest
 
 ### ChatMessage
 - children, name, attachments, footer, actions?: ReactNode
@@ -140,6 +142,7 @@ An app sets the theme first: `brand` or `brandSeed`, `neutral`, `solid: "color"`
 - grouped?: boolean = false
 - stack?: "start" | "middle" | "end"
 - variant?: "bubble" | "plain" = bubble
+- actionsPlacement?: "side" | "below" = side
 
 ### ChatComposer
 - onSend: (message: ChatComposerMessage) => void | Promise<void>

@@ -6,5 +6,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - aria-label?: string
 - stack?: boolean = false
 - stackWithin?: number = 5
+- jumpToLatest?: boolean
+- jumpLabel?: string = Jump to latest
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

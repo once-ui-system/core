@@ -6685,7 +6685,8 @@
     "variant": "\"bubble\" | \"plain\" = bubble",
     "attachments": "ReactNode",
     "footer": "ReactNode",
-    "actions": "ReactNode"
+    "actions": "ReactNode",
+    "actionsPlacement": "\"side\" | \"below\" = side"
    }
   },
   "ChatMessageList": {
@@ -6703,7 +6704,9 @@
     "onReachStart": "() => void",
     "aria-label": "string",
     "stack": "boolean = false",
-    "stackWithin": "number = 5"
+    "stackWithin": "number = 5",
+    "jumpToLatest": "boolean",
+    "jumpLabel": "string = Jump to latest"
    }
   },
   "ConversationItem": {

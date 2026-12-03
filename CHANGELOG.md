@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `ChatMessage` `actionsPlacement="below"`: actions sit in a row under the message instead of beside it, as AI assistants place copy and regenerate, so a long answer keeps the full width on a phone. `"side"` stays the default.
+- `ChatMessageList` jump to latest: while the reader is scrolled up, a round arrow button floats over the bottom of the list and scrolls back to the newest message, with a dot when something new arrived meanwhile. On with `stickToBottom`; `jumpToLatest={false}` turns it off, `jumpLabel` words it.
+
 ## [3.3.0] - 2026-12-03
 
 Minor. Agents write Once UI for less: the harness an agent reads before it codes is about

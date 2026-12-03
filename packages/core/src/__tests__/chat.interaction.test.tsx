@@ -291,6 +291,44 @@ describe("ChatMessageList interaction", () => {
     expect(ref.current?.scrollTop).toBe(0);
     expect(ref.current).toBe(screen.getByRole("log"));
   });
+
+  it("offers a jump to the latest message once the reader scrolls up", async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <ChatMessageList ref={ref} aria-label="Chat">
+        <ChatMessage>Hi</ChatMessage>
+      </ChatMessageList>,
+      { wrapper },
+    );
+    const log = ref.current as HTMLDivElement;
+    expect(screen.queryByRole("button", { name: "Jump to latest" })).toBeNull();
+    Object.defineProperty(log, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(log, "clientHeight", { configurable: true, value: 300 });
+    log.scrollTo = vi.fn();
+    log.scrollTop = 100;
+    fireEvent.scroll(log);
+    const jump = screen.getByRole("button", { name: "Jump to latest" });
+    await user.click(jump);
+    expect(log.scrollTo).toHaveBeenCalledWith({ top: 1000, behavior: "smooth" });
+    expect(screen.queryByRole("button", { name: "Jump to latest" })).toBeNull();
+  });
+
+  it("has no jump button with jumpToLatest off", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <ChatMessageList ref={ref} jumpToLatest={false}>
+        <ChatMessage>Hi</ChatMessage>
+      </ChatMessageList>,
+      { wrapper },
+    );
+    const log = ref.current as HTMLDivElement;
+    Object.defineProperty(log, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(log, "clientHeight", { configurable: true, value: 300 });
+    log.scrollTop = 100;
+    fireEvent.scroll(log);
+    expect(screen.queryByRole("button", { name: "Jump to latest" })).toBeNull();
+  });
 });
 
 /**

@@ -14,7 +14,9 @@
   "onReachStart": "() => void",
   "aria-label": "string",
   "stack": "boolean = false",
-  "stackWithin": "number = 5"
+  "stackWithin": "number = 5",
+  "jumpToLatest": "boolean",
+  "jumpLabel": "string = Jump to latest"
  },
  "tags": [
   "chat"

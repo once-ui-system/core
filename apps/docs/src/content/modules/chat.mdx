@@ -120,7 +120,7 @@ One message: the bubble, its author, the time and the delivery state. `from="sel
 
 The same wording is exported as `formatRelativeTime(date, { style, locale })` for anything else that labels a time: `"narrow"` (the default) gives "now", "2m", "1h", "3d", "2w" and then the date; `"short"` and `"long"` give "5 min. ago" and "5 minutes ago". It uses the platform's `Intl`, so every locale reads in its own words with nothing to translate.
 
-`variant="plain"` drops the bubble for a flat, team-chat layout where every message reads left to right. `attachments` takes media or link previews under the text, `footer` takes reactions, and `actions` takes controls that show while the message is hovered or focused (they are always shown on touch screens).
+`variant="plain"` drops the bubble for a flat, team-chat layout where every message reads left to right. `attachments` takes media or link previews under the text, `footer` takes reactions, and `actions` takes controls that show while the message is hovered or focused (they are always shown on touch screens). They float beside the message by default, as a team chat has them; `actionsPlacement="below"` puts them in a row under it, where AI assistants keep copy and regenerate, so a long answer keeps the full width on a phone.
 
 <CodeBlock
   marginTop="16"
@@ -182,12 +182,13 @@ The same wording is exported as `formatRelativeTime(date, { style, locale })` fo
     attachments: "Content under the bubble.",
     footer: "A row under the attachments, such as reactions.",
     actions: "Controls shown on hover or focus.",
+    actionsPlacement: "Beside the message, or in a row under it.",
   }}
 />
 
 ## ChatMessageList
 
-The scrolling column a conversation lives in. It starts at the newest message and follows new ones, including content that grows on its own like a streamed reply, while the reader is at the bottom. Once they scroll up to read history it stays where they are. `onReachStart` fires when they reach the top, to load older messages. The list is a `log` live region, so screen readers announce new messages.
+The scrolling column a conversation lives in. It starts at the newest message and follows new ones, including content that grows on its own like a streamed reply, while the reader is at the bottom. Once they scroll up to read history it stays where they are, and a round arrow button floats over the bottom of the list to take them back down, with a dot when something new arrived meanwhile (`jumpToLatest`, on with `stickToBottom`; `jumpLabel` words it). `onReachStart` fires when they reach the top, to load older messages. The list is a `log` live region, so screen readers announce new messages.
 
 Give it a parent with a fixed or flexible height; it fills the space and scrolls inside it.
 
@@ -201,6 +202,8 @@ Give it a parent with a fixed or flexible height; it fills the space and scrolls
     "aria-label": "The list's accessible name, such as who the chat is with.",
     stack: "Draw a quick run of messages from one author as one block.",
     stackWithin: "The longest gap, in minutes, between two messages that still stack.",
+    jumpToLatest: "A button back to the newest message while the reader is scrolled up.",
+    jumpLabel: "The jump button's accessible name and tooltip.",
   }}
 />
 
