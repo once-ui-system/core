@@ -59,6 +59,8 @@ describe("once-ui-init-agent", () => {
         "Read one bundle, never two",
         "Never open `node_modules/@once-ui-system/core/ai/tooling/`",
         "write every file of the app in your final reply, each under its path",
+        // The 2.x rem habit sized a pane 20 px and a photo 11 px (benchmark, Dec 2026).
+        'A bare number on a size prop is px (`width={20}` is 20 px, not 20rem): write rem as a string, `width="20rem"`',
       ]) {
         expect(text, `${file}: ${rule}`).toContain(rule);
       }

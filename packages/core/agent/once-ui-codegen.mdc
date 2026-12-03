@@ -20,4 +20,5 @@ renders `SmartLink`, `Button href`, `Media` and the rest as plain `<a>` and `<im
 - Use full documentation MDX pages for codegen (too large; use the harness)
 - Use `Flex direction="column"` when `Column` works; same for `Row`
 - Use `fillWidth fillHeight` when `fill` works
+- Write `width={20}` meaning 20rem. A bare number on a size prop is px (`width={20}` is 20 px, not 20rem): write rem as a string, `width="20rem"`
 - Use `Card` for static panels (use the surface recipe on `Column`)

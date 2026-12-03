@@ -70,7 +70,7 @@ That default is for a landing page. For an app (signed-in, records, forms), the 
 <div style={{ gap: 8, padding: 24 }}>
 ```
 
-5. `width`/`height`/`maxWidth`/`minHeight` (and every spacing and offset prop) accept a number on the **token scale** (`width={320}`: `n` renders as the token `"n"` would, n/16 rem scaled by `data-scaling`, so 320 px at the defaults), a spacing token string (`"16"`), or a CSS length string (`"40rem"`, `"50%"`, `"100dvh"`, `calc(…)`). Prefer tokens; write `"320px"` for a length that must not scale. `maxWidth={40}` is 2.5rem, not 40rem (2.x).
+5. `width`/`height`/`maxWidth`/`minHeight` (and every spacing and offset prop) accept a number on the **token scale** (`width={320}`: `n` renders as the token `"n"` would, n/16 rem scaled by `data-scaling`, so 320 px at the defaults), a spacing token string (`"16"`), or a CSS length string (`"40rem"`, `"50%"`, `"100dvh"`, `calc(…)`). Prefer tokens; write `"320px"` for a length that must not scale. `maxWidth={40}` is 2.5rem, not 40rem (2.x), and `width={20}` a 20 px pane: write rem as a string, `width="20rem"`.
 
 6. Only use `style={{}}` for things no token prop covers (e.g. `isolation`, custom filters). If a prop exists, the prop wins.
 

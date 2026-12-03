@@ -18,6 +18,31 @@ item (see `ROADMAP.md`, Week 4).
 - `ChatMessage` `actionsPlacement="below"`: actions sit in a row under the message instead of beside it, as AI assistants place copy and regenerate, so a long answer keeps the full width on a phone. `"side"` stays the default.
 - `ChatMessageList` jump to latest: while the reader is scrolled up, a round arrow button floats over the bottom of the list and scrolls back to the newest message, with a dot when something new arrived meanwhile. On with `stickToBottom`; `jumpToLatest={false}` turns it off, `jumpLabel` words it.
 
+### Fixed
+
+- **A scrolling `Column` keeps its children at their own height.** Every Once UI box is a
+  flex item, and one that hides its overflow (a card that clips its photo to the radius,
+  `Media`) may shrink to nothing: a list of such cards in a `Column overflowY="auto"`
+  squashed into the pane's height, text cut off, instead of scrolling. Foundations'
+  utilities now hold the children of a scrolling column (`overflowY` or `overflow` `auto`
+  or `scroll`) at `flex-shrink: 0`, at no specificity, so a child that opts in to
+  shrinking (`fillHeight`, `fill`, `minHeight={0}`, a `flex` value) still does. Rows are
+  unchanged. Found by the December 2026 benchmark, where a listings page rendered its
+  results as empty strips.
+
+### Changed
+
+- **Agent harness: sizes in rem are strings.** The 2.x habit of `height={11}` for 11rem
+  sized a listing photo 11 px and an editor's inspector 20 px in two benchmark runs. The
+  rules table every bundle carries now leads with `width="20rem"` against `width={20}`,
+  and the block `npx once-ui-init-agent` writes into an app's AGENTS.md and CLAUDE.md says
+  a bare number is px. (`validate-ai-code` already reported it as `size.rem`.)
+- **Agent harness: the editor shell has an inspector.** The `editor` bundle taught a
+  two-pane `SplitView` only, so agents building a video editor put the inspector in a tab
+  beside the media bin on desktop. The layout shell and gold example now add a third,
+  fixed pane beside the SplitView (`width="18rem"`, the SplitView `flex={1}`, hidden
+  below `m` for a `Drawer`), and its quality bar says never a tab on desktop.
+
 ## [3.3.1] - 2026-12-03
 
 Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Apps that
