@@ -4,7 +4,12 @@
 // attempt, capped repair loop in the same conversation. Exact usage per call.
 //
 //   ANTHROPIC_API_KEY=… node runner/generate-api.mjs --out results/full [--tasks all|3,6,9]
-//        [--arms A,B,C,D] [--runs 3] [--dry-run]
+//        [--arms A,B,C,D] [--runs 3] [--dry-run] [--layout-gate]
+//
+// --layout-gate (or BENCH_LAYOUT_GATE=1): layout defects (runner/layout-check.mjs)
+// fail the render gate and go to the repair loop like any other gate. Off by
+// default, so results stay comparable with runs made before the check existed;
+// the check is recorded in gates.json either way.
 //
 // Resumable: a run whose run.json says accepted/failed is skipped.
 
