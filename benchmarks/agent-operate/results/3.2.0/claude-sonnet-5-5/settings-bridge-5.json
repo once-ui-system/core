@@ -1,0 +1,130 @@
+{
+  "task": "settings",
+  "arm": "bridge",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 8,
+  "turns": 7,
+  "usage": {
+    "input": 16,
+    "output": 776,
+    "cacheRead": 14377,
+    "cacheWrite": 2281
+  },
+  "cost": 0.014932200000000001,
+  "seconds": 6.941,
+  "stop": "end_turn",
+  "finalText": "I made all the changes you asked for and pressed Save changes:\n\n- Your display name is now \"Ada Lovelace\".\n- Your email is now ada@example.com.\n- The timezone is Central European Time.\n- Product updates are off.\n- The weekly digest \"Send at\" is now 7. The field is a bare number with no AM/PM option, so I assumed it means 7 AM.\n\nThe page didn't show a save confirmation, but the profile fields kept their new values afterward.",
+  "calls": [
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1297
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c5",
+        "text": "central"
+      },
+      "bytes": 121
+    },
+    {
+      "name": "query",
+      "input": {
+        "within": "c1",
+        "text": ""
+      },
+      "bytes": 210
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c3",
+            "action": "setValue",
+            "args": [
+              "Ada Lovelace"
+            ]
+          },
+          {
+            "ref": "c4",
+            "action": "setValue",
+            "args": [
+              "ada@example.com"
+            ]
+          },
+          {
+            "ref": "c5",
+            "action": "setValue",
+            "args": [
+              "cet"
+            ]
+          },
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "notifications"
+            ]
+          }
+        ]
+      },
+      "bytes": 452
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1072
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c12",
+            "action": "setChecked",
+            "args": [
+              false
+            ]
+          },
+          {
+            "ref": "c14",
+            "action": "setValue",
+            "args": [
+              "7"
+            ]
+          }
+        ]
+      },
+      "bytes": 224
+    },
+    {
+      "name": "act",
+      "input": {
+        "steps": [
+          {
+            "ref": "c1",
+            "action": "setValue",
+            "args": [
+              "profile"
+            ]
+          },
+          {
+            "ref": "Save changes",
+            "action": "press"
+          }
+        ]
+      },
+      "bytes": 208
+    },
+    {
+      "name": "snapshot",
+      "input": {},
+      "bytes": 1324
+    }
+  ],
+  "pageErrors": []
+}

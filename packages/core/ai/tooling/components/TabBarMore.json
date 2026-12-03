@@ -1,0 +1,41 @@
+{
+ "name": "TabBarMore",
+ "partOf": "TabBar",
+ "purpose": "Last TabBar item (More): a bottom sheet of tiles for the other places, plus a foot slot. For apps with no Sidebar drawer",
+ "group": "components",
+ "props": {
+  "places": "!readonly TabBarMorePlace[]",
+  "label": "string",
+  "icon": "IconName = moreHorizontal",
+  "title": "ReactNode",
+  "footer": "ReactNode",
+  "columns": "2 | 3 | 4 = 3",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void",
+  "style": "React.CSSProperties",
+  "className": "string",
+  "aria-expanded": "boolean",
+  "aria-haspopup": "\"dialog\" | \"menu\"",
+  "selected": "boolean",
+  "badge": "number | boolean"
+ },
+ "tags": [
+  "navigation"
+ ],
+ "pairsWith": [
+  "TabBar",
+  "TabBarItem"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "TabBarMorePlace": {
+   "href": "!string",
+   "icon": "!IconName",
+   "label": "!string",
+   "selected": "boolean",
+   "badge": "number | boolean"
+  }
+ }
+}

@@ -92,7 +92,8 @@ describe("Mascot", () => {
         const { container, unmount } = render(
           <Mascot accessory={kind} roundness={roundness} aspect={1.3} accessoryColor="#123456" />,
         );
-        expect(container.querySelector("g[class*='accessory']")).toBeTruthy();
+        // Glasses ride the face layer; everything else moves with the body.
+        expect(container.querySelector("g[class*='accessory'], g[class*='onFace']")).toBeTruthy();
         for (const el of Array.from(container.querySelectorAll("[d], [cx], [x]"))) {
           for (const attr of ["d", "cx", "cy", "x", "y"]) {
             expect(el.getAttribute(attr) ?? "").not.toMatch(/NaN|Infinity/);
@@ -103,6 +104,29 @@ describe("Mascot", () => {
     }
     const { container } = render(<Mascot accessory="crown" accessoryColor="#123456" />);
     expect(container.querySelector("[fill='#123456']")).toBeTruthy();
+  });
+
+  it("dresses it from the trade wardrobe: per-piece colours, a mark, two hands at most", () => {
+    const { container } = render(
+      <Mascot
+        accessory={["cap", "box", "cup", "wrench", "glasses"]}
+        accessoryColor={{ cap: "#123456", box: "#654321" }}
+        accessoryMark="HS"
+      />,
+    );
+    expect(container.querySelector("[fill='#123456']")).toBeTruthy();
+    expect(container.querySelector("[fill='#654321']")).toBeTruthy();
+    // The cap and the box both carry the mark.
+    expect(Array.from(container.querySelectorAll("text")).map((t) => t.textContent)).toEqual([
+      "HS",
+      "HS",
+      "HS",
+    ]);
+    // Glasses ride the face, so they follow the gaze.
+    const face = container.querySelector("g[class*='face']");
+    expect(face?.querySelector("circle[stroke]")).toBeTruthy();
+    // Box and cup take the two hands; the wrench waits.
+    expect(container.querySelector("[fill='#9aa4b2']")).toBeNull();
   });
 
   it("gives the same seed the same look, and lets props win over it", () => {

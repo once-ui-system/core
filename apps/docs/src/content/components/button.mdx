@@ -1,7 +1,7 @@
 ---
 title: "Button"
 summary: "The Button component provides interactive elements for user actions with various styles, sizes, and states."
-updatedAt: "2026-10-17"
+updatedAt: "2026-11-25"
 docs: "once-ui/components/button.mdx"
 github: "components/Button.tsx"
 navLabel: "Button"
@@ -327,28 +327,70 @@ Buttons can function as links when provided with an `href` property.
 
 ## Arrow animation
 
-Add an animated arrow that responds to hover events.
+`arrowIcon` adds a trailing arrow: a chevron at rest whose shaft grows in while the button is hovered or keyboard-focused. It is CSS only, so the button needs no `id`. A `bell`, `trash`, `refresh`, `eye` or arrow in `prefixIcon` or `suffixIcon` moves on hover the same way (see [icon motion](/components/icon#motion)).
 
 <CodeBlock
   marginTop="16"
   marginBottom="24"
   preview={
     <Row gap="16" horizontal="center">
-      <Button id="arrow-button-1" arrowIcon>Primary</Button>
-      <Button id="arrow-button-2" variant="secondary" arrowIcon>Secondary</Button>
+      <Button arrowIcon>Primary</Button>
+      <Button variant="secondary" arrowIcon>Secondary</Button>
     </Row>
   }
   codes={[
     {
       code:
-`<Button id="arrow-button-1" arrowIcon>
+`<Button arrowIcon>
     Primary
   </Button>
-  <Button id="arrow-button-2" variant="secondary" arrowIcon>
+  <Button variant="secondary" arrowIcon>
     Secondary
 </Button>`,
       language: "tsx",
       label: "Arrow"
+    }
+  ]}
+/>
+
+## Hover effects
+
+`hover` adds an effect on hover and keyboard focus, CSS only: `pixel` fills in square by square in a scattered sweep, `sweep` wipes a fill across, `rise` fills from the bottom, `glow` lights a layered halo that is hottest at the edge, `shine` sends a light sweep across: a thin white-hot line with light streaks trailing behind it, `pulse` rings out from the edge. `pixelSize` sets the pixel fill's square in px (12 by default). `hoverTone` picks its palette; it defaults to `accent` on a primary button, so the fill shows against the button's own colour, and to the button's `tone` on the rest. Under reduced motion the fills switch at once and nothing moves. Hover the buttons to see them.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column gap="16" horizontal="center">
+      <Row gap="16" wrap horizontal="center">
+        <Button hover="pixel" size="l" rounded suffixIcon="arrowRight">Get Jupiter, $15</Button>
+        <Button hover="sweep" size="l" variant="secondary" rounded suffixIcon="arrowRight">Sweep</Button>
+        <Button hover="rise" size="l" variant="secondary" hoverTone="brand">Rise</Button>
+      </Row>
+      <Row gap="16" wrap horizontal="center">
+        <Button hover="pixel" pixelSize={6} size="l" variant="secondary" hoverTone="accent">Fine, 6px</Button>
+        <Button hover="pixel" pixelSize={24} size="l" variant="secondary" hoverTone="accent">Chunky, 24px</Button>
+      </Row>
+      <Row gap="16" wrap horizontal="center">
+        <Button hover="glow" size="l" variant="secondary" hoverTone="accent">Glow</Button>
+        <Button hover="shine" size="l" tone="accent">Shine</Button>
+        <Button hover="pulse" size="l" variant="secondary" hoverTone="brand">Pulse</Button>
+      </Row>
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Button hover="pixel" size="l" rounded suffixIcon="arrowRight">Get Jupiter, $15</Button>
+<Button hover="sweep" size="l" variant="secondary" rounded suffixIcon="arrowRight">Sweep</Button>
+<Button hover="rise" size="l" variant="secondary" hoverTone="brand">Rise</Button>
+<Button hover="pixel" pixelSize={6} size="l" variant="secondary" hoverTone="accent">Fine, 6px</Button>
+<Button hover="pixel" pixelSize={24} size="l" variant="secondary" hoverTone="accent">Chunky, 24px</Button>
+<Button hover="glow" size="l" variant="secondary" hoverTone="accent">Glow</Button>
+<Button hover="shine" size="l" tone="accent">Shine</Button>
+<Button hover="pulse" size="l" variant="secondary" hoverTone="brand">Pulse</Button>`,
+      language: "tsx",
+      label: "Hover"
     }
   ]}
 />
@@ -417,14 +459,30 @@ Override default styles with data attributes.
   ]}
 />
 
+## Inside your own control
+
+A Button with no `href` or `onClick` inside a control you drew yourself (a `role="button"` element with its own click handler) would be a second, empty button. Wrap it in `InsideControl` and it stays a plain element that decorates your control. A Button with `aria-hidden` stays decoration too.
+
+```tsx
+<Row role="button" tabIndex={0} onClick={openProject} padding="12" radius="l" border>
+  <Text>Launch film</Text>
+  <InsideControl>
+    <Button size="s" variant="secondary" label="Open" suffixIcon="chevronRight" />
+  </InsideControl>
+</Row>
+```
+
 ## API reference
 
 <PropsTable
   component="Button"
   describe={{
     loading: "Swaps the label for a spinner and blocks further clicks.",
-    arrowIcon: "Adds a trailing arrow that slides on hover, for links that lead somewhere.",
+    arrowIcon: "Adds a trailing arrow, a chevron whose shaft grows in on hover and focus, for links that lead somewhere.",
     href: "Renders an anchor instead of a button.",
+    hover: "An effect on hover and focus, CSS only: pixel, sweep, rise, glow, shine or pulse. Still under reduced motion.",
+    hoverTone: "The palette the hover draws in. Defaults to accent on primary and to the button's tone on the rest.",
+    pixelSize: "The pixel hover's square, in px. Defaults to 12.",
   }}
   content={[
     ["...ButtonHTMLAttributes"]

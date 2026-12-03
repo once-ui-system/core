@@ -263,7 +263,10 @@ readSeedWords("royal-ink-cat");
 
 Some names stand for a real identity and draw a hand-made character instead of a generated one:
 `once-ui` is the Once UI mark come alive, `quasar` is Quasar, and every Dopler product (`stack`,
-`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. Spelling, case and dashes don't
+`aveiro`, `chirio`, `tavilio`, `sigilio` and the rest) has its own. `claude` draws Claude, the
+assistant the apps work with: a flat terracotta block with tall square eyes, little arms and four
+short legs. Use it wherever an app marks what Claude wrote or did, such as a reply "via Claude" or an
+assistant card. Spelling, case and dashes don't
 matter ("Once UI", "onceui"), but the whole seed has to be the name, so `once-ui-fan` is generated as
 usual. Props you pass still win, so the owner of an identity can recolour or dress it.
 
@@ -279,6 +282,7 @@ canonical mascot only to its owner and pass `canonical={false}` to everyone else
       code:
 `<Mascot seed="once-ui" />
 <Mascot seed="quasar" mood="happy" />
+<Mascot seed="claude" state="thinking" />
 
 // A name someone typed: canonical only for the identity's owner.
 const owned = mascotIdentity(agent.name)?.owner === workspace.owner;
@@ -293,7 +297,7 @@ mascotSvg({ seed: "sigilio" }); // the same character in an OG image`,
 
 ### Accessories
 
-Nine built-in accessories, flat and chunky so they read at avatar size: `antenna`, `bow`, `beanie`,
+Nine built-in accessories (and the trade wardrobe below), flat and chunky so they read at avatar size: `antenna`, `bow`, `beanie`,
 `headphones`, `sprout`, `helmet`, `crown`, `catEars` and `partyHat`. Each one is placed from the body's
 own outline, a drawn `bodyPath` included, so it fits a block, an egg or a circle (ears grow out of the
 head instead of floating over it), and moves and squashes with it. Pass a list to wear
@@ -318,6 +322,41 @@ body's 200 × 200 box.
 <Mascot surface="flat" accessory={["crown", "bow"]} accessoryColor="#ffd24d" />`,
       language: "tsx",
       label: "Accessories",
+    },
+  ]}
+/>
+
+#### Trade wardrobe
+
+Dress the mascot for a line of work. Hats: `cap`, `hardHat`, `chefHat`, `beret`, `topHat`, `gradCap`,
+`headband`. Worn: `glasses` (on the face, so they follow the gaze), `scarf`, `bowTie`, `apron`, `badge`.
+Held, one in each hand: `box`, `wrench`, `cup`, `pottedPlant`, `laptop`, `paintbrush`, `book`, `camera`,
+`shoppingBag`, `dumbbell`, `scissors`, `key`. `accessoryColor` also takes one color per piece, and
+`accessoryMark` sets up to three letters on the pieces with room for them (a cap, a box, an apron, a
+badge, a bag, a book, a cup, a laptop lid), so a mover's mascot can carry its own boxes. Seed words reach
+them too: `mover` brings the cap and a box, `barista` an apron and a cup.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row gap="24" center wrap>
+      <Mascot size="m" surface="flat" accessory={["cap", "box"]} accessoryMark="HS" color="#ff7a1a" roundness={0.2} />
+      <Mascot size="m" surface="flat" accessory={["chefHat", "apron", "cup"]} accessoryColor={{ apron: "#2b6cb0", cup: "#2b6cb0" }} accessoryMark="FJ" color="#f6c453" />
+      <Mascot size="m" surface="flat" accessory={["beret", "paintbrush"]} color="#ff9ec4" roundness={1} />
+      <Mascot size="m" surface="flat" accessory={["glasses", "laptop"]} color="#7c5cff" mouth="smile" />
+      <Mascot size="m" surface="flat" accessory={["headband", "dumbbell"]} color="#5ab8ff" mouth="smile" />
+    </Row>
+  }
+  codes={[
+    {
+      code: `<Mascot
+  accessory={["cap", "box"]}
+  accessoryColor={{ cap: "#ff7a1a", box: "#c98b4f" }}
+  accessoryMark="HS"
+/>`,
+      language: "tsx",
+      label: "Wardrobe",
     },
   ]}
 />
@@ -379,6 +418,9 @@ it or `front` of the face, and can carry a small loop with `motion`: `float`, `b
 `pulse` or `flicker`. `spin`, `sway` and `pulse` turn around `origin`, written as `"x y"`. Built-in
 accessories and layers can be worn together: a crown from the list over a hand-drawn jetpack. Loops
 stop for people who ask for reduced motion, and `mascotSvg` draws layers as a still.
+Layers that give the same `motion` and `origin` keep one phase, so a thing drawn in several
+layers, such as a ghost and its eyes or a flame and its core, moves as one. A `MascotDesign` holds up
+to 48 layers: enough for a hat, glasses, something held, a back piece and a pet.
 
 <CodeBlock
   marginTop="16"
@@ -421,6 +463,46 @@ stop for people who ask for reduced motion, and `mascotSvg` draws layers as a st
 />`,
       language: "tsx",
       label: "Layers with motion",
+    },
+  ]}
+/>
+
+### Mediums
+
+`medium` draws the same character another way. `fur` grows a soft coat in clumped tufts, `plush`
+gives the body felt, `clay` models it in plasticine, `pixel` turns the whole mascot into a sprite with a
+one-pixel outline, `lowpoly` cuts the body into lit facets and `toon` inks it with cel shading.
+`vector`, the flat mascot, stays the default. Each medium is an SVG filter or plain shapes, so it
+animates live with no WebGL, renders on the server through `mascotSvg({ medium })`, and holds still
+under reduced motion like the vector mascot. `MASCOT_MEDIUMS` lists them for a picker, and
+`parseMascotDesign` keeps a known medium in a saved design and drops anything else.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row gap="24" center wrap>
+      <Mascot size="l" surface="flat" medium="fur" color="#ff8a5c" mouth="smile" />
+      <Mascot size="l" surface="flat" medium="plush" color="#a78bfa" mouth="smile" cheeks />
+      <Mascot size="l" surface="flat" medium="clay" color="#5ee68a" mouth="dot" />
+      <Mascot size="l" surface="flat" medium="pixel" color="#3fb6ff" mouth="smile" />
+      <Mascot size="l" surface="flat" medium="lowpoly" color="#ffd24d" mouth="smile" />
+      <Mascot size="l" surface="flat" medium="toon" color="#ff7aa8" mouth="smile" />
+    </Row>
+  }
+  codes={[
+    {
+      code: `<Mascot medium="fur" />
+<Mascot medium="plush" />
+<Mascot medium="clay" />
+<Mascot medium="pixel" />
+<Mascot medium="lowpoly" />
+<Mascot medium="toon" />
+
+// The same look as a still SVG, for an email or an OG image
+mascotSvg({ seed: "quasar", medium: "plush" })`,
+      language: "tsx",
+      label: "Mediums",
     },
   ]}
 />

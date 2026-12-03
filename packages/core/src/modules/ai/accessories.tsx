@@ -1,6 +1,14 @@
 import type React from "react";
 import styles from "./Mascot.module.scss";
 import type { OutlineMeasure } from "./mascotOutline.js";
+import {
+  drawWardrobe,
+  isHeldPiece,
+  WARDROBE,
+  WARDROBE_TINT,
+  type WardrobeFace,
+  type WardrobePiece,
+} from "./wardrobe.js";
 
 /*
  * Built-in accessories: chunky, flat, chibi pieces that fit any body the
@@ -9,8 +17,10 @@ import type { OutlineMeasure } from "./mascotOutline.js";
  * the body (ears), on it (a hat), and in front of the face (a helmet's glass).
  */
 
-/** The accessories the mascot draws itself. */
-export type MascotAccessory =
+/** The accessories the mascot draws itself: the first nine and the trade wardrobe. */
+export type MascotAccessory = BasicAccessory | WardrobePiece;
+
+type BasicAccessory =
   | "antenna"
   | "bow"
   | "beanie"
@@ -31,6 +41,7 @@ export const MASCOT_ACCESSORIES: readonly MascotAccessory[] = [
   "crown",
   "catEars",
   "partyHat",
+  ...WARDROBE,
 ];
 
 export const isMascotAccessory = (value: unknown): value is MascotAccessory =>
@@ -51,6 +62,8 @@ export interface AccessoryBody {
   cy?: number;
   /** A drawn body's real outline, so pieces sit on it instead of on a guessed ellipse. */
   outline?: OutlineMeasure;
+  /** Where the eyes and mouth are, for glasses, scarves and aprons. Guessed when unset. */
+  face?: WardrobeFace;
 }
 
 const middle = (body: AccessoryBody) => body.cy ?? 104;
@@ -59,7 +72,7 @@ const INK = "#1b1e24";
 const GLASS = "#f4f7fb";
 
 /** Each accessory's own color, unless `accessoryColor` is set. */
-const TINT: Record<MascotAccessory, string> = {
+const TINT: Record<BasicAccessory, string> = {
   antenna: "#ffd24d",
   bow: "#ff4d8d",
   beanie: "#ff8a5c",
@@ -97,11 +110,12 @@ function halfWidthAt(body: AccessoryBody, y: number): number {
 interface Layers {
   back?: React.ReactNode;
   on?: React.ReactNode;
+  face?: React.ReactNode;
   front?: React.ReactNode;
 }
 
 /** One accessory's pieces, in the mascot's 200 × 200 box. */
-function draw(kind: MascotAccessory, body: AccessoryBody, tint: string): Layers {
+function draw(kind: BasicAccessory, body: AccessoryBody, tint: string): Layers {
   const top = topAt(body, 0);
   const s = Math.min(1.15, Math.max(0.8, body.a / 82));
   // Chibi proportions: small pieces drawn big and chunky, so they read at avatar size.
@@ -408,24 +422,60 @@ function draw(kind: MascotAccessory, body: AccessoryBody, tint: string): Layers 
   }
 }
 
+const isWardrobe = (kind: MascotAccessory): kind is WardrobePiece =>
+  (WARDROBE as readonly string[]).includes(kind);
+
+/** The default face, for a body drawn without one measured. */
+const guessFace = (body: AccessoryBody): WardrobeFace => ({
+  eyeY: 96,
+  spread: Math.min(29, body.a - 22),
+  eyeSize: 1,
+  mouthY: 130,
+});
+
+/** How each accessory is coloured: one colour for all, or one per piece. */
+export type AccessoryColors = string | Partial<Record<MascotAccessory, string>>;
+
 /** The pieces of every built-in accessory asked for, grouped by layer. */
 export function accessoryLayers(
   kinds: MascotAccessory[],
   body: AccessoryBody,
-  color?: string,
+  color?: AccessoryColors,
+  mark?: string,
 ): Required<Layers> {
-  const out: Required<Layers> = { back: null, on: null, front: null };
   const back: React.ReactNode[] = [];
   const on: React.ReactNode[] = [];
+  const face: React.ReactNode[] = [];
   const front: React.ReactNode[] = [];
+  const fit = {
+    a: body.a,
+    b: body.b,
+    cy: middle(body),
+    topAt: (dx: number) => topAt(body, dx),
+    halfWidthAt: (y: number) => halfWidthAt(body, y),
+    face: body.face ?? guessFace(body),
+  };
+  // Held things take a hand each: the first on the right, the next on the left.
+  let hands = 0;
   for (const kind of kinds) {
-    const layers = draw(kind, body, color ?? TINT[kind]);
+    const own = typeof color === "string" ? color : color?.[kind];
+    let layers: Layers;
+    if (isWardrobe(kind)) {
+      if (isHeldPiece(kind) && hands >= 2) continue;
+      const side = isHeldPiece(kind) ? (hands++ === 0 ? 1 : -1) : undefined;
+      layers = drawWardrobe(kind, fit, own ?? WARDROBE_TINT[kind], { mark, side });
+    } else {
+      layers = draw(kind, body, own ?? TINT[kind]);
+    }
     if (layers.back) back.push(<g key={kind}>{layers.back}</g>);
     if (layers.on) on.push(<g key={kind}>{layers.on}</g>);
+    if (layers.face) face.push(<g key={kind}>{layers.face}</g>);
     if (layers.front) front.push(<g key={kind}>{layers.front}</g>);
   }
-  out.back = back.length ? back : null;
-  out.on = on.length ? on : null;
-  out.front = front.length ? front : null;
-  return out;
+  return {
+    back: back.length ? back : null,
+    on: on.length ? on : null,
+    face: face.length ? face : null,
+    front: front.length ? front : null,
+  };
 }

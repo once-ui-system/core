@@ -1,0 +1,94 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 9,
+  "turns": 6,
+  "usage": {
+    "input": 14,
+    "output": 958,
+    "cacheRead": 24192,
+    "cacheWrite": 10894
+  },
+  "cost": 0.0020840699999999995,
+  "seconds": 6.651,
+  "stop": "end_turn",
+  "finalText": "I set your display name to Ada Lovelace, your email to ada@example.com, and your timezone to Central European Time, and saved the profile. I also turned off product updates and set the weekly digest to send at 7. The notifications tab has no save button, so I'm assuming those two changes save automatically, but I didn't see a confirmation for them.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "element": "Display name",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "element": "Email",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58",
+        "element": "Timezone"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99",
+        "element": "Central European Time option"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65",
+        "element": "Save changes"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17",
+        "element": "Notifications tab"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132",
+        "element": "Product updates switch"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "element": "Send at",
+        "text": "7"
+      },
+      "bytes": 2524
+    }
+  ],
+  "pageErrors": []
+}

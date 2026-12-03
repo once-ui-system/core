@@ -4,17 +4,82 @@
   min-height: 0;
 }
 
-.resizeHandle {
+// The divider, drawn as the Sidebar's resize edge: a hairline between the
+// panes, a 9px grab area over it, and a 2px line that shows on hover, on focus
+// and while dragging. It takes one pixel of the panes' room, not a gutter.
+.handle {
   position: relative;
+  flex: none;
   z-index: 1;
-  
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  background: var(--neutral-alpha-medium);
+
+  // The grab area, wider than the hairline it sits on.
+  &::before {
+    content: "";
+    position: absolute;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 2px;
+    background: transparent;
+    transition: background-color var(--transition-duration-micro-medium) var(--transition-eased);
+  }
+
+  &:focus-visible::after,
+  &[data-dragging]::after {
+    background: var(--brand-solid-medium);
+  }
+
   @media (hover: hover) {
     &:hover {
       z-index: 2;
     }
+
+    &:hover::after {
+      background: var(--brand-solid-medium);
+    }
   }
-  
-  &.dragging {
+
+  &[data-dragging] {
     z-index: 3;
+  }
+}
+
+.vertical {
+  width: 1px;
+  cursor: col-resize;
+
+  &::before {
+    inset-block: 0;
+    left: -4px;
+    width: 9px;
+  }
+
+  &::after {
+    inset-block: 0;
+    left: -0.5px;
+    width: 2px;
+  }
+}
+
+.horizontal {
+  height: 1px;
+  cursor: row-resize;
+
+  &::before {
+    inset-inline: 0;
+    top: -4px;
+    height: 9px;
+  }
+
+  &::after {
+    inset-inline: 0;
+    top: -0.5px;
+    height: 2px;
   }
 }

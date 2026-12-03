@@ -1,0 +1,48 @@
+{
+  "task": "longlist",
+  "arm": "browser",
+  "model": "claude-haiku-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 4,
+  "turns": 4,
+  "usage": {
+    "input": 10,
+    "output": 312,
+    "cacheRead": 10987,
+    "cacheWrite": 10256
+  },
+  "cost": 0.00154887,
+  "seconds": 3.084,
+  "stop": "end_turn",
+  "finalText": "I changed the billing country from Germany to Uruguay, and the field now shows Uruguay. I didn't touch anything else on the page.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e76",
+        "element": "Billing country combobox"
+      },
+      "bytes": 13263
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e1164",
+        "element": "Uruguay option"
+      },
+      "bytes": 2225
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    }
+  ],
+  "pageErrors": []
+}

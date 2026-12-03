@@ -1,0 +1,82 @@
+{
+ "name": "LandingPage",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "plan": "!LandingPlan",
+  "renderArtwork": "(name: string, section: LandingSectionPlan) => ReactNode",
+  "renderCustom": "(section: LandingSectionPlan, index: number) => ReactNode",
+  "resolveHref": "SectionBaseProps[\"resolveHref\"]"
+ },
+ "tags": [
+  "marketing"
+ ],
+ "pairsWith": [
+  "Sections"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "LandingPlan": {
+   "$schema": "string",
+   "version": "!number",
+   "product": "!string",
+   "starter": "boolean",
+   "world": "!LandingWorld",
+   "structure": "!LandingStructureId",
+   "style": "LandingStyle",
+   "masthead": "string[]",
+   "sections": "!LandingSectionPlan[]"
+  },
+  "LandingSectionPlan": {
+   "id": "string",
+   "type": "!LandingSectionType",
+   "name": "string",
+   "layout": "string",
+   "label": "string",
+   "note": "string",
+   "artwork": "string",
+   "props": "Record<string, unknown>"
+  },
+  "LandingSectionType": [
+   "about",
+   "hero",
+   "custom",
+   "features",
+   "stats",
+   "gallery",
+   "testimonials",
+   "team",
+   "pricing",
+   "faq",
+   "logos",
+   "cta",
+   "contact"
+  ],
+  "LandingStructureId": [
+   "document",
+   "scene",
+   "editorial"
+  ],
+  "LandingStyle": {
+   "theme": "\"light\" | \"dark\"",
+   "brandSeed": "string",
+   "accentSeed": "string",
+   "neutralSeed": "string",
+   "border": "\"rounded\" | \"playful\" | \"conservative\"",
+   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
+  },
+  "LandingWorld": {
+   "place": "!string",
+   "vibe": "string",
+   "vocabulary": "string[]"
+  },
+  "SectionBaseProps": {
+   "layout": "string",
+   "width": "string",
+   "eyebrow": "string",
+   "title": "string",
+   "description": "string",
+   "resolveHref": "(href: string) => string"
+  }
+ }
+}

@@ -1,13 +1,14 @@
 "use client";
 
+import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type BreakpointKey, useLayout } from "../contexts/LayoutProvider.js";
 import { useScrollableTabStop } from "../internal/scrollableTabStop.js";
-import { Card } from "./Card.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
 import { SegmentedControl } from "./SegmentedControl.js";
+import styles from "./SplitView.module.scss";
 
 interface SplitViewProps extends React.ComponentProps<typeof Row> {
   leftPanel: ReactNode;
@@ -188,11 +189,8 @@ function SplitView({
       <Row
         fillHeight={isHorizontal}
         fillWidth={!isHorizontal}
-        minWidth={isHorizontal ? "12" : undefined}
-        minHeight={!isHorizontal ? "12" : undefined}
-        paddingX={isHorizontal ? "8" : undefined}
-        paddingY={!isHorizontal ? "8" : undefined}
-        center
+        className={classNames(styles.handle, isHorizontal ? styles.vertical : styles.horizontal)}
+        data-dragging={isDragging ? "" : undefined}
         // Keyboard-operable: a pointer-only divider is unreachable without one.
         role="separator"
         aria-orientation={isHorizontal ? "vertical" : "horizontal"}
@@ -214,28 +212,7 @@ function SplitView({
           const next = splitRatio + (event.key === forward ? step : -step);
           setSplitRatio(Math.max(minSplit, Math.min(maxSplit, next)));
         }}
-        style={{
-          cursor: isHorizontal ? "col-resize" : "row-resize",
-          userSelect: "none",
-          touchAction: "none",
-        }}
-      >
-        {/* A pill 4px thick. It used to fill the gutter's width, which the
-            gutter's own padding leaves at zero, so only the card's border
-            showed and the fill never did — not even while dragging. */}
-        <Row width={isHorizontal ? "4" : "8rem"} height={isHorizontal ? "8rem" : "4"}>
-          <Card
-            fill
-            background={isDragging ? "neutral-strong" : "neutral-weak"}
-            border
-            radius="full"
-            style={{
-              cursor: isHorizontal ? "col-resize" : "row-resize",
-              transition: "background 0.2s ease",
-            }}
-          />
-        </Row>
-      </Row>
+      />
 
       <Column
         ref={rightScrollRef}

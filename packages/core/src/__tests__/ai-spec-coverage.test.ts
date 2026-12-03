@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import spec from "../../ai/spec.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * Public, documented API the harness used to leave out. `ThemeInit`, `Meta`,
@@ -20,7 +20,7 @@ type Entry = {
 };
 const components = spec.components as unknown as Record<string, Entry>;
 const slice = (name: string) =>
-  path.join(__dirname, "..", "..", "ai", "components", `${name}.json`);
+  path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`);
 
 describe("harness coverage", () => {
   it.each(["ThemeInit", "Meta", "FocusTrap", "ScrollLock", "MediaAudioPlayer", "MediaVideoPlayer"])(

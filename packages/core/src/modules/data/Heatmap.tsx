@@ -31,6 +31,12 @@ export interface HeatmapProps<T extends object = DataPoint> extends MagnitudeCha
   color?: ColorValue;
   /** The scale under the grid. Defaults to shown, from `"Less"` to `"More"`. */
   legend?: { display?: boolean; less?: string; more?: string };
+  /**
+   * More lines for a cell's hover card, after its value: what the row knows
+   * about that column that the colour can't show ("4 invoices", "Paid 2 of 3").
+   * They are read out in the cell's accessible name too.
+   */
+  details?: (row: T, column: SeriesKey<T>) => readonly string[];
 }
 
 /** Five steps of one hue, light to strong. */
@@ -56,6 +62,7 @@ const Heatmap = <T extends object = DataPoint>({
   rowKey = "label" as SeriesKey<T>,
   color,
   legend,
+  details,
   valueFormat,
   locale,
   tooltip = true,
@@ -71,6 +78,7 @@ const Heatmap = <T extends object = DataPoint>({
       : { key: column.key as string, label: column.label ?? (column.key as string) },
   );
   const rows = (data as readonly Record<string, unknown>[]).map((row) => ({
+    row: row as T,
     name: String(row[rowKey] ?? ""),
     cells: columns.map((column) => {
       const value = row[column.key];
@@ -121,7 +129,10 @@ const Heatmap = <T extends object = DataPoint>({
                 const column = columns[c];
                 const card: ChartCardContent = {
                   title: `${row.name} ${column.label}`,
-                  lines: [value === null ? "No data" : format(value)],
+                  lines: [
+                    value === null ? "No data" : format(value),
+                    ...(details?.(row.row, column.key as SeriesKey<T>) ?? []),
+                  ],
                 };
                 return (
                   <button

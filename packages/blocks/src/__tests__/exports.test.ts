@@ -72,6 +72,22 @@ const SETTINGS = [
   "useSettingsLabels",
 ];
 
+/** The landing kit (`landing/`): plan format, structures, check, worked plans and the renderer. */
+const LANDING_KIT = [
+  "customSectionType",
+  "landingPlanVersion",
+  "landingStructureIds",
+  "LandingPage",
+  "checkLandingPlan",
+  "documentExamplePlan",
+  "editorialExamplePlan",
+  "formatLandingCheck",
+  "landingExamplePlans",
+  "landingGuide",
+  "landingStructures",
+  "sceneExamplePlan",
+];
+
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */
 const SECTIONS = [
   "Root",
@@ -96,6 +112,9 @@ const SECTIONS = [
   "SolidStyle",
   "BodyText",
   "Advanced",
+  "Fonts",
+  "Section",
+  "Site",
 ].map((part) => `StylePanel${part}`);
 
 /** MascotPanel (after 3.0): the panel, its parts and hooks, and a random design. */
@@ -119,7 +138,7 @@ const MASCOT_PANEL = [
 ];
 
 describe("@once-ui-system/blocks", () => {
-  it("exports the six blocks, StylePanel's sections, its hook, MascotPanel, the page sections and the settings blocks", () => {
+  it("exports the six blocks, StylePanel's sections, its hook, MascotPanel, the page sections, the settings blocks and the landing kit", () => {
     expect(Object.keys(blocks).sort()).toEqual(
       [
         ...BLOCKS,
@@ -129,6 +148,7 @@ describe("@once-ui-system/blocks", () => {
         ...MASCOT_PANEL,
         ...PAGE_SECTIONS,
         ...SETTINGS,
+        ...LANDING_KIT,
       ].sort(),
     );
   });

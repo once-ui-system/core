@@ -1,0 +1,91 @@
+{
+  "task": "settings",
+  "arm": "browser",
+  "model": "claude-sonnet-5-5",
+  "ok": true,
+  "wrong": [],
+  "toolCalls": 10,
+  "turns": 7,
+  "usage": {
+    "input": 16,
+    "output": 735,
+    "cacheRead": 43800,
+    "cacheWrite": 1113
+  },
+  "cost": 0.0145445,
+  "seconds": 10.139,
+  "stop": "end_turn",
+  "finalText": "I changed the settings and saved the profile ones. I couldn't confirm that the notification changes were saved.\n\n- **Profile (saved):** The display name is now \"Ada Lovelace\", the email is ada@example.com, and the timezone is Central European Time. The app showed \"Profile saved\".\n- **Notifications:** Product updates is off and the weekly digest \"Send at\" hour is 7. This tab has no save button and showed no confirmation, so those two may not have been saved.",
+  "calls": [
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2218
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e46",
+        "text": "Ada Lovelace"
+      },
+      "bytes": 2239
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e51",
+        "text": "ada@example.com"
+      },
+      "bytes": 2256
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e58"
+      },
+      "bytes": 2427
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e99"
+      },
+      "bytes": 2274
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e65"
+      },
+      "bytes": 2393
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e17"
+      },
+      "bytes": 2544
+    },
+    {
+      "name": "browser_click",
+      "input": {
+        "ref": "e132"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_type",
+      "input": {
+        "ref": "e157",
+        "text": "7"
+      },
+      "bytes": 2524
+    },
+    {
+      "name": "browser_snapshot",
+      "input": {},
+      "bytes": 2517
+    }
+  ],
+  "pageErrors": []
+}

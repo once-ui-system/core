@@ -19,6 +19,7 @@
     "linearGauge": 15,
     "treemap": 16,
     "heatmap": 17,
-    "divergingBars": 18
+    "divergingBars": 18,
+    "breakdownList": 19
   }
 }

@@ -7,8 +7,8 @@ import type { IconName } from "../icons.js";
 import { Icon } from "./Icon.js";
 import { useNavStyle } from "./Nav.js";
 import styles from "./Nav.module.scss";
-import { Row } from "./Row.js";
 import { NavTrailing, showsBadge } from "./NavTrailing.js";
+import { Row } from "./Row.js";
 import { ToggleButton } from "./ToggleButton.js";
 
 interface NavItemProps
@@ -80,7 +80,7 @@ const NavItem = ({
       truncate={truncate}
       tone={tone}
       className={classNames(
-        variant === "minimal" && styles.quiet,
+        variant === "minimal" ? styles.quiet : selected ? !toned && styles.current : styles.row,
         !size && density === "spacious" && styles.spacious,
         className,
       )}

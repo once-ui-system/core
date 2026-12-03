@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import spec from "../../ai/spec.json";
+import spec from "../../ai/tooling/spec.json";
 
 /**
  * `ai/components/<Name>.json` is what an agent reads as a component's API.
@@ -32,7 +32,7 @@ const ENTRIES: Record<string, string> = {
 
 type Entry = { importFrom?: string; call?: string };
 const components = spec.components as unknown as Record<string, Entry>;
-const dir = path.join(__dirname, "..", "..", "ai", "components");
+const dir = path.join(__dirname, "..", "..", "ai", "tooling", "components");
 const slices = readdirSync(dir)
   .filter((f) => f.endsWith(".json"))
   .map((f) => f.slice(0, -5));

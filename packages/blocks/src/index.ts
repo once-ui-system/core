@@ -5,6 +5,8 @@ export * from "./Book.js";
 export * from "./FamilyFooter.js";
 export * from "./family.js";
 export * from "./LogoCloud.js";
+export * from "./landing/index.js";
+export * from "./landing/LandingPage.js";
 export * from "./MascotPanel.js";
 export * from "./ScrollToTop.js";
 export * from "./StyleOverlay.js";

@@ -4,9 +4,9 @@ import path from "node:path";
 import { render, screen } from "@testing-library/react";
 import type React from "react";
 import { describe, expect, it } from "vitest";
-import catalog from "../../ai/catalog.json";
-import manifest from "../../ai/manifest.json";
-import spec from "../../ai/spec.json";
+import catalog from "../../ai/tooling/catalog.json";
+import manifest from "../../ai/tooling/manifest.json";
+import spec from "../../ai/tooling/spec.json";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import * as core from "../index";
 import { CodeBlock } from "../modules/code/CodeBlock";
@@ -57,6 +57,7 @@ const PAGE_SECTIONS = [
   "FeaturesSection",
   "GallerySection",
   "HeroSection",
+  "LandingPage",
   "LogosSection",
   "PricingSection",
   "Sections",
@@ -90,6 +91,9 @@ const SECTIONS = [
   "SolidStyle",
   "BodyText",
   "Advanced",
+  "Fonts",
+  "Section",
+  "Site",
 ].map((part) => `StylePanel${part}`);
 
 /** MascotPanel's parts, plain named exports of blocks like StylePanel's. */
@@ -121,7 +125,7 @@ const imports = (manifest as unknown as { imports: Record<string, Row> }).import
 const catalogEntries = (catalog as unknown as { components: Record<string, Entry> }).components;
 const slice = (name: string) =>
   JSON.parse(
-    readFileSync(path.join(__dirname, "..", "..", "ai", "components", `${name}.json`), "utf8"),
+    readFileSync(path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`), "utf8"),
   );
 
 describe("core's root", () => {

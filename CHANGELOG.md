@@ -13,7 +13,178 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-03
+
+Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Apps that
+use the catalog's map call `registerCatalogMap()` from the new
+`@once-ui-system/core/catalog/map` entry (see Fixed). Three UI fixes that were ready ride
+along. Only core is released; foundations, blocks and fx stay where they are.
+
+### Fixed
+
+- Runtime catalog: importing `@once-ui-system/core/catalog/react`, `/json-render` or `/a2ui` made `maplibre-gl` required. The map views were lazy-loaded, but a bundler resolves lazy imports at build time, so `next build` failed with "Can't resolve 'maplibre-gl'" in apps that never place a map. The map views now live in `@once-ui-system/core/catalog/map`: an app that wants maps in agent surfaces installs maplibre-gl and calls `registerCatalogMap()` from it once, on the client. Without it, a `Map` an agent sends shows a notice saying so. A test keeps every other catalog entry from reaching maplibre-gl.
+- **`TabBar` tabs no longer turn brand-coloured.** A tab with an `href` is a link, and the
+  global link colour outranked the bar's own, so every tab but the current one showed in
+  brand ink (brand-strong on hover). Tabs keep the neutral ink, the current one strong.
+- **Drags follow the pointer.** `CompareImage`'s image sides trailed the handle by 0.3 s,
+  because `Media` eased `all` properties, `clip-path` included; Media now eases only
+  `transform` and `border-radius`, so enlarging animates as before. `SplitView`'s divider
+  gets the Sidebar's edge.
+
+## [3.3.0] - 2026-12-03
+
+Minor. Agents write Once UI for less: the harness an agent reads before it codes is about
+a third smaller, and the errors agents made most on a first try are now in the rules
+and the validator. Everything else is additive. `@once-ui-system/foundations` (the flat solid
+scope) and `blocks` (StylePanelSite, the landing kit) are 3.3.0 too, and `blocks` now needs
+core 3.3. `fx` stays at 3.2.0: nothing in it changed.
+
+**For agents and tools that read `ai/` (the AI-consumer rule):** the tool files moved to
+`ai/tooling/` (`spec.json`, `catalog.json`, `manifest.json`, `tokens.json`, `rules*.md`,
+`recipes.md`, `layouts.md`, the JSON slices and bundles). The package's export specifiers
+for them still resolve, but code that opens them by file path must look in `ai/tooling/`.
+Agents read `AGENTS.md`, one `ai/bundles/<task>.md`, `ai/components/<Name>.md` (new
+Markdown slices) and `ai/index.md`. `npx once-ui init-agent` now writes the reading rules
+into the app's CLAUDE.md, AGENTS.md and Cursor rule, where agents follow them.
+
 ### Added
+
+- Runtime catalog: Once UI as a component catalog for interfaces an agent sends at runtime. `@once-ui-system/core/catalog` holds 50 components with a JSON Schema for each one's props (generated from the spec by `scripts/generate-runtime-catalog.cjs`, data props only, enums from the spec), `sanitizeProps` and `catalogPrompt()`, and runs on the server. `./catalog/json-render` is a json-render catalog and registry (`onceCatalog`, `onceRegistry`, `validateOnceSpec`; `press` events are json-render actions, form fields bind with `$bindState`); `./catalog/a2ui` is an A2UI 1.0 catalog for `@a2ui/react` (`onceA2uiCatalog`, `onceA2uiCatalogDocument()`, and `onceBasicCatalog`, A2UI's basic catalog drawn with Once UI); `./catalog/react` renders a plain nested tree. Every prop an agent sends is checked first: no functions, `style`, `className`, unknown props or unsafe URLs reach a component, and unknown components render nothing. The protocols are optional peer dependencies (`@json-render/core`, `@json-render/react`, `zod` 4; `@a2ui/react`, `@a2ui/web_core`); the main entry is unchanged. Charts, the map and the mascot load the first time a surface places one.
+- `MediaLibrary` `openOnClick`: with `selectionMode="multiple"`, a click opens the tile (`onOpen`) and its checkbox selects; once something is selected, a click adds to the selection.
+- **`Slider variant="row"`: the whole row is the track.** Label on the left, value on the
+  right, a thin handle at the fill's edge that thickens on hover and drag; sizes `xs` to `xl`.
+  `formatValue` now words single values too (also as `aria-valuetext`).
+- **`Setting variant="pill"`**: rounded, borderless rows with a strong label, so dropdowns
+  and switches sit in one stack with row sliders.
+- **`Button hover`**: `pixel`, `sweep`, `rise`, `glow`, `shine` and `pulse`, coloured by
+  `hoverTone` (accent for primary, else the button's own tone). Only under
+  `@media (hover: hover)`, the same on `:focus-visible`, and nothing animates under reduced
+  motion.
+- **`Icon replay`** plays the icon's motion once more each time the value changes
+  (`<Icon name="bell" replay={unreadCount} />`), for `bell`, `refresh`, `eye` and `check`.
+  **`Button`/`IconButton` `iconActive`** sets the state their chevron, plus or heart shows,
+  so a button that opens something turns its chevron instead of swapping icons. The rules
+  gain when icon motion fits and when it doesn't.
+- **Mascot trade wardrobe.** 24 new pieces: hats (`cap`, `hardHat`, `chefHat`, `beret`,
+  `topHat`, `gradCap`, `headband`), worn (`glasses`, `scarf`, `bowTie`, `apron`, `badge`)
+  and held, two hands at most (`box`, `wrench`, `cup`, `pottedPlant`, `laptop`,
+  `paintbrush`, `book`, `camera`, `shoppingBag`, `dumbbell`, `scissors`, `key`).
+  `accessoryColor` takes one colour per piece, the new `accessoryMark` sets up to three
+  letters on pieces with room, and both travel in `MascotDesign`. Seed words such as
+  `mover`, `chef` or `barista` dress it. `WARDROBE` and its groups are exported for pickers.
+- **Landing kit for agents (blocks).** An agent writes a `landing.plan.json` (the
+  product's world, one of three structures: Scene, Editorial or Document, each section's
+  layout and label), `checkLandingPlan` refuses plans that make pages alike, and
+  `LandingPage` draws it. `HeroSection` takes a `visual`. The data half, with no React, is
+  `@once-ui-system/blocks/landing`; the CLI's `once-ui landing` commands come with the next
+  CLI release.
+- **`StylePanelSite`: the style panel for a site builder (blocks).** Every option on
+  screen, each drawn as the thing it changes: a Look section for the host's own templates
+  (`look`, `lookAction`), Colour (main colour as swatches that wrap, light or dark), Shape
+  and buttons (corners, finish and fill as tiles of real buttons), Fonts as pairings, and
+  a folded Fine-tune (text size as Small / Normal / Large, surfaces, second colour, greys,
+  `fineTune` rows of the host's own). Ported from Tavilio's design tab. Its parts work on
+  their own: `tiles` on `StylePanelRoot`, `StylePanelShape`, `StylePanelEffect` and
+  `StylePanelSolid`; `swatches="wrap"` on the Root or a colour row; `StylePanelScaling
+  named` (and `steps`); the new `StylePanelFonts` (pairs, value, a "One by one" `more`)
+  and `StylePanelSection`. New labels: `tiles.sample`, `fonts.more`, `fonts.sample`,
+  `options.scalingNames`, `rows.fonts`, `groups.look`, `shape`, `fonts`, `fineTune`.
+
+### Changed
+
+- **The agent harness is about a third smaller.** `AGENTS.md` is 4.3 KB (was 10.8 KB),
+  a component slice is Markdown at about a seventh of its JSON size, and `ai/index.md` (one
+  line per component) replaces the catalog for agents. A typical run's reading drops from
+  about 32k to 21k tokens, and agents that follow the new reading rules re-read far less. A
+  budget test keeps the files from growing back. See the note above for the moved
+  files.
+- `FileTree`: a folder's disclosure chevron sits at the end of its row, so folder and file icons at one depth line up and no row is indented to make room for it.
+- `MediaLibrary`: tiles that show a picture (image, video, poster) no longer print the file name under it; the name stays the tile's accessible name. The search field is as tall as the Upload button (`size="xs"`), and the Folders header shares their centre line.
+- Nav: the open group keeps a faint tint in both themes (neutral at 5%) instead of none in
+  light mode.
+
+### Fixed
+
+- Agent bridge (`@once-ui-system/core/agent`): `query` matched whole words only, so `"Urug"` found nothing in a country list. It now matches part of a word, ignoring case and accents, and lists the best matches first: an exact name (or a choice's whole value), then a name with a word that starts with the text, then a name that holds it anywhere. Paging (50 at a time) and the redaction of `data-agent-secret` lists are unchanged. The `query` tool's description in `agentTools` says so.
+- Agent harness and `once-ui-validate-ai-code`: the type errors agents made most often on a first attempt in the December 2026 benchmark runs. The rules every bundle carries now show the right form for `<Text paddingX>` (a Column around the Text), `<Grid vertical="center">` (Grid has no flex alignment: a `Column vertical="center"` cell) and `<Skeleton height="s">` (`size="s"`; a height is a token or a CSS length), and name `light`, `dark` and `time` for the sun, moon and clock icons. The Grid slice no longer says it takes every Flex prop, and the Text and Heading slices no longer say they take padding. The validator adds `layout.gridAlign`, `layout.gap` (`columnGap`, `rowGap`) and `Skeleton.length`, checks each branch of a conditional icon name and names the built-in icon for common foreign names, says `s={{ hide: true }}` for `<Text hide>`, no longer flags a correct `<Text s={{ hide: true }}>`, no longer offers `center` for a Grid, and accepts `vertical="baseline"`, which FlexProps types (the rules said otherwise).
+- `ColorInput`: the picker dropdown is at least 19.5rem wide, so a narrow field no longer
+  hides the HEX / RGB / OKLCH tabs.
+- `MediaLibrary`: the header wraps on its own width, so in a narrow container the search
+  field drops below the title instead of shrinking to a sliver.
+- **A flat, plastic or glow scope inside another solid style is that style alone.**
+  `data-solid-style="flat"` restates the solid defaults, and plastic and glow reset each
+  other's tokens, so a flat button inside a glowing page no longer glows (StylePanel's
+  tiles rely on it).
+
+## [3.2.0] - 2026-11-30
+
+Minor, released two days early. Everything is additive except the few default looks listed
+under **Changed**: check your screens for buttons with no handler, arrows and animated
+icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility classes),
+`fx` and `blocks` are 3.2.0 too; `blocks` now needs core 3.2 (`ScrollToTop` uses
+`InsideControl`).
+
+### Added
+
+- **`@once-ui-system/core/agent`: an agent can read and operate the page.** `createAgent()`
+  returns `snapshot()` (every mounted control and page section with its name, state and
+  the actions it takes now), `act({ steps })` (several changes in one call, each run
+  through the control's own path, so `onXChange` hears `details.source === "agent"` and can
+  cancel) and `query()` (a list's choices, 50 at a time). Input, Textarea, Select,
+  Checkbox, Switch, RadioGroup, Slider, SegmentedControl, Tabs, Button and the theme
+  register themselves; password values come back redacted. An `allow` callback decides
+  each step. `agentTools` describes the three tools as JSON Schema, and `registerTools()`
+  offers them to the browser's agent over WebMCP where it exists, with a required `allow`.
+
+- **Marks that tell an agent what it may touch.** `data-agent-hidden` keeps a control or a
+  whole region out of `snapshot`, `act` and `query`. `data-agent-secret` lets an agent write a
+  field but never read it: its values, choices and changes come back as `[redacted]`.
+  `data-agent-confirm="Deletes the project"` puts `confirm` on the entry and on the step
+  `allow` is asked about, so the app can ask a person first; without `allow` the step is
+  refused. Each mark also applies to everything inside the element that carries it.
+
+- **`once-ui-validate-ai-code` reports controls with no name (`a11y.name`).** An Input,
+  Textarea, NumberInput, Switch, Checkbox, RadioButton, Slider, SegmentedControl, TabList or
+  self-closing IconButton without `label`, `aria-label`, `aria-labelledby` (or `tooltip`,
+  `placeholder` where they name it) or a `<label htmlFor>` is one a screen reader announces
+  only by its role and an agent cannot find. The gold examples and blocks now name every
+  control. The settings bundle asks for agent-operable settings, and a test renders its
+  example and changes all six settings through `@once-ui-system/core/agent`.
+
+- **Every value change says who made it, and can be refused.** `onValueChange`,
+  `onCheckedChange`, `onOpenChange` and the other `onXChange` callbacks of Input, Textarea,
+  NumberInput, OTPInput, ColorInput, Select, Combobox, TagInput, Checkbox, Switch,
+  RadioButton, RadioGroup, Slider (both thumbs), Tabs, DateInput, DatePicker and every
+  component on the shared value contract now pass a second argument,
+  `details: ChangeDetails`: `source` (`"pointer"`, `"keyboard"`, `"agent"` or
+  `"programmatic"`), the DOM `event` when there is one, and `cancel()`, which keeps an
+  uncontrolled component as it was. `withChangeSource("agent", fn)` marks the changes `fn`
+  makes, so an assistant's edits can be told apart from a person's. SegmentedControl keeps
+  its event second and passes `details` third. The argument is optional in the types, so a
+  wrapper that calls the callback with the value alone still compiles. A test that asserts
+  `toHaveBeenCalledWith(value)` on one of these callbacks now sees the extra argument.
+
+- **`ColorPicker`, and `ColorInput` opens it.** A colour picker drawn by Once UI, the same in
+  every browser: a saturation and brightness area, hue and opacity tracks (keyboard sliders),
+  a HEX / RGB / OKLCH switch with a field that takes any of them, an eyedropper where the
+  browser has one, and swatches (the theme's brand, accent and neutral, then your own).
+  `onValueChange` while dragging, `onValueCommit` once a pick is done. `ColorInput` now opens it
+  in a dropdown, with `swatches` and `pickerLabels` passed through; `picker="native"` keeps the
+  browser's picker and the old opacity button.
+
+- **Solid icons: `<Icon variant="solid">`.** Every built-in icon now has a filled version, in
+  its own entry so only apps that use it ship it (about 14 KB gzipped): import
+  `solidIconLibrary` from `@once-ui-system/core/icons/solid` and pass it to
+  `IconProvider` as `solidIcons`. Cut-outs (a door in a house, the splits in a brush) are SVG
+  masks, so they show whatever is behind the icon. Without the set registered, `variant="solid"`
+  draws the line icon.
+
+- **Claude on `Mascot`: `<Mascot seed="claude" />`.** A canonical mascot for Claude, the
+  assistant the apps work with: a flat terracotta block with tall square eyes, little arms
+  and four short legs, after the critter in Claude Code. Use it wherever an app marks what
+  Claude wrote or did (a reply "via Claude", an assistant card). It idles, listens, thinks
+  and speaks like every mascot, draws as a still with `mascotSvg({ seed: "claude" })`, and
+  its owner is `anthropic`, so apps that guard typed names keep "claude" reserved.
 
 - **`MediaLibrary` and `MediaPicker` on `@once-ui-system/core/media`.** A media library
   that works on any storage: a folder tree (`FileTree`), a searchable tile grid with paging,
@@ -25,16 +196,62 @@ item (see `ROADMAP.md`, Week 4).
   with a danger toast. `MediaPicker` is the "choose an image" dialog over it.
   `createMemoryMediaAdapter()` backs prototypes and tests. Ported from Aveiro's media
   library.
+
 - **`Textarea` grows from a minimum: `lines={{ min: 3 }}`.** An empty growing textarea
   starts at one row and reads as an input, so apps (and agents) set a fixed `lines` to make
   it taller, which also turned growing off and added a drag handle. `{ min }` starts it
   taller and keeps it growing; `{ min, max }` stops at `max` rows and scrolls. A number
   still fixes the height. The validator now flags a fixed `lines={n}` without `resize`.
+
 - **`NavGroup` takes `badge` and `indicator`, like `NavItem`.** A "New" on a group used to
   go inside its `label`, so it trailed the text while the items' badges sat at the row's
   right edge. The group's badge now sits at the end of its header, before the chevron, in
   the same pill as an item's (a number is a count: 0 hides it, above 9 prints 9+). In an
   icon rail it rides the menu's trigger row.
+
+- **Icons that move.** `Icon` takes `animate` and `active`: seventeen built-ins move with
+  CSS alone (check draws in, checkbox fills and ticks, bell swings, plus turns into a
+  cross, chevrons flip, arrows lean, refresh turns, eye blinks, heart fills with a beat,
+  trash lifts its lid, menu folds into a cross). Timing follows the theme's border shape
+  (new foundations tokens `--icon-motion-*`); nothing moves under reduced motion. The
+  motion comes from `once-ui-system/icons`, whose drawings now mark their moving parts.
+
+- **`InsideControl`** marks its content as part of a control you drew yourself (a
+  `role="button"` element with its own onClick): an unwired Button inside it stays a plain
+  div that decorates your control. A Button with `aria-hidden` stays decoration too.
+  `ScrollToTop` uses it for the Button it wraps.
+
+- **`PageTabs`: tabs that are links, one URL per tab.** The clicked tab is selected at once
+  and the row is `aria-busy` until `value` (read from the URL) moves to it; a navigation that
+  ends without moving gives the selection back. `onSelect` lets an app call `router.push` in a
+  transition and pass `pending`. `look="tabs" | "segmented"`, badges, and it scrolls sideways
+  on a phone.
+
+- **`TabBarMore`**, the last `TabBar` item for apps without a Sidebar drawer: a bottom sheet
+  with a tile for each remaining place (badges, the current page) and a foot slot for the
+  workspace and account. Tapping a tile closes the sheet; the item is selected when the current
+  page is on the sheet.
+
+- **`StatTile size="s"` and `StatTiles`.** A dense tile, and a strip that shows `columns`
+  across, at most 3 on a tablet and 2 on a phone.
+
+- **`BreakdownList` on `@once-ui-system/core/data`.** Ranked rows, each with its name, its
+  amount and a share bar behind it, for top pages, referrers or spend by category.
+  `scale="max" | "total"`, `showShare`, `limit` with an Other row, `prefix` and `href`.
+
+- **`details` on `Treemap`, `DivergingBars` and `Heatmap`.** `details(row)` (`details(row,
+  column)` on Heatmap) adds lines to the hover card, and they are read out in each mark's
+  accessible name too.
+
+- **`Meta.layout` / `createLayoutMetadata`**: metadata for a layout, with no canonical, no
+  `og:url` and no language alternates, so a layout never stamps one page's URL on every page
+  under it. The validator's layout rule points to it.
+
+- **26 new icons.** `undo`, `redo`, `archive`, `at`, `zoomIn`, `zoomOut`, and for venues and
+  product features `candle`, `scent`, `leaf`, `hourglass`, `weight`, `door`, `stairs`,
+  `elevator`, `sofa`, `washer`, `coffee`, `car`, `tree`, `hold`, `carabiner`, `shoe`,
+  `mountains`, `dumbbell`, `lockers` and `thermometer`, each with its solid version.
+  `RichTextEditor` now uses the built-in `undo` and `redo`.
 
 ### Changed
 
@@ -53,6 +270,26 @@ item (see `ROADMAP.md`, Week 4).
     `var(--icon-linecap)` / `var(--icon-linejoin)` style on every icon; the icon's own round
     caps stay as the fallback where foundations' CSS isn't loaded.
 
+- **Components use the icon motion.** `Accordion` flips its chevron (and turns a `plus`
+  into a cross) unless `iconRotation` is set; `Select` flips its chevron; `Checkbox` draws
+  its tick in when checked; `NavIcon` is `<Icon name="menu" active>`; `Button`,
+  `IconButton` and `ToggleButton` move a bell, trash, refresh, eye or arrow icon on hover,
+  and `ToggleButton` passes `selected` to a heart or plus.
+
+- **`Arrow` (Button `arrowIcon`, Tag `arrow`) is the `arrowRight` icon, CSS only.** A
+  chevron at rest; on hover or keyboard focus of the link or button around it the shaft
+  grows in. It no longer needs an `id` or `trigger` (a Button without an `id` never drew
+  its arrow before), and it takes the same width at rest, so the button no longer widens on
+  hover. `trigger` is optional and still works for an element that is not an ancestor.
+
+- **A `Button` or `IconButton` with no `onClick`, `href` or `type` is a real
+  `<button type="button">`.** It used to render a plain div, so screen readers and agents
+  operating the page read an unwired "Delete workspace" as text. It still renders a plain
+  div inside a clickable `Card` and inside core controls that draw their own (Kbar's
+  trigger, `CompareImage`'s handle, an `Accordion` header), so no button nests in another.
+  It never submits a form: pass `type="submit"` for that, as before. In development a
+  Button that lands inside some other clickable element warns.
+
 ### Fixed
 
 - **A `Map` inside a `StyleScope` paints in that scope's colours.** Routes, areas,
@@ -66,30 +303,14 @@ item (see `ROADMAP.md`, Week 4).
   wanted typing. Every read-only combobox field now hides the caret; focus still shows on
   its border.
 
-### Changed
-
-- **A `Button` or `IconButton` with no `onClick`, `href` or `type` is a real
-  `<button type="button">`.** It used to render a plain div, so screen readers and agents
-  operating the page read an unwired "Delete workspace" as text. It still renders a plain
-  div inside a clickable `Card` and inside core controls that draw their own (Kbar's
-  trigger, `CompareImage`'s handle, an `Accordion` header), so no button nests in another.
-  It never submits a form: pass `type="submit"` for that, as before. In development a
-  Button that lands inside some other clickable element warns.
-
-### Added
-
-- **`InsideControl`** marks its content as part of a control you drew yourself (a
-  `role="button"` element with its own onClick): an unwired Button inside it stays a plain
-  div that decorates your control. A Button with `aria-hidden` stays decoration too.
-  `ScrollToTop` uses it for the Button it wraps.
-
-### Fixed
-
 - **`RichTextEditor` fills its parent with `fill` or `fillHeight`.** The writing area takes
   the height the toolbar (and the link row, while it is open) leave, and scrolls, so a
   layout no longer has to measure the room and hand a height back. Doing that grew the
   editor without end once the link row opened. `minHeight` and `maxHeight` still set the
   writing area's height when the editor does not fill.
+
+- **Hover-card lines on charts are keyed by position,** so a chart whose hover card repeats
+  a line no longer warns or drops it.
 
 ## [3.1.1] - 2026-11-24
 

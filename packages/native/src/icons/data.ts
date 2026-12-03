@@ -87,32 +87,65 @@ export const iconData = {
       },
     ],
   },
+  archive: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M4.9 4.25L19.1 4.25A1.65 1.65 0 0 1 20.75 5.9L20.75 7.1A1.65 1.65 0 0 1 19.1 8.75L4.9 8.75A1.65 1.65 0 0 1 3.25 7.1L3.25 5.9A1.65 1.65 0 0 1 4.9 4.25Z",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: {
+          d: "M4.75 8.75L4.75 18.55A1.2 1.2 0 0 0 5.95 19.75L18.05 19.75A1.2 1.2 0 0 0 19.25 18.55L19.25 8.75",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M10 12.75L14 12.75" }, child: [] },
+    ],
+  },
   arrowDown: {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M12 5.25L12 17.75M18.25 12.5L12 18.75L5.75 12.5" }, child: [] },
+      { tag: "path", attr: { d: "M12 5.25L12 17.75", "data-part": "shaft" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M18.25 12.5L12 18.75L5.75 12.5", "data-part": "head" },
+        child: [],
+      },
     ],
   },
   arrowLeft: {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M18.75 12L6.25 12M11.5 18.25L5.25 12L11.5 5.75" }, child: [] },
+      { tag: "path", attr: { d: "M18.75 12L6.25 12", "data-part": "shaft" }, child: [] },
+      { tag: "path", attr: { d: "M11.5 18.25L5.25 12L11.5 5.75", "data-part": "head" }, child: [] },
     ],
   },
   arrowRight: {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M5.25 12L17.75 12M12.5 5.75L18.75 12L12.5 18.25" }, child: [] },
+      { tag: "path", attr: { d: "M5.25 12L17.75 12", "data-part": "shaft" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M12.5 5.75L18.75 12L12.5 18.25", "data-part": "head" },
+        child: [],
+      },
     ],
   },
   arrowUp: {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M12 18.75L12 6.25M5.75 11.5L12 5.25L18.25 11.5" }, child: [] },
+      { tag: "path", attr: { d: "M12 18.75L12 6.25", "data-part": "shaft" }, child: [] },
+      { tag: "path", attr: { d: "M5.75 11.5L12 5.25L18.25 11.5", "data-part": "head" }, child: [] },
     ],
   },
   arrowUpRight: {
@@ -151,6 +184,18 @@ export const iconData = {
         attr: {
           d: "M6.25 11.25L6.25 9.1A0.6 0.6 0 0 1 6.85 8.5L9.5 8.5M17.75 12.75L17.75 14.9A0.6 0.6 0 0 1 17.15 15.5L14.5 15.5",
         },
+        child: [],
+      },
+    ],
+  },
+  at: {
+    tag: "svg",
+    attr: line,
+    child: [
+      { tag: "path", attr: { d: "M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M15.5 8.5V13.25a2.5 2.5 0 0 0 5 0V12A8.5 8.5 0 1 0 18.51 17.46" },
         child: [],
       },
     ],
@@ -273,9 +318,13 @@ export const iconData = {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M6.25 16.75V11a5.75 5.75 0 0 1 11.5 0v5.75" }, child: [] },
-      { tag: "path", attr: { d: "M4.75 16.75L19.25 16.75" }, child: [] },
-      { tag: "path", attr: { d: "M10 20a2 2 0 0 0 4 0" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M6.25 16.75V11a5.75 5.75 0 0 1 11.5 0v5.75", "data-part": "body" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M4.75 16.75L19.25 16.75", "data-part": "body" }, child: [] },
+      { tag: "path", attr: { d: "M10 20a2 2 0 0 0 4 0", "data-part": "clapper" }, child: [] },
     ],
   },
   bolt: {
@@ -425,6 +474,63 @@ export const iconData = {
       },
     ],
   },
+  candle: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M12 2.75c1.35 1.6 2 2.7 2 3.75a2 2 0 0 1-4 0c0-1.05.65-2.15 2-3.75Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M12 8.5L12 10.5" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M8.63 10.5L15.38 10.5A1.38 1.38 0 0 1 16.75 11.88L16.75 19.38A1.38 1.38 0 0 1 15.38 20.75L8.63 20.75A1.38 1.38 0 0 1 7.25 19.38L7.25 11.88A1.38 1.38 0 0 1 8.63 10.5Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M7.25 14L16.75 14" }, child: [] },
+    ],
+  },
+  car: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M3.75 17.25V12.5l1.85-4.85a2.25 2.25 0 0 1 2.1-1.4h8.6a2.25 2.25 0 0 1 2.1 1.4l1.85 4.85v4.75Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M3.75 12.5L20.25 12.5" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M6.2 14.85a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM15.7 14.85a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z",
+          fill: "currentColor",
+          stroke: "none",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M6.5 17.25L6.5 19.75M17.5 17.25L17.5 19.75" }, child: [] },
+    ],
+  },
+  carabiner: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M6.25 10.25V9a5.75 5.75 0 0 1 11.5 0v6a5.75 5.75 0 0 1-11.5 0M6.25 15L8.75 10.25",
+        },
+        child: [],
+      },
+    ],
+  },
   cart: {
     tag: "svg",
     attr: line,
@@ -457,7 +563,13 @@ export const iconData = {
   check: {
     tag: "svg",
     attr: line,
-    child: [{ tag: "path", attr: { d: "M4.75 12.5L9.5 17.25L19.25 7" }, child: [] }],
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.75 12.5L9.5 17.25L19.25 7", pathLength: "1", "data-part": "tick" },
+        child: [],
+      },
+    ],
   },
   checkBadge: {
     tag: "svg",
@@ -493,10 +605,15 @@ export const iconData = {
         tag: "path",
         attr: {
           d: "M6.5 3.75L17.5 3.75A2.75 2.75 0 0 1 20.25 6.5L20.25 17.5A2.75 2.75 0 0 1 17.5 20.25L6.5 20.25A2.75 2.75 0 0 1 3.75 17.5L3.75 6.5A2.75 2.75 0 0 1 6.5 3.75Z",
+          "data-part": "box",
         },
         child: [],
       },
-      { tag: "path", attr: { d: "M8 12.25L10.75 15L16 9.25" }, child: [] },
+      {
+        tag: "path",
+        attr: { d: "M8 12.25L10.75 15L16 9.25", pathLength: "1", "data-part": "tick" },
+        child: [],
+      },
     ],
   },
   chevronDoubleLeft: {
@@ -598,6 +715,15 @@ export const iconData = {
         attr: { d: "M8.5 7L3.5 12L8.5 17M15.5 7L20.5 12L15.5 17M13.5 5L10.5 19" },
         child: [],
       },
+    ],
+  },
+  coffee: {
+    tag: "svg",
+    attr: line,
+    child: [
+      { tag: "path", attr: { d: "M4.25 9.25h12v5.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5Z" }, child: [] },
+      { tag: "path", attr: { d: "M16.25 10.75h1.25a2.5 2.5 0 0 1 0 5h-1.6" }, child: [] },
+      { tag: "path", attr: { d: "M8.25 3.25L8.25 6M12.25 3.25L12.25 6" }, child: [] },
     ],
   },
   columns: {
@@ -784,6 +910,29 @@ export const iconData = {
       { tag: "path", attr: { d: "M8.75 13L15.25 13M8.75 16.5L13.25 16.5" }, child: [] },
     ],
   },
+  door: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M5.75 20.75L5.75 4.9A1.65 1.65 0 0 1 7.4 3.25L16.6 3.25A1.65 1.65 0 0 1 18.25 4.9L18.25 20.75",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M3.75 20.75L20.25 20.75" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M13.95 12.5a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z",
+          fill: "currentColor",
+          stroke: "none",
+        },
+        child: [],
+      },
+    ],
+  },
   download: {
     tag: "svg",
     attr: line,
@@ -803,6 +952,24 @@ export const iconData = {
     attr: line,
     child: [{ tag: "path", attr: { d: "M4.75 9.5L19.25 9.5M4.75 14.5L19.25 14.5" }, child: [] }],
   },
+  dumbbell: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M6.1 6.75L7.15 6.75A1.1 1.1 0 0 1 8.25 7.85L8.25 16.15A1.1 1.1 0 0 1 7.15 17.25L6.1 17.25A1.1 1.1 0 0 1 5 16.15L5 7.85A1.1 1.1 0 0 1 6.1 6.75ZM16.85 6.75L17.9 6.75A1.1 1.1 0 0 1 19 7.85L19 16.15A1.1 1.1 0 0 1 17.9 17.25L16.85 17.25A1.1 1.1 0 0 1 15.75 16.15L15.75 7.85A1.1 1.1 0 0 1 16.85 6.75Z",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: { d: "M8.25 12L15.75 12M2.75 9.75L2.75 14.25M21.25 9.75L21.25 14.25" },
+        child: [],
+      },
+    ],
+  },
   edit: {
     tag: "svg",
     attr: line,
@@ -815,6 +982,24 @@ export const iconData = {
         child: [],
       },
       { tag: "path", attr: { d: "M13.81 6.19L17.81 10.19" }, child: [] },
+    ],
+  },
+  elevator: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M7.5 2.75L16.5 2.75A2.75 2.75 0 0 1 19.25 5.5L19.25 18.5A2.75 2.75 0 0 1 16.5 21.25L7.5 21.25A2.75 2.75 0 0 1 4.75 18.5L4.75 5.5A2.75 2.75 0 0 1 7.5 2.75Z",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: { d: "M9.25 10L12 7.25L14.75 10M9.25 14L12 16.75L14.75 14" },
+        child: [],
+      },
     ],
   },
   enter: {
@@ -1149,6 +1334,20 @@ export const iconData = {
       },
     ],
   },
+  hold: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M4.5 11.25C4 7.5 7 4.5 10.5 5.25c1.5.3 2.25-.75 4-.75 3.5 0 6 3 5.25 6.5-.35 1.6.75 2.6.4 4.4-.75 3.6-4.65 5.1-7.9 4.1-1.4-.4-2.4.4-4 .1C4.6 18.9 3.6 15.4 5.25 13.4c.5-.6-.6-1.35-.75-2.15Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M10.25 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" }, child: [] },
+    ],
+  },
   home: {
     tag: "svg",
     attr: line,
@@ -1165,6 +1364,20 @@ export const iconData = {
         tag: "path",
         attr: {
           d: "M10 20.25L10 15.72A0.72 0.72 0 0 1 10.72 15L13.28 15A0.72 0.72 0 0 1 14 15.72L14 20.25",
+        },
+        child: [],
+      },
+    ],
+  },
+  hourglass: {
+    tag: "svg",
+    attr: line,
+    child: [
+      { tag: "path", attr: { d: "M5.75 3.25L18.25 3.25M5.75 20.75L18.25 20.75" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M7.5 3.97L7.5 6.48A0.72 0.72 0 0 0 7.67 6.95L11.6 11.53A0.72 0.72 0 0 1 11.6 12.47L7.67 17.05A0.72 0.72 0 0 0 7.5 17.52L7.5 20.03A0.72 0.72 0 0 0 8.22 20.75L15.78 20.75A0.72 0.72 0 0 0 16.5 20.03L16.5 17.52A0.72 0.72 0 0 0 16.33 17.05L12.4 12.47A0.72 0.72 0 0 1 12.4 11.53L16.33 6.95A0.72 0.72 0 0 0 16.5 6.48L16.5 3.97A0.72 0.72 0 0 0 15.78 3.25L8.22 3.25A0.72 0.72 0 0 0 7.5 3.97Z",
         },
         child: [],
       },
@@ -1329,6 +1542,19 @@ export const iconData = {
       { tag: "path", attr: { d: "M9.25 8.75L9.25 20.75" }, child: [] },
     ],
   },
+  leaf: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M5.25 18.75C5.25 9.75 10 4.75 19.25 4.75c0 9.25-5 14-14 14Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M5.25 18.75L3.75 20.25" }, child: [] },
+      { tag: "path", attr: { d: "M5.25 18.75L13.75 10.25" }, child: [] },
+    ],
+  },
   lifebuoy: {
     tag: "svg",
     attr: line,
@@ -1483,6 +1709,27 @@ export const iconData = {
       { tag: "path", attr: { d: "M12 14.25L12 16.5" }, child: [] },
     ],
   },
+  lockers: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M5.17 2.75L18.82 2.75A1.92 1.92 0 0 1 20.75 4.67L20.75 19.32A1.92 1.92 0 0 1 18.82 21.25L5.17 21.25A1.92 1.92 0 0 1 3.25 19.32L3.25 4.67A1.92 1.92 0 0 1 5.17 2.75Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M12 2.75L12 21.25" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M6.25 6.5L9 6.5M6.25 8.75L9 8.75M15 6.5L17.75 6.5M15 8.75L17.75 8.75M9 13L9 15.5M15 13L15 15.5",
+        },
+        child: [],
+      },
+    ],
+  },
   logout: {
     tag: "svg",
     attr: line,
@@ -1591,7 +1838,11 @@ export const iconData = {
   menu: {
     tag: "svg",
     attr: line,
-    child: [{ tag: "path", attr: { d: "M4 6.75L20 6.75M4 12L20 12M4 17.25L20 17.25" }, child: [] }],
+    child: [
+      { tag: "path", attr: { d: "M4 6.75L20 6.75", "data-part": "top" }, child: [] },
+      { tag: "path", attr: { d: "M4 12L20 12", "data-part": "middle" }, child: [] },
+      { tag: "path", attr: { d: "M4 17.25L20 17.25", "data-part": "bottom" }, child: [] },
+    ],
   },
   message: {
     tag: "svg",
@@ -1677,6 +1928,19 @@ export const iconData = {
           d: "M10.95 5.5a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM10.95 12a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM10.95 18.5a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z",
           fill: "currentColor",
           stroke: "none",
+        },
+        child: [],
+      },
+    ],
+  },
+  mountains: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M2.75 18.72L8.37 7.05A0.72 0.72 0 0 1 9.66 7.03L12.44 12.41A0.72 0.72 0 0 0 13.68 12.48L15.33 10A0.72 0.72 0 0 1 16.57 10.06L21.18 18.69A0.72 0.72 0 0 1 20.55 19.75L3.4 19.75A0.72 0.72 0 0 1 2.75 18.72Z",
         },
         child: [],
       },
@@ -2010,6 +2274,17 @@ export const iconData = {
       { tag: "path", attr: { d: "M12 17.25L15.75 11.75" }, child: [] },
     ],
   },
+  redo: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M20.25 8L20.25 13.5L14.75 13.5M3.75 17.5A8.25 8.25 0 0 1 18.76 12.77" },
+        child: [],
+      },
+    ],
+  },
   refresh: {
     tag: "svg",
     attr: line,
@@ -2143,6 +2418,19 @@ export const iconData = {
       },
     ],
   },
+  scent: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M6.5 19.25c-2.2-1.9 2.2-3.1 0-5s2.2-3.1 0-5M17.5 19.25c-2.2-1.9 2.2-3.1 0-5s2.2-3.1 0-5M12 20.75c-2.2-1.9 2.2-3.1 0-5s2.2-3.1 0-5 2.2-3.1 0-5",
+        },
+        child: [],
+      },
+    ],
+  },
   scissors: {
     tag: "svg",
     attr: line,
@@ -2220,6 +2508,21 @@ export const iconData = {
         attr: { d: "M9.25 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z" },
         child: [],
       },
+    ],
+  },
+  shoe: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M4.21 5.75L7.62 5.75A0.96 0.96 0 0 1 8.5 6.33L9.6 8.9A0.96 0.96 0 0 0 10.09 9.4L14.15 11.2A0.96 0.96 0 0 0 14.36 11.27L17.99 11.95A0.96 0.96 0 0 1 18.45 12.18L20.43 13.96A0.96 0.96 0 0 1 20.75 14.68L20.75 16.04A0.96 0.96 0 0 1 19.79 17L4.21 17A0.96 0.96 0 0 1 3.25 16.04L3.25 6.71A0.96 0.96 0 0 1 4.21 5.75Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M3.25 19.75L20.75 19.75" }, child: [] },
+      { tag: "path", attr: { d: "M9.25 12.5L10.75 10.75M12 13.75L13.25 12" }, child: [] },
     ],
   },
   shoppingBag: {
@@ -2308,6 +2611,27 @@ export const iconData = {
       { tag: "path", attr: { d: "M8.5 14.25a4 4 0 0 0 7 0" }, child: [] },
     ],
   },
+  sofa: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M5.75 10.75L5.75 8.4A1.65 1.65 0 0 1 7.4 6.75L16.6 6.75A1.65 1.65 0 0 1 18.25 8.4L18.25 10.75",
+        },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: {
+          d: "M3.97 10.75L6.03 10.75A0.72 0.72 0 0 1 6.75 11.47L6.75 12.78A0.72 0.72 0 0 0 7.47 13.5L16.53 13.5A0.72 0.72 0 0 0 17.25 12.78L17.25 11.47A0.72 0.72 0 0 1 17.97 10.75L20.03 10.75A0.72 0.72 0 0 1 20.75 11.47L20.75 17.28A0.72 0.72 0 0 1 20.03 18L3.97 18A0.72 0.72 0 0 1 3.25 17.28L3.25 11.47A0.72 0.72 0 0 1 3.97 10.75Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M5.5 18L5.5 20.25M18.5 18L18.5 20.25" }, child: [] },
+    ],
+  },
   sparkle: {
     tag: "svg",
     attr: line,
@@ -2333,6 +2657,19 @@ export const iconData = {
         child: [],
       },
       { tag: "path", attr: { d: "M5.25 7.25L18.75 7.25M7.25 4.25L16.75 4.25" }, child: [] },
+    ],
+  },
+  stairs: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M3.85 20.25L20.15 20.25A0.6 0.6 0 0 0 20.75 19.65L20.75 4.35A0.6 0.6 0 0 0 20.15 3.75L16.85 3.75A0.6 0.6 0 0 0 16.25 4.35L16.25 7.4A0.6 0.6 0 0 1 15.65 8L12.6 8A0.6 0.6 0 0 0 12 8.6L12 11.4A0.6 0.6 0 0 1 11.4 12L8.35 12A0.6 0.6 0 0 0 7.75 12.6L7.75 15.65A0.6 0.6 0 0 1 7.15 16.25L3.85 16.25A0.6 0.6 0 0 0 3.25 16.85L3.25 19.65A0.6 0.6 0 0 0 3.85 20.25Z",
+        },
+        child: [],
+      },
     ],
   },
   star: {
@@ -2515,6 +2852,19 @@ export const iconData = {
     attr: line,
     child: [{ tag: "path", attr: { d: "M4 6.75L20 6.75M4 12L20 12M4 17.25L14 17.25" }, child: [] }],
   },
+  thermometer: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M9.75 14.15V5.25a2.25 2.25 0 0 1 4.5 0v8.9a4.25 4.25 0 1 1-4.5 0Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M12 9L12 17.25" }, child: [] },
+      { tag: "path", attr: { d: "M16.75 6.25L18.5 6.25M16.75 9.25L18.5 9.25" }, child: [] },
+    ],
+  },
   ticket: {
     tag: "svg",
     attr: line,
@@ -2567,11 +2917,12 @@ export const iconData = {
     tag: "svg",
     attr: line,
     child: [
-      { tag: "path", attr: { d: "M4 6.5L20 6.5" }, child: [] },
+      { tag: "path", attr: { d: "M4 6.5L20 6.5", "data-part": "lid" }, child: [] },
       {
         tag: "path",
         attr: {
           d: "M9.25 6.5L9.25 4.47A0.72 0.72 0 0 1 9.97 3.75L14.03 3.75A0.72 0.72 0 0 1 14.75 4.47L14.75 6.5",
+          "data-part": "lid",
         },
         child: [],
       },
@@ -2583,6 +2934,15 @@ export const iconData = {
         child: [],
       },
       { tag: "path", attr: { d: "M10 10.5L10 16.25M14 10.5L14 16.25" }, child: [] },
+    ],
+  },
+  tree: {
+    tag: "svg",
+    attr: line,
+    child: [
+      { tag: "path", attr: { d: "M6 9.25a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" }, child: [] },
+      { tag: "path", attr: { d: "M12 15.25L12 20.75M8.25 20.75L15.75 20.75" }, child: [] },
+      { tag: "path", attr: { d: "M12 10.5L12 15.25" }, child: [] },
     ],
   },
   trend: {
@@ -2709,6 +3069,17 @@ export const iconData = {
       },
     ],
   },
+  undo: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M3.75 8L3.75 13.5L9.25 13.5M20.25 17.5A8.25 8.25 0 0 0 5.24 12.77" },
+        child: [],
+      },
+    ],
+  },
   upload: {
     tag: "svg",
     attr: line,
@@ -2789,6 +3160,48 @@ export const iconData = {
           d: "M10.95 16.5a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z",
           fill: "currentColor",
           stroke: "none",
+        },
+        child: [],
+      },
+    ],
+  },
+  washer: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: {
+          d: "M7 2.75L17 2.75A2.75 2.75 0 0 1 19.75 5.5L19.75 18.5A2.75 2.75 0 0 1 17 21.25L7 21.25A2.75 2.75 0 0 1 4.25 18.5L4.25 5.5A2.75 2.75 0 0 1 7 2.75Z",
+        },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M4.25 7L19.75 7" }, child: [] },
+      { tag: "path", attr: { d: "M8 14a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" }, child: [] },
+      {
+        tag: "path",
+        attr: {
+          d: "M6.45 4.9a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z",
+          fill: "currentColor",
+          stroke: "none",
+        },
+        child: [],
+      },
+    ],
+  },
+  weight: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M9.25 6a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0Z" },
+        child: [],
+      },
+      {
+        tag: "path",
+        attr: {
+          d: "M5.49 19.1L7.34 10.02A0.96 0.96 0 0 1 8.28 9.25L15.72 9.25A0.96 0.96 0 0 1 16.66 10.02L18.51 19.1A0.96 0.96 0 0 1 17.57 20.25L6.43 20.25A0.96 0.96 0 0 1 5.49 19.1Z",
         },
         child: [],
       },
@@ -2888,6 +3301,32 @@ export const iconData = {
         },
         child: [],
       },
+    ],
+  },
+  zoomIn: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      { tag: "path", attr: { d: "M10.75 8.25L10.75 13.25M8.25 10.75L13.25 10.75" }, child: [] },
+    ],
+  },
+  zoomOut: {
+    tag: "svg",
+    attr: line,
+    child: [
+      {
+        tag: "path",
+        attr: { d: "M4.25 10.75a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z" },
+        child: [],
+      },
+      { tag: "path", attr: { d: "M15.5 15.5L20 20" }, child: [] },
+      { tag: "path", attr: { d: "M8.25 10.75L13.25 10.75" }, child: [] },
     ],
   },
 } satisfies Record<string, IconNode>;

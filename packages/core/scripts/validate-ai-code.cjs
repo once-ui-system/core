@@ -17,7 +17,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const SPEC_PATH = path.join(ROOT, "ai", "spec.json");
+const SPEC_PATH = path.join(ROOT, "ai", "tooling", "spec.json");
 
 function loadSpec() {
   if (!fs.existsSync(SPEC_PATH)) return { components: {}, tokens: {} };
@@ -811,6 +811,67 @@ function pixelBoxSize(source, tag) {
   return /<(Icon|Avatar|Text|Heading|Tag)\b|\{[^}]*\}/.test(body) ? size : 0;
 }
 
+/**
+ * A layout box sized with a 2.x rem number: `<Column maxWidth={90}>` was
+ * 90rem in 2.x and is 90 px in 3.0, which collapses a page to a sliver (the
+ * 3.2.0 bench's t10 search page). A layout width or height between 10 and
+ * 120 px is almost never meant: a max is flagged on any layout primitive,
+ * and a width, height or min only when the box holds layout (rows, headings,
+ * fields, `{children}`), so an icon or avatar box (`width={32} height={32}`
+ * around a letter) and a bar with one thin side (`width={96} height={8}`)
+ * stay alone. Returns `[[prop, n]…]`.
+ */
+const REM_LAYOUT = new Set(["Flex", "Row", "Column", "Grid", "Card"]);
+const REM_LAYOUT_SIZE =
+  /(?:^|\s)(maxWidth|maxHeight|minWidth|minHeight|width|height)=\{\s*(\d*\.?\d+)\s*\}/g;
+const REM_LAYOUT_BELOW = 120;
+const HOLDS_LAYOUT =
+  /<(Row|Column|Flex|Grid|Card|Heading|Table|Input|Textarea|Select|Form|Button|Media|Feedback|Accordion|Tabs)\b|\{\s*(?:props\.)?children\s*\}/;
+
+function elementBody(source, tag) {
+  if (tag.attrs.trimEnd().endsWith("/")) return "";
+  const name = tag.name.replace(/\./g, "\\.");
+  const re = new RegExp(`<${name}\\b|</${name}\\s*>`, "g");
+  re.lastIndex = tag.end + 1;
+  let depth = 1;
+  for (let m = re.exec(source); m; m = re.exec(source)) {
+    if (m[0].startsWith("</")) {
+      depth -= 1;
+      if (depth === 0) return source.slice(tag.end + 1, m.index);
+    } else if (
+      !source
+        .slice(m.index, tagEnd(source, m.index + m[0].length))
+        .trimEnd()
+        .endsWith("/")
+    ) {
+      depth += 1;
+    }
+  }
+  return source.slice(tag.end + 1);
+}
+
+function remLayoutSizes(source, tag) {
+  if (!REM_LAYOUT.has(tag.name)) return [];
+  const found = [...ownProps(tag.attrs).matchAll(REM_LAYOUT_SIZE)]
+    .map((m) => [m[1], Number(m[2])])
+    .filter(([, n]) => n >= REM_HABIT_BELOW && n < REM_LAYOUT_BELOW);
+  if (!found.length) return [];
+  // A bar or a rule: one side a few px (`width={96} height={8}`) is drawn in px.
+  const thin = [...ownProps(tag.attrs).matchAll(REM_LAYOUT_SIZE)].some(
+    ([, prop, n]) => !prop.startsWith("max") && Number(n) > 0 && Number(n) < REM_HABIT_BELOW,
+  );
+  let holds;
+  return found.filter(([prop]) => {
+    if (prop.startsWith("max")) return true;
+    if (thin) return false;
+    if (holds === undefined) {
+      const body = elementBody(source, tag);
+      holds = body.length > 400 || HOLDS_LAYOUT.test(body);
+    }
+    return holds;
+  });
+}
+
 const POSITIONED = /(?:^|\s)position=\{?\s*["'](?:absolute|fixed|sticky)["']\s*\}?/;
 
 /**
@@ -1078,6 +1139,12 @@ function droppedLeafProps(spec, tag) {
     const name = m[1];
     if (LEAF_PROPS.has(name) || !layout.has(name)) continue;
     if (name in accepted && !BREAKPOINTS.includes(name)) continue;
+    // Text and Heading take a breakpoint object that holds only `hide`.
+    if (name in accepted && BREAKPOINTS.includes(name)) {
+      const value = propValue(tag.attrs, name) ?? "";
+      const keys = objectLiteralKeys(`const x = ${value.slice(1, -1)}`, "x");
+      if (keys?.length && keys.every((key) => key === "hide")) continue;
+    }
     if (!found.includes(name)) found.push(name);
   }
   return found;
@@ -1110,8 +1177,8 @@ const CSS_ALIGN_VALUE = new RegExp(
   `((?:^|[\\s{,])(?:horizontal|vertical)\\s*(?:=\\s*\\{?\\s*|:\\s*)(["'\`]))(${Object.keys(CSS_ALIGN).join("|")})(\\2)`,
   "g",
 );
-const BASELINE_VALUE =
-  /(?:^|[\s{,])(?:horizontal|vertical)\s*(?:=\s*\{?\s*|:\s*)["'`]baseline["'`]/;
+// `vertical="baseline"` is a value (`align-items: baseline`); `horizontal` has none.
+const BASELINE_VALUE = /(?:^|[\s{,])horizontal\s*(?:=\s*\{?\s*|:\s*)["'`]baseline["'`]/;
 
 /**
  * `between`, `around` and `even` written bare, the way `center` is. They are
@@ -1135,6 +1202,61 @@ const NAMED_BREAKPOINT_PROPS = {
   tabletDirection: ["m", "direction"],
   mobileColumns: ["s", "columns"],
   tabletColumns: ["m", "columns"],
+};
+
+/**
+ * Flex's alignment props, which Grid does not take: a grid lays out cells,
+ * and each cell stretches to its row. `<Grid columns="2" vertical="center">`
+ * was the commonest first-attempt type error of the December 2026 benchmark
+ * runs (8 of 59 runs); tsc reports it inside an overload error, beside the
+ * breakpoint object it prints, so agents fixed `s={{ columns: 1 }}` first.
+ */
+const GRID_FLEX_PROPS = ["vertical", "horizontal", "center", "direction", "wrap"];
+
+/**
+ * The lengths a Skeleton's `width` and `height` take: a static spacing token,
+ * a number on the token scale or a CSS length. Not the t-shirt steps (a
+ * line's height is `size`) and not a bare rem count from 2.x (`"3"`).
+ */
+const SKELETON_LENGTH_PROPS = ["width", "height", "minHeight", "maxHeight"];
+const T_SHIRT = new Set(["xs", "s", "m", "l", "xl"]);
+
+/**
+ * Icon names written from other icon sets, with the built-in name for the
+ * same picture. tsc's own suggestion for `"clock"` is `"lock"`.
+ */
+const ICON_ALIASES = {
+  sun: "light",
+  moon: "dark",
+  clock: "time",
+  gear: "settings",
+  cog: "settings",
+  user: "person",
+  users: "people",
+  x: "close",
+  pencil: "edit",
+};
+
+/**
+ * The props that name each control, the visible one first. A control with
+ * none of them (and no <label htmlFor>) has no accessible name.
+ */
+const CONTROL_NAME_PROPS = {
+  Input: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  Textarea: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  NumberInput: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  PasswordInput: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  ColorInput: ["label", "aria-label", "aria-labelledby"],
+  DateInput: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  TagInput: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  Combobox: ["label", "aria-label", "aria-labelledby", "placeholder"],
+  Switch: ["label", "aria-label", "aria-labelledby"],
+  Checkbox: ["label", "aria-label", "aria-labelledby"],
+  RadioButton: ["label", "aria-label", "aria-labelledby"],
+  Slider: ["label", "aria-label", "aria-labelledby"],
+  SegmentedControl: ["aria-label", "aria-labelledby"],
+  TabList: ["aria-label", "aria-labelledby"],
+  IconButton: ["aria-label", "tooltip", "aria-labelledby"],
 };
 
 function validate(source, spec, iconNames, options = {}) {
@@ -1202,12 +1324,81 @@ function validate(source, spec, iconNames, options = {}) {
     if (!dropped.length) continue;
     for (const p of dropped) leafSeen.add(`${t.name}.${p}`);
     const text = t.name === "Text" || t.name === "Heading";
+    // Text and Heading do hide at a breakpoint, in the breakpoint object.
+    const hide = text && dropped.includes("hide");
+    const rest = dropped.filter((p) => !hide || p !== "hide");
+    if (hide) {
+      add(
+        "layout.leafProps",
+        `${t.name} takes no hide prop: hide it below a breakpoint with s={{ hide: true }} (or m, l), and leave out what is never shown`,
+      );
+    }
+    if (!rest.length) continue;
     const wrapper = text ? "Column" : t.name === "Icon" ? "Row fit" : "Row";
-    const list = dropped.join(", ");
+    const list = rest.join(", ");
+    const example =
+      text && rest.some((p) => p.startsWith("padding"))
+        ? ` (<${wrapper} paddingX="8"><${t.name}>…</${t.name}></${wrapper}>)`
+        : "";
     add(
       "layout.leafProps",
-      `${t.name} is a leaf in 3.0 and does not take ${list}: put ${dropped.length > 1 ? "them" : "it"} on a <${wrapper}> around it (a leaf keeps margins, flex, fillWidth, position and the offsets, className and style)`,
+      `${t.name} is a leaf in 3.0 and does not take ${list}: put ${rest.length > 1 ? "them" : "it"} on a <${wrapper}> around it${example} (a leaf keeps margins, flex, fillWidth, position and the offsets, className and style)`,
     );
+  }
+
+  // Grid takes no flex alignment, on the element or at a breakpoint.
+  for (const t of tags) {
+    if (t.name !== "Grid") continue;
+    const own = ownProps(t.attrs);
+    const found = GRID_FLEX_PROPS.filter(
+      (p) =>
+        hasProp(t.attrs, p) ||
+        BREAKPOINTS.some((bp) =>
+          new RegExp(`(?:^|[\\s{,])${p}\\s*:`).test(propValue(t.attrs, bp) ?? ""),
+        ),
+    );
+    if (/(?:^|\s)(?:columnGap|rowGap)=/.test(own)) found.push("columnGap/rowGap");
+    if (!found.length) continue;
+    add(
+      "layout.gridAlign",
+      `Grid takes no ${found.join(", ")}: its cells stretch to the row's height, so centre a cell's content with <Column vertical="center"> as the cell (gap sets both gaps; for a single line of items use a Row)`,
+    );
+  }
+  for (const t of tags) {
+    if (t.name === "Grid" || !LAYOUT.has(t.name)) continue;
+    const gaps = ["columnGap", "rowGap"].filter((p) => hasProp(t.attrs, p));
+    if (gaps.length) {
+      add(
+        "layout.gap",
+        `${t.name} takes no ${gaps.join(" or ")}: gap sets the space between children in both directions`,
+      );
+    }
+  }
+
+  // A Skeleton's width and height are lengths: tokens, numbers or CSS lengths.
+  const staticTokens = spec.types?.StaticSpacingToken;
+  const SPACING_TOKENS = new Set(Array.isArray(staticTokens) ? staticTokens : []);
+  for (const t of tags) {
+    if (t.name !== "Skeleton") continue;
+    for (const prop of SKELETON_LENGTH_PROPS) {
+      const value = stringValue(propValue(t.attrs, prop));
+      if (!value) continue;
+      if (T_SHIRT.has(value)) {
+        add(
+          "Skeleton.length",
+          prop === "height" || prop === "minHeight" || prop === "maxHeight"
+            ? `Skeleton ${prop}="${value}" is not a length: a line's height is size="${value}" (xs to xl); ${prop} takes a spacing token ("16", "24") or a CSS length`
+            : `Skeleton ${prop}="${value}" is not a length: write a CSS length (${prop}="12rem", "60%") or a spacing token ("160")`,
+        );
+      } else if (SPACING_TOKENS.size && /^\d+$/.test(value) && !SPACING_TOKENS.has(value)) {
+        const n = Number(value);
+        const token = SPACING_TOKENS.has(String(n * 16)) ? `"${n * 16}" or ` : "";
+        add(
+          "Skeleton.length",
+          `Skeleton ${prop}="${value}" is not a spacing token (${[...SPACING_TOKENS].join(", ")}): for ${n}rem write ${prop}=${token}"${n}rem"`,
+        );
+      }
+    }
   }
 
   // Each of these is a strict-tsc error an agent made on a first attempt in
@@ -1226,7 +1417,7 @@ function validate(source, spec, iconNames, options = {}) {
   if (tags.some((t) => BASELINE_VALUE.test(ownProps(t.attrs)))) {
     add(
       "layout.alignValues",
-      'horizontal and vertical have no "baseline" — for baseline-aligned text write style={{ alignItems: "baseline" }}',
+      'horizontal has no "baseline" — text lined up on its baseline is vertical="baseline" (on a Row)',
     );
   }
 
@@ -1352,7 +1543,8 @@ function validate(source, spec, iconNames, options = {}) {
       "typed-theme-props",
     );
   }
-  if (tags.some((t) => isCentered(t.attrs))) {
+  // Not on a Grid, which has no `center` either (layout.gridAlign says what it takes).
+  if (tags.some((t) => t.name !== "Grid" && isCentered(t.attrs))) {
     add(
       "layout.shorthands",
       'Use center instead of horizontal="center" vertical="center"',
@@ -1520,8 +1712,18 @@ function validate(source, spec, iconNames, options = {}) {
     const iconProps = iconPropsByComponent(spec);
     for (const tag of tags) {
       for (const prop of iconProps.get(tag.name) || []) {
-        const name = stringValue(propValue(tag.attrs, prop));
+        const value = propValue(tag.attrs, prop);
+        const name = stringValue(value);
         if (name && !known.has(name)) unknown.add(`${tag.name} ${prop}="${name}"`);
+        // Each branch of a condition, `icon={dark ? "sun" : "moon"}` or
+        // `{done && "check"}`; not what the condition compares, and not a
+        // call's arguments, which may be anything.
+        if (!name && value?.startsWith("{") && !value.includes("(")) {
+          const BRANCH = /(?:\?|:|&&|\|\||\?\?)\s*["'`]([A-Za-z][A-Za-z0-9]*)["'`](?!\s*[?=!])/g;
+          for (const [, branch] of value.matchAll(BRANCH)) {
+            if (!known.has(branch)) unknown.add(`${tag.name} ${prop}="${branch}"`);
+          }
+        }
       }
     }
     // Data for MegaMenu, Kbar, CodeBlock. Only identifier-shaped values: an
@@ -1537,9 +1739,13 @@ function validate(source, spec, iconNames, options = {}) {
       }
     }
     for (const where of unknown) {
+      const name = /"(\w+)"$/.exec(where)?.[1];
+      const alias = ICON_ALIASES[name];
       add(
         "Icon.names",
-        `Unknown icon name in ${where} — use a name from iconNames in spec.json, or register it by augmenting IconLibraryOverrides`,
+        alias && known.has(alias)
+          ? `Unknown icon name in ${where} — the built-in icon for it is "${alias}"`
+          : `Unknown icon name in ${where} — use a name from the IconName type in your bundle, or register it by augmenting IconLibraryOverrides`,
       );
     }
   }
@@ -1561,6 +1767,19 @@ function validate(source, spec, iconNames, options = {}) {
       "size.rem",
       `${tag.name} sized ${size} around an icon or label is ${size} px — a number is on the token scale in 3.0 (${size} is "${size}", ${size / 16}rem; it was rem in 2.x). For ${size}rem write width="${size}rem", or the number it was: width={${size * 16}}`,
     );
+  }
+
+  const remSeen = new Set();
+  for (const tag of tags) {
+    for (const [prop, n] of remLayoutSizes(source, tag)) {
+      const key = `${tag.name}.${prop}.${n}`;
+      if (remSeen.has(key)) continue;
+      remSeen.add(key);
+      add(
+        "size.rem",
+        `<${tag.name} ${prop}={${n}}> is ${n} px in 3.0 — a bare number is on the token scale (in 2.x it was ${n}rem, ${n * 16} px). For ${n}rem write ${prop}="${n}rem"${prop === "maxWidth" ? ' (or a size token, maxWidth="m")' : ""}; for ${n} px write the string ${prop}="${n}"`,
+      );
+    }
   }
 
   // Without the Next adapters, SmartLink, Button href, Media and the rest
@@ -1593,7 +1812,7 @@ function validate(source, spec, iconNames, options = {}) {
   ) {
     add(
       "Meta.layout",
-      "Meta.generate in a layout: its canonical URL passes down to every page without metadata of its own, so they all name the layout's URL as canonical. Call it in each page, or pass canonical: false here",
+      "Meta.generate in a layout: its canonical URL passes down to every page without metadata of its own, so they all name the layout's URL as canonical. Use Meta.layout(...) here (no canonical, no og:url) and Meta.generate in each page",
     );
   }
 
@@ -1623,6 +1842,37 @@ function validate(source, spec, iconNames, options = {}) {
   }
   if (selectChevron) {
     add("Select.chevron", "Select draws its own chevron since 3.0: drop the chevronDown suffix");
+  }
+
+  // A control with no name: a screen reader reads "edit text" or "switch",
+  // and an agent operating the page (`@once-ui-system/core/agent`) cannot
+  // find it, since a step names its control by label. Select has its own
+  // rule above. A spread may carry the name, and so may a <label htmlFor>.
+  const unnamed = new Map();
+  for (const t of tags) {
+    const props = CONTROL_NAME_PROPS[t.name];
+    if (!props || hasSpread(t.attrs)) continue;
+    // An IconButton with children shows text, which names it.
+    if (t.name === "IconButton" && !/\/\s*$/.test(t.attrs)) continue;
+    const own = ownProps(t.attrs);
+    if (props.some((prop) => hasProp(own, prop))) continue;
+    const id = stringValue(propValue(own, "id") ?? "");
+    if (
+      id &&
+      new RegExp(`htmlFor=["'{\`]*${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'}\`]`).test(source)
+    ) {
+      continue;
+    }
+    unnamed.set(t.name, (unnamed.get(t.name) ?? 0) + 1);
+  }
+  for (const [name, count] of unnamed) {
+    const props = CONTROL_NAME_PROPS[name];
+    const one = /^[AEIOU]/.test(name) ? `An ${name}` : `A ${name}`;
+    const many = `${count} ${name}${/(x|s)$/.test(name) ? "es" : "s"}`;
+    add(
+      "a11y.name",
+      `${count === 1 ? `${one} has` : `${many} have`} no name: give ${count === 1 ? "it" : "each"} ${props[0]}${props[0] === "aria-label" ? "" : " (or aria-label when no visible label fits)"}. Screen readers announce it by that name, and an agent operating the page finds it by it`,
+    );
   }
 
   if (/<Fade[^>]*>[\s\S]*<(Column|Row)[^>]*overflowY/.test(source)) {
@@ -1717,7 +1967,7 @@ function shippedComponentIssues(source) {
     found.push({
       rule: "components.textarea",
       message:
-        "A fixed `lines={n}` on Textarea turns growing off and adds a drag handle: use lines={{ min: n }} to start taller and still grow with the text (add `max` to cap it); keep a number only for a fixed box, and say so with resize=\"vertical\"",
+        'A fixed `lines={n}` on Textarea turns growing off and adds a drag handle: use lines={{ min: n }} to start taller and still grow with the text (add `max` to cap it); keep a number only for a fixed box, and say so with resize="vertical"',
     });
     break;
   }
@@ -1740,9 +1990,14 @@ function stateIssues(source) {
   const found = [];
   if (!/return\s*\(?\s*</.test(source)) return found; // not a component file
   const has = (re) => re.test(source);
-  const asyncData = has(
-    /\bfetch\(|\bawait\s|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/,
-  );
+  // Next's request APIs (`await cookies()`, `await params`) read the request,
+  // not data: a layout restoring the sidebar from its cookie has no states.
+  const awaitsData =
+    /\bawait\s+(?!(?:cookies|headers|draftMode)\(\)|(?:props\.)?(?:params|searchParams)\b)/.test(
+      source,
+    );
+  const asyncData =
+    awaitsData || has(/\bfetch\(|\.then\(|\buse(Query|SWR|Mutation)\b|\bset[A-Z]\w*Loading\b/);
   if (asyncData) {
     if (
       !has(
@@ -2005,8 +2260,8 @@ function applyFixes(source, issues, spec = loadSpec()) {
       out = rewriteTags(out, (attrs) => collapsePair(attrs, FILL_WIDTH, FILL_HEIGHT, "fill"));
     }
     if (issue.fix === "center") {
-      out = rewriteTags(out, (attrs) =>
-        collapsePair(attrs, HORIZONTAL_CENTER, VERTICAL_CENTER, "center"),
+      out = rewriteTags(out, (attrs, name) =>
+        name === "Grid" ? attrs : collapsePair(attrs, HORIZONTAL_CENTER, VERTICAL_CENTER, "center"),
       );
     }
     if (issue.fix === "drop-fillWidth") {

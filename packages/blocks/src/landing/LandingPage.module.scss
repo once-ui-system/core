@@ -1,0 +1,22 @@
+// Each structure's type scale, as core's own tokens re-set inside the page.
+// Nothing else here: layout, colour and spacing are props.
+
+// Editorial: the front-page headline as large as the page allows, the
+// section heads set like newspaper headlines.
+.editorial {
+  --font-size-display-xl: clamp(3rem, 8.5vw, 7.5rem);
+  --line-height-display-xl: 0.98;
+  --font-size-display-xs: clamp(2rem, 4.2vw, 3.5rem);
+  --line-height-display-xs: 1.02;
+}
+
+// Document: a calmer title, set like a document's, and clause heads one
+// step up so each reads as a heading of its own.
+.document {
+  --font-size-display-xl: clamp(2.5rem, 5vw, 4.25rem);
+  --line-height-display-xl: 1.05;
+  --font-size-display-xs: clamp(1.75rem, 3vw, 2.5rem);
+  --line-height-display-xs: 1.1;
+}
+
+// Scene keeps core's scale: the stage, not the type, carries the page.
