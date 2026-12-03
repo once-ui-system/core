@@ -7,6 +7,7 @@ import {
   RUNTIME_CATALOG,
   sanitizeProps,
 } from "../modules/catalog/index.js";
+import { registerCatalogMap } from "../modules/catalog/map.js";
 import {
   type CatalogIssue,
   type CatalogNode,
@@ -15,6 +16,8 @@ import {
 } from "../modules/catalog/react.js";
 import type { JsonSchema } from "../modules/catalog/types.js";
 import { AppProviders } from "../test/appProviders.js";
+
+registerCatalogMap();
 
 const require = createRequire(import.meta.url);
 const generator = require("../../scripts/generate-runtime-catalog.cjs") as {
