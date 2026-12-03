@@ -19,7 +19,7 @@ describe("Icon box", () => {
     expect(el.className).toContain("color-inherit");
   });
 
-  it.each(["solid", "transparent", "gradient"] as const)("draws a %s box in its tone", (box) => {
+  it.each(["tint", "outline", "solid", "gradient"] as const)("draws a %s box in its tone", (box) => {
     const el = span(<Icon name="sparkle" box={box} tone="brand" />);
     expect(el.dataset.box).toBe(box);
     expect(el.dataset.tone).toBe("brand");
@@ -32,7 +32,7 @@ describe("Icon box", () => {
   });
 
   it("lets onBackground still recolour the glyph", () => {
-    const el = span(<Icon name="sparkle" box="transparent" onBackground="accent-strong" />);
+    const el = span(<Icon name="sparkle" box="outline" onBackground="accent-strong" />);
     expect(el.className).toContain("accent-on-background-strong");
   });
 
