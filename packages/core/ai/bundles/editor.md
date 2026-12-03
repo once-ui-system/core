@@ -158,6 +158,10 @@ Use instead of Flex with direction="row".
 - onRangeChange?: (range: ScrubberRange | null) => void
 - renderPreview?: (time: number) => React.ReactNode
 
+### ScrubberWaveform (from `@once-ui-system/core/media`)
+- peaks: number[] = []
+- tone?: Tone = brand
+
 ### ToggleButton
 Mixins: LeafProps.
 - label, children?: ReactNode
@@ -306,15 +310,6 @@ Avoid: Passing the same text as label and children — the children are dropped
 - removeButtonProps?: Partial<IconButtonProps>
 - as?: "div" | "span"
 - children?: ReactNode
-
-### Avatar
-Mixins: LeafProps.
-- size?: TShirtSizes | number | CSSUnit = m
-- value, src?: string
-- unoptimized, loading, empty?: boolean
-- icon?: IconName
-- statusIndicator?: { scheme: StatusIndicatorScheme; tone?: undefined } | { tone: Tone; scheme?: undefined }
-- style?: CSSProperties = {}
 
 ### Dialog
 - open: boolean
@@ -487,7 +482,6 @@ type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
-// type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
 type SurfaceStyle = "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 type TextBreakpointHide = { hide?: boolean }
@@ -519,7 +513,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own
 - overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m, never a tab on desktop
-- Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback
+- Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
 - IconButtons with tooltips in a Row with borderBottom; one primary action at most
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
@@ -589,12 +583,14 @@ import {
   ToggleButton,
   useToast,
 } from "@once-ui-system/core";
-import { Scrubber } from "@once-ui-system/core/media";
+import { Scrubber, ScrubberWaveform } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useState } from "react";
 
 type Track = NonNullable<React.ComponentProps<typeof Scrubber>["tracks"]>[number];
 
 const DURATION = 30_000;
+
+const peaks = Array.from({ length: 120 }, (_, i) => 0.3 + 0.6 * Math.abs(Math.sin(i * 0.37)));
 
 const sampleTracks: Track[] = [
   {
@@ -611,7 +607,16 @@ const sampleTracks: Track[] = [
   {
     id: "audio",
     tone: "accent",
-    blocks: [{ id: "music", start: 0, end: 30000, label: "Music", locked: true }],
+    blocks: [
+      {
+        id: "music",
+        start: 0,
+        end: 30000,
+        label: "Music",
+        locked: true,
+        content: <ScrubberWaveform peaks={peaks} tone="accent" />,
+      },
+    ],
   },
 ];
 
