@@ -4,7 +4,7 @@ import type { RuntimeCatalog } from "./types.js";
 
 export const RUNTIME_CATALOG: RuntimeCatalog = {
   "name": "once-ui",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "$defs": {
     "ColorValue": {
       "type": "string",
@@ -1440,7 +1440,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
       }
     },
     "Grid": {
-      "description": "CSS grid with columns per breakpoint and every Flex prop; `masonry` flows uneven items down columns. Set m: { columns: \"2\" } and s: { columns: \"1\" } so it reflows.",
+      "description": "CSS grid with columns per breakpoint, no vertical (centre in a cell's Column); `masonry` flows uneven items down columns. Set m: { columns: \"2\" } and s: { columns: \"1\" } so it reflows.",
       "group": "components",
       "props": {
         "type": "object",
