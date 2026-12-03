@@ -39,7 +39,7 @@ export const agentTools = [
   },
   {
     name: "query",
-    description: `Find things without listing the page: with within, the choices of one list (a Select, Tabs, a SegmentedControl) matching text; without it, the controls whose label or choices match text. ${DATA}`,
+    description: `Find things without listing the page: with within, the choices of one list (a Select, Tabs, a SegmentedControl) matching text; without it, the controls whose label or choices match text. Case and accents are ignored and part of a word is enough ("urug" finds Uruguay); exact names come first, then names with a word starting with text, then names holding it anywhere. ${DATA}`,
     inputSchema: {
       type: "object",
       properties: {

@@ -1,0 +1,49 @@
+{
+  "id": "pricing",
+  "title": "Pricing page",
+  "description": "Three tiers, highlighted middle tier, feature comparison table, FAQ accordion",
+  "components": [
+    "Column",
+    "Row",
+    "Grid",
+    "Heading",
+    "Text",
+    "Button",
+    "Background",
+    "MatrixFx",
+    "BlobFx",
+    "RevealFx",
+    "CountFx",
+    "SegmentedControl",
+    "Table",
+    "AccordionGroup",
+    "Tag",
+    "Icon"
+  ],
+  "recipes": [],
+  "screens": ["StyleScope", "LogoCloud", "Drawer"],
+  "omit": ["Input", "Avatar", "Dialog"],
+  "example": "examples/pricing.tsx",
+  "blocks": {
+    "manifest": "examples/blocks/manifest.json",
+    "patterns": ["Header2", "Footer2"]
+  },
+  "gotchas": [
+    "Card.interactive",
+    "RevealFx.delay",
+    "LogoCloud.columns",
+    "layout.shorthands",
+    "section.gaps",
+    "animation.budget",
+    "layout.responsiveProps",
+    "size.rem",
+    "spacing.tokens",
+    "layout.noSpanOrType",
+    "RevealFx.primaryContent"
+  ],
+  "quality": {
+    "sectionGap": "Sections 104 apart (`gap=\"104\"` on the page column)",
+    "tierPanel": "Each tier is a `Column background=\"surface\" border radius=\"l\"`, not a Card",
+    "highlightedTier": "The highlighted tier: `border=\"brand-alpha-medium\"` and a Background gradient glow, nothing else"
+  }
+}

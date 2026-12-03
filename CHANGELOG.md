@@ -13,12 +13,90 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-03
+
+Minor. Agents write Once UI for less: the harness an agent reads before it codes is about
+a third smaller, and the errors agents made most on a first try are now in the rules
+and the validator. Everything else is additive. `@once-ui-system/foundations` (the flat solid
+scope) and `blocks` (StylePanelSite, the landing kit) are 3.3.0 too, and `blocks` now needs
+core 3.3. `fx` stays at 3.2.0: nothing in it changed.
+
+**For agents and tools that read `ai/` (the AI-consumer rule):** the tool files moved to
+`ai/tooling/` (`spec.json`, `catalog.json`, `manifest.json`, `tokens.json`, `rules*.md`,
+`recipes.md`, `layouts.md`, the JSON slices and bundles). The package's export specifiers
+for them still resolve, but code that opens them by file path must look in `ai/tooling/`.
+Agents read `AGENTS.md`, one `ai/bundles/<task>.md`, `ai/components/<Name>.md` (new
+Markdown slices) and `ai/index.md`. `npx once-ui init-agent` now writes the reading rules
+into the app's CLAUDE.md, AGENTS.md and Cursor rule, where agents follow them.
+
 ### Added
+
+- Runtime catalog: Once UI as a component catalog for interfaces an agent sends at runtime. `@once-ui-system/core/catalog` holds 50 components with a JSON Schema for each one's props (generated from the spec by `scripts/generate-runtime-catalog.cjs`, data props only, enums from the spec), `sanitizeProps` and `catalogPrompt()`, and runs on the server. `./catalog/json-render` is a json-render catalog and registry (`onceCatalog`, `onceRegistry`, `validateOnceSpec`; `press` events are json-render actions, form fields bind with `$bindState`); `./catalog/a2ui` is an A2UI 1.0 catalog for `@a2ui/react` (`onceA2uiCatalog`, `onceA2uiCatalogDocument()`, and `onceBasicCatalog`, A2UI's basic catalog drawn with Once UI); `./catalog/react` renders a plain nested tree. Every prop an agent sends is checked first: no functions, `style`, `className`, unknown props or unsafe URLs reach a component, and unknown components render nothing. The protocols are optional peer dependencies (`@json-render/core`, `@json-render/react`, `zod` 4; `@a2ui/react`, `@a2ui/web_core`); the main entry is unchanged. Charts, the map and the mascot load the first time a surface places one.
 - `MediaLibrary` `openOnClick`: with `selectionMode="multiple"`, a click opens the tile (`onOpen`) and its checkbox selects; once something is selected, a click adds to the selection.
+- **`Slider variant="row"`: the whole row is the track.** Label on the left, value on the
+  right, a thin handle at the fill's edge that thickens on hover and drag; sizes `xs` to `xl`.
+  `formatValue` now words single values too (also as `aria-valuetext`).
+- **`Setting variant="pill"`**: rounded, borderless rows with a strong label, so dropdowns
+  and switches sit in one stack with row sliders.
+- **`Button hover`**: `pixel`, `sweep`, `rise`, `glow`, `shine` and `pulse`, coloured by
+  `hoverTone` (accent for primary, else the button's own tone). Only under
+  `@media (hover: hover)`, the same on `:focus-visible`, and nothing animates under reduced
+  motion.
+- **`Icon replay`** plays the icon's motion once more each time the value changes
+  (`<Icon name="bell" replay={unreadCount} />`), for `bell`, `refresh`, `eye` and `check`.
+  **`Button`/`IconButton` `iconActive`** sets the state their chevron, plus or heart shows,
+  so a button that opens something turns its chevron instead of swapping icons. The rules
+  gain when icon motion fits and when it doesn't.
+- **Mascot trade wardrobe.** 24 new pieces: hats (`cap`, `hardHat`, `chefHat`, `beret`,
+  `topHat`, `gradCap`, `headband`), worn (`glasses`, `scarf`, `bowTie`, `apron`, `badge`)
+  and held, two hands at most (`box`, `wrench`, `cup`, `pottedPlant`, `laptop`,
+  `paintbrush`, `book`, `camera`, `shoppingBag`, `dumbbell`, `scissors`, `key`).
+  `accessoryColor` takes one colour per piece, the new `accessoryMark` sets up to three
+  letters on pieces with room, and both travel in `MascotDesign`. Seed words such as
+  `mover`, `chef` or `barista` dress it. `WARDROBE` and its groups are exported for pickers.
+- **Landing kit for agents (blocks).** An agent writes a `landing.plan.json` (the
+  product's world, one of three structures: Scene, Editorial or Document, each section's
+  layout and label), `checkLandingPlan` refuses plans that make pages alike, and
+  `LandingPage` draws it. `HeroSection` takes a `visual`. The data half, with no React, is
+  `@once-ui-system/blocks/landing`; the CLI's `once-ui landing` commands come with the next
+  CLI release.
+- **`StylePanelSite`: the style panel for a site builder (blocks).** Every option on
+  screen, each drawn as the thing it changes: a Look section for the host's own templates
+  (`look`, `lookAction`), Colour (main colour as swatches that wrap, light or dark), Shape
+  and buttons (corners, finish and fill as tiles of real buttons), Fonts as pairings, and
+  a folded Fine-tune (text size as Small / Normal / Large, surfaces, second colour, greys,
+  `fineTune` rows of the host's own). Ported from Tavilio's design tab. Its parts work on
+  their own: `tiles` on `StylePanelRoot`, `StylePanelShape`, `StylePanelEffect` and
+  `StylePanelSolid`; `swatches="wrap"` on the Root or a colour row; `StylePanelScaling
+  named` (and `steps`); the new `StylePanelFonts` (pairs, value, a "One by one" `more`)
+  and `StylePanelSection`. New labels: `tiles.sample`, `fonts.more`, `fonts.sample`,
+  `options.scalingNames`, `rows.fonts`, `groups.look`, `shape`, `fonts`, `fineTune`.
 
 ### Changed
+
+- **The agent harness is about a third smaller.** `AGENTS.md` is 4.3 KB (was 10.8 KB),
+  a component slice is Markdown at about a seventh of its JSON size, and `ai/index.md` (one
+  line per component) replaces the catalog for agents. A typical run's reading drops from
+  about 32k to 21k tokens, and agents that follow the new reading rules re-read far less. A
+  budget test keeps the files from growing back. See the note above for the moved
+  files.
 - `FileTree`: a folder's disclosure chevron sits at the end of its row, so folder and file icons at one depth line up and no row is indented to make room for it.
 - `MediaLibrary`: tiles that show a picture (image, video, poster) no longer print the file name under it; the name stays the tile's accessible name. The search field is as tall as the Upload button (`size="xs"`), and the Folders header shares their centre line.
+- Nav: the open group keeps a faint tint in both themes (neutral at 5%) instead of none in
+  light mode.
+
+### Fixed
+
+- Agent bridge (`@once-ui-system/core/agent`): `query` matched whole words only, so `"Urug"` found nothing in a country list. It now matches part of a word, ignoring case and accents, and lists the best matches first: an exact name (or a choice's whole value), then a name with a word that starts with the text, then a name that holds it anywhere. Paging (50 at a time) and the redaction of `data-agent-secret` lists are unchanged. The `query` tool's description in `agentTools` says so.
+- Agent harness and `once-ui-validate-ai-code`: the type errors agents made most often on a first attempt in the December 2026 benchmark runs. The rules every bundle carries now show the right form for `<Text paddingX>` (a Column around the Text), `<Grid vertical="center">` (Grid has no flex alignment: a `Column vertical="center"` cell) and `<Skeleton height="s">` (`size="s"`; a height is a token or a CSS length), and name `light`, `dark` and `time` for the sun, moon and clock icons. The Grid slice no longer says it takes every Flex prop, and the Text and Heading slices no longer say they take padding. The validator adds `layout.gridAlign`, `layout.gap` (`columnGap`, `rowGap`) and `Skeleton.length`, checks each branch of a conditional icon name and names the built-in icon for common foreign names, says `s={{ hide: true }}` for `<Text hide>`, no longer flags a correct `<Text s={{ hide: true }}>`, no longer offers `center` for a Grid, and accepts `vertical="baseline"`, which FlexProps types (the rules said otherwise).
+- `ColorInput`: the picker dropdown is at least 19.5rem wide, so a narrow field no longer
+  hides the HEX / RGB / OKLCH tabs.
+- `MediaLibrary`: the header wraps on its own width, so in a narrow container the search
+  field drops below the title instead of shrinking to a sliver.
+- **A flat, plastic or glow scope inside another solid style is that style alone.**
+  `data-solid-style="flat"` restates the solid defaults, and plastic and glow reset each
+  other's tokens, so a flat button inside a glowing page no longer glows (StylePanel's
+  tiles rely on it).
 
 ## [3.2.0] - 2026-11-30
 
@@ -100,18 +178,6 @@ icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility
   with a danger toast. `MediaPicker` is the "choose an image" dialog over it.
   `createMemoryMediaAdapter()` backs prototypes and tests. Ported from Aveiro's media
   library.
-
-- **`StylePanelSite`: the style panel for a site builder (blocks).** Every option on
-  screen, each drawn as the thing it changes: a Look section for the host's own templates
-  (`look`, `lookAction`), Colour (main colour as swatches that wrap, light or dark), Shape
-  and buttons (corners, finish and fill as tiles of real buttons), Fonts as pairings, and
-  a folded Fine-tune (text size as Small / Normal / Large, surfaces, second colour, greys,
-  `fineTune` rows of the host's own). Ported from Tavilio's design tab. Its parts work on
-  their own: `tiles` on `StylePanelRoot`, `StylePanelShape`, `StylePanelEffect` and
-  `StylePanelSolid`; `swatches="wrap"` on the Root or a colour row; `StylePanelScaling
-  named` (and `steps`); the new `StylePanelFonts` (pairs, value, a "One by one" `more`)
-  and `StylePanelSection`. New labels: `tiles.sample`, `fonts.more`, `fonts.sample`,
-  `options.scalingNames`, `rows.fonts`, `groups.look`, `shape`, `fonts`, `fineTune`.
 
 - **`Textarea` grows from a minimum: `lines={{ min: 3 }}`.** An empty growing textarea
   starts at one row and reads as an input, so apps (and agents) set a fixed `lines` to make
@@ -205,10 +271,6 @@ icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility
 
 ### Fixed
 
-- **A flat, plastic or glow scope inside another solid style is that style alone.**
-  `data-solid-style="flat"` restates the solid defaults, and plastic and glow reset each
-  other's tokens, so a flat button inside a glowing page no longer glows (StylePanel's
-  tiles rely on it).
 - **A `Map` inside a `StyleScope` paints in that scope's colours.** Routes, areas,
   circles, 3D buildings and the dark basemap tint read their tokens on the page root, so a
   map in a scoped section (another brand, accent or theme) drew its `tone="accent"` route

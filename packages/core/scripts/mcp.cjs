@@ -24,9 +24,13 @@ const { validate, loadSpec, parseIconNames } = require("./validate-ai-code.cjs")
 
 const ROOT = path.join(__dirname, "..");
 const AI = path.join(ROOT, "ai");
+// The machine files (manifest, catalog, gotchas, tasks, rules) live in
+// `ai/tooling/`, out of an agent's way; the Markdown bundles in `ai/bundles/`.
+const TOOLING = path.join(AI, "tooling");
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 
-const read = (file) => fs.readFileSync(path.join(AI, file), "utf8");
+const read = (file) =>
+  fs.readFileSync(path.join(file.startsWith("bundles/") ? AI : TOOLING, file), "utf8");
 const readJson = (file) => JSON.parse(read(file));
 const version = () => JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
 

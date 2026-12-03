@@ -4,7 +4,7 @@ import { LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/co
 import { type AgentEntry, createAgent } from "@once-ui-system/core/agent";
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { SettingsExample } from "../../ai/examples/settings";
+import { SettingsExample } from "../../ai/tooling/examples/settings";
 
 /**
  * The settings bundle's promise: an agent can change every setting the gold
