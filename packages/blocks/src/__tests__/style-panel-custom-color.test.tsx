@@ -60,8 +60,17 @@ function Host({
 const customBrand = () => screen.getByRole("radio", { name: "Brand colour: custom" });
 /** The compact colour button under the row, named by its label and the colour. */
 const brandButton = () => screen.getByRole("button", { name: /^Custom brand colour/ });
-/** The native field the button opens, hidden from assistive technology. */
-const nativeField = () => document.querySelector('input[type="color"]') as HTMLInputElement;
+/** Opens Once UI's picker from a colour button and returns its hex field. */
+const openPicker = async (button: HTMLElement) => {
+  fireEvent.click(button);
+  const dialog = await screen.findByRole("dialog", { hidden: true });
+  return dialog.querySelector<HTMLInputElement>("input:not([type=color])") as HTMLInputElement;
+};
+/** Types a colour into the picker's hex field, as a person would. */
+const pick = (hex: HTMLInputElement, value: string) => {
+  fireEvent.change(hex, { target: { value } });
+  fireEvent.keyDown(hex, { key: "Enter" });
+};
 /** The decorative face inside a swatch. */
 const face = (swatch: HTMLElement) => swatch.querySelector('[class*="swatch"]') as HTMLElement;
 
@@ -154,17 +163,18 @@ describe("StylePanel custom colour", () => {
     expect(customBrand()).toHaveFocus();
   });
 
-  it("edits the seed from a colour button while custom is chosen", () => {
+  it("edits the seed from a colour button while custom is chosen", async () => {
     const onChange = vi.fn();
     render(<Host initial={{ brand: "custom", brandSeed: "#336699" }} onChange={onChange} />, {
       wrapper,
     });
     expect(brandButton()).toHaveAccessibleName("Custom brand colour: #336699");
-    expect(nativeField().value).toBe("#336699");
     // Only the chosen row shows a button.
     expect(screen.queryByRole("button", { name: /^Custom accent colour/ })).toBeNull();
 
-    fireEvent.change(nativeField(), { target: { value: "#ff8800" } });
+    const hex = await openPicker(brandButton());
+    expect(hex.value.toLowerCase()).toContain("336699");
+    pick(hex, "#ff8800");
     expect(onChange).toHaveBeenLastCalledWith(
       { brand: "custom", brandSeed: "#ff8800" },
       { brand: "custom", brandSeed: "#ff8800" },
@@ -188,11 +198,12 @@ describe("StylePanel custom colour", () => {
     expect(face(customBrand()).style.background).toBe("rgb(51, 102, 153)");
   });
 
-  it("shows a short hex seed in the field, and leaves it empty for other formats", () => {
+  it("shows a short hex seed in the field, and leaves it empty for other formats", async () => {
     const { unmount } = render(<Host initial={{ brand: "custom", brandSeed: "#F80" }} />, {
       wrapper,
     });
-    expect(nativeField().value).toBe("#ff8800");
+    expect(brandButton()).toHaveAccessibleName("Custom brand colour: #FF8800");
+    expect((await openPicker(brandButton())).value.toLowerCase()).toContain("ff8800");
     unmount();
 
     render(<Host initial={{ brand: "custom", brandSeed: "oklch(0.72 0.17 40)" }} />, { wrapper });
@@ -370,7 +381,10 @@ describe("StylePanel custom neutral colour", () => {
       { neutral: "custom", neutralSeed: "#5a93fc" },
     );
     expect(screen.getByRole("button", { name: /^Custom neutral colour/ })).toBeInTheDocument();
-    fireEvent.change(nativeField(), { target: { value: "#6b6457" } });
+    pick(
+      await openPicker(screen.getByRole("button", { name: /^Custom neutral colour/ })),
+      "#6b6457",
+    );
     expect(onChange).toHaveBeenLastCalledWith(
       { neutral: "custom", neutralSeed: "#6b6457" },
       { neutral: "custom", neutralSeed: "#6b6457" },
