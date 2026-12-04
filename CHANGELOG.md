@@ -20,6 +20,7 @@ item (see `ROADMAP.md`, Week 4).
   previews through `onValueChange` and commits once through `onValueCommit` when the
   dropdown closes. New props `swatches` and `pickerLabels`; `picker="native"` keeps the
   browser's picker.
+- **`StylePanel`'s custom colour** opens the same picker, through `ColorButton`.
 
 ## [3.4.0] - 2026-12-05
 
