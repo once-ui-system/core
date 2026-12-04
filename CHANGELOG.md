@@ -13,8 +13,32 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-05
+
+Minor. Agents build the screens they used to lose on looks: the Pro editor and listing
+layouts hold together at 1440 and 390, a record's name in a table no longer reads as a
+column of blue links, and the list, app shell, onboarding and pricing bundles ask for the
+look that won blind comparisons. New: `Icon box`, the cartoon solid style, ParticleFx that
+gathers into a mark, and phase 2 of the landing kit. Everything is additive.
+`foundations`, `fx` and `blocks` are 3.4.0 too (blocks needs core and fx 3.4); the CLI is
+0.3.0.
+
 ### Added
 
+- **Cartoon solid style.** `data-solid-style="cartoon"` (StylePanel: Cartoon) draws solid
+  controls with a hard ink outline and an offset shadow, and a primary Button pushes onto its
+  shadow while pressed. The ink is mixed on the control, so it follows nested themes.
+- **`ParticleFx` draws on a canvas and can gather into a mark** (fx). `shape` (`"star"`,
+  `"ring"`, `"diamond"` or your own points in a -1…1 box) gathers the `gather` share of the
+  field around `focus`; `sparks`, `sparkColor`, `glow`, `orbits` and `entrance` finish the
+  scene. Particles twinkle by default (`twinkle={false}`). It renders one canvas instead of a
+  div per particle; existing props keep their meaning. `CountFx` wheels keep their
+  thousands separator.
+- **Landing kit phase 2** (blocks, CLI). A plan takes a preset of three words (world,
+  purpose, rendering) and five motion slots (Stage, Proof, Show, Moment, Accents); the kit
+  draws core's GradientFx and ParticleFx and takes Pro effects through `renderEffect`. Two
+  new structures, Cinema and Tour. `once-ui landing plan --preset world,purpose,rendering` drafts
+  `landing.plan.json`; `once-ui landing presets` lists the axes.
 - **`Icon box`: the icon in a box.** `box` draws it in a square: `tint` (`box` alone),
   `outline`, `solid` or `gradient`, in a `tone` (Tag's), `shape="circle"` to round it.
   `size` sets the box at 24, 32, 40, 48 and 64 px with the glyph sized to fit;
@@ -26,6 +50,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`Option`s in any list sit 2px apart,** so a hovered or selected row no longer touches its
+  neighbour in Select, Combobox and menus.
 - **A link in a `Table` cell reads as the row's text.** A record's name made a `SmartLink`
   took the brand link colour, so a list of users read as a column of blue links. Links in
   cells are now neutral and underline on hover; a `Button` in a cell keeps its own look.
