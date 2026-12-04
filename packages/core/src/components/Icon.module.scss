@@ -295,3 +295,65 @@ $controls: "a, button, [role='button'], [role='link'], [role='menuitem'], [role=
     animation: none !important;
     transition: none !important;
 }
+
+// ---------------------------------------------------------------------------
+// Box (`box`, `tone`, `shape`): the icon in a square box of a fixed size per
+// icon size (24, 32, 40, 48, 64), the sizes apps hand-built most.
+// ---------------------------------------------------------------------------
+
+.box {
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: var(--icon-box-size);
+    height: var(--icon-box-size);
+    border-radius: var(--icon-box-radius);
+    border: 1px solid var(--icon-box-border, transparent);
+    color: var(--icon-box-color);
+    background: var(--icon-box-background);
+
+    &.xs { --icon-box-size: var(--static-space-24); --icon-box-radius: var(--radius-s); font-size: 0.875rem; }
+    &.s { --icon-box-size: var(--static-space-32); --icon-box-radius: var(--radius-m); font-size: var(--static-space-16); }
+    &.m { --icon-box-size: var(--static-space-40); --icon-box-radius: var(--radius-m); font-size: var(--static-space-20); }
+    &.l { --icon-box-size: var(--static-space-48); --icon-box-radius: var(--radius-l); font-size: var(--static-space-24); }
+    &.xl { --icon-box-size: var(--static-space-64); --icon-box-radius: var(--radius-xl); font-size: var(--static-space-32); }
+
+    &[data-shape="circle"] { --icon-box-radius: var(--radius-full); }
+
+    // The tone names its colours once; each style picks from them.
+    @each $tone in neutral, brand, accent, info, danger, warning, success {
+        &[data-tone="#{$tone}"] {
+            --ib-tint: var(--#{$tone}-alpha-weak);
+            --ib-line: var(--#{$tone}-alpha-medium);
+            --ib-on: var(--#{$tone}-on-background-medium);
+            --ib-solid: var(--#{$tone}-solid-strong);
+            --ib-solid-light: var(--#{$tone}-solid-medium);
+            --ib-solid-line: var(--#{$tone}-border-strong);
+            --ib-on-solid: var(--#{$tone}-on-solid-strong);
+        }
+    }
+
+    &[data-box="tint"] {
+        --icon-box-background: var(--ib-tint);
+        --icon-box-color: var(--ib-on);
+    }
+
+    &[data-box="outline"] {
+        --icon-box-background: var(--surface-background);
+        --icon-box-border: var(--ib-line);
+        --icon-box-color: var(--ib-on);
+    }
+
+    &[data-box="solid"],
+    &[data-box="gradient"] {
+        --icon-box-background: var(--ib-solid);
+        --icon-box-border: var(--ib-solid-line);
+        --icon-box-color: var(--ib-on-solid);
+    }
+
+    &[data-box="gradient"] {
+        --icon-box-background: linear-gradient(160deg, var(--ib-solid-light), var(--ib-solid));
+        box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.24);
+    }
+}

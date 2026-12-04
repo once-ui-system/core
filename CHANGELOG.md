@@ -15,6 +15,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`Icon box`: the icon in a box.** `box` draws it in a square: `tint` (`box` alone),
+  `outline`, `solid` or `gradient`, in a `tone` (Tag's), `shape="circle"` to round it.
+  `size` sets the box at 24, 32, 40, 48 and 64 px with the glyph sized to fit;
+  `background` and `border` take any colour, `"brand/12"` too, over the tone's. It replaces
+  the `Row` with padding, radius and a background around an `Icon` that our apps built
+  395 times; the agent harness says so.
 - `ChatMessage` `actionsPlacement="below"`: actions sit in a row under the message instead of beside it, as AI assistants place copy and regenerate, so a long answer keeps the full width on a phone. `"side"` stays the default.
 - `ChatMessageList` jump to latest: while the reader is scrolled up, a round arrow button floats over the bottom of the list and scrolls back to the newest message, with a dot when something new arrived meanwhile. On with `stickToBottom`; `jumpToLatest={false}` turns it off, `jumpLabel` words it.
 

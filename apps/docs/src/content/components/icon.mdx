@@ -117,6 +117,67 @@ import { solidIconLibrary } from "@once-ui-system/core/icons/solid";
   ]}
 />
 
+## Box
+
+`box` draws the icon in a square, for a feature list, a stat, an empty state or a
+list row's thumbnail: the box you would otherwise build from a `Row` with
+padding, radius and a background. `tint` (what `box` alone gives) is a soft fill,
+`outline` a hairline on the surface, `solid` a filled tone and `gradient` the
+tone's solid from light to deep. `tone` picks the palette, as on Tag and Button.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row gap="12" horizontal="center">
+      <Icon name="sparkle" box tone="brand" />
+      <Icon name="sparkle" box="outline" tone="accent" />
+      <Icon name="sparkle" box="solid" tone="success" />
+      <Icon name="sparkle" box="gradient" tone="brand" />
+    </Row>
+  }
+  codes={[
+    {
+      code:
+`<Icon name="sparkle" box tone="brand" />
+<Icon name="sparkle" box="outline" tone="accent" />
+<Icon name="sparkle" box="solid" tone="success" />
+<Icon name="sparkle" box="gradient" tone="brand" />`,
+      language: "tsx",
+      label: "Box"
+    }
+  ]}
+/>
+
+`size` sets the box: 24, 32, 40, 48 and 64 pixels from `xs` to `xl`, with the
+glyph sized to fit. `shape="circle"` rounds it; a square follows the theme's
+radius. `background` and `border` take any colour, at an opacity too
+(`background="brand/12"`), over what the tone gives.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row gap="12" horizontal="center" vertical="center">
+      <Icon name="rocket" box tone="brand" size="xs" />
+      <Icon name="rocket" box tone="brand" size="s" />
+      <Icon name="rocket" box tone="brand" size="m" shape="circle" />
+      <Icon name="rocket" box tone="brand" size="l" shape="circle" />
+      <Icon name="rocket" box tone="accent" size="xl" background="accent/12" />
+    </Row>
+  }
+  codes={[
+    {
+      code:
+`<Icon name="rocket" box tone="brand" size="xs" />
+<Icon name="rocket" box tone="brand" size="m" shape="circle" />
+<Icon name="rocket" box tone="accent" size="xl" background="accent/12" />`,
+      language: "tsx",
+      label: "Size and shape"
+    }
+  ]}
+/>
+
 ## Tooltip
 
 Icons can display tooltips on hover to provide additional context.
@@ -276,5 +337,10 @@ codemod reports every use of these names without rewriting them. See the
     tooltipPosition: "Which side the tooltip appears on.",
     animate: "Play the icon's own motion: true for its trigger, or \"hover\", \"in\", \"active\". See Motion.",
     active: "The on state (open, checked, liked) of an icon that follows one. Implies animate.",
+    box: "Draw the icon in a box: tint (true), outline, solid or gradient. See Box.",
+    tone: "The box's palette. Ignored without box.",
+    shape: "square (the theme's radius) or circle. Ignored without box.",
+    background: "The box's fill over the tone's, any colour or an opacity (brand/12).",
+    border: "The box's hairline colour, as background.",
   }}
 />

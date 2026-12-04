@@ -6,7 +6,8 @@ import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
 import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
-import type { ColorScheme, ColorWeight, TShirtSizes } from "../types.js";
+import { splitAlpha, withAlpha } from "../internal/alpha.js";
+import type { ColorAlpha, ColorScheme, Colors, ColorWeight, Tone, TShirtSizes } from "../types.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 
@@ -51,6 +52,46 @@ interface IconProps extends LeafPropsOf<"div"> {
    * solid version, the line icon is drawn.
    */
   variant?: "line" | "solid";
+  /**
+   * Draws the icon in a box, for a feature list, a stat, an empty state or a
+   * panel's section heading: the box you would otherwise build from a `Row`
+   * with padding, radius and a background. `solid` fills it in the tone,
+   * `transparent` is a tinted box with a hairline, `gradient` runs the tone's
+   * solid from light to deep. The box grows with `size` and its corners follow
+   * the theme's radius. Colour it with `tone`; `onBackground` and `onSolid`
+   * still recolour the glyph.
+   */
+  box?: boolean | "tint" | "outline" | "solid" | "gradient";
+  /** The box's shape: `square` follows the theme's radius, `circle` is round. */
+  shape?: "square" | "circle";
+  /** The palette of the `box` (default `neutral`). Ignored without `box`. */
+  tone?: Tone;
+  /**
+   * The box's fill, over what `box` and `tone` give it: a role colour or a
+   * colour at an opacity (`"brand/12"`, `"accent-alpha-weak"`). Ignored
+   * without `box`.
+   */
+  background?: Colors | ColorAlpha;
+  /** The box's hairline colour, as `background`. */
+  border?: Colors | ColorAlpha;
+}
+
+/**
+ * A box colour as CSS: `"brand-medium"` reads the role's own token
+ * (`--brand-background-medium`, `--brand-border-medium`), `"brand-alpha-weak"`
+ * the alpha token, and an opacity after a slash mixes either, or the tone
+ * itself (`"brand/12"`), with transparent. Kept here rather than importing
+ * utils/colorAlpha, which every Icon would then carry.
+ */
+function boxColor(role: "background" | "border", value: string): string {
+  const [base, alpha] = splitAlpha(value);
+  const [tone, step, weight] = base.split("-");
+  const color = !step
+    ? `var(--${tone}-alpha)`
+    : step === "alpha"
+      ? `var(--${tone}-alpha-${weight})`
+      : `var(--${tone}-${role}-${step})`;
+  return alpha === undefined ? color : withAlpha(color, alpha);
 }
 
 const Icon = ({
@@ -66,11 +107,17 @@ const Icon = ({
   active,
   replay,
   variant = "line",
+  box: boxProp,
+  shape = "square",
+  tone = "neutral",
+  background,
+  border,
   className,
   style,
   ...rest
 }: IconProps) => {
   const { icons, solidIcons } = useIcons();
+  const box = boxProp === true ? "tint" : boxProp || undefined;
   const motion = (iconMotions as Partial<Record<string, IconMotionTrigger>>)[name];
 
   // `replay`: each change plays the motion as an appearance ("in") once, on a
@@ -130,14 +177,33 @@ const Icon = ({
       fit
       as="span"
       ref={ref}
-      className={classNames(colorClass, styles.icon, styles[size], className)}
+      className={classNames(
+        box && !onBackground && !onSolid ? undefined : colorClass,
+        styles.icon,
+        styles[size],
+        box && styles.box,
+        className,
+      )}
+      data-box={box}
+      data-tone={box ? tone : undefined}
+      data-shape={box ? shape : undefined}
       aria-hidden={label ? undefined : "true"}
       aria-label={label}
       role={label ? "img" : undefined}
       data-icon={trigger ? name : undefined}
       data-animate={trigger}
       data-active={trigger && active ? "" : undefined}
-      style={style}
+      style={
+        box && (background || border)
+          ? ({
+              ...(background && {
+                "--icon-box-background": boxColor("background", background),
+              }),
+              ...(border && { "--icon-box-border": boxColor("border", border) }),
+              ...style,
+            } as React.CSSProperties)
+          : style
+      }
       {...rest}
     >
       <IconComponent key={replays} />
