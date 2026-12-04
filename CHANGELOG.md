@@ -13,6 +13,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
+  under the button, the same on every browser, as `ColorInput` has since 3.2. A pick
+  previews through `onValueChange` and commits once through `onValueCommit` when the
+  dropdown closes. New props `swatches` and `pickerLabels`; `picker="native"` keeps the
+  browser's picker.
+
 ## [3.4.0] - 2026-12-05
 
 Minor. Agents build the screens they used to lose on looks: the Pro editor and listing

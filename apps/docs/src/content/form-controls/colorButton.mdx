@@ -1,14 +1,14 @@
 ---
 title: "ColorButton"
-summary: "A compact colour trigger: a button with a swatch and the hex that opens the browser's colour picker."
-updatedAt: "2026-11-17"
+summary: "A compact colour trigger: a button with a swatch and the hex that opens Once UI's colour picker."
+updatedAt: "2026-12-04"
 docs: "once-ui/form-controls/colorButton.mdx"
 github: "components/ColorButton.tsx"
 navLabel: "ColorButton"
 navIcon: "switch"
 ---
 
-`ColorButton` is a small secondary button that shows a swatch and the colour's hex, and opens the browser's colour picker. Before a colour is picked it shows its `label` beside a swatch of every hue. Use it for a custom colour beside a row of preset swatches, where a full [ColorInput](/once-ui/form-controls/colorInput) field would be too heavy.
+`ColorButton` is a small secondary button that shows a swatch and the colour's hex, and opens Once UI's [ColorPicker](/once-ui/form-controls/colorPicker) in a dropdown under it. Before a colour is picked it shows its `label` beside a swatch of every hue. Use it for a custom colour beside a row of preset swatches, where a full [ColorInput](/once-ui/form-controls/colorInput) field would be too heavy.
 
 <CodeBlock
   marginTop="16"
@@ -28,14 +28,18 @@ navIcon: "switch"
 
 ## Preview and commit
 
-- `onValueChange` fires on every drag while the picker is open. Use it for a live preview.
+- `onValueChange` fires on every change while the picker is open. Use it for a live preview.
 - `onValueCommit` fires once, when the picker closes on a new colour. Save, send or record an undo step here, so a drag does not produce dozens of saves.
 
-The button shows the dragged colour while the picker is open, even before the host commits it.
+The button shows the picked colour while the picker is open, even before the host commits it.
+
+## Picker
+
+The picker is the same on every browser, with hex, RGB and OKLCH, the theme's colours and any `swatches` you pass. Translate its text with `pickerLabels`. Pass `picker="native"` to open the browser's own colour picker instead.
 
 ## Accessibility
 
-The button is the control. Its accessible name is the `label` followed by the colour (`Own colour: #00B5BA`). The native colour field it opens is out of the Tab order and hidden from assistive technology. To link a note under the button, such as a contrast warning, pass its id as `aria-describedby`.
+The button is the control. Its accessible name is the `label` followed by the colour (`Own colour: #00B5BA`). The picker opens as a dialog named by the `label`. With `picker="native"`, the native colour field is out of the Tab order and hidden from assistive technology. To link a note under the button, such as a contrast warning, pass its id as `aria-describedby`.
 
 ## Props
 
@@ -48,5 +52,8 @@ The button is the control. Its accessible name is the `label` followed by the co
     onValueChange: "Receives each colour while the picker is open, for a live preview.",
     onValueCommit: "Receives the colour once, when the picker closes on a new one.",
     showValue: "Show the hex once there is a colour (the default), or keep the label.",
+    picker: "`once` (the default) opens Once UI's ColorPicker; `native` opens the browser's.",
+    swatches: "Colours offered as swatches in the picker, after the theme's.",
+    pickerLabels: "The picker's text, for a translated interface.",
   }}
 />

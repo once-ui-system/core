@@ -172,7 +172,7 @@
     "pairsWith": ["InlineCode", "Column"]
   },
   "ColorButton": {
-    "purpose": "Compact colour trigger: a button with a swatch and the hex that opens the native picker, committing when it closes",
+    "purpose": "Compact colour trigger: a button with a swatch and the hex that opens Once UI's ColorPicker, committing when it closes",
     "tags": ["form", "settings"],
     "pairsWith": ["ColorInput", "StylePanel"]
   },
