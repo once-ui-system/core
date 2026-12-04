@@ -644,6 +644,9 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 - Below s the Sidebar is a drawer opened by a SidebarTrigger in the content; an app used on a phone adds a TabBar with a TabBarSidebarTrigger and mobileSide="bottom"
 - The content panel scrolls, not the page: height="100dvh" on the frame row, overflowY="auto" and minWidth={0} on main, background="surface" radius="l"
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- The home view is full: a row of StatTiles, recent records in a Table, and one progress or activity list; no half-empty page
+- Settings forms: fields in a Column with maxWidth="s", the Save Button under them on the left, never beside a field; notes are a Feedback with a tone, never a grey-filled box
+- Nav sections are quiet: a small weak label over each group, no bordered or filled group boxes
 
 ## Gold example
 

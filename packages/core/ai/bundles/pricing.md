@@ -552,6 +552,8 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Sections 104 apart (`gap="104"` on the page column)
 - Each tier is a `Column background="surface" border radius="l"`, not a Card
 - The highlighted tier: `border="brand-alpha-medium"` and a Background gradient glow, nothing else
+- The hero is left-aligned: headline, one line, and the monthly/yearly SegmentedControl whose selected state is plain; never a centred stack of boxes
+- Each feature section has one focal point (a large stat in display type or a screenshot), alternating sides; every other section sits on a `background="surface"` band
 
 ## Gold example
 

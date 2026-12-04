@@ -6,6 +6,19 @@
   border-spacing: 0;
   table-layout: auto;
 
+  // A link in a cell (a record's name) reads as the row's text, not as a
+  // brand-coloured link: neutral, underlined on hover.
+  tbody td a:not(.button) {
+    color: var(--neutral-on-background-strong);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--neutral-on-background-strong);
+        text-decoration: underline;
+      }
+    }
+  }
+
   &.striped tbody tr:nth-child(odd) {
     background: var(--neutral-alpha-weak);
   }
