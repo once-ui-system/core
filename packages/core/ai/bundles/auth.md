@@ -2,7 +2,7 @@
 
 Sign-up / login with social auth, email form, stacked dialog for OTP
 
-This file is complete: the rules, the props, mixins and types of every component below, their gotchas and a gold example. It is the one bundle you read: a second one doubles what every later turn re-sends. For a component it lacks, read `ai/components/<Name>.md`, in the same step as this file; the other screens of such an app usually need `Checkbox`. Never open `ai/tooling/`. Put every file you write in your final reply.
+This file is complete: the rules, the props, mixins and types of every component below, their gotchas, the quality bar and a gold example. It is the one bundle you read: a second one doubles what every later turn re-sends. For a component it lacks, read `ai/components/<Name>.md`, in the same step as this file; the other screens of such an app usually need `Checkbox`. Never open `ai/tooling/`. Put every file you write in your final reply.
 
 ## Rules
 
@@ -483,6 +483,12 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
+
+## Quality bar
+
+- A multi-step flow shows its steps by number and name above the form, the current one strong, the done ones with a check; Back is variant="tertiary" on the left, Continue primary on the right
+- The review step is a sectioned summary: a small weak label over each value, a Line between groups, an Edit link per group
+- The done screen is a welcome checklist with a ProgressBar, each item a Row with an icon and its action
 
 ## Gold example
 

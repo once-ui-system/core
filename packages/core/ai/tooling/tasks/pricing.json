@@ -44,6 +44,8 @@
   "quality": {
     "sectionGap": "Sections 104 apart (`gap=\"104\"` on the page column)",
     "tierPanel": "Each tier is a `Column background=\"surface\" border radius=\"l\"`, not a Card",
-    "highlightedTier": "The highlighted tier: `border=\"brand-alpha-medium\"` and a Background gradient glow, nothing else"
+    "highlightedTier": "The highlighted tier: `border=\"brand-alpha-medium\"` and a Background gradient glow, nothing else",
+    "hero": "The hero is left-aligned: headline, one line, and the monthly/yearly SegmentedControl whose selected state is plain; never a centred stack of boxes",
+    "proof": "Each feature section has one focal point (a large stat in display type or a screenshot), alternating sides; every other section sits on a `background=\"surface\"` band"
   }
 }

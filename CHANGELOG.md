@@ -26,6 +26,15 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **A link in a `Table` cell reads as the row's text.** A record's name made a `SmartLink`
+  took the brand link colour, so a list of users read as a column of blue links. Links in
+  cells are now neutral and underline on hover; a `Button` in a cell keeps its own look.
+- **Agent guidance for the screens agents lost on looks.** The quality bars of the
+  list-page, app-shell, auth and pricing bundles now ask for neutral name cells, a status
+  column kept on phones, a wrapping toolbar, a two-column record page, a full home view,
+  narrow settings forms with Save under them, quiet nav groups, a numbered step indicator
+  with a sectioned review and a welcome checklist, and a left-aligned pricing hero with one
+  focal point per section.
 - **A scrolling `Column` keeps its children at their own height.** Every Once UI box is a
   flex item, and one that hides its overflow (a card that clips its photo to the radius,
   `Media`) may shrink to nothing: a list of such cards in a `Column overflowY="auto"`

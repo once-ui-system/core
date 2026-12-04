@@ -605,7 +605,11 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - Title and one primary Button in a Row that stacks at s; per-record actions belong in the Table's actions, not the header
 - A component cell (name with email, a status Tag) carries its text as children — Table searches and sorts by the text inside each cell
-- Tag with a tone and a text label, never colour alone
+- The name cell: the name as neutral-strong text (a SmartLink in a cell is neutral, not brand), the email under it as weak small text
+- At s the Table keeps name and status: hide the secondary columns (email, joined) with `hide: { s: true }`, never the status
+- Search, filters and the count in one Row with `wrap`; each Select gets a minWidth so its value never clips
+- The record's page: two columns (sectioned facts left; a side Column with status, owner and dates) that stack at m; its Avatar size l at most
+- Tag with a tone, a prefixIcon and a text label, never colour alone
 - Offer the way back (clear the filter), not only 'No results'
 - Icon actions with tooltips; destructive ones take tone="danger"
 - Records with a location: a Map beside the list (MapMarkers with cluster, activeId = the hovered row, bounds = the results' positions); it stacks under the list at s
