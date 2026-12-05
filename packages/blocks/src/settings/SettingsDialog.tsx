@@ -147,6 +147,7 @@ function SettingsDialogPanel({
       maxWidth="64rem"
       height={compact ? undefined : "44rem"}
       closeLabel={labels.common.close}
+      background="page"
     >
       <Row
         as="header"
@@ -157,7 +158,6 @@ function SettingsDialogPanel({
         paddingY="12"
         paddingLeft="24"
         paddingRight="12"
-        borderBottom
       >
         <Heading id={titleId} as="h2" textVariant="heading-strong-m">
           {heading}
@@ -175,12 +175,13 @@ function SettingsDialogPanel({
           density="compact"
           aria-label={labels.common.nav}
           width={phone ? undefined : "18rem"}
-          fillWidth={phone}
+          fill={phone}
+          fillHeight={!phone}
           flex={phone ? 1 : 0}
-          fillHeight
           gap="4"
-          padding="12"
-          borderRight={!phone}
+          paddingX="12"
+          paddingBottom="12"
+          paddingTop="4"
           overflowY="auto"
           hide={phone && !showList}
         >
@@ -241,33 +242,43 @@ function SettingsDialogPanel({
           )}
         </Nav>
         <Column
-          as="section"
-          aria-label={typeof active?.label === "string" ? active.label : undefined}
           fill
           minWidth={0}
-          overflowY="auto"
+          gap="4"
+          paddingRight="8"
+          paddingBottom="8"
+          paddingLeft={phone ? "8" : undefined}
           hide={phone && showList}
         >
-          {active && (
-            <>
-              {phone && (
-                <Row vertical="center" gap="8" paddingX="12" paddingTop="12">
-                  <IconButton
-                    icon="chevronLeft"
-                    variant="tertiary"
-                    tooltip={labels.common.back}
-                    onClick={() => setShowList(true)}
-                  />
-                  <Heading as="h3" textVariant="heading-strong-s">
-                    {active.label}
-                  </Heading>
-                </Row>
-              )}
+          {phone && active && (
+            <Row vertical="center" gap="8" paddingX="4">
+              <IconButton
+                icon="chevronLeft"
+                variant="tertiary"
+                tooltip={labels.common.back}
+                onClick={() => setShowList(true)}
+              />
+              <Heading as="h3" textVariant="heading-strong-s">
+                {active.label}
+              </Heading>
+            </Row>
+          )}
+          {/* The open section floats on a surface, as a dashboard's main area does. */}
+          <Column
+            as="section"
+            aria-label={typeof active?.label === "string" ? active.label : undefined}
+            fill
+            minHeight={0}
+            overflowY="auto"
+            background="surface"
+            radius="l"
+          >
+            {active && (
               <Column fillWidth padding={phone ? "16" : "32"}>
                 {active.content}
               </Column>
-            </>
-          )}
+            )}
+          </Column>
         </Column>
       </Row>
     </Dialog>
