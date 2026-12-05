@@ -21,6 +21,15 @@ item (see `ROADMAP.md`, Week 4).
   dropdown closes. New props `swatches` and `pickerLabels`; `picker="native"` keeps the
   browser's picker.
 - **`StylePanel`'s custom colour** opens the same picker, through `ColorButton`.
+- **`MediaLibrary`'s folder tree is one size smaller** (`FileTree size="s"`, 28px rows in
+  small text), and its empty state sits in the middle of the grid area. New prop
+  `emptyVisual` draws your mascot or illustration there in place of the image icon.
+
+### Added
+
+- **`FileTree` `size`**: `"m"` (default, 32px rows) or `"s"` (28px rows in small text).
+- **`FileTree` folders open with motion**: the rows grow in from no height and fade in
+  (off under reduced motion). Closing stays immediate.
 
 ### Fixed
 

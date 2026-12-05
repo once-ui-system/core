@@ -12,6 +12,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - renderItem?: ( item: FileTreeItem, state: { selected: boolean; expanded: boolean; depth: number }, ) => React.ReactNode
 - emptyState, loadingState?: React.ReactNode
 - loading?: boolean = false
+- size?: "s" | "m" = m
 
 ## Types
 
