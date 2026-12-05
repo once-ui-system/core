@@ -8,6 +8,7 @@ import {
   IconButton,
   Input,
   Line,
+  Nav,
   NavItem,
   Row,
   Text,
@@ -85,8 +86,10 @@ function SettingsDialogPanel({
   const layout = useLayout();
   // Up to tablets core's Dialog already fills the screen, less a small inset;
   // on a phone the list and the open section also take turns.
-  const compact = layout.maxWidth("m");
-  const phone = layout.maxWidth("s");
+  // Width 0 is "not measured yet": lay out for a desktop until it is.
+  const measured = layout.width > 0;
+  const compact = measured && layout.maxWidth("m");
+  const phone = measured && layout.maxWidth("s");
   const id = useId();
   const titleId = `${id}-title`;
   const [selected, setSelected] = useState(defaultValue);
@@ -139,6 +142,7 @@ function SettingsDialogPanel({
       onClose={onClose}
       title={heading}
       flush
+      showClose={false}
       aria-labelledby={titleId}
       maxWidth="64rem"
       height={compact ? undefined : "44rem"}
@@ -167,8 +171,8 @@ function SettingsDialogPanel({
         />
       </Row>
       <Row fill minHeight={0} overflow="hidden">
-        <Column
-          as="nav"
+        <Nav
+          density="compact"
           aria-label={labels.common.nav}
           width={phone ? undefined : "18rem"}
           fillWidth={phone}
@@ -235,7 +239,7 @@ function SettingsDialogPanel({
               ))}
             </Column>
           )}
-        </Column>
+        </Nav>
         <Column
           as="section"
           aria-label={typeof active?.label === "string" ? active.label : undefined}
