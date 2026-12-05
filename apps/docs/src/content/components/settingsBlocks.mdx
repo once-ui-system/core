@@ -73,21 +73,27 @@ feature switches) stay on their own page in `SettingsLayout`.
     {
       code:
 `import { AccountSettings, SettingsDialog, useSettingsDialog } from "@once-ui-system/blocks";
+import { Button } from "@once-ui-system/core";
 
-const settings = useSettingsDialog(); // reads and writes ?settings=
-
-<Button onClick={() => settings.openSettings()}>Settings</Button>
-<SettingsDialog
-  {...settings.dialogProps}
-  sections={[
-    { value: "account", label: "Account", icon: "person",
-      keywords: ["name", "email", "photo"],
-      content: <AccountSettings adapter={account} /> },
-    { value: "notifications", label: "Notifications", icon: "bell",
-      group: "app", content: <NotificationSettings /> },
-  ]}
-  links={[{ label: "API keys", href: "/settings/api-keys", icon: "key" }]}
-/>`,
+export function AppSettings({ account }) {
+  const settings = useSettingsDialog(); // reads and writes ?settings=
+  return (
+    <>
+      <Button onClick={() => settings.openSettings()}>Settings</Button>
+      <SettingsDialog
+        {...settings.dialogProps}
+        sections={[
+          { value: "account", label: "Account", icon: "person",
+            keywords: ["name", "email", "photo"],
+            content: <AccountSettings adapter={account} /> },
+          { value: "notifications", label: "Notifications", icon: "bell",
+            group: "app", content: "Notification rows" },
+        ]}
+        links={[{ label: "API keys", href: "/settings/api-keys", icon: "key" }]}
+      />
+    </>
+  );
+}`,
       language: "tsx",
       label: "SettingsDialog"
     }
