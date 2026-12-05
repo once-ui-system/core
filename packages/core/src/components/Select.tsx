@@ -693,7 +693,6 @@ const Select = ({
               // Space under the search field only: without one, the
               // dropdown's own padding is the same above and below the list.
               paddingTop={searchable ? "4" : undefined}
-              gap="2"
               // The highlight follows the pointer, as it did when the options
               // took focus, so the active option is the one under it. Only
               // when the pointer moves: the list scrolling under a resting

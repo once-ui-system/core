@@ -73,6 +73,20 @@ const CountFx = ({
     }
   };
 
+  // The wheels print digits only; put the thousands separator back between
+  // groups of three, counted from the right.
+  const withSeparators = (digits: React.ReactNode[]) => {
+    if (!separator) return digits;
+    const out: React.ReactNode[] = [];
+    digits.forEach((digit, index) => {
+      const fromRight = digits.length - index;
+      out.push(digit);
+      if (fromRight > 1 && (fromRight - 1) % 3 === 0)
+        out.push(<span key={`separator-${fromRight}`}>{separator}</span>);
+    });
+    return out;
+  };
+
   // Wheel animation: create digit wheels
   const renderWheelDigits = (currentValue: number, targetValue: number) => {
     const currentStr = currentValue.toString().padStart(targetValue.toString().length, "0");
@@ -136,13 +150,13 @@ const CountFx = ({
           key={index}
           style={{
             height: "1em",
-            width: "0.8em",
-            marginLeft: "-0.125em",
-            marginRight: "-0.125em",
+            lineHeight: "1em",
             position: "relative",
             isolation: "isolate",
           }}
         >
+          {/* The target digit, unseen, sizes the strip to the glyph's own width. */}
+          <span style={{ visibility: "hidden" }}>{targetDigit}</span>
           {wheelDigits}
         </Row>
       );
@@ -211,14 +225,7 @@ const CountFx = ({
       }
 
       return (
-        <Row
-          key={index}
-          style={{
-            height: "1em",
-            marginLeft: "-0.125em",
-            marginRight: "-0.125em",
-          }}
-        >
+        <Row key={index} style={{ height: "1em" }}>
           <Row
             align="center"
             inline
@@ -226,10 +233,13 @@ const CountFx = ({
             style={{
               opacity: 1,
               height: "2em",
-              width: "0.8em",
+              lineHeight: "1em",
+              position: "relative",
               isolation: "isolate",
             }}
           >
+            {/* The target digit, unseen, sizes the strip to the glyph's own width. */}
+            <span style={{ visibility: "hidden" }}>{targetDigit}</span>
             {wheelDigits}
           </Row>
         </Row>
@@ -329,11 +339,16 @@ const CountFx = ({
       <span ref={ref}>
         <Text
           {...text}
-          style={{ display: "flex", alignItems: "center", gap: "0.1em", ...text.style }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            fontVariantNumeric: "tabular-nums",
+            ...text.style,
+          }}
         >
           {/* The strips print 0-9 per digit; read the number instead. */}
           <span aria-hidden="true" style={{ display: "contents" }}>
-            {renderWheelDigits(displayValue, value)}
+            {withSeparators(renderWheelDigits(displayValue, value))}
           </span>
           <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
           {children}
@@ -347,11 +362,16 @@ const CountFx = ({
       <span ref={ref}>
         <Text
           {...text}
-          style={{ display: "flex", alignItems: "center", gap: "0.1em", ...text.style }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            fontVariantNumeric: "tabular-nums",
+            ...text.style,
+          }}
         >
           {/* The strips print 0-9 per digit; read the number instead. */}
           <span aria-hidden="true" style={{ display: "contents" }}>
-            {renderSmoothDigits(previousValueRef.current, value, animationProgress)}
+            {withSeparators(renderSmoothDigits(previousValueRef.current, value, animationProgress))}
           </span>
           <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
           {children}

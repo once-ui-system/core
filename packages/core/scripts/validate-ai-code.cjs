@@ -335,7 +335,7 @@ const SVG_PAINT_ATTR =
  * `hasLiteralColor` leaves SVG paint alone because a raw value is the only
  * thing those attributes take — but the raw value can still be a token:
  * `currentColor`, coloured from the wrapper with `onBackground`, or
- * `var(--brand-solid-strong)`. A hex there never follows the theme. Only
+ * `var(--brand-alpha)`. A hex there never follows the theme. Only
  * lower-case (intrinsic) elements: a component's `fill` is its own prop.
  * Returns the first offender and how many there are, or null.
  */
@@ -1662,7 +1662,7 @@ function validate(source, spec, iconNames, options = {}) {
     const more = paint.count > 1 ? ` (and ${paint.count - 1} more)` : "";
     add(
       "color.svgPaint",
-      `Literal colour in inline SVG: <${paint.element} ${paint.attr}="${paint.value}">${more} — paint with currentColor (set the colour with onBackground on the wrapper) or a token, var(--brand-solid-strong)`,
+      `Literal colour in inline SVG: <${paint.element} ${paint.attr}="${paint.value}">${more} — paint with currentColor (set the colour with onBackground on the wrapper) or a tone token, var(--brand-alpha) (solid tokens turn white or black under solid: "contrast")`,
     );
   }
 

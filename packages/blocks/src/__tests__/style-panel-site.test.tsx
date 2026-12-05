@@ -73,8 +73,8 @@ describe("StylePanel tiles", () => {
     );
     const effect = screen.getByRole("radiogroup", { name: "Effect" });
     const tiles = within(effect).getAllByRole("radio");
-    expect(tiles.map((tile) => tile.getAttribute("aria-checked"))).toHaveLength(3);
-    for (const name of ["Flat", "Plastic", "Glow"]) {
+    expect(tiles.map((tile) => tile.getAttribute("aria-checked"))).toHaveLength(4);
+    for (const name of ["Flat", "Plastic", "Glow", "Cartoon"]) {
       expect(within(effect).getByRole("radio", { name })).toBeInTheDocument();
     }
     // The sample is a picture: hidden, out of the Tab order, not a control.

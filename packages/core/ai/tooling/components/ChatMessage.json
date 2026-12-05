@@ -25,7 +25,8 @@
   "variant": "\"bubble\" | \"plain\" = bubble",
   "attachments": "ReactNode",
   "footer": "ReactNode",
-  "actions": "ReactNode"
+  "actions": "ReactNode",
+  "actionsPlacement": "\"side\" | \"below\" = side"
  },
  "tags": [
   "chat"

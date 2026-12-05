@@ -1,4 +1,4 @@
-import { landingStructureIds, LandingPage, landingExamplePlans } from "@once-ui-system/blocks";
+import { LandingPage, landingExamplePlans, landingStructureIds } from "@once-ui-system/blocks";
 import { notFound } from "next/navigation";
 import { artwork } from "./artwork";
 

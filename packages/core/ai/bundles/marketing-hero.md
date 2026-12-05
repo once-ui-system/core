@@ -37,7 +37,7 @@ For a product's own landing page or homepage hero. The template hero (a text-eff
 | `center` | `horizontal="center" vertical="center"` |
 | `maxWidth="l"` | `fillWidth maxWidth="l"` |
 | `fillWidth` | `fillWidth minWidth={0}` |
-| `width={32}` (token: `32` = `"32"` = 2rem), `maxWidth="40rem"` | `maxWidth={40}` for 40rem (2.x; `40` is now 2.5rem) |
+| `width="20rem"`, `height="11rem"`, `maxWidth="40rem"`; `width={32}` is 32 px | `width={20}`, `height={11}`, `maxWidth={40}` for rem (2.x): a bare number is px, so a 20 px pane, an 11 px photo |
 | `border` | `border="neutral-alpha-weak"` |
 | `<Logo wordmark={{ light, dark }} />` | a `<Logo showIn="dark">` and a `<Logo showIn="light">` |
 | `<Column paddingX="8"><Text>…</Text></Column>` | `paddingX` on a `Text`: Text and Heading take no padding |
@@ -274,6 +274,10 @@ Mixins: LeafProps.
 - active?: boolean
 - replay?: string | number
 - variant?: "line" | "solid" = line
+- box?: boolean | "tint" | "outline" | "solid" | "gradient"
+- shape?: "square" | "circle" = square
+- tone?: Tone = neutral
+- background, border?: Colors | ColorAlpha
 
 ### Input
 Mixins: LeafProps.
@@ -510,7 +514,7 @@ type SchemeScale = Partial< Record<SchemeRampWeight | "600-15" | "600-30" | "600
 type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
-type SolidStyle = "flat" | "plastic" | "glow"
+type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 type Speed = number | "medium" | "slow" | "fast"
@@ -540,6 +544,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - A display face reaches Heading only through --font-heading: load it with next/font as variable: "--font-x", put that class on the StyleScope or above it, and pass fonts={{ heading: "var(--font-x)" }}. Never heading: "var(--font-heading)" (a variable that names itself is invalid, and headings fall back to the body sans). Check the first screenshot: are the headings in the display face?
 - StyleScope sets a look but paints nothing: pageBackground and surfaceBackground only define the variables. A light paper card inside a dark page needs background="page" (or "surface") on the StyleScope itself, or its dark text sits on the dark page.
 - x/y are percent positions of the container (50/50 = center).
+- An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
 - A Button or IconButton passed as a Dropdown trigger renders a real <button type="button"> with aria-haspopup and aria-expanded, reachable by keyboard. Pass it as trigger as is; never add type="button" or a no-op onClick, or wrap it in a focusable Row, to make it one.

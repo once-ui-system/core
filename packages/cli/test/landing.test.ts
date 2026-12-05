@@ -40,8 +40,34 @@ describe("once-ui landing", () => {
     expect(loaded.landingStructureIds).toEqual(["from-the-app"]);
   });
 
-  it("ships the three structures", () => {
-    expect(kit.landingStructureIds).toEqual(["scene", "editorial", "document"]);
+  it("ships the structures", () => {
+    expect(kit.landingStructureIds).toEqual(["scene", "editorial", "document", "cinema", "tour"]);
+  });
+
+  it("drafts a plan from three words, which the check refuses until the copy is written", async () => {
+    const dir = tmp();
+    expect(
+      await landing(["plan"], {
+        dir,
+        kit,
+        write: true,
+        preset: "interstellar,documentation,realistic",
+        product: "Fjell",
+      }),
+    ).toBe(0);
+    const plan = JSON.parse(readFileSync(join(dir, "landing.plan.json"), "utf8"));
+    expect(plan.structure).toBe("editorial");
+    expect(plan.motion.moment.effect).toBe("Nebula");
+    expect(await landing(["check"], { dir, kit })).toBe(1);
+    expect(printed()).toContain("draft-copy");
+    await expect(landing(["plan"], { dir: tmp(), kit, preset: "lunar,docs,real" })).rejects.toThrow(
+      /not a world/,
+    );
+  });
+
+  it("lists the preset words", async () => {
+    expect(await landing(["presets"], { dir: tmp(), kit })).toBe(0);
+    expect(printed()).toContain("interstellar");
   });
 
   it("lists the structures, or one", async () => {

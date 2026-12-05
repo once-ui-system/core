@@ -20,7 +20,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Theme**: StyleScope, ThemeInit
 - **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx)
-- **Landing page sections** (from `blocks`): AboutSection, ContactSection, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingPage, LogoCloud, LogosSection, PricingSection, Sections, StatsSection, TeamSection, TestimonialsSection
+- **Landing page sections** (from `blocks`): AboutSection, ClosingCta, ComparisonSection, ContactSection, CountingStats, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingEffectSlot, LandingPage, LogoCloud, LogosSection, MomentBand, PricingSection, Sections, StageHeader, StatsSection, TeamSection, TestimonialsSection
 - **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
 - **Decoration**: Arrow, Background, BlobFx (fx), Effect (fx), Line, Mask, MatrixFx (fx), ParticleFx (fx), WeatherFx (fx)
 - **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles

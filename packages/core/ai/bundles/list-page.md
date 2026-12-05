@@ -16,7 +16,7 @@ This file is complete: the rules, the props, mixins and types of every component
 | `center` | `horizontal="center" vertical="center"` |
 | `maxWidth="l"` | `fillWidth maxWidth="l"` |
 | `fillWidth` | `fillWidth minWidth={0}` |
-| `width={32}` (token: `32` = `"32"` = 2rem), `maxWidth="40rem"` | `maxWidth={40}` for 40rem (2.x; `40` is now 2.5rem) |
+| `width="20rem"`, `height="11rem"`, `maxWidth="40rem"`; `width={32}` is 32 px | `width={20}`, `height={11}`, `maxWidth={40}` for rem (2.x): a bare number is px, so a 20 px pane, an 11 px photo |
 | `border` | `border="neutral-alpha-weak"` |
 | `<Logo wordmark={{ light, dark }} />` | a `<Logo showIn="dark">` and a `<Logo showIn="light">` |
 | `<Column paddingX="8"><Text>…</Text></Column>` | `paddingX` on a `Text`: Text and Heading take no padding |
@@ -354,6 +354,10 @@ Mixins: LeafProps.
 - active?: boolean
 - replay?: string | number
 - variant?: "line" | "solid" = line
+- box?: boolean | "tint" | "outline" | "solid" | "gradient"
+- shape?: "square" | "circle" = square
+- tone?: Tone = neutral
+- background, border?: Colors | ColorAlpha
 
 ### Avatar
 Mixins: LeafProps.
@@ -584,6 +588,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - A form value is a Select with label, value and onValueChange: it closes on pick (a multiple Select stays open while picking) and draws its own chevron (a suffix you pass replaces it); never rebuild it from Dropdown and Options. A toolbar sort, filter or action picker is not a form value: use a Dropdown with Options behind a secondary Button with suffixIcon="chevronDown" that names the current choice.
 - Positions are [longitude, latitude], not [lat, lng]. Map needs a height (or fill inside a sized parent); it shadows the global Map, so import it as another name in a file that also uses new Map().
+- An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
 - A Button or IconButton passed as a Dropdown trigger renders a real <button type="button"> with aria-haspopup and aria-expanded, reachable by keyboard. Pass it as trigger as is; never add type="button" or a no-op onClick, or wrap it in a focusable Row, to make it one.
@@ -600,7 +605,11 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - Title and one primary Button in a Row that stacks at s; per-record actions belong in the Table's actions, not the header
 - A component cell (name with email, a status Tag) carries its text as children — Table searches and sorts by the text inside each cell
-- Tag with a tone and a text label, never colour alone
+- The name cell: the name as neutral-strong text (a SmartLink in a cell is neutral, not brand), the email under it as weak small text
+- At s the Table keeps name and status: hide the secondary columns (email, joined) with `hide: { s: true }`, never the status
+- Search, filters and the count in one Row with `wrap`; each Select gets a minWidth so its value never clips
+- The record's page: two columns (sectioned facts left; a side Column with status, owner and dates) that stack at m; its Avatar size l at most
+- Tag with a tone, a prefixIcon and a text label, never colour alone
 - Offer the way back (clear the filter), not only 'No results'
 - Icon actions with tooltips; destructive ones take tone="danger"
 - Records with a location: a Map beside the list (MapMarkers with cluster, activeId = the hovered row, bounds = the results' positions); it stacks under the list at s

@@ -104,6 +104,31 @@
   }
 }
 
+/* Under the message: no centring against the row, and it starts at the
+ * message's edge so the icons line up with the text above them. */
+.actionsBelow {
+  align-self: flex-start;
+  margin-inline-start: calc(-1 * var(--static-space-8));
+}
+
+/* ChatMessageList's jump to the latest message: a zero-height row stuck to
+ * the bottom of the scroll area, so it floats over the messages without
+ * adding height that would move them. */
+.jump {
+  position: sticky;
+  bottom: 0;
+  height: 0;
+  margin-top: calc(-1 * var(--chat-list-gap, var(--static-space-16)));
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+
+  > * {
+    pointer-events: auto;
+    transform: translateY(calc(-100% - var(--static-space-8)));
+  }
+}
+
 /* TypingIndicator */
 .dot {
   display: block;

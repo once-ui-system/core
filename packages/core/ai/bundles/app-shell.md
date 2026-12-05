@@ -16,7 +16,7 @@ This file is complete: the rules, the props, mixins and types of every component
 | `center` | `horizontal="center" vertical="center"` |
 | `maxWidth="l"` | `fillWidth maxWidth="l"` |
 | `fillWidth` | `fillWidth minWidth={0}` |
-| `width={32}` (token: `32` = `"32"` = 2rem), `maxWidth="40rem"` | `maxWidth={40}` for 40rem (2.x; `40` is now 2.5rem) |
+| `width="20rem"`, `height="11rem"`, `maxWidth="40rem"`; `width={32}` is 32 px | `width={20}`, `height={11}`, `maxWidth={40}` for rem (2.x): a bare number is px, so a 20 px pane, an 11 px photo |
 | `border` | `border="neutral-alpha-weak"` |
 | `<Logo wordmark={{ light, dark }} />` | a `<Logo showIn="dark">` and a `<Logo showIn="light">` |
 | `<Column paddingX="8"><Text>…</Text></Column>` | `paddingX` on a `Text`: Text and Heading take no padding |
@@ -328,6 +328,10 @@ Mixins: LeafProps.
 - active?: boolean
 - replay?: string | number
 - variant?: "line" | "solid" = line
+- box?: boolean | "tint" | "outline" | "solid" | "gradient"
+- shape?: "square" | "circle" = square
+- tone?: Tone = neutral
+- background, border?: Colors | ColorAlpha
 
 ### Grid
 Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.
@@ -620,6 +624,7 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 ## Gotchas
 
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
+- An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
 - A Button or IconButton passed as a Dropdown trigger renders a real <button type="button"> with aria-haspopup and aria-expanded, reachable by keyboard. Pass it as trigger as is; never add type="button" or a no-op onClick, or wrap it in a focusable Row, to make it one.
@@ -639,6 +644,9 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 - Below s the Sidebar is a drawer opened by a SidebarTrigger in the content; an app used on a phone adds a TabBar with a TabBarSidebarTrigger and mobileSide="bottom"
 - The content panel scrolls, not the page: height="100dvh" on the frame row, overflowY="auto" and minWidth={0} on main, background="surface" radius="l"
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- The home view is full: a row of StatTiles, recent records in a Table, and one progress or activity list; no half-empty page
+- Settings forms: fields in a Column with maxWidth="s", the Save Button under them on the left, never beside a field; notes are a Feedback with a tone, never a grey-filled box
+- Nav sections are quiet: a small weak label over each group, no bordered or filled group boxes
 
 ## Gold example
 

@@ -1,0 +1,297 @@
+// What no prop expresses in the motion slots: the masks that fade an effect
+// into the page, the bento's mixed spans, and pinned scroll letting go under
+// reduced motion. Layout, colour and spacing stay props.
+
+// Stage: the effect takes the far side of the frame and fades toward the words.
+.stageRight,
+.stageLeft {
+  width: 68%;
+}
+.stageRight {
+  right: 0;
+  mask-image: linear-gradient(to left, #000 55%, transparent);
+}
+.stageLeft {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 55%, transparent);
+}
+.stageBehind {
+  left: 0;
+  right: 0;
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+@media (max-width: 768px) {
+  .stageRight,
+  .stageLeft {
+    width: 100%;
+    opacity: 0.55;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 85%);
+  }
+}
+
+// The artwork stands on the stage's foot, over the effect's faded edge.
+.stageFoot {
+  background: var(--surface-background);
+}
+
+// Cinema: the field fades into the page at its foot.
+.cinemaField {
+  left: 0;
+  right: 0;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+// Or off to one side, the words free on the other.
+.cinemaRight,
+.cinemaLeft {
+  width: 72%;
+}
+.cinemaRight {
+  right: -8%;
+  mask-image: linear-gradient(to left, #000 50%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+.cinemaLeft {
+  left: -8%;
+  mask-image: linear-gradient(to right, #000 50%, transparent), linear-gradient(to bottom, #000 70%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 768px) {
+  .cinemaRight,
+  .cinemaLeft {
+    width: 130%;
+    opacity: 0.7;
+  }
+}
+
+// Moment: the line sits at the band's foot, where the effect is calmest,
+// over a scrim rising from the bottom so it reads on any effect.
+.momentScrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--page-background) 70%, transparent) 0%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+// A counted figure's unit (k, %, h) stands a hair off the digits.
+.statSuffix {
+  margin-left: 0.06em;
+}
+
+// Closing: the gradient field rising from the band's foot over a ruled horizon.
+.closing {
+  isolation: isolate;
+}
+.closingField {
+  pointer-events: none;
+  mask-image: radial-gradient(110% 140% at 100% 100%, #000 25%, transparent 75%);
+}
+.closingHorizon {
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    color-mix(in srgb, var(--neutral-on-background-strong) 6%, transparent) 23px,
+    color-mix(in srgb, var(--neutral-on-background-strong) 6%, transparent) 24px
+  );
+  mask-image: linear-gradient(to top, #000 0%, transparent 65%);
+}
+// The primary button carries a halo of the brand light.
+.closingActions a:first-child,
+.closingActions button:first-child {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand-solid-strong) 50%, transparent),
+    0 8px 32px -4px color-mix(in srgb, var(--brand-solid-strong) 70%, transparent);
+}
+
+// Bento: the first pictured tile wide and tall, the next ones wide, the rest
+// one cell each, packed densely.
+.bento {
+  grid-auto-rows: minmax(13rem, auto);
+  grid-auto-flow: dense;
+}
+.bentoBig {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.bentoWide {
+  grid-column: span 2;
+}
+.bentoTall {
+  grid-row: span 2;
+}
+@media (max-width: 768px) {
+  .bentoBig,
+  .bentoWide,
+  .bentoTall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+// Bento tiles with depth: a light falling from the top-left corner and a
+// brighter top edge, so the tiles read as lit objects, not flat panels.
+.tile {
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--neutral-on-background-strong) 10%, transparent),
+    0 24px 48px -24px color-mix(in srgb, #000 60%, transparent);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.tile:hover {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--brand-on-background-medium) 40%, transparent),
+    0 32px 64px -24px color-mix(in srgb, var(--brand-solid-strong) 35%, transparent);
+}
+.tileHalo {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--brand-solid-strong) 55%, transparent));
+  transform: scale(1.25);
+  transform-origin: left top;
+}
+
+// The big tile: a brand glow under its screen, and the screen tipped back in
+// perspective, running off the tile's bottom-right edge.
+.tileScreen {
+  margin-top: auto;
+  transform: perspective(1400px) rotateX(10deg) rotateY(-16deg) rotateZ(2deg) translate(14%, 18%)
+    scale(1.06);
+  transform-origin: left top;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile:hover .tileScreen {
+  transform: perspective(1400px) rotateX(6deg) rotateY(-10deg) rotateZ(1deg) translate(10%, 12%)
+    scale(1.06);
+}
+@media (max-width: 768px) {
+  .tileScreen {
+    transform: none;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tileScreen {
+    transition: none;
+  }
+}
+
+// Pinned scroll: the frame holds while the steps pass; under reduced motion
+// it lets go and the page is a plain list.
+.pinnedInline {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .pinnedInline {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinnedFrame {
+    position: static !important;
+  }
+  .pinnedStep {
+    min-height: 0 !important;
+  }
+}
+
+// Section heads: the section's number, large, faint and in the mono face.
+.ghostIndex {
+  font-family: var(--font-code);
+  font-size: var(--font-size-display-l);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--neutral-alpha-medium);
+}
+
+// A pictured tile stands on a field of the brand's colours that bleeds off
+// its lower edge; the next one leans warm, toward the accent.
+.tileField,
+.tileFieldWarm {
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 75%);
+}
+.tileField {
+  background:
+    radial-gradient(60% 70% at 85% 100%, var(--accent-alpha), transparent 70%),
+    radial-gradient(70% 80% at 25% 105%, var(--brand-alpha), transparent 70%),
+    radial-gradient(50% 60% at 60% 70%, color-mix(in srgb, var(--brand-alpha) 60%, var(--accent-alpha)), transparent 70%);
+  opacity: 0.85;
+}
+.tileFieldWarm {
+  background:
+    radial-gradient(70% 70% at 80% 100%, var(--brand-alpha), transparent 70%),
+    radial-gradient(70% 70% at 20% 90%, var(--accent-alpha), transparent 70%);
+  opacity: 0.8;
+}
+// The small tiles: a corner of fine dots under the icon's glow.
+.tileDots {
+  pointer-events: none;
+  background-image: radial-gradient(var(--neutral-alpha-medium) 1px, transparent 1.4px);
+  background-size: 10px 10px;
+  mask-image: radial-gradient(70% 70% at 0% 0%, #000, transparent 70%);
+}
+
+// Stats: figures in a gradient from the accent to the brand.
+.statFigure {
+  background-image: linear-gradient(100deg, var(--brand-alpha), var(--accent-alpha) 150%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+.lineWave {
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+.lineWaveA {
+  animation: landing-wave-drift 14s ease-in-out infinite alternate;
+}
+.lineWaveB {
+  animation: landing-wave-drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes landing-wave-drift {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineWaveA,
+  .lineWaveB {
+    animation: none;
+  }
+}
+
+// Cinema's title card: two lines that step across, and the contents' dotted leaders.
+.titleCard {
+  text-align: center;
+  line-height: 1.02;
+}
+.titleLineOne,
+.titleLineTwo {
+  display: block;
+}
+.titleLineOne {
+  padding-right: 1.4em;
+}
+.titleLineTwo {
+  padding-left: 1.4em;
+}
+@media (max-width: 768px) {
+  .titleLineOne,
+  .titleLineTwo {
+    padding: 0;
+  }
+}
+.leader {
+  border-bottom: 1px dotted var(--neutral-alpha-strong);
+  margin-bottom: 0.35em;
+}
+.spaced {
+  letter-spacing: 0.14em;
+}

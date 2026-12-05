@@ -28,7 +28,7 @@ type Density = "normal" | "compact" | "spacious"
 type ScalingSize = "100" | "90" | "110" | "95" | "105"
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 // type ScrollerLabels: optional strings previous next
-type SolidStyle = "flat" | "plastic" | "glow"
+type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 type StyleFontsRowProps = { pairs?: readonly StylePanelFontPair[]; value?: string; onValueChange?: (value: string) => void; more?: ReactNode; defaultMoreOpen?: boolean }

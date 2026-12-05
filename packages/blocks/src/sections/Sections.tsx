@@ -1,5 +1,6 @@
 import { type ComponentType, Fragment, type ReactNode } from "react";
 import { AboutSection } from "./AboutSection.js";
+import { ComparisonSection } from "./ComparisonSection.js";
 import { ContactSection } from "./ContactSection.js";
 import { CtaSection } from "./CtaSection.js";
 import { FaqSection } from "./FaqSection.js";
@@ -31,6 +32,7 @@ export const sectionComponents: Record<SectionType, AnySection> = {
   logos: LogosSection,
   cta: CtaSection,
   contact: ContactSection,
+  comparison: ComparisonSection,
 };
 
 /** One stored section: its type, its props, and an id that stays when the list is reordered. */

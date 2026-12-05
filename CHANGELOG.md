@@ -13,6 +13,86 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
+  under the button, the same on every browser, as `ColorInput` has since 3.2. A pick
+  previews through `onValueChange` and commits once through `onValueCommit` when the
+  dropdown closes. New props `swatches` and `pickerLabels`; `picker="native"` keeps the
+  browser's picker.
+- **`StylePanel`'s custom colour** opens the same picker, through `ColorButton`.
+
+## [3.4.0] - 2026-12-05
+
+Minor. Agents build the screens they used to lose on looks: the Pro editor and listing
+layouts hold together at 1440 and 390, a record's name in a table no longer reads as a
+column of blue links, and the list, app shell, onboarding and pricing bundles ask for the
+look that won blind comparisons. New: `Icon box`, the cartoon solid style, ParticleFx that
+gathers into a mark, and phase 2 of the landing kit. Everything is additive.
+`foundations`, `fx` and `blocks` are 3.4.0 too (blocks needs core and fx 3.4); the CLI is
+0.3.0.
+
+### Added
+
+- **Cartoon solid style.** `data-solid-style="cartoon"` (StylePanel: Cartoon) draws solid
+  controls with a hard ink outline and an offset shadow, and a primary Button pushes onto its
+  shadow while pressed. The ink is mixed on the control, so it follows nested themes.
+- **`ParticleFx` draws on a canvas and can gather into a mark** (fx). `shape` (`"star"`,
+  `"ring"`, `"diamond"` or your own points in a -1…1 box) gathers the `gather` share of the
+  field around `focus`; `sparks`, `sparkColor`, `glow`, `orbits` and `entrance` finish the
+  scene. Particles twinkle by default (`twinkle={false}`). It renders one canvas instead of a
+  div per particle; existing props keep their meaning. `CountFx` wheels keep their
+  thousands separator.
+- **Landing kit phase 2** (blocks, CLI). A plan takes a preset of three words (world,
+  purpose, rendering) and five motion slots (Stage, Proof, Show, Moment, Accents); the kit
+  draws core's GradientFx and ParticleFx and takes Pro effects through `renderEffect`. Two
+  new structures, Cinema and Tour. `once-ui landing plan --preset world,purpose,rendering` drafts
+  `landing.plan.json`; `once-ui landing presets` lists the axes.
+- **`Icon box`: the icon in a box.** `box` draws it in a square: `tint` (`box` alone),
+  `outline`, `solid` or `gradient`, in a `tone` (Tag's), `shape="circle"` to round it.
+  `size` sets the box at 24, 32, 40, 48 and 64 px with the glyph sized to fit;
+  `background` and `border` take any colour, `"brand/12"` too, over the tone's. It replaces
+  the `Row` with padding, radius and a background around an `Icon` that our apps built
+  395 times; the agent harness says so.
+- `ChatMessage` `actionsPlacement="below"`: actions sit in a row under the message instead of beside it, as AI assistants place copy and regenerate, so a long answer keeps the full width on a phone. `"side"` stays the default.
+- `ChatMessageList` jump to latest: while the reader is scrolled up, a round arrow button floats over the bottom of the list and scrolls back to the newest message, with a dot when something new arrived meanwhile. On with `stickToBottom`; `jumpToLatest={false}` turns it off, `jumpLabel` words it.
+
+### Fixed
+
+- **`Option`s in any list sit 2px apart,** so a hovered or selected row no longer touches its
+  neighbour in Select, Combobox and menus.
+- **A link in a `Table` cell reads as the row's text.** A record's name made a `SmartLink`
+  took the brand link colour, so a list of users read as a column of blue links. Links in
+  cells are now neutral and underline on hover; a `Button` in a cell keeps its own look.
+- **Agent guidance for the screens agents lost on looks.** The quality bars of the
+  list-page, app-shell, auth and pricing bundles now ask for neutral name cells, a status
+  column kept on phones, a wrapping toolbar, a two-column record page, a full home view,
+  narrow settings forms with Save under them, quiet nav groups, a numbered step indicator
+  with a sectioned review and a welcome checklist, and a left-aligned pricing hero with one
+  focal point per section.
+- **A scrolling `Column` keeps its children at their own height.** Every Once UI box is a
+  flex item, and one that hides its overflow (a card that clips its photo to the radius,
+  `Media`) may shrink to nothing: a list of such cards in a `Column overflowY="auto"`
+  squashed into the pane's height, text cut off, instead of scrolling. Foundations'
+  utilities now hold the children of a scrolling column (`overflowY` or `overflow` `auto`
+  or `scroll`) at `flex-shrink: 0`, at no specificity, so a child that opts in to
+  shrinking (`fillHeight`, `fill`, `minHeight={0}`, a `flex` value) still does. Rows are
+  unchanged. Found by the December 2026 benchmark, where a listings page rendered its
+  results as empty strips.
+
+### Changed
+
+- **Agent harness: sizes in rem are strings.** The 2.x habit of `height={11}` for 11rem
+  sized a listing photo 11 px and an editor's inspector 20 px in two benchmark runs. The
+  rules table every bundle carries now leads with `width="20rem"` against `width={20}`,
+  and the block `npx once-ui-init-agent` writes into an app's AGENTS.md and CLAUDE.md says
+  a bare number is px. (`validate-ai-code` already reported it as `size.rem`.)
+- **Agent harness: the editor shell has an inspector.** The `editor` bundle taught a
+  two-pane `SplitView` only, so agents building a video editor put the inspector in a tab
+  beside the media bin on desktop. The layout shell and gold example now add a third,
+  fixed pane beside the SplitView (`width="18rem"`, the SplitView `flex={1}`, hidden
+  below `m` for a `Drawer`), and its quality bar says never a tab on desktop.
+
 ## [3.3.1] - 2026-12-03
 
 Patch, the same day as 3.3.0: the runtime catalog made `maplibre-gl` required. Apps that
@@ -254,6 +334,9 @@ icons. `@once-ui-system/foundations` (the icon motion tokens and the new utility
   `RichTextEditor` now uses the built-in `undo` and `redo`.
 
 ### Changed
+
+- **The `brush` icon is an upright flat brush** (handle, ferrule, bristles with two splits) instead of
+  the diagonal round brush, so it reads at 16 px and matches the set's upright drawings.
 
 - **Common inline styles are utility classes now.** Core wrote the same declarations inline
   on nearly every page; they are foundations classes instead, so a page carries less inline
@@ -1476,6 +1559,18 @@ entry below that had landed by then:
   rows each side and scrolls the rest. Near a viewport edge, and on a searchable or multiple
   Select, it opens as the usual dropdown. The default stays `"dropdown"`. `DropdownWrapper`
   takes the same behaviour as `alignSelected`.
+- **`ParticleFx` draws on a canvas and can gather into a mark.** `shape` (`"star"`,
+  `"ring"`, `"diamond"` or your own points in a -1…1 box) gathers the `gather` share of the
+  field around `focus`; `sparks` and `sparkColor` light a few of them up, and `glow`,
+  `orbits` and `entrance` (particles fly in from scattered) finish the scene. Particles now
+  twinkle by default (`twinkle={false}` to turn it off). Existing props keep their meaning;
+  `intensity` is the pointer's reach as a percentage of the smaller side, as before.
+
+### Changed
+
+- **`ParticleFx` renders one canvas instead of a div per particle,** so a field of a
+  thousand stays smooth, and draws square, slightly varied particles. Under reduced motion
+  it now draws every particle, still, instead of capping at 30.
 
 ### Fixed
 

@@ -21,7 +21,7 @@ type ScalingSize = "100" | "90" | "110" | "95" | "105"
 type SchemeScale = Partial< Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string> >
 type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
-type SolidStyle = "flat" | "plastic" | "glow"
+type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 type SurfaceStyle = "filled" | "translucent"
 type Theme = "dark" | "light" | "system"

@@ -3,6 +3,9 @@ import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { TShirtSizes } from "../types.js";
 import { Button } from "./Button.js";
+import { ColorPicker, type ColorPickerLabels } from "./ColorPicker.js";
+import { Column } from "./Column.js";
+import { Dropdown } from "./Dropdown.js";
 import { Row } from "./Row.js";
 import { Text } from "./Text.js";
 
@@ -39,6 +42,16 @@ interface ColorButtonProps {
   /** Defaults to `secondary`. */
   variant?: "primary" | "secondary" | "tertiary";
   disabled?: boolean;
+  /**
+   * What a click opens. `"once"` (the default) is Once UI's `ColorPicker` in
+   * a dropdown: the same on every browser, with hex/RGB/OKLCH, the theme's
+   * colours and `swatches`. `"native"` is the browser's own picker, as before.
+   */
+  picker?: "once" | "native";
+  /** With `picker="once"`: colours offered as swatches, after the theme's. */
+  swatches?: string[];
+  /** With `picker="once"`: the picker's text, for a translated interface. */
+  pickerLabels?: ColorPickerLabels;
   /** Show the hex once a colour is picked (the default), or keep the label. */
   showValue?: boolean;
   id?: string;
@@ -49,9 +62,10 @@ interface ColorButtonProps {
 }
 
 /**
- * A compact colour trigger: a button with a swatch and the hex that opens the
- * browser's colour picker. For a custom colour beside a row of preset
- * swatches, where ColorInput's full field would be too heavy.
+ * A compact colour trigger: a button with a swatch and the hex that opens
+ * Once UI's ColorPicker (or, with `picker="native"`, the browser's). For a
+ * custom colour beside a row of preset swatches, where ColorInput's full
+ * field would be too heavy.
  */
 const ColorButton = ({
   value,
@@ -63,6 +77,9 @@ const ColorButton = ({
   variant = "secondary",
   disabled,
   showValue = true,
+  picker = "once",
+  swatches,
+  pickerLabels,
   id,
   "aria-describedby": describedBy,
   className,
@@ -94,6 +111,22 @@ const ColorButton = ({
     return () => input.removeEventListener("change", commit);
   }, []);
 
+  // Once UI's picker: drags update the draft, and closing on a new colour
+  // commits it once, as the native "change" event does.
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+  const togglePicker = (next: boolean) => {
+    setPickerOpen(next);
+    if (next) return;
+    const pending = draftRef.current;
+    if (pending !== undefined && pending.toLowerCase() !== (committed ?? "").toLowerCase()) {
+      commitRef.current(pending);
+    } else {
+      setDraft(undefined);
+    }
+  };
+
   const open = () => {
     const input = inputRef.current;
     if (!input || disabled) return;
@@ -109,35 +142,67 @@ const ColorButton = ({
     input.click();
   };
 
+  const button = (
+    <Button
+      id={id ?? fallbackId}
+      size={size}
+      variant={variant}
+      weight="default"
+      disabled={disabled}
+      onClick={picker === "native" ? open : undefined}
+      aria-describedby={describedBy}
+      aria-label={picked ? `${label}: ${shown.toUpperCase()}` : label}
+    >
+      <Row gap="8" vertical="center">
+        <Row
+          aria-hidden="true"
+          width="16"
+          height="16"
+          radius="xs"
+          border="neutral-alpha-medium"
+          style={{ background: picked ? shown : EMPTY_SWATCH }}
+        />
+        <Text
+          textVariant="label-default-s"
+          onBackground={picked ? "neutral-strong" : "neutral-medium"}
+        >
+          {picked && showValue ? shown.toUpperCase() : label}
+        </Text>
+      </Row>
+    </Button>
+  );
+
+  if (picker === "once") {
+    return (
+      <Row fitWidth className={className} style={style}>
+        <Dropdown
+          open={pickerOpen && !disabled}
+          onOpenChange={togglePicker}
+          placement="bottom-start"
+          minWidth="19.5rem"
+          trigger={button}
+        >
+          <Column padding="12" role="dialog" aria-label={label}>
+            <ColorPicker
+              style={{ width: "100%" }}
+              value={picked ? shown : "#888888"}
+              format="hex"
+              onValueChange={(next) => {
+                setDraft(next);
+                onValueChange?.(next);
+              }}
+              swatches={swatches}
+              labels={pickerLabels}
+            />
+          </Column>
+        </Dropdown>
+      </Row>
+    );
+  }
+
   return (
     <Row fitWidth className={className} style={style}>
-      <Button
-        id={id ?? fallbackId}
-        size={size}
-        variant={variant}
-        weight="default"
-        disabled={disabled}
-        onClick={open}
-        aria-describedby={describedBy}
-        aria-label={picked ? `${label}: ${shown.toUpperCase()}` : label}
-      >
-        <Row gap="8" vertical="center">
-          <Row
-            aria-hidden="true"
-            width="16"
-            height="16"
-            radius="xs"
-            border="neutral-alpha-medium"
-            style={{ background: picked ? shown : EMPTY_SWATCH }}
-          />
-          <Text
-            textVariant="label-default-s"
-            onBackground={picked ? "neutral-strong" : "neutral-medium"}
-          >
-            {picked && showValue ? shown.toUpperCase() : label}
-          </Text>
-        </Row>
-      </Button>
+      {button}
       {/* The native field: out of the Tab order and hidden from assistive
         technology (the button is the control), but laid over the button so
         the browser opens its picker there. */}

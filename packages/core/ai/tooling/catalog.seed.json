@@ -172,7 +172,7 @@
     "pairsWith": ["InlineCode", "Column"]
   },
   "ColorButton": {
-    "purpose": "Compact colour trigger: a button with a swatch and the hex that opens the native picker, committing when it closes",
+    "purpose": "Compact colour trigger: a button with a swatch and the hex that opens Once UI's ColorPicker, committing when it closes",
     "tags": ["form", "settings"],
     "pairsWith": ["ColorInput", "StylePanel"]
   },
@@ -201,6 +201,11 @@
     "purpose": "Button for hard-to-undo actions: press twice or hold to confirm",
     "tags": ["action", "form"],
     "pairsWith": ["Button", "Dialog"]
+  },
+  "ComparisonSection": {
+    "purpose": "Site section: product vs alternatives, table and chart",
+    "tags": ["marketing"],
+    "pairsWith": ["Sections"]
   },
   "ContactSection": {
     "purpose": "Site section: contact details as links",
@@ -394,8 +399,33 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "StageHeader": {
+    "purpose": "Landing part: section head, eyebrow, ghost index, two-tone title",
+    "tags": ["marketing"],
+    "pairsWith": ["CountingStats"]
+  },
+  "CountingStats": {
+    "purpose": "Landing part: figures counting up over a line wave",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["StageHeader"]
+  },
+  "ClosingCta": {
+    "purpose": "Landing part: closing poster on a gradient field",
+    "tags": ["marketing"],
+    "pairsWith": ["MomentBand"]
+  },
+  "MomentBand": {
+    "purpose": "Landing part: full-bleed effect band under one line",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["LandingEffectSlot"]
+  },
+  "LandingEffectSlot": {
+    "purpose": "Landing part: a plan's stage or moment effect, with fallback",
+    "tags": ["marketing", "effect"],
+    "pairsWith": ["MomentBand"]
+  },
   "LandingPage": {
-    "purpose": "Landing page drawn from a landing.plan.json",
+    "purpose": "Placeholder from a landing.plan.json; build the real page by hand",
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
@@ -851,7 +881,7 @@
     "pairsWith": ["PeerCursor", "AvatarGroup"]
   },
   "ParticleFx": {
-    "purpose": "Drifting particles that can react to the pointer, as an ambient layer",
+    "purpose": "Ambient particles that gather into a shape and react to the pointer",
     "tags": ["decoration", "effect"],
     "pairsWith": ["Background", "Effect"]
   },

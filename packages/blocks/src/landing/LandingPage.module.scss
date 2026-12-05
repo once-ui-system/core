@@ -20,3 +20,35 @@
 }
 
 // Scene keeps core's scale: the stage, not the type, carries the page.
+
+// Cinema: the titles set like film credits, the scale up a step further.
+.cinema {
+  --font-size-display-xl: clamp(3.25rem, 9vw, 8.5rem);
+  --line-height-display-xl: 0.94;
+  --font-size-display-l: clamp(2.5rem, 6vw, 5rem);
+  --line-height-display-l: 1;
+  --font-size-display-xs: clamp(2rem, 4vw, 3.25rem);
+  --line-height-display-xs: 1.05;
+}
+
+.credits {
+  letter-spacing: 0.32em;
+}
+
+// Tour: steps set a size up so each reads as a chapter.
+.tour {
+  --font-size-display-xs: clamp(1.75rem, 3.2vw, 2.75rem);
+  --line-height-display-xs: 1.08;
+}
+
+// Scene's rails: two hairlines down the page along the content's edges.
+.rails {
+  background-image:
+    linear-gradient(var(--neutral-alpha-weak), var(--neutral-alpha-weak)),
+    linear-gradient(var(--neutral-alpha-weak), var(--neutral-alpha-weak));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position:
+    calc(50% - var(--responsive-width-l) / 2 - 24px) 0,
+    calc(50% + var(--responsive-width-l) / 2 + 24px) 0;
+}

@@ -31,6 +31,20 @@ const fixtures: Record<string, Record<string, unknown>> = {
   SettingsLayout: { sections: [{ value: "a", label: "A", content: "Section A" }] },
   SettingsLabelsProvider: { children: "Labelled" },
   LandingPage: { plan: Blocks.editorialExamplePlan },
+  // The landing kit's parts take a section as a plan writes it.
+  ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },
+  CountingStats: {
+    section: { id: "figures", type: "stats", props: { items: [{ value: "38", label: "huts" }] } },
+  },
+  MomentBand: {
+    plan: Blocks.sceneExamplePlan,
+    moment: { effect: "GradientFx", line: "The weather decides." },
+  },
+  LandingEffectSlot: {
+    plan: Blocks.sceneExamplePlan,
+    effect: { effect: "GradientFx" },
+    slot: "stage",
+  },
 };
 
 const isComponent = (value: unknown) => {

@@ -6,7 +6,8 @@
   "plan": "!LandingPlan",
   "renderArtwork": "(name: string, section: LandingSectionPlan) => ReactNode",
   "renderCustom": "(section: LandingSectionPlan, index: number) => ReactNode",
-  "resolveHref": "SectionBaseProps[\"resolveHref\"]"
+  "resolveHref": "SectionBaseProps[\"resolveHref\"]",
+  "renderEffect": "RenderLandingEffect"
  },
  "tags": [
   "marketing"
@@ -16,6 +17,32 @@
  ],
  "mixinsRef": [],
  "types": {
+  "LandingAccent": [
+   "reveal",
+   "count",
+   "letter",
+   "tilt"
+  ],
+  "LandingEffectRequest": {
+   "name": "!string",
+   "props": "!Record<string, unknown>",
+   "slot": "!\"stage\" | \"moment\""
+  },
+  "LandingMomentPlan": {
+   "line": "!string",
+   "note": "string",
+   "after": "string",
+   "effect": "!string",
+   "props": "Record<string, unknown>",
+   "fallback": "{ effect: string; props?: Record<string, unknown> }"
+  },
+  "LandingMotion": {
+   "stage": "LandingStagePlan",
+   "proof": "LandingProofMotion",
+   "show": "LandingShowMotion",
+   "moment": "LandingMomentPlan",
+   "accents": "LandingAccent[]"
+  },
   "LandingPlan": {
    "$schema": "string",
    "version": "!number",
@@ -25,8 +52,20 @@
    "structure": "!LandingStructureId",
    "style": "LandingStyle",
    "masthead": "string[]",
+   "preset": "LandingPresetWords",
+   "motion": "LandingMotion",
    "sections": "!LandingSectionPlan[]"
   },
+  "LandingPresetWords": {
+   "world": "!string",
+   "purpose": "!string",
+   "rendering": "!string"
+  },
+  "LandingProofMotion": [
+   "marquee",
+   "carousel",
+   "still"
+  ],
   "LandingSectionPlan": {
    "id": "string",
    "type": "!LandingSectionType",
@@ -50,12 +89,27 @@
    "faq",
    "logos",
    "cta",
-   "contact"
+   "contact",
+   "comparison"
   ],
+  "LandingShowMotion": [
+   "track",
+   "still",
+   "bento",
+   "pinned"
+  ],
+  "LandingStagePlan": {
+   "side": "\"right\" | \"left\" | \"behind\"",
+   "effect": "!string",
+   "props": "Record<string, unknown>",
+   "fallback": "{ effect: string; props?: Record<string, unknown> }"
+  },
   "LandingStructureId": [
    "document",
    "scene",
-   "editorial"
+   "editorial",
+   "cinema",
+   "tour"
   ],
   "LandingStyle": {
    "theme": "\"light\" | \"dark\"",
@@ -63,13 +117,18 @@
    "accentSeed": "string",
    "neutralSeed": "string",
    "border": "\"rounded\" | \"playful\" | \"conservative\"",
+   "pageBackground": "string",
+   "surfaceBackground": "string",
    "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
   },
   "LandingWorld": {
    "place": "!string",
    "vibe": "string",
-   "vocabulary": "string[]"
+   "vocabulary": "string[]",
+   "object": "string",
+   "form": "string"
   },
+  "RenderLandingEffect": "(request: LandingEffectRequest) => ReactNode",
   "SectionBaseProps": {
    "layout": "string",
    "width": "string",

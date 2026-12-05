@@ -10,6 +10,9 @@
   "size": "TShirtSizes = s",
   "variant": "\"primary\" | \"secondary\" | \"tertiary\" = secondary",
   "disabled": "boolean",
+  "picker": "\"once\" | \"native\" = once",
+  "swatches": "string[]",
+  "pickerLabels": "ColorPickerLabels",
   "showValue": "boolean = true",
   "id": "string",
   "aria-describedby": "string",
@@ -26,6 +29,20 @@
  ],
  "mixinsRef": [],
  "types": {
+  "ColorPickerLabels": {
+   "area": "string",
+   "hue": "string",
+   "alpha": "string",
+   "eyeDropper": "string",
+   "format": "string",
+   "red": "string",
+   "green": "string",
+   "blue": "string",
+   "swatches": "string",
+   "brand": "string",
+   "accent": "string",
+   "neutral": "string"
+  },
   "TShirtSizes": [
    "s",
    "xl",

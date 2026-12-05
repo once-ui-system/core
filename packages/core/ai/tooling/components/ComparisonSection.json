@@ -1,0 +1,25 @@
+{
+ "name": "ComparisonSection",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "layout": "string",
+  "width": "string",
+  "eyebrow": "string",
+  "title": "string",
+  "description": "string",
+  "resolveHref": "(href: string) => string",
+  "columns": "string | string[]",
+  "rows": "{ label?: string; note?: string; values?: string }[]",
+  "points": "{ label?: string; values?: string }[]",
+  "measure": "string",
+  "footnote": "string"
+ },
+ "tags": [
+  "marketing"
+ ],
+ "pairsWith": [
+  "Sections"
+ ],
+ "mixinsRef": []
+}

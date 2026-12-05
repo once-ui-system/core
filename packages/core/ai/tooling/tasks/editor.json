@@ -1,12 +1,13 @@
 {
   "id": "editor",
   "title": "Editor shell",
-  "description": "A toolbar, a resizable two-pane split (layers and canvas) and a timeline spanning both — video editor, page builder, diff view",
+  "description": "A toolbar, a resizable two-pane split (layers and canvas), a fixed inspector pane beside it and a timeline spanning all three — video editor, page builder, diff view",
   "components": [
     "Column",
     "Row",
     "SplitView",
     "Scrubber",
+    "ScrubberWaveform",
     "ToggleButton",
     "IconButton",
     "Text",
@@ -17,6 +18,7 @@
     "Button"
   ],
   "recipes": [],
+  "omit": ["Avatar"],
   "screens": ["Drawer", "SegmentedControl", "ProgressBar"],
   "layout": "layouts.md#3-editor-shell",
   "example": "examples/editor.tsx",
@@ -32,8 +34,8 @@
   ],
   "quality": {
     "height": "The shell takes the viewport (height=\"100dvh\", never 100vh) and each pane scrolls on its own",
-    "panes": "overflowY=\"auto\" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named",
-    "timeline": "Scrubber is a sibling of the SplitView, spanning both panes; onGestureStart pauses playback",
+    "panes": "overflowY=\"auto\" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named; an inspector is a third pane beside the SplitView (width=\"18rem\", the SplitView flex={1}), a Drawer below m, never a tab on desktop",
+    "timeline": "Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform",
     "toolbar": "IconButtons with tooltips in a Row with borderBottom; one primary action at most",
     "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone=\"danger\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data",
     "writes": "Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: \"danger\" }) when the save fails"
