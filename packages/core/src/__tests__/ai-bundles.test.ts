@@ -73,11 +73,12 @@ describe("ai harness without spec.json", () => {
   // brings it to 33,303; the cap moves to 33,400. ComparisonSection (a
   // landing table and chart) and the landing kit's parts (StageHeader,
   // CountingStats, ClosingCta, MomentBand, LandingEffectSlot) bring it to
-  // 34,117; the cap moves to 34,200.
+  // 34,117; the cap moves to 34,200. SettingsDialog (personal settings in a
+  // dialog) brings it to 34,313; the cap moves to 34,400.
   // Agents no longer load the catalog (ai/index.md replaced it), but the
   // docs site, the MCP server and the studio still do.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(34_200);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(34_400);
   });
 });
 
