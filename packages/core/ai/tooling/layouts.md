@@ -101,7 +101,7 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
 
 ```tsx
 <Column fill>
-  <Row fill>
+  <Row fillWidth flex={1} minHeight={0}>
     <SplitView
       flex={1}
       leftPanel={<Column fill overflowY="auto">{/* layers, blocks, files */}</Column>}
@@ -110,6 +110,7 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
       minSplit={0.2}
       maxSplit={0.6}
       collapseBelow="s"
+      defaultPanel="right"
       labels={{ left: "Layers", right: "Canvas" }}
     />
     <Column width="18rem" overflowY="auto" borderLeft m={{ hide: true }}>
@@ -121,15 +122,20 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
     value={time}
     onValueChange={setTime}
     tracks={tracks}
+    ruler
     onGestureStart={pause}
   />
 </Column>
 ```
 
+- **The panes' row is `flex={1} minHeight={0}`, not `fill`.** `fill` is 100% of
+  the shell, so the header and timeline push past the viewport and the
+  timeline's last track falls off the bottom.
 - **`overflowY="auto"` on each panel, not on the SplitView.** The divider needs
   the container to stay put while the panes scroll independently.
 - **`collapseBelow` + `labels`.** Below the breakpoint the split becomes tabs, and
-  `labels` is what they say. Without it the tabs are unlabelled.
+  `labels` is what they say. Without it the tabs are unlabelled. `defaultPanel="right"`
+  opens a phone on the canvas, the work, rather than the layer list.
 - **`onGestureStart` pauses playback.** Scrubbing while playing fights the
   playhead — the drag sets a time, playback immediately moves it.
 - **A third pane sits beside the SplitView, not in a tab.** SplitView splits
