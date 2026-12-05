@@ -1,7 +1,15 @@
 "use client";
 
 import { StylePanelSite, type StylePanelValue } from "@once-ui-system/blocks";
-import { Button, Column, Heading, Row, SegmentedControl, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Heading,
+  Row,
+  SegmentedControl,
+  StyleScope,
+  Text,
+} from "@once-ui-system/core";
 import { useState } from "react";
 
 const PAIRS = [
@@ -57,15 +65,33 @@ const START: StylePanelValue = {
   scaling: "100",
 };
 
+const BODIES = [
+  { value: "sans", label: "Sans", family: "system-ui, sans-serif" },
+  { value: "serif", label: "Serif", family: "Georgia, serif" },
+];
+
+interface StylePanelSiteExampleProps {
+  /** Ends the Brand and Accent swatches with a colour of the owner's own. */
+  customColors?: boolean;
+  /** Adds a "One by one" body-font picker under the pairings. */
+  fontPickers?: boolean;
+}
+
 /**
- * StylePanelSite, controlled, beside a small sample site that wears its value.
- * The docs page itself keeps its own style: the panel writes only to its state.
+ * StylePanelSite, controlled, beside a small sample site that wears its value
+ * through a StyleScope. The docs page itself keeps its own style: the panel
+ * writes only to its state.
  */
-export function StylePanelSiteExample() {
+export function StylePanelSiteExample({
+  customColors,
+  fontPickers,
+}: StylePanelSiteExampleProps = {}) {
   const [value, setValue] = useState<StylePanelValue>(START);
   const [pair, setPair] = useState("modern");
+  const [body, setBody] = useState("sans");
   const [width, setWidth] = useState("l");
   const heading = PAIRS.find((p) => p.value === pair)?.heading;
+  const bodyFont = fontPickers ? BODIES.find((b) => b.value === body)?.family : undefined;
   const edited = JSON.stringify(value) !== JSON.stringify(START);
 
   return (
@@ -93,7 +119,21 @@ export function StylePanelSiteExample() {
               <Button size="s" variant="tertiary" label="Reset" onClick={() => setValue(START)} />
             )
           }
-          fonts={{ pairs: PAIRS, value: pair, onValueChange: setPair }}
+          customColors={customColors}
+          fonts={{
+            pairs: PAIRS,
+            value: pair,
+            onValueChange: setPair,
+            more: fontPickers && (
+              <SegmentedControl
+                aria-label="Body font"
+                fillWidth
+                value={body}
+                onValueChange={setBody}
+                buttons={BODIES.map((b) => ({ value: b.value, label: b.label }))}
+              />
+            ),
+          }}
           fineTune={
             <SegmentedControl
               aria-label="Page width"
@@ -105,27 +145,33 @@ export function StylePanelSiteExample() {
           }
         />
       </Column>
-      <Column
+      <StyleScope
+        direction="column"
         fillWidth
         padding="32"
         gap="16"
         radius="l"
         border="neutral-alpha-medium"
         background="page"
-        theme={value.theme === "light" ? "light" : "dark"}
-        data-brand={value.brand}
-        data-accent={value.accent}
-        data-neutral={value.neutral}
-        themeBorder={value.border}
-        themeSolid={value.solid}
-        data-solid-style={value.solidStyle}
-        themeSurface={value.surface}
+        config={{
+          theme: value.theme === "light" ? "light" : "dark",
+          brand: value.brand,
+          accent: value.accent,
+          neutral: value.neutral,
+          border: value.border,
+          solid: value.solid,
+          solidStyle: value.solidStyle,
+          surface: value.surface,
+          brandSeed: value.brand === "custom" ? value.brandSeed : undefined,
+          accentSeed: value.accent === "custom" ? value.accentSeed : undefined,
+        }}
+        fonts={{ heading, body: bodyFont }}
         data-scaling={value.scaling}
       >
         <Text textVariant="label-default-s" onBackground="brand-weak">
           Sample site
         </Text>
-        <Heading textVariant="display-strong-xs" style={{ fontFamily: heading }}>
+        <Heading textVariant="display-strong-xs">
           Book a table tonight
         </Heading>
         <Text onBackground="neutral-weak">
@@ -136,7 +182,7 @@ export function StylePanelSiteExample() {
           <Button label="Book" />
           <Button variant="secondary" label="See the menu" />
         </Row>
-      </Column>
+      </StyleScope>
     </Row>
   );
 }
