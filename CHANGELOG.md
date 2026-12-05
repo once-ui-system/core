@@ -21,6 +21,9 @@ item (see `ROADMAP.md`, Week 4).
   and full screen on a phone with the list first and a back button. `useSettingsDialog()`
   keeps it in the URL, so `?settings=billing` opens Billing from a link or an agent.
   New `dialog` labels group (English and Hungarian).
+- **`SecuritySettings`:** the two-step On/Off tag sits beside its label, so the row's right
+  side holds only the action; the current session reads "This device" in plain gray text
+  instead of a tag that looked like a button.
 
 ### Changed
 

@@ -425,24 +425,33 @@ function TwoFactorSetting({ account, adapter }: { account: Account; adapter: Acc
 
   return (
     <>
-      <Setting label={labels.twoFactor.row} description={labels.twoFactor.rowDescription}>
+      <Setting
+        label={
+          enabled === null ? (
+            labels.twoFactor.row
+          ) : (
+            // The state sits with the label it describes; the row's right
+            // side holds only the action.
+            <Row gap="8" vertical="center" wrap>
+              <Text textVariant="label-default-s">{labels.twoFactor.row}</Text>
+              <Tag tone={enabled ? "success" : "neutral"} size="s">
+                {enabled ? labels.twoFactor.on : labels.twoFactor.off}
+              </Tag>
+            </Row>
+          )
+        }
+        description={labels.twoFactor.rowDescription}
+      >
         {enabled === null ? (
           <Skeleton shape="line" width={64} />
         ) : (
-          <>
-            <Tag tone={enabled ? "success" : "neutral"} size="s">
-              {enabled ? labels.twoFactor.on : labels.twoFactor.off}
-            </Tag>
-            {enabled ? (
-              <Button size="s" variant="secondary" onClick={() => setStep("disable")}>
-                {labels.twoFactor.turnOff}
-              </Button>
-            ) : (
-              <Button size="s" variant="secondary" onClick={() => setStep("scan")}>
-                {labels.twoFactor.setUp}
-              </Button>
-            )}
-          </>
+          <Button
+            size="s"
+            variant="secondary"
+            onClick={() => setStep(enabled ? "disable" : "scan")}
+          >
+            {enabled ? labels.twoFactor.turnOff : labels.twoFactor.setUp}
+          </Button>
         )}
       </Setting>
       {dialog}
@@ -604,7 +613,9 @@ function SessionsGroup({ adapter }: { adapter: AccountAdapter }) {
             .join(" · ")}
         >
           {session.current ? (
-            <Tag size="s">{labels.sessions.thisDevice}</Tag>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
+              {labels.sessions.thisDevice}
+            </Text>
           ) : sessions.revoke ? (
             <Button
               size="s"
