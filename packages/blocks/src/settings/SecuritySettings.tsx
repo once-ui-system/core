@@ -520,7 +520,9 @@ function IdentitiesGroup({ account, adapter }: { account: Account; adapter: Acco
           <Setting
             key={provider.id}
             label={
-              <Row gap="12" vertical="center">
+              // paddingY: the icon sits as far from the row's top and bottom
+              // as from its left edge.
+              <Row gap="12" vertical="center" paddingY="4">
                 <Row
                   width={32}
                   height={32}
@@ -613,9 +615,11 @@ function SessionsGroup({ adapter }: { adapter: AccountAdapter }) {
             .join(" · ")}
         >
           {session.current ? (
-            <Text textVariant="body-default-s" onBackground="neutral-weak">
-              {labels.sessions.thisDevice}
-            </Text>
+            <Row paddingRight="8">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
+                {labels.sessions.thisDevice}
+              </Text>
+            </Row>
           ) : sessions.revoke ? (
             <Button
               size="s"
