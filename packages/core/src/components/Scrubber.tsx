@@ -259,6 +259,16 @@ const Scrubber = ({
   const [dragging, setDragging] = useState<DragTarget | null>(null);
   const [guide, setGuide] = useState<number | null>(null);
   const [hover, setHover] = useState<{ time: number; x: number } | null>(null);
+  // The ruler's width, so a narrow one (a phone) labels fewer ticks instead
+  // of running "0:000:05" together.
+  const [rulerWidth, setRulerWidth] = useState<number | null>(null);
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!ruler || !el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setRulerWidth(entry.contentRect.width));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ruler]);
 
   const [innerZoom, setInnerZoom] = useState(defaultZoom);
   const zoom = Math.min(maxZoom, Math.max(1, zoomProp ?? innerZoom));
@@ -451,7 +461,12 @@ const Scrubber = ({
   };
 
   const keyStep = step ?? duration / 100;
-  const interval = ruler ? rulerInterval(duration, Math.round(10 * zoom)) : 0;
+  // About one label per 64px, and never more than ten per screen width.
+  const maxTicks =
+    rulerWidth === null
+      ? Math.round(10 * zoom)
+      : Math.max(2, Math.min(Math.round(10 * zoom), Math.floor(rulerWidth / 64)));
+  const interval = ruler ? rulerInterval(duration, maxTicks) : 0;
   const ticks =
     interval > 0
       ? Array.from({ length: Math.floor(duration / interval) + 1 }, (_, index) => index * interval)

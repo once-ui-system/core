@@ -27,6 +27,11 @@ interface SplitViewProps extends React.ComponentProps<typeof Row> {
    * at every size.
    */
   collapseBelow?: BreakpointKey | false;
+  /**
+   * The tab shown first once the split has collapsed. An editor opens on its
+   * canvas (`"right"`), so a phone shows the work, not the layer list.
+   */
+  defaultPanel?: "left" | "right";
   /** Starting ratio for the first panel, 0–1. */
   defaultSplit?: number;
   minSplit?: number;
@@ -99,6 +104,7 @@ function SplitView({
   rightPanel,
   labels,
   collapseBelow = "s",
+  defaultPanel = "left",
   defaultSplit = 0.3,
   minSplit = 0.2,
   maxSplit = 0.8,
@@ -115,7 +121,7 @@ function SplitView({
     directionProp?.startsWith("column") ? "column" : "row",
   );
   const { maxWidth } = useLayout();
-  const [activePanel, setActivePanel] = useState<"left" | "right">("left");
+  const [activePanel, setActivePanel] = useState<"left" | "right">(defaultPanel);
 
   const { splitRatio, setSplitRatio, isDragging, setIsDragging, applyClientPosition } =
     useResizeHandle(containerRef, direction, { defaultSplit, minSplit, maxSplit });

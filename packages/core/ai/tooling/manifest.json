@@ -1,6 +1,6 @@
 {
  "version": "3.4.0",
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"

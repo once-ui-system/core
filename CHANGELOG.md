@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- **`SplitView defaultPanel`.** The tab a collapsed split opens on (`"left"` by default). An
+  editor passes `"right"`, so a phone opens on the canvas instead of the layer list.
+
 ### Changed
 
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
@@ -32,6 +37,13 @@ item (see `ROADMAP.md`, Week 4).
 - **`StylePanelScaling named` shows 90 and 110 when they are set** (blocks). A site on a
   scaling outside Small, Normal and Large showed nothing chosen; that step now joins the
   row in order (Smallest or Largest), checked.
+- **Scrubber's ruler labels fewer ticks when it is narrow.** About one label per 64px, so
+  a phone's timeline reads 0:00, 0:10, 0:20 instead of running "0:000:05" together.
+- **Editor bundle: the Pro look.** The gold example and quality bar now ask for a ruler and
+  named tracks, a canvas framed at 16:9 with a timecode, a designed empty inspector, the
+  project's format in the header, a phone that opens on the canvas with the inspector in a
+  Drawer, and a panes row that never pushes the timeline off screen. On 3.4.0 the blind
+  judge picked shadcn's video editor 6-0 on exactly these.
 
 ## [3.4.0] - 2026-12-05
 

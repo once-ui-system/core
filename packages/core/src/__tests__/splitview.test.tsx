@@ -93,6 +93,20 @@ describe("SplitView", () => {
     expect(screen.queryByText("Left content")).toBeNull();
   });
 
+  it("opens on the panel defaultPanel names once collapsed", () => {
+    render(
+      <SplitView
+        {...panels}
+        collapseBelow="l"
+        defaultPanel="right"
+        labels={{ left: "Layers", right: "Canvas" }}
+      />,
+      { wrapper: wrap },
+    );
+    expect(screen.getByText("Right content")).toBeInTheDocument();
+    expect(screen.queryByText("Left content")).toBeNull();
+  });
+
   it("keeps the split at every size when collapseBelow is false", () => {
     render(<SplitView {...panels} collapseBelow={false} />, { wrapper: wrap });
     expect(screen.getByRole("separator")).toBeInTheDocument();
