@@ -41,6 +41,19 @@
     }
 }
 
+// Inside an open group the faint tint already sits under the rows, so the
+// light hover steps halfway to the next shade or it all but vanishes into the tint.
+// Tripled to outrank the light hover above.
+.group .row.row {
+    @include in-theme(light) {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover:not([data-disabled]):not(.current) {
+                background: color-mix(in srgb, var(--neutral-background-strong) 50%, var(--neutral-background-medium));
+            }
+        }
+    }
+}
+
 .current.current {
     @include in-theme(light) {
         background: var(--neutral-background-weak);
