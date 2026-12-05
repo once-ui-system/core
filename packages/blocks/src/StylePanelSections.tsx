@@ -1531,12 +1531,19 @@ const NAMED_STEPS: readonly ScalingSize[] = ["95", "100", "105"];
 function ScalingRow({ label, named = false, steps, ...rest }: StyleScalingRowProps) {
   const { value, set, mounted } = useStylePanel();
   const labels = useStylePanelLabels();
-  const offered = steps ?? (named ? NAMED_STEPS : scalingSizes);
+  const base = steps ?? (named ? NAMED_STEPS : scalingSizes);
+  // A value set elsewhere (90 or 110 under the named steps) still shows as
+  // chosen: it joins the row in order instead of leaving nothing selected.
+  const current = mounted ? value.scaling : undefined;
+  const offered =
+    current && !base.includes(current)
+      ? [...base, current].sort((a, b) => Number(a) - Number(b))
+      : base;
   return (
     <Row label={prefer(label, labels.rows.scaling)} hintFor="scaling" {...rest}>
       <Options
         onValueChange={(next) => set({ scaling: next as ScalingSize })}
-        value={mounted ? value.scaling : undefined}
+        value={current}
         defaultValue="100"
         name={labels.rows.scaling}
         fillWidth={named || undefined}

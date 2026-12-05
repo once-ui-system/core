@@ -29,6 +29,9 @@ item (see `ROADMAP.md`, Week 4).
   next shade. Dark is unchanged.
 - **NavGroup: room between a header's badge and its chevron.** The header's badge or
   indicator sat right against the chevron; they now have an 8px gap.
+- **`StylePanelScaling named` shows 90 and 110 when they are set** (blocks). A site on a
+  scaling outside Small, Normal and Large showed nothing chosen; that step now joins the
+  row in order (Smallest or Largest), checked.
 
 ## [3.4.0] - 2026-12-05
 
