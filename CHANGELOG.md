@@ -13,6 +13,15 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- **`SettingsDialog` (blocks).** Personal settings in a dialog instead of a page: a
+  searchable list of sections (label, value and `keywords`, accents ignored; Enter opens
+  the first match), `group`s split by a line, `links` at the foot that leave the dialog,
+  and full screen on a phone with the list first and a back button. `useSettingsDialog()`
+  keeps it in the URL, so `?settings=billing` opens Billing from a link or an agent.
+  New `dialog` labels group (English and Hungarian).
+
 ### Changed
 
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
