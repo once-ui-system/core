@@ -63,6 +63,7 @@ export * from "./SidebarExamples";
 export * from "./SliderExamples";
 export * from "./SortableExamples";
 export * from "./SparklineExamples";
+export * from "./StylePanelSiteExample";
 export * from "./SwitchExample";
 export * from "./TextareaExamples";
 export * from "./ThemePresetGallery";

@@ -151,6 +151,27 @@ describe("StylePanelScaling named", () => {
     fireEvent.click(within(group).getByRole("radio", { name: "Large" }));
     expect(onChange).toHaveBeenLastCalledWith({ scaling: "105" });
   });
+
+  it("shows a value outside the named steps as chosen, in order", () => {
+    render(
+      <Controlled initial={{ scaling: "110" }} onChange={() => {}}>
+        <StylePanelScaling named />
+      </Controlled>,
+      { wrapper },
+    );
+    const group = screen.getByRole("radiogroup", { name: "Scaling" });
+    const radios = within(group).getAllByRole("radio");
+    expect(radios.map((radio) => radio.textContent)).toEqual([
+      "Small",
+      "Normal",
+      "Large",
+      "Largest",
+    ]);
+    expect(within(group).getByRole("radio", { name: "Largest" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+  });
 });
 
 describe("StylePanelFonts", () => {
