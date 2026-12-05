@@ -27,6 +27,8 @@ item (see `ROADMAP.md`, Week 4).
 - **Nav: hover inside an open group shows in light.** Since the open group's faint tint
   (#642), a hovered row in it was nearly the tint's own grey. It now steps halfway to the
   next shade. Dark is unchanged.
+- **NavGroup: room between a header's badge and its chevron.** The header's badge or
+  indicator sat right against the chevron; they now have an 8px gap.
 
 ## [3.4.0] - 2026-12-05
 
