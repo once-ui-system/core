@@ -79,6 +79,7 @@
   "./components/Setting": 37943,
   "./components/Sidebar": 50526,
   "./components/Skeleton": 9748,
+  "./components/SkipLink": 920,
   "./components/Slider": 13118,
   "./components/SmartLink": 27742,
   "./components/Sortable": 49051,
