@@ -1508,6 +1508,11 @@
     "tags": ["profile", "chat", "navigation"],
     "pairsWith": ["Avatar", "Option", "Row", "Text"]
   },
+  "SkipLink": {
+    "purpose": "First Tab stop of a page: a link to the main content, hidden until focused",
+    "tags": ["accessibility", "navigation"],
+    "pairsWith": ["VisuallyHidden"]
+  },
   "VisuallyHidden": {
     "purpose": "Content for screen readers only; focusable makes it a skip link that shows on focus",
     "tags": ["accessibility"],

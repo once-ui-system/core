@@ -485,6 +485,10 @@
       "types": "./dist/components/WorkspaceSwitcher.d.ts",
       "default": "./dist/components/WorkspaceSwitcher.js"
     },
+    "./components/SkipLink": {
+      "types": "./dist/components/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink.js"
+    },
     "./components/VisuallyHidden": {
       "types": "./dist/components/VisuallyHidden.d.ts",
       "default": "./dist/components/VisuallyHidden.js"

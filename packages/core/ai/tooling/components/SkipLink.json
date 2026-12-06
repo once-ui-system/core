@@ -3,7 +3,14 @@
  "group": "components",
  "props": {
   "href": "string = #main",
-  "label": "React.ReactNode = Skip to content"
+  "label": "React.ReactNode"
  },
+ "tags": [
+  "accessibility",
+  "navigation"
+ ],
+ "pairsWith": [
+  "VisuallyHidden"
+ ],
  "mixinsRef": []
 }

@@ -20,7 +20,7 @@ export interface SkipLinkProps extends Omit<React.ComponentProps<"a">, "children
 const SkipLink = ({
   ref,
   href = "#main",
-  label = "Skip to content",
+  label,
   className,
   ...rest
 }: SkipLinkProps) => (
@@ -32,7 +32,7 @@ const SkipLink = ({
     className={classNames(styles.skipLink, className)}
     {...rest}
   >
-    {label}
+    {label ?? "Skip to content"}
   </VisuallyHidden>
 );
 

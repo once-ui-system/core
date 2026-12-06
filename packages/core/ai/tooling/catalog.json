@@ -116,7 +116,7 @@
   "Tooltip": {"purpose":"Short hint on hover or focus of its children; with content and no children, an info icon (2.x InfoTip)"},
   "User": {"purpose":"Avatar with name, subline and optional tag, an identity row; with dropdown it opens an account menu (2.x UserMenu)"},
   "WorkspaceSwitcher": {"purpose":"Workspace or org switcher: current pinned, groups, search; bottom sheet on phones"},
-  "SkipLink": {"purpose":"SkipLink component"},
+  "SkipLink": {"purpose":"First Tab stop of a page: a link to the main content, hidden until focused"},
   "VisuallyHidden": {"purpose":"Content for screen readers only; focusable makes it a skip link that shows on focus"},
   "Sparkline": {"purpose":"Tiny SVG trend line, area or bars for a stat tile or table cell","importFrom":"@once-ui-system/core/data"},
   "HeadingLink": {"purpose":"Section heading with an anchor link, picked up by HeadingNav for the table of contents"},
