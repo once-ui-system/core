@@ -27,7 +27,7 @@ const DocsLayout: React.FC<DocsLayoutProps> = ({
 }) => {
   return (
     <Row fillWidth horizontal="center">
-      <Column as="main" id="main-content" gap="48" maxWidth={maxWidth} padding="l">
+      <Column gap="48" maxWidth={maxWidth} padding="l">
         {(title || description) && (
           <Column fillWidth gap="16" paddingX="s">
             {breadcrumbs && breadcrumbs.length > 1 && (
