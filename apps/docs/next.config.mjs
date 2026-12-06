@@ -83,6 +83,19 @@ const nextConfig = {
     ],
   },
 
+  // Logos and images in public/ change rarely and keep their names, so let
+  // browsers and the CDN reuse them for a day and revalidate in the background
+  // for a week instead of the default no-cache on every page view.
+  async headers() {
+    const cache = [
+      { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+    ];
+    return [
+      { source: "/trademarks/:path*", headers: cache },
+      { source: "/images/:path*", headers: cache },
+    ];
+  },
+
   // Add redirects from /docs/slug to /slug
   async redirects() {
     return [
