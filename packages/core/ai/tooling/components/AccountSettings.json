@@ -89,6 +89,7 @@
   "SettingsLabelsInput": {
    "common": "{ edit: string; add: string; save: string; cancel: string; close: string; next: string; back: string; notSet: string; saved: string; failed: string; copy: string; copied: string; currentPassword: string; /** Shown instead of the password field when the account has none. */ recentSignInNote: string; nav: string; }",
    "sections": "{ profile: string; security: string; organization: string; }",
+   "dialog": "{ title: string; search: string; noResults: (query: string) => string; }",
    "profile": "{ title: string; description: string; photo: string; photoDescription: string; upload: string; remove: string; photoSaved: string; photoRemoved: string; name: string; nameDescription: string; username: string; usernameDescription: string; email: string; emailDescription: string; verified: string; unverified: string; pending: (address: string) => string; change: string; }",
    "email": "{ title: string; description: string; newEmail: string; send: string; sent: (address: string) => string; cancelChange: string; changeCancelled: string; }",
    "password": "{ row: string; rowDescription: (changedAt?: string) => string; set: string; change: string; title: string; description: string; newPassword: string; tooShort: string; signOutOthers: string; changed: string; }",

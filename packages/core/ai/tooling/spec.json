@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.4.0",
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -3182,9 +3182,32 @@
    "settling": "!boolean",
    "teardown": "!Array<() => void>"
   },
+  "SettingsDialogLink": {
+   "label": "!ReactNode",
+   "href": "!string",
+   "icon": "IconName",
+   "external": "boolean"
+  },
+  "SettingsDialogSection": {
+   "group": "string",
+   "keywords": "string[]",
+   "badge": "number | ReactNode",
+   "value": "!string",
+   "label": "!ReactNode",
+   "icon": "IconName",
+   "content": "!ReactNode"
+  },
+  "SettingsDialogState": {
+   "open": "!boolean",
+   "value": "!string | undefined",
+   "openSettings": "!(value?: string) => void",
+   "close": "!() => void",
+   "dialogProps": "!{ open: boolean; onClose: () => void; value: string | undefined; onValueChange: (value: string) => void; }"
+  },
   "SettingsLabels": {
    "common": "!{ edit: string; add: string; save: string; cancel: string; close: string; next: string; back: string; notSet: string; saved: string; failed: string; copy: string; copied: string; currentPassword: string; /** Shown instead of the password field when the account has none. */ recentSignInNote: string; nav: string; }",
    "sections": "!{ profile: string; security: string; organization: string; }",
+   "dialog": "!{ title: string; search: string; noResults: (query: string) => string; }",
    "profile": "!{ title: string; description: string; photo: string; photoDescription: string; upload: string; remove: string; photoSaved: string; photoRemoved: string; name: string; nameDescription: string; username: string; usernameDescription: string; email: string; emailDescription: string; verified: string; unverified: string; pending: (address: string) => string; change: string; }",
    "email": "!{ title: string; description: string; newEmail: string; send: string; sent: (address: string) => string; cancelChange: string; changeCancelled: string; }",
    "password": "!{ row: string; rowDescription: (changedAt?: string) => string; set: string; change: string; title: string; description: string; newPassword: string; tooShort: string; signOutOthers: string; changed: string; }",
@@ -3198,6 +3221,7 @@
   "SettingsLabelsInput": {
    "common": "{ edit: string; add: string; save: string; cancel: string; close: string; next: string; back: string; notSet: string; saved: string; failed: string; copy: string; copied: string; currentPassword: string; /** Shown instead of the password field when the account has none. */ recentSignInNote: string; nav: string; }",
    "sections": "{ profile: string; security: string; organization: string; }",
+   "dialog": "{ title: string; search: string; noResults: (query: string) => string; }",
    "profile": "{ title: string; description: string; photo: string; photoDescription: string; upload: string; remove: string; photoSaved: string; photoRemoved: string; name: string; nameDescription: string; username: string; usernameDescription: string; email: string; emailDescription: string; verified: string; unverified: string; pending: (address: string) => string; change: string; }",
    "email": "{ title: string; description: string; newEmail: string; send: string; sent: (address: string) => string; cancelChange: string; changeCancelled: string; }",
    "password": "{ row: string; rowDescription: (changedAt?: string) => string; set: string; change: string; title: string; description: string; newPassword: string; tooShort: string; signOutOthers: string; changed: string; }",
@@ -4090,6 +4114,9 @@
    "none",
    "all"
   ],
+  "UseSettingsDialogOptions": {
+   "param": "string"
+  },
   "UseWorkspaceOptions": {
    "initialTabs": "WorkspaceTabInput<T>[]",
    "maxTabs": "number"
@@ -6587,6 +6614,13 @@
     "defaultOpen": "boolean = false",
     "onOpenChange": "(open: boolean) => void",
     "labels": "WorkspaceSwitcherLabels"
+   }
+  },
+  "SkipLink": {
+   "group": "components",
+   "props": {
+    "href": "string = #main",
+    "label": "React.ReactNode = Skip to content"
    }
   },
   "VisuallyHidden": {
@@ -9755,6 +9789,22 @@
     "labels": "SettingsLabelsInput"
    }
   },
+  "SettingsDialog": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "open": "!boolean",
+    "onClose": "!() => void",
+    "sections": "!SettingsDialogSection[]",
+    "title": "ReactNode",
+    "value": "string",
+    "defaultValue": "string",
+    "onValueChange": "(value: string) => void",
+    "search": "boolean",
+    "links": "SettingsDialogLink[]",
+    "labels": "SettingsLabelsInput"
+   }
+  },
   "SettingsLayout": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -11116,6 +11166,13 @@
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
    "type": "SettingsLabels"
+  },
+  "useSettingsDialog": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "hook",
+   "signature": "(options?: UseSettingsDialogOptions) => SettingsDialogState",
+   "doc": "Keeps `SettingsDialog` in the URL, so a link or an agent can open it on a section: `?settings=billing` opens Billing, `?settings` opens the dialog on its list."
   }
  },
  "shorthands": {

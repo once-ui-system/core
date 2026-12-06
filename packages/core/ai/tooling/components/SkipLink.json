@@ -1,0 +1,9 @@
+{
+ "name": "SkipLink",
+ "group": "components",
+ "props": {
+  "href": "string = #main",
+  "label": "React.ReactNode = Skip to content"
+ },
+ "mixinsRef": []
+}

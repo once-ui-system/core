@@ -1,0 +1,23 @@
+/*
+ * Shown only while focused (VisuallyHidden's `focusable`): a solid button
+ * fixed to the top-left corner, above the header, so it never shifts layout.
+ */
+.skipLink:focus,
+.skipLink:focus-visible {
+  position: fixed;
+  top: var(--static-space-12);
+  left: var(--static-space-12);
+  z-index: 100;
+  padding: var(--static-space-8) var(--static-space-16);
+  border-radius: var(--radius-m);
+  background: var(--brand-solid-strong);
+  color: var(--brand-on-solid-strong);
+  font-family: var(--font-label);
+  font-size: var(--font-size-label-m);
+  font-weight: var(--font-weight-label-strong);
+  line-height: var(--line-height-label-m);
+  text-decoration: none;
+  box-shadow: var(--shadow-l);
+  outline: 2px solid var(--brand-border-strong);
+  outline-offset: 2px;
+}
