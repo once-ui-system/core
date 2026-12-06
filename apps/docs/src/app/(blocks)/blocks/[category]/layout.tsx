@@ -1,5 +1,5 @@
 import { Row } from "@once-ui-system/core";
-import { Panel } from "@/product";
+import { Panel } from "@/product/ContentPanel";
 import { BlockDocsLinksProvider } from "../components/BlockDocsLinks";
 import { getComponentDocsLinks } from "../components/docsLinks.server";
 import { SideBar } from "../components/SideBar";

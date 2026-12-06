@@ -4,7 +4,10 @@ import '../resources/custom.scss';
 
 import classNames from "clsx";
 
-import { ContentPanel, Footer, Header, Sidebar } from "@/product";
+import { ContentPanel } from "@/product/ContentPanel";
+import { Footer } from "@/product/Footer";
+import { Header } from "@/product/Header";
+import { Sidebar } from "@/product/Sidebar";
 import { baseURL } from "@/resources";
 
 import { Analytics } from "@vercel/analytics/react"
@@ -139,7 +142,7 @@ export default function RootLayout({
           data-board={feedback.board}
           data-token-url={feedback.tokenUrl}
           data-launcher="false"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       </Flex>
     </>
