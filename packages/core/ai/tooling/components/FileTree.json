@@ -23,7 +23,8 @@
   "emptyState": "React.ReactNode",
   "loading": "boolean = false",
   "loadingState": "React.ReactNode",
-  "aria-label": "string"
+  "aria-label": "string",
+  "size": "\"s\" | \"m\" = m"
  },
  "tags": [
   "navigation",

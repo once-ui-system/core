@@ -14,6 +14,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - columns?: 2 | 3 | 4 | 5 | 6 = 4
 - refreshKey?: string | number
 - labels?: Partial<MediaLibraryLabels>
+- emptyVisual?: React.ReactNode
 
 ## Types
 

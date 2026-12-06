@@ -77,6 +77,19 @@ describe("MediaLibrary", () => {
     await expectNoAxeViolations(container);
   });
 
+  it("draws emptyVisual on an empty library and keeps its folder tree small", async () => {
+    const adapter = createMemoryMediaAdapter({
+      folders: [{ id: "brand", name: "Brand", parentId: null }],
+      assets: [],
+    });
+    render(<MediaLibrary adapter={adapter} emptyVisual={<span>mascot</span>} />, {
+      wrapper: wrap,
+    });
+    expect(await screen.findByText("mascot")).toBeTruthy();
+    expect(screen.getByText("Nothing here yet")).toBeTruthy();
+    expect(screen.getByRole("tree")).toHaveAttribute("data-size", "s");
+  });
+
   it("shows only the controls the adapter can back", async () => {
     const readOnly: MediaLibraryAdapter = {
       list: async () => ({ items: [asset("solo")] }),
