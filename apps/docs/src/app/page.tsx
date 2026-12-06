@@ -2,6 +2,7 @@ import React from "react";
 import { Column, Row, Heading, Text, Button, Grid, Media, StatusIndicator, Tag, Meta, Schema, Background, Card } from "@once-ui-system/core";
 import { MatrixFx, BlobFx } from "@once-ui-system/fx";
 import corePackage from "@once-ui-system/core/package.json";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@once-ui-system/core/next";
 import { PromptLibrary } from "@/product/PromptLibrary";
 import { baseURL, meta, schema, layout } from "@/resources";
 import { PromoCard } from "@/components/PromoCard";
@@ -14,7 +15,16 @@ export async function generateMetadata() {
     path: meta.home.path,
     image: meta.home.image
   });
-  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
+  // The generated card's size, so link previews can lay it out before it loads.
+  const openGraph = {
+    ...metadata.openGraph,
+    images: metadata.openGraph.images.map((image) => ({
+      ...image,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+    })),
+  };
+  return { ...metadata, openGraph, alternates: { canonical: metadata.openGraph.url } };
 }
 
 

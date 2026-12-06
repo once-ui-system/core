@@ -90,7 +90,10 @@ const schema = {
 const meta = {
   home: {
     title: "The open-source design system for the AI-native web",
-    description: schema.description,
+    // Search results cut descriptions past ~160 characters; schema.description
+    // (the Organization's) stays the long one.
+    description:
+      "Once UI is the open-source design system for the AI-native era: pre-styled React components and blocks for design engineers, founders and creatives.",
     path: "/",
     image: "/api/og/generate?title=The open-source design system for the AI-native web",
   },

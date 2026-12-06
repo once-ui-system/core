@@ -4,6 +4,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - leftPanel, rightPanel: ReactNode
 - labels?: { left: string; right: string }
 - collapseBelow?: BreakpointKey | false = s
+- defaultPanel?: "left" | "right" = left
 - defaultSplit?: number = 0.3
 - minSplit?: number = 0.2
 - maxSplit?: number = 0.8

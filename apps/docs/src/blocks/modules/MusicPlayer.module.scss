@@ -35,3 +35,25 @@
 .grow {
     animation: growWidth 195s linear forwards;
 }
+
+// For people who ask for less motion the visualizer bars stand still at three
+// heights. The progress bar keeps growing: it is the track's position, moving
+// about a pixel a second, not decoration.
+@media (prefers-reduced-motion: reduce) {
+    .audiovisualizer {
+        animation: none;
+        transition: none;
+    }
+
+    .bar1 {
+        height: 50%;
+    }
+
+    .bar2 {
+        height: 90%;
+    }
+
+    .bar3 {
+        height: 30%;
+    }
+}

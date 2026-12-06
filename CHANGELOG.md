@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- **`SplitView defaultPanel`.** The tab a collapsed split opens on (`"left"` by default). An
+  editor passes `"right"`, so a phone opens on the canvas instead of the layer list.
+
 ### Changed
 
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
@@ -21,6 +26,33 @@ item (see `ROADMAP.md`, Week 4).
   dropdown closes. New props `swatches` and `pickerLabels`; `picker="native"` keeps the
   browser's picker.
 - **`StylePanel`'s custom colour** opens the same picker, through `ColorButton`.
+- **`MediaLibrary`'s folder tree is one size smaller** (`FileTree size="s"`, 28px rows in
+  small text), and its empty state sits in the middle of the grid area. New prop
+  `emptyVisual` draws your mascot or illustration there in place of the image icon.
+
+### Added
+
+- **`FileTree` `size`**: `"m"` (default, 32px rows) or `"s"` (28px rows in small text).
+- **`FileTree` folders open with motion**: the rows grow in from no height and fade in
+  (off under reduced motion). Closing stays immediate.
+
+### Fixed
+
+- **Nav: hover inside an open group shows in light.** Since the open group's faint tint
+  (#642), a hovered row in it was nearly the tint's own grey. It now steps halfway to the
+  next shade. Dark is unchanged.
+- **NavGroup: room between a header's badge and its chevron.** The header's badge or
+  indicator sat right against the chevron; they now have an 8px gap.
+- **`StylePanelScaling named` shows 90 and 110 when they are set** (blocks). A site on a
+  scaling outside Small, Normal and Large showed nothing chosen; that step now joins the
+  row in order (Smallest or Largest), checked.
+- **Scrubber's ruler labels fewer ticks when it is narrow.** About one label per 64px, so
+  a phone's timeline reads 0:00, 0:10, 0:20 instead of running "0:000:05" together.
+- **Editor bundle: the Pro look.** The gold example and quality bar now ask for a ruler and
+  named tracks, a canvas framed at 16:9 with a timecode, a designed empty inspector, the
+  project's format in the header, a phone that opens on the canvas with the inspector in a
+  Drawer, and a panes row that never pushes the timeline off screen. On 3.4.0 the blind
+  judge picked shadcn's video editor 6-0 on exactly these.
 
 ## [3.4.0] - 2026-12-05
 

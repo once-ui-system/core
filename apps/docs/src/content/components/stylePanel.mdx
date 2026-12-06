@@ -1,7 +1,7 @@
 ---
 title: "StylePanel"
 summary: "StylePanel provides a live theming interface that allows users to customize global design tokens such as theme, shape, color, and visual density."
-updatedAt: "2026-10-11"
+updatedAt: "2026-12-05"
 docs: "once-ui/components/stylePanel.mdx"
 github: "components/StylePanel.tsx"
 navLabel: "StylePanel"
@@ -38,7 +38,7 @@ Change brand, accent, and neutral palettes. These affect buttons, links, surface
 
 ## Solid style and effects
 
-Adjust the visual language of interactive elements (e.g., flat, plastic or glowing button styling).
+Adjust the finish of solid controls: flat, plastic, glow or cartoon (a hard ink outline and an offset shadow that a pressed button pushes onto).
 
 ## Advanced options
 
@@ -151,8 +151,45 @@ tiles, each holding a real button that wears that option), Fonts as pairings,
 and Fine-tune folded away (text size as Small, Normal and Large, surfaces, the
 second colour, the greys and any rows of your own).
 
-```tsx
+Try it: the sample beside the panel wears its value, so the rest of this page
+keeps its own style. The two Look buttons stand in for your own templates.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<StylePanelSiteExample />}
+  codes={[
+    {
+      code:
+`const [style, setStyle] = useState<StylePanelValue>(start);
+const [pair, setPair] = useState("modern");
+
 <StylePanelSite
+  value={style}
+  onValueChange={setStyle}
+  look={<LookButtons />}
+  lookAction={edited && <Button size="s" variant="tertiary" label="Reset" onClick={reset} />}
+  fonts={{ pairs, value: pair, onValueChange: setPair }}
+  fineTune={<PageWidth />}
+/>
+
+<StyleScope config={{ theme: style.theme, brand: style.brand, border: style.border, solidStyle: style.solidStyle }}>
+  …your site
+</StyleScope>`,
+      language: "tsx",
+      label: "StylePanelSite"
+    }
+  ]}
+/>
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<StylePanelSiteExample customColors fontPickers />}
+  codes={[
+    {
+      code:
+`<StylePanelSite
   value={style}
   onValueChange={setStyle}
   customColors
@@ -161,7 +198,18 @@ second colour, the greys and any rows of your own).
   fonts={{ pairs, value: pair, onValueChange: setPair, more: <FontPickers /> }}
   fineTune={<PageWidth />}
 />
-```
+
+<StyleScope
+  config={{ theme: style.theme, brand: style.brand, brandSeed: style.brandSeed, border: style.border, solidStyle: style.solidStyle }}
+  fonts={{ heading, body }}
+>
+  …your site
+</StyleScope>`,
+      language: "tsx",
+      label: "StylePanelSite"
+    }
+  ]}
+/>
 
 The pieces work on their own too:
 

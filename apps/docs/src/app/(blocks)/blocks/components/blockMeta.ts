@@ -5,6 +5,20 @@ import type { BlockItem, BlockSection } from "@/types";
 export const itemsOf = (section: BlockSection): BlockItem[] =>
   Array.isArray(section.items) ? section.items : Object.values(section.items);
 
+/**
+ * Every category the catalogue links to (`/blocks/{category}`), in catalogue
+ * order: the static params of the blocks pages and their sitemap entries.
+ */
+export function blockCategories(): string[] {
+  const categories = new Set<string>();
+  for (const section of Object.values(blocks) as BlockSection[]) {
+    for (const item of itemsOf(section)) {
+      if (item.href?.startsWith("/blocks/")) categories.add(item.href.slice("/blocks/".length));
+    }
+  }
+  return Array.from(categories);
+}
+
 /** The catalogue entry for a `/blocks/{category}` route. */
 export function findCategoryMeta(category: string): BlockItem | undefined {
   const href = `/blocks/${category}`;

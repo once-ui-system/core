@@ -1,7 +1,7 @@
 ---
 title: "Button"
 summary: "The Button component provides interactive elements for user actions with various styles, sizes, and states."
-updatedAt: "2026-11-25"
+updatedAt: "2026-12-05"
 docs: "once-ui/components/button.mdx"
 github: "components/Button.tsx"
 navLabel: "Button"
@@ -455,6 +455,36 @@ Override default styles with data attributes.
 </Row>`,
       language: "tsx",
       label: "Data attributes"
+    }
+  ]}
+/>
+
+## Solid styles
+
+The finish of solid buttons is a theme setting, `solidStyle` on the ThemeProvider (or `data-solid-style` on any element): `flat`, `plastic`, `glow` or `cartoon`. Cartoon draws a hard ink outline and an offset shadow, and a primary button pushes onto its shadow while pressed. Press the last one.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Row wrap gap="16" horizontal="center">
+      <Button data-solid="color" data-solid-style="flat">Flat</Button>
+      <Button data-solid="color" data-solid-style="plastic">Plastic</Button>
+      <Button data-solid="color" data-solid-style="glow">Glow</Button>
+      <Button data-solid="color" data-solid-style="cartoon" data-border="playful">Cartoon</Button>
+    </Row>
+  }
+  codes={[
+    {
+      code:
+`<Row wrap gap="16" horizontal="center">
+    <Button data-solid="color" data-solid-style="flat">Flat</Button>
+    <Button data-solid="color" data-solid-style="plastic">Plastic</Button>
+    <Button data-solid="color" data-solid-style="glow">Glow</Button>
+    <Button data-solid="color" data-solid-style="cartoon" data-border="playful">Cartoon</Button>
+</Row>`,
+      language: "tsx",
+      label: "Solid styles"
     }
   ]}
 />

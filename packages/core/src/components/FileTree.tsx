@@ -60,6 +60,11 @@ export interface FileTreeProps
   loadingState?: React.ReactNode;
   /** Accessible name for the tree. Defaults to "File tree". */
   "aria-label"?: string;
+  /**
+   * Row size. `m` (the default) is a 32px row in body text; `s` is a 28px
+   * row in small text, for a sidebar of folders beside other content.
+   */
+  size?: "s" | "m";
 }
 
 interface VisibleItem {
@@ -100,6 +105,7 @@ const FileTree = ({
   className,
   style,
   "aria-label": ariaLabel = "File tree",
+  size = "m",
   onKeyDown,
   ...columnProps
 }: FileTreeProps) => {
@@ -255,7 +261,9 @@ const FileTree = ({
           {isExpandable && isExpanded && (
             // biome-ignore lint/a11y/useSemanticElements: The ARIA tree pattern requires a group around child treeitems.
             <div role="group" className={styles.group}>
-              {renderNodes(item.children, depth + 1)}
+              {/* The group opens from nothing to its height: a one-row grid
+                  whose row grows from 0fr, with the rows clipped inside. */}
+              <div className={styles.groupInner}>{renderNodes(item.children, depth + 1)}</div>
             </div>
           )}
         </div>
@@ -270,6 +278,7 @@ const FileTree = ({
       aria-label={ariaLabel}
       aria-busy={loading || undefined}
       onKeyDown={handleKeyDown}
+      data-size={size}
       className={classNames(styles.tree, className)}
       style={style}
     >

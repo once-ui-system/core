@@ -148,6 +148,11 @@ export interface MediaLibraryProps
   /** Change it to drop what is loaded and list again. */
   refreshKey?: string | number;
   labels?: Partial<MediaLibraryLabels>;
+  /**
+   * Drawn above the title when there is nothing in the library or folder yet,
+   * in place of the image icon: your app's mascot, an illustration.
+   */
+  emptyVisual?: React.ReactNode;
 }
 
 interface PendingUpload {
@@ -333,6 +338,7 @@ const MediaLibrary = ({
   columns = 4,
   refreshKey,
   labels: labelOverrides,
+  emptyVisual,
   ...rest
 }: MediaLibraryProps) => {
   const labels = useMemo(() => ({ ...DEFAULT_LABELS, ...labelOverrides }), [labelOverrides]);
@@ -903,12 +909,14 @@ const MediaLibrary = ({
       </Row>
     </Feedback>
   ) : isEmpty && query ? (
-    <EmptyState
-      icon="search"
-      title={labels.noResultsTitle}
-      description={labels.noResultsDescription}
-      titleAs="h3"
-    />
+    <Column fill center paddingY="40">
+      <EmptyState
+        icon="search"
+        title={labels.noResultsTitle}
+        description={labels.noResultsDescription}
+        titleAs="h3"
+      />
+    </Column>
   ) : isEmpty && canUpload && imageOnly ? (
     <MediaUpload
       aspectRatio="16 / 9"
@@ -918,17 +926,21 @@ const MediaLibrary = ({
       onFileUpload={async (file) => uploadFiles([file])}
     />
   ) : isEmpty ? (
-    <EmptyState
-      icon="image"
-      title={labels.emptyTitle}
-      description={canUpload ? labels.emptyDescription : undefined}
-      titleAs="h3"
-      action={
-        canUpload ? (
-          <Button prefixIcon="upload" label={labels.upload} onClick={openPicker} />
-        ) : undefined
-      }
-    />
+    // Centred in the space the grid would take, not stuck to its top.
+    <Column fill center paddingY="40">
+      <EmptyState
+        visual={emptyVisual}
+        icon="image"
+        title={labels.emptyTitle}
+        description={canUpload ? labels.emptyDescription : undefined}
+        titleAs="h3"
+        action={
+          canUpload ? (
+            <Button prefixIcon="upload" label={labels.upload} onClick={openPicker} />
+          ) : undefined
+        }
+      />
+    </Column>
   ) : (
     grid
   );
@@ -1066,6 +1078,7 @@ const MediaLibrary = ({
             )}
           </Row>
           <FileTree
+            size="s"
             aria-label={labels.folders}
             items={folderTree}
             loading={foldersLoading}

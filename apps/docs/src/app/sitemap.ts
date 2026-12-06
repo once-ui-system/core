@@ -1,3 +1,4 @@
+import { blockCategories } from "@/app/(blocks)/blocks/components/blockMeta";
 import { getPages } from "@/app/utils/utils";
 import { baseURL } from "@/resources";
 
@@ -7,9 +8,12 @@ export default async function sitemap() {
     lastModified: post.metadata.updatedAt || new Date().toISOString(),
   }));
 
-  const staticPages = [
-    { url: baseURL, lastModified: new Date().toISOString() },
-  ];
+  const staticPages = [{ url: baseURL, lastModified: new Date().toISOString() }];
 
-  return [...staticPages, ...contentPages];
+  const blockPages = blockCategories().map((category) => ({
+    url: `${baseURL}/blocks/${category}`,
+    lastModified: new Date().toISOString(),
+  }));
+
+  return [...staticPages, ...contentPages, ...blockPages];
 }
