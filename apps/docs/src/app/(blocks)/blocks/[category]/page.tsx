@@ -1,6 +1,7 @@
 import { Meta, Schema } from "@once-ui-system/core";
 import type { Metadata } from "next";
-import { baseURL, blocks } from "@/resources";
+import { baseURL } from "@/resources";
+import { blockCategories, findCategoryGroupTitle, findCategoryMeta } from "../components/blockMeta";
 import { BlocksClient } from "./client";
 
 type Params = {
@@ -30,29 +31,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
-/**
- * Every category the catalogue links to, so the whole surface is static.
- *
- * Sections are authored either as a list or as a keyed map, which is why the
- * items are normalised before they are read.
- */
+/** Every category the catalogue links to, so the whole surface is static. */
 export async function generateStaticParams() {
-  const categories = new Set<string>();
-  for (const section of Object.values(blocks) as Array<{ items: unknown }>) {
-    const items = Array.isArray(section.items)
-      ? section.items
-      : Object.values(section.items as Record<string, { href?: string }>);
-    for (const item of items as Array<{ href?: string }>) {
-      if (item.href?.startsWith("/blocks/")) {
-        categories.add(item.href.slice("/blocks/".length));
-      }
-    }
-  }
-  return Array.from(categories, (category) => ({ category }));
+  return blockCategories().map((category) => ({ category }));
 }
 
 export default async function BlocksPage({ params }: Params) {
   const { category } = await params;
+  const meta = findCategoryMeta(category);
+  const title = meta?.label ?? formatCategoryName(category);
+  const groupTitle = findCategoryGroupTitle(category);
   return (
     <>
       <Schema
@@ -62,7 +50,24 @@ export default async function BlocksPage({ params }: Params) {
         description={describe(category)}
         path={`/blocks/${category}`}
       />
-      <BlocksClient category={category} />
+      {/* The intro is drawn on the server, as the gallery's loading state, so
+          the h1 and the category's description are in the HTML before the
+          client-only gallery (with its own header) replaces it. */}
+      <BlocksClient
+        category={category}
+        intro={{
+          title,
+          description: meta?.description ?? describe(category),
+          breadcrumbs:
+            category === "quickStart"
+              ? undefined
+              : [
+                  { label: "Blocks", href: "/blocks/quickStart" },
+                  ...(groupTitle ? [{ label: groupTitle }] : []),
+                  { label: title },
+                ],
+        }}
+      />
     </>
   );
 }

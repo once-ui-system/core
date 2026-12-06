@@ -11,7 +11,7 @@ import { VersionNotice } from "@/product/VersionNotice";
 import { platformOfSlug } from "@/resources/platforms";
 import { currentVersion } from "@/resources/versions";
 import { Metadata } from "next";
-import { ogImageUrl } from "@once-ui-system/core/next";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImageUrl } from "@once-ui-system/core/next";
 import { ogSection } from "@/resources/og";
 
 // Release marks come from npm; see product/published.ts.
@@ -78,8 +78,20 @@ export async function generateMetadata({
       }),
   });
 
+  // The generated card's size, so link previews can lay it out before it loads.
+  const openGraph = doc.metadata.image
+    ? metadata.openGraph
+    : {
+        ...metadata.openGraph,
+        images: metadata.openGraph.images.map((image) => ({
+          ...image,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+        })),
+      };
+
   // Meta.generate writes a canonical only alongside language alternates.
-  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
+  return { ...metadata, openGraph, alternates: { canonical: metadata.openGraph.url } };
 }
 
 export default async function Docs({
