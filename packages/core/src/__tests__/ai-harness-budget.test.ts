@@ -28,7 +28,12 @@ const BUNDLES: Record<string, number> = {
   "docs-page": 32_400,
   // +600 (Dec 2026): Icon box, the props and its gotcha, which replace the
   // Row-around-an-Icon boxes agents hand-built in the editor's media list.
-  editor: 41_000,
+  // +5,300 (5 Dec 2026): the Pro look. On 3.4.0 the blind judge picked
+  // shadcn's video editor 6-0: misaligned unnamed tracks, a blank canvas on a
+  // phone, a bare inspector. The gold example now has a ruler and named
+  // tracks, a framed canvas with a timecode, a designed empty inspector and
+  // the phone Drawer, and Drawer's slice comes with it.
+  editor: 46_300,
   "list-page": 44_600,
   "map-app": 43_200,
   "marketing-hero": 45_300,

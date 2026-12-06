@@ -1,5 +1,5 @@
 import { Row } from "@once-ui-system/core";
-import { Panel } from "@/product";
+import { Panel } from "@/product/ContentPanel";
 import { BlockDocsLinksProvider } from "../components/BlockDocsLinks";
 import { getComponentDocsLinks } from "../components/docsLinks.server";
 import { SideBar } from "../components/SideBar";
@@ -27,7 +27,13 @@ export default function BlocksLayout({ children }: { children: React.ReactNode }
         <SideBar />
       </Row>
       <Panel>
-        <BlockDocsLinksProvider links={getComponentDocsLinks()}>{children}</BlockDocsLinksProvider>
+        {/* The skip link's target, in the server HTML: the gallery itself is
+            client-only (see BlocksClient). */}
+        <Row as="main" id="main-content" fillWidth>
+          <BlockDocsLinksProvider links={getComponentDocsLinks()}>
+            {children}
+          </BlockDocsLinksProvider>
+        </Row>
       </Panel>
     </Row>
   );

@@ -172,4 +172,14 @@ describe("FileTree", () => {
     expect(screen.getByText("Loading tree")).toBeInTheDocument();
     expect(screen.queryByRole("treeitem")).not.toBeInTheDocument();
   });
+
+  it("takes a size and wraps an open folder's rows for its opening motion", () => {
+    const { rerender } = render(<FileTree items={items} defaultExpandedIds={["src"]} />);
+    expect(screen.getByRole("tree")).toHaveAttribute("data-size", "m");
+    const group = screen.getAllByRole("group")[0];
+    expect(within(group).getByRole("treeitem", { name: "App.tsx" })).toBeInTheDocument();
+
+    rerender(<FileTree items={items} size="s" defaultExpandedIds={["src"]} />);
+    expect(screen.getByRole("tree")).toHaveAttribute("data-size", "s");
+  });
 });

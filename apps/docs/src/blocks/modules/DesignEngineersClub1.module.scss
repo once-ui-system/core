@@ -30,3 +30,12 @@
         }
     }
 }
+
+// No drifting rocks for people who ask for less motion: they are shown at
+// rest, already faded in.
+@media (prefers-reduced-motion: reduce) {
+    .rock {
+        opacity: 1;
+        animation: none;
+    }
+}

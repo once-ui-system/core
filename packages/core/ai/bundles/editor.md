@@ -2,7 +2,7 @@
 
 A toolbar, a resizable two-pane split (layers and canvas), a fixed inspector pane beside it and a timeline spanning all three — video editor, page builder, diff view
 
-This file is complete: the rules, the props, mixins and types of every component below, their gotchas, the quality bar and a gold example. It is the one bundle you read: a second one doubles what every later turn re-sends. For a component it lacks, read `ai/components/<Name>.md`, in the same step as this file; the other screens of such an app usually need `Drawer`, `SegmentedControl` and `ProgressBar`. Never open `ai/tooling/`. Put every file you write in your final reply.
+This file is complete: the rules, the props, mixins and types of every component below, their gotchas, the quality bar and a gold example. It is the one bundle you read: a second one doubles what every later turn re-sends. For a component it lacks, read `ai/components/<Name>.md`, in the same step as this file; the other screens of such an app usually need `SegmentedControl` and `ProgressBar`. Never open `ai/tooling/`. Put every file you write in your final reply.
 
 ## Rules
 
@@ -131,6 +131,7 @@ Use instead of Flex with direction="row".
 - leftPanel, rightPanel: ReactNode
 - labels?: { left: string; right: string }
 - collapseBelow?: BreakpointKey | false = s
+- defaultPanel?: "left" | "right" = left
 - defaultSplit?: number = 0.3
 - minSplit?: number = 0.2
 - maxSplit?: number = 0.8
@@ -253,6 +254,17 @@ Mixins: LeafProps.
 - hover?: ButtonHover
 - pixelSize?: number = 12
 - onClick?: React.MouseEventHandler<HTMLElement>
+
+### Drawer
+- open: boolean
+- onClose: () => void
+- side?: "left" | "right" | "top" | "bottom" = right
+- size?: "s" | "m" | "l" | "full" = m
+- title, description, footer, children?: ReactNode
+- showClose, closeOnClickaway?: boolean = true
+- closeLabel?: string = Close
+- flush?: boolean = false
+- initialFocusRef, returnFocusRef?: RefObject<HTMLElement | null>
 
 ### Grid
 Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.
@@ -516,10 +528,12 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 ## Quality bar
 
-- The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own
-- overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m, never a tab on desktop
-- Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
-- IconButtons with tooltips in a Row with borderBottom; one primary action at most
+- The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own; the row of panes is flex={1} minHeight={0}, never fill, which is 100% of the shell and pushes the timeline off the bottom
+- overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named, and defaultPanel="right" so a phone opens on the canvas, not the layer list; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m opened from a header IconButton, never a tab on desktop
+- Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: "Video", "Titles", "Music"); onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
+- The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on a darker background, with the playhead's timecode as a Tag over its corner
+- Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type
+- The header names the project and its format in neutral-weak beside it ("1920 × 1080 · 30 fps · 0:30", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
@@ -533,7 +547,7 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
 
 ```tsx
 <Column fill>
-  <Row fill>
+  <Row fillWidth flex={1} minHeight={0}>
     <SplitView
       flex={1}
       leftPanel={<Column fill overflowY="auto">{/* layers, blocks, files */}</Column>}
@@ -542,6 +556,7 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
       minSplit={0.2}
       maxSplit={0.6}
       collapseBelow="s"
+      defaultPanel="right"
       labels={{ left: "Layers", right: "Canvas" }}
     />
     <Column width="18rem" overflowY="auto" borderLeft m={{ hide: true }}>
@@ -553,15 +568,20 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
     value={time}
     onValueChange={setTime}
     tracks={tracks}
+    ruler
     onGestureStart={pause}
   />
 </Column>
 ```
 
+- **The panes' row is `flex={1} minHeight={0}`, not `fill`.** `fill` is 100% of
+  the shell, so the header and timeline push past the viewport and the
+  timeline's last track falls off the bottom.
 - **`overflowY="auto"` on each panel, not on the SplitView.** The divider needs
   the container to stay put while the panes scroll independently.
 - **`collapseBelow` + `labels`.** Below the breakpoint the split becomes tabs, and
-  `labels` is what they say. Without it the tabs are unlabelled.
+  `labels` is what they say. Without it the tabs are unlabelled. `defaultPanel="right"`
+  opens a phone on the canvas, the work, rather than the layer list.
 - **`onGestureStart` pauses playback.** Scrubbing while playing fights the
   playhead — the drag sets a time, playback immediately moves it.
 - **A third pane sits beside the SplitView, not in a tab.** SplitView splits
@@ -579,11 +599,15 @@ around it: toolbar, layer list, canvas, inspector and a working timeline.
 import {
   Button,
   Column,
+  Drawer,
   Feedback,
+  Grid,
+  Icon,
   IconButton,
   Row,
   Skeleton,
   SplitView,
+  Tag,
   Text,
   ToggleButton,
   useToast,
@@ -592,14 +616,17 @@ import { Scrubber, ScrubberWaveform } from "@once-ui-system/core/media";
 import { useCallback, useEffect, useState } from "react";
 
 type Track = NonNullable<React.ComponentProps<typeof Scrubber>["tracks"]>[number];
+type Block = Track["blocks"][number];
 
 const DURATION = 30_000;
+const FORMAT = "1920 × 1080 · 30 fps";
 
 const peaks = Array.from({ length: 120 }, (_, i) => 0.3 + 0.6 * Math.abs(Math.sin(i * 0.37)));
 
 const sampleTracks: Track[] = [
   {
     id: "video",
+    label: "Video",
     tone: "brand",
     movable: true,
     resizable: true,
@@ -610,19 +637,13 @@ const sampleTracks: Track[] = [
     ],
   },
   {
-    id: "audio",
+    id: "titles",
+    label: "Titles",
     tone: "accent",
-    blocks: [
-      {
-        id: "music",
-        start: 0,
-        end: 30000,
-        label: "Music",
-        locked: true,
-        content: <ScrubberWaveform peaks={peaks} tone="accent" />,
-      },
-    ],
-  },
+    movable: true,
+    resizable: true,
+    blocks: [{ id: "title", start: 1000, end: 5000, label: "Title card" }],
+  }, /* …1 more like these */,
 ];
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -637,13 +658,66 @@ export const project = {
   },
 };
 
+function timecode(ms: number) {
+  const seconds = ms / 1000;
+  const m = Math.floor(seconds / 60);
+  const s = (seconds % 60).toFixed(1).padStart(4, "0");
+  return `${m}:${s}`;
+}
+
+function Inspector({ block }: { block?: Block }) {
+  if (!block) {
+    return (
+      <Column fill center padding="24" gap="12" align="center">
+        <Icon name="video" box tone="neutral" size="l" />
+        <Text textVariant="label-strong-s">Nothing selected</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
+          Select a clip on the timeline to trim it and see its details.
+        </Text>
+      </Column>
+    );
+  }
+  const facts = [
+    ["Start", timecode(block.start)],
+    ["End", timecode(block.end)],
+    ["Length", timecode(block.end - block.start)],
+    ["Locked", block.locked ? "Yes" : "No"],
+  ];
+  return (
+    <Column fillWidth padding="16" gap="24">
+      <Column gap="4">
+        <Text textVariant="label-default-xs" onBackground="neutral-weak">
+          Clip
+        </Text>
+        <Text textVariant="heading-strong-s">{block.label}</Text>
+      </Column>
+      <Column gap="8">
+        <Text textVariant="label-default-xs" onBackground="neutral-weak">
+          Timing
+        </Text>
+        <Grid columns="2" gap="8">
+          {facts.map(([name, value]) => (
+            <Column key={name} padding="12" gap="4" radius="m" background="neutral-alpha-weak">
+              <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                {name}
+              </Text>
+              <Text textVariant="code-default-s">{value}</Text>
+            </Column>
+          ))}
+        </Grid>
+      </Column>
+    </Column>
+  );
+}
+
 export function EditorExample() {
   const { addToast } = useToast();
   const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
   const [tracks, setTracks] = useState<Track[]>([]);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [selected, setSelected] = useState<string | null>("intro");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [inspectorOpen, setInspectorOpen] = useState(false);
 
   const load = useCallback(() => {
     setStatus("loading");
@@ -672,8 +746,11 @@ export function EditorExample() {
     return (
       <Column fillWidth height="100dvh" padding="12" gap="12">
         <Skeleton shape="block" height={40} />
-        <Skeleton shape="block" fill />
-        <Skeleton shape="block" height={96} />
+        <Row fill gap="12">
+          <Skeleton shape="block" width="16rem" s={{ hide: true }} />
+          <Skeleton shape="block" fill />
+        </Row>
+        <Skeleton shape="block" height={128} />
       </Column>
     );
   }
@@ -690,92 +767,131 @@ export function EditorExample() {
 
   return (
     <Column fillWidth height="100dvh">
+      {/* Header: what this is (name and format), transport, one primary action. */}
       <Row
         fillWidth
         horizontal="between"
         vertical="center"
-        gap="8"
+        gap="16"
         paddingX="12"
         paddingY="8"
         borderBottom
       >
-        <Row gap="8" vertical="center">
+        <Row gap="12" vertical="center" minWidth={0}>
+          <Column minWidth={0}>
+            <Text textVariant="label-strong-s" truncate>
+              Launch film
+            </Text>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak" s={{ hide: true }}>
+              {FORMAT} · {timecode(DURATION)}
+            </Text>
+          </Column>
+        </Row>
+        <Row gap="4" vertical="center">
           <IconButton
             icon={playing ? "pause" : "play"}
-            variant="tertiary"
+            variant="secondary"
             tooltip={playing ? "Pause" : "Play"}
             onClick={() => setPlaying(!playing)}
           />
-          <Text textVariant="label-default-s" onBackground="neutral-weak">
-            Untitled project
-          </Text>
+          <Row m={{ hide: false }} hide>
+            <IconButton
+              icon="settings"
+              variant="tertiary"
+              tooltip="Inspector"
+              onClick={() => setInspectorOpen(true)}
+            />
+          </Row>
+          <Button size="s" prefixIcon="download" label="Export" />
         </Row>
-        <IconButton icon="download" variant="secondary" tooltip="Export" />
       </Row>
 
-      {/* SplitView splits two panes; the inspector is a third, fixed one beside it. */}
-      <Row fill>
+      {/* SplitView splits two panes; the inspector is a third, fixed one beside it.
+          flex={1} with minHeight={0}, not fill: fill is 100% of the shell and
+          would push the timeline off the bottom. */}
+      <Row fillWidth flex={1} minHeight={0}>
         <SplitView
           flex={1}
-          defaultSplit={0.28}
-          minSplit={0.2}
-          maxSplit={0.6}
+          defaultSplit={0.24}
+          minSplit={0.16}
+          maxSplit={0.5}
           collapseBelow="s"
-          labels={{ left: "Layers", right: "Canvas" }}
+          defaultPanel="right"
+          labels={{ left: "Clips", right: "Preview" }}
           leftPanel={
             <Column fill overflowY="auto" padding="8" gap="4">
+              <Column paddingX="8" paddingY="8">
+                <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                  Clips
+                </Text>
+              </Column>
               {blocks.length === 0 && (
                 <Column padding="16" gap="8">
                   <Text textVariant="label-strong-s">No clips yet</Text>
                   <Text textVariant="body-default-s" onBackground="neutral-weak">
                     Add a clip to start the timeline.
                   </Text>
+                  <Button size="s" variant="secondary" prefixIcon="plus" label="Add clip" />
                 </Column>
               )}
               {blocks.map((block) => (
                 <ToggleButton
                   key={block.id}
                   fillWidth
-                  horizontal="start"
+                  horizontal="between"
                   selected={block.id === selected}
                   onClick={() => setSelected(block.id)}
                 >
-                  {block.label}
+                  <Row fillWidth horizontal="between" gap="8">
+                    <Text truncate>{block.label}</Text>
+                    <Text textVariant="code-default-xs" onBackground="neutral-weak">
+                      {timecode(block.end - block.start)}
+                    </Text>
+                  </Row>
                 </ToggleButton>
               ))}
             </Column>
           }
           rightPanel={
-            <Column fill overflowY="auto" padding="24" center background="surface">
+            /* The stage: the picture framed at its aspect ratio, a timecode over it. */
+            <Column fill overflowY="auto" padding="24" center background="neutral-alpha-weak">
               <Column
-                maxWidth="40rem"
+                maxWidth="48rem"
                 aspectRatio="16/9"
                 radius="l"
                 border
-                background="page"
+                background="gradient"
+                overflow="hidden"
                 center
               >
-                <Text textVariant="label-default-s" onBackground="neutral-weak">
-                  {current ? current.label : "Nothing selected"}
+                <Text textVariant="heading-strong-m" onSolid="brand-strong">
+                  {current ? current.label : "Launch film"}
                 </Text>
+                <Row position="absolute" bottom="12" left="12">
+                  <Tag size="s" variant="solid" tone="neutral" label={timecode(time)} />
+                </Row>
               </Column>
             </Column>
           }
         />
-        <Column width="18rem" overflowY="auto" padding="16" gap="8" borderLeft m={{ hide: true }}>
-          <Text textVariant="label-strong-s">{current ? current.label : "Inspector"}</Text>
-          <Text textVariant="body-default-s" onBackground="neutral-weak">
-            {current ? `${current.start / 1000}s to ${current.end / 1000}s` : "Select a clip."}
-          </Text>
+        <Column width="18rem" overflowY="auto" borderLeft m={{ hide: true }}>
+          <Inspector block={current} />
         </Column>
       </Row>
 
+      <Drawer open={inspectorOpen} onClose={() => setInspectorOpen(false)} title="Inspector">
+        <Inspector block={current} />
+      </Drawer>
+
+      {/* The timeline spans every pane: a ruler over named tracks. */}
       <Column fillWidth paddingX="12" paddingY="8" borderTop>
         <Scrubber
           duration={DURATION}
           value={time}
           onValueChange={setTime}
           tracks={tracks}
+          ruler
+          labelWidth="6rem"
           selected={selected}
           onSelectedChange={setSelected}
           onGestureStart={() => setPlaying(false)}

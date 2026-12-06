@@ -15,11 +15,12 @@
     "MediaVideoPlayer",
     "Skeleton",
     "Feedback",
-    "Button"
+    "Button",
+    "Drawer"
   ],
   "recipes": [],
   "omit": ["Avatar"],
-  "screens": ["Drawer", "SegmentedControl", "ProgressBar"],
+  "screens": ["SegmentedControl", "ProgressBar"],
   "layout": "layouts.md#3-editor-shell",
   "example": "examples/editor.tsx",
   "gotchas": [
@@ -33,10 +34,12 @@
     "layout.noSpanOrType"
   ],
   "quality": {
-    "height": "The shell takes the viewport (height=\"100dvh\", never 100vh) and each pane scrolls on its own",
-    "panes": "overflowY=\"auto\" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named; an inspector is a third pane beside the SplitView (width=\"18rem\", the SplitView flex={1}), a Drawer below m, never a tab on desktop",
-    "timeline": "Scrubber is a sibling of the SplitView, spanning every pane; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform",
-    "toolbar": "IconButtons with tooltips in a Row with borderBottom; one primary action at most",
+    "height": "The shell takes the viewport (height=\"100dvh\", never 100vh) and each pane scrolls on its own; the row of panes is flex={1} minHeight={0}, never fill, which is 100% of the shell and pushes the timeline off the bottom",
+    "panes": "overflowY=\"auto\" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named, and defaultPanel=\"right\" so a phone opens on the canvas, not the layer list; an inspector is a third pane beside the SplitView (width=\"18rem\", the SplitView flex={1}), a Drawer below m opened from a header IconButton, never a tab on desktop",
+    "timeline": "Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: \"Video\", \"Titles\", \"Music\"); onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform",
+    "canvas": "The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio=\"16/9\", radius, border) on a darker background, with the playhead's timecode as a Tag over its corner",
+    "inspector": "Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type",
+    "toolbar": "The header names the project and its format in neutral-weak beside it (\"1920 × 1080 · 30 fps · 0:30\", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom",
     "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone=\"danger\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data",
     "writes": "Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: \"danger\" }) when the save fails"
   }

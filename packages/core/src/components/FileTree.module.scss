@@ -72,11 +72,52 @@
   white-space: nowrap;
 }
 
+/* A folder opens by growing from no height to its own, with its rows fading
+   in. Closing is immediate, so the rows below never wait on it. */
 .group {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 1fr;
+  animation: file-tree-open var(--transition-duration-micro-medium, 0.2s) var(--transition-eased, ease-out);
+}
+
+.groupInner {
   display: flex;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   flex-direction: column;
   gap: 2px;
+}
+
+@keyframes file-tree-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group {
+    animation: none;
+  }
+}
+
+/* `size="s"`: a 28px row in small text. */
+.tree[data-size="s"] {
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+.tree[data-size="s"] .item > .itemContent {
+  min-height: calc(var(--static-space-24) + var(--static-space-4));
+  margin-inline-start: calc((var(--tree-depth) - 1) * var(--static-space-16));
+  padding-inline: var(--static-space-8);
+  gap: var(--static-space-8);
 }
 
 .empty {

@@ -24,7 +24,8 @@
   "readOnly": "boolean = false",
   "columns": "2 | 3 | 4 | 5 | 6 = 4",
   "refreshKey": "string | number",
-  "labels": "Partial<MediaLibraryLabels>"
+  "labels": "Partial<MediaLibraryLabels>",
+  "emptyVisual": "React.ReactNode"
  },
  "tags": [
   "media",

@@ -173,17 +173,23 @@ const [pair, setPair] = useState("modern");
   fineTune={<PageWidth />}
 />
 
-<Column data-brand={style.brand} data-border={style.border} data-solid-style={style.solidStyle}>
+<StyleScope config={{ theme: style.theme, brand: style.brand, border: style.border, solidStyle: style.solidStyle }}>
   …your site
-</Column>`,
+</StyleScope>`,
       language: "tsx",
       label: "StylePanelSite"
     }
   ]}
 />
 
-```tsx
-<StylePanelSite
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<StylePanelSiteExample customColors fontPickers />}
+  codes={[
+    {
+      code:
+`<StylePanelSite
   value={style}
   onValueChange={setStyle}
   customColors
@@ -192,7 +198,18 @@ const [pair, setPair] = useState("modern");
   fonts={{ pairs, value: pair, onValueChange: setPair, more: <FontPickers /> }}
   fineTune={<PageWidth />}
 />
-```
+
+<StyleScope
+  config={{ theme: style.theme, brand: style.brand, brandSeed: style.brandSeed, border: style.border, solidStyle: style.solidStyle }}
+  fonts={{ heading, body }}
+>
+  …your site
+</StyleScope>`,
+      language: "tsx",
+      label: "StylePanelSite"
+    }
+  ]}
+/>
 
 The pieces work on their own too:
 
