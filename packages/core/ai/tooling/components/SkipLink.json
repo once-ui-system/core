@@ -6,8 +6,7 @@
   "label": "React.ReactNode"
  },
  "tags": [
-  "accessibility",
-  "navigation"
+  "accessibility"
  ],
  "pairsWith": [
   "VisuallyHidden"

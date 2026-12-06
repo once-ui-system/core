@@ -1,4 +1,4 @@
 # SkipLink
-First Tab stop of a page: a link to the main content, hidden until focused
+Skip-to-content link, shown only on focus
 - href?: string = #main
 - label?: React.ReactNode
