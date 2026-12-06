@@ -17,13 +17,7 @@ export interface SkipLinkProps extends Omit<React.ComponentProps<"a">, "children
  * layout's body and give the main content the matching id
  * (`<Column as="main" id="main">`).
  */
-const SkipLink = ({
-  ref,
-  href = "#main",
-  label,
-  className,
-  ...rest
-}: SkipLinkProps) => (
+const SkipLink = ({ ref, href = "#main", label, className, ...rest }: SkipLinkProps) => (
   <VisuallyHidden
     as="a"
     ref={ref}
