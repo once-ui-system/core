@@ -62,6 +62,7 @@ const SETTINGS = [
   "AccountSettings",
   "OrganizationSettings",
   "SecuritySettings",
+  "SettingsDialog",
   "SettingsLabelsProvider",
   "SettingsLayout",
   "createDemoAccountAdapter",
@@ -70,6 +71,7 @@ const SETTINGS = [
   "settingsLabelsHu",
   "useAccount",
   "useOrganization",
+  "useSettingsDialog",
   "useSettingsLabels",
 ];
 

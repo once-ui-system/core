@@ -57,6 +57,7 @@ export * from "./ScrubberExamples";
 export * from "./SemanticColorSection";
 export * from "./SettingExamples";
 export * from "./SettingsBlocksExample";
+export * from "./SettingsDialogExample";
 export * from "./Sidebar";
 export * from "./SidebarExamples";
 export * from "./SliderExamples";

@@ -15,6 +15,15 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`SettingsDialog` (blocks).** Personal settings in a dialog instead of a page: a
+  searchable list of sections (label, value and `keywords`, accents ignored; Enter opens
+  the first match), `group`s split by a line, `links` at the foot that leave the dialog,
+  and full screen on a phone with the list first and a back button. `useSettingsDialog()`
+  keeps it in the URL, so `?settings=billing` opens Billing from a link or an agent.
+  New `dialog` labels group (English and Hungarian).
+- **`SecuritySettings`:** the two-step On/Off tag sits beside its label, so the row's right
+  side holds only the action; the current session reads "This device" in plain gray text
+  instead of a tag that looked like a button.
 - **`SplitView defaultPanel`.** The tab a collapsed split opens on (`"left"` by default). An
   editor passes `"right"`, so a phone opens on the canvas instead of the layer list.
 

@@ -1052,6 +1052,11 @@
     "tags": ["settings"],
     "pairsWith": ["SettingsLayout"]
   },
+  "SettingsDialog": {
+    "purpose": "Personal settings dialog: searchable sections, ?settings=billing deep links via useSettingsDialog, full screen on phones",
+    "tags": ["settings", "navigation", "overlay"],
+    "pairsWith": ["AccountSettings", "SecuritySettings"]
+  },
   "SettingsLayout": {
     "purpose": "Settings page: section tabs around the settings blocks",
     "tags": ["settings", "navigation"],

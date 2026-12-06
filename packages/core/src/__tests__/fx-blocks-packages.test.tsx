@@ -72,7 +72,13 @@ const PAGE_SECTIONS = [
   "TestimonialsSection",
 ];
 /** The settings blocks: profile, sign-in and security, organization, and their layout. */
-const SETTINGS = ["AccountSettings", "OrganizationSettings", "SecuritySettings", "SettingsLayout"];
+const SETTINGS = [
+  "AccountSettings",
+  "OrganizationSettings",
+  "SecuritySettings",
+  "SettingsDialog",
+  "SettingsLayout",
+];
 /** 3.0, F11: StylePanel's sections, plain named exports of blocks. */
 const SECTIONS = [
   "Root",
