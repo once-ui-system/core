@@ -2,7 +2,7 @@
 title: "Workspace"
 export: "WorkspacePanel"
 summary: "The panel beside an assistant's conversation: each thing it made or touched opens as a tab, a preview that switches to its real editor. With ActionCard, the card the assistant answers with."
-updatedAt: "2026-11-14"
+updatedAt: "2026-12-07"
 docs: "once-ui/modules/workspace.mdx"
 github: "modules/workspace/WorkspacePanel.tsx"
 navLabel: "Workspace"
@@ -18,6 +18,7 @@ The workspace never knows what a tab holds: each tab carries your own `data`, an
 <CodeBlock
   marginTop="16"
   marginBottom="24"
+  preview={<WorkspaceExample />}
   codes={[
     {
       code:
@@ -26,7 +27,6 @@ The workspace never knows what a tab holds: each tab carries your own `data`, an
   Button,
   ChatMessage,
   ChatMessageList,
-  Column,
   SplitView,
   Tag,
   useWorkspace,
@@ -39,30 +39,34 @@ const workspace = useWorkspace<Item>();
 const openSite = (site: Item) =>
   workspace.open({ key: \`site:\${site.id}\`, title: site.name, data: site, editable: true });
 
-<SplitView>
-  <ChatMessageList aria-label="Assistant">
-    <ChatMessage>
-      <ActionCard
-        icon="globe"
-        title="Fjell Bakery"
-        meta={<Tag size="s">Not published</Tag>}
-        onPreview={() => openSite(site)}
-        footer={<Button size="s" onClick={() => publish(site.id)}>Publish</Button>}
-      >
-        Ready to edit. It isn't public until you publish it.
-      </ActionCard>
-    </ChatMessage>
-  </ChatMessageList>
-  <WorkspacePanel
-    workspace={workspace}
-    tabIcon={() => "globe"}
-    editorHref={(tab) => \`/sites/\${tab.data.id}/edit\`}
-  >
-    {(tab, mode) =>
-      mode === "edit" ? <SiteEditor id={tab.data.id} /> : <SitePreview url={tab.data.url} />
-    }
-  </WorkspacePanel>
-</SplitView>`,
+<SplitView
+  leftPanel={
+    <ChatMessageList aria-label="Assistant">
+      <ChatMessage variant="plain">
+        <ActionCard
+          icon="globe"
+          title="Fjell Bakery"
+          meta={<Tag size="s">Not published</Tag>}
+          onPreview={() => openSite(site)}
+          footer={<Button size="s" onClick={() => publish(site.id)}>Publish</Button>}
+        >
+          Ready to edit. It isn't public until you publish it.
+        </ActionCard>
+      </ChatMessage>
+    </ChatMessageList>
+  }
+  rightPanel={
+    <WorkspacePanel
+      workspace={workspace}
+      tabIcon={() => "globe"}
+      editorHref={(tab) => \`/sites/\${tab.data.id}/edit\`}
+    >
+      {(tab, mode) =>
+        mode === "edit" ? <SiteEditor id={tab.data.id} /> : <SitePreview url={tab.data.url} />
+      }
+    </WorkspacePanel>
+  }
+/>`,
       language: "tsx",
       label: "Cards and tabs"
     }

@@ -39,6 +39,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
+  dots), the same body, eye size and colour the Aveiro app draws.
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
   under the button, the same on every browser, as `ColorInput` has since 3.2. A pick
   previews through `onValueChange` and commits once through `onValueCommit` when the
