@@ -32,7 +32,13 @@ export interface LineChartProps<T extends object = DataPoint>
    * as its share of the total at that point.
    */
   stack?: boolean | "percent";
+  /**
+   * The value axis and its labels on the right instead of the left; a top-left
+   * legend then starts at the plot's left edge. With bars lying down, the
+   * category axis moves instead.
+   */
   reverseY?: boolean;
+  /** The category axis along the top instead of the bottom. */
   reverseX?: boolean;
   animation?: boolean;
   animationBegin?: number;
