@@ -39,6 +39,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
+  dots), the same body, eye size and colour the Aveiro app draws.
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
   under the button, the same on every browser, as `ColorInput` has since 3.2. A pick
   previews through `onValueChange` and commits once through `onValueCommit` when the
@@ -57,6 +59,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`WorkspacePanel` header:** the Preview / Edit switch was 16px wide (`width={16}` is a token, not 16rem) and the title row could shrink to nothing, so a status tag ran into the switch. The switch is 13rem and the title row keeps 12rem, so a narrow panel wraps the switch onto its own line.
 - **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
   blob the cube rests as, firms from and softens back into is that character: its colour,
   eyes, mouth, brows and cheeks, with what it leaves open taken from the flat mascot's
