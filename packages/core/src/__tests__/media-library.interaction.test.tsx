@@ -127,6 +127,54 @@ describe("MediaLibrary", () => {
     expect(upload).toHaveBeenCalledWith(file, expect.objectContaining({ folderId: null }));
   });
 
+  it("uploads a pasted image, showing a loading tile while it processes", async () => {
+    const adapter = seeded();
+    let finish: (asset: MediaAsset) => void = () => {};
+    const upload = vi
+      .spyOn(adapter, "upload")
+      .mockImplementation(() => new Promise<MediaAsset>((resolve) => (finish = resolve)));
+    render(<MediaLibrary adapter={adapter} />, { wrapper: wrap });
+    await tile("one.jpg");
+    const file = new File(["x"], "image.png", { type: "image/png" });
+    fireEvent.paste(document.body, { clipboardData: { files: [file], items: [] } });
+    expect(await screen.findByText("Uploading")).toBeTruthy();
+    expect(document.querySelector('[aria-busy="true"]')).toBeTruthy();
+    const sent = upload.mock.calls[0]?.[0] as File;
+    expect(sent.name).toMatch(/^pasted-\d{8}-\d{6}\.png$/);
+    finish(asset("pasted", { name: sent.name }));
+    await tile(sent.name);
+    expect(screen.queryByText("Uploading")).toBeNull();
+  });
+
+  it("leaves text pastes and pastes outside it alone", async () => {
+    const adapter = seeded();
+    const upload = vi.spyOn(adapter, "upload");
+    render(
+      <>
+        <MediaLibrary adapter={adapter} />
+        <input aria-label="Elsewhere" />
+      </>,
+      { wrapper: wrap },
+    );
+    await tile("one.jpg");
+    fireEvent.paste(document.body, { clipboardData: { files: [], items: [] } });
+    const file = new File(["x"], "shot.png", { type: "image/png" });
+    fireEvent.paste(screen.getByLabelText("Elsewhere"), {
+      clipboardData: { files: [file], items: [] },
+    });
+    expect(upload).not.toHaveBeenCalled();
+  });
+
+  it("does not take pastes with pasteToUpload off", async () => {
+    const adapter = seeded();
+    const upload = vi.spyOn(adapter, "upload");
+    render(<MediaLibrary adapter={adapter} pasteToUpload={false} />, { wrapper: wrap });
+    await tile("one.jpg");
+    const file = new File(["x"], "shot.png", { type: "image/png" });
+    fireEvent.paste(document.body, { clipboardData: { files: [file], items: [] } });
+    expect(upload).not.toHaveBeenCalled();
+  });
+
   it("refuses kinds it does not accept, without calling the adapter", async () => {
     const adapter = seeded();
     const upload = vi.spyOn(adapter, "upload");
@@ -196,6 +244,21 @@ describe("MediaPicker", () => {
     fireEvent.click(screen.getByRole("button", { name: "Choose" }));
     expect(onPick).toHaveBeenCalledWith([expect.objectContaining({ id: "two" })]);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("uploads an image pasted anywhere in its dialog", async () => {
+    const adapter = seeded();
+    const upload = vi.spyOn(adapter, "upload");
+    render(<MediaPicker open onClose={() => {}} onPick={() => {}} adapter={adapter} />, {
+      wrapper: wrap,
+    });
+    await tile("two.jpg");
+    const file = new File(["x"], "shot.png", { type: "image/png" });
+    fireEvent.paste(screen.getByRole("button", { name: "Choose" }), {
+      clipboardData: { files: [file], items: [] },
+    });
+    await tile("shot.png");
+    expect(upload).toHaveBeenCalledTimes(1);
   });
 });
 
