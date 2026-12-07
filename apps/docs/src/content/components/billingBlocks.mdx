@@ -188,8 +188,11 @@ blocks outside one (payouts, `UpgradeNotice`) read them from
       code:
 `import { UpgradeNotice } from "@once-ui-system/blocks";
 
-if (!plan.features.includes("analytics")) {
-  return <UpgradeNotice feature="Analytics" href="?settings=billing" />;
+export function AnalyticsPage({ features }: { features: string[] }) {
+  if (!features.includes("analytics")) {
+    return <UpgradeNotice feature="Analytics" href="?settings=billing" />;
+  }
+  return null;
 }`,
       language: "tsx",
       label: "UpgradeNotice"
