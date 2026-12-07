@@ -31,7 +31,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.build.json",
@@ -43,7 +43,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "tar": "^7.5.22"
+    "tar": "^8.1.4"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",

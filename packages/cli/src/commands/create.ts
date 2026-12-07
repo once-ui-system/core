@@ -1,9 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { Readable } from "node:stream";
-import { pipeline } from "node:stream/promises";
-import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { x as extract } from "tar";
 import { type ApiClient, CliError, failureFrom, getCatalog } from "../lib/api.js";
 import { packageNameFrom } from "../lib/paths.js";
@@ -93,10 +90,8 @@ export async function create(client: ApiClient, dir: string | undefined, flags: 
   const created = !existsSync(target);
   await mkdir(target, { recursive: true });
   try {
-    await pipeline(
-      Readable.fromWeb(res.body as unknown as WebReadableStream<Uint8Array>),
-      extract({ cwd: target }),
-    );
+    // tar 8 reads a web stream itself, gzip included.
+    await extract({ input: res.body as ReadableStream<Uint8Array>, cwd: target });
   } catch (error) {
     if (created) await rm(target, { recursive: true, force: true });
     throw error;
