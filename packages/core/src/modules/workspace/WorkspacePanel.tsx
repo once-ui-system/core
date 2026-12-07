@@ -219,7 +219,7 @@ export function WorkspacePanel<T>({
         borderBottom
         wrap
       >
-        <Row flex={1} minWidth={8} gap="8" vertical="center">
+        <Row flex={1} minWidth="12rem" gap="8" vertical="center">
           <Text textVariant="label-strong-s" truncate>
             {active.title}
           </Text>
@@ -228,7 +228,7 @@ export function WorkspacePanel<T>({
         {tools?.(active, mode)}
         {active.editable ? (
           // Both modes share one fixed width, so the two halves are equal.
-          <Row width={16}>
+          <Row width="13rem" minWidth="13rem">
             <SegmentedControl
               compact
               scroll={false}

@@ -36,77 +36,85 @@ export function WorkspaceExample() {
 
   const status = (id: string) => (
     <Tag size="s" tone={published[id] ? "success" : "neutral"}>
-      {published[id] ? "Published" : "Not published"}
+      {published[id] ? "Published" : "Draft"}
     </Tag>
   );
 
   return (
-    <Column fillWidth height="28rem" border radius="l" overflow="hidden" background="page">
+    <Column fillWidth height="32rem">
       <SplitView
         fill
-        defaultSplit={0.5}
+        defaultSplit={0.46}
         labels={{ left: "Chat", right: "Workspace" }}
         leftPanel={
-          <ChatMessageList aria-label="Assistant" padding="16" gap="12" fill>
-            <ChatMessage from="self">Make a site for each of my two shops.</ChatMessage>
-            {SITES.map((site) => (
-              <ChatMessage key={site.id} variant="plain">
-                <ActionCard
-                  icon="globe"
-                  title={site.name}
-                  meta={status(site.id)}
-                  onPreview={() => openSite(site)}
-                  footer={
-                    <Button
-                      size="s"
-                      disabled={published[site.id]}
-                      onClick={() => setPublished((p) => ({ ...p, [site.id]: true }))}
-                    >
-                      Publish
-                    </Button>
-                  }
-                >
-                  Ready to edit. It isn't public until you publish it.
-                </ActionCard>
-              </ChatMessage>
-            ))}
-          </ChatMessageList>
+          <Column fill padding="8">
+            <ChatMessageList aria-label="Assistant" gap="12" fill>
+              <ChatMessage from="self">Make a site for each of my two shops.</ChatMessage>
+              {SITES.map((site) => (
+                <Column key={site.id} fillWidth>
+                  <ActionCard
+                    icon="globe"
+                    title={site.name}
+                    meta={status(site.id)}
+                    onPreview={() => openSite(site)}
+                    footer={
+                      <Button
+                        size="s"
+                        disabled={published[site.id]}
+                        onClick={() => setPublished((p) => ({ ...p, [site.id]: true }))}
+                      >
+                        Publish
+                      </Button>
+                    }
+                  >
+                    Ready to edit. It isn't public until you publish it.
+                  </ActionCard>
+                </Column>
+              ))}
+            </ChatMessageList>
+          </Column>
         }
         rightPanel={
-          <WorkspacePanel
-            workspace={workspace}
-            tabIcon={() => "globe"}
-            meta={(tab) => status(tab.data.id)}
-            empty={
-              <Column fill center padding="24">
-                <Text onBackground="neutral-weak" align="center">
-                  Press the eye on a card to open its site here.
-                </Text>
-              </Column>
-            }
-          >
-            {(tab, mode) =>
-              mode === "edit" ? (
-                <Column fill padding="24" gap="12">
-                  <Input
-                    id={`headline-${tab.data.id}`}
-                    label="Headline"
-                    value={headlines[tab.data.id]}
-                    onValueChange={(value) => setHeadlines((h) => ({ ...h, [tab.data.id]: value }))}
-                  />
-                </Column>
-              ) : (
-                <Column fill center padding="32" gap="8" background="surface">
-                  <Text textVariant="label-default-s" onBackground="brand-medium">
-                    {tab.data.name}
+          <Column fill padding="8">
+            <WorkspacePanel
+              fill
+              radius="l"
+              workspace={workspace}
+              tabIcon={() => "globe"}
+              meta={(tab) => status(tab.data.id)}
+              empty={
+                <Column fill center padding="24">
+                  <Text onBackground="neutral-weak" align="center">
+                    Press the eye on a card to open its site here.
                   </Text>
-                  <Heading as="h3" textVariant="heading-strong-xl" align="center" wrap="balance">
-                    {headlines[tab.data.id]}
-                  </Heading>
                 </Column>
-              )
-            }
-          </WorkspacePanel>
+              }
+            >
+              {(tab, mode) =>
+                mode === "edit" ? (
+                  <Column fill padding="24" gap="12">
+                    <Input
+                      id={`headline-${tab.data.id}`}
+                      label="Headline"
+                      value={headlines[tab.data.id]}
+                      onValueChange={(value) =>
+                        setHeadlines((h) => ({ ...h, [tab.data.id]: value }))
+                      }
+                    />
+                  </Column>
+                ) : (
+                  <Column fill center padding="32" gap="8" background="surface">
+                    <Text textVariant="label-default-s" onBackground="brand-medium">
+                      {tab.data.name}
+                    </Text>
+                    <Heading as="h3" textVariant="heading-strong-xl" align="center" wrap="balance">
+                      {headlines[tab.data.id]}
+                    </Heading>
+                  </Column>
+                )
+              }
+            </WorkspacePanel>
+          </Column>
         }
       />
     </Column>
