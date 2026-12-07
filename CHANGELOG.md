@@ -15,6 +15,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Paste to upload in `MediaLibrary`, `MediaPicker` and `MediaUpload`.** Paste a
+  screenshot or a copied image and it uploads. The library and picker take a paste
+  anywhere in their dialog (or with nothing focused); `MediaUpload` takes one while
+  focused or hovered. Each paste shows a tile with its own preview, a spinner and the
+  progress until it is in. A clipboard `image.png` becomes `pasted-<date>-<time>.png`.
+  Turn it off with `pasteToUpload={false}`.
 - **`SkipLink`**: the first Tab stop on a page, a link that jumps past the header to
   the main content (`href="#main"`, "Skip to content" by default). Hidden until focused,
   then a solid button over the top-left corner. Replaces the hand-rolled

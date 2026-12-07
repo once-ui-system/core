@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { Flex } from "../../components/Flex.js";
 import { Icon } from "../../components/Icon.js";
 import { Media } from "../../components/Media.js";
 import { Spinner } from "../../components/Spinner.js";
 import { Text } from "../../components/Text.js";
 import styles from "./MediaUpload.module.scss";
+import { usePasteFiles } from "./paste.js";
 
 let Compressor: any;
 
@@ -44,6 +46,12 @@ export interface MediaUploadProps extends Omit<React.ComponentProps<typeof Flex>
   resizeHeight?: number;
   loading?: boolean;
   accept?: string;
+  /**
+   * Upload an image pasted from the clipboard while the zone has focus or the
+   * pointer is over it. The spinner shows while it compresses and uploads.
+   * Defaults to `true`.
+   */
+  pasteToUpload?: boolean;
 }
 /** Release the object URL held in `ref`, if any. */
 const revokeObjectUrl = (ref: { current: string | null }) => {
@@ -70,12 +78,14 @@ const MediaUpload = ({
   children,
   defaultPreviewImage = null,
   accept = "image/*",
+  pasteToUpload = true,
   ...rest
 }: MediaUploadProps) => {
   const [dragActive, setDragActive] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(defaultPreviewImage); // Use prop as initial state
   const [uploading, setUploading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const zoneRef = useRef<HTMLDivElement>(null);
   // The object URL this component made for the current preview. Each one
   // holds its file in memory until revoked, and none ever was.
   const objectUrlRef = useRef<string | null>(null);
@@ -117,11 +127,19 @@ const MediaUpload = ({
     }
   };
 
-  const handleFiles = (files: FileList) => {
+  usePasteFiles(zoneRef, (files) => handleFiles(files), {
+    enabled: pasteToUpload && !loading,
+    scope: "focus",
+  });
+
+  const handleFiles = (files: FileList | File[]) => {
     const file = files[0];
     if (!file) return;
 
     if (file.type.startsWith("image/")) {
+      // Show the spinner now: compressing a large paste can take a moment
+      // before the upload itself starts.
+      setUploading(true);
       revokeObjectUrl(objectUrlRef);
       const url = URL.createObjectURL(file);
       objectUrlRef.current = url;
@@ -185,6 +203,7 @@ const MediaUpload = ({
 
   return (
     <Flex
+      ref={zoneRef}
       style={{ isolation: "isolate", cursor: "pointer" }}
       transition="micro-medium"
       overflow="hidden"

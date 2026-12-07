@@ -2,7 +2,7 @@
 Drag-and-drop image upload with preview, compression and resizing (needs compressorjs)
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - onFileUpload?: (file: File) => Promise<void>
-- compress?: boolean = true
+- compress, pasteToUpload?: boolean = true
 - aspectRatio?: string = 16 / 9
 - className?: string
 - style?: React.CSSProperties
