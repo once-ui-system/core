@@ -29,6 +29,11 @@
     "tags": ["provider"],
     "pairsWith": ["LayoutProvider"]
   },
+  "AddonList": {
+    "purpose": "Billing add-ons as switch rows; each change shows its prorated cost before it applies",
+    "tags": ["billing", "settings"],
+    "pairsWith": ["BillingProvider", "BillingOverview"]
+  },
   "AlarmList": {
     "purpose": "Alarms in working order with priority, state in words and Acknowledge",
     "tags": ["data", "feedback"],
@@ -69,6 +74,11 @@
     "tags": ["decoration", "effect"],
     "pairsWith": ["Column", "Row", "MatrixFx", "BlobFx"]
   },
+  "BalanceCard": {
+    "purpose": "A seller's available and pending payout balance per currency, with a slot for the payout action",
+    "tags": ["billing", "data"],
+    "pairsWith": ["PayoutAccountCard", "PayoutList"]
+  },
   "Banner": {
     "purpose": "Full-width brand-coloured strip across the top of a page for an announcement",
     "tags": ["navigation", "marketing"],
@@ -78,6 +88,21 @@
     "purpose": "Bar chart for categorical series, with axes, legend, tooltip, loading and empty states",
     "tags": ["data", "chart", "dashboard"],
     "pairsWith": ["ChartHeader", "Column", "LineChart"]
+  },
+  "BillingLabelsProvider": {
+    "purpose": "Gives every billing block below it one set of labels (billingLabelsHu for Hungarian)",
+    "tags": ["billing", "i18n"],
+    "pairsWith": ["BillingProvider", "UpgradeNotice"]
+  },
+  "BillingOverview": {
+    "purpose": "Current plan, status, renewal or end date, scheduled change, failed payment, cancel and resume",
+    "tags": ["billing", "settings"],
+    "pairsWith": ["BillingProvider", "PlanPicker", "InvoiceList"]
+  },
+  "BillingProvider": {
+    "purpose": "Loads billing for the billing blocks; owns the checkout and change dialogs; renderCheckout mounts Stripe's embedded form",
+    "tags": ["billing", "provider"],
+    "pairsWith": ["PlanPicker", "BillingOverview", "CheckoutDialog"]
   },
   "BlobFx": {
     "purpose": "Drifting blurred colour blobs as an ambient background layer",
@@ -166,6 +191,11 @@
     "tags": ["form", "settings"],
     "pairsWith": ["Column", "Row", "Form"]
   },
+  "CheckoutDialog": {
+    "purpose": "The frame around an embedded payment form: what is bought, loading, error and paid states",
+    "tags": ["billing", "overlay"],
+    "pairsWith": ["BillingProvider"]
+  },
   "CodeBlock": {
     "purpose": "Syntax-highlighted code with tabs, copy button and optional live preview (needs prismjs)",
     "tags": ["docs", "content"],
@@ -226,6 +256,11 @@
     "purpose": "Animated number that counts or rolls to its value — stats and prices; speed in ms",
     "tags": ["effect", "data", "marketing"],
     "pairsWith": ["Text", "Row"]
+  },
+  "CreditsCard": {
+    "purpose": "Credit balance, usage bars and packs to top up through checkout",
+    "tags": ["billing", "data"],
+    "pairsWith": ["BillingProvider", "BillingOverview"]
   },
   "CtaSection": {
     "purpose": "Site section: the closing call to action",
@@ -398,6 +433,26 @@
     "purpose": "Site section: h1, lead, buttons, picture",
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
+  },
+  "InvoiceList": {
+    "purpose": "Invoices newest first with date, amount, status and links",
+    "tags": ["billing", "list"],
+    "pairsWith": ["BillingProvider", "BillingOverview"]
+  },
+  "PayoutAccountCard": {
+    "purpose": "A seller's connected payout account: status, what Stripe still needs, setup link",
+    "tags": ["billing", "settings"],
+    "pairsWith": ["BalanceCard", "PayoutList"]
+  },
+  "PayoutList": {
+    "purpose": "Payouts to the bank, newest first, with arrival date and status",
+    "tags": ["billing", "list"],
+    "pairsWith": ["BalanceCard", "PayoutAccountCard"]
+  },
+  "PlanPicker": {
+    "purpose": "Plan cards with a month/year toggle; choosing one opens checkout or a prorated change confirmation",
+    "tags": ["billing", "pricing"],
+    "pairsWith": ["BillingProvider", "BillingOverview"]
   },
   "StageHeader": {
     "purpose": "Landing part: section head, eyebrow, ghost index, two-tone title",
@@ -1066,6 +1121,11 @@
     "purpose": "Shine sweeping across text; speed in ms",
     "tags": ["effect", "marketing"],
     "pairsWith": ["Heading", "Text"]
+  },
+  "UpgradeNotice": {
+    "purpose": "Stands in for a feature the plan lacks, with a link to the plans",
+    "tags": ["billing", "feedback"],
+    "pairsWith": ["PlanPicker"]
   },
   "WorkspaceSwitcher": {
     "purpose": "Workspace or org switcher: current pinned, groups, search; bottom sheet on phones",

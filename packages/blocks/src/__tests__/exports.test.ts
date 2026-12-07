@@ -75,6 +75,33 @@ const SETTINGS = [
   "useSettingsLabels",
 ];
 
+/** The billing blocks (`billing/`): plans, checkout frame, overview, add-ons, credits, invoices, payouts. */
+const BILLING = [
+  "AddonList",
+  "BalanceCard",
+  "BillingLabelsProvider",
+  "BillingOverview",
+  "BillingProvider",
+  "CheckoutDialog",
+  "CreditsCard",
+  "InvoiceList",
+  "PayoutAccountCard",
+  "PayoutList",
+  "PlanPicker",
+  "UpgradeNotice",
+  "billingLabelsHu",
+  "createDemoBillingAdapter",
+  "createDemoPayoutsAdapter",
+  "defaultBillingLabels",
+  "demoBillingPlans",
+  "formatPlanPrice",
+  "intervalsOf",
+  "priceFor",
+  "toMajorUnits",
+  "useBilling",
+  "useBillingLabels",
+];
+
 /** The landing kit (`landing/`): plan format, structures, check, worked plans and the renderer. */
 const LANDING_KIT = [
   "customSectionType",
@@ -179,6 +206,7 @@ describe("@once-ui-system/blocks", () => {
         ...MASCOT_PANEL,
         ...PAGE_SECTIONS,
         ...SETTINGS,
+        ...BILLING,
         ...LANDING_KIT,
       ].sort(),
     );
@@ -190,6 +218,7 @@ describe("@once-ui-system/blocks", () => {
     ...SECTIONS,
     ...PAGE_SECTIONS,
     ...SETTINGS,
+    ...BILLING,
     ...MASCOT_PANEL,
     "useStylePanel",
   ])("%s is not on @once-ui-system/core", (name) => {

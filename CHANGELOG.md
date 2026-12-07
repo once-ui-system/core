@@ -15,6 +15,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
+  `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
+  under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
+  `PayoutList` for a seller's connected account. They read and write through a
+  `BillingAdapter` (or `PayoutsAdapter`) and never load Stripe.js: a purchase
+  opens Stripe's embedded Checkout inside `CheckoutDialog` through the
+  provider's `renderCheckout`, a change on an existing subscription shows its
+  prorated cost first, and a downgrade or cancel lands at the end of the
+  period. Labels in English and Hungarian (`billingLabelsHu`), money in minor
+  units with zero-decimal currencies kept whole, and in-memory demo adapters
+  for docs and mock mode. Docs: Billing blocks.
 - **`SkipLink`**: the first Tab stop on a page, a link that jumps past the header to
   the main content (`href="#main"`, "Skip to content" by default). Hidden until focused,
   then a solid button over the top-left corner. Replaces the hand-rolled

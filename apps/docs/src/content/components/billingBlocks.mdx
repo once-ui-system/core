@@ -1,0 +1,198 @@
+---
+title: "Billing blocks"
+summary: "Plans, checkout, add-ons, credits, invoices and payouts around Stripe's embedded Checkout, for any backend."
+updatedAt: "2026-12-07"
+docs: "once-ui/components/billingBlocks.mdx"
+github: "blocks/src/billing"
+navLabel: "Billing blocks"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+Every paid app draws the same screens around its payment provider: the
+plans, the purchase, the current plan with its renewal date, add-ons, credit
+packs, invoices and, for a marketplace, the seller's payouts. The billing
+blocks are those screens, built once from Once UI.
+
+They come from `@once-ui-system/blocks` and never load Stripe.js. Each one
+reads and writes through an **adapter**, and the card form stays Stripe's:
+a purchase opens Stripe's **embedded Checkout** inside `CheckoutDialog`, which
+the app mounts through `renderCheckout`. Stack's billing slice supplies both
+the adapter and the embed, on Stripe Managed Payments.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<BillingBlocksExample />}
+  codes={[
+    {
+      code:
+`import {
+  AddonList,
+  BillingOverview,
+  BillingProvider,
+  CreditsCard,
+  InvoiceList,
+  PlanPicker,
+} from "@once-ui-system/blocks";
+import { CheckoutEmbed } from "@/lib/billing/CheckoutEmbed";
+
+<BillingProvider
+  adapter={billing}
+  renderCheckout={({ clientSecret, onComplete }) => (
+    <CheckoutEmbed clientSecret={clientSecret} onComplete={onComplete} />
+  )}
+>
+  <BillingOverview />
+  <PlanPicker />
+  <AddonList />
+  <CreditsCard />
+  <InvoiceList />
+</BillingProvider>`,
+      language: "tsx",
+      label: "Billing"
+    }
+  ]}
+/>
+
+The preview runs on `createDemoBillingAdapter()`, which keeps everything in
+memory, with a stand-in where Stripe's form would mount. An app's mock mode
+(no Stripe key) can use it too: there a purchase completes at once.
+
+## How it behaves
+
+- **One load, one set of dialogs.** `BillingProvider` loads billing once for
+  every block inside and owns the checkout dialog and the change
+  confirmation, so the blocks themselves take no adapter. Put it around a
+  billing page, or a `SettingsDialog` section.
+- **New subscriptions go through Checkout.** Choosing a plan with no
+  subscription calls `startCheckout`. The answer decides the rest:
+  `{ clientSecret }` mounts the embedded form in `CheckoutDialog`, `{ url }`
+  leaves for hosted Checkout, and `{ completed: true }` shows the result at
+  once.
+- **Changes show their cost first.** Moving an existing subscription to
+  another plan, or switching an add-on, opens a confirmation with what is due
+  today and the next invoice (`previewChange`). Nothing changes until it is
+  confirmed. A downgrade lands at the end of the period and shows as
+  scheduled, with a way to keep the current plan.
+- **Cancel keeps the period.** Cancelling ends the plan at the end of the
+  period; until then "Keep my plan" undoes it.
+- **No off-session charges.** A credit pack is a purchase through Checkout,
+  never a background charge to a saved card, as Managed Payments requires.
+- **Only what works.** Every adapter method past `getBilling` is optional;
+  leave one out and its control is not shown. `canManage: false` shows a
+  member the same screens with no buttons.
+
+## The adapter
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import type { BillingAdapter } from "@once-ui-system/blocks";
+
+export const billing: BillingAdapter = {
+  getBilling: () => get("/api/billing"), // plans, subscription, add-ons, credits
+  previewChange: (items) => post("/api/billing/preview", { items }),
+  startCheckout: (items) => post("/api/billing/checkout", { items }), // { clientSecret } | { url }
+  changePlan: (priceKey) => post("/api/billing/subscription", { action: "plan", priceKey }),
+  setAddon: (key, on) => post("/api/billing/subscription", { action: "addon", key, on }),
+  cancel: () => post("/api/billing/subscription", { action: "cancel" }),
+  resume: () => post("/api/billing/subscription", { action: "resume" }),
+  listInvoices: () => get("/api/billing/invoices"),
+  openPortal: () => post("/api/billing/portal"), // { url }
+};`,
+      language: "tsx",
+      label: "Adapter"
+    }
+  ]}
+/>
+
+Amounts are integers in the currency's minor unit, as Stripe sends them:
+`1900` is $19, and `formatMoney` keeps zero-decimal currencies such as JPY
+whole.
+
+## Payouts
+
+For a marketplace whose sellers are paid through Stripe Connect,
+`PayoutAccountCard`, `BalanceCard` and `PayoutList` read the seller's
+connected account through a `PayoutsAdapter`. They never move money: the
+payout action is Stripe's embedded payouts component, which the app passes to
+`BalanceCard` as `action`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<PayoutBlocksExample hungarian />}
+  codes={[
+    {
+      code:
+`import {
+  BalanceCard,
+  BillingLabelsProvider,
+  billingLabelsHu,
+  PayoutAccountCard,
+  PayoutList,
+} from "@once-ui-system/blocks";
+
+<BillingLabelsProvider labels={billingLabelsHu}>
+  <PayoutAccountCard adapter={payouts} />
+  <BalanceCard adapter={payouts} action={<ConnectEmbed component="payouts" />} />
+  <PayoutList adapter={payouts} />
+</BillingLabelsProvider>`,
+      language: "tsx",
+      label: "Payouts"
+    }
+  ]}
+/>
+
+## Languages
+
+Every string goes through `labels`, and so do `formatMoney` and `formatDate`.
+Pass a partial object to change a few, or `billingLabelsHu` for the
+Hungarian set. `BillingProvider` passes its labels to every block inside it;
+blocks outside one (payouts, `UpgradeNotice`) read them from
+`BillingLabelsProvider`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<BillingBlocksExample hungarian subscribed={false} />}
+  codes={[
+    {
+      code:
+`import { BillingProvider, billingLabelsHu } from "@once-ui-system/blocks";
+
+<BillingProvider adapter={billing} labels={billingLabelsHu}>…</BillingProvider>`,
+      language: "tsx",
+      label: "Hungarian"
+    }
+  ]}
+/>
+
+## Gating a feature
+
+`UpgradeNotice` stands in for a page or panel the plan does not include.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { UpgradeNotice } from "@once-ui-system/blocks";
+
+if (!plan.features.includes("analytics")) {
+  return <UpgradeNotice feature="Analytics" href="?settings=billing" />;
+}`,
+      language: "tsx",
+      label: "UpgradeNotice"
+    }
+  ]}
+/>
