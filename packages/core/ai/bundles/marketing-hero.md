@@ -155,7 +155,7 @@ Every type a prop names is defined in the slice's (or bundle's) `types`.
 
 Design intent unclear? Ask: content style, layout width, colour approach, decoration level, imagery. Default: restrained, centred `maxWidth="m"`, one brand accent, one subtle gradient, no placeholder images.
 
-An app sets the theme first: `brand` or `brandSeed`, `neutral`, `solid: "color"`, a `--font-heading` family; no ambient decoration.
+House look first, once on the root `ThemeProvider`: `neutralSeed` a mid grey leaning to one hue (`"#6b7389"`), one `brandSeed`, `solid: "inverse"`, `pageBackground`/`surfaceBackground` `{ light, dark }`, own `--font-heading`; linked titles `SmartLink unstyled` in ink; no ambient decoration.
 
 ## Components
 

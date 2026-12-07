@@ -58,7 +58,7 @@ const PROJECT_AGENTS_SECTION = `${MARKER_START}
 
 Work in as few turns as you can. Before writing Once UI code, read every file you need in one step, by path, with all the read calls in that one turn and no folder listings: \`${PKG}/AGENTS.md\`, the one bundle below that fits the task, \`${PKG}/ai/components/<Name>.md\` for each component it lacks, and the project files you will change. Read one bundle, never two. Never open \`${PKG}/ai/tooling/\`: it is for tools. Then write every file of the app in your final reply, each under its path, including any file you described or planned earlier.
 
-${bundleTable()}New signed-in app: \`${PKG}/ai/starters/app/README.md\` has the copy command. In Next.js, import \`LayoutProvider\` from \`@once-ui-system/core/next\`. A bare number on a size prop is px (\`width={20}\` is 20 px, not 20rem): write rem as a string, \`width="20rem"\`. Validate with \`npx once-ui-validate-ai-code <file.tsx>\`. React Native: read \`node_modules/@once-ui-system/native/AGENTS.md\` instead.
+${bundleTable()}Before the first screen, give the product its house look once on the root \`ThemeProvider\` (tinted \`neutralSeed\`, one \`brandSeed\`, \`solid: "inverse"\`, page and surface backgrounds, a heading face): \`${PKG}/AGENTS.md\`. New signed-in app: \`${PKG}/ai/starters/app/README.md\` has the copy command. In Next.js, import \`LayoutProvider\` from \`@once-ui-system/core/next\`. A bare number on a size prop is px (\`width={20}\` is 20 px, not 20rem): write rem as a string, \`width="20rem"\`. Validate with \`npx once-ui-validate-ai-code <file.tsx>\`. React Native: read \`node_modules/@once-ui-system/native/AGENTS.md\` instead.
 ${MARKER_END}
 `;
 
