@@ -583,7 +583,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Chat and assistants**: ActionCard, ChatComposer, ChatMessage, ChatMessageList, ConversationItem, Mascot, MascotPanel (blocks), TypingIndicator, VoiceVisualizer, WorkingIndicator, WorkspacePanel
 - **Maps** (from `/map`): Map, MapArea, MapCircle, MapMarker, MapMarkers, MapPin, MapPopup, MapRoute
 - **Dates** (from `/calendar`): Calendar
-- **Settings**: AccountSettings (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsLayout (blocks), StylePanel (blocks)
+- **Settings**: AccountSettings (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
 - **Theme**: StyleScope, ThemeInit
 - **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx)
@@ -593,4 +593,4 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles
 - **3D scenes** (from `/scene`): Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
 - **Collaboration**: PeerCursor, PeerCursors, Reaction, Reactions
-- **Other**: FocusTrap, ScrollLock, VisuallyHidden
+- **Other**: FocusTrap, ScrollLock, SkipLink, VisuallyHidden

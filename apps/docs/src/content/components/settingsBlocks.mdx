@@ -54,6 +54,59 @@ The preview runs on `createDemoAccountAdapter()` and
 `createDemoOrganizationAdapter()`, which keep everything in memory. The
 two-step code there is `123456`. An app's demo mode can use them too.
 
+## In a dialog
+
+Personal settings (account, appearance, notifications, billing, API keys)
+are quick visits, so `SettingsDialog` keeps the person on their page: a
+searchable list of sections beside the open one, full screen on a phone with
+the list first and a back button. `useSettingsDialog()` keeps it in the URL,
+so `?settings=billing` opens Billing from a link, an email or an agent, and
+closing it takes the parameter away. Long admin forms (workspace, team,
+feature switches) stay on their own page in `SettingsLayout`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<SettingsDialogExample />}
+  codes={[
+    {
+      code:
+`import { AccountSettings, SettingsDialog, useSettingsDialog } from "@once-ui-system/blocks";
+import { Button } from "@once-ui-system/core";
+
+export function AppSettings({ account }) {
+  const settings = useSettingsDialog(); // reads and writes ?settings=
+  return (
+    <>
+      <Button onClick={() => settings.openSettings()}>Settings</Button>
+      <SettingsDialog
+        {...settings.dialogProps}
+        sections={[
+          { value: "account", label: "Account", icon: "person",
+            keywords: ["name", "email", "photo"],
+            content: <AccountSettings adapter={account} /> },
+          { value: "notifications", label: "Notifications", icon: "bell",
+            group: "app", content: "Notification rows" },
+        ]}
+        links={[{ label: "API keys", href: "/settings/api-keys", icon: "key" }]}
+      />
+    </>
+  );
+}`,
+      language: "tsx",
+      label: "SettingsDialog"
+    }
+  ]}
+/>
+
+- **Search** matches each section's label, value and `keywords`, accents
+  ignored; Enter opens the first match.
+- **Groups.** Sections with the same `group` sit together, a line between
+  groups.
+- **Links** at the foot leave the dialog, with an arrow out unless
+  `external: false`.
+
 ## How it behaves
 
 - **Values at rest.** Each row shows its value with an Edit button. Edit turns

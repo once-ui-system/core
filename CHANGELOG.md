@@ -15,6 +15,25 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Paste to upload in `MediaLibrary`, `MediaPicker` and `MediaUpload`.** Paste a
+  screenshot or a copied image and it uploads. The library and picker take a paste
+  anywhere in their dialog (or with nothing focused); `MediaUpload` takes one while
+  focused or hovered. Each paste shows a tile with its own preview, a spinner and the
+  progress until it is in. A clipboard `image.png` becomes `pasted-<date>-<time>.png`.
+  Turn it off with `pasteToUpload={false}`.
+- **`SkipLink`**: the first Tab stop on a page, a link that jumps past the header to
+  the main content (`href="#main"`, "Skip to content" by default). Hidden until focused,
+  then a solid button over the top-left corner. Replaces the hand-rolled
+  `<VisuallyHidden as="a" focusable>` every app carried.
+- **`SettingsDialog` (blocks).** Personal settings in a dialog instead of a page: a
+  searchable list of sections (label, value and `keywords`, accents ignored; Enter opens
+  the first match), `group`s split by a line, `links` at the foot that leave the dialog,
+  and full screen on a phone with the list first and a back button. `useSettingsDialog()`
+  keeps it in the URL, so `?settings=billing` opens Billing from a link or an agent.
+  New `dialog` labels group (English and Hungarian).
+- **`SecuritySettings`:** the two-step On/Off tag sits beside its label, so the row's right
+  side holds only the action; the current session reads "This device" in plain gray text
+  instead of a tag that looked like a button.
 - **`SplitView defaultPanel`.** The tab a collapsed split opens on (`"left"` by default). An
   editor passes `"right"`, so a phone opens on the canvas instead of the layer list.
 
@@ -38,6 +57,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
+  blob the cube rests as, firms from and softens back into is that character: its colour,
+  eyes, mouth, brows and cheeks, with what it leaves open taken from the flat mascot's
+  defaults (no mouth, no brows, tile eyes). Before, anything unset fell back to the 3D
+  default, so every mascot morphed from the same smiling face with brows. A drawn
+  `bodyPath` lends the blob its proportions. A bare `working="cube"` is unchanged.
 - **Nav: hover inside an open group shows in light.** Since the open group's faint tint
   (#642), a hovered row in it was nearly the tint's own grey. It now steps halfway to the
   next shade. Dark is unchanged.

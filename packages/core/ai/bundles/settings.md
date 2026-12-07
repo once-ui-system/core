@@ -315,7 +315,7 @@ Mixins: LeafProps.
 
 ### MediaUpload (from `@once-ui-system/core/media`)
 - onFileUpload?: (file: File) => Promise<void>
-- compress?: boolean = true
+- compress, pasteToUpload?: boolean = true
 - aspectRatio?: string = 16 / 9
 - className?: string
 - style?: React.CSSProperties

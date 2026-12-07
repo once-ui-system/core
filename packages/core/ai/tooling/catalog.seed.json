@@ -1052,6 +1052,11 @@
     "tags": ["settings"],
     "pairsWith": ["SettingsLayout"]
   },
+  "SettingsDialog": {
+    "purpose": "Personal settings dialog: searchable sections, ?settings=billing deep links via useSettingsDialog, full screen on phones",
+    "tags": ["settings", "navigation", "overlay"],
+    "pairsWith": ["AccountSettings", "SecuritySettings"]
+  },
   "SettingsLayout": {
     "purpose": "Settings page: section tabs around the settings blocks",
     "tags": ["settings", "navigation"],
@@ -1502,6 +1507,11 @@
     "purpose": "Avatar with name, subline and optional tag, an identity row; with dropdown it opens an account menu (2.x UserMenu)",
     "tags": ["profile", "chat", "navigation"],
     "pairsWith": ["Avatar", "Option", "Row", "Text"]
+  },
+  "SkipLink": {
+    "purpose": "Skip-to-content link, shown only on focus",
+    "tags": ["accessibility"],
+    "pairsWith": ["VisuallyHidden"]
   },
   "VisuallyHidden": {
     "purpose": "Content for screen readers only; focusable makes it a skip link that shows on focus",

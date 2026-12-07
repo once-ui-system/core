@@ -22,6 +22,7 @@ import { Option } from "../../components/Option.js";
 import { ProgressBar } from "../../components/ProgressBar.js";
 import { Row } from "../../components/Row.js";
 import { Skeleton } from "../../components/Skeleton.js";
+import { Spinner } from "../../components/Spinner.js";
 import { Text } from "../../components/Text.js";
 import { ToastContext } from "../../contexts/ToastContext.js";
 import type { IconName } from "../../icons.js";
@@ -36,6 +37,7 @@ import {
   type MediaLibraryAdapter,
   mediaKindOfFile,
 } from "./mediaAdapter.js";
+import { usePasteFiles } from "./paste.js";
 
 /** Every word MediaLibrary shows, for translation. Pass only the ones you change. */
 export interface MediaLibraryLabels {
@@ -84,7 +86,7 @@ const DEFAULT_LABELS: MediaLibraryLabels = {
   dropToUpload: "Drop files to upload",
   uploading: "Uploading",
   emptyTitle: "Nothing here yet",
-  emptyDescription: "Upload images and videos, or drop them here.",
+  emptyDescription: "Upload images and videos, or drop or paste them here.",
   noResultsTitle: "No matches",
   noResultsDescription: "Try another name, or look in another folder.",
   loadFailed: "The library could not be loaded.",
@@ -153,12 +155,21 @@ export interface MediaLibraryProps
    * in place of the image icon: your app's mascot, an illustration.
    */
   emptyVisual?: React.ReactNode;
+  /**
+   * Upload files pasted from the clipboard (a screenshot, a copied image)
+   * while focus is in the library, the dialog around it, or nowhere on the
+   * page. Each shows as a tile with its preview until it is in. Defaults to
+   * `true` when the adapter can upload.
+   */
+  pasteToUpload?: boolean;
 }
 
 interface PendingUpload {
   key: string;
   name: string;
   progress: number;
+  /** An object URL of the file while it uploads, for images. */
+  preview?: string;
 }
 
 type DialogState =
@@ -339,6 +350,8 @@ const MediaLibrary = ({
   refreshKey,
   labels: labelOverrides,
   emptyVisual,
+  pasteToUpload = true,
+  ref,
   ...rest
 }: MediaLibraryProps) => {
   const labels = useMemo(() => ({ ...DEFAULT_LABELS, ...labelOverrides }), [labelOverrides]);
@@ -346,6 +359,7 @@ const MediaLibrary = ({
   const searchId = useId();
   const nameId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   const [folders, setFolders] = useState<MediaFolder[]>([]);
   const [foldersLoading, setFoldersLoading] = useState(Boolean(adapter.listFolders));
@@ -503,7 +517,11 @@ const MediaLibrary = ({
         continue;
       }
       const key = `upload-${uploadCount.current++}`;
-      setUploads((current) => [...current, { key, name: file.name, progress: 0 }]);
+      const preview =
+        mediaKindOfFile(file) === "image" && typeof URL.createObjectURL === "function"
+          ? URL.createObjectURL(file)
+          : undefined;
+      setUploads((current) => [...current, { key, name: file.name, progress: 0, preview }]);
       upload(file, {
         folderId: target,
         signal: abortRef.current.signal,
@@ -526,9 +544,17 @@ const MediaLibrary = ({
           setStatus("ready");
         })
         .catch(() => notifyError(labels.uploadFailed(file.name)))
-        .finally(() => setUploads((current) => current.filter((entry) => entry.key !== key)));
+        .finally(() => {
+          setUploads((current) => current.filter((entry) => entry.key !== key));
+          if (preview) URL.revokeObjectURL(preview);
+        });
     }
   };
+
+  usePasteFiles(rootRef, (files) => uploadFiles(files), {
+    enabled: canUpload && pasteToUpload,
+    scope: "dialog",
+  });
 
   const removeAssets = (ids: string[]) => {
     const remove = adapter.remove;
@@ -840,14 +866,27 @@ const MediaLibrary = ({
             radius="l"
             border
             background="neutral-alpha-weak"
-            center
-            gap="12"
-            padding="16"
+            overflow="hidden"
+            position="relative"
+            aria-busy
           >
-            <Text textVariant="label-default-s" onBackground="neutral-weak">
-              {labels.uploading}
-            </Text>
-            <ProgressBar value={Math.round(upload.progress * 100)} showLabel={false} size="s" />
+            {upload.preview && (
+              <Media
+                aspectRatio="1 / 1"
+                objectFit="cover"
+                src={upload.preview}
+                alt=""
+                style={{ opacity: 0.5, filter: "grayscale(1)" }}
+                unoptimized
+              />
+            )}
+            <Column position="absolute" top="0" left="0" fill center gap="12" padding="16">
+              <Spinner size="m" />
+              <Text textVariant="label-default-s" onBackground="neutral-medium">
+                {labels.uploading}
+              </Text>
+              <ProgressBar value={Math.round(upload.progress * 100)} showLabel={false} size="s" />
+            </Column>
           </Column>
           <Text textVariant="body-default-s" onBackground="neutral-weak" truncate>
             {upload.name}
@@ -1047,7 +1086,17 @@ const MediaLibrary = ({
   const confirmDialogOpen = dialog?.type === "delete" || dialog?.type === "deleteFolder";
 
   return (
-    <Row fill gap="16" s={{ direction: "column" }} {...rest}>
+    <Row
+      ref={(node: HTMLDivElement | null) => {
+        rootRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) (ref as React.RefObject<HTMLDivElement | null>).current = node;
+      }}
+      fill
+      gap="16"
+      s={{ direction: "column" }}
+      {...rest}
+    >
       {hasFolders && (
         <Column
           minWidth="14rem"

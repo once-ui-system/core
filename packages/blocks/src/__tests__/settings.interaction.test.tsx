@@ -1,5 +1,5 @@
 import { LayoutProvider, ToastProvider } from "@once-ui-system/core";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type React from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -10,8 +10,10 @@ import {
   createDemoOrganizationAdapter,
   OrganizationSettings,
   SecuritySettings,
+  SettingsDialog,
   SettingsLayout,
   settingsLabelsHu,
+  useSettingsDialog,
 } from "../index.js";
 import { expectNoAxeViolations } from "../test/axe.js";
 
@@ -210,5 +212,75 @@ describe("SettingsLayout", () => {
     expect(await screen.findByText("Megerősítve")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: "Biztonság" }));
     expect(await screen.findByRole("button", { name: "Beállítás" })).toBeVisible();
+  });
+});
+
+describe("SettingsDialog", () => {
+  const sections = [
+    { value: "account", label: "Account", icon: "person" as const, content: "Account panel" },
+    {
+      value: "security",
+      label: "Security",
+      icon: "security" as const,
+      keywords: ["password", "two-step"],
+      content: "Security panel",
+    },
+    {
+      value: "appearance",
+      label: "Appearance",
+      group: "app",
+      content: "Appearance panel",
+    },
+  ];
+
+  it("opens on the first section, and a row opens its section", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <SettingsDialog open onClose={() => {}} sections={sections} onValueChange={onValueChange} />,
+      { wrapper: wrap },
+    );
+    expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+    expect(screen.getByText("Account panel")).toBeInTheDocument();
+    const nav = screen.getByRole("navigation", { name: "Settings sections" });
+    await user.click(within(nav).getByRole("button", { name: "Appearance" }));
+    expect(screen.getByText("Appearance panel")).toBeInTheDocument();
+    expect(screen.queryByText("Account panel")).toBeNull();
+    expect(onValueChange).toHaveBeenCalledWith("appearance");
+  });
+
+  it("searches labels and keywords, and Enter opens the first match", async () => {
+    const user = userEvent.setup();
+    render(<SettingsDialog open onClose={() => {}} sections={sections} />, { wrapper: wrap });
+    const nav = screen.getByRole("navigation", { name: "Settings sections" });
+    await user.type(screen.getByRole("textbox", { name: "Search" }), "passw");
+    expect(within(nav).queryByRole("button", { name: "Account" })).toBeNull();
+    expect(within(nav).getByRole("button", { name: "Security" })).toBeInTheDocument();
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("Security panel")).toBeInTheDocument();
+    await user.clear(screen.getByRole("textbox", { name: "Search" }));
+    await user.type(screen.getByRole("textbox", { name: "Search" }), "zzz");
+    expect(screen.getByRole("status")).toHaveTextContent("No settings match “zzz”");
+  });
+
+  it("keeps the open section in the URL with useSettingsDialog", async () => {
+    window.history.replaceState(null, "", "/app?settings=security");
+    const { result } = renderHook(() => useSettingsDialog());
+    expect(result.current.open).toBe(true);
+    expect(result.current.value).toBe("security");
+    act(() => result.current.dialogProps.onValueChange("appearance"));
+    expect(window.location.search).toBe("?settings=appearance");
+    act(() => result.current.close());
+    expect(result.current.open).toBe(false);
+    expect(window.location.search).toBe("");
+    act(() => result.current.openSettings());
+    expect(result.current.open).toBe(true);
+    expect(result.current.value).toBeUndefined();
+    expect(window.location.search).toBe("?settings=");
+  });
+
+  it("has no axe violations", async () => {
+    render(<SettingsDialog open onClose={() => {}} sections={sections} />, { wrapper: wrap });
+    await expectNoAxeViolations(document.body);
   });
 });

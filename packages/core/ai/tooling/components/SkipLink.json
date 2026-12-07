@@ -1,0 +1,15 @@
+{
+ "name": "SkipLink",
+ "group": "components",
+ "props": {
+  "href": "string = #main",
+  "label": "React.ReactNode"
+ },
+ "tags": [
+  "accessibility"
+ ],
+ "pairsWith": [
+  "VisuallyHidden"
+ ],
+ "mixinsRef": []
+}

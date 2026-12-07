@@ -138,3 +138,22 @@ export interface SettingsSection {
   icon?: IconName;
   content: ReactNode;
 }
+
+/** A section of `SettingsDialog`: a `SettingsSection` the search can find. */
+export interface SettingsDialogSection extends SettingsSection {
+  /** Sections with the same group sit together, a line between groups. */
+  group?: string;
+  /** More words the search matches, such as the rows inside ("password", "2FA"). */
+  keywords?: string[];
+  /** A count or a word at the end of the row, as on `NavItem`. */
+  badge?: number | ReactNode;
+}
+
+/** A link at the foot of `SettingsDialog`'s list that leaves the dialog. */
+export interface SettingsDialogLink {
+  label: ReactNode;
+  href: string;
+  icon?: IconName;
+  /** Shows an arrow out. On by default; `false` for a page in the same app. */
+  external?: boolean;
+}

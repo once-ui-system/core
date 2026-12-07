@@ -104,4 +104,5 @@ export * from "./ToggleButton.js";
 export * from "./Tooltip.js";
 export * from "./User.js";
 export * from "./WorkspaceSwitcher.js";
+export * from "./SkipLink.js";
 export * from "./VisuallyHidden.js";

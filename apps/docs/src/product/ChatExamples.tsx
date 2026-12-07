@@ -130,14 +130,18 @@ export function ChatComposerToolbarExample() {
 }
 
 const conversations = [
-  { id: "lorant", name: "Lorant", preview: "Nice, thanks!", time: minutesAgo(2), unread: 2 },
-  { id: "design", name: "Design team", preview: "New tokens are in", time: minutesAgo(90) },
-  { id: "ana", name: "Ana", preview: "See you Friday", time: minutesAgo(60 * 50) },
+  { id: "lorant", name: "Lorant", preview: "Nice, thanks!", minutes: 2, unread: 2 },
+  { id: "design", name: "Design team", preview: "New tokens are in", minutes: 90 },
+  { id: "ana", name: "Ana", preview: "See you Friday", minutes: 60 * 50 },
 ];
 
 // An inbox: one conversation is open, one has unread messages, one is typing.
 export function ConversationListExample() {
   const [open, setOpen] = useState("design");
+  // Times are worked out in the browser: a row two days back shows a weekday,
+  // which would otherwise be the day the page was built.
+  const [now, setNow] = useState<number>();
+  useEffect(() => setNow(Date.now()), []);
   return (
     <Column fillWidth maxWidth="384px" gap="2">
       {conversations.map((conversation) => (
@@ -145,7 +149,7 @@ export function ConversationListExample() {
           key={conversation.id}
           name={conversation.name}
           preview={conversation.preview}
-          time={conversation.time}
+          time={now === undefined ? undefined : minutesAgo(conversation.minutes)}
           unread={open === conversation.id ? 0 : conversation.unread}
           typing={conversation.id === "ana"}
           avatarProps={

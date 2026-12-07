@@ -4,6 +4,12 @@ Changes to `@once-ui-system/cli`. Releases are tagged `cli-vX.Y.Z`.
 
 ## [Unreleased]
 
+### Security
+
+- **tar 8.** The CLI's only dependency moves from tar 7, which has 19 high advisories,
+  to tar 8.1. tar 8 needs Node 22, so the CLI now requires Node 22 or later. `create`
+  now extracts the scaffold by passing the response stream to tar as `input`.
+
 ### Added
 
 - **`once-ui create --targets desktop,mobile`** ships the app to macOS, Windows and

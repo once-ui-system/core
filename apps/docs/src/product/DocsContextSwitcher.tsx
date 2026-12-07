@@ -1,10 +1,19 @@
 "use client";
 
 import { Column, Dropdown, Icon, Line, Option, Row, Tag, Text } from "@once-ui-system/core";
+import corePackage from "@once-ui-system/core/package.json";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { counterpartSlug, PLATFORMS, platformOfPath } from "@/resources/platforms";
-import { currentVersion, VERSIONS, versionHref } from "@/resources/versions";
+import { currentVersion, type DocsVersion, VERSIONS, versionHref } from "@/resources/versions";
+
+/**
+ * The exact release a version installs, so the picker never names an old
+ * minor: the workspace's core for the npm @latest line (this site documents
+ * it), and the major's label ("2.x") for the others.
+ */
+const releaseOf = (version: DocsVersion) =>
+  version.npmTag === "latest" ? corePackage.version : version.label;
 
 interface SlugTree {
   slug: string;
@@ -88,7 +97,7 @@ export function DocsContextSwitcher({ slugs }: { slugs: string[] }) {
               {platform.label}
             </Text>
             <Text textVariant="label-default-xs" onBackground="neutral-weak">
-              Version {currentVersion.label}
+              Version {releaseOf(currentVersion)}
             </Text>
           </Column>
           <Icon name="chevronUpDown" size="xs" onBackground="neutral-weak" />
@@ -112,8 +121,7 @@ export function DocsContextSwitcher({ slugs }: { slugs: string[] }) {
                 prefix={<Icon name={p.icon} size="xs" onBackground="neutral-weak" />}
                 onClick={() => {
                   setOpen(false);
-                  if (p.id !== platform.id)
-                    router.push(`/${counterpartSlug(pathname, p, slugs)}`);
+                  if (p.id !== platform.id) router.push(`/${counterpartSlug(pathname, p, slugs)}`);
                 }}
               />
             ))}
@@ -148,9 +156,11 @@ export function DocsContextSwitcher({ slugs }: { slugs: string[] }) {
                   description={
                     unavailable
                       ? "Site not live yet"
-                      : version.npmTag
-                        ? `Installs from npm @${version.npmTag}`
-                        : "Previous major version"
+                      : version.npmTag === "latest"
+                        ? `${corePackage.version} on npm`
+                        : version.npmTag
+                          ? `Prerelease, npm @${version.npmTag}`
+                          : "Previous major version"
                   }
                   suffix={<VersionTag status={version.status} />}
                 />

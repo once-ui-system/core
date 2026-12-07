@@ -27,6 +27,11 @@ export interface SettingsLabels {
     security: string;
     organization: string;
   };
+  dialog: {
+    title: string;
+    search: string;
+    noResults: (query: string) => string;
+  };
   profile: {
     title: string;
     description: string;
@@ -172,6 +177,11 @@ export const defaultSettingsLabels: SettingsLabels = {
     security: "Sign-in & security",
     organization: "Organization",
   },
+  dialog: {
+    title: "Settings",
+    search: "Search",
+    noResults: (query) => `No settings match “${query}”`,
+  },
   profile: {
     title: "Profile",
     description: "How you appear to your team.",
@@ -313,6 +323,11 @@ export const settingsLabelsHu: SettingsLabels = {
     profile: "Profil",
     security: "Belépés és biztonság",
     organization: "Szervezet",
+  },
+  dialog: {
+    title: "Beállítások",
+    search: "Keresés",
+    noResults: (query) => `Nincs találat erre: „${query}”`,
   },
   profile: {
     title: "Profil",

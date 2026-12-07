@@ -19,6 +19,8 @@ import {
   useMascotPoke,
 } from "./Mascot.js";
 import styles from "./Mascot.module.scss";
+import { measureOutline } from "./mascotOutline.js";
+import { DEFAULT_LOOK } from "./mascotShape.js";
 
 const SIZE = { s: 32, m: 48, l: 96, xl: 160 } as const;
 const SCHEMES = new Set(["brand", "accent", "neutral"]);
@@ -40,6 +42,38 @@ export const CUBE_LOOK: Required<Omit<MascotLook, "bodyPath" | "eyeColor" | "med
   face: "3d",
   sides: "classic",
 };
+
+/**
+ * The look the cube draws. A bare `working="cube"` is the approved 3D character (`CUBE_LOOK`).
+ * Once a seed or any part of the look is given, that mascot is the base instead: what it leaves
+ * open falls back to the flat mascot's defaults (no mouth, no brows, tile eyes), so the blob it
+ * rests as and softens back into is the same character, not a smiling stand-in. The cube can't
+ * follow a drawn outline, so a `bodyPath` lends it the outline's proportions.
+ */
+export function cubeBaseLook(
+  seeded: MascotLook,
+  passed: Partial<MascotLook>,
+  bodyPath?: string,
+): typeof CUBE_LOOK {
+  const { bodyPath: seededPath, eyeColor: _eyeColor, medium: _medium, ...seededLook } = seeded;
+  const outline = bodyPath ?? seededPath;
+  const own =
+    Boolean(outline) || Object.keys(seededLook).length > 0 || Object.keys(passed).length > 0;
+  if (!own) return { ...CUBE_LOOK };
+  const measured = outline ? measureOutline(outline) : undefined;
+  const proportions =
+    measured && measured.bottom > measured.top
+      ? { aspect: (measured.right - measured.left) / (measured.bottom - measured.top) }
+      : {};
+  return {
+    ...DEFAULT_LOOK,
+    face: CUBE_LOOK.face,
+    sides: CUBE_LOOK.sides,
+    ...proportions,
+    ...seededLook,
+    ...passed,
+  } as typeof CUBE_LOOK;
+}
 
 const CLASSIC: Record<Exclude<CubeSide, "front">, RGB> = {
   top: [0.957, 0.957, 0.949],
@@ -199,14 +233,8 @@ export function MascotCube({ props, fallback }: { props: MascotProps; fallback: 
       face,
     }).filter(([, value]) => value !== undefined),
   );
-  // The cube has its own body, so a canonical mascot lends it only its colors and face.
-  const { bodyPath: _seededPath, ...seeded } =
-    seed !== undefined ? mascotLook(seed, { canonical }) : {};
-  const look = {
-    ...CUBE_LOOK,
-    ...seeded,
-    ...passed,
-  } as typeof CUBE_LOOK;
+  const seeded = seed !== undefined ? mascotLook(seed, { canonical }) : {};
+  const look = cubeBaseLook(seeded, passed, props.bodyPath);
   const eyeInk = eyeColor ?? (color === undefined ? seeded.eyeColor : undefined);
   const root = useRef<HTMLDivElement | null>(null);
   const canvas = useRef<HTMLCanvasElement | null>(null);
