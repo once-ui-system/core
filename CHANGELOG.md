@@ -51,6 +51,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
+  blob the cube rests as, firms from and softens back into is that character: its colour,
+  eyes, mouth, brows and cheeks, with what it leaves open taken from the flat mascot's
+  defaults (no mouth, no brows, tile eyes). Before, anything unset fell back to the 3D
+  default, so every mascot morphed from the same smiling face with brows. A drawn
+  `bodyPath` lends the blob its proportions. A bare `working="cube"` is unchanged.
 - **Nav: hover inside an open group shows in light.** Since the open group's faint tint
   (#642), a hovered row in it was nearly the tint's own grey. It now steps halfway to the
   next shade. Dark is unchanged.
