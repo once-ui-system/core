@@ -15,6 +15,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`SkipLink`**: the first Tab stop on a page, a link that jumps past the header to
+  the main content (`href="#main"`, "Skip to content" by default). Hidden until focused,
+  then a solid button over the top-left corner. Replaces the hand-rolled
+  `<VisuallyHidden as="a" focusable>` every app carried.
 - **`SettingsDialog` (blocks).** Personal settings in a dialog instead of a page: a
   searchable list of sections (label, value and `keywords`, accents ignored; Enter opens
   the first match), `group`s split by a line, `links` at the foot that leave the dialog,
