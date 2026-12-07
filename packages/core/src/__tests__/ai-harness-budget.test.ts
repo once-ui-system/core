@@ -22,7 +22,8 @@ const over = (file: string, budget: number) => {
 
 const BUNDLES: Record<string, number> = {
   "app-shell": 44_300,
-  auth: 32_600,
+  // +200 B (Dec 2026): the house-look line every bundle carries.
+  auth: 32_900,
   chat: 46_200,
   dashboard: 52_600,
   "docs-page": 32_400,
@@ -33,7 +34,8 @@ const BUNDLES: Record<string, number> = {
   // phone, a bare inspector. The gold example now has a ruler and named
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
-  editor: 46_300,
+  // +100 B (Dec 2026): the one-border-per-edge rule.
+  editor: 46_400,
   "list-page": 44_600,
   "map-app": 43_200,
   "marketing-hero": 45_300,
