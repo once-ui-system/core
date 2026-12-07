@@ -14,7 +14,7 @@
  * `basePath` and the rewrites. `versions.ts` adds the types.
  *
  * `CURRENT_VERSION` says which entry this build is. It is the one line a
- * version branch changes: main is "3", the stable 3.0 docs.
+ * version branch changes: main is "3", the stable 3.x docs.
  */
 
 /** The public address of the docs. Every version is reached through it. */
@@ -24,7 +24,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_DOCS_SITE_URL || "https://docs.o
 export const VERSIONS = [
   {
     id: "3",
-    label: "3.0",
+    label: "3.x",
     npmTag: "latest",
     status: "stable",
     path: "",
