@@ -1,6 +1,6 @@
 {
  "version": "3.4.0",
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -500,6 +500,7 @@
     "AccountSettings",
     "OrganizationSettings",
     "SecuritySettings",
+    "SettingsDialog",
     "SettingsLayout",
     "familyFooterLabelsHu",
     "familyHref",
@@ -564,7 +565,8 @@
     "createDemoAccountAdapter",
     "createDemoOrganizationAdapter",
     "defaultSettingsLabels",
-    "settingsLabelsHu"
+    "settingsLabelsHu",
+    "useSettingsDialog"
    ],
    "types": [
     "AboutSectionProps",
@@ -645,6 +647,10 @@
     "SectionsProps",
     "SecuritySettingsProps",
     "Session",
+    "SettingsDialogLink",
+    "SettingsDialogProps",
+    "SettingsDialogSection",
+    "SettingsDialogState",
     "SettingsLabels",
     "SettingsLabelsInput",
     "SettingsLayoutProps",
@@ -681,7 +687,8 @@
     "StyleTileRowProps",
     "TeamSectionProps",
     "TestimonialsSectionProps",
-    "TwoFactorEnrollment"
+    "TwoFactorEnrollment",
+    "UseSettingsDialogOptions"
    ]
   }
  },
