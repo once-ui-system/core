@@ -18,6 +18,11 @@ export type CreateFlags = {
   appId?: string;
   /** The app's languages, comma-separated, default first: `en,hu`. */
   locales?: string;
+  /**
+   * How the billing slice sells: `managed` (Stripe Managed Payments, the
+   * default) or `direct` (your own Stripe account, your own tax).
+   */
+  payments?: string;
   /** A saved brand's id, or a description to generate one from (Pro and Indie). */
   brand?: string;
   /** With a description: which candidate to keep, instead of asking. */
@@ -54,6 +59,11 @@ export async function create(client: ApiClient, dir: string | undefined, flags: 
 
   const locales = split(flags.locales);
 
+  const payments = flags.payments?.trim();
+  if (payments && payments !== "managed" && payments !== "direct") {
+    throw new CliError(`--payments is managed or direct, not "${payments}".`);
+  }
+
   let surfaces = split(flags.surfaces);
   if (!surfaces.length) {
     const catalog = await getCatalog(client);
@@ -82,6 +92,7 @@ export async function create(client: ApiClient, dir: string | undefined, flags: 
       ...(targets.length ? { targets } : {}),
       ...(targets.length && flags.appId ? { appId: flags.appId } : {}),
       ...(locales.length ? { locales } : {}),
+      ...(payments ? { payments } : {}),
     }),
   });
   if (!res.ok) throw await failureFrom(res);
