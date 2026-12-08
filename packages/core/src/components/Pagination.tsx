@@ -3,7 +3,9 @@
 import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { pageCount, paginationItems, withDefaultLabels } from "../internal/pagination.js";
+import dirStyles from "../internal/Direction.module.scss";
+import { useLabels } from "../internal/localeLabels.js";
+import { pageCount, paginationItems } from "../internal/pagination.js";
 import type { TShirtSizes } from "../types.js";
 import { Button } from "./Button.js";
 import { IconButton } from "./IconButton.js";
@@ -109,7 +111,7 @@ const Pagination = ({
   "aria-label": ariaLabel = "Pagination",
   ...flex
 }: PaginationProps) => {
-  const text = withDefaultLabels(DEFAULT_LABELS, labels);
+  const text = useLabels("pagination", DEFAULT_LABELS, labels);
   const perPageId = useId();
   const navRef = useRef<HTMLDivElement | null>(null);
   const refocusCurrent = useRef(false);
@@ -194,6 +196,7 @@ const Pagination = ({
       <IconButton
         type="button"
         icon={icon}
+        className={dirStyles.mirror}
         size={iconSize}
         variant="secondary"
         aria-label={label}

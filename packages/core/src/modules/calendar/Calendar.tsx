@@ -16,6 +16,9 @@ import { IconButton } from "../../components/IconButton.js";
 import { Row } from "../../components/Row.js";
 import { SegmentedControl } from "../../components/SegmentedControl.js";
 import { Text } from "../../components/Text.js";
+import dirStyles from "../../internal/Direction.module.scss";
+import { readingKey } from "../../internal/direction.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { Tone } from "../../types.js";
 import { fieldLocale, getCalendarNames } from "../../utils/calendarLocale.js";
@@ -221,7 +224,7 @@ export function Calendar<E extends CalendarEvent = CalendarEvent>({
   style,
   "aria-label": ariaLabel,
 }: CalendarProps<E>) {
-  const labels = { ...ENGLISH_LABELS, ...labelsProp };
+  const labels = useLabels("calendar", ENGLISH_LABELS, labelsProp);
   const names = getCalendarNames(locale);
   const loc = fieldLocale(locale);
   const weekStartsOn = weekStartsOnProp ?? names.firstDayOfWeek;
@@ -335,6 +338,7 @@ export function Calendar<E extends CalendarEvent = CalendarEvent>({
           <Row gap="4" vertical="center">
             <IconButton
               icon="chevronLeft"
+              className={dirStyles.mirror}
               variant="tertiary"
               size="m"
               tooltip={labels.previous}
@@ -349,6 +353,7 @@ export function Calendar<E extends CalendarEvent = CalendarEvent>({
             />
             <IconButton
               icon="chevronRight"
+              className={dirStyles.mirror}
               variant="tertiary"
               size="m"
               tooltip={labels.next}
@@ -485,7 +490,8 @@ function MonthView<E extends CalendarEvent>({
       ArrowDown: 7,
     };
     let next: Date | null = null;
-    if (event.key in moves) next = addDays(day, moves[event.key]);
+    const key = readingKey(event.key, event.currentTarget);
+    if (key in moves) next = addDays(day, moves[key]);
     else if (event.key === "Home")
       next = addDays(day, -(days.findIndex((d) => isSameDay(d, day)) % 7));
     else if (event.key === "End")

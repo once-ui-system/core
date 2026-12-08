@@ -19,6 +19,7 @@ import {
   describedBy,
   useControlChrome,
 } from "../internal/controlChrome.js";
+import { isRtl } from "../internal/direction.js";
 import { useFieldsetDisabled } from "../internal/fieldsetDisabled.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Column } from "./Column.js";
@@ -208,7 +209,7 @@ const RadioGroup = ({
 
     // Native radios: Down and Right go to the next radio, Up and Left to the
     // previous one, whatever the layout; Left and Right swap in RTL.
-    const rtl = group.closest("[dir]")?.getAttribute("dir") === "rtl";
+    const rtl = isRtl(group);
     let delta: number;
     if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowLeft" : "ArrowRight")) {
       delta = 1;

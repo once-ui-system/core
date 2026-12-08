@@ -13,7 +13,7 @@ import {
   parseHsva,
   rgbToHsv,
 } from "../internal/colorPickerMath.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { toHex } from "../utils/colorMath.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import styles from "./ColorPicker.module.scss";
@@ -211,7 +211,7 @@ const ColorPicker = ({
   labels,
   ...rest
 }: ColorPickerProps) => {
-  const text = mergeLabels(DEFAULT_LABELS, labels);
+  const text = useLabels("colorPicker", DEFAULT_LABELS, labels);
   const [leaf, { className, style }] = takeLeafProps(rest);
   const id = useId();
 

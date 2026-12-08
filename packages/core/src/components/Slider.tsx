@@ -271,7 +271,11 @@ const SingleSlider = ({
           <div className={styles.rowFill} style={{ width: `${percentage}%` }} />
           <div
             className={styles.rowHandle}
-            style={{ left: `clamp(var(--static-space-24), ${percentage}%, 100%)` }}
+            style={
+              {
+                "--slider-at": `clamp(var(--static-space-24), ${percentage}%, 100%)`,
+              } as React.CSSProperties
+            }
           />
           {label && (
             <Text id={labelId} textVariant="label-strong-m" className={styles.rowText} truncate>
@@ -327,7 +331,10 @@ const SingleSlider = ({
           <div className={styles.fill} style={{ width: `${percentage}%` }} />
         </div>
         {input}
-        <div className={styles.thumb} style={{ left: `${percentage}%` }} />
+        <div
+          className={styles.thumb}
+          style={{ "--slider-at": `${percentage}%` } as React.CSSProperties}
+        />
       </Row>
       {footer}
     </Column>

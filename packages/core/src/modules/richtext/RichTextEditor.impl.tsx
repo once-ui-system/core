@@ -12,6 +12,7 @@ import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { ToggleButton } from "../../components/ToggleButton.js";
 import { createIcon } from "../../icons/renderIcon.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { toolIcons } from "./icons.js";
 import styles from "./RichTextEditor.module.scss";
 import type { RichTextEditorLabels, RichTextEditorProps, RichTextTool } from "./types.js";
@@ -80,7 +81,7 @@ const RichTextEditorImpl = ({
   className,
   ...flex
 }: RichTextEditorProps) => {
-  const text = { ...DEFAULT_LABELS, ...labels };
+  const text = useLabels("richTextEditor", DEFAULT_LABELS, labels);
   const generatedId = useId();
   const id = idProp ?? `${generatedId}-editor`;
   const labelId = `${id}-label`;

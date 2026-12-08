@@ -8,6 +8,7 @@ import {
   useRef,
 } from "react";
 import { createPortal } from "react-dom";
+import { useLabels } from "../../internal/localeLabels.js";
 import styles from "./Canvas.module.css";
 import { useCanvas } from "./CanvasContext.js";
 import {
@@ -119,11 +120,7 @@ export function TransformHandles({
   className,
 }: TransformHandlesProps) {
   const { view, overlay, clientToWorld } = useCanvas();
-  const labels = {
-    ...DEFAULT_LABELS,
-    ...labelsProp,
-    handles: { ...DEFAULT_LABELS.handles, ...labelsProp?.handles },
-  };
+  const labels = useLabels("transformHandles", DEFAULT_LABELS, labelsProp);
   const active = useRef<{
     handle: CanvasHandle;
     start: CanvasRect;

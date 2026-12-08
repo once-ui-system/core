@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dirStyles from "../internal/Direction.module.scss";
 import { Reveal } from "../internal/Reveal.js";
 import { prefersReducedMotionNow } from "../internal/reducedMotion.js";
 import { SnapCarousel } from "../internal/SnapCarousel.js";
@@ -401,6 +402,7 @@ const FadeCarousel = ({
                       onClick={handlePrevClick}
                       variant="secondary"
                       icon="chevronLeft"
+                      className={dirStyles.mirror}
                       aria-label="Previous slide"
                     />
                   </Flex>
@@ -435,6 +437,7 @@ const FadeCarousel = ({
                       onClick={handleNextClick}
                       variant="secondary"
                       icon="chevronRight"
+                      className={dirStyles.mirror}
                       aria-label="Next slide"
                     />
                   </Flex>

@@ -2,7 +2,9 @@
 
 import classNames from "clsx";
 import React, { useEffect, useRef, useState } from "react";
-import { mergeLabels } from "../internal/labels.js";
+import dirStyles from "../internal/Direction.module.scss";
+import { isRtl } from "../internal/direction.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { Marquee } from "../internal/Marquee.js";
 import { prefersReducedMotionNow } from "../internal/reducedMotion.js";
 import { ScrollTrack, type ScrollTrackControlPlacement } from "../internal/ScrollTrack.js";
@@ -117,7 +119,7 @@ const ScrollBox = ({
   labels,
   ...rest
 }: Omit<ScrollerProps, "auto" | keyof ScrollerTrackProps>) => {
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("scroller", DEFAULT_LABELS, labels);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [showPrevButton, setShowPrevButton] = useState<boolean>(false);
   const [showNextButton, setShowNextButton] = useState<boolean>(false);
@@ -126,7 +128,9 @@ const ScrollBox = ({
   const updateScrollButtonsVisibility = () => {
     const scroller = scrollerRef.current;
     if (scroller) {
-      const scrollPosition = direction === "row" ? scroller.scrollLeft : scroller.scrollTop;
+      // In RTL, scrollLeft runs from 0 at the start to negative values.
+      const scrollPosition =
+        direction === "row" ? Math.abs(scroller.scrollLeft) : scroller.scrollTop;
       const maxScrollPosition =
         direction === "row"
           ? scroller.scrollWidth - scroller.clientWidth
@@ -181,8 +185,10 @@ const ScrollBox = ({
     if (scroller) {
       const scrollAmount =
         direction === "row" ? scroller.clientWidth / 2 : scroller.clientHeight / 2;
+      // Next is toward the inline end, which is leftward in RTL.
+      const sign = direction === "row" && isRtl(scroller) ? -1 : 1;
       scroller.scrollBy({
-        [direction === "row" ? "left" : "top"]: scrollAmount,
+        [direction === "row" ? "left" : "top"]: sign * scrollAmount,
         behavior: prefersReducedMotionNow() ? "auto" : "smooth",
       });
     }
@@ -193,8 +199,9 @@ const ScrollBox = ({
     if (scroller) {
       const scrollAmount =
         direction === "row" ? scroller.clientWidth / 2 : scroller.clientHeight / 2;
+      const sign = direction === "row" && isRtl(scroller) ? -1 : 1;
       scroller.scrollBy({
-        [direction === "row" ? "left" : "top"]: -scrollAmount,
+        [direction === "row" ? "left" : "top"]: -sign * scrollAmount,
         behavior: prefersReducedMotionNow() ? "auto" : "smooth",
       });
     }
@@ -292,6 +299,7 @@ const ScrollBox = ({
           "start",
           <IconButton
             icon={direction === "row" ? "chevronLeft" : "chevronUp"}
+            className={direction === "row" ? dirStyles.mirror : undefined}
             onClick={handleScrollPrev}
             onKeyDown={(e: React.KeyboardEvent) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -322,6 +330,7 @@ const ScrollBox = ({
           "end",
           <IconButton
             icon={direction === "row" ? "chevronRight" : "chevronDown"}
+            className={direction === "row" ? dirStyles.mirror : undefined}
             onClick={handleScrollNext}
             onKeyDown={(e: React.KeyboardEvent) => {
               if (e.key === "Enter" || e.key === " ") {

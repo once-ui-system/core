@@ -152,7 +152,7 @@
 }
 
 .thAlignLeft {
-  text-align: left;
+  text-align: start;
 }
 
 .thAlignCenter {
@@ -160,7 +160,7 @@
 }
 
 .thAlignRight {
-  text-align: right;
+  text-align: end;
 }
 
 .td {
@@ -173,7 +173,7 @@
 }
 
 .tdAlignLeft {
-  text-align: left;
+  text-align: start;
 }
 
 .tdAlignCenter {
@@ -181,7 +181,7 @@
 }
 
 .tdAlignRight {
-  text-align: right;
+  text-align: end;
 }
 
 .row {
@@ -205,7 +205,7 @@
   .thActions,
   .tdActions {
     position: sticky;
-    right: 0;
+    inset-inline-end: 0;
     background: var(--surface-background);
   }
 }

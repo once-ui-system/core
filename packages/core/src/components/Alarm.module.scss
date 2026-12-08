@@ -88,7 +88,7 @@
   background: var(--neutral-alpha-weak);
   color: var(--neutral-on-background-weak);
   font: inherit;
-  text-align: left;
+  text-align: start;
 
   &:is(button) {
     cursor: pointer;
@@ -220,12 +220,12 @@
   min-height: 48px;
   padding: var(--static-space-8) var(--static-space-12);
   border-bottom: 1px solid var(--neutral-alpha-weak);
-  border-left: 4px solid transparent;
+  border-inline-start: 4px solid transparent;
   color: var(--neutral-on-background-strong);
   font-size: var(--font-size-label-s);
 
   &[data-state="unacknowledged"] {
-    border-left-color: var(--alarm-fill);
+    border-inline-start-color: var(--alarm-fill);
     background: var(--neutral-alpha-weak);
 
     .rowLabel {
@@ -234,12 +234,12 @@
   }
 
   &[data-state="acknowledged"] {
-    border-left-color: var(--alarm-fill);
+    border-inline-start-color: var(--alarm-fill);
   }
 
   &[data-state="returned"] {
-    border-left-style: dashed;
-    border-left-color: var(--alarm-fill);
+    border-inline-start-style: dashed;
+    border-inline-start-color: var(--alarm-fill);
     color: var(--neutral-on-background-medium);
   }
 
@@ -264,7 +264,7 @@
 }
 
 .rowTag {
-  margin-right: var(--static-space-8);
+  margin-inline-end: var(--static-space-8);
   color: var(--neutral-on-background-medium);
   font-family: var(--font-code);
 }
@@ -279,7 +279,7 @@
 
   .rowAction {
     position: absolute;
-    right: var(--static-space-12);
+    inset-inline-end: var(--static-space-12);
     top: 50%;
     translate: 0 -50%;
     display: flex;
@@ -287,6 +287,10 @@
     border-radius: var(--radius-m);
     background: var(--surface-background);
     box-shadow: -16px 0 16px var(--surface-background);
+
+    &:dir(rtl) {
+      box-shadow: 16px 0 16px var(--surface-background);
+    }
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.15s ease;

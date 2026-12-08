@@ -26,6 +26,7 @@ import { Spinner } from "../../components/Spinner.js";
 import { Text } from "../../components/Text.js";
 import { ToastContext } from "../../contexts/ToastContext.js";
 import type { IconName } from "../../icons.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { MediaUpload } from "./MediaUpload.js";
 import {
   acceptForKinds,
@@ -354,7 +355,7 @@ const MediaLibrary = ({
   ref,
   ...rest
 }: MediaLibraryProps) => {
-  const labels = useMemo(() => ({ ...DEFAULT_LABELS, ...labelOverrides }), [labelOverrides]);
+  const labels = useLabels("mediaLibrary", DEFAULT_LABELS, labelOverrides);
   const toast = useContext(ToastContext);
   const searchId = useId();
   const nameId = useId();

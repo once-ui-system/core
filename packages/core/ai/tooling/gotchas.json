@@ -297,5 +297,9 @@
   "Accordion.icon": {
     "rule": "Leave iconRotation unset with icon=\"chevronDown\" (default) or icon=\"plus\": they play their own open motion (flip, plus to cross). iconRotation turns the icon instead.",
     "components": ["Accordion"]
+  },
+  "LabelsProvider.locale": {
+    "rule": "One <LabelsProvider labels={hu}> translates every component; packs: @once-ui-system/core/locales/{hu,de,fr,es,ar}. RTL: dir=\"rtl\" on <html>.",
+    "components": ["LabelsProvider"]
   }
 }

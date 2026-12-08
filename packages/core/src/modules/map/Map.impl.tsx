@@ -11,6 +11,7 @@ import { Text } from "../../components/Text.js";
 import { useTheme } from "../../contexts/ThemeProvider.js";
 import { elementTheme, useElementTheme } from "../../hooks/useElementTheme.js";
 import { useReducedMotion } from "../../hooks/useReducedMotion.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import styles from "./Map.module.scss";
 import { MapContext, type MapContextValue } from "./MapContext.js";
 import { DEFAULT_MAP_STYLE } from "./mapStyles.js";
@@ -242,7 +243,7 @@ const MapImpl = ({
   className,
   ...flex
 }: MapProps) => {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("map", DEFAULT_LABELS, labelsProp);
   const container = useRef<HTMLDivElement>(null);
   // The theme the map is drawn in: a nested or inverted `data-theme` around
   // it wins over the page's.

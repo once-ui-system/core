@@ -2,7 +2,7 @@
 import type React from "react";
 import { useCallback, useImperativeHandle, useRef, useState } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { parseColor, toHex } from "../utils/colorMath.js";
 import { ColorPicker, type ColorPickerLabels } from "./ColorPicker.js";
 import { Column } from "./Column.js";
@@ -95,7 +95,7 @@ const ColorInput = ({
   pickerLabels,
   ...props
 }: ColorInputProps & { ref?: React.Ref<HTMLInputElement> }) => {
-  const text = mergeLabels(DEFAULT_LABELS, labels);
+  const text = useLabels("colorInput", DEFAULT_LABELS, labels);
   const colorInputRef = useRef<HTMLInputElement>(null);
   // The input needs its own ref to open the picker from the swatch; this
   // hands the same element to the caller's ref.
