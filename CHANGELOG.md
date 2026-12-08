@@ -15,6 +15,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
+  `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
+  under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
+  `PayoutList` for a seller's connected account. They read and write through a
+  `BillingAdapter` (or `PayoutsAdapter`) and never load Stripe.js: a purchase
+  opens Stripe's embedded Checkout inside `CheckoutDialog` through the
+  provider's `renderCheckout`, a change on an existing subscription shows its
+  prorated cost first, and a downgrade or cancel lands at the end of the
+  period. Labels in English and Hungarian (`billingLabelsHu`), money in minor
+  units with zero-decimal currencies kept whole, and in-memory demo adapters
+  for docs and mock mode. Docs: Billing blocks.
 - **Paste to upload in `MediaLibrary`, `MediaPicker` and `MediaUpload`.** Paste a
   screenshot or a copied image and it uploads. The library and picker take a paste
   anywhere in their dialog (or with nothing focused); `MediaUpload` takes one while

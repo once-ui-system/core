@@ -35,6 +35,23 @@ const fixtures: Record<string, Record<string, unknown>> = {
     onClose: () => {},
     sections: [{ value: "a", label: "A", content: "Section A" }],
   },
+  // The billing blocks run on the in-memory demo adapters.
+  BillingOverview: {
+    adapter: Blocks.createDemoBillingAdapter({ latency: 0, priceKey: "pro-monthly" }),
+  },
+  BillingProvider: {
+    adapter: Blocks.createDemoBillingAdapter({ latency: 0 }),
+    children: "Billing",
+  },
+  BillingLabelsProvider: { children: "Labelled" },
+  CheckoutDialog: { open: true, onClose: () => {}, status: "loading" },
+  InvoiceList: {
+    adapter: Blocks.createDemoBillingAdapter({ latency: 0, priceKey: "pro-monthly" }),
+  },
+  PayoutAccountCard: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
+  BalanceCard: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
+  PayoutList: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
+  UpgradeNotice: { feature: "Analytics", href: "/billing" },
   LandingPage: { plan: Blocks.editorialExamplePlan },
   // The landing kit's parts take a section as a plan writes it.
   ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },
@@ -79,6 +96,9 @@ function Providers({ children }: { children: React.ReactNode }) {
 
 /** StylePanel's sections read the state StylePanelRoot holds, so they render inside one. */
 const needsRoot = (name: string) => /^StylePanel(?!Root$)./.test(name);
+/** The billing blocks read the billing BillingProvider loads, so they render inside one. */
+const needsBilling = (name: string) =>
+  ["AddonList", "BillingOverview", "CreditsCard", "InvoiceList", "PlanPicker"].includes(name);
 /** MascotPanel's likewise read MascotPanelRoot's. */
 const needsMascotRoot = (name: string) => /^MascotPanel(?!Root$)./.test(name);
 
@@ -88,6 +108,12 @@ function element(name: string, Component: AnyComponent) {
     <Providers>
       {needsRoot(name) ? (
         <Blocks.StylePanelRoot>{child}</Blocks.StylePanelRoot>
+      ) : needsBilling(name) ? (
+        <Blocks.BillingProvider
+          adapter={Blocks.createDemoBillingAdapter({ latency: 0, priceKey: "pro-monthly" })}
+        >
+          {child}
+        </Blocks.BillingProvider>
       ) : needsMascotRoot(name) ? (
         <Blocks.MascotPanelRoot>{child}</Blocks.MascotPanelRoot>
       ) : (
