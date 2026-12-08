@@ -37,7 +37,9 @@ const BUNDLES: Record<string, number> = {
   // the phone Drawer, and Drawer's slice comes with it.
   // +100 B (Dec 2026): the one-border-per-edge rule.
   // Clip tones per source and the meta line (Lorant 8 Dec: one wash per track read as flat).
-  editor: 47_400,
+  // Lorant's 8 Dec editor review: media rows, symbol-only header, one transport
+  // timecode, no neutral clips, stage padding, track controls column.
+  editor: 48_700,
   "list-page": 44_800,
   "map-app": 43_200,
   "marketing-hero": 45_300,

@@ -68,6 +68,11 @@ interface ScrubberTrack {
    * of the tracks. Give one track a label and every track gets a header.
    */
   label?: React.ReactNode;
+  /**
+   * The track's own buttons (mute, lock, hide), drawn at the end of its
+   * header so every track's controls line up in one column.
+   */
+  controls?: React.ReactNode;
 }
 
 /** A point in time worth seeing: a click, a keyframe, a chapter. */
@@ -934,9 +939,19 @@ const Scrubber = ({
                   aria-hidden
                   style={{ flexShrink: 0 }}
                 />
-                <Text textVariant="label-default-s" onBackground="neutral-medium" truncate>
+                <Text
+                  textVariant="label-default-s"
+                  onBackground="neutral-medium"
+                  truncate
+                  style={{ flex: 1, minWidth: 0 }}
+                >
                   {track.label}
                 </Text>
+                {track.controls && (
+                  <Row gap="2" vertical="center" style={{ flexShrink: 0, marginLeft: "auto" }}>
+                    {track.controls}
+                  </Row>
+                )}
               </Row>
             ))}
           </Column>

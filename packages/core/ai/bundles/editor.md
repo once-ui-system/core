@@ -494,7 +494,7 @@ type RadiusNest = "4" | "8"
 type ScrubberBlock = { id: string; start: number; end: number; label?: React.ReactNode; meta?: React.ReactNode; tone?: Tone; locked?: boolean; variant?: "solid" | "gap"; badge?: React.ReactNode; content?: React.ReactNode; highlight?: boolean; description?: string }
 type ScrubberMarker = { id: string; time: number; label?: string; tone?: Tone }
 type ScrubberRange = { start: number; end: number }
-type ScrubberTrack = { id: string; blocks: ScrubberBlock[]; height?: SpacingToken; tone?: Tone; movable?: boolean; resizable?: boolean; onAdd?: (time: number) => void; label?: React.ReactNode }
+type ScrubberTrack = { id: string; blocks: ScrubberBlock[]; height?: SpacingToken; tone?: Tone; movable?: boolean; resizable?: boolean; onAdd?: (time: number) => void; label?: React.ReactNode; controls?: React.ReactNode }
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
@@ -532,12 +532,12 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own; the row of panes is flex={1} minHeight={0}, never fill, which is 100% of the shell and pushes the timeline off the bottom
 - The whole shell is white: the root and every pane (media, canvas, inspector, timeline) background="surface", split by one border per edge; never a grey or tinted pane
 - overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named, and defaultPanel="right" so a phone opens on the canvas, not the layer list; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m opened from a header IconButton, never a tab on desktop
-- A clip wears its source's tone, the same tone as that source's dot in the media list (info, accent, success, warning; a second cut of one file matches the first), never one tone for a whole track of different files; the label is the clip name and meta its one quiet detail (scale, size, gain) on a track height="48"; badge only for a speed or count, never the detail meta carries
-- Media rows are ToggleButton fillWidth horizontal="start" so names line up on the left; each row's Icon box takes its source's tone, the tone its clips wear
-- Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: "Video", "Titles", "Music"); onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
-- The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on the pane's own white surface (no grey or tinted stage), with the playhead's timecode as a Tag over its corner
+- A clip wears its source's tone, the same tone as that source's dot in the media list (brand, info, accent, success, warning; a second cut of one file matches the first); never neutral, so titles and audio wear a colour too, and never one tone for a whole track of different files; the label is the clip name and meta its one quiet detail (scale, size, gain) on a track height="48"; badge only for a speed or count, never the detail meta carries
+- Media rows are ToggleButton size="l" fillWidth horizontal="start" in a Column gap="8", so names line up on the left and rows breathe; the name is label-strong-s, its kind and use one quiet line under it; each row's Icon box takes its source's tone, the tone its clips wear
+- Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: "Video", "Titles", "Music"); a track's mute and lock IconButtons go in its controls, not its label, so they line up in one column at the end, with labelWidth="10rem" so names never truncate; onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
+- The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on the pane's own white surface (no grey or tinted stage); the stage pane pads all four sides (padding="24") so the picture never touches the header; one transport row under it (play, step, timecode / duration) is the only place the timecode shows: nothing over the picture, no level or track chips under the transport
 - Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type
-- The header names the project and its format in neutral-weak beside it ("1920 × 1080 · 30 fps · 0:30", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom
+- The header leads with the product's symbol only (no wordmark), then names the project and its format in neutral-weak beside it ("1920 × 1080 · 30 fps · 0:30", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
@@ -611,7 +611,6 @@ import {
   Row,
   Skeleton,
   SplitView,
-  Tag,
   Text,
   ToggleButton,
   useToast,
@@ -657,7 +656,7 @@ const sampleTracks: Track[] = [
   {
     id: "titles",
     label: "Titles",
-    tone: "neutral",
+    tone: "brand",
     movable: true,
     resizable: true,
     blocks: [{ id: "title", start: 1000, end: 5000, label: "Title card" }],
@@ -796,6 +795,8 @@ export function EditorExample() {
         borderBottom
       >
         <Row gap="12" vertical="center" minWidth={0}>
+          {/* The product's symbol only: the project, not the brand, is the title. */}
+          <Icon name="video" size="m" onBackground="neutral-strong" />
           <Column minWidth={0}>
             <Text textVariant="label-strong-s" truncate>
               Launch film
@@ -837,7 +838,7 @@ export function EditorExample() {
           defaultPanel="right"
           labels={{ left: "Clips", right: "Preview" }}
           leftPanel={
-            <Column fill overflowY="auto" padding="8" gap="4">
+            <Column fill overflowY="auto" padding="8" gap="8">
               <Column paddingX="8" paddingY="8">
                 <Text textVariant="label-default-xs" onBackground="neutral-weak">
                   Clips
@@ -855,13 +856,23 @@ export function EditorExample() {
               {blocks.map((block) => (
                 <ToggleButton
                   key={block.id}
+                  size="l"
                   fillWidth
-                  horizontal="between"
+                  horizontal="start"
                   selected={block.id === selected}
                   onClick={() => setSelected(block.id)}
                 >
-                  <Row fillWidth horizontal="between" gap="8">
-                    <Text truncate>{block.label}</Text>
+                  <Row fillWidth horizontal="between" vertical="center" gap="8">
+                    <Column minWidth={0} horizontal="start">
+                      <Text textVariant="label-strong-s" truncate>
+                        {block.label}
+                      </Text>
+                      {block.meta && (
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak" truncate>
+                          {block.meta}
+                        </Text>
+                      )}
+                    </Column>
                     <Text textVariant="code-default-xs" onBackground="neutral-weak">
                       {timecode(block.end - block.start)}
                     </Text>
@@ -871,8 +882,8 @@ export function EditorExample() {
             </Column>
           }
           rightPanel={
-            /* The stage: the picture framed at its aspect ratio, a timecode over it. */
-            <Column fill overflowY="auto" padding="24" center>
+            /* The stage: the picture framed at its aspect ratio, one transport row under it. */
+            <Column fill overflowY="auto" padding="24" gap="12" center>
               <Column
                 maxWidth="48rem"
                 aspectRatio="16/9"
@@ -885,10 +896,10 @@ export function EditorExample() {
                 <Text textVariant="heading-strong-m" onSolid="brand-strong">
                   {current ? current.label : "Launch film"}
                 </Text>
-                <Row position="absolute" bottom="12" left="12">
-                  <Tag size="s" variant="solid" tone="neutral" label={timecode(time)} />
-                </Row>
               </Column>
+              <Text textVariant="code-default-s" onBackground="neutral-weak">
+                {timecode(time)} / {timecode(DURATION)}
+              </Text>
             </Column>
           }
         />
@@ -909,7 +920,7 @@ export function EditorExample() {
           onValueChange={setTime}
           tracks={tracks}
           ruler
-          labelWidth="6rem"
+          labelWidth="10rem"
           selected={selected}
           onSelectedChange={setSelected}
           onGestureStart={() => setPlaying(false)}

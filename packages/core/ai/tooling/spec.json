@@ -3088,7 +3088,8 @@
    "movable": "boolean",
    "resizable": "boolean",
    "onAdd": "(time: number) => void",
-   "label": "React.ReactNode"
+   "label": "React.ReactNode",
+   "controls": "React.ReactNode"
   },
   "SectionBaseProps": {
    "layout": "string",

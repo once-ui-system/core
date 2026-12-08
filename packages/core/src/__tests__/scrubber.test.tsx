@@ -104,6 +104,17 @@ describe("Scrubber", () => {
     expect(screen.queryByText("96 px")).toBeNull();
   });
 
+  it("draws a track's controls at the end of its header", () => {
+    const withControls = [
+      { id: "v", label: "Video", controls: <button type="button">Mute</button>, blocks: [] },
+    ];
+    render(<Scrubber duration={10000} value={0} onValueChange={() => {}} tracks={withControls} />, {
+      wrapper: wrap,
+    });
+    expect(screen.getByRole("button", { name: "Mute" })).toBeTruthy();
+    expect(screen.getByText("Video")).toBeTruthy();
+  });
+
   it("selects a block on pointer down", () => {
     const onSelect = vi.fn();
     render(
