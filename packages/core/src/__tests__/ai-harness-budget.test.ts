@@ -54,7 +54,8 @@ const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
 // the blocks inside the provider take no adapter, so their slices stay small.
-const SLICE_TOTAL = 320_000;
+// +500 for ScrubberBlock.meta and ScrubberTrack.controls (8 Dec editor review).
+const SLICE_TOTAL = 320_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
