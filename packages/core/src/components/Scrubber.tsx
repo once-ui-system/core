@@ -20,6 +20,11 @@ interface ScrubberBlock {
   start: number;
   end: number;
   label?: React.ReactNode;
+  /**
+   * A second, quieter line under the label: a clip's scale, a title's size,
+   * a track's gain. Shown when the track is tall enough (height 48 or more).
+   */
+  meta?: React.ReactNode;
   /** The block's palette. Defaults to the track's, then `brand`. 2.x called this `scheme`. */
   tone?: Tone;
   /** Blocks out of moving and trimming without dimming the label. */
@@ -29,7 +34,7 @@ interface ScrubberBlock {
    * hatched, dashed, neutral. Pair it with a `label` that says why.
    */
   variant?: "solid" | "gap";
-  /** A small pill in the block's corner: a speed ("4×"), a scale, a count. */
+  /** A small pill at the block's end, after the label: a speed ("4×"), a count. */
   badge?: React.ReactNode;
   /**
    * Drawn behind the label, filling the block: a `ScrubberFilmstrip`, a
@@ -63,6 +68,11 @@ interface ScrubberTrack {
    * of the tracks. Give one track a label and every track gets a header.
    */
   label?: React.ReactNode;
+  /**
+   * The track's own buttons (mute, lock, hide), drawn at the end of its
+   * header so every track's controls line up in one column.
+   */
+  controls?: React.ReactNode;
 }
 
 /** A point in time worth seeing: a click, a keyframe, a chapter. */
@@ -643,8 +653,10 @@ const Scrubber = ({
                 position="absolute"
                 top="0"
                 bottom="0"
-                center
-                gap="8"
+                vertical="center"
+                horizontal="start"
+                gap="4"
+                paddingRight="4"
                 overflow="hidden"
                 radius="s"
                 className={classNames(styles.block, {
@@ -655,10 +667,13 @@ const Scrubber = ({
                 // Selection has to read at a glance on a dense track, so it
                 // moves both the fill and the border a full step rather
                 // than nudging one of them.
+                // A clip reads as its source's colour at a mid step, not a
+                // wash: alpha-medium fill, alpha-strong edge; selection
+                // moves both a full step.
                 background={
-                  isGap ? undefined : isSelected ? `${tone}-medium` : `${tone}-alpha-weak`
+                  isGap ? undefined : isSelected ? `${tone}-strong` : `${tone}-alpha-medium`
                 }
-                border={isGap ? undefined : isSelected ? `${tone}-strong` : `${tone}-alpha-medium`}
+                border={isGap ? undefined : isSelected ? `${tone}-strong` : `${tone}-alpha-strong`}
                 cursor={movable ? "grab" : "pointer"}
                 title={block.description}
                 aria-label={
@@ -704,28 +719,50 @@ const Scrubber = ({
                     {block.content}
                   </Row>
                 )}
-                {block.label && (
-                  <Text
-                    textVariant="label-default-xs"
-                    onBackground={`${tone}-medium`}
-                    truncate
+                {(block.label || block.meta) && (
+                  <Column
+                    position="relative"
+                    // Over content the label is a chip the size of its text,
+                    // so the filmstrip or waveform stays visible beside it.
+                    flex={block.content ? undefined : 1}
+                    minWidth={0}
+                    paddingX="8"
+                    paddingY="2"
+                    radius="xs"
+                    pointerEvents="none"
+                    // Over a filmstrip a bare label gets lost.
+                    background={block.content && !isGap ? "page" : undefined}
                     style={{
                       userSelect: "none",
-                      position: "relative",
-                      padding: "0 var(--static-space-8)",
-                      borderRadius: "var(--radius-xs)",
-                      // Over a filmstrip a bare label gets lost.
-                      background: block.content ? "var(--page-background)" : undefined,
+                      alignSelf: block.content ? "flex-start" : undefined,
+                      flex: block.content ? "0 1 auto" : undefined,
+                      margin: block.content ? "var(--static-space-4)" : undefined,
                     }}
                   >
-                    {block.label}
-                  </Text>
+                    {block.label && (
+                      <Text
+                        textVariant="label-strong-xs"
+                        onBackground={isGap ? "neutral-medium" : `${tone}-strong`}
+                        truncate
+                      >
+                        {block.label}
+                      </Text>
+                    )}
+                    {block.meta && Number(track.height ?? 40) >= 48 && (
+                      <Text
+                        textVariant="label-default-xs"
+                        onBackground={isGap ? "neutral-weak" : `${tone}-medium`}
+                        truncate
+                      >
+                        {block.meta}
+                      </Text>
+                    )}
+                  </Column>
                 )}
                 {block.badge && (
                   <Row
-                    position="absolute"
-                    top="4"
-                    right="4"
+                    position="relative"
+                    flex={0}
                     paddingX="4"
                     radius="xs"
                     solid={isGap ? "neutral-strong" : `${tone}-strong`}
@@ -891,7 +928,6 @@ const Scrubber = ({
                 gap="8"
                 paddingX="8"
                 radius="s"
-                background="neutral-alpha-weak"
                 minWidth={0}
               >
                 <Row
@@ -903,9 +939,19 @@ const Scrubber = ({
                   aria-hidden
                   style={{ flexShrink: 0 }}
                 />
-                <Text textVariant="label-default-s" onBackground="neutral-medium" truncate>
+                <Text
+                  textVariant="label-default-s"
+                  onBackground="neutral-medium"
+                  truncate
+                  style={{ flex: 1, minWidth: 0 }}
+                >
                   {track.label}
                 </Text>
+                {track.controls && (
+                  <Row gap="2" vertical="center" style={{ flexShrink: 0, marginLeft: "auto" }}>
+                    {track.controls}
+                  </Row>
+                )}
               </Row>
             ))}
           </Column>
@@ -1030,7 +1076,7 @@ const ScrubberWaveform = ({ peaks = [], tone = "brand" }: ScrubberWaveformProps)
             width={0.7}
             height={height}
             rx={0.35}
-            fill={`var(--${tone}-solid-medium)`}
+            fill={`var(--${tone}-alpha-strong)`}
           />
         );
       })}

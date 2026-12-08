@@ -22,7 +22,9 @@ const over = (file: string, budget: number) => {
 
 const BUNDLES: Record<string, number> = {
   "app-shell": 44_300,
-  auth: 32_600,
+  // +200 B (Dec 2026): the house-look line every bundle carries.
+  // No-grey-fills rule (Lorant 8 Dec: grey surfaces look dull).
+  auth: 33_100,
   chat: 46_200,
   dashboard: 52_600,
   "docs-page": 32_400,
@@ -33,8 +35,12 @@ const BUNDLES: Record<string, number> = {
   // phone, a bare inspector. The gold example now has a ruler and named
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
-  editor: 46_300,
-  "list-page": 44_600,
+  // +100 B (Dec 2026): the one-border-per-edge rule.
+  // Clip tones per source and the meta line (Lorant 8 Dec: one wash per track read as flat).
+  // Lorant's 8 Dec editor review: media rows, symbol-only header, one transport
+  // timecode, no neutral clips, stage padding, track controls column.
+  editor: 48_700,
+  "list-page": 44_800,
   "map-app": 43_200,
   "marketing-hero": 45_300,
   page: 39_600,
@@ -48,7 +54,8 @@ const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
 // the blocks inside the provider take no adapter, so their slices stay small.
-const SLICE_TOTAL = 320_000;
+// +500 for ScrubberBlock.meta and ScrubberTrack.controls (8 Dec editor review).
+const SLICE_TOTAL = 320_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

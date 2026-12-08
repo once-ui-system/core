@@ -29,6 +29,6 @@ No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter i
 - **Use what ships.** A brand mark is `Logo`, an assistant `Mascot`, uploads `MediaUpload` or `ChatComposer attach`, places `Map`, history `Timeline`. Check `ai/index.md` before writing a component of your own.
 - **Backend-ready.** A `lib/` layer of typed async functions over mock data with a short delay; screens never touch the mock array.
 - **Every state.** Loading (Skeleton), empty, error (Feedback with Retry), filled. Writes are optimistic and roll back with a danger toast.
-- **Designed, not stock.** One idea carries the screen; the brand is identity (Logo, Mascot colour, Nav tone), not a fill on every button. A product's landing page starts from its world: `ai/bundles/marketing-hero.md`.
+- **House look first, then designed screens.** Before any screen, set one look on the root `ThemeProvider` (never per page): `neutralSeed` a mid grey leaning to one hue (`"#6b7389"` slate), one `brandSeed`, `solid: "inverse"`, its own `--font-heading`; the tint shows in dark mode, light stays near white. Colour only: control sizes stay. One idea carries the screen; a landing page starts from its world: `ai/bundles/marketing-hero.md`.
 
 Phone apps: `@once-ui-system/native` has its own harness (`node_modules/@once-ui-system/native/AGENTS.md`). `npx once-ui-init-agent` points an app's AGENTS.md, CLAUDE.md and Cursor rules here.

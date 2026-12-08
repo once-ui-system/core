@@ -33,7 +33,6 @@ import {
   Row,
   Skeleton,
   SplitView,
-  Tag,
   Text,
   ToggleButton,
   useToast,
@@ -49,23 +48,39 @@ const FORMAT = "1920 × 1080 · 30 fps";
 
 const peaks = Array.from({ length: 120 }, (_, i) => 0.3 + 0.6 * Math.abs(Math.sin(i * 0.37)));
 
+// A clip wears its source's tone (the same tone as the source's dot in the
+// media list), so two cuts of one file match and different files differ.
 const sampleTracks: Track[] = [
   {
     id: "video",
     label: "Video",
-    tone: "brand",
+    height: "48",
     movable: true,
     resizable: true,
     blocks: [
-      { id: "intro", start: 0, end: 6000, label: "Intro" },
-      { id: "demo", start: 6000, end: 22000, label: "Demo" },
-      { id: "outro", start: 22000, end: 30000, label: "Outro" },
+      { id: "intro", start: 0, end: 6000, label: "Intro", meta: "drone.mp4 · 100%", tone: "info" },
+      {
+        id: "demo",
+        start: 6000,
+        end: 22000,
+        label: "Demo",
+        meta: "demo.mp4 · 100%",
+        tone: "accent",
+      },
+      {
+        id: "outro",
+        start: 22000,
+        end: 30000,
+        label: "Outro",
+        meta: "logo.mov · 100%",
+        tone: "warning",
+      },
     ],
   },
   {
     id: "titles",
     label: "Titles",
-    tone: "accent",
+    tone: "brand",
     movable: true,
     resizable: true,
     blocks: [{ id: "title", start: 1000, end: 5000, label: "Title card" }],
@@ -73,7 +88,7 @@ const sampleTracks: Track[] = [
   {
     id: "audio",
     label: "Music",
-    tone: "neutral",
+    tone: "success",
     blocks: [
       {
         id: "music",
@@ -81,7 +96,7 @@ const sampleTracks: Track[] = [
         end: 30000,
         label: "Soundtrack",
         locked: true,
-        content: <ScrubberWaveform peaks={peaks} tone="neutral" />,
+        content: <ScrubberWaveform peaks={peaks} tone="success" />,
       },
     ],
   },
@@ -140,7 +155,7 @@ function Inspector({ block }: { block?: Block }) {
         </Text>
         <Grid columns="2" gap="8">
           {facts.map(([name, value]) => (
-            <Column key={name} padding="12" gap="4" radius="m" background="neutral-alpha-weak">
+            <Column key={name} gap="4">
               <Text textVariant="label-default-xs" onBackground="neutral-weak">
                 {name}
               </Text>
@@ -209,7 +224,7 @@ export function EditorExample() {
   const current = blocks.find((block) => block.id === selected);
 
   return (
-    <Column fillWidth height="100dvh">
+    <Column fillWidth height="100dvh" background="surface">
       {/* Header: what this is (name and format), transport, one primary action. */}
       <Row
         fillWidth
@@ -221,6 +236,8 @@ export function EditorExample() {
         borderBottom
       >
         <Row gap="12" vertical="center" minWidth={0}>
+          {/* The product's symbol only: the project, not the brand, is the title. */}
+          <Icon name="video" size="m" onBackground="neutral-strong" />
           <Column minWidth={0}>
             <Text textVariant="label-strong-s" truncate>
               Launch film
@@ -262,7 +279,7 @@ export function EditorExample() {
           defaultPanel="right"
           labels={{ left: "Clips", right: "Preview" }}
           leftPanel={
-            <Column fill overflowY="auto" padding="8" gap="4">
+            <Column fill overflowY="auto" padding="8" gap="8">
               <Column paddingX="8" paddingY="8">
                 <Text textVariant="label-default-xs" onBackground="neutral-weak">
                   Clips
@@ -280,13 +297,23 @@ export function EditorExample() {
               {blocks.map((block) => (
                 <ToggleButton
                   key={block.id}
+                  size="l"
                   fillWidth
-                  horizontal="between"
+                  horizontal="start"
                   selected={block.id === selected}
                   onClick={() => setSelected(block.id)}
                 >
-                  <Row fillWidth horizontal="between" gap="8">
-                    <Text truncate>{block.label}</Text>
+                  <Row fillWidth horizontal="between" vertical="center" gap="8">
+                    <Column minWidth={0} horizontal="start">
+                      <Text textVariant="label-strong-s" truncate>
+                        {block.label}
+                      </Text>
+                      {block.meta && (
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak" truncate>
+                          {block.meta}
+                        </Text>
+                      )}
+                    </Column>
                     <Text textVariant="code-default-xs" onBackground="neutral-weak">
                       {timecode(block.end - block.start)}
                     </Text>
@@ -296,8 +323,8 @@ export function EditorExample() {
             </Column>
           }
           rightPanel={
-            /* The stage: the picture framed at its aspect ratio, a timecode over it. */
-            <Column fill overflowY="auto" padding="24" center background="neutral-alpha-weak">
+            /* The stage: the picture framed at its aspect ratio, one transport row under it. */
+            <Column fill overflowY="auto" padding="24" gap="12" center>
               <Column
                 maxWidth="48rem"
                 aspectRatio="16/9"
@@ -310,10 +337,10 @@ export function EditorExample() {
                 <Text textVariant="heading-strong-m" onSolid="brand-strong">
                   {current ? current.label : "Launch film"}
                 </Text>
-                <Row position="absolute" bottom="12" left="12">
-                  <Tag size="s" variant="solid" tone="neutral" label={timecode(time)} />
-                </Row>
               </Column>
+              <Text textVariant="code-default-s" onBackground="neutral-weak">
+                {timecode(time)} / {timecode(DURATION)}
+              </Text>
             </Column>
           }
         />
@@ -334,7 +361,7 @@ export function EditorExample() {
           onValueChange={setTime}
           tracks={tracks}
           ruler
-          labelWidth="6rem"
+          labelWidth="10rem"
           selected={selected}
           onSelectedChange={setSelected}
           onGestureStart={() => setPlaying(false)}
