@@ -15,6 +15,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`useForm`**: a form's values, validation, and touched and dirty state, wired
+  to the components that show them. `form.field(path)` goes on a `Field` (its
+  error appears once the field is left or a submit was tried), `form.control(path)`
+  on any value control (`value` + `onValueChange`), `form.checkbox(path)` on a
+  `Checkbox` or `Switch`, `form.handleSubmit` on `<Form as="form" onSubmit>` (the
+  form stays pending while `onSubmit` runs), and `form.summary` on a
+  `FormErrorSummary`, keyed by control id. Validation takes any Standard Schema
+  (Zod, Valibot, ArkType; core imports none) and/or a `validate` function, which
+  may be async. `form.array(path)` gives rows with stable keys, and errors move
+  with their rows. The docs add a React Hook Form recipe.
+
 - **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
   `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
   under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
