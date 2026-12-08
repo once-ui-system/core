@@ -49,23 +49,39 @@ const FORMAT = "1920 × 1080 · 30 fps";
 
 const peaks = Array.from({ length: 120 }, (_, i) => 0.3 + 0.6 * Math.abs(Math.sin(i * 0.37)));
 
+// A clip wears its source's tone (the same tone as the source's dot in the
+// media list), so two cuts of one file match and different files differ.
 const sampleTracks: Track[] = [
   {
     id: "video",
     label: "Video",
-    tone: "brand",
+    height: "48",
     movable: true,
     resizable: true,
     blocks: [
-      { id: "intro", start: 0, end: 6000, label: "Intro" },
-      { id: "demo", start: 6000, end: 22000, label: "Demo" },
-      { id: "outro", start: 22000, end: 30000, label: "Outro" },
+      { id: "intro", start: 0, end: 6000, label: "Intro", meta: "drone.mp4 · 100%", tone: "info" },
+      {
+        id: "demo",
+        start: 6000,
+        end: 22000,
+        label: "Demo",
+        meta: "demo.mp4 · 100%",
+        tone: "accent",
+      },
+      {
+        id: "outro",
+        start: 22000,
+        end: 30000,
+        label: "Outro",
+        meta: "logo.mov · 100%",
+        tone: "warning",
+      },
     ],
   },
   {
     id: "titles",
     label: "Titles",
-    tone: "accent",
+    tone: "neutral",
     movable: true,
     resizable: true,
     blocks: [{ id: "title", start: 1000, end: 5000, label: "Title card" }],
@@ -73,7 +89,7 @@ const sampleTracks: Track[] = [
   {
     id: "audio",
     label: "Music",
-    tone: "neutral",
+    tone: "success",
     blocks: [
       {
         id: "music",
@@ -81,7 +97,7 @@ const sampleTracks: Track[] = [
         end: 30000,
         label: "Soundtrack",
         locked: true,
-        content: <ScrubberWaveform peaks={peaks} tone="neutral" />,
+        content: <ScrubberWaveform peaks={peaks} tone="success" />,
       },
     ],
   },

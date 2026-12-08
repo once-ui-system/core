@@ -83,9 +83,25 @@ describe("Scrubber", () => {
     render(<Scrubber duration={10000} value={0} onValueChange={() => {}} tracks={tracks} />, {
       wrapper: wrap,
     });
-    const block = screen.getByText("Zoom").parentElement as HTMLElement;
+    const block = screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement;
     expect(block.style.left).toBe("20%");
     expect(block.style.width).toBe("20%");
+  });
+
+  it("shows a block's meta line only on a track tall enough for two lines", () => {
+    const withMeta = [
+      {
+        id: "v",
+        height: "48" as const,
+        blocks: [{ id: "a", start: 0, end: 5000, label: "Intro", meta: "Scale 100%" }],
+      },
+      { id: "t", blocks: [{ id: "b", start: 0, end: 5000, label: "Title", meta: "96 px" }] },
+    ];
+    render(<Scrubber duration={10000} value={0} onValueChange={() => {}} tracks={withMeta} />, {
+      wrapper: wrap,
+    });
+    expect(screen.getByText("Scale 100%")).toBeTruthy();
+    expect(screen.queryByText("96 px")).toBeNull();
   });
 
   it("selects a block on pointer down", () => {
@@ -101,7 +117,9 @@ describe("Scrubber", () => {
       />,
       { wrapper: wrap },
     );
-    fireEvent.pointerDown(screen.getByText("Zoom").parentElement as HTMLElement, { button: 0 });
+    fireEvent.pointerDown(screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement, {
+      button: 0,
+    });
     expect(onSelect).toHaveBeenCalledWith("z1");
   });
 
@@ -120,7 +138,7 @@ describe("Scrubber", () => {
       { wrapper: wrap },
     );
     stubTrackWidth(screen.getByRole("slider"));
-    const block = screen.getByText("Zoom").parentElement as HTMLElement;
+    const block = screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement;
     fireEvent.pointerDown(block, { button: 0, clientX: 200 });
     expect(onGestureStart).toHaveBeenCalledTimes(1);
     // +100px of a 1000px / 10000ms track is +1000ms on both edges.
@@ -144,7 +162,7 @@ describe("Scrubber", () => {
       { wrapper: wrap },
     );
     stubTrackWidth(screen.getByRole("slider"));
-    fireEvent.pointerDown(screen.getByText("Zoom").parentElement as HTMLElement, {
+    fireEvent.pointerDown(screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement, {
       button: 0,
       clientX: 200,
     });
@@ -171,7 +189,7 @@ describe("Scrubber", () => {
       />,
       { wrapper: wrap },
     );
-    fireEvent.pointerDown(screen.getByText("Zoom").parentElement as HTMLElement, {
+    fireEvent.pointerDown(screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement, {
       button: 0,
       clientX: 200,
     });
@@ -208,7 +226,7 @@ describe("Scrubber", () => {
       />,
       { wrapper: wrap },
     );
-    fireEvent.contextMenu(screen.getByText("Zoom").parentElement as HTMLElement);
+    fireEvent.contextMenu(screen.getByText("Zoom").closest('[aria-label="Zoom"]') as HTMLElement);
     expect(onBlockContextMenu).toHaveBeenCalledWith(expect.anything(), "zooms", "z1");
   });
 });

@@ -490,7 +490,7 @@ type LogoSource = string | { light: string; dark: string; }
 // type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100
 type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
-type ScrubberBlock = { id: string; start: number; end: number; label?: React.ReactNode; tone?: Tone; locked?: boolean; variant?: "solid" | "gap"; badge?: React.ReactNode; content?: React.ReactNode; highlight?: boolean; description?: string }
+type ScrubberBlock = { id: string; start: number; end: number; label?: React.ReactNode; meta?: React.ReactNode; tone?: Tone; locked?: boolean; variant?: "solid" | "gap"; badge?: React.ReactNode; content?: React.ReactNode; highlight?: boolean; description?: string }
 type ScrubberMarker = { id: string; time: number; label?: string; tone?: Tone }
 type ScrubberRange = { start: number; end: number }
 type ScrubberTrack = { id: string; blocks: ScrubberBlock[]; height?: SpacingToken; tone?: Tone; movable?: boolean; resizable?: boolean; onAdd?: (time: number) => void; label?: React.ReactNode }
@@ -530,6 +530,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own; the row of panes is flex={1} minHeight={0}, never fill, which is 100% of the shell and pushes the timeline off the bottom
 - overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named, and defaultPanel="right" so a phone opens on the canvas, not the layer list; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m opened from a header IconButton, never a tab on desktop
+- A clip wears its source's tone, the same tone as that source's dot in the media list (info, accent, success, warning; a second cut of one file matches the first), never one tone for a whole track of different files; the label is the clip name and meta its one quiet detail (scale, size, gain) on a track height="48"; badge only for a speed or count, never the detail meta carries
 - Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: "Video", "Titles", "Music"); onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
 - The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on a darker background, with the playhead's timecode as a Tag over its corner
 - Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type
@@ -627,19 +628,33 @@ const sampleTracks: Track[] = [
   {
     id: "video",
     label: "Video",
-    tone: "brand",
+    height: "48",
     movable: true,
     resizable: true,
     blocks: [
-      { id: "intro", start: 0, end: 6000, label: "Intro" },
-      { id: "demo", start: 6000, end: 22000, label: "Demo" },
-      { id: "outro", start: 22000, end: 30000, label: "Outro" },
+      { id: "intro", start: 0, end: 6000, label: "Intro", meta: "drone.mp4 · 100%", tone: "info" },
+      {
+        id: "demo",
+        start: 6000,
+        end: 22000,
+        label: "Demo",
+        meta: "demo.mp4 · 100%",
+        tone: "accent",
+      },
+      {
+        id: "outro",
+        start: 22000,
+        end: 30000,
+        label: "Outro",
+        meta: "logo.mov · 100%",
+        tone: "warning",
+      },
     ],
   },
   {
     id: "titles",
     label: "Titles",
-    tone: "accent",
+    tone: "neutral",
     movable: true,
     resizable: true,
     blocks: [{ id: "title", start: 1000, end: 5000, label: "Title card" }],

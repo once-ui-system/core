@@ -167,6 +167,7 @@
    "start": "!number",
    "end": "!number",
    "label": "React.ReactNode",
+   "meta": "React.ReactNode",
    "tone": "Tone",
    "locked": "boolean",
    "variant": "\"solid\" | \"gap\"",

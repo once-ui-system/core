@@ -35,7 +35,8 @@ const BUNDLES: Record<string, number> = {
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
   // +100 B (Dec 2026): the one-border-per-edge rule.
-  editor: 46_400,
+  // Clip tones per source and the meta line (Lorant 8 Dec: one wash per track read as flat).
+  editor: 47_000,
   "list-page": 44_600,
   "map-app": 43_200,
   "marketing-hero": 45_300,
