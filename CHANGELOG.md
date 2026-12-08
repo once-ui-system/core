@@ -15,6 +15,13 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`MapModel`** (`@once-ui-system/core/scene`): a glTF model, or a three.js
+  object built in code, standing on a `Map`. It draws into the map's own WebGL
+  canvas through one shared MapLibre custom layer, so it sits at a position, is
+  sized in metres, turns to a `heading` and tilts with the camera among the 3D
+  buildings; `minPixelSize` keeps it visible zoomed out. It lives in `/scene`
+  because it needs `three`, so `/map` still loads only `maplibre-gl`.
+
 - **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
   an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
 

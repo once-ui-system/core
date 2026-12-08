@@ -64,6 +64,9 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      maplibre-gl:
+        specifier: ^6.21.0
+        version: 6.21.0(@types/react@19.2.17)(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
       next:
         specifier: 16.5.0
         version: 16.5.0(@types/node@26.6.11)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.108.2)
@@ -73,6 +76,9 @@ importers:
       react-dom:
         specifier: ^19.2.8
         version: 19.2.8(react@19.2.8)
+      three:
+        specifier: 0.186.1
+        version: 0.186.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -86,6 +92,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      '@types/three':
+        specifier: 0.186.0
+        version: 0.186.0
       sass:
         specifier: ^1.108.2
         version: 1.108.2
