@@ -23,7 +23,8 @@ const over = (file: string, budget: number) => {
 const BUNDLES: Record<string, number> = {
   "app-shell": 44_300,
   // +200 B (Dec 2026): the house-look line every bundle carries.
-  auth: 32_900,
+  // No-grey-fills rule (Lorant 8 Dec: grey surfaces look dull).
+  auth: 33_100,
   chat: 46_200,
   dashboard: 52_600,
   "docs-page": 32_400,
@@ -36,8 +37,8 @@ const BUNDLES: Record<string, number> = {
   // the phone Drawer, and Drawer's slice comes with it.
   // +100 B (Dec 2026): the one-border-per-edge rule.
   // Clip tones per source and the meta line (Lorant 8 Dec: one wash per track read as flat).
-  editor: 47_000,
-  "list-page": 44_600,
+  editor: 47_400,
+  "list-page": 44_800,
   "map-app": 43_200,
   "marketing-hero": 45_300,
   page: 39_600,

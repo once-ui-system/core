@@ -923,7 +923,6 @@ const Scrubber = ({
                 gap="8"
                 paddingX="8"
                 radius="s"
-                background="neutral-alpha-weak"
                 minWidth={0}
               >
                 <Row

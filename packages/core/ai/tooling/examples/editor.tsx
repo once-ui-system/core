@@ -156,7 +156,7 @@ function Inspector({ block }: { block?: Block }) {
         </Text>
         <Grid columns="2" gap="8">
           {facts.map(([name, value]) => (
-            <Column key={name} padding="12" gap="4" radius="m" background="neutral-alpha-weak">
+            <Column key={name} gap="4">
               <Text textVariant="label-default-xs" onBackground="neutral-weak">
                 {name}
               </Text>
@@ -313,7 +313,7 @@ export function EditorExample() {
           }
           rightPanel={
             /* The stage: the picture framed at its aspect ratio, a timecode over it. */
-            <Column fill overflowY="auto" padding="24" center background="neutral-alpha-weak">
+            <Column fill overflowY="auto" padding="24" center background="gradient/16">
               <Column
                 maxWidth="48rem"
                 aspectRatio="16/9"
