@@ -15,6 +15,9 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
+  an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
+
 - **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
   `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
   under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
