@@ -1,0 +1,52 @@
+---
+title: "EmptyState"
+summary: "What a screen or list shows before it has anything in it, for React Native."
+updatedAt: "2026-12-08"
+docs: "once-ui/native/components/emptyState.mdx"
+github: "packages/native/src/components/EmptyState.tsx"
+navLabel: "EmptyState"
+navIcon: "components"
+status: "unreleased"
+---
+
+`EmptyState` is what a screen, panel or list shows before it has anything in it: a visual, a title, one line on what to do, and the action that does it. Pass a `Mascot` as `visual`, or just an `icon`. See the [web EmptyState](/components/emptyState) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Button, EmptyState } from "@once-ui-system/native";
+
+export function NoBookings({ onAdd }: { onAdd: () => void }) {
+  return (
+    <EmptyState
+      icon="calendar"
+      title="No bookings yet"
+      description="Bookings from your site land here."
+      action={<Button label="Add a booking" onPress={onAdd} />}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "EmptyState"
+  }
+]} />
+
+## Differences from the web
+
+- There is no `titleAs`: the title is a `Heading`, which screen readers announce as a header.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | | What is empty, said plainly. |
+| `description` | `ReactNode` | | One sentence on what fills it. |
+| `visual` | `ReactNode` | | A `Mascot` or illustration above the title. Wins over `icon`. |
+| `icon` | `IconName` | | A plain icon above the title. |
+| `action` | `ReactNode` | | The one next step. |
+| `secondaryAction` | `ReactNode` | | A second, quieter step. |
+| `size` | `"s" \| "m" \| "l"` | `"m"` | `s` in a list, `m` in a panel, `l` for a whole screen. |
+| `...FlexProps` | `FlexProps` | | As on `Flex`. |

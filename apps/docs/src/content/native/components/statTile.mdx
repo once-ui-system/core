@@ -1,0 +1,60 @@
+---
+title: "StatTile"
+summary: "One number that matters, with its label, change and context, for React Native."
+updatedAt: "2026-12-08"
+docs: "once-ui/native/components/statTile.mdx"
+github: "packages/native/src/components/StatTile.tsx"
+navLabel: "StatTile"
+navIcon: "components"
+status: "unreleased"
+---
+
+`StatTile` shows one number that matters: its label, the value, the change since the last period and a line of context. `StatTiles` lays several out, at most two across on a phone. See the [web StatTile](/components/statTile) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { StatTile, StatTiles } from "@once-ui-system/native";
+
+export function Today() {
+  return (
+    <StatTiles>
+      <StatTile
+        label="Bookings today"
+        value="24"
+        delta={{ label: "+3", direction: "up", tone: "success" }}
+        hint="of 40 tables"
+      />
+      <StatTile label="Pending" value="3" onPress={() => {}} />
+    </StatTiles>
+  );
+}`,
+    language: "tsx",
+    label: "StatTile"
+  }
+]} />
+
+## Differences from the web
+
+- `onPress` (or core's `onClick`) makes the tile pressable, as well as `href`, which opens the URL with `Linking`.
+- The value uses tabular figures through `fontVariant`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | | What is counted. |
+| `value` | `ReactNode` | | The number, already formatted for the locale. |
+| `icon` | `IconName` | | An icon beside the label. |
+| `hint` | `ReactNode` | | A line of context under the value. |
+| `delta` | `{ label, direction?, tone? }` | | The change since the last period; `tone` is `success`, `danger`, `warning` or `neutral`. |
+| `chart` | `ReactNode` | | A small chart under the value. |
+| `href` / `onPress` | `string` / `() => void` | | Makes the whole tile pressable. |
+| `loading` | `boolean` | `false` | A placeholder instead of the value. |
+| `size` | `"s" \| "m"` | `"m"` | `s` for a dense strip. |
+| `...FlexProps` | `FlexProps` | | As on `Flex`. |
+
+`StatTiles` takes `columns` (1 to 6, default the number of tiles up to 4) and the `Grid` props.
