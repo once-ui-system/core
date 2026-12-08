@@ -316,6 +316,8 @@ import {
   SettingBasicExample,
   SettingGroupExample,
   SettingPillExample,
+  BillingBlocksExample,
+  PayoutBlocksExample,
   SettingsBlocksExample,
   SettingsDialogExample,
   SidebarExample,
@@ -351,6 +353,7 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
+import { WorkspaceExample } from "@/product/WorkspaceExample";
 import {
   MediaLibraryExample,
   MediaPickerExample,
@@ -668,9 +671,12 @@ const mdxComponents = createMdxComponents({
   SettingGroupExample,
   SettingAxesExample,
   SettingPillExample,
+  BillingBlocksExample,
+  PayoutBlocksExample,
   SettingsBlocksExample,
   SettingsDialogExample,
   StylePanelSiteExample,
+  WorkspaceExample,
   FamilyFooterExample,
   BasicSwitch,
   SwitchWithFeedback,

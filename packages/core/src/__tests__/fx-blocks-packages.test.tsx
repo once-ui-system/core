@@ -79,6 +79,21 @@ const SETTINGS = [
   "SettingsDialog",
   "SettingsLayout",
 ];
+/** The billing blocks: plans, checkout frame, overview, add-ons, credits, invoices, payouts. */
+const BILLING = [
+  "AddonList",
+  "BalanceCard",
+  "BillingLabelsProvider",
+  "BillingOverview",
+  "BillingProvider",
+  "CheckoutDialog",
+  "CreditsCard",
+  "InvoiceList",
+  "PayoutAccountCard",
+  "PayoutList",
+  "PlanPicker",
+  "UpgradeNotice",
+];
 /** 3.0, F11: StylePanel's sections, plain named exports of blocks. */
 const SECTIONS = [
   "Root",
@@ -125,7 +140,7 @@ const PACKAGES = [
   ["@once-ui-system/fx", FX, []],
   [
     "@once-ui-system/blocks",
-    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS],
+    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING],
     [...SECTIONS, "SettingsLabelsProvider", ...MASCOT_PANEL_PARTS],
   ],
 ] as const;
@@ -137,7 +152,10 @@ const imports = (manifest as unknown as { imports: Record<string, Row> }).import
 const catalogEntries = (catalog as unknown as { components: Record<string, Entry> }).components;
 const slice = (name: string) =>
   JSON.parse(
-    readFileSync(path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`), "utf8"),
+    readFileSync(
+      path.join(__dirname, "..", "..", "ai", "tooling", "components", `${name}.json`),
+      "utf8",
+    ),
   );
 
 describe("core's root", () => {

@@ -21,6 +21,9 @@ Usage
                                 the deployed site, so --targets needs --url.
                                 --locales sets the languages, default first; two or
                                 more add language URLs (/hu) and a switcher
+                [--payments managed|direct]
+                                How billing sells: Stripe Managed Payments (default,
+                                Stripe handles tax) or your own Stripe account
                 [--brand "<description>" | --brand <brand id>] [--pick 0-3]
                                 Generate a brand (Pro and Indie) or use a saved one:
                                 logo, icons, color and heading font go into the app
@@ -72,6 +75,7 @@ async function main(argv: string[]) {
       targets: { type: "string" },
       "app-id": { type: "string" },
       locales: { type: "string" },
+      payments: { type: "string" },
       brand: { type: "string" },
       pick: { type: "string" },
       engine: { type: "string" },

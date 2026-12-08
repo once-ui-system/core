@@ -246,34 +246,23 @@ export const MASCOT_IDENTITIES: readonly MascotIdentity[] = [
     handle: "aveiro",
     name: "Aveiro",
     owner: "dopler",
-    about: "A browser window that talks: window dots on top, a chat tail at the bottom.",
+    about: "A chubby chat bubble that talks: a rounded body with a chat tail at the bottom.",
     seed: "cyan-window-round-smile-chat",
     look: {
       color: "#049ee2",
       surface: "flat",
       bodyPath:
-        "M54 40H146Q174 40 174 68V138Q174 166 146 166H54Q26 166 26 138V68Q26 40 54 40ZM84 160L38 190L48 150Z",
+        "M76 50H124Q186 50 186 112V114Q186 176 124 176H76Q14 176 14 114V112Q14 50 76 50ZM80 170L30 192L44 156Z",
       eyes: "round",
-      eyeSize: 1,
+      eyeSize: 1.25,
       eyeSpacing: 0.76,
       eyeHeight: 0.6,
       mouth: "smile",
       cheeks: false,
     },
-    layers: [
-      {
-        d: "M26 74H174",
-        stroke: "shade",
-        width: 5,
-        cap: "butt",
-        fill: "none",
-      },
-      {
-        d: "M42.5 57A5.5 5.5 0 1 0 53.5 57A5.5 5.5 0 1 0 42.5 57ZM58.5 57A5.5 5.5 0 1 0 69.5 57A5.5 5.5 0 1 0 58.5 57ZM74.5 57A5.5 5.5 0 1 0 85.5 57A5.5 5.5 0 1 0 74.5 57Z",
-        fill: "#ffffff",
-        opacity: 0.85,
-      },
-    ],
+
+    // The window bar and dots are gone: Aveiro's mascot is the bubble alone (19 Nov).
+    layers: [],
   },
   {
     handle: "chirio",
