@@ -124,3 +124,52 @@
   padding: var(--static-space-8);
   color: var(--neutral-on-background-weak);
 }
+
+/* `checkable`: the checkbox before the icon, drawn as Checkbox draws its box
+   but a step smaller to sit in a 32px row. The row itself is the checkbox. */
+.check {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--static-space-16);
+  height: var(--static-space-16);
+  min-width: var(--static-space-16);
+  min-height: var(--static-space-16);
+}
+
+/* A lazy folder's loading or failed row, indented as its first child. */
+.status {
+  display: flex;
+  min-height: var(--static-space-32);
+  align-items: center;
+  gap: var(--static-space-8);
+  margin-inline-start: calc((var(--tree-depth) - 1) * var(--static-space-20));
+  padding-inline: var(--static-space-8);
+  cursor: default;
+}
+
+.tree[data-size="s"] .status {
+  min-height: calc(var(--static-space-24) + var(--static-space-4));
+  margin-inline-start: calc((var(--tree-depth) - 1) * var(--static-space-16));
+}
+
+.retry {
+  border: none;
+  border-radius: var(--radius-s);
+  padding: 0 var(--static-space-4);
+  background: none;
+  color: var(--brand-on-background-medium);
+  font: inherit;
+  font-size: var(--font-size-body-s);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: var(--cursor-pointer, pointer);
+}
+
+.retry:hover {
+  color: var(--brand-on-background-strong);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--brand-border-medium);
+  outline-offset: 1px;
+}

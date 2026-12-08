@@ -15,6 +15,15 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **FileTree checkboxes and lazy folders**: `checkable` draws a checkbox on every
+  row. Checking a folder checks everything in it, and a partly checked folder
+  shows a dash (`aria-checked="mixed"`). Space checks, Enter still selects.
+  `checkedIds` / `defaultCheckedIds` / `onCheckedIdsChange` hold the set, folders
+  included once everything in them is checked. A folder with `lazy: true` gets
+  its children from `loadChildren(folder)` the first time it opens, with a
+  spinner row while it waits and a Retry when it fails; a checked folder's
+  children arrive checked. `labels` sets the tree's own words.
+
 - **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
   `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
   under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
