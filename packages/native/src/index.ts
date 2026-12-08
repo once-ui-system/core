@@ -48,6 +48,7 @@ export {
   type DropdownWrapperProps,
   type Placement,
 } from "./components/DropdownWrapper";
+export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
 export { Feedback, type FeedbackProps } from "./components/Feedback";
 export {
   Field,
@@ -174,6 +175,13 @@ export { Option, type OptionProps, Select, type SelectProps } from "./components
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
+export {
+  StatTile,
+  type StatTileDelta,
+  type StatTileProps,
+  StatTiles,
+  type StatTilesProps,
+} from "./components/StatTile";
 export { StatusIndicator, type StatusIndicatorProps } from "./components/StatusIndicator";
 export { Switch, type SwitchProps } from "./components/Switch";
 export type { Length, SpacingValue } from "./components/spacing";
