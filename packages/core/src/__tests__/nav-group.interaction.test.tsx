@@ -112,7 +112,7 @@ describe("NavGroup", () => {
   // The rail runs down the centre of the header's 16px icon: header inset + 8,
   // less the Accordion's content padding (16 for "m", 12 for "s").
   it.each([
-    ["normal", "padding-left-16"],
+    ["normal", "padding-left-8"],
     ["compact", "padding-left-8"],
   ] as const)("centres the rail under the header icon in a %s nav", (density, inset) => {
     render(

@@ -3,9 +3,9 @@
 import {
   Avatar,
   Column,
-  Line,
   Nav,
   NavItem,
+  NavSection,
   Row,
   Sidebar,
   SidebarContent,
@@ -95,21 +95,23 @@ function Frame({
             <Head expandOnHover={expandOnHover} />
           </SidebarHeader>
           <SidebarContent>
-            {/* Flat groups split by lines: home, what the workspace makes, what works across it. */}
-            <Nav density="compact" aria-label="Product">
+            {/* Home, then labelled groups: what the workspace makes, what works across it. */}
+            <Nav aria-label="Product">
               {item("Home", "home")}
-              <Line marginY="4" background="neutral-alpha-weak" />
-              {item("Sites", "globe")}
-              {item("Newsletters", "mail")}
-              {item("Shop", "shoppingBag")}
-              <Line marginY="4" background="neutral-alpha-weak" />
-              {item("Inbox", "inbox")}
-              {item("Analytics", "trend")}
-              {item("Team", "people")}
+              <NavSection label="Create">
+                {item("Sites", "globe")}
+                {item("Newsletters", "mail")}
+                {item("Shop", "shoppingBag")}
+              </NavSection>
+              <NavSection label="Workspace">
+                {item("Inbox", "inbox")}
+                {item("Analytics", "trend")}
+                {item("Team", "people")}
+              </NavSection>
             </Nav>
           </SidebarContent>
           <SidebarFooter>
-            <Nav density="compact" aria-label="Account">
+            <Nav aria-label="Account">
               <NavItem icon="help" label="Help" />
               <NavItem icon="bell" label="Notifications" />
               <NavItem label="Ada Lindqvist" prefix={<Avatar size="xs" value="A" />} />

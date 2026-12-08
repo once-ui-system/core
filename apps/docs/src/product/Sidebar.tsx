@@ -1,20 +1,17 @@
 "use client";
 
 import {
-  Accordion,
   ColorScheme,
   Column,
   Flex,
-  Icon,
   type IconName,
-  Line,
-  StatusIndicator,
+  Nav,
+  NavGroup,
+  NavItem,
+  NavSection,
   Row,
   Schemes,
   Skeleton,
-  Tag,
-  Text,
-  ToggleButton,
 } from "@once-ui-system/core";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -23,7 +20,6 @@ import { isPlatformRoot, platformOfPath } from "@/resources/platforms";
 import { AVAILABILITY, type Availability } from "./availability";
 import { DocsContextSwitcher, flattenSlugs } from "./DocsContextSwitcher";
 
-import styles from "./Sidebar.module.scss";
 import { basePath } from "@/resources/versions";
 
 // Global navigation cache to prevent refetching
@@ -47,33 +43,21 @@ export interface NavigationItem
   status?: Availability;
 }
 
+/** Pages stop showing their "New" or "Update" pill this long after they change. */
+const RECENT_MS = 60 * 24 * 60 * 60 * 1000;
+
 /**
- * The sidebar's spacing, in one place because it is the part most likely to
- * want tuning. `rail*` control the indent that carries nesting: a vertical
- * rule plus its gap, which reads as hierarchy at a glance but costs
- * horizontal space, and this sidebar has a lot of items to fit.
+ * The pill at a page's row end. Availability outranks recency: something can
+ * be both new and unreleased, and "you cannot install this yet" is the one
+ * worth the space. A recency tag goes after 60 days.
  */
-const NAV_RHYTHM = {
-  /** Inset of the hierarchy rule from the group's left edge. */
-  railInset: "12",
-  /** Space between the rule and the child items. */
-  railGap: "8",
-  /** Space between sibling items. */
-  itemGap: "4",
-  /** Height of a leaf item inside a group. */
-  itemSize: "m",
-  /**
-   * Height of a top-level item (About, Installation, the resource links). One
-   * step up from a nested item, so it matches the group headers beside it:
-   * 40px tall, 16px text inset and the m label, one rhythm down the column.
-   */
-  topItemSize: "l",
-  /**
-   * `l` pads 16px and its label another 8, which puts the text right of the
-   * group titles. Half the outer padding lines the two up.
-   */
-  topItemInset: { paddingLeft: "var(--static-space-8)" },
-} as const;
+const pillOf = (item: NavigationItem) => {
+  if (item.status) return AVAILABILITY[item.status].tag;
+  if (!item.navTag) return undefined;
+  if (item.updatedAt && Date.now() - new Date(item.updatedAt).getTime() > RECENT_MS)
+    return undefined;
+  return item.navTag;
+};
 
 interface SidebarProps extends Omit<React.ComponentProps<typeof Flex>, "children"> {
   initialNavigation?: NavigationItem[];
@@ -161,127 +145,22 @@ const NavigationItemComponent: React.FC<{
   }, [shouldBeOpen]);
 
   if (item.children) {
-    return (
-      <Row
-        fillWidth
-        radius="m"
-        transition="micro-medium"
-        background={shouldBeOpen ? "neutral-alpha-weak" : undefined}
-      >
-        <Column fillWidth>
-          {layout.sidebar.collapsible ? (
-            <Accordion
-              gap="4"
-              icon="chevronRight"
-              iconRotation={90}
-              style={{ height: "var(--static-space-40)" }}
-              paddingX={undefined}
-              paddingLeft="8"
-              paddingRight="16"
-              size="s"
-              radius="s"
-              open={open}
-              onOpenChange={setOpen}
-              title={
-                <Row fillWidth vertical="center" textVariant="label-default-m" paddingLeft="4">
-                  {item.title}
-                </Row>
-              }
-            >
-              <Row fillWidth gap={NAV_RHYTHM.railGap} paddingX={NAV_RHYTHM.railInset}>
-                <Line vert background="neutral-alpha-medium" />
-                <Column fillWidth gap={NAV_RHYTHM.itemGap}>
-                  {renderNavigation(item.children, depth + 1)}
-                </Column>
-              </Row>
-            </Accordion>
-          ) : (
-            <Column gap={NAV_RHYTHM.itemGap} paddingLeft="4" paddingTop="12">
-              <Row
-                paddingY="12"
-                paddingLeft="8"
-                textVariant="label-strong-s"
-                onBackground="neutral-weak"
-              >
-                {item.title}
-              </Row>
-              <Row fillWidth gap={NAV_RHYTHM.railGap} paddingX={NAV_RHYTHM.railInset}>
-                <Line vert background="neutral-alpha-medium" />
-                <Column fillWidth gap={NAV_RHYTHM.itemGap}>
-                  {renderNavigation(item.children, depth + 1)}
-                </Column>
-              </Row>
-            </Column>
-          )}
-        </Column>
-      </Row>
+    return layout.sidebar.collapsible ? (
+      <NavGroup label={item.title} open={open} onOpenChange={setOpen} badge={pillOf(item)}>
+        {renderNavigation(item.children, depth + 1)}
+      </NavGroup>
+    ) : (
+      <NavSection label={item.title}>{renderNavigation(item.children, depth + 1)}</NavSection>
     );
   }
 
   return (
-    <ToggleButton
-      fillWidth
-      size={depth === 0 ? NAV_RHYTHM.topItemSize : NAV_RHYTHM.itemSize}
-      style={depth === 0 ? NAV_RHYTHM.topItemInset : undefined}
-      horizontal="between"
-      selected={isSelected}
-      className={depth === 0 ? styles.navigation : undefined}
+    <NavItem
       href={`/${correctedSlug}`}
-    >
-      <Row fillWidth horizontal="between" vertical="center" gap="8" style={{ minWidth: 0 }}>
-        {/* A text box, not a Row: an ellipsis needs the text in a block, and
-            the tag beside it keeps its size while the title gives way. */}
-        <Text
-          truncate
-          onBackground="neutral-strong"
-          textVariant={`label-${isSelected ? "strong" : "default"}-${depth === 0 ? "m" : "s"}`}
-          style={{ minWidth: 0 }}
-        >
-          {item.navLabel || item.label || item.title}
-        </Text>
-        {(() => {
-          /* Availability outranks recency. Something can be both new and
-             unreleased, and in a column this narrow only one of the two fits —
-             "you cannot install this yet" is the one worth the space. Unlike
-             the recency tag below it never expires, because it stops being
-             true only when a release makes it false. */
-          if (item.status) {
-            const { tag, scheme } = AVAILABILITY[item.status];
-            return (
-              <Tag tone={scheme} size="s" style={{ flexShrink: 0 }}>
-                {tag}
-              </Tag>
-            );
-          }
-
-          if (!item.navTag) return null;
-
-          /* The label was authored all along and thrown away here: every page
-             writes `navTag: "New"` or `"Update"` and the sidebar rendered a
-             bare dot, so the two were told apart only by hue — cyan against
-             green, which is both unreadable and the whole meaning resting on
-             colour. The dot stays as the thing that catches the eye; the word
-             says which it is. */
-          /* One dot for every tag, whatever the page's front matter says: the
-             pages' own `navTagVariant` mixed tones the dot could not paint
-             (`cyan` drew nothing) and the age fade turned it grey or orange,
-             so three "New" items in a row looked like three different
-             things. The tag still disappears after 60 days. */
-          if (item.updatedAt) {
-            const age = Date.now() - new Date(item.updatedAt).getTime();
-            if (age > 60 * 24 * 60 * 60 * 1000) return null;
-          }
-          return (
-            <Row gap="4" vertical="center" flex={0}>
-              <StatusIndicator pulse tone="brand" size="s" />
-              <Text textVariant="label-default-xs" onBackground="neutral-medium">
-                {item.navTag}
-              </Text>
-            </Row>
-          );
-        })()}
-      </Row>
-    </ToggleButton>
+      label={item.navLabel || item.label || item.title}
+      badge={pillOf(item)}
+      selected={isSelected}
+    />
   );
 };
 
@@ -307,37 +186,7 @@ const ResourceLinkComponent: React.FC<{
   /** A recency label, drawn like a page's `navTag`: a brand dot and the word. */
   tag?: string;
 }> = ({ href, icon, label, pathname, tag }) => {
-  const isSelected = pathname === href;
-
-  return (
-    <ToggleButton
-      fillWidth
-      size={NAV_RHYTHM.topItemSize}
-      style={NAV_RHYTHM.topItemInset}
-      horizontal="between"
-      selected={isSelected}
-      className={styles.navigation}
-      href={href}
-    >
-      <Row
-        gap="12"
-        vertical="center"
-        onBackground={isSelected ? "neutral-strong" : "neutral-weak"}
-        textVariant={isSelected ? "label-strong-m" : "label-default-m"}
-      >
-        <Icon size="xs" name={icon} />
-        {label}
-      </Row>
-      {tag && (
-        <Row gap="4" vertical="center" flex={0}>
-          <StatusIndicator pulse tone="brand" size="s" />
-          <Text textVariant="label-default-xs" onBackground="neutral-medium">
-            {tag}
-          </Text>
-        </Row>
-      )}
-    </ToggleButton>
-  );
+  return <NavItem href={href} icon={icon} label={label} badge={tag} selected={pathname === href} />;
 };
 
 // Add display name and memoize with a less aggressive comparison function
@@ -390,15 +239,7 @@ const SidebarContent: React.FC<{
 
     // Release history lives on GitHub, generated from CHANGELOG.md.
     const resourcesSection = (
-      <Column gap="4" marginTop="32">
-        <Row
-          textVariant="label-strong-s"
-          onBackground="brand-strong"
-          paddingLeft="16"
-          paddingY="12"
-        >
-          Resources
-        </Row>
+      <NavSection label="Resources">
         {/* The blocks surface has its own catalogue and hides this sidebar,
             so this is the way into it from the reference. Free with 2.0. */}
         {platform.id === "web" && (
@@ -416,14 +257,24 @@ const SidebarContent: React.FC<{
           label="Changelog"
           pathname={pathname}
         />
-      </Column>
+      </NavSection>
     );
 
+    // Pages first under one heading, then the folders under another, so each
+    // block is named instead of set apart by an empty gap.
+    const pages = visible.filter((item) => !item.children);
+    const folders = visible.filter((item) => item.children);
+
     return (
-      <>
-        {renderNavigation(visible, 0)}
+      <Nav density="compact" aria-label="Documentation">
+        {pages.length > 0 && (
+          <NavSection label="Get started">{renderNavigation(pages, 0)}</NavSection>
+        )}
+        {folders.length > 0 && (
+          <NavSection label="Reference">{renderNavigation(folders, 0)}</NavSection>
+        )}
         {resourcesSection}
-      </>
+      </Nav>
     );
   },
   (prevProps, nextProps) => {
@@ -502,8 +353,6 @@ const Sidebar: React.FC<SidebarProps> = ({ initialNavigation, ...rest }) => {
         position="sticky"
         fillHeight
         gap="4"
-        as="nav"
-        aria-label="Documentation"
         overflowY="auto"
         padding="12"
         style={{ maxHeight: "calc(100vh - 4rem)", top: "3.875rem" }}
@@ -516,7 +365,7 @@ const Sidebar: React.FC<SidebarProps> = ({ initialNavigation, ...rest }) => {
         ) : (
           <Column fillWidth gap="4">
             {Array.from({ length: 7 }).map((_, i) => (
-              <Row key={i} height="40" paddingX="4" vertical="center">
+              <Row key={i} height="32" paddingX="4" vertical="center">
                 <Row fill radius="l" overflow="hidden" opacity={50}>
                   <Skeleton shape="block" delay={i.toString() as any} />
                 </Row>

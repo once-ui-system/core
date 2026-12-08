@@ -29,8 +29,9 @@ interface NavStyle {
 
 /**
  * The sizes behind each density. `toggle` is the ToggleButton size a row
- * borrows its height and padding from; spacious keeps the `l` padding and
- * only grows the row, so the text column lines up with a normal nav.
+ * borrows its height from. An `l` row narrows the button's side padding to
+ * 8px (Nav.module.scss `.inset`), so with the label's 8px inset its icon sits
+ * 16px in; spacious only grows the row, so its text lines up with a normal nav.
  */
 const DENSITY = {
   compact: {
@@ -48,8 +49,8 @@ const DENSITY = {
     height: "40",
     gap: "4",
     iconGap: "12",
-    section: "s",
-    group: { size: "m", inset: "24", rail: "16", top: "8", bottom: "16" },
+    section: "xs",
+    group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
   spacious: {
     toggle: "l",
@@ -57,8 +58,8 @@ const DENSITY = {
     height: "48",
     gap: "4",
     iconGap: "12",
-    section: "s",
-    group: { size: "m", inset: "24", rail: "16", top: "8", bottom: "16" },
+    section: "xs",
+    group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
 } as const satisfies Record<
   NavDensity,
@@ -223,7 +224,8 @@ interface NavSectionProps extends Omit<React.ComponentProps<typeof Column>, "tit
 
 /**
  * A titled block of rows: "Projects", "Pinned", "Resources". The heading is
- * small and dim at every variant so the rows stay the thing you read.
+ * small and strong, in line with the rows' icons, so it groups the rows
+ * without a divider; it stays a step dimmer than them so the rows are what you read.
  */
 const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps) => {
   const { sizes, collapsed } = useNavStyle();
@@ -239,8 +241,8 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
           paddingLeft={sizes.toggle === "m" ? "12" : "16"}
           paddingRight="4"
           paddingTop="8"
-          textVariant={`label-default-${sizes.section}`}
-          onBackground="neutral-weak"
+          textVariant={`label-strong-${sizes.section}`}
+          onBackground="neutral-medium"
           opacity={collapsed ? 0 : 100}
           transition="micro-medium"
         >
