@@ -723,6 +723,11 @@
     "tags": ["map", "location"],
     "pairsWith": ["Map", "MapPin", "Avatar"]
   },
+  "MapModel": {
+    "purpose": "3D glTF model on a Map, sized in metres",
+    "tags": ["3d", "map"],
+    "pairsWith": ["Map", "MapRoute"]
+  },
   "MapMarkers": {
     "purpose": "Markers from data, clustered, one active",
     "tags": ["map", "location", "list"],

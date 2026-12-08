@@ -142,6 +142,22 @@ const [open, setOpen] = useState<Listing>();
 />
 ```
 
+## 3D models on the map
+
+`MapModel` stands a glTF model on the map: a delivery truck, a drone, a crane. It draws into the map's own WebGL canvas, so it sits at a real position, is sized in metres, turns to a `heading` (degrees clockwise from north, the model's +Z side forward) and tilts with the camera among the 3D buildings. `minPixelSize` keeps it visible when the map is zoomed out. Every model on a map shares one layer and one renderer.
+
+It needs `three`, the optional peer that `Scene` uses, so it comes from `/scene` and `/map` stays free of it. Give it a file with `src`, or a three.js object built in code with `object`. Move it along a `MapRoute` by updating `position` and `heading`; put a `MapMarker` at the same position for a label or a click target.
+
+```tsx
+import { Map, MapRoute } from "@once-ui-system/core/map";
+import { MapModel } from "@once-ui-system/core/scene";
+
+<Map buildings="3d" defaultViewport={{ center: [19.066, 47.504], zoom: 15, pitch: 60 }}>
+  <MapRoute path={route} progress={0.4} />
+  <MapModel src="/models/truck.glb" position={[19.066, 47.504]} heading={52} size={12} />
+</Map>
+```
+
 ## Controlled viewport
 
 `viewport`, `defaultViewport` and `onViewportChange` follow the same contract as every other controlled prop in Once UI. `onViewportChange` fires when a pan or zoom ends, which is also the moment to search the visible area.

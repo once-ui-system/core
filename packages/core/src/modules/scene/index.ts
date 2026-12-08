@@ -1,4 +1,5 @@
 export { resolveSceneColor, sceneColorVariable } from "./color.js";
+export * from "./MapModel.js";
 export * from "./Scene.js";
 export type { SceneContextValue, SceneFrame } from "./SceneContext.js";
 export { useScene, useSceneFrame } from "./SceneContext.js";
