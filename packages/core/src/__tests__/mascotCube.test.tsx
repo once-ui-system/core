@@ -14,7 +14,7 @@ import {
 } from "../modules/ai/cube/math";
 import { type CubeInput, CubeMotion, poseFor } from "../modules/ai/cube/state";
 import { Mascot } from "../modules/ai/Mascot";
-import { cubeSides } from "../modules/ai/MascotCube";
+import { CUBE_LOOK, cubeBaseLook, cubeSides } from "../modules/ai/MascotCube";
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <LayoutProvider>{children}</LayoutProvider>
@@ -162,6 +162,19 @@ describe("Mascot working=cube", () => {
     expect(cubeSides("classic", color, resolve).front).toEqual(color);
     expect(cubeSides({ top: "red" }, color, resolve).top).toEqual([1, 0, 0]);
     expect(cubeSides("tints", color, resolve).top).not.toEqual(color);
+  });
+
+  it("starts from the seeded mascot, not the smiling default, once a look is given", () => {
+    expect(cubeBaseLook({}, {})).toEqual(CUBE_LOOK);
+    const own = cubeBaseLook({}, { color: "brand", eyes: "tile" });
+    expect(own.mouth).toBe("none");
+    expect(own.brows).toBe(false);
+    expect(own.eyes).toBe("tile");
+    const seeded = cubeBaseLook({ mouth: "dot", eyes: "pill", roundness: 0.3 }, {});
+    expect(seeded).toMatchObject({ mouth: "dot", eyes: "pill", roundness: 0.3, sides: "classic" });
+    // A drawn outline lends its proportions: wide here.
+    const wide = cubeBaseLook({ bodyPath: "M20 70H180V150H20Z" }, {});
+    expect(wide.aspect).toBeCloseTo(2);
   });
 
   it("falls back to the flat mascot where WebGL is missing", async () => {

@@ -29,7 +29,13 @@ export interface LineBarChartProps<T extends object = DataPoint>
     ChartMarksProps {
   barWidth?: BarWidth;
   curve?: CurveType;
+  /**
+   * The value axis and its labels on the right instead of the left; a top-left
+   * legend then starts at the plot's left edge. With bars lying down, the
+   * category axis moves instead.
+   */
   reverseY?: boolean;
+  /** The category axis along the top instead of the bottom. */
   reverseX?: boolean;
   /**
    * This chart's colour mode, overriding DataThemeProvider's `mode`. Typed as

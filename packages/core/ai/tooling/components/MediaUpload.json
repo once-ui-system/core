@@ -27,7 +27,8 @@
   "resizeWidth": "number = 1200",
   "resizeHeight": "number = 1200",
   "loading": "boolean = false",
-  "accept": "string = image/*"
+  "accept": "string = image/*",
+  "pasteToUpload": "boolean = true"
  },
  "tags": [
   "form",

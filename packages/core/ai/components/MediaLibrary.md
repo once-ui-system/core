@@ -15,6 +15,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - refreshKey?: string | number
 - labels?: Partial<MediaLibraryLabels>
 - emptyVisual?: React.ReactNode
+- pasteToUpload?: boolean = true
 
 ## Types
 

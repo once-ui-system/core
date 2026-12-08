@@ -26,6 +26,12 @@ item (see `ROADMAP.md`, Week 4).
   period. Labels in English and Hungarian (`billingLabelsHu`), money in minor
   units with zero-decimal currencies kept whole, and in-memory demo adapters
   for docs and mock mode. Docs: Billing blocks.
+- **Paste to upload in `MediaLibrary`, `MediaPicker` and `MediaUpload`.** Paste a
+  screenshot or a copied image and it uploads. The library and picker take a paste
+  anywhere in their dialog (or with nothing focused); `MediaUpload` takes one while
+  focused or hovered. Each paste shows a tile with its own preview, a spinner and the
+  progress until it is in. A clipboard `image.png` becomes `pasted-<date>-<time>.png`.
+  Turn it off with `pasteToUpload={false}`.
 - **`SkipLink`**: the first Tab stop on a page, a link that jumps past the header to
   the main content (`href="#main"`, "Skip to content" by default). Hidden until focused,
   then a solid button over the top-left corner. Replaces the hand-rolled
@@ -44,6 +50,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
+  dots), the same body, eye size and colour the Aveiro app draws.
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
   under the button, the same on every browser, as `ColorInput` has since 3.2. A pick
   previews through `onValueChange` and commits once through `onValueCommit` when the
@@ -62,6 +70,13 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`WorkspacePanel` header:** the Preview / Edit switch was 16px wide (`width={16}` is a token, not 16rem) and the title row could shrink to nothing, so a status tag ran into the switch. The switch is 13rem and the title row keeps 12rem, so a narrow panel wraps the switch onto its own line.
+- **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
+  blob the cube rests as, firms from and softens back into is that character: its colour,
+  eyes, mouth, brows and cheeks, with what it leaves open taken from the flat mascot's
+  defaults (no mouth, no brows, tile eyes). Before, anything unset fell back to the 3D
+  default, so every mascot morphed from the same smiling face with brows. A drawn
+  `bodyPath` lends the blob its proportions. A bare `working="cube"` is unchanged.
 - **Nav: hover inside an open group shows in light.** Since the open group's faint tint
   (#642), a hovered row in it was nearly the tint's own grey. It now steps halfway to the
   next shade. Dark is unchanged.

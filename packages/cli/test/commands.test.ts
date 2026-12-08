@@ -144,6 +144,23 @@ describe("create", () => {
     });
   });
 
+  it("sends how billing sells, and refuses anything else", async () => {
+    await create(createClient(base, null), join(tmp(), "a"), {
+      surfaces: "docs",
+      slices: "billing",
+      payments: "direct",
+    });
+    expect(requests.at(-1)?.body).toEqual({
+      surfaces: ["docs"],
+      slices: ["billing"],
+      name: "a",
+      payments: "direct",
+    });
+    await expect(
+      create(createClient(base, null), join(tmp(), "b"), { surfaces: "docs", payments: "stripe" }),
+    ).rejects.toThrow("--payments is managed or direct");
+  });
+
   it("will not unpack into a directory that has files in it", async () => {
     const dir = tmp();
     writeFileSync(join(dir, "keep.txt"), "mine");
