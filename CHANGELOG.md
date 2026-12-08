@@ -55,6 +55,10 @@ item (see `ROADMAP.md`, Week 4).
   24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
   collapsed icon column follow, and a `Sidebar` rail around a normal Nav is
   64px wide (was 80). Compact Navs are unchanged.
+- **`NavSection` headings are small and strong.** The heading is `label-strong-xs`
+  in `neutral-medium` at every density, lined up with the rows' icons, so labelled
+  groups replace divider lines. The Sidebar docs example now groups its rows
+  with NavSections instead of `Line`s.
 
 - **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
   dots), the same body, eye size and colour the Aveiro app draws.

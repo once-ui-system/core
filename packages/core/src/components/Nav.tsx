@@ -49,7 +49,7 @@ const DENSITY = {
     height: "40",
     gap: "4",
     iconGap: "12",
-    section: "s",
+    section: "xs",
     group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
   spacious: {
@@ -58,7 +58,7 @@ const DENSITY = {
     height: "48",
     gap: "4",
     iconGap: "12",
-    section: "s",
+    section: "xs",
     group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
 } as const satisfies Record<
@@ -224,7 +224,8 @@ interface NavSectionProps extends Omit<React.ComponentProps<typeof Column>, "tit
 
 /**
  * A titled block of rows: "Projects", "Pinned", "Resources". The heading is
- * small and dim at every variant so the rows stay the thing you read.
+ * small and strong, in line with the rows' icons, so it groups the rows
+ * without a divider; it stays a step dimmer than them so the rows are what you read.
  */
 const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps) => {
   const { sizes, collapsed } = useNavStyle();
@@ -237,11 +238,11 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
           horizontal="between"
           gap="8"
           minHeight="24"
-          paddingLeft={sizes.toggle === "m" ? "12" : "8"}
+          paddingLeft={sizes.toggle === "m" ? "12" : "16"}
           paddingRight="4"
           paddingTop="8"
-          textVariant={`label-default-${sizes.section}`}
-          onBackground="neutral-weak"
+          textVariant={`label-strong-${sizes.section}`}
+          onBackground="neutral-medium"
           opacity={collapsed ? 0 : 100}
           transition="micro-medium"
         >

@@ -39,17 +39,19 @@ anywhere outside a text field.
         </Row>
       </SidebarHeader>
       <SidebarContent>
-        <Nav density="compact" aria-label="Product">
+        <Nav aria-label="Product">
           <NavItem icon="home" label="Home" href="/" selected />
-          <Line marginY="4" background="neutral-alpha-weak" />
-          <NavItem icon="globe" label="Sites" href="/sites" />
-          <NavItem icon="mail" label="Newsletters" href="/newsletters" />
-          <Line marginY="4" background="neutral-alpha-weak" />
-          <NavItem icon="inbox" label="Inbox" href="/inbox" />
+          <NavSection label="Create">
+            <NavItem icon="globe" label="Sites" href="/sites" />
+            <NavItem icon="mail" label="Newsletters" href="/newsletters" />
+          </NavSection>
+          <NavSection label="Workspace">
+            <NavItem icon="inbox" label="Inbox" href="/inbox" />
+          </NavSection>
         </Nav>
       </SidebarContent>
       <SidebarFooter>
-        <Nav density="compact" aria-label="Account">
+        <Nav aria-label="Account">
           <NavItem icon="help" label="Help" />
           <NavItem icon="bell" label="Notifications" />
           <NavItem label={user.name} prefix={<Avatar size="xs" src={user.avatar} />} />
