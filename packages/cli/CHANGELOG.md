@@ -12,6 +12,9 @@ Changes to `@once-ui-system/cli`. Releases are tagged `cli-vX.Y.Z`.
 
 ### Added
 
+- **`once-ui create --payments managed|direct`** picks how the billing slice sells:
+  Stripe Managed Payments (the default, Stripe is the merchant of record and handles
+  tax) or `direct`, your own Stripe account and your own tax.
 - **`once-ui create --targets desktop,mobile`** ships the app to macOS, Windows and
   Linux (Electron) and to iOS and Android (Capacitor) as well as the web. Both shells
   load the deployed site, so `--targets` needs `--url`; `--app-id` sets the bundle id.
