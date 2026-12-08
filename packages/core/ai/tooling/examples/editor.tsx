@@ -225,7 +225,7 @@ export function EditorExample() {
   const current = blocks.find((block) => block.id === selected);
 
   return (
-    <Column fillWidth height="100dvh">
+    <Column fillWidth height="100dvh" background="surface">
       {/* Header: what this is (name and format), transport, one primary action. */}
       <Row
         fillWidth
@@ -313,7 +313,7 @@ export function EditorExample() {
           }
           rightPanel={
             /* The stage: the picture framed at its aspect ratio, a timecode over it. */
-            <Column fill overflowY="auto" padding="24" center background="gradient/16">
+            <Column fill overflowY="auto" padding="24" center>
               <Column
                 maxWidth="48rem"
                 aspectRatio="16/9"

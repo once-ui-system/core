@@ -41,7 +41,7 @@ Static panel (pricing tiers, stats, settings sections): `<Column background="sur
 - Colours: `{tone}-{weight}` or `{tone}-alpha-{weight}`; any step with a slash on background/solid/border: `brand/12`, `brand-strong/40`; `background="gradient"` (or `gradient/16`) is brand to accent; also `surface | overlay | page | transparent`. Never a `--my-colour` variable, never hex/rgb — inline SVG `fill`/`stroke` included (`currentColor` or `var(--brand-solid-strong)`). Hex only in seeds (`brandSeed`, `pageBackground`, a Mascot's `color`) and in artwork, in classes named for what they draw, in one sheet scoped under the page class
 - Same-shaped records: one surface with divided rows (`borderTop={i > 0}`) or a `Table` (row link: a link in a `cell`, not `onRowClick`); never a card per row
 - One raised `surface` for content on `page`; sections inside are spacing + `borderTop`, not grey cards; one border per edge: a pane, map or list inside a bordered surface has none of its own
-- No grey fills: neutral backgrounds only for lines, hover, selection; a backdrop behind content is bright (`gradient/16` or `brand/12`)
+- No grey fills: neutral backgrounds only for lines, hover, selection; main surfaces and panes are white (`surface`) on the near-white page
 - Alerts: `Feedback`, never a hand-built `role="alert"` box. Critical outranks status: `Feedback tone="danger"` or `Tag prefixIcon`; urgent is `danger`/`warning`, never `info`
 - Charts: `@once-ui-system/core/data` (`LineChart`, `BarChart`…), never hand-drawn SVG; `height="16rem"` (a string), series `color: "brand"`
 - Brand mark: `<Logo text="Name" monogram />`, never `Icon` + `Text`
@@ -530,11 +530,12 @@ type UserSelect = "text" | "auto" | "none" | "all"
 ## Quality bar
 
 - The shell takes the viewport (height="100dvh", never 100vh) and each pane scrolls on its own; the row of panes is flex={1} minHeight={0}, never fill, which is 100% of the shell and pushes the timeline off the bottom
+- The whole shell is white: the root and every pane (media, canvas, inspector, timeline) background="surface", split by one border per edge; never a grey or tinted pane
 - overflowY="auto" on each SplitView panel, never on the SplitView; set labels so the tabs it collapses into below collapseBelow are named, and defaultPanel="right" so a phone opens on the canvas, not the layer list; an inspector is a third pane beside the SplitView (width="18rem", the SplitView flex={1}), a Drawer below m opened from a header IconButton, never a tab on desktop
 - A clip wears its source's tone, the same tone as that source's dot in the media list (info, accent, success, warning; a second cut of one file matches the first), never one tone for a whole track of different files; the label is the clip name and meta its one quiet detail (scale, size, gain) on a track height="48"; badge only for a speed or count, never the detail meta carries
 - Media rows are ToggleButton fillWidth horizontal="start" so names line up on the left; each row's Icon box takes its source's tone, the tone its clips wear
 - Scrubber is a sibling of the SplitView, spanning every pane, with ruler on and every track named (label: "Video", "Titles", "Music"); onGestureStart pauses playback; an audio block draws its sound as content: ScrubberWaveform
-- The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on a bright, saturated backdrop (background="gradient/16"; never a grey pane), with the playhead's timecode as a Tag over its corner
+- The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on the pane's own white surface (no grey or tinted stage), with the playhead's timecode as a Tag over its corner
 - Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type
 - The header names the project and its format in neutral-weak beside it ("1920 × 1080 · 30 fps · 0:30", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
@@ -783,7 +784,7 @@ export function EditorExample() {
   const current = blocks.find((block) => block.id === selected);
 
   return (
-    <Column fillWidth height="100dvh">
+    <Column fillWidth height="100dvh" background="surface">
       {/* Header: what this is (name and format), transport, one primary action. */}
       <Row
         fillWidth
@@ -871,7 +872,7 @@ export function EditorExample() {
           }
           rightPanel={
             /* The stage: the picture framed at its aspect ratio, a timecode over it. */
-            <Column fill overflowY="auto" padding="24" center background="gradient/16">
+            <Column fill overflowY="auto" padding="24" center>
               <Column
                 maxWidth="48rem"
                 aspectRatio="16/9"
