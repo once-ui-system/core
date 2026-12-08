@@ -101,6 +101,43 @@ With `range`, the field becomes two, a start and an end, over one calendar that 
   ]}
 />
 
+## Presets and blocked dates
+
+`DateInput` passes `isDateDisabled` to its calendar, and with `range` also `presets`, `minRange` and `maxRange`: see [DatePicker](/form-controls/datePicker#range-presets). Picking a preset fills both fields and closes the picker.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<DateRangeInputPresetsExample />}
+  codes={[
+    {
+      code:
+`<DateInput range
+    id="report-range"
+    aria-label="Zeitraum"
+    startLabel="Von"
+    endLabel="Bis"
+    locale="de"
+    value={dateRange}
+    onValueChange={setDateRange}
+    presets
+    labels={{
+        presets: "Schnellauswahl",
+        presetRanges: {
+            today: "Heute",
+            last7Days: "Letzte 7 Tage",
+            last30Days: "Letzte 30 Tage",
+            thisMonth: "Dieser Monat",
+            lastMonth: "Letzter Monat",
+        },
+    }}
+/>`,
+      language: "tsx",
+      label: "Presets"
+    }
+  ]}
+/>
+
 ## Features
 
 - **Calendar Interface**: Visual calendar for easy date selection
@@ -178,6 +215,10 @@ With `range`, `size="xxs"` draws both halves at 32px, rounded at `radius-m` on t
     minHeight: "Minimum height of the calendar popover.",
     fillWidth: "Stretch the field (or both range fields) to the container's width, like the inputs around it. The calendar panel keeps at least its own width. Default false.",
     locale: "Locale for the field's date and the calendar's names, such as \"de\". US English when left out.",
+    isDateDisabled: "Days that can't be picked, beside those outside minDate and maxDate. With range, a range can't reach across one either.",
+    minRange: "With range, the shortest range in days, counting both ends.",
+    maxRange: "With range, the longest range in days, counting both ends.",
+    presets: "With range, quick picks beside the calendar: an array of { label, range() }, or true for the built-in list. A pick closes the picker.",
     labels: "The calendar's own words, for a translated interface: the same { previousMonth, nextMonth, month, year, ... } as DatePicker's labels. Omitted fields stay English.",
   }}
   content={[
