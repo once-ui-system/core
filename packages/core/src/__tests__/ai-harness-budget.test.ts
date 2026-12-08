@@ -48,9 +48,11 @@ const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
 // the blocks inside the provider take no adapter, so their slices stay small.
-// +7,000 (8 Dec 2026): LabelsProvider, whose one prop names every component's
-// labels type; it is read only when an app is translated.
-const SLICE_TOTAL = 327_000;
+// +9,000 (8 Dec 2026): the app-depth gaps. LabelsProvider (about 6,700 bytes:
+// its one prop names every component's labels type), DatePicker's
+// isDateDisabled, presets and minRange/maxRange (about 670) and FileTree's
+// checkable, loadChildren and labels (about 280).
+const SLICE_TOTAL = 329_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
