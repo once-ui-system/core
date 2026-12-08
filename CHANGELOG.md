@@ -21,7 +21,7 @@ item (see `ROADMAP.md`, Week 4).
   `checkedIds` / `defaultCheckedIds` / `onCheckedIdsChange` hold the set, folders
   included once everything in them is checked. A folder with `lazy: true` gets
   its children from `loadChildren(folder)` the first time it opens, with a
-  spinner row while it waits and a Retry when it fails; a checked folder's
+  loading row while it waits and a Retry when it fails; a checked folder's
   children arrive checked. `labels` sets the tree's own words.
 
 - **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
