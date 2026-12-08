@@ -24,6 +24,9 @@ item (see `ROADMAP.md`, Week 4).
   spinner row while it waits and a Retry when it fails; a checked folder's
   children arrive checked. `labels` sets the tree's own words.
 
+- **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
+  an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
+
 - **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
   `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
   under one `BillingProvider`, plus `PayoutAccountCard`, `BalanceCard` and
@@ -58,6 +61,16 @@ item (see `ROADMAP.md`, Week 4).
   editor passes `"right"`, so a phone opens on the canvas instead of the layer list.
 
 ### Changed
+
+- **Nav rows sit tighter.** A normal or spacious `Nav`'s rows narrow the button's
+  side padding from 16px to 8px, so the icon sits 16px into the row instead of
+  24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
+  collapsed icon column follow, and a `Sidebar` rail around a normal Nav is
+  64px wide (was 80). Compact Navs are unchanged.
+- **`NavSection` headings are small and strong.** The heading is `label-strong-xs`
+  in `neutral-medium` at every density, lined up with the rows' icons, so labelled
+  groups replace divider lines. The Sidebar docs example now groups its rows
+  with NavSections instead of `Line`s.
 
 - **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
   dots), the same body, eye size and colour the Aveiro app draws.

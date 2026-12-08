@@ -89,6 +89,11 @@ export interface WorkspaceSwitcherProps {
    */
   trigger?: ReactNode;
   /**
+   * The default trigger's height: `"m"` (40px, the default) or `"s"` (32px,
+   * with a smaller avatar), to sit with a compact Nav's 32px rows.
+   */
+  size?: "s" | "m";
+  /**
    * At and below this breakpoint the list opens as a sheet from the bottom of
    * the screen, as wide as the screen, instead of a dropdown under the
    * trigger. Default `"s"`; `false` keeps the dropdown everywhere.
@@ -131,12 +136,12 @@ function useBelow(key: WorkspaceSwitcherProps["mobileBelow"]) {
 const initial = (label: string) => (label.trim().charAt(0) || "?").toUpperCase();
 
 /** The item's mark. Decorative: the name beside it says who it is. */
-const mark = (item: WorkspaceSwitcherItem) =>
+const mark = (item: WorkspaceSwitcherItem, size: "xs" | "s" = "s") =>
   item.prefix ??
   (item.src ? (
-    <Avatar size="s" src={item.src} aria-hidden />
+    <Avatar size={size} src={item.src} aria-hidden />
   ) : (
-    <Avatar size="s" value={initial(item.label)} aria-hidden />
+    <Avatar size={size} value={initial(item.label)} aria-hidden />
   ));
 
 /**
@@ -164,6 +169,7 @@ function WorkspaceSwitcher({
   onCreate,
   footer,
   trigger: triggerProp,
+  size = "m",
   mobileBelow = "s",
   minWidth = "20rem",
   open: openProp,
@@ -340,21 +346,22 @@ function WorkspaceSwitcher({
 
   const name = current?.label ?? labels.pick;
   const pending = loading && !current;
+  const avatar = size === "s" ? "xs" : "s";
 
   const defaultTrigger = rail ? (
-    <Button variant="tertiary" size="m" aria-label={name} className={styles.trigger}>
+    <Button variant="tertiary" size={size} aria-label={name} className={styles.trigger}>
       {pending ? (
-        <Skeleton shape="circle" size="s" />
+        <Skeleton shape="circle" size={avatar} />
       ) : current ? (
-        mark(current)
+        mark(current, avatar)
       ) : (
-        <Avatar size="s" icon="plus" aria-hidden />
+        <Avatar size={avatar} icon="plus" aria-hidden />
       )}
     </Button>
   ) : (
     <Button
       variant="secondary"
-      size="m"
+      size={size}
       weight="default"
       fillWidth
       horizontal="between"
@@ -363,15 +370,21 @@ function WorkspaceSwitcher({
     >
       {/* Placeholders the size of the mark and name while the list loads, so
           nothing around the switcher moves. */}
-      <Row fillWidth vertical="center" horizontal="start" gap="12" className={styles.current}>
+      <Row
+        fillWidth
+        vertical="center"
+        horizontal="start"
+        gap={size === "s" ? "8" : "12"}
+        className={styles.current}
+      >
         {pending ? (
           <>
-            <Skeleton shape="circle" size="s" />
+            <Skeleton shape="circle" size={avatar} />
             <Skeleton shape="line" size="s" width="7rem" />
           </>
         ) : (
           <>
-            {current ? mark(current) : <Avatar size="s" icon="plus" aria-hidden />}
+            {current ? mark(current, avatar) : <Avatar size={avatar} icon="plus" aria-hidden />}
             <Text textVariant="label-strong-s" align="left" truncate>
               {name}
             </Text>
