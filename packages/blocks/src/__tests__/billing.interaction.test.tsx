@@ -255,7 +255,8 @@ describe("InvoiceList and payouts", () => {
       },
     );
     expect(await screen.findByText("Kifizetések")).toBeInTheDocument();
-    expect(screen.getAllByText("Kifizetve").length).toBe(2);
+    // The heading shows while the list loads; wait for the rows themselves.
+    expect((await screen.findAllByText("Kifizetve")).length).toBe(2);
   });
 });
 
