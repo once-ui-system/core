@@ -43,7 +43,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "pnpm clean && tsc --project tsconfig.build.json && node ../core/scripts/compile-css-modules.cjs --root .",
+    "build": "pnpm clean && tsc --project tsconfig.build.json && node ../core/scripts/flatten-barrels.mjs dist && node ../core/scripts/compile-css-modules.cjs --root .",
     "clean": "rimraf dist",
     "dev": "node ../core/scripts/dev.mjs --root .",
     "prepare": "pnpm build",
