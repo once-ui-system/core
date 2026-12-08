@@ -165,8 +165,10 @@
   cursor: var(--cursor-pointer, pointer);
 }
 
-.retry:hover {
-  color: var(--brand-on-background-strong);
+@media (hover: hover) {
+  .retry:hover {
+    color: var(--brand-on-background-strong);
+  }
 }
 
 .retry:focus-visible {
