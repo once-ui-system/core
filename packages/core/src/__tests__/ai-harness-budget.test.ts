@@ -51,7 +51,10 @@ const BUNDLES: Record<string, number> = {
 
 const SLICE_MAX = 6_800;
 const SLICE_MEDIAN = 800;
-const SLICE_TOTAL = 309_000;
+// +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
+// BillingProvider's slice (the adapter and its types) and the labels type;
+// the blocks inside the provider take no adapter, so their slices stay small.
+const SLICE_TOTAL = 320_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -77,7 +80,8 @@ describe("ai harness byte budgets", () => {
   });
 
   it("keeps the component index small", () => {
-    expect(over(path.join(AI, "index.md"), 4_650)).toBeNull();
+    // 4,850 (7 Dec 2026): the billing blocks' names.
+    expect(over(path.join(AI, "index.md"), 4_850)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
