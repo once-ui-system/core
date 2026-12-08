@@ -81,6 +81,7 @@ const NavItem = ({
       tone={tone}
       className={classNames(
         variant === "minimal" ? styles.quiet : selected ? !toned && styles.current : styles.row,
+        !size && sizes.toggle === "l" && styles.inset,
         !size && density === "spacious" && styles.spacious,
         className,
       )}

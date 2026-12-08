@@ -50,6 +50,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Nav rows sit tighter.** A normal or spacious `Nav`'s rows narrow the button's
+  side padding from 16px to 8px, so the icon sits 16px into the row instead of
+  24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
+  collapsed icon column follow, and a `Sidebar` rail around a normal Nav is
+  64px wide (was 80). Compact Navs are unchanged.
+
 - **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
   dots), the same body, eye size and colour the Aveiro app draws.
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown

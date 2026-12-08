@@ -29,8 +29,9 @@ interface NavStyle {
 
 /**
  * The sizes behind each density. `toggle` is the ToggleButton size a row
- * borrows its height and padding from; spacious keeps the `l` padding and
- * only grows the row, so the text column lines up with a normal nav.
+ * borrows its height from. An `l` row narrows the button's side padding to
+ * 8px (Nav.module.scss `.inset`), so with the label's 8px inset its icon sits
+ * 16px in; spacious only grows the row, so its text lines up with a normal nav.
  */
 const DENSITY = {
   compact: {
@@ -49,7 +50,7 @@ const DENSITY = {
     gap: "4",
     iconGap: "12",
     section: "s",
-    group: { size: "m", inset: "24", rail: "16", top: "8", bottom: "16" },
+    group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
   spacious: {
     toggle: "l",
@@ -58,7 +59,7 @@ const DENSITY = {
     gap: "4",
     iconGap: "12",
     section: "s",
-    group: { size: "m", inset: "24", rail: "16", top: "8", bottom: "16" },
+    group: { size: "m", inset: "16", rail: "8", top: "8", bottom: "16" },
   },
 } as const satisfies Record<
   NavDensity,
@@ -236,7 +237,7 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
           horizontal="between"
           gap="8"
           minHeight="24"
-          paddingLeft={sizes.toggle === "m" ? "12" : "16"}
+          paddingLeft={sizes.toggle === "m" ? "12" : "8"}
           paddingRight="4"
           paddingTop="8"
           textVariant={`label-default-${sizes.section}`}

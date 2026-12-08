@@ -243,7 +243,7 @@ interface SidebarProps
   expandOnHover?: boolean;
   /**
    * The rail's width in pixels. Left out, it fits the Nav inside: 52 for a
-   * compact Nav, 80 for a normal or spacious one, so the icons sit centred.
+   * compact Nav, 64 for a normal or spacious one, so the icons sit centred.
    */
   railWidth?: number;
   /** Its words, for another language. */
