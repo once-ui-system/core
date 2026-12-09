@@ -9,6 +9,7 @@ import { Flex } from "../../components/Flex.js";
 import { Icon } from "../../components/Icon.js";
 import { OptionRoleContext } from "../../components/OptionRoleContext.js";
 import { Text } from "../../components/Text.js";
+import dirStyles from "../../internal/Direction.module.scss";
 import type { MenuGroup, MenuLink } from "./MegaMenu.js";
 import styles from "./MegaMenuDrill.module.scss";
 
@@ -101,7 +102,12 @@ export const MegaMenuDrill = ({ menuGroups, onClose, ...flex }: MegaMenuDrillPro
               aria-label={typeof open.label === "string" ? `Back from ${open.label}` : "Back"}
             >
               <Flex fillWidth paddingY="12" paddingX="16" gap="8" vertical="center">
-                <Icon name="chevronLeft" size="s" onBackground="neutral-weak" />
+                <Icon
+                  name="chevronLeft"
+                  size="s"
+                  onBackground="neutral-weak"
+                  className={dirStyles.mirror}
+                />
                 <Text textVariant="heading-strong-s" onBackground="neutral-strong">
                   {open.label}
                 </Text>
@@ -176,7 +182,12 @@ export const MegaMenuDrill = ({ menuGroups, onClose, ...flex }: MegaMenuDrillPro
               >
                 <Flex fillWidth paddingY="12" paddingX="16" horizontal="between" vertical="center">
                   {label}
-                  <Icon name="chevronRight" size="s" onBackground="neutral-weak" />
+                  <Icon
+                    name="chevronRight"
+                    size="s"
+                    onBackground="neutral-weak"
+                    className={dirStyles.mirror}
+                  />
                 </Flex>
               </ElementType>
             );

@@ -8,6 +8,7 @@ import { IconButton } from "../../components/IconButton.js";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { useReducedMotion } from "../../hooks/useReducedMotion.js";
+import { readingKey } from "../../internal/direction.js";
 import { Reaction, ReactionGlyph } from "./Reaction.js";
 import { BURST_ANGLES, type ReactionOption, reactionLabel } from "./reactionMotion.js";
 import styles from "./Social.module.scss";
@@ -195,10 +196,11 @@ const Reactions = ({
   const moveFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const items = Array.from(pickerRef.current?.querySelectorAll("button") ?? []);
     const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    const key = readingKey(event.key, event.currentTarget);
     const to =
-      event.key === "ArrowRight" || event.key === "ArrowDown"
+      key === "ArrowRight" || key === "ArrowDown"
         ? (at + 1) % items.length
-        : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        : key === "ArrowLeft" || key === "ArrowUp"
           ? (at - 1 + items.length) % items.length
           : event.key === "Home"
             ? 0

@@ -63,31 +63,31 @@
  * corners; a plain row has none to change. */
 .message[data-from="other"] {
   &[data-stack="start"] .bubble {
-    border-bottom-left-radius: var(--radius-xs);
+    border-end-start-radius: var(--radius-xs);
   }
 
   &[data-stack="middle"] .bubble {
-    border-top-left-radius: var(--radius-xs);
-    border-bottom-left-radius: var(--radius-xs);
+    border-start-start-radius: var(--radius-xs);
+    border-end-start-radius: var(--radius-xs);
   }
 
   &[data-stack="end"] .bubble {
-    border-top-left-radius: var(--radius-xs);
+    border-start-start-radius: var(--radius-xs);
   }
 }
 
 .message[data-from="self"] {
   &[data-stack="start"] .bubble {
-    border-bottom-right-radius: var(--radius-xs);
+    border-end-end-radius: var(--radius-xs);
   }
 
   &[data-stack="middle"] .bubble {
-    border-top-right-radius: var(--radius-xs);
-    border-bottom-right-radius: var(--radius-xs);
+    border-start-end-radius: var(--radius-xs);
+    border-end-end-radius: var(--radius-xs);
   }
 
   &[data-stack="end"] .bubble {
-    border-top-right-radius: var(--radius-xs);
+    border-start-end-radius: var(--radius-xs);
   }
 }
 
@@ -218,7 +218,7 @@
 .imagePreviewRemove {
   position: absolute;
   top: var(--static-space-4);
-  right: var(--static-space-4);
+  inset-inline-end: var(--static-space-4);
 }
 
 /* ConversationItem */
@@ -230,7 +230,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: var(--cursor-pointer, pointer);
   -webkit-tap-highlight-color: transparent;

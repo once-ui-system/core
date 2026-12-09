@@ -15,6 +15,7 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
+import { isRtl } from "../internal/direction.js";
 import {
   isEnabledItem,
   MENU_ITEM_SELECTOR,
@@ -59,8 +60,6 @@ export interface SubmenuProps {
   className?: string;
   style?: React.CSSProperties;
 }
-
-const isRtl = (el: Element | null) => el?.closest("[dir]")?.getAttribute("dir") === "rtl";
 
 /**
  * An item that opens a nested menu: put it among the Options of a Dropdown

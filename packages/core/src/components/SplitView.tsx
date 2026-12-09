@@ -4,6 +4,7 @@ import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type BreakpointKey, useLayout } from "../contexts/LayoutProvider.js";
+import { isRtl, readingKey } from "../internal/direction.js";
 import { useScrollableTabStop } from "../internal/scrollableTabStop.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
@@ -63,9 +64,12 @@ function useResizeHandle(
       const container = containerRef.current;
       if (!container) return;
       const rect = container.getBoundingClientRect();
+      // The first pane is on the right in RTL, so its share is measured from there.
       const ratio =
         direction === "row"
-          ? (clientX - rect.left) / rect.width
+          ? isRtl(container)
+            ? (rect.right - clientX) / rect.width
+            : (clientX - rect.left) / rect.width
           : (clientY - rect.top) / rect.height;
       if (!Number.isFinite(ratio)) return;
       setSplitRatio(Math.max(minSplit, Math.min(maxSplit, ratio)));
@@ -213,9 +217,10 @@ function SplitView({
         onKeyDown={(event: React.KeyboardEvent) => {
           const back = isHorizontal ? "ArrowLeft" : "ArrowUp";
           const forward = isHorizontal ? "ArrowRight" : "ArrowDown";
-          if (event.key !== back && event.key !== forward) return;
+          const key = readingKey(event.key, event.currentTarget);
+          if (key !== back && key !== forward) return;
           event.preventDefault();
-          const next = splitRatio + (event.key === forward ? step : -step);
+          const next = splitRatio + (key === forward ? step : -step);
           setSplitRatio(Math.max(minSplit, Math.min(maxSplit, next)));
         }}
       />

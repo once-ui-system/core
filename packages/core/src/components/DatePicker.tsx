@@ -10,7 +10,9 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
+import dirStyles from "../internal/Direction.module.scss";
 import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { CondensedTShirtSizes } from "../types.js";
 import { getCalendarNames } from "../utils/calendarLocale.js";
 import {
@@ -318,7 +320,7 @@ const Calendar = ({
   onClick,
   ...rest
 }: CalendarProps) => {
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("datePicker", DEFAULT_LABELS, labels);
   /** Where the picker starts: `value`, else `defaultValue` (2.x's `defaultDate` was never read). */
   const initialDate = value ?? defaultValue;
   // With no date, the month shown is the clock's (or, in DateRangePicker, a
@@ -1017,6 +1019,7 @@ const Calendar = ({
                 variant="tertiary"
                 size={size}
                 icon="chevronLeft"
+                className={dirStyles.mirror}
                 aria-label={names.previousMonth}
                 onClick={(event: React.MouseEvent) => {
                   event.preventDefault();
@@ -1189,6 +1192,7 @@ const Calendar = ({
                 variant="tertiary"
                 size={size}
                 icon="chevronRight"
+                className={dirStyles.mirror}
                 aria-label={names.nextMonth}
                 onClick={(event: React.MouseEvent) => {
                   event.preventDefault();
@@ -1399,7 +1403,7 @@ const RangeCalendars = ({
   ...rest
 }: RangeDatePickerProps) => {
   const dual = months === 2;
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("datePicker", DEFAULT_LABELS, labels);
   const initial = value ?? defaultValue;
   const [internalValue, setInternalValue] = useState<DateRange>({
     startDate: initial?.startDate || undefined,
