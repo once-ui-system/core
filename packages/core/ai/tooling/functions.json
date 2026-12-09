@@ -1,11 +1,5 @@
 {
  "functions": {
-  "dateRangePresets": {
-   "group": "components",
-   "kind": "function",
-   "signature": "(labels?: DateRangePresetLabels) => DateRangePreset[]",
-   "doc": "The built-in range presets: Today, Last 7 days and Last 30 days (each ending today), This month (the 1st to today) and Last month (all of it)."
-  },
   "useField": {
    "group": "components",
    "kind": "hook",
@@ -687,11 +681,6 @@
    "kind": "hook",
    "signature": "(url: string | null, customFetchUrl?: string, customProxyUrl?: string) => { ogImage: string | null; loading: boolean; }"
   },
-  "useForm": {
-   "group": "hooks",
-   "kind": "hook",
-   "signature": "<T extends object>(options: UseFormOptions<T>) => UseFormReturn<T>"
-  },
   "useHeadingLinks": {
    "group": "hooks",
    "kind": "hook",
@@ -933,78 +922,6 @@
    "kind": "value",
    "type": "{ readonly ops: { readonly description: \"Operations, incident, dispatch and map tools: dark first, compact, a quiet cyan brand on slate so status colours carry the meaning.\"; readonly style: { ...; }; readonly dataStyle: { ...; }; readonly fonts: { ...; }; }; readonly care: { ...; }; readonly creative: { ...; }; rea...",
    "doc": "Finished looks for the kinds of app Once UI is built for."
-  },
-  "formatPlanPrice": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(labels: ReturnType<typeof useBillingLabels>, amount: number, currency: string, interval?: BillingInterval) => string"
-  },
-  "intervalsOf": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(plans: BillingPlan[]) => BillingInterval[]",
-   "doc": "The billing periods any plan has a price for, month first."
-  },
-  "priceFor": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(plan: BillingPlan, interval: BillingInterval) => PlanPrice | undefined",
-   "doc": "The price a plan shows for `interval`: the flat one, else any."
-  },
-  "useBilling": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "hook",
-   "signature": "() => BillingContextValue",
-   "doc": "The billing in context."
-  },
-  "useBillingLabels": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "hook",
-   "signature": "(labels?: BillingLabelsInput) => BillingLabels",
-   "doc": "The labels in context, with a block's own `labels` prop over them."
-  },
-  "createDemoBillingAdapter": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(options?: DemoBillingOptions) => BillingAdapter"
-  },
-  "createDemoPayoutsAdapter": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(options?: DemoPayoutsOptions) => PayoutsAdapter",
-   "doc": "A connected account with a balance and a few payouts, in forints."
-  },
-  "demoBillingPlans": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "value",
-   "type": "BillingPlan[]"
-  },
-  "toMajorUnits": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(amount: number, currency: string) => number",
-   "doc": "A minor-unit amount as the currency's major units: 1900 USD is 19."
-  },
-  "defaultBillingLabels": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "value",
-   "type": "BillingLabels"
-  },
-  "billingLabelsHu": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "value",
-   "type": "BillingLabels"
   },
   "familyFooterLabelsHu": {
    "group": "blocks",
@@ -1275,20 +1192,6 @@
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
   },
-  "consentClientAvatar": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(client: { name: string; mark?: string | null; logo?: string | null; }) => ConsentAvatar",
-   "doc": "The connecting app's logo: its own mark when the redirect URI proves who it is, else the https logo it registered, else its initial."
-  },
-  "consentReturnHost": {
-   "group": "blocks",
-   "importFrom": "@once-ui-system/blocks",
-   "kind": "function",
-   "signature": "(redirectUri: string | null | undefined) => string | null",
-   "doc": "The host a redirect URI sends the person back to, or a scheme for apps (cursor://)."
-  },
   "useStylePanel": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -1532,7 +1435,6 @@
    "ComponentClass<any, any>",
    "FunctionComponent<any>"
   ],
-  "ArrayItem": "FormPathValue<T, P> extends ReadonlyArray<infer Item> ? Item : never",
   "ArrowNavigationOptions": {
    "layout": "!NavigationLayout",
    "itemCount": "!number",
@@ -1552,112 +1454,6 @@
    "MediaStream",
    "AnalyserNode"
   ],
-  "BillingAdapter": {
-   "getBilling": "!() => Promise<BillingState>",
-   "previewChange": "((items: BillingItem[]) => Promise<ChangePreview>) | undefined",
-   "startCheckout": "((items: BillingItem[]) => Promise<CheckoutStart>) | undefined",
-   "changePlan": "((priceKey: string) => Promise<void | BillingState>) | undefined",
-   "setAddon": "((key: string, on: boolean) => Promise<void | BillingState>) | undefined",
-   "cancel": "(() => Promise<void | BillingState>) | undefined",
-   "resume": "(() => Promise<void | BillingState>) | undefined",
-   "listInvoices": "(() => Promise<Invoice[]>) | undefined",
-   "buyCredits": "((packKey: string) => Promise<CheckoutStart>) | undefined",
-   "openPortal": "(() => Promise<{ url: string; }>) | undefined"
-  },
-  "BillingAddon": {
-   "key": "!string",
-   "name": "!string",
-   "description": "string",
-   "amount": "!number",
-   "currency": "string",
-   "interval": "BillingInterval",
-   "active": "!boolean"
-  },
-  "BillingContextValue": {
-   "adapter": "!BillingAdapter",
-   "billing": "!BillingState | null",
-   "error": "!unknown",
-   "loading": "!boolean",
-   "reload": "!() => Promise<BillingState | null>",
-   "purchase": "!(items: BillingItem[], summary?: PurchaseSummary) => Promise<void>",
-   "confirmChange": "!(request: ConfirmRequest) => void",
-   "run": "!(fn: () => Promise<BillingState | void>, success?: ReactNode) => Promise<boolean>",
-   "busy": "!boolean",
-   "canManage": "!boolean"
-  },
-  "BillingInterval": [
-   "month",
-   "week",
-   "day",
-   "year"
-  ],
-  "BillingItem": [
-   "{ kind: \"plan\"; priceKey: string; }",
-   "{ kind: \"addon\"; key: string; on: boolean; }",
-   "{ kind: \"credits\"; packKey: string; }"
-  ],
-  "BillingLabels": {
-   "common": "!{ close: string; cancel: string; confirm: string; retry: string; failed: string; loading: string; done: string; }",
-   "interval": "!{ toggle: string; month: string; year: string; /** \"/ month\" after a price. */ per: Record<BillingInterval, string>; oneTime: string; }",
-   "plans": "!{ title: string; current: string; choose: string; upgrade: string; downgrade: string; free: string; trial: (days: number) => string; scheduled: (date: string) => string; noManage: string; }",
-   "status": "!Record<SubscriptionStatus, string>",
-   "overview": "!{ title: string; plan: string; renews: string; nextPayment: string; ends: string; trialEnds: string; scheduled: (plan: string, date: string) => string; keepCurrent: string; pastDue: string; pastDueBody: string; updatePayment: string; cancelPlan: string; cancelTitle: string; cancelBody: (date: string) => string; cancelConfirm: string; cancelled: string; resume: string; resumed: string; manage: string; freeBody: string; }",
-   "change": "!{ title: string; dueNow: string; next: (date: string) => string; scheduledAt: (date: string) => string; confirm: string; changed: string; }",
-   "checkout": "!{ title: string; secure: string; complete: string; completeBody: string; noEmbed: string; }",
-   "addons": "!{ title: string; needsPlan: string; on: string; off: string; turnedOn: (name: string) => string; turnedOff: (name: string) => string; }",
-   "credits": "!{ title: string; unit: string; balance: string; refills: (date: string) => string; buy: string; buyOne: string; pack: (credits: string) => string; usage: string; unlimited: string; of: (used: string, limit: string) => string; }",
-   "invoices": "!{ title: string; empty: string; view: string; pdf: string; status: Record<InvoiceStatus, string>; sellerInfo: string; }",
-   "payouts": "!{ accountTitle: string; status: Record<PayoutAccountStatus, string>; setUp: string; continueSetUp: string; needs: string; dueBy: (date: string) => string; dashboard: string; chargesOn: string; payoutsOn: string; balanceTitle: string; available: string; pending: string; pendingInfo: string; listTitle: string; empty: string; arrives: (date: string) => string; arrived: (date: string) => string; instant: string; payoutStatus: Record<PayoutStatus, string>; }",
-   "upgrade": "!{ title: (feature: string) => string; body: string; action: string; }",
-   "formatMoney": "!(amount: number, currency: string) => string",
-   "formatDate": "!(iso: string) => string",
-   "formatNumber": "!(value: number) => string"
-  },
-  "BillingLabelsInput": {
-   "common": "{ close: string; cancel: string; confirm: string; retry: string; failed: string; loading: string; done: string; }",
-   "interval": "{ toggle: string; month: string; year: string; /** \"/ month\" after a price. */ per: Record<BillingInterval, string>; oneTime: string; }",
-   "plans": "{ title: string; current: string; choose: string; upgrade: string; downgrade: string; free: string; trial: (days: number) => string; scheduled: (date: string) => string; noManage: string; }",
-   "status": "Record<SubscriptionStatus, string>",
-   "overview": "{ title: string; plan: string; renews: string; nextPayment: string; ends: string; trialEnds: string; scheduled: (plan: string, date: string) => string; keepCurrent: string; pastDue: string; pastDueBody: string; updatePayment: string; cancelPlan: string; cancelTitle: string; cancelBody: (date: string) => string; cancelConfirm: string; cancelled: string; resume: string; resumed: string; manage: string; freeBody: string; }",
-   "change": "{ title: string; dueNow: string; next: (date: string) => string; scheduledAt: (date: string) => string; confirm: string; changed: string; }",
-   "checkout": "{ title: string; secure: string; complete: string; completeBody: string; noEmbed: string; }",
-   "addons": "{ title: string; needsPlan: string; on: string; off: string; turnedOn: (name: string) => string; turnedOff: (name: string) => string; }",
-   "credits": "{ title: string; unit: string; balance: string; refills: (date: string) => string; buy: string; buyOne: string; pack: (credits: string) => string; usage: string; unlimited: string; of: (used: string, limit: string) => string; }",
-   "invoices": "{ title: string; empty: string; view: string; pdf: string; status: Record<InvoiceStatus, string>; sellerInfo: string; }",
-   "payouts": "{ accountTitle: string; status: Record<PayoutAccountStatus, string>; setUp: string; continueSetUp: string; needs: string; dueBy: (date: string) => string; dashboard: string; chargesOn: string; payoutsOn: string; balanceTitle: string; available: string; pending: string; pendingInfo: string; listTitle: string; empty: string; arrives: (date: string) => string; arrived: (date: string) => string; instant: string; payoutStatus: Record<PayoutStatus, string>; }",
-   "upgrade": "{ title: (feature: string) => string; body: string; action: string; }",
-   "formatMoney": "(amount: number, currency: string) => string",
-   "formatDate": "(iso: string) => string",
-   "formatNumber": "(value: number) => string"
-  },
-  "BillingPlan": {
-   "key": "!string",
-   "name": "!string",
-   "description": "string",
-   "features": "string[]",
-   "prices": "!PlanPrice[]",
-   "free": "boolean",
-   "badge": "string"
-  },
-  "BillingState": {
-   "currency": "!string",
-   "plans": "!BillingPlan[]",
-   "subscription": "!BillingSubscription | null",
-   "addons": "BillingAddon[]",
-   "credits": "CreditBalance | null",
-   "canManage": "boolean"
-  },
-  "BillingSubscription": {
-   "planKey": "!string",
-   "priceKey": "string | null",
-   "status": "!SubscriptionStatus",
-   "amount": "number | null",
-   "interval": "BillingInterval | null",
-   "currentPeriodEnd": "string | null",
-   "cancelAtPeriodEnd": "boolean",
-   "trialEndsAt": "string | null",
-   "scheduledChange": "ScheduledChange | null"
-  },
   "BodyLineHeight": [
    "100",
    "90",
@@ -1779,17 +1575,6 @@
    "y": "!number",
    "zoom": "!number"
   },
-  "ChangePreview": {
-   "currency": "!string",
-   "lines": "!ChangePreviewLine[]",
-   "dueNow": "!number",
-   "next": "{ amount: number; at: string } | null",
-   "scheduledAt": "string | null"
-  },
-  "ChangePreviewLine": {
-   "label": "!string",
-   "amount": "!number"
-  },
   "ChartMode": [
    "categorical",
    "divergent",
@@ -1807,11 +1592,6 @@
    "outline",
    "gradient"
   ],
-  "CheckoutStart": [
-   "{ clientSecret: string; }",
-   "{ url: string; }",
-   "{ completed: true; }"
-  ],
   "ClusterGroup": [
    "{ type: \"item\"; item: T; position: LngLat; }",
    "{ type: \"cluster\"; id: string; items: T[]; position: LngLat; }"
@@ -1823,36 +1603,6 @@
    "ArrayLike<number>",
    "Record<string, any>"
   ],
-  "ConfirmRequest": {
-   "items": "!BillingItem[]",
-   "title": "ReactNode",
-   "body": "ReactNode",
-   "apply": "!() => Promise<BillingState | void>",
-   "success": "ReactNode"
-  },
-  "ConsentAvatar": [
-   "{ src: string; unoptimized?: boolean | undefined; }",
-   "{ value: string; }"
-  ],
-  "CreditBalance": {
-   "balance": "!number",
-   "unit": "string",
-   "packs": "CreditPack[]",
-   "usage": "CreditUsage[]",
-   "refillsAt": "string | null"
-  },
-  "CreditPack": {
-   "key": "!string",
-   "credits": "!number",
-   "amount": "!number",
-   "currency": "string",
-   "badge": "string"
-  },
-  "CreditUsage": {
-   "label": "!string",
-   "used": "!number",
-   "limit": "number | null"
-  },
   "CursorPresetValue": [
    "rounded",
    "dot",
@@ -1867,37 +1617,12 @@
    "axis": "!{ stroke: string; }",
    "tick": "!{ fill: string; fontSize: number; line: boolean; }"
   },
-  "DateRange": {
-   "startDate": "Date",
-   "endDate": "Date"
-  },
-  "DateRangePreset": {
-   "label": "!string",
-   "range": "!() => DateRange"
-  },
-  "DateRangePresetLabels": {
-   "today": "string",
-   "last7Days": "string",
-   "last30Days": "string",
-   "thisMonth": "string",
-   "lastMonth": "string"
-  },
   "DemoAccountOptions": {
    "account": "Partial<Account>",
    "latency": "number"
   },
-  "DemoBillingOptions": {
-   "priceKey": "string | null",
-   "state": "Partial<BillingState>",
-   "latency": "number",
-   "checkout": "(items: BillingItem[]) => CheckoutStart"
-  },
   "DemoOrganizationOptions": {
    "organization": "Partial<Organization>",
-   "latency": "number"
-  },
-  "DemoPayoutsOptions": {
-   "account": "Partial<PayoutAccount>",
    "latency": "number"
   },
   "Density": [
@@ -1968,53 +1693,6 @@
    "required": "!boolean",
    "describedBy": "string"
   },
-  "FormArrayHelpers": {
-   "items": "!FormArrayItem[]",
-   "append": "!(item: Item) => void",
-   "prepend": "!(item: Item) => void",
-   "insert": "!(index: number, item: Item) => void",
-   "remove": "!(index: number) => void",
-   "move": "!(from: number, to: number) => void",
-   "replace": "!(items: Item[]) => void"
-  },
-  "FormArrayItem": {
-   "key": "!string",
-   "index": "!number",
-   "path": "!string"
-  },
-  "FormArrayPath": "{ [P in FormPath<T>]: FormPathValue<T, P & string> extends ReadonlyArray<unknown> ? P : never; }[FormPath<T>]",
-  "FormCheckboxProps": {
-   "id": "!string",
-   "name": "!string",
-   "checked": "!boolean",
-   "onCheckedChange": "!(checked: boolean) => void",
-   "onBlur": "!() => void"
-  },
-  "FormControlProps": {
-   "id": "!string",
-   "name": "!string",
-   "value": "!V",
-   "onValueChange": "!(value: V) => void",
-   "onBlur": "!() => void"
-  },
-  "FormErrors": {
-   "[key: string]": "string"
-  },
-  "FormFieldProps": {
-   "controlId": "!string",
-   "error": "string"
-  },
-  "FormPath": {
-   "[key: number]": "string"
-  },
-  "FormSchema": {
-   "~standard": "!{ validate: (value: unknown) => StandardResult | Promise<StandardResult>; }"
-  },
-  "FormValidateOn": [
-   "blur",
-   "change",
-   "submit"
-  ],
   "GeneratedMetadata": {
    "metadataBase": "!URL",
    "title": "!string",
@@ -2049,24 +1727,6 @@
   "InteractiveCursor": [
    "default",
    "pointer"
-  ],
-  "Invoice": {
-   "id": "!string",
-   "number": "string | null",
-   "date": "!string",
-   "amount": "!number",
-   "currency": "!string",
-   "status": "!InvoiceStatus",
-   "description": "string | null",
-   "url": "string | null",
-   "pdfUrl": "string | null"
-  },
-  "InvoiceStatus": [
-   "open",
-   "draft",
-   "paid",
-   "void",
-   "uncollectible"
   ],
   "LandingAccent": [
    "reveal",
@@ -2600,10 +2260,6 @@
    "latency": "number"
   },
   "MetaProps": "Meta props",
-  "Money": {
-   "amount": "!number",
-   "currency": "!string"
-  },
   "MotionCapability": {
    "prefersReducedMotion": "!boolean",
    "isLowEnd": "!boolean",
@@ -2824,51 +2480,6 @@
    "leave": "(() => Promise<void>) | undefined",
    "delete": "(() => Promise<void>) | undefined"
   },
-  "Payout": {
-   "id": "!string",
-   "amount": "!number",
-   "currency": "!string",
-   "status": "!PayoutStatus",
-   "arrivalDate": "!string",
-   "method": "\"standard\" | \"instant\"",
-   "destination": "string | null",
-   "failureMessage": "string | null"
-  },
-  "PayoutAccount": {
-   "id": "string | null",
-   "status": "!PayoutAccountStatus",
-   "name": "string | null",
-   "country": "string | null",
-   "defaultCurrency": "string | null",
-   "chargesEnabled": "boolean",
-   "payoutsEnabled": "boolean",
-   "requirements": "string[]",
-   "dueBy": "string | null",
-   "dashboardUrl": "string | null"
-  },
-  "PayoutAccountStatus": [
-   "none",
-   "active",
-   "onboarding",
-   "restricted"
-  ],
-  "PayoutBalance": {
-   "available": "!Money[]",
-   "pending": "!Money[]"
-  },
-  "PayoutStatus": [
-   "pending",
-   "failed",
-   "canceled",
-   "paid",
-   "in_transit"
-  ],
-  "PayoutsAdapter": {
-   "getAccount": "!() => Promise<PayoutAccount>",
-   "onboardingLink": "(() => Promise<{ url: string; }>) | undefined",
-   "getBalance": "(() => Promise<PayoutBalance>) | undefined",
-   "listPayouts": "(() => Promise<Payout[]>) | undefined"
-  },
   "PeerCursorScheme": [
    "blue",
    "indigo",
@@ -2904,31 +2515,14 @@
    "label": "!string | null",
    "tag": "!string"
   },
-  "PlanPrice": {
-   "key": "!string",
-   "amount": "!number",
-   "currency": "string",
-   "interval": "BillingInterval",
-   "usage": "string",
-   "trialDays": "number"
-  },
   "ProfilePatch": {
    "name": "string",
    "username": "string"
   },
-  "PropertyKey": [
-   "string",
-   "number",
-   "symbol"
-  ],
   "Provider": {
    "id": "!string",
    "label": "!string",
    "icon": "IconName"
-  },
-  "PurchaseSummary": {
-   "title": "ReactNode",
-   "summary": "ReactNode"
   },
   "ReactionMotion": [
    "pop",
@@ -3023,11 +2617,6 @@
    "onClick": "() => void",
    "onPointerEnter": "() => void",
    "onPointerLeave": "() => void"
-  },
-  "ScheduledChange": {
-   "planKey": "!string",
-   "priceKey": "string",
-   "at": "!string"
   },
   "Scheme": [
    "neutral",
@@ -3244,20 +2833,6 @@
    "continuesBefore": "!boolean",
    "continuesAfter": "!boolean"
   },
-  "StandardIssue": {
-   "message": "!string",
-   "path": "ReadonlyArray<StandardPathSegment> | undefined"
-  },
-  "StandardPathSegment": [
-   "string",
-   "number",
-   "symbol",
-   "{ key: PropertyKey; }"
-  ],
-  "StandardResult": [
-   "{ value: unknown; issues?: undefined; }",
-   "{ issues: readonly StandardIssue[]; }"
-  ],
   "StreamingOptions": {
    "initialData": "!T[]",
    "windowSize": "!number",
@@ -3356,16 +2931,6 @@
    "cursor": "CursorPresetValue",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
-  "SubscriptionStatus": [
-   "active",
-   "trialing",
-   "past_due",
-   "unpaid",
-   "incomplete",
-   "incomplete_expired",
-   "paused",
-   "canceled"
-  ],
   "SurfaceStyle": [
    "filled",
    "translucent"
@@ -3441,42 +3006,6 @@
    "sectionSelector": "string",
    "elementSelector": "string",
    "hoverOutline": "string"
-  },
-  "UseFormOptions": {
-   "initialValues": "!object",
-   "schema": "FormSchema",
-   "validate": "(values: T) => FormErrors | undefined | null | Promise<FormErrors | undefined | null>",
-   "validateOn": "FormValidateOn",
-   "onSubmit": "(values: T, form: UseFormReturn<T>) => unknown",
-   "focusOnError": "boolean",
-   "idPrefix": "string"
-  },
-  "UseFormReturn": {
-   "values": "!object",
-   "errors": "!FormErrors",
-   "touched": "!Record<string, boolean>",
-   "isDirty": "!boolean",
-   "isValid": "!boolean",
-   "isSubmitting": "!boolean",
-   "isValidating": "!boolean",
-   "submitCount": "!number",
-   "summary": "!FormErrors",
-   "getValue": "!<P extends FormPath<T>>(path: P) => FormPathValue<T, P & string>",
-   "setValue": "!<P extends FormPath<T>>(path: P, value: FormPathValue<T, P & string>) => void",
-   "setValues": "!(values: T | ((current: T) => T)) => void",
-   "error": "!(path: FormPath<T>) => string | undefined",
-   "setError": "!(path: FormPath<T>, message: string | undefined) => void",
-   "setErrors": "!(errors: FormErrors) => void",
-   "setTouched": "!(path: FormPath<T>, touched?: boolean) => void",
-   "isFieldDirty": "!(path: FormPath<T>) => boolean",
-   "validate": "!() => Promise<boolean>",
-   "reset": "!(next?: T) => void",
-   "id": "!(path: FormPath<T>) => string",
-   "field": "!(path: FormPath<T>) => FormFieldProps",
-   "control": "!<P extends FormPath<T>>(path: P) => FormControlProps<FormPathValue<T, P & string>>",
-   "checkbox": "!(path: FormPath<T>) => FormCheckboxProps",
-   "array": "!<P extends FormArrayPath<T> & string>(path: P) => FormArrayHelpers<ArrayItem<T, P>>",
-   "handleSubmit": "!(event?: { preventDefault?: () => void }) => Promise<boolean>"
   },
   "UseHotkeysOptions": {
    "enabled": "boolean",

@@ -8,11 +8,9 @@ Mixins: LeafProps.
 - value, defaultValue?: Date | DateRange
 - onValueChange?: ((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)
 - onOpenChange?: (open: boolean) => void
-- minHeight, minRange, maxRange?: number
+- minHeight?: number
 - minDate, maxDate?: Date
-- isDateDisabled?: (date: Date) => boolean
 - labels?: DatePickerLabels
-- presets?: boolean | DateRangePreset[]
 
 ## Input
 Mixins: LeafProps.
@@ -35,16 +33,14 @@ Mixins: LeafProps.
 ```ts
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
-type DatePickerLabels = { previousMonth?: string; nextMonth?: string; month?: (month: string) => string; year?: (year: number) => string; backToCalendar?: string; apply?: string; hours?: string; minutes?: string; am?: string; pm?: string; presets?: string; presetRanges?: DateRangePresetLabels }
+type DatePickerLabels = { previousMonth?: string; nextMonth?: string; month?: (month: string) => string; year?: (year: number) => string; backToCalendar?: string; apply?: string; hours?: string; minutes?: string; am?: string; pm?: string }
 type DateRange = { startDate?: Date; endDate?: Date }
-type DateRangePreset = { label: string; range: () => DateRange }
-// type DateRangePresetLabels: optional strings today last7Days last30Days thisMonth lastMonth
 // type FieldSize is one of these strings: s xl l m xs xxs
 ```
 
 ## Gotchas
 
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
-- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
+- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

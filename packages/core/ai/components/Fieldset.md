@@ -10,7 +10,7 @@ Extends Form.
 - size?: FieldSize
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
-- noValidate, pending?: boolean
+- pending?: boolean
 - className?: string
 - style?: React.CSSProperties
 - children?: React.ReactNode

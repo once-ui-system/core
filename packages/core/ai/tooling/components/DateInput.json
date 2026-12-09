@@ -23,14 +23,10 @@
   "timePicker": "boolean",
   "minDate": "Date",
   "maxDate": "Date",
-  "isDateDisabled": "(date: Date) => boolean",
   "locale": "string",
   "labels": "DatePickerLabels",
   "startLabel": "string",
-  "endLabel": "string",
-  "minRange": "number",
-  "maxRange": "number",
-  "presets": "boolean | DateRangePreset[]"
+  "endLabel": "string"
  },
  "tags": [
   "form"
@@ -86,24 +82,11 @@
    "hours": "string",
    "minutes": "string",
    "am": "string",
-   "pm": "string",
-   "presets": "string",
-   "presetRanges": "DateRangePresetLabels"
+   "pm": "string"
   },
   "DateRange": {
    "startDate": "Date",
    "endDate": "Date"
-  },
-  "DateRangePreset": {
-   "label": "!string",
-   "range": "!() => DateRange"
-  },
-  "DateRangePresetLabels": {
-   "today": "string",
-   "last7Days": "string",
-   "last30Days": "string",
-   "thisMonth": "string",
-   "lastMonth": "string"
   }
  }
 }

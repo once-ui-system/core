@@ -7,7 +7,6 @@
   "size": "FieldSize",
   "as": "\"div\" | \"form\" = div",
   "onSubmit": "(event: React.FormEvent<HTMLFormElement>) => unknown",
-  "noValidate": "boolean",
   "pending": "boolean",
   "className": "string",
   "style": "React.CSSProperties",

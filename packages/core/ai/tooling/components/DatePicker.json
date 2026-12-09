@@ -20,7 +20,6 @@
   "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
   "minDate": "Date",
   "maxDate": "Date",
-  "isDateDisabled": "(date: Date) => boolean",
   "previousMonth": "boolean",
   "nextMonth": "boolean",
   "timePicker": "boolean",
@@ -31,9 +30,6 @@
   "open": "boolean",
   "locale": "string",
   "labels": "DatePickerLabels",
-  "minRange": "number",
-  "maxRange": "number",
-  "presets": "boolean | DateRangePreset[]",
   "months": "1 | 2"
  },
  "tags": [
@@ -190,24 +186,11 @@
    "hours": "string",
    "minutes": "string",
    "am": "string",
-   "pm": "string",
-   "presets": "string",
-   "presetRanges": "DateRangePresetLabels"
+   "pm": "string"
   },
   "DateRange": {
    "startDate": "Date",
    "endDate": "Date"
-  },
-  "DateRangePreset": {
-   "label": "!string",
-   "range": "!() => DateRange"
-  },
-  "DateRangePresetLabels": {
-   "today": "string",
-   "last7Days": "string",
-   "last30Days": "string",
-   "thisMonth": "string",
-   "lastMonth": "string"
   }
  }
 }
