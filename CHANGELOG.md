@@ -13,6 +13,16 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-09
+
+Minor. Personal settings move into a dialog (`SettingsDialog` in blocks), apps get billing
+blocks that never load Stripe.js, and every app's sidebar can match one compact spec:
+tighter Nav rows, small strong `NavSection` headings and a 32px `WorkspaceSwitcher`. Also
+new: `SkipLink`, `MapModel` (3D models on a `Map`), paste to upload in the media pickers
+and `SplitView defaultPanel`. One visual change: normal Nav rows sit 8px tighter (see
+Changed). `foundations`, `fx` and `blocks` are 3.5.0 too (blocks needs core 3.5); the CLI
+is 0.4.0 (`once-ui create --payments`).
+
 ### Added
 
 - **`MapModel`** (`@once-ui-system/core/scene`): a glTF model, or a three.js
