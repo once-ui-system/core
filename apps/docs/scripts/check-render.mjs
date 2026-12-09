@@ -44,6 +44,15 @@ const IGNORE = [
 ];
 const ignored = (text) => IGNORE.some((re) => re.test(text));
 
+/**
+ * Link previews (`OgCard`) fetch other sites through /api/og/fetch. When that
+ * site is down or times out, our route answers 502, 503 or 504 and the card logs
+ * it: that says nothing about the docs. Listed as warnings; a 500 from the
+ * route itself still fails.
+ */
+const OG_UPSTREAM_RESPONSE = /\/api\/og\/fetch\?/;
+const OG_UPSTREAM_ERROR = /Error fetching og data: .*HTTP 50[234]/;
+
 // Controls inside live previews (CodeBlock's `overlay-background` pane), not
 // the page's own copy buttons and code tabs, which are most of the rest.
 const INTERACTIVE =
@@ -79,12 +88,14 @@ async function visit(context, path) {
     // names no URL (YouTube's player logs a compute-pressure permissions
     // violation now and then), so the script that logged it is checked too.
     if (ignored(m.location()?.url ?? "")) return;
-    report(`${m.type()}: ${m.text()}`, m.type() === "warning" ? warnings : problems);
+    const upstream = OG_UPSTREAM_ERROR.test(m.text());
+    report(`${m.type()}: ${m.text()}`, m.type() === "warning" || upstream ? warnings : problems);
   });
   page.on("pageerror", (e) => report(`threw: ${e.message}`));
   page.on("response", (r) => {
     if (r.status() >= 400 && new URL(r.url()).origin === new URL(base).origin) {
-      report(`${r.status()}: ${r.url()}`);
+      const upstream = [502, 503, 504].includes(r.status()) && OG_UPSTREAM_RESPONSE.test(r.url());
+      report(`${r.status()}: ${r.url()}`, upstream ? warnings : problems);
     }
   });
   page.on("requestfailed", (r) => {
