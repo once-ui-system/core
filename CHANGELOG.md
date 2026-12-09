@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.
+
 ## [3.5.0] - 2026-12-09
 
 Minor. Forms get state (`useForm`), `FileTree` gets checkboxes and lazy folders, `DatePicker`
