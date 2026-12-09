@@ -141,7 +141,12 @@ export function ColorButtonExample() {
 export function ColorPickerExample() {
   const [color, setColor] = useState("#4287f5");
   return (
-    <Row gap="24" wrap vertical="start">
+    // The value sits above the panel, so its length changing with the format
+    // never moves the picker.
+    <Column gap="12" horizontal="start">
+      <Text variant="code-default-s" onBackground="neutral-medium" truncate>
+        {color}
+      </Text>
       <Column padding="16" radius="l" border="neutral-alpha-weak" background="surface">
         <ColorPicker
           value={color}
@@ -150,10 +155,7 @@ export function ColorPickerExample() {
           swatches={["#f43f5e", "#f59e0b", "#10b981"]}
         />
       </Column>
-      <Text variant="code-default-s" onBackground="neutral-medium">
-        {color}
-      </Text>
-    </Row>
+    </Column>
   );
 }
 
