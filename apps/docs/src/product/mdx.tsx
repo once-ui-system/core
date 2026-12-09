@@ -353,11 +353,8 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
-<<<<<<< HEAD
-import { UseFormExample } from "@/product/UseFormExample";
-=======
 import { FileTreeLazyExample } from "@/product/FileTreeLazyExample";
->>>>>>> pr704
+import { UseFormExample } from "@/product/UseFormExample";
 import { WorkspaceExample } from "@/product/WorkspaceExample";
 import {
   MediaLibraryExample,
@@ -682,11 +679,8 @@ const mdxComponents = createMdxComponents({
   SettingsDialogExample,
   StylePanelSiteExample,
   WorkspaceExample,
-<<<<<<< HEAD
   UseFormExample,
-=======
   FileTreeLazyExample,
->>>>>>> pr704
   FamilyFooterExample,
   BasicSwitch,
   SwitchWithFeedback,
