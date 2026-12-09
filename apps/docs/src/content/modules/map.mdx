@@ -148,6 +148,8 @@ const [open, setOpen] = useState<Listing>();
 
 It needs `three`, the optional peer that `Scene` uses, so it comes from `/scene` and `/map` stays free of it. Give it a file with `src`, or a three.js object built in code with `object`. Move it along a `MapRoute` by updating `position` and `heading`; put a `MapMarker` at the same position for a label or a click target.
 
+<MapModelExample />
+
 ```tsx
 import { Map, MapRoute } from "@once-ui-system/core/map";
 import { MapModel } from "@once-ui-system/core/scene";

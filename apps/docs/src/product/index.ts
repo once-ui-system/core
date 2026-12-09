@@ -31,6 +31,7 @@ export * from "./InfiniteScrollExample";
 export * from "./InputExamples";
 export * from "./LineChartStreamingExample";
 export * from "./MapExample";
+export * from "./MapModelExample";
 export * from "./MapExample";
 export * from "./MapExample";
 export * from "./MatrixFxExample";
