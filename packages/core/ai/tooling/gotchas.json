@@ -275,7 +275,7 @@
     "components": ["Textarea"]
   },
   "field.errorTiming": {
-    "rule": "Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.",
+    "rule": "Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field(\"email\")}><Input {...form.control(\"email\")} /></Field>, <Form as=\"form\" onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.",
     "components": ["Input", "Textarea", "Select", "NumberInput", "Form"]
   },
   "StyleScope.headingFont": {
