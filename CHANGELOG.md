@@ -29,6 +29,17 @@ its fallback. One visual change: normal Nav rows sit 8px tighter (see Changed).
 
 ### Added
 
+- **`OAuthConsent`** (`@once-ui-system/blocks`): the MCP / OAuth consent
+  screen every app can share. The two logos joined by a link mark
+  (`ConsentLogos`), who is asking, what it will be able to do, and the places
+  it may act in as checkbox cards with each one's logo or icon and name
+  (`ConsentChoiceList`, `choices`): pick several so one connection reaches
+  several venues or workspaces, with Select all; `multiple: false` makes it a
+  pick-one list. Approve stays off until one is picked. `OAuthConsentNotice`
+  covers loading, expired and nothing-to-approve; `consentClientAvatar` and
+  `consentReturnHost` are the helpers the apps already used. It draws only:
+  each app keeps its own OAuth server.
+
 - **`MapModel`** (`@once-ui-system/core/scene`): a glTF model, or a three.js
   object built in code, standing on a `Map`. It draws into the map's own WebGL
   canvas through one shared MapLibre custom layer, so it sits at a position, is

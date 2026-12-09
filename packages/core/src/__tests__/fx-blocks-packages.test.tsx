@@ -94,6 +94,8 @@ const BILLING = [
   "PlanPicker",
   "UpgradeNotice",
 ];
+/** The MCP / OAuth consent screen and its parts. */
+const OAUTH = ["ConsentChoiceList", "ConsentLogos", "OAuthConsent", "OAuthConsentNotice"];
 /** 3.0, F11: StylePanel's sections, plain named exports of blocks. */
 const SECTIONS = [
   "Root",
@@ -140,7 +142,7 @@ const PACKAGES = [
   ["@once-ui-system/fx", FX, []],
   [
     "@once-ui-system/blocks",
-    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING],
+    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING, ...OAUTH],
     [...SECTIONS, "SettingsLabelsProvider", ...MASCOT_PANEL_PARTS],
   ],
 ] as const;
