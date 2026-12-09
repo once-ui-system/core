@@ -1,9 +1,10 @@
 "use client";
 
 import classNames from "clsx";
-import React, {
-  InputHTMLAttributes,
-  ReactNode,
+import type React from "react";
+import {
+  type InputHTMLAttributes,
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
@@ -16,6 +17,7 @@ import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import type { FieldSize } from "../types.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
+import { useControlRadius } from "./ControlLabelContext.js";
 import { useFieldInvalid, useFieldSize, useWarnFieldOwnedProps } from "./FormContext.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./Input.module.scss";
@@ -115,6 +117,7 @@ const Input = ({
   ...rest
 }: InputProps & { ref?: React.Ref<HTMLInputElement> }) => {
   const [leaf, props] = takeLeafProps(rest);
+  const rowRadius = useControlRadius();
   // `id` ties the label, error and description to the field. A field
   // rendered without one (MDX does not typecheck) still gets them.
   const generatedId = useId();
@@ -304,7 +307,7 @@ const Input = ({
             ? "radius-none"
             : corners
               ? `radius-${compact ? "m" : "l"}-${corners}`
-              : `radius-${compact ? "m" : "l"}`,
+              : `radius-${rowRadius ?? (compact ? "m" : "l")}`,
         )}
       >
         {prefix && (
