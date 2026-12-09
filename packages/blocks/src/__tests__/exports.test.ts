@@ -102,6 +102,16 @@ const BILLING = [
   "useBillingLabels",
 ];
 
+/** The MCP OAuth consent screen (`oauth/`): logos, checkbox cards, notice states. */
+const OAUTH = [
+  "ConsentChoiceList",
+  "ConsentLogos",
+  "OAuthConsent",
+  "OAuthConsentNotice",
+  "consentClientAvatar",
+  "consentReturnHost",
+];
+
 /** The landing kit (`landing/`): plan format, structures, check, worked plans and the renderer. */
 const LANDING_KIT = [
   "customSectionType",
@@ -207,6 +217,7 @@ describe("@once-ui-system/blocks", () => {
         ...PAGE_SECTIONS,
         ...SETTINGS,
         ...BILLING,
+        ...OAUTH,
         ...LANDING_KIT,
       ].sort(),
     );
@@ -219,6 +230,7 @@ describe("@once-ui-system/blocks", () => {
     ...PAGE_SECTIONS,
     ...SETTINGS,
     ...BILLING,
+    ...OAUTH,
     ...MASCOT_PANEL,
     "useStylePanel",
   ])("%s is not on @once-ui-system/core", (name) => {

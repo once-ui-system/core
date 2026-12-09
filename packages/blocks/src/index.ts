@@ -19,6 +19,7 @@ export {
 } from "./landing/LandingMotion.js";
 export * from "./landing/LandingPage.js";
 export * from "./MascotPanel.js";
+export * from "./oauth/index.js";
 export * from "./ScrollToTop.js";
 export * from "./StyleOverlay.js";
 export * from "./StylePanel.js";

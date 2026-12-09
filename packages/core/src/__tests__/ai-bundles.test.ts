@@ -79,11 +79,13 @@ describe("ai harness without spec.json", () => {
   // CheckoutDialog, the payout views and their provider) bring it to 36,253;
   // the cap moves to 36,400. useForm, FileTree's checkboxes and lazy folders,
   // DatePicker's blocked dates and presets, and RTL with LabelsProvider (3.5's
-  // app-depth gaps) bring it to about 36,500; the cap moves to 36,800.
+  // app-depth gaps) bring it to about 36,500; the cap moves to 36,800. The four OAuth consent
+  // blocks (OAuthConsent, ConsentChoiceList, ConsentLogos, OAuthConsentNotice)
+  // bring it to 36,939 (9 Dec 2026); the cap moves to 37,100.
   // Agents no longer load the catalog (ai/index.md replaced it), but the
   // docs site, the MCP server and the studio still do.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(36_800);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(37_100);
   });
 });
 
