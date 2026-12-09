@@ -163,7 +163,7 @@ export function AgentSettingsExample() {
               </Button>
             </Row>
           </Column>
-          <Row alignSelf="stretch" s={{ hide: true }}>
+          <Row s={{ hide: true }}>
             <Line vert />
           </Row>
           <Column flex={1} gap="12" padding="20" s={{ borderTop: true }}>
