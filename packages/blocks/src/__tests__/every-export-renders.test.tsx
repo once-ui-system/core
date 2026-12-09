@@ -52,6 +52,31 @@ const fixtures: Record<string, Record<string, unknown>> = {
   BalanceCard: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   PayoutList: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   UpgradeNotice: { feature: "Analytics", href: "/billing" },
+  // The consent screen with a pick of two venues.
+  OAuthConsent: {
+    client: { value: "C" },
+    product: { value: "T" },
+    title: "Claude wants to use Tavilio",
+    approveLabel: "Approve",
+    denyLabel: "Deny",
+    onApprove: () => {},
+    onDeny: () => {},
+    choices: {
+      items: [
+        { id: "a", name: "Side Cafe" },
+        { id: "b", name: "Fjell", icon: "store" },
+      ],
+      selected: ["a"],
+      onSelectedChange: () => {},
+    },
+  },
+  OAuthConsentNotice: { title: "Nothing to approve" },
+  ConsentLogos: { client: { value: "C" }, product: { src: "/logo.svg" } },
+  ConsentChoiceList: {
+    items: [{ id: "a", name: "Side Cafe" }],
+    selected: [],
+    onSelectedChange: () => {},
+  },
   LandingPage: { plan: Blocks.editorialExamplePlan },
   // The landing kit's parts take a section as a plan writes it.
   ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },

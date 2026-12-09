@@ -237,6 +237,16 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "ConsentChoiceList": {
+    "purpose": "Checkbox cards with a logo and name each, to pick the venues or workspaces an OAuth grant covers; one or many, with select all",
+    "tags": ["form", "auth", "selection"],
+    "pairsWith": ["OAuthConsent"]
+  },
+  "ConsentLogos": {
+    "purpose": "Two logo tiles joined by a link mark: which app connects to which",
+    "tags": ["auth", "branding"],
+    "pairsWith": ["OAuthConsent"]
+  },
   "ContactSection": {
     "purpose": "Site section: contact details as links",
     "tags": ["marketing"],
@@ -438,6 +448,16 @@
     "purpose": "Invoices newest first with date, amount, status and links",
     "tags": ["billing", "list"],
     "pairsWith": ["BillingProvider", "BillingOverview"]
+  },
+  "OAuthConsent": {
+    "purpose": "MCP / OAuth consent screen: both logos, who asks, places to grant as checkbox cards, permissions, Deny and Approve",
+    "tags": ["auth", "page", "form"],
+    "pairsWith": ["ConsentChoiceList", "OAuthConsentNotice"]
+  },
+  "OAuthConsentNotice": {
+    "purpose": "The consent screen's card for loading, expired and nothing-to-approve states",
+    "tags": ["auth", "feedback"],
+    "pairsWith": ["OAuthConsent"]
   },
   "PayoutAccountCard": {
     "purpose": "A seller's connected payout account: status, what Stripe still needs, setup link",
