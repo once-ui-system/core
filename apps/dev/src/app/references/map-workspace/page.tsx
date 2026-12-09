@@ -143,20 +143,45 @@ function Camera({ selected, time }: { selected: string; time: number }) {
     map.jumpTo({ zoom: target.zoom - 1.9, pitch: 24, bearing: target.bearing - 42 });
     map.flyTo({ ...target, duration: 3400, curve: 1.2, essential: true });
   }, [map, styleVersion]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: follow only when the pick changes, not every tick
+  // Following: after the camera swings round to a picked truck, it keeps the
+  // truck centred as it drives, until someone drags the map.
+  const following = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: swing round only when the pick changes, not every tick
   useEffect(() => {
     if (selected === first.current) return;
     const truck = fleet.find((t) => t.id === selected);
+    following.current = false;
     if (!truck || truck.path.length < 2) return;
-    const { position } = along(truck.path, progressOf(truck, time));
+    const { position, heading } = along(truck.path, progressOf(truck, time));
+    // Swing round to see the truck from the side, at an angle, so it shows
+    // its whole length and the street it is on.
     map.easeTo({
       center: position as [number, number],
-      zoom: 15.4,
-      pitch: 62,
-      duration: 1800,
+      zoom: 16.1,
+      pitch: 64,
+      bearing: heading - 65,
+      duration: 2600,
       essential: true,
     });
+    const follow = () => {
+      following.current = true;
+    };
+    const stop = () => {
+      following.current = false;
+    };
+    map.once("moveend", follow);
+    map.on("dragstart", stop);
+    return () => {
+      map.off("moveend", follow);
+      map.off("dragstart", stop);
+    };
   }, [map, selected]);
+  useEffect(() => {
+    if (!following.current) return;
+    const truck = fleet.find((t) => t.id === selected);
+    if (!truck || truck.path.length < 2) return;
+    map.jumpTo({ center: along(truck.path, progressOf(truck, time)).position as [number, number] });
+  }, [map, selected, time]);
   return null;
 }
 
@@ -199,7 +224,7 @@ function Fleet({
             position={position}
             heading={heading}
             size={12}
-            minPixelSize={active ? 84 : 60}
+            minPixelSize={active ? 120 : 60}
           />
         );
       })}
