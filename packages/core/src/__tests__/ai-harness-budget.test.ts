@@ -49,7 +49,11 @@ const SLICE_MEDIAN = 800;
 // BillingProvider's slice (the adapter and its types) and the labels type;
 // the blocks inside the provider take no adapter, so their slices stay small.
 // +1,000 (8 Dec 2026): MapModel, a 3D model on a Map.
-const SLICE_TOTAL = 321_000;
+// +9,000 (8 Dec 2026): the app-depth gaps. LabelsProvider (about 6,700 bytes:
+// its one prop names every component's labels type), DatePicker's
+// isDateDisabled, presets and minRange/maxRange (about 670) and FileTree's
+// checkable, loadChildren and labels (about 280).
+const SLICE_TOTAL = 330_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
