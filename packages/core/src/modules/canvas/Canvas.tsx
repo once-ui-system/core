@@ -17,6 +17,7 @@ import { createPortal } from "react-dom";
 import { Button } from "../../components/Button.js";
 import { IconButton } from "../../components/IconButton.js";
 import { Row } from "../../components/Row.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import styles from "./Canvas.module.css";
 import {
@@ -197,7 +198,7 @@ export function Canvas({
   style,
   ref,
 }: CanvasProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("canvas", DEFAULT_LABELS, labelsProp);
   const frame = useRef<HTMLDivElement>(null);
   const [overlayEl, setOverlayEl] = useState<HTMLDivElement | null>(null);
   const [view, setViewState] = useControllableState<CanvasView>({

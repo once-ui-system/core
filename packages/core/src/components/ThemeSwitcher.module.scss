@@ -36,12 +36,12 @@
   .option.inactive {
     max-width: 0;
     opacity: 0;
-    margin-left: calc(-1 * var(--static-space-2, 0.125rem));
+    margin-inline-start: calc(-1 * var(--static-space-2, 0.125rem));
   }
 
   .option.inactive:first-child {
-    margin-left: 0;
-    margin-right: calc(-1 * var(--static-space-2, 0.125rem));
+    margin-inline-start: 0;
+    margin-inline-end: calc(-1 * var(--static-space-2, 0.125rem));
   }
 
   &:focus-within .option.inactive {
@@ -143,8 +143,7 @@
     max-width: none;
     max-height: 0;
     opacity: 0;
-    margin-left: 0;
-    margin-right: 0;
+    margin-inline: 0;
     margin-top: calc(-1 * var(--static-space-2, 0.125rem));
   }
 

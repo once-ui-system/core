@@ -52,7 +52,7 @@
         @include glow.ink-border(var(--solid-border-color-brand));
 
         .element {
-            left: calc(100% - var(--static-space-20));
+            inset-inline-start: calc(100% - var(--static-space-20));
             transform-origin: right;
             background-color: var(--brand-on-solid-strong);
             color: var(--brand-solid-medium);
@@ -75,8 +75,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    left: var(--static-space-4);
-    transition: left 0.3s, transform 0.3s;
+    inset-inline-start: var(--static-space-4);
+    transition: inset-inline-start 0.3s, transform 0.3s;
     outline: none;
 }
 
@@ -130,7 +130,7 @@
         height: var(--static-space-20);
 
         &.checked .element {
-            left: calc(100% - var(--static-space-16));
+            inset-inline-start: calc(100% - var(--static-space-16));
         }
     }
 
@@ -147,7 +147,7 @@
         height: 1.75rem;
 
         &.checked .element {
-            left: calc(100% - var(--static-space-24));
+            inset-inline-start: calc(100% - var(--static-space-24));
         }
     }
 

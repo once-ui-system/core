@@ -2,10 +2,9 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { useMemo } from "react";
 import { type Alarm, alarmState, needsAcknowledge } from "../hooks/useAlarms.js";
 import { type AlarmLabels, defaultAlarmLabels } from "../internal/alarmText.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import styles from "./Alarm.module.scss";
 import { AlarmMark } from "./AlarmMark.js";
 
@@ -60,7 +59,7 @@ const Annunciator = ({
   ref,
   ...rest
 }: AnnunciatorProps) => {
-  const labels = useMemo(() => mergeLabels(defaultAlarmLabels, labelsProp), [labelsProp]);
+  const labels = useLabels("alarms", defaultAlarmLabels, labelsProp);
   return (
     <ul
       ref={ref}

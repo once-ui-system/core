@@ -283,7 +283,7 @@
     "pairsWith": ["DatePicker", "Form"]
   },
   "DatePicker": {
-    "purpose": "Inline calendar for a date and optional time, with min/max; `range` picks a range",
+    "purpose": "Inline calendar for a date and optional time, min/max, isDateDisabled; `range` picks a range, with presets",
     "tags": ["form"],
     "pairsWith": ["DateInput", "ChartHeader", "Column"]
   },
@@ -384,7 +384,7 @@
     "pairsWith": ["ScrollLock"]
   },
   "Form": {
-    "purpose": "Grid of form fields with one density, and an onSubmit whose promise drives a pending state",
+    "purpose": "Grid of form fields with one density, and an onSubmit whose promise drives a pending state; useForm holds values and errors",
     "tags": ["form", "layout"],
     "pairsWith": ["Input", "Select", "Textarea", "Button"]
   },
@@ -538,6 +538,11 @@
     "purpose": "Keyboard key as a key cap; with `keys` a whole shortcut (⌘ on Apple platforms, Ctrl elsewhere) beside its action",
     "tags": ["typography"],
     "pairsWith": ["Row", "Text", "Tooltip"]
+  },
+  "LabelsProvider": {
+    "purpose": "All components' words in one language: core/locales/{hu,de,fr,es,ar}",
+    "tags": ["provider", "i18n"],
+    "pairsWith": ["LayoutProvider", "ThemeProvider"]
   },
   "LayoutProvider": {
     "purpose": "Root provider for breakpoints with next/link and next/image, for Next.js apps, from core/next",

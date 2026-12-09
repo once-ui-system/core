@@ -3,7 +3,7 @@
 import classNames from "clsx";
 import React from "react";
 import { type Theme, useTheme } from "../contexts/ThemeProvider.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { radioGroupKeyDown } from "../internal/radioKeys.js";
 import { Column } from "./Column.js";
 import { IconButton } from "./IconButton.js";
@@ -96,7 +96,7 @@ const ThemeSwitcher = ({
   const { theme: providerTheme, setTheme } = useTheme();
   const controlled = value !== undefined;
   const theme = controlled ? value : providerTheme;
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("themeSwitcher", DEFAULT_LABELS, labels);
   const [mounted, setMounted] = React.useState(false);
   // Two frames after `mounted` has committed, so a collapsed group appears
   // only once the browser has laid it out showing the right option (see

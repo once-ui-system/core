@@ -1,7 +1,7 @@
 ---
 title: "FileTree"
 summary: "An accessible, keyboard-navigable tree for files and folders."
-updatedAt: "2026-10-19"
+updatedAt: "2026-12-08"
 docs: "once-ui/components/fileTree.mdx"
 github: "components/FileTree.tsx"
 navLabel: "FileTree"
@@ -76,7 +76,7 @@ Each item has a unique `id`, a display `name`, and a discriminating `type`. File
 ```tsx
 type FileTreeItem =
   | { id: string; name: string; type: "file"; icon?: IconName }
-  | { id: string; name: string; type: "folder"; icon?: IconName; children: FileTreeItem[] };
+  | { id: string; name: string; type: "folder"; icon?: IconName; children: FileTreeItem[]; lazy?: boolean };
 ```
 
 ## Controlled selection and expansion
@@ -95,6 +95,80 @@ Use `selectedId` with `onSelectedIdChange` to control selection (`onSelect` fire
 
 `onItemClick` reports pointer clicks. `renderItem` replaces the row label and receives the item plus its `selected`, `expanded`, and `depth` state. `emptyState` and `loadingState` customize the corresponding placeholders; set `loading` to show the loading state.
 
+## Checkboxes
+
+`checkable` puts a checkbox on every row, for picking a set of files to export, share or delete. Checking a folder checks everything in it, and a folder whose contents are partly checked shows a dash. Space checks the focused row and Enter still selects it, so a tree can do both. `checkedIds` lists every checked row, folders included once everything in them is checked.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <FileTree
+      checkable
+      defaultExpandedIds={["src", "components"]}
+      defaultCheckedIds={["button"]}
+      items={[
+        {
+          id: "src",
+          name: "src",
+          type: "folder",
+          children: [
+            {
+              id: "components",
+              name: "components",
+              type: "folder",
+              children: [
+                { id: "button", name: "Button.tsx", type: "file", icon: "code" },
+                { id: "dialog", name: "Dialog.tsx", type: "file", icon: "code" }
+              ]
+            },
+            { id: "app", name: "App.tsx", type: "file", icon: "code" }
+          ]
+        },
+        { id: "package", name: "package.json", type: "file", icon: "document" }
+      ]}
+    />
+  }
+  codes={[
+    {
+      code:
+`const [checked, setChecked] = useState<string[]>(["button"]);
+
+<FileTree
+  items={items}
+  checkable
+  checkedIds={checked}
+  onCheckedIdsChange={(ids) => setChecked(ids)}
+/>`,
+      language: "tsx",
+      label: "Checkboxes"
+    }
+  ]}
+/>
+
+## Lazy folders
+
+A folder marked `lazy` gets its children from `loadChildren` the first time it opens, for a bucket or a repository too big to load at once. The row shows a spinner while it waits and a Retry if it fails; once loaded, the tree keeps the children. A checked folder's children arrive checked.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<FileTreeLazyExample />}
+  codes={[
+    {
+      code:
+`<FileTree
+  items={[{ id: "uploads", name: "uploads", type: "folder", lazy: true, children: [] }]}
+  loadChildren={(folder) => listFolder(folder.id)}
+/>`,
+      language: "tsx",
+      label: "Lazy folders"
+    }
+  ]}
+/>
+
+`labels` sets the tree's own words (`tree`, `empty`, `loading`, `loadError`, `retry`) for another language.
+
 ## API reference
 
 <PropsTable component="FileTree" />
@@ -104,6 +178,6 @@ Use `selectedId` with `onSelectedIdChange` to control selection (`onSelect` fire
 - Up and Down move between visible rows; Home and End move to the first and last row.
 - Right opens a closed folder or focuses its first child.
 - Left closes an open folder or focuses its parent.
-- Enter and Space select the focused item.
+- Enter selects the focused item. Space selects it too, or, with `checkable`, checks it.
 
 The component uses the ARIA tree pattern and exposes selection and expansion state to assistive technology.

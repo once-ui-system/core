@@ -31,7 +31,50 @@ is 0.4.0 (`once-ui create --payments`).
   sized in metres, turns to a `heading` and tilts with the camera among the 3D
   buildings; `minPixelSize` keeps it visible zoomed out. It lives in `/scene`
   because it needs `three`, so `/map` still loads only `maplibre-gl`.
+- **`useForm`**: a form's values, validation, and touched and dirty state, wired
+  to the components that show them. `form.field(path)` goes on a `Field` (its
+  error appears once the field is left or a submit was tried), `form.control(path)`
+  on any value control (`value` + `onValueChange`), `form.checkbox(path)` on a
+  `Checkbox` or `Switch`, `form.handleSubmit` on `<Form as="form" onSubmit>` (the
+  form stays pending while `onSubmit` runs), and `form.summary` on a
+  `FormErrorSummary`, keyed by control id. Validation takes any Standard Schema
+  (Zod, Valibot, ArkType; core imports none) and/or a `validate` function, which
+  may be async. `form.array(path)` gives rows with stable keys, and errors move
+  with their rows. The docs add a React Hook Form recipe.
+- **FileTree checkboxes and lazy folders**: `checkable` draws a checkbox on every
+  row. Checking a folder checks everything in it, and a partly checked folder
+  shows a dash (`aria-checked="mixed"`). Space checks, Enter still selects.
+  `checkedIds` / `defaultCheckedIds` / `onCheckedIdsChange` hold the set, folders
+  included once everything in them is checked. A folder with `lazy: true` gets
+  its children from `loadChildren(folder)` the first time it opens, with a
+  loading row while it waits and a Retry when it fails; a checked folder's
+  children arrive checked. `labels` sets the tree's own words.
 
+- **Blocked dates, range presets and range length on `DatePicker` and `DateInput`.**
+  `isDateDisabled(date)` blocks days beside `minDate`/`maxDate`: they draw disabled,
+  the arrow keys pass over them, and a range can't reach across one. With `range`,
+  `presets` puts quick picks beside the calendar (`{ label, range() }`, or `true` for
+  Today, Last 7 days, Last 30 days, This month and Last month from `dateRangePresets()`,
+  named through `labels.presetRanges`), and `minRange`/`maxRange` (days, both ends
+  counted) disable the ends that would make a range too short or too long.
+- **`LabelsProvider` and locale packs.** Every component that writes words of its
+  own (button names, screen-reader announcements, a few visible labels) now reads
+  them from the closest `LabelsProvider` when its own `labels` prop leaves them
+  out: own prop, then provider, then English, merged key by key. Packs for
+  Hungarian, German, French, Spanish and Arabic are separate entry points
+  (`@once-ui-system/core/locales/hu`, `/de`, `/fr`, `/es`, `/ar`), each a plain
+  object keyed by component (`pagination`, `table`, `datePicker`, `select`…), so
+  an app ships only the language it imports. 29 keys cover Select, Table,
+  Pagination, DatePicker, ColorPicker, Kbar, MediaLibrary, Sidebar and the rest.
+  Docs: RTL and locales.
+- **Right-to-left layouts.** Under `dir="rtl"` on `<html>` or any ancestor,
+  previous and next chevrons mirror (Pagination, Breadcrumbs, Carousel,
+  Scroller, PhotoViewer, Calendar, DatePicker, MegaMenu, `Arrow`), and Left and
+  Right swap in SegmentedControl, OTPInput, the DatePicker and Calendar day grids,
+  ArrowNavigation lists and grids, EmojiPicker, Reactions, WorkspacePanel's tabs,
+  Sortable rows, PhotoViewer, SplitView's divider and the Sidebar's resize handle,
+  as they already did in Tabs, RadioGroup and RangeSlider. One internal helper
+  reads the direction for all of them.
 - **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
   an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
 
@@ -100,6 +143,17 @@ is 0.4.0 (`once-ui create --payments`).
 
 ### Fixed
 
+- **RTL: styles that were left and right are start and end.** Chat bubbles' joined
+  corners, ConversationItem, Alarm rows' state edge, Table alignment and its sticky
+  actions column, Switch's thumb, Slider's fill and thumbs, the floating Input
+  label, Tag's remove button, AvatarGroup's overlap, Nav's expanding rail, Tooltip,
+  ThemeSwitcher, WorkspaceSwitcher, SkipLink, TabBar's badge, Map's controls,
+  PhotoViewer's close button, Fieldset's legend, RichTextEditor's lists and quotes
+  and the Sidebar's resize handle now mirror under `dir="rtl"`.
+- **RTL: Scroller scrolls the right way.** Its buttons showed and scrolled from the
+  wrong end, as `scrollLeft` counts down from 0 in right-to-left text.
+- **RTL: Sidebar resizes from its inner edge.** Dragging and the arrow keys widened
+  it the wrong way, and on a phone its drawer now comes in from the right.
 - **`WorkspacePanel` header:** the Preview / Edit switch was 16px wide (`width={16}` is a token, not 16rem) and the title row could shrink to nothing, so a status tag ran into the switch. The switch is 13rem and the title row keeps 12rem, so a narrow panel wraps the switch onto its own line.
 - **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
   blob the cube rests as, firms from and softens back into is that character: its colour,
