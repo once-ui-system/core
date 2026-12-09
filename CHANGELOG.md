@@ -32,6 +32,16 @@ item (see `ROADMAP.md`, Week 4).
   sized in metres, turns to a `heading` and tilts with the camera among the 3D
   buildings; `minPixelSize` keeps it visible zoomed out. It lives in `/scene`
   because it needs `three`, so `/map` still loads only `maplibre-gl`.
+- **`useForm`**: a form's values, validation, and touched and dirty state, wired
+  to the components that show them. `form.field(path)` goes on a `Field` (its
+  error appears once the field is left or a submit was tried), `form.control(path)`
+  on any value control (`value` + `onValueChange`), `form.checkbox(path)` on a
+  `Checkbox` or `Switch`, `form.handleSubmit` on `<Form as="form" onSubmit>` (the
+  form stays pending while `onSubmit` runs), and `form.summary` on a
+  `FormErrorSummary`, keyed by control id. Validation takes any Standard Schema
+  (Zod, Valibot, ArkType; core imports none) and/or a `validate` function, which
+  may be async. `form.array(path)` gives rows with stable keys, and errors move
+  with their rows. The docs add a React Hook Form recipe.
 
 - **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
   an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
