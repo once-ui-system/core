@@ -37,6 +37,7 @@ import { cssLength, declareTokenLengths } from "../utils/layoutClasses.js";
 import { ArrowNavigation, useArrowNavigationContext } from "./ArrowNavigationContext.js";
 import { Button } from "./Button.js";
 import { Column } from "./Column.js";
+import { ControlRadiusContext } from "./ControlLabelContext.js";
 import styles from "./Dropdown.module.scss";
 import {
   DropdownCloseContext,
@@ -1508,7 +1509,10 @@ const Dropdown = ({
   contents,
   ...props
 }: DropdownProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const content = children;
+  // The panel keeps its own radii, also when its trigger sits in a pill row.
+  const content = (
+    <ControlRadiusContext.Provider value={undefined}>{children}</ControlRadiusContext.Provider>
+  );
   if (openOn === "contextmenu") {
     const {
       trigger,

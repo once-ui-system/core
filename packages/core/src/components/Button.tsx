@@ -12,6 +12,7 @@ import type { Tone, TShirtSizes } from "../types.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Arrow } from "./Arrow.js";
 import styles from "./Button.module.scss";
+import { useControlRadius } from "./ControlLabelContext.js";
 import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerContext.js";
 import { ElementType } from "./ElementType.js";
 import { Flex } from "./Flex.js";
@@ -196,6 +197,7 @@ const Button = ({
   const iconSize = size === "l" || size === "xl" ? "s" : size === "m" ? "s" : "xs";
   const radiusSize = size === "xs" ? "s" : size === "s" || size === "m" ? "m" : "l";
   const trigger = useDropdownTrigger();
+  const rowRadius = useControlRadius();
   const [ownRef, setOwnRef] = useOwnRef<HTMLButtonElement>(ref);
   useAgentControl({
     kind: href ? "link" : "button",
@@ -238,7 +240,7 @@ const Button = ({
           ? "radius-none"
           : corners
             ? `radius-${radiusSize}-${corners}`
-            : `radius-${radiusSize}`,
+            : `radius-${rowRadius ?? radiusSize}`,
         "text-decoration-none",
         "button",
         disabled ? "cursor-not-allowed" : "cursor-interactive",

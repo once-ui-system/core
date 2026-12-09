@@ -12,6 +12,7 @@ import { dev } from "../utils/devLogger.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import type { ButtonVariant } from "./Button.js";
 import buttonStyles from "./Button.module.scss";
+import { useControlRadius } from "./ControlLabelContext.js";
 import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerContext.js";
 import { ElementType } from "./ElementType.js";
 import { Flex } from "./Flex.js";
@@ -101,6 +102,7 @@ const IconButton = ({
   const size = sizeProp ?? "m";
   const radiusSize = size === "s" || size === "m" ? "m" : "l";
   const trigger = useDropdownTrigger();
+  const rowRadius = useControlRadius();
 
   // The name is what the caller wrote for people: aria-label, or
   // a tooltip that is plain text. Never the icon key ("chevronRight" is not
@@ -143,7 +145,7 @@ const IconButton = ({
           ? "radius-none"
           : corners
             ? `radius-${radiusSize}-${corners}`
-            : `radius-${radiusSize}`,
+            : `radius-${rowRadius ?? radiusSize}`,
         "text-decoration-none",
         "button",
         disabled ? "cursor-not-allowed" : "cursor-interactive",
