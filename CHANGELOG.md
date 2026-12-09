@@ -42,7 +42,22 @@ item (see `ROADMAP.md`, Week 4).
   (Zod, Valibot, ArkType; core imports none) and/or a `validate` function, which
   may be async. `form.array(path)` gives rows with stable keys, and errors move
   with their rows. The docs add a React Hook Form recipe.
+- **FileTree checkboxes and lazy folders**: `checkable` draws a checkbox on every
+  row. Checking a folder checks everything in it, and a partly checked folder
+  shows a dash (`aria-checked="mixed"`). Space checks, Enter still selects.
+  `checkedIds` / `defaultCheckedIds` / `onCheckedIdsChange` hold the set, folders
+  included once everything in them is checked. A folder with `lazy: true` gets
+  its children from `loadChildren(folder)` the first time it opens, with a
+  loading row while it waits and a Retry when it fails; a checked folder's
+  children arrive checked. `labels` sets the tree's own words.
 
+- **Blocked dates, range presets and range length on `DatePicker` and `DateInput`.**
+  `isDateDisabled(date)` blocks days beside `minDate`/`maxDate`: they draw disabled,
+  the arrow keys pass over them, and a range can't reach across one. With `range`,
+  `presets` puts quick picks beside the calendar (`{ label, range() }`, or `true` for
+  Today, Last 7 days, Last 30 days, This month and Last month from `dateRangePresets()`,
+  named through `labels.presetRanges`), and `minRange`/`maxRange` (days, both ends
+  counted) disable the ends that would make a range too short or too long.
 - **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
   an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
 

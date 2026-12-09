@@ -5,7 +5,12 @@ import type { ChangeDetails } from "../internal/changeDetails.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { CSSUnit } from "../types.js";
 import { fieldLocale } from "../utils/calendarLocale.js";
-import { DatePicker, type DatePickerLabels, type DateRange } from "./DatePicker.js";
+import {
+  DatePicker,
+  type DatePickerLabels,
+  type DateRange,
+  type DateRangePreset,
+} from "./DatePicker.js";
 import { Dropdown } from "./Dropdown.js";
 import { DropdownComboboxContext } from "./DropdownTriggerContext.js";
 import { Flex } from "./Flex.js";
@@ -47,6 +52,8 @@ interface SingleDateInputProps
   timePicker?: boolean;
   minDate?: Date;
   maxDate?: Date;
+  /** Days that can't be picked, beside those outside `minDate` and `maxDate`: see DatePicker. */
+  isDateDisabled?: (date: Date) => boolean;
   /**
    * The locale the field's date and the calendar's month and weekday names
    * are in, as a BCP 47 tag such as "de" or "pt-BR". Without it (or with a
@@ -104,6 +111,7 @@ const SingleDateInput = ({
   timePicker = false,
   minDate,
   maxDate,
+  isDateDisabled,
   locale,
   labels,
   onClick,
@@ -242,6 +250,7 @@ const SingleDateInput = ({
           timePicker={timePicker}
           minDate={minDate}
           maxDate={maxDate}
+          isDateDisabled={isDateDisabled}
           autoFocus={true}
           open={isOpen}
           locale={locale}
@@ -297,6 +306,14 @@ interface RangeDateInputProps
   labels?: DatePickerLabels;
   minDate?: Date;
   maxDate?: Date;
+  /** Days that can't be picked, and a range can't reach across: see DatePicker. */
+  isDateDisabled?: (date: Date) => boolean;
+  /** The shortest range, in days, counting both ends: see DatePicker. */
+  minRange?: number;
+  /** The longest range, in days, counting both ends: see DatePicker. */
+  maxRange?: number;
+  /** Quick picks beside the calendar (`true` for the built-in list): see DatePicker. A pick closes the picker. */
+  presets?: boolean | DateRangePreset[];
 }
 
 interface LocalizedDateRange {
@@ -343,6 +360,10 @@ const RangeDateInput = ({
   labels,
   minDate,
   maxDate,
+  isDateDisabled,
+  minRange,
+  maxRange,
+  presets,
   onClick,
   onKeyDown,
   // Names the dialog. Spread onto both fields, it replaced their own
@@ -470,6 +491,10 @@ const RangeDateInput = ({
         value={range}
         minDate={minDate}
         maxDate={maxDate}
+        isDateDisabled={isDateDisabled}
+        minRange={minRange}
+        maxRange={maxRange}
+        presets={presets}
         onValueChange={handleDateChange}
         autoFocus
         locale={locale}

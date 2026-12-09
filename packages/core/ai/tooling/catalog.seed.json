@@ -293,7 +293,7 @@
     "pairsWith": ["DatePicker", "Form"]
   },
   "DatePicker": {
-    "purpose": "Inline calendar for a date and optional time, with min/max; `range` picks a range",
+    "purpose": "Inline calendar for a date and optional time, min/max, isDateDisabled; `range` picks a range, with presets",
     "tags": ["form"],
     "pairsWith": ["DateInput", "ChartHeader", "Column"]
   },

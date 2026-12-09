@@ -68,6 +68,92 @@ export interface DatePickerLabels {
   am?: string;
   /** The afternoon half of the 12-hour clock. Defaults to the locale's word ("PM" in English). */
   pm?: string;
+  /** With `range` and `presets`, the preset list's accessible name. Defaults to `"Presets"`. */
+  presets?: string;
+  /** The names of the built-in presets (`presets` set to `true`): see `dateRangePresets`. */
+  presetRanges?: DateRangePresetLabels;
+}
+
+/** The names of the built-in range presets. Omitted fields keep the English default. */
+export interface DateRangePresetLabels {
+  /** Defaults to `"Today"`. */
+  today?: string;
+  /** Defaults to `"Last 7 days"`. */
+  last7Days?: string;
+  /** Defaults to `"Last 30 days"`. */
+  last30Days?: string;
+  /** Defaults to `"This month"`. */
+  thisMonth?: string;
+  /** Defaults to `"Last month"`. */
+  lastMonth?: string;
+}
+
+/** One quick pick beside a range calendar: a name, and the range it sets. */
+export interface DateRangePreset {
+  label: string;
+  /**
+   * The range the preset sets, worked out when it is drawn and picked (so
+   * "today" is always today). Times are dropped: each end is its day.
+   */
+  range: () => DateRange;
+}
+
+const DEFAULT_PRESET_LABELS: Required<DateRangePresetLabels> = {
+  today: "Today",
+  last7Days: "Last 7 days",
+  last30Days: "Last 30 days",
+  thisMonth: "This month",
+  lastMonth: "Last month",
+};
+
+/** Midnight of `date`'s day, in local time: the value a calendar day has. */
+const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+/** Whole days from `a` to `b` (negative when `b` is earlier), by calendar day. */
+const daysBetween = (a: Date, b: Date) =>
+  Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / 86_400_000);
+
+/** The day `days` after `date`'s (before, when negative). */
+const addDays = (date: Date, days: number) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+/**
+ * The built-in range presets: Today, Last 7 days and Last 30 days (each
+ * ending today), This month (the 1st to today) and Last month (all of it).
+ * Pass `labels` to name them in another language, and the list to `presets`,
+ * alone or with presets of your own.
+ */
+export function dateRangePresets(labels?: DateRangePresetLabels): DateRangePreset[] {
+  const names = mergeLabels(DEFAULT_PRESET_LABELS, labels);
+  const today = () => startOfDay(new Date());
+  return [
+    { label: names.today, range: () => ({ startDate: today(), endDate: today() }) },
+    {
+      label: names.last7Days,
+      range: () => ({ startDate: addDays(today(), -6), endDate: today() }),
+    },
+    {
+      label: names.last30Days,
+      range: () => ({ startDate: addDays(today(), -29), endDate: today() }),
+    },
+    {
+      label: names.thisMonth,
+      range: () => {
+        const now = today();
+        return { startDate: new Date(now.getFullYear(), now.getMonth(), 1), endDate: now };
+      },
+    },
+    {
+      label: names.lastMonth,
+      range: () => {
+        const now = today();
+        return {
+          startDate: new Date(now.getFullYear(), now.getMonth() - 1, 1),
+          endDate: new Date(now.getFullYear(), now.getMonth(), 0),
+        };
+      },
+    },
+  ];
 }
 
 const DEFAULT_LABELS: Required<Omit<DatePickerLabels, "am" | "pm">> &
@@ -82,6 +168,8 @@ const DEFAULT_LABELS: Required<Omit<DatePickerLabels, "am" | "pm">> &
   minutes: "Minutes",
   am: undefined,
   pm: undefined,
+  presets: "Presets",
+  presetRanges: DEFAULT_PRESET_LABELS,
 };
 
 /** A range of dates, as `<DatePicker range>` and `<DateInput range>` take it. */
@@ -104,6 +192,12 @@ interface CalendarProps
   onValueChange?: (date: Date, details?: ChangeDetails) => void;
   minDate?: Date;
   maxDate?: Date;
+  /**
+   * Days that can't be picked, beside those outside `minDate` and `maxDate`:
+   * a blocked day is drawn disabled and the keys skip it. Called with each
+   * day of the month shown, at local midnight.
+   */
+  isDateDisabled?: (date: Date) => boolean;
   previousMonth?: boolean;
   nextMonth?: boolean;
   timePicker?: boolean;
@@ -206,6 +300,7 @@ const Calendar = ({
   nextMonth = true,
   minDate,
   maxDate,
+  isDateDisabled,
   defaultTime,
   size = "m",
   nested = false,
@@ -583,17 +678,20 @@ const Calendar = ({
     return date >= range.startDate && date <= range.endDate;
   };
 
-  const isOutOfRange = (date: Date) =>
-    (minDate !== undefined && date < minDate) || (maxDate !== undefined && date > maxDate);
+  /** A day that can't be picked: outside `minDate`/`maxDate`, or blocked by `isDateDisabled`. */
+  const isUnavailable = (date: Date) =>
+    (minDate !== undefined && date < minDate) ||
+    (maxDate !== undefined && date > maxDate) ||
+    Boolean(isDateDisabled?.(date));
 
   /**
    * The days of this month that can be picked: the buttons the arrow keys
-   * move through, in order. `minDate` and `maxDate` bound one stretch of
-   * days, so a week down is still 7 of them.
+   * move through, in order. A week down is 7 of them only where no day in
+   * between is blocked.
    */
   const pickableDays: number[] = [];
   for (let day = 1; day <= new Date(currentYear, currentMonth + 1, 0).getDate(); day++) {
-    if (!isOutOfRange(new Date(currentYear, currentMonth, day))) pickableDays.push(day);
+    if (!isUnavailable(new Date(currentYear, currentMonth, day))) pickableDays.push(day);
   }
 
   /** The day of `date` if this month shows it and it can be picked. */
@@ -700,8 +798,7 @@ const Calendar = ({
         range?.startDate && currentDate.getTime() === range.startDate.getTime();
       const isLastInRange = range?.endDate && currentDate.getTime() === range.endDate.getTime();
 
-      // Check if the current date is out of the minDate and maxDate range
-      const isDisabled = (minDate && currentDate < minDate) || (maxDate && currentDate > maxDate);
+      const isDisabled = isUnavailable(currentDate);
 
       // Calculate border radius for disabled days
       let disabledRadius: "left" | "right" | "none" | undefined = undefined;
@@ -713,8 +810,7 @@ const Calendar = ({
         // Look backwards for start of consecutive disabled days
         while (consecutiveDisabledStart > 1) {
           const prevDate = new Date(currentYear, currentMonth, consecutiveDisabledStart - 1);
-          const isPrevDisabled = (minDate && prevDate < minDate) || (maxDate && prevDate > maxDate);
-          if (isPrevDisabled) {
+          if (isUnavailable(prevDate)) {
             consecutiveDisabledStart--;
           } else {
             break;
@@ -724,8 +820,7 @@ const Calendar = ({
         // Look forwards for end of consecutive disabled days
         while (consecutiveDisabledEnd < daysInMonth) {
           const nextDate = new Date(currentYear, currentMonth, consecutiveDisabledEnd + 1);
-          const isNextDisabled = (minDate && nextDate < minDate) || (maxDate && nextDate > maxDate);
-          if (isNextDisabled) {
+          if (isUnavailable(nextDate)) {
             consecutiveDisabledEnd++;
           } else {
             break;
@@ -775,9 +870,10 @@ const Calendar = ({
                 handleDateSelect(currentDate);
               }
             }}
-            onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => {
-              onHover?.(currentDate);
-              setHoveredDate(currentDate);
+            onMouseEnter={() => {
+              // A day that can't be picked doesn't stretch a range's preview.
+              onHover?.(isDisabled ? null : currentDate);
+              setHoveredDate(isDisabled ? null : currentDate);
             }}
             onMouseLeave={() => {
               onHover?.(null);
@@ -1246,6 +1342,27 @@ interface RangeDatePickerProps
   onValueChange?: (range: DateRange, details?: ChangeDetails) => void;
   minDate?: Date;
   maxDate?: Date;
+  /**
+   * Days that can't be picked, beside those outside `minDate` and `maxDate`.
+   * Once a start is picked, a range can't reach across a blocked day either:
+   * the days past it draw disabled.
+   */
+  isDateDisabled?: (date: Date) => boolean;
+  /**
+   * The shortest range, in days, counting both ends. Once a start is picked,
+   * the days that would make it shorter draw disabled (the start stays
+   * pickable, so focus can stay on it).
+   */
+  minRange?: number;
+  /** The longest range, in days, counting both ends: the days past it draw disabled. */
+  maxRange?: number;
+  /**
+   * Quick picks beside the calendar, each a `label` and a `range()`:
+   * `true` shows the built-in list (`dateRangePresets`, named by
+   * `labels.presetRanges`). Picking one sets the range and calls
+   * `onValueChange`; one whose range breaks a rule above is disabled.
+   */
+  presets?: boolean | DateRangePreset[];
   /** How many months show side by side: 1 (the default) or 2. 2.x's `dual` was `months={2}`. */
   months?: 1 | 2;
   size?: CondensedTShirtSizes;
@@ -1270,6 +1387,10 @@ const RangeCalendars = ({
   onValueChange,
   minDate,
   maxDate,
+  isDateDisabled,
+  minRange,
+  maxRange,
+  presets,
   size = "m",
   months = 1,
   autoFocus,
@@ -1278,6 +1399,7 @@ const RangeCalendars = ({
   ...rest
 }: RangeDatePickerProps) => {
   const dual = months === 2;
+  const names = mergeLabels(DEFAULT_LABELS, labels);
   const initial = value ?? defaultValue;
   const [internalValue, setInternalValue] = useState<DateRange>({
     startDate: initial?.startDate || undefined,
@@ -1313,6 +1435,15 @@ const RangeCalendars = ({
   }, [value]);
 
   const handleDateChange = (date: Date) => {
+    if (
+      internalValue.startDate &&
+      !internalValue.endDate &&
+      minRange !== undefined &&
+      Math.abs(daysBetween(internalValue.startDate, date)) + 1 < minRange
+    ) {
+      // The start picked again, with a `minRange` it can't meet alone: it stays the start.
+      return;
+    }
     if (!internalValue.startDate || (internalValue.startDate && internalValue.endDate)) {
       // A new selection starts.
       const newRange = { startDate: date, endDate: undefined };
@@ -1338,6 +1469,87 @@ const RangeCalendars = ({
 
   const secondMonth = new Date(currentYear, currentMonth + 1, 1);
 
+  /** A day outside `minDate`/`maxDate` or blocked by `isDateDisabled`. */
+  const isUnavailable = (date: Date) =>
+    (minDate !== undefined && date < minDate) ||
+    (maxDate !== undefined && date > maxDate) ||
+    Boolean(isDateDisabled?.(date));
+
+  /** The start picked, while the end is still to come. */
+  const pendingStart =
+    internalValue.startDate && !internalValue.endDate
+      ? startOfDay(internalValue.startDate)
+      : undefined;
+
+  /**
+   * The nearest blocked days on either side of a pending start, looked for
+   * only as far as the months on show: a range can't reach across them. The
+   * days beyond can't be picked in any case until their month is shown.
+   */
+  let blockedAfter: Date | undefined;
+  let blockedBefore: Date | undefined;
+  if (pendingStart && isDateDisabled) {
+    const firstShown = new Date(currentYear, currentMonth, 1);
+    const lastShown = new Date(currentYear, currentMonth + (dual ? 2 : 1), 0);
+    for (let d = addDays(pendingStart, 1); d <= lastShown; d = addDays(d, 1)) {
+      if (isDateDisabled(d)) {
+        blockedAfter = d;
+        break;
+      }
+    }
+    for (let d = addDays(pendingStart, -1); d >= firstShown; d = addDays(d, -1)) {
+      if (isDateDisabled(d)) {
+        blockedBefore = d;
+        break;
+      }
+    }
+  }
+
+  /** What the calendars draw disabled: blocked days, and ends the range rules refuse. */
+  const isDayDisabled = (date: Date) => {
+    if (isDateDisabled?.(date)) return true;
+    if (!pendingStart) return false;
+    const span = Math.abs(daysBetween(pendingStart, date)) + 1;
+    if (span === 1) return false;
+    if (minRange !== undefined && span < minRange) return true;
+    if (maxRange !== undefined && span > maxRange) return true;
+    if (blockedAfter && date > blockedAfter) return true;
+    if (blockedBefore && date < blockedBefore) return true;
+    return false;
+  };
+
+  /** Whether a whole range keeps every rule: bounds, blocked days, length. */
+  const rangeAllowed = (start: Date, end: Date) => {
+    const span = daysBetween(start, end) + 1;
+    if (span < 1) return false;
+    if (minRange !== undefined && span < minRange) return false;
+    if (maxRange !== undefined && span > maxRange) return false;
+    for (let d = start; d <= end; d = addDays(d, 1)) {
+      if (isUnavailable(d)) return false;
+    }
+    return true;
+  };
+
+  const presetList =
+    presets === true ? dateRangePresets(names.presetRanges) : presets ? presets : [];
+
+  /** A preset's range as days, earliest first. */
+  const presetRange = (preset: DateRangePreset) => {
+    const { startDate, endDate } = preset.range();
+    if (!startDate || !endDate) return undefined;
+    const [start, end] = [startOfDay(startDate), startOfDay(endDate)].sort(
+      (a, b) => a.getTime() - b.getTime(),
+    );
+    return { startDate: start, endDate: end };
+  };
+
+  const handlePreset = (next: { startDate: Date; endDate: Date }) => {
+    if (!reportChange(onValueChange, next)) return;
+    setInternalValue(next);
+    setCurrentMonth(next.startDate.getMonth());
+    setCurrentYear(next.startDate.getFullYear());
+  };
+
   const preview =
     !internalValue.startDate || internalValue.endDate || !hoveredDate
       ? null
@@ -1353,12 +1565,50 @@ const RangeCalendars = ({
       {...rest}
       style={placed ? rest.style : { ...rest.style, visibility: "hidden" }}
     >
+      {presetList.length > 0 && (
+        <Column
+          role="group"
+          aria-label={names.presets}
+          gap="2"
+          minWidth={10}
+          paddingRight="16"
+          borderRight="neutral-alpha-weak"
+        >
+          {presetList.map((preset) => {
+            const next = presetRange(preset);
+            const allowed = next ? rangeAllowed(next.startDate, next.endDate) : false;
+            const active =
+              next !== undefined &&
+              internalValue.startDate?.getTime() === next.startDate.getTime() &&
+              internalValue.endDate?.getTime() === next.endDate.getTime();
+            return (
+              <Button
+                key={preset.label}
+                type="button"
+                size="s"
+                weight="default"
+                variant={active ? "secondary" : "tertiary"}
+                fillWidth
+                horizontal="start"
+                aria-pressed={active}
+                disabled={!allowed}
+                onClick={() => {
+                  if (next && allowed) handlePreset(next);
+                }}
+              >
+                {preset.label}
+              </Button>
+            );
+          })}
+        </Column>
+      )}
       <Calendar
         value={internalValue.startDate}
         onValueChange={handleDateChange}
         highlight={preview || internalValue}
         minDate={minDate}
         maxDate={maxDate}
+        isDateDisabled={isDayDisabled}
         size={size}
         nextMonth={!dual}
         currentMonth={currentMonth}
@@ -1376,6 +1626,7 @@ const RangeCalendars = ({
           highlight={preview || internalValue}
           minDate={minDate}
           maxDate={maxDate}
+          isDateDisabled={isDayDisabled}
           previousMonth={false}
           size={size}
           currentMonth={secondMonth.getMonth()}

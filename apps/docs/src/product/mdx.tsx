@@ -198,6 +198,7 @@ import {
   BasicDatePickerExample,
   BasicDateRangeInputExample,
   BasicDialog,
+  BlockedDatesDatePickerExample,
   BasicDropdown,
   BasicEmojiPickerDropdown,
   BasicRawDropdown,
@@ -244,8 +245,11 @@ import {
   DataTableToolbarExample,
   DateInputExample,
   DateRangeInputExamples,
+  DateRangeInputPresetsExample,
+  DateRangeLengthExample,
   DateRangePickerExample,
   DateRangePickerPresetsExample,
+  DateRangeWithPresetsExample,
   DateTimeInputExample,
   DateTimePickerExample,
   DescriptionRawDropdown,
@@ -353,6 +357,7 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
+import { FileTreeLazyExample } from "@/product/FileTreeLazyExample";
 import { UseFormExample } from "@/product/UseFormExample";
 import { WorkspaceExample } from "@/product/WorkspaceExample";
 import {
@@ -635,6 +640,10 @@ const mdxComponents = createMdxComponents({
   LocalizedDatePickerExample,
   DateRangePickerExample,
   DateRangePickerPresetsExample,
+  BlockedDatesDatePickerExample,
+  DateRangeWithPresetsExample,
+  DateRangeLengthExample,
+  DateRangeInputPresetsExample,
   BasicDateRangeInputExample,
   CustomLabelDateRangeInputExample,
   DateRangeInputExamples,
@@ -679,6 +688,7 @@ const mdxComponents = createMdxComponents({
   StylePanelSiteExample,
   WorkspaceExample,
   UseFormExample,
+  FileTreeLazyExample,
   FamilyFooterExample,
   BasicSwitch,
   SwitchWithFeedback,
