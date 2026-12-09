@@ -13,6 +13,21 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-09
+
+Minor. Forms get state (`useForm`), `FileTree` gets checkboxes and lazy folders, `DatePicker`
+gets blocked dates and range presets, and about 40 components read right to left and take
+locale packs (Hungarian, German, French, Spanish, Arabic) through `LabelsProvider`. Personal
+settings move into a dialog (`SettingsDialog` in blocks), apps get billing blocks that never
+load Stripe.js and a standard OAuth consent screen, and every app's sidebar can match one
+compact spec: tighter Nav rows, small strong `NavSection` headings and a 32px
+`WorkspaceSwitcher`. Also new: `SkipLink`, `MapModel` (3D models on a `Map`), paste to
+upload in the media pickers and `SplitView defaultPanel`; a `Map` whose GPU fails now shows
+its fallback. Two visual changes: normal Nav rows sit 8px tighter, and controls in pill
+`Setting` rows are fully round (see Changed).
+`foundations`, `fx` and `blocks` are 3.5.0 too (blocks needs core 3.5); the CLI is 0.4.0
+(`once-ui create --payments`).
+
 ### Added
 
 - **`OAuthConsent`** (`@once-ui-system/blocks`): the MCP / OAuth consent
@@ -114,6 +129,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Pill `Setting` rows round their controls.** A `Button`, `IconButton`, `ToggleButton` or
+  `Input` inside `Setting variant="pill"` takes a fully round radius, so it follows the
+  row's shape; a `Dropdown` panel opened from the row keeps its normal radius.
+
 - **Nav rows sit tighter.** A normal or spacious `Nav`'s rows narrow the button's
   side padding from 16px to 8px, so the icon sits 16px into the row instead of
   24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
@@ -144,6 +163,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`Map` stops at the first GPU failure.** When the browser can't compile MapLibre's
+  shaders, the map removes itself and shows its "map unavailable" fallback, instead of
+  throwing from the render loop many times a second. Tile and sprite misses are still
+  ignored.
 - **RTL: styles that were left and right are start and end.** Chat bubbles' joined
   corners, ConversationItem, Alarm rows' state edge, Table alignment and its sticky
   actions column, Switch's thumb, Slider's fill and thumbs, the floating Input
