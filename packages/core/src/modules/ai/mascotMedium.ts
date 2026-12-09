@@ -27,9 +27,6 @@ export const MASCOT_MEDIUMS: readonly MascotMedium[] = [
   "toon",
 ];
 
-export const isMascotMedium = (value: unknown): value is MascotMedium =>
-  typeof value === "string" && (MASCOT_MEDIUMS as readonly string[]).includes(value);
-
 /** Which part of the mascot a medium's filter wraps. */
 export function mediumTarget(medium: MascotMedium): "none" | "skin" | "body" | "all" {
   switch (medium) {

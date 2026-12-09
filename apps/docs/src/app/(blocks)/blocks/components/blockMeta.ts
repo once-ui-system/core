@@ -43,9 +43,3 @@ export function findCategoryGroupTitle(category: string): string | undefined {
   const group = findCategoryGroup(category);
   return group ? (blocks as Record<string, BlockSection>)[group]?.title : undefined;
 }
-
-/** `/blocks/hero` → `hero`; anything outside the blocks surface → undefined. */
-export function categoryFromPathname(pathname: string | null): string | undefined {
-  const match = pathname?.match(/\/blocks\/([^/?#]+)/);
-  return match?.[1];
-}

@@ -684,57 +684,6 @@ export interface TextLayoutProps {
 }
 
 /**
- * `Text` and `Heading` resolve these the way `Flex` does: a class where
- * foundations generates one, an inline value where a class cannot hold it.
- *
- * Both accepted every one of these props in their types and read none of
- * them, so `pointerEvents`, `overflow`, `zIndex`, `top` and the rest reached
- * the DOM as attributes that did nothing.
- */
-export function textLayout({
-  gap,
-  top,
-  right,
-  bottom,
-  left,
-  translateX,
-  translateY,
-  position,
-  overflow,
-  overflowX,
-  overflowY,
-  scrollbar = "minimal",
-  pointerEvents,
-  transition,
-  zIndex,
-}: TextLayoutProps): { classes: (string | false | undefined)[]; style: CSSProperties } {
-  const offsets = { top, right, bottom, left };
-  return {
-    classes: [
-      position && `position-${position}`,
-      overflow && `overflow-${overflow}`,
-      overflowX && `overflow-x-${overflowX}`,
-      overflowY && `overflow-y-${overflowY}`,
-      (scrollsOn(overflow) || scrollsOn(overflowX) || scrollsOn(overflowY)) &&
-        `scrollbar-${scrollbar}`,
-      pointerEvents && `pointer-events-${pointerEvents}`,
-      transition && `transition-${transition}`,
-      zIndex !== undefined && `z-index-${zIndex}`,
-      // `-1` laps bordered children onto each other; with no direction, in a row.
-      gap === "-1" ? "g-horizontal--1" : spacingClass("g", gap),
-      ...OFFSET_SIDES.map(
-        (side) => isOffsetToken(offsets[side]) && `offset-${side}-${offsets[side]}`,
-      ),
-    ],
-    style: withTokenLengths({
-      gap: spacingValue(gap),
-      ...offsetStyle(offsets),
-      transform: translateTransform(translateX, translateY),
-    }),
-  };
-}
-
-/**
  * The class for a `vertical` value: on a row it is `align-items`, on a column
  * `justify-content`. `"baseline"` is an `align-items` value only, so it stays
  * there whatever the direction (`justify-content: baseline` does not exist).

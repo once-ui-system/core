@@ -35,8 +35,3 @@ export const lastInputWasKeyboard = () => {
   listen();
   return keyboard;
 };
-
-/** Test helper: forget the last input. */
-export const resetInputModality = () => {
-  keyboard = false;
-};

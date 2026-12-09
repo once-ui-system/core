@@ -46,12 +46,6 @@ export function agentControls(): AgentControl[] {
   return Array.from(controls.values());
 }
 
-/** Hear controls arrive and leave. */
-export function onAgentControls(listener: Listener): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
 export function registerAgentControl(spec: () => AgentControlSpec): () => void {
   const control: AgentControl = { id: nextId++, spec };
   controls.set(control.id, control);
