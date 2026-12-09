@@ -49,7 +49,8 @@ const SLICE_MEDIAN = 800;
 // BillingProvider's slice (the adapter and its types) and the labels type;
 // the blocks inside the provider take no adapter, so their slices stay small.
 // +1,000 (8 Dec 2026): MapModel, a 3D model on a Map.
-const SLICE_TOTAL = 321_000;
+// +2,000 (9 Dec 2026): the four OAuth consent blocks.
+const SLICE_TOTAL = 323_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -76,7 +77,8 @@ describe("ai harness byte budgets", () => {
 
   it("keeps the component index small", () => {
     // 4,850 (7 Dec 2026): the billing blocks' names.
-    expect(over(path.join(AI, "index.md"), 4_850)).toBeNull();
+    // 5,000 (9 Dec 2026): the OAuth consent blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_000)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
