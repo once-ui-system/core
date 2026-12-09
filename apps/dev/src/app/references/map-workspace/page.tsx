@@ -2,6 +2,7 @@
 
 import {
   Avatar,
+  Button,
   Card,
   Column,
   Grid,
@@ -20,9 +21,10 @@ import {
   ToggleButton,
 } from "@once-ui-system/core";
 import { Sparkline } from "@once-ui-system/core/data";
-import { Map as MapView, MapMarker, MapRoute, useMap } from "@once-ui-system/core/map";
+import { MapMarker, MapRoute, Map as MapView, useMap } from "@once-ui-system/core/map";
 import { MapModel, resolveSceneColor } from "@once-ui-system/core/scene";
-import { useEffect, useMemo, useState } from "react";
+import { CountFx } from "@once-ui-system/fx";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { along, fleet, type Truck, type TruckStatus } from "./fleet";
 import { buildTruck } from "./truck";
 
@@ -35,7 +37,10 @@ import { buildTruck } from "./truck";
 
 const BRAND = "#2ec4cf";
 
-const STATUS: Record<TruckStatus, { label: string; tone: "brand" | "warning" | "neutral" | "danger" }> = {
+const STATUS: Record<
+  TruckStatus,
+  { label: string; tone: "brand" | "warning" | "neutral" | "danger" }
+> = {
   onRoute: { label: "On route", tone: "brand" },
   loading: { label: "Loading", tone: "warning" },
   idle: { label: "Idle", tone: "neutral" },
@@ -46,6 +51,18 @@ const deliveries = [118, 126, 121, 134, 142, 139, 151, 158, 164, 171, 176, 182];
 const onTime = [93.1, 94.0, 93.6, 94.8, 95.2, 94.9, 95.8, 96.1, 95.7, 96.3, 96.0, 96.4];
 const fuel = [3880, 3760, 3810, 3690, 3640, 3600, 3570, 3540, 3500, 3470, 3440, 3420];
 const idleMinutes = [41, 38, 44, 36, 33, 35, 31, 29, 30, 27, 26, 24];
+
+/** Today's numbers for each filter, so the tiles follow the chips. */
+const TODAY: Record<
+  "all" | TruckStatus,
+  { deliveries: number; onTime: number; fuel: number; idle: number }
+> = {
+  all: { deliveries: 182, onTime: 96.4, fuel: 3420, idle: 24 },
+  onRoute: { deliveries: 121, onTime: 98.1, fuel: 2210, idle: 9 },
+  loading: { deliveries: 23, onTime: 95.0, fuel: 410, idle: 41 },
+  idle: { deliveries: 0, onTime: 0, fuel: 0, idle: 0 },
+  alert: { deliveries: 38, onTime: 81.5, fuel: 800, idle: 12 },
+};
 
 /** Seconds since the page opened, at 30 frames a second; still when motion is reduced. */
 function useClock(): number {
@@ -105,13 +122,60 @@ function QuietSkyline() {
   return null;
 }
 
-function Fleet({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+/**
+ * Opens on a wide view of the city and flies down into the workspace's
+ * camera, then follows the truck you pick. Still when motion is reduced.
+ */
+function Camera({ selected, time }: { selected: string; time: number }) {
+  const { map, styleVersion } = useMap();
+  const flown = useRef(false);
+  const first = useRef(selected);
+  useEffect(() => {
+    if (styleVersion === 0 || flown.current) return;
+    flown.current = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const target = {
+      center: map.getCenter(),
+      zoom: map.getZoom(),
+      pitch: map.getPitch(),
+      bearing: map.getBearing(),
+    };
+    map.jumpTo({ zoom: target.zoom - 1.9, pitch: 24, bearing: target.bearing - 42 });
+    map.flyTo({ ...target, duration: 3400, curve: 1.2, essential: true });
+  }, [map, styleVersion]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: follow only when the pick changes, not every tick
+  useEffect(() => {
+    if (selected === first.current) return;
+    const truck = fleet.find((t) => t.id === selected);
+    if (!truck || truck.path.length < 2) return;
+    const { position } = along(truck.path, progressOf(truck, time));
+    map.easeTo({
+      center: position as [number, number],
+      zoom: 15.4,
+      pitch: 62,
+      duration: 1800,
+      essential: true,
+    });
+  }, [map, selected]);
+  return null;
+}
+
+function Fleet({
+  selected,
+  onSelect,
+  statusOf,
+}: {
+  selected: string;
+  onSelect: (id: string) => void;
+  statusOf: (truck: Truck) => TruckStatus;
+}) {
   const time = useClock();
   // One truck object per vehicle, made once.
   const models = useMemo(() => Object.fromEntries(fleet.map((t) => [t.id, buildTruck(BRAND)])), []);
 
   return (
     <>
+      <Camera selected={selected} time={time} />
       {fleet.map((truck) => {
         if (truck.path.length < 2) return null;
         const active = truck.id === selected;
@@ -142,28 +206,77 @@ function Fleet({ selected, onSelect }: { selected: string; onSelect: (id: string
       {fleet.map((truck) => {
         const { position } = along(truck.path, progressOf(truck, time));
         const active = truck.id === selected;
-        const status = STATUS[truck.status];
+        const status = STATUS[statusOf(truck)];
         return (
-          <MapMarker key={`label-${truck.id}`} position={position} offset={[0, -48]} active={active}>
-            <Card
-              onClick={() => onSelect(truck.id)}
-              direction="row"
-              cursor="interactive"
-              gap="8"
-              vertical="center"
-              paddingX="12"
-              paddingY="4"
-              radius="full"
-              background={active ? "brand-strong" : "overlay"}
-              backdropBlur="m"
-              border={active ? "brand-strong" : "neutral-alpha-medium"}
-              shadow="m"
-            >
-              <StatusIndicator size="s" tone={status.tone === "neutral" ? "neutral" : status.tone} />
-              <Text textVariant="label-strong-xs" onBackground={active ? "neutral-strong" : "neutral-medium"}>
-                {truck.plate}
-              </Text>
-            </Card>
+          <MapMarker
+            key={`label-${truck.id}`}
+            position={position}
+            offset={[0, -48]}
+            active={active}
+          >
+            {active ? (
+              <Column
+                gap="8"
+                padding="12"
+                radius="l"
+                minWidth="12rem"
+                background="overlay"
+                backdropBlur="l"
+                border="brand-alpha-medium"
+                shadow="l"
+              >
+                <Row gap="8" vertical="center">
+                  <StatusIndicator
+                    size="s"
+                    tone={status.tone === "neutral" ? "neutral" : status.tone}
+                  />
+                  <Text textVariant="label-strong-s">{truck.plate}</Text>
+                  <Row flex={1} />
+                  <Tag size="s" tone={status.tone} label={status.label} />
+                </Row>
+                <Row gap="16">
+                  <Column gap="2">
+                    <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                      Speed
+                    </Text>
+                    <Text textVariant="label-strong-m">
+                      {truck.lap ? `${44 + (Math.round(time * 3) % 9)} km/h` : "Parked"}
+                    </Text>
+                  </Column>
+                  <Column gap="2">
+                    <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                      Load
+                    </Text>
+                    <Text textVariant="label-strong-m">
+                      {truck.cargo.split(" · ")[1] ?? truck.cargo}
+                    </Text>
+                  </Column>
+                </Row>
+              </Column>
+            ) : (
+              <Card
+                onClick={() => onSelect(truck.id)}
+                direction="row"
+                cursor="interactive"
+                gap="8"
+                vertical="center"
+                paddingX="12"
+                paddingY="4"
+                radius="full"
+                background="overlay"
+                backdropBlur="m"
+                border="neutral-alpha-medium"
+                shadow="m"
+              >
+                <StatusIndicator
+                  size="s"
+                  tone={status.tone === "neutral" ? "neutral" : status.tone}
+                />
+                <Text textVariant="label-strong-xs" onBackground="neutral-medium">
+                  {truck.plate}
+                </Text>
+              </Card>
+            )}
           </MapMarker>
         );
       })}
@@ -181,9 +294,28 @@ const glass = {
 export default function MapWorkspace() {
   const [selected, setSelected] = useState("hc-214");
   const [filter, setFilter] = useState<"all" | TruckStatus>("all");
+  const [rerouted, setRerouted] = useState<string[]>([]);
+  const [rerouting, setRerouting] = useState(false);
+  // The tiles count up from zero once the page has settled.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const statusOf = (t: Truck): TruckStatus => (rerouted.includes(t.id) ? "onRoute" : t.status);
   const truck = fleet.find((t) => t.id === selected) ?? fleet[0];
-  const shown = filter === "all" ? fleet : fleet.filter((t) => t.status === filter);
-  const count = (status: TruckStatus) => fleet.filter((t) => t.status === status).length;
+  const shown = filter === "all" ? fleet : fleet.filter((t) => statusOf(t) === filter);
+  const count = (status: TruckStatus) => fleet.filter((t) => statusOf(t) === status).length;
+  const today = ready ? TODAY[filter] : { deliveries: 0, onTime: 0, fuel: 0, idle: 0 };
+  const reroute = () => {
+    setRerouting(true);
+    window.setTimeout(() => {
+      setRerouted((ids) => [...ids, truck.id]);
+      setRerouting(false);
+    }, 900);
+  };
+  const late = fleet.find((t) => t.status === "alert");
+  const lateFixed = late ? rerouted.includes(late.id) : false;
 
   return (
     <StyleScope
@@ -201,7 +333,16 @@ export default function MapWorkspace() {
         surfaceBackground: "#121a21",
       }}
     >
-      <Column position="fixed" top="0" left="0" right="0" bottom="0" zIndex={10} overflow="hidden" background="page">
+      <Column
+        position="fixed"
+        top="0"
+        left="0"
+        right="0"
+        bottom="0"
+        zIndex={10}
+        overflow="hidden"
+        background="page"
+      >
         <MapView
           fill
           radius="none"
@@ -212,12 +353,29 @@ export default function MapWorkspace() {
           labels={{ map: "Halden & Co fleet map" }}
         >
           <QuietSkyline />
-          <Fleet selected={selected} onSelect={setSelected} />
+          <Fleet selected={selected} onSelect={setSelected} statusOf={statusOf} />
         </MapView>
 
         {/* Top bar: brand, search, filters */}
-        <Row position="absolute" top="16" left="16" right="16" gap="12" vertical="center" pointerEvents="none">
-          <Row {...glass} radius="full" paddingLeft="4" paddingRight="16" paddingY="4" gap="8" vertical="center" pointerEvents="auto">
+        <Row
+          position="absolute"
+          top="16"
+          left="16"
+          right="16"
+          gap="12"
+          vertical="center"
+          pointerEvents="none"
+        >
+          <Row
+            {...glass}
+            radius="full"
+            paddingLeft="4"
+            paddingRight="16"
+            paddingY="4"
+            gap="8"
+            vertical="center"
+            pointerEvents="auto"
+          >
             <Row solid="brand-strong" radius="full" width={32} height={32} center>
               <Icon name="truck" size="xs" onSolid="brand-strong" />
             </Row>
@@ -254,7 +412,15 @@ export default function MapWorkspace() {
             ))}
           </Row>
           <Row flex={1} />
-          <Row {...glass} radius="full" padding="4" gap="8" vertical="center" pointerEvents="auto" s={{ hide: true }}>
+          <Row
+            {...glass}
+            radius="full"
+            padding="4"
+            gap="8"
+            vertical="center"
+            pointerEvents="auto"
+            s={{ hide: true }}
+          >
             <IconButton icon="bell" variant="ghost" size="m" aria-label="Alerts" />
             <Avatar size="m" value="HV" />
             <Column gap="2" paddingRight="12">
@@ -276,7 +442,15 @@ export default function MapWorkspace() {
           padding="4"
           s={{ hide: true }}
         >
-          <Nav collapsed rail density="compact" variant="subtle" gap="4">
+          <Nav
+            collapsed
+            expandOnHover
+            expandedWidth={192}
+            rail
+            density="compact"
+            variant="subtle"
+            gap="4"
+          >
             <NavItem icon="grid" label="Overview" selected href="#" />
             <NavItem icon="map" label="Live map" href="#" />
             <NavItem icon="truck" label="Vehicles" href="#" badge={fleet.length} />
@@ -310,7 +484,7 @@ export default function MapWorkspace() {
               size="s"
               icon="checkCircle"
               label="Deliveries"
-              value="182"
+              value={<CountFx value={today.deliveries} effect="wheel" duration={1200} />}
               delta={{ label: "Ahead", direction: "up", tone: "success" }}
               chart={<Sparkline data={deliveries} variant="area" color="brand" height={28} />}
             />
@@ -318,7 +492,14 @@ export default function MapWorkspace() {
               size="s"
               icon="time"
               label="On time"
-              value="96.4%"
+              value={
+                <CountFx
+                  value={today.onTime}
+                  decimals={1}
+                  duration={1200}
+                  format={(v) => `${v.toFixed(1)}%`}
+                />
+              }
               delta={{ label: "0.4", direction: "up", tone: "success" }}
               chart={<Sparkline data={onTime} color="brand" height={28} showLast />}
             />
@@ -326,7 +507,7 @@ export default function MapWorkspace() {
               size="s"
               icon="bolt"
               label="Fuel, litres"
-              value="3,420"
+              value={<CountFx value={today.fuel} separator="," duration={1200} />}
               delta={{ label: "6%", direction: "down", tone: "success" }}
               chart={<Sparkline data={fuel} variant="bar" color="brand-alpha-medium" height={28} />}
             />
@@ -334,7 +515,7 @@ export default function MapWorkspace() {
               size="s"
               icon="hourglass"
               label="Idle, min"
-              value="24"
+              value={<CountFx value={today.idle} duration={1200} />}
               delta={{ label: "Falling", direction: "down", tone: "success" }}
               chart={<Sparkline data={idleMinutes} color="warning" height={28} />}
             />
@@ -349,7 +530,7 @@ export default function MapWorkspace() {
           </Row>
           <Column gap="4">
             {shown.map((t) => {
-              const status = STATUS[t.status];
+              const status = STATUS[statusOf(t)];
               const active = t.id === selected;
               return (
                 <Card
@@ -381,16 +562,49 @@ export default function MapWorkspace() {
           <Text textVariant="label-strong-s" onBackground="neutral-weak" marginTop="4">
             Alerts
           </Text>
-          <Row gap="12" padding="12" radius="l" background="danger-alpha-weak" border="danger-alpha-medium" vertical="center">
-            <Icon name="warning" size="s" onBackground="danger-medium" />
-            <Column flex={1} gap="2">
-              <Text textVariant="label-strong-s">HC-342 is 18 min late</Text>
-              <Text textVariant="label-default-xs" onBackground="neutral-weak">
-                Roadworks on Rákóczi út · 2 stops affected
-              </Text>
-            </Column>
-          </Row>
-          <Row gap="12" padding="12" radius="l" background="warning-alpha-weak" border="warning-alpha-medium" vertical="center">
+          {lateFixed ? (
+            <Row
+              gap="12"
+              padding="12"
+              radius="l"
+              background="success-alpha-weak"
+              border="success-alpha-medium"
+              vertical="center"
+            >
+              <Icon name="checkCircle" size="s" onBackground="success-medium" />
+              <Column flex={1} gap="2">
+                <Text textVariant="label-strong-s">HC-342 rerouted via Hungária krt.</Text>
+                <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                  Now 6 min late · both stops kept
+                </Text>
+              </Column>
+            </Row>
+          ) : (
+            <Row
+              gap="12"
+              padding="12"
+              radius="l"
+              background="danger-alpha-weak"
+              border="danger-alpha-medium"
+              vertical="center"
+            >
+              <Icon name="warning" size="s" onBackground="danger-medium" />
+              <Column flex={1} gap="2">
+                <Text textVariant="label-strong-s">HC-342 is 18 min late</Text>
+                <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                  Roadworks on Rákóczi út · 2 stops affected
+                </Text>
+              </Column>
+            </Row>
+          )}
+          <Row
+            gap="12"
+            padding="12"
+            radius="l"
+            background="warning-alpha-weak"
+            border="warning-alpha-medium"
+            vertical="center"
+          >
             <Icon name="time" size="s" onBackground="warning-medium" />
             <Column flex={1} gap="2">
               <Text textVariant="label-strong-s">Bay 3 loading runs long</Text>
@@ -422,7 +636,11 @@ export default function MapWorkspace() {
                 {truck.from} → {truck.to}
               </Text>
             </Column>
-            <Tag size="s" tone={STATUS[truck.status].tone} label={STATUS[truck.status].label} />
+            <Tag
+              size="s"
+              tone={STATUS[statusOf(truck)].tone}
+              label={STATUS[statusOf(truck)].label}
+            />
           </Row>
           <Row vertical="center" gap="12">
             <Avatar size="m" value={truck.initials} statusIndicator={{ tone: "success" }} />
@@ -432,8 +650,18 @@ export default function MapWorkspace() {
               </Text>
               <Text textVariant="label-strong-s">{truck.driver}</Text>
             </Column>
-            <IconButton icon="phone" variant="secondary" size="m" aria-label={`Call ${truck.driver}`} />
-            <IconButton icon="chat" variant="secondary" size="m" aria-label={`Message ${truck.driver}`} />
+            <IconButton
+              icon="phone"
+              variant="secondary"
+              size="m"
+              aria-label={`Call ${truck.driver}`}
+            />
+            <IconButton
+              icon="chat"
+              variant="secondary"
+              size="m"
+              aria-label={`Message ${truck.driver}`}
+            />
           </Row>
           <Column gap="8">
             <Row horizontal="between">
@@ -444,8 +672,22 @@ export default function MapWorkspace() {
                 ETA 14:20
               </Text>
             </Row>
-            <ProgressBar value={(truck.stops[0] / truck.stops[1]) * 100} showLabel={false} size="s" />
+            <ProgressBar
+              value={(truck.stops[0] / truck.stops[1]) * 100}
+              showLabel={false}
+              size="s"
+            />
           </Column>
+          {truck.status === "alert" && !rerouted.includes(truck.id) && (
+            <Button
+              fillWidth
+              size="m"
+              prefixIcon="map"
+              loading={rerouting}
+              label="Reroute around roadworks"
+              onClick={reroute}
+            />
+          )}
         </Column>
       </Column>
     </StyleScope>
