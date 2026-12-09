@@ -5,7 +5,7 @@ import { useId } from "react";
 import type { CSSUnit } from "../types.js";
 import { sizeValue } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
-import { ControlLabelContext } from "./ControlLabelContext.js";
+import { ControlLabelContext, ControlRadiusContext } from "./ControlLabelContext.js";
 import type { Flex } from "./Flex.js";
 import { Row } from "./Row.js";
 import { Text } from "./Text.js";
@@ -132,7 +132,10 @@ const SettingRow = ({
         }}
       >
         <ControlLabelContext.Provider value={label ? labelId : undefined}>
-          {children}
+          {/* A round row rounds its controls, so their corners follow the pill. */}
+          <ControlRadiusContext.Provider value={pill ? "full" : undefined}>
+            {children}
+          </ControlRadiusContext.Provider>
         </ControlLabelContext.Provider>
       </Row>
     </Row>

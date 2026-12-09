@@ -10,3 +10,14 @@ import { createContext, useContext } from "react";
 export const ControlLabelContext = createContext<string | undefined>(undefined);
 
 export const useControlLabel = () => useContext(ControlLabelContext);
+
+/**
+ * The radius a control takes from the row it sits in. A `Setting` pill row is
+ * fully rounded, so the buttons and fields inside it are too (`"full"`): a
+ * square-cornered control in a round row reads as a mistake. `Dropdown` resets
+ * it for its panel, so a picker opened from the row keeps its own radii.
+ * A control given `corners` keeps them.
+ */
+export const ControlRadiusContext = createContext<"full" | undefined>(undefined);
+
+export const useControlRadius = () => useContext(ControlRadiusContext);
