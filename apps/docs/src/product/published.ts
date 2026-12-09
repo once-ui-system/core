@@ -3,22 +3,6 @@ import { gunzipSync } from "node:zlib";
 import { type Platform, platformOfSlug } from "@/resources/platforms";
 import { currentVersion } from "@/resources/versions";
 import type { Availability } from "./availability";
-
-/**
- * Which pages document something the published package does not export yet.
- *
- * Read from npm, not written by hand. A hand-kept `status: "unreleased"` went
- * stale the moment 2.2.0 published: Tabs, VisuallyHidden and a dozen others
- * kept saying "Soon" on the live site after they had shipped. Now a page is
- * marked only while the name it documents is missing from the package a reader
- * would install today, so the mark clears itself when the release lands.
- *
- * The pages that use this revalidate hourly. The registry read refreshes on a
- * shorter clock so its cache does not stack on the page's: both are
- * stale-while-revalidate, and at the same interval a release could take two
- * hours to show. A release now shows within about an hour, without a redeploy.
- */
-export const RELEASE_REVALIDATE_SECONDS = 3600;
 const REGISTRY_REVALIDATE_SECONDS = 300;
 
 /**
