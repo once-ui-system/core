@@ -1,0 +1,19 @@
+{
+ "name": "BillingOverview",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "plansHref": "string",
+  "onChangePlan": "() => void"
+ },
+ "tags": [
+  "billing",
+  "settings"
+ ],
+ "pairsWith": [
+  "BillingProvider",
+  "PlanPicker",
+  "InvoiceList"
+ ],
+ "mixinsRef": []
+}

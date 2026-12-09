@@ -1,11 +1,11 @@
 # Form
-Grid of form fields with one density, and an onSubmit whose promise drives a pending state
+Grid of form fields with one density, and an onSubmit whose promise drives a pending state; useForm holds values and errors
 - density?: "stacked" | "tight" | "spacious" = tight
 - columns?: FormColumns
 - size?: FieldSize
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
-- pending?: boolean
+- noValidate, pending?: boolean
 - className?: string
 - style?: React.CSSProperties
 - children?: React.ReactNode

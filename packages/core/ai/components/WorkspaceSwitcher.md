@@ -9,6 +9,7 @@ Workspace or org switcher: current pinned, groups, search; bottom sheet on phone
 - loading, defaultOpen?: boolean = false
 - onCreate?: () => void
 - footer, trigger?: ReactNode
+- size?: "s" | "m" = m
 - mobileBelow?: "xs" | "s" | "m" | "l" | false = s
 - minWidth?: number | `${number}rem` | `${number}px` = 20rem
 - open?: boolean

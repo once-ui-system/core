@@ -197,7 +197,7 @@ Mixins: LeafProps.
 - size?: FieldSize
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
-- pending?: boolean
+- noValidate, pending?: boolean
 - className?: string
 - style?: React.CSSProperties
 - children?: React.ReactNode
@@ -662,7 +662,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 - A form value is a Select with label, value and onValueChange: it closes on pick (a multiple Select stays open while picking) and draws its own chevron (a suffix you pass replaces it); never rebuild it from Dropdown and Options. A toolbar sort, filter or action picker is not a form value: use a Dropdown with Options behind a secondary Button with suffixIcon="chevronDown" that names the current choice.
 - NumberInput follows its value prop after mount (an undo, a reset, a change made elsewhere) without rewriting what the user is typing. Pass value and onValueChange; never remount it with a key to push a new value in.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.

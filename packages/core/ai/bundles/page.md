@@ -562,7 +562,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Textarea grows with its text by default. To start it taller, pass lines={{ min: 3 }} (add max to cap it, then it scrolls). A number such as lines={3} fixes the height, turns growing off and adds a drag handle; use it only for a fixed box.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
 
 ## Every component
@@ -572,7 +572,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Layout**: Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
-- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
+- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
 - **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
 - **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, Skeleton, Spinner, Toast
@@ -585,12 +585,12 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Dates** (from `/calendar`): Calendar
 - **Settings**: AccountSettings (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
 - **Theme**: StyleScope, ThemeInit
-- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
+- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LabelsProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx)
 - **Landing page sections** (from `blocks`): AboutSection, ClosingCta, ComparisonSection, ContactSection, CountingStats, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingEffectSlot, LandingPage, LogoCloud, LogosSection, MomentBand, PricingSection, Sections, StageHeader, StatsSection, TeamSection, TestimonialsSection
 - **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
 - **Decoration**: Arrow, Background, BlobFx (fx), Effect (fx), Line, Mask, MatrixFx (fx), ParticleFx (fx), WeatherFx (fx)
 - **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles
-- **3D scenes** (from `/scene`): Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
+- **3D scenes** (from `/scene`): MapModel, Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
 - **Collaboration**: PeerCursor, PeerCursors, Reaction, Reactions
-- **Other**: FocusTrap, ScrollLock, SkipLink, VisuallyHidden
+- **Other**: AddonList (blocks), BalanceCard (blocks), BillingLabelsProvider (blocks), BillingOverview (blocks), BillingProvider (blocks), CheckoutDialog (blocks), ConsentLogos (blocks), CreditsCard (blocks), FocusTrap, InvoiceList (blocks), OAuthConsent (blocks), OAuthConsentNotice (blocks), PayoutAccountCard (blocks), PayoutList (blocks), PlanPicker (blocks), ScrollLock, SkipLink, UpgradeNotice (blocks), VisuallyHidden

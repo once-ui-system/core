@@ -186,6 +186,7 @@ Mixins: CommonProps, LeafProps, TextProps.
 - loading, defaultOpen?: boolean = false
 - onCreate?: () => void
 - footer, trigger?: ReactNode
+- size?: "s" | "m" = m
 - mobileBelow?: "xs" | "s" | "m" | "l" | false = s
 - minWidth?: number | `${number}rem` | `${number}px` = 20rem
 - open?: boolean
@@ -261,7 +262,7 @@ Mixins: LeafProps.
 
 ### Breadcrumbs
 - items: BreadcrumbItem[]
-- separator?: ReactNode = <Icon name="chevronRight" size="xs" />
+- separator?: ReactNode = <Icon name="chevronRight" size="xs" className={dirStyles.mirror} />
 - maxItems?: number
 - aria-label?: string
 
@@ -634,7 +635,7 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 - No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 
 ## Quality bar
 

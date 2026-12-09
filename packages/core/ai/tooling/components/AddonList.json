@@ -1,0 +1,17 @@
+{
+ "name": "AddonList",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "title": "string"
+ },
+ "tags": [
+  "billing",
+  "settings"
+ ],
+ "pairsWith": [
+  "BillingProvider",
+  "BillingOverview"
+ ],
+ "mixinsRef": []
+}

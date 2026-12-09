@@ -5,7 +5,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Layout**: Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
-- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
+- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
 - **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
 - **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, Skeleton, Spinner, Toast
@@ -18,12 +18,12 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Dates** (from `/calendar`): Calendar
 - **Settings**: AccountSettings (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
 - **Theme**: StyleScope, ThemeInit
-- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
+- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LabelsProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx)
 - **Landing page sections** (from `blocks`): AboutSection, ClosingCta, ComparisonSection, ContactSection, CountingStats, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingEffectSlot, LandingPage, LogoCloud, LogosSection, MomentBand, PricingSection, Sections, StageHeader, StatsSection, TeamSection, TestimonialsSection
 - **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
 - **Decoration**: Arrow, Background, BlobFx (fx), Effect (fx), Line, Mask, MatrixFx (fx), ParticleFx (fx), WeatherFx (fx)
 - **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles
-- **3D scenes** (from `/scene`): Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
+- **3D scenes** (from `/scene`): MapModel, Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
 - **Collaboration**: PeerCursor, PeerCursors, Reaction, Reactions
-- **Other**: FocusTrap, ScrollLock, SkipLink, VisuallyHidden
+- **Other**: AddonList (blocks), BalanceCard (blocks), BillingLabelsProvider (blocks), BillingOverview (blocks), BillingProvider (blocks), CheckoutDialog (blocks), ConsentLogos (blocks), CreditsCard (blocks), FocusTrap, InvoiceList (blocks), OAuthConsent (blocks), OAuthConsentNotice (blocks), PayoutAccountCard (blocks), PayoutList (blocks), PlanPicker (blocks), ScrollLock, SkipLink, UpgradeNotice (blocks), VisuallyHidden

@@ -56,6 +56,12 @@ interface FormProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSubmit
    */
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown;
   /**
+   * Turn off the browser's own checks (`required`, `type="email"`, `type="url"`
+   * bubbles) on a `<form>`, so `useForm` reports errors in the fields and the
+   * summary instead. Only applies with `as="form"`.
+   */
+  noValidate?: boolean;
+  /**
    * Mark the form as submitting from outside, for a submit that does not run
    * through `onSubmit` (a server action, a mutation hook). Wins over the state
    * `onSubmit` tracks.
@@ -214,6 +220,7 @@ const Form = ({
   size,
   as = "div",
   onSubmit,
+  noValidate,
   pending,
   className,
   style,
@@ -359,6 +366,7 @@ const Form = ({
       {...(as === "form" && onSubmit
         ? { onSubmit: handleSubmit as unknown as React.FormEventHandler<HTMLDivElement> }
         : {})}
+      {...(as === "form" && noValidate ? { noValidate: true } : {})}
       aria-busy={providesStatus && isPending ? true : undefined}
       fillWidth
       columns={String(base) as GridSize}

@@ -1,0 +1,19 @@
+{
+ "name": "UpgradeNotice",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "feature": "!string",
+  "href": "string",
+  "onUpgrade": "() => void",
+  "children": "ReactNode"
+ },
+ "tags": [
+  "billing",
+  "feedback"
+ ],
+ "pairsWith": [
+  "PlanPicker"
+ ],
+ "mixinsRef": []
+}

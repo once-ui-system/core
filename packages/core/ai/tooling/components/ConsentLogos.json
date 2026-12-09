@@ -1,0 +1,25 @@
+{
+ "name": "ConsentLogos",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "client": "!ConsentAvatar",
+  "product": "!ConsentAvatar",
+  "clientName": "string",
+  "productName": "string"
+ },
+ "tags": [
+  "auth",
+  "branding"
+ ],
+ "pairsWith": [
+  "OAuthConsent"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "ConsentAvatar": [
+   "{ src: string; unoptimized?: boolean | undefined; }",
+   "{ value: string; }"
+  ]
+ }
+}

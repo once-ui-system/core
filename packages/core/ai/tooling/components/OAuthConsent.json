@@ -1,0 +1,53 @@
+{
+ "name": "OAuthConsent",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "client": "!ConsentAvatar",
+  "product": "!ConsentAvatar",
+  "clientName": "string",
+  "productName": "string",
+  "title": "!string",
+  "subtitle": "ReactNode",
+  "permissions": "ConsentPermissions",
+  "choices": "ConsentChoiceListProps",
+  "children": "ReactNode",
+  "notes": "string[]",
+  "error": "{ title?: string; description: string } | null",
+  "approveLabel": "!string",
+  "denyLabel": "!string",
+  "pending": "\"approve\" | \"deny\" | null = null",
+  "approveDisabled": "boolean",
+  "onApprove": "!() => void",
+  "onDeny": "!() => void",
+  "backdrop": "ReactNode"
+ },
+ "tags": [
+  "auth",
+  "page",
+  "form"
+ ],
+ "pairsWith": [
+  "ConsentChoiceList",
+  "OAuthConsentNotice"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "ConsentAvatar": [
+   "{ src: string; unoptimized?: boolean | undefined; }",
+   "{ value: string; }"
+  ],
+  "ConsentChoiceListProps": "ConsentChoiceList props",
+  "ConsentPermission": {
+   "text": "!string",
+   "icon": "IconName"
+  },
+  "ConsentPermissions": {
+   "title": "!string",
+   "items": "!ConsentPermission[]",
+   "note": "ReactNode"
+  },
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>"
+ }
+}
