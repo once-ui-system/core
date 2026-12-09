@@ -362,6 +362,20 @@ export function OAuthConsentNotice({
   );
 }
 
+/** The box of what the app will be able to do: one line each, and what it will not do. */
+export interface ConsentPermissions {
+  title: string;
+  /** `icon` is a name from the app's icon registry; a check when left out. */
+  items: ConsentPermission[];
+  /** What it will not be able to do, under the list. */
+  note?: ReactNode;
+}
+
+export interface ConsentPermission {
+  text: string;
+  icon?: IconName;
+}
+
 export interface OAuthConsentProps {
   /** The connecting app's logo, from `consentClientAvatar`. */
   client: ConsentAvatar;
@@ -375,13 +389,7 @@ export interface OAuthConsentProps {
   /** Usually "Signed in as name@example.com". */
   subtitle?: ReactNode;
   /** What the app will be able to do. */
-  permissions?: {
-    title: string;
-    /** One line each; `icon` is a name from the app's icon registry. */
-    items: { text: string; icon?: IconName }[];
-    /** What it will not be able to do, under the list. */
-    note?: ReactNode;
-  };
+  permissions?: ConsentPermissions;
   /**
    * The places it may act in, as checkbox cards. Approve stays off until one
    * is picked. Leave it out when the grant covers the whole account.
