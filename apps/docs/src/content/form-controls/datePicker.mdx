@@ -114,6 +114,93 @@ With `range`, the picker selects a start and an end date, highlighting the days 
   ]}
 />
 
+## Blocked dates
+
+`isDateDisabled` blocks days beside those outside `minDate` and `maxDate`. It is called with each day of the month shown, at local midnight; a blocked day draws disabled, can't be clicked, and the arrow keys pass over it. With `range`, a range can't reach across a blocked day either: once a start is picked, the days past the nearest blocked day on each side draw disabled.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<BlockedDatesDatePickerExample />}
+  codes={[
+    {
+      code:
+`const isWeekend = (date: Date) => date.getDay() === 0 || date.getDay() === 6;
+
+<DatePicker
+    value={selectedDate}
+    onValueChange={setSelectedDate}
+    isDateDisabled={isWeekend}
+/>`,
+      language: "tsx",
+      label: "Blocked dates"
+    }
+  ]}
+/>
+
+## Range presets
+
+With `range`, `presets` puts quick picks beside the calendar, each a `label` and a `range()` that returns a `DateRange`. `presets` alone (`true`) shows the built-in list: Today, Last 7 days and Last 30 days (each ending today), This month (the 1st to today) and Last month. `dateRangePresets()` returns that list, to extend or reorder. Picking a preset sets the range and calls `onValueChange` as a pick on the calendar does; the preset that matches the range is marked pressed, and one whose range breaks `minDate`, `maxDate`, `isDateDisabled`, `minRange` or `maxRange` is disabled. Times in a preset's range are dropped: each end is its day.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<DateRangeWithPresetsExample />}
+  codes={[
+    {
+      code:
+`<DatePicker range presets value={range} onValueChange={setRange} />
+
+<DatePicker
+    range
+    months={2}
+    value={range}
+    onValueChange={setRange}
+    presets={[
+        ...dateRangePresets(),
+        {
+            label: "Next 14 days",
+            range: () => {
+                const start = new Date();
+                const end = new Date(start);
+                end.setDate(start.getDate() + 13);
+                return { startDate: start, endDate: end };
+            },
+        },
+    ]}
+/>`,
+      language: "tsx",
+      label: "Presets"
+    }
+  ]}
+/>
+
+The built-in presets are named through `labels`: `presetRanges` takes `{ today, last7Days, last30Days, thisMonth, lastMonth }`, and `presets` names the list for screen readers (`"Presets"` by default). `dateRangePresets(labels)` takes the same names.
+
+## Range length
+
+`minRange` and `maxRange` bound a range's length in days, counting both ends. Once a start is picked, the days that would make the range too short or too long draw disabled. The start itself stays pickable, so focus can stay on it; picking it again keeps it as the start.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<DateRangeLengthExample />}
+  codes={[
+    {
+      code:
+`<DatePicker
+    range
+    value={range}
+    onValueChange={setRange}
+    minRange={3}
+    maxRange={14}
+/>`,
+      language: "tsx",
+      label: "Range length"
+    }
+  ]}
+/>
+
 ## API reference
 
 <PropsTable
@@ -128,7 +215,11 @@ With `range`, the picker selects a start and an end date, highlighting the days 
     open: "With autoFocus, focus moves in again each time this turns true. It does not show or hide the picker.",
     locale: "Locale for month and weekday names and the time picker's time, such as \"de\". English when left out.",
     onApply: "Called with the picked date and time when the time panel's Apply button is pressed. Inside a Dropdown or DateInput, Apply also closes the panel; on its own the picker returns to the calendar.",
-    labels: "The picker's own words, for a translated interface: { previousMonth, nextMonth, month, year, backToCalendar, apply, hours, minutes, am, pm }. month and year are functions of the value shown. Omitted fields stay English.",
+    labels: "The picker's own words, for a translated interface: { previousMonth, nextMonth, month, year, backToCalendar, apply, hours, minutes, am, pm, presets, presetRanges }. month and year are functions of the value shown. Omitted fields stay English.",
+    isDateDisabled: "Days that can't be picked, beside those outside minDate and maxDate. With range, a range can't reach across one either.",
+    minRange: "With range, the shortest range in days, counting both ends. Once a start is picked, closer days draw disabled.",
+    maxRange: "With range, the longest range in days, counting both ends. Once a start is picked, farther days draw disabled.",
+    presets: "With range, quick picks beside the calendar: an array of { label, range() }, or true for the built-in list (dateRangePresets).",
   }}
   content={[
     ["className"],
@@ -141,4 +232,6 @@ With `range`, the picker selects a start and an end date, highlighting the days 
 - Keyboard navigation support for date selection
 - Clear visual indicators for selected dates
 - Proper ARIA attributes for screen readers
+- Blocked days, and ends a range's length rules out, are disabled buttons that the arrow keys pass over
+- Presets are a named group of buttons; the one matching the range is `aria-pressed`
 - The month and year buttons say what they do as well as what they show ("Month: March, change month"); `labels` translates them
