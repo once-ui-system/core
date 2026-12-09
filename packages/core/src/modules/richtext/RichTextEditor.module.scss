@@ -109,7 +109,7 @@
   ul,
   ol {
     margin: 0;
-    padding-left: var(--static-space-24);
+    padding-inline-start: var(--static-space-24);
   }
 
   li > p {
@@ -118,8 +118,8 @@
 
   blockquote {
     margin: 0;
-    padding-left: var(--static-space-12);
-    border-left: 2px solid var(--neutral-border-medium);
+    padding-inline-start: var(--static-space-12);
+    border-inline-start: 2px solid var(--neutral-border-medium);
     color: var(--neutral-on-background-medium);
   }
 
@@ -157,7 +157,7 @@
   // The placeholder, drawn by the Placeholder extension on the empty first paragraph.
   p:global(.is-editor-empty):first-child::before {
     content: attr(data-placeholder);
-    float: left;
+    float: inline-start;
     height: 0;
     pointer-events: none;
     color: var(--neutral-on-background-weak);

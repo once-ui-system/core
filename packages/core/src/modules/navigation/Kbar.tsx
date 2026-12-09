@@ -23,7 +23,7 @@ import { useAdapters } from "../../contexts/AdapterProvider.js";
 import type { IconName } from "../../icons.js";
 import { InsideControlContext } from "../../internal/InsideControlContext.js";
 import { KbdCap } from "../../internal/KbdCap.js";
-import { mergeLabels } from "../../internal/labels.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { TShirtSizes } from "../../types.js";
 import styles from "./Kbar.module.scss";
@@ -191,7 +191,7 @@ export const KbarContent = ({
   filter,
   labels,
 }: KbarContentProps) => {
-  const words = mergeLabels(DEFAULT_LABELS, labels);
+  const words = useLabels("kbar", DEFAULT_LABELS, labels);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);

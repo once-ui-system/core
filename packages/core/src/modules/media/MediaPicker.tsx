@@ -6,6 +6,7 @@ import { Column } from "../../components/Column.js";
 import { Dialog } from "../../components/Dialog.js";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import type { CSSUnit } from "../../types.js";
 import { MediaLibrary, type MediaLibraryLabels } from "./MediaLibrary.js";
 import type { MediaAsset, MediaKind, MediaLibraryAdapter } from "./mediaAdapter.js";
@@ -65,7 +66,7 @@ const MediaPicker = ({
   libraryLabels,
   stack,
 }: MediaPickerProps) => {
-  const labels = { ...DEFAULT_LABELS, ...labelOverrides };
+  const labels = useLabels("mediaPicker", DEFAULT_LABELS, labelOverrides);
   const [picked, setPicked] = useState<MediaAsset[]>([]);
 
   // Every opening starts from nothing chosen.

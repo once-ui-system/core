@@ -14,7 +14,8 @@ import {
   useState,
 } from "react";
 import { type ColumnHide, columnHideClasses } from "../internal/columnHide.js";
-import { pageCount, withDefaultLabels } from "../internal/pagination.js";
+import { useLabels } from "../internal/localeLabels.js";
+import { pageCount } from "../internal/pagination.js";
 import { useScrollableTabStop } from "../internal/scrollableTabStop.js";
 import type { Tone } from "../types.js";
 import { dev } from "../utils/devLogger.js";
@@ -545,7 +546,7 @@ function Table<T>({
   "aria-labelledby": ariaLabelledBy,
   ...flex
 }: TableProps<T>) {
-  const text = withDefaultLabels<Partial<TableLabels>>(DEFAULT_LABELS, labels);
+  const text = useLabels<Partial<TableLabels>>("table", DEFAULT_LABELS, labels);
   const server = count !== undefined || total !== undefined;
   const controlsId = useId();
   const paged = paginated || server;

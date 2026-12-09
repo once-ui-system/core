@@ -100,7 +100,7 @@
       --form-bl: 0px;
       --form-br: 0px;
       margin-top: 0;
-      margin-left: 0;
+      margin-inline-start: 0;
     }
   }
 
@@ -131,7 +131,7 @@
   }
 
   .stacked .cell.#{$p}#{$sep}fuse-left {
-    margin-left: -1px;
+    margin-inline-start: -1px;
   }
 
   @for $n from 2 through 12 {

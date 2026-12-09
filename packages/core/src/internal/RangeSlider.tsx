@@ -7,6 +7,7 @@ import { Column } from "../components/Column.js";
 import { Row } from "../components/Row.js";
 import { Text } from "../components/Text.js";
 import { type ChangeDetails, reportChange } from "./changeDetails.js";
+import { isRtl } from "./direction.js";
 import styles from "./RangeSlider.module.scss";
 
 interface RangeSliderProps
@@ -136,10 +137,7 @@ const RangeSlider = ({
 
   // Read on every gesture rather than on render, so it follows a `dir`
   // set anywhere above.
-  const isRtl = () => {
-    const track = trackRef.current;
-    return Boolean(track && getComputedStyle(track).direction === "rtl");
-  };
+  const rtl = () => isRtl(trackRef.current);
 
   const valueAt = (clientX: number) => {
     const track = trackRef.current;
@@ -147,7 +145,7 @@ const RangeSlider = ({
     const rect = track.getBoundingClientRect();
     if (rect.width <= 0) return null;
     const fraction = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    return min + (isRtl() ? 1 - fraction : fraction) * (max - min);
+    return min + (rtl() ? 1 - fraction : fraction) * (max - min);
   };
 
   const pageStep = Math.max(step, Math.round((max - min) / 10 / step) * step);
@@ -155,8 +153,8 @@ const RangeSlider = ({
   const handleKeyDown = (thumb: Thumb) => (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
     const current = latest.current[thumb];
-    const forward = isRtl() ? "ArrowLeft" : "ArrowRight";
-    const back = isRtl() ? "ArrowRight" : "ArrowLeft";
+    const forward = rtl() ? "ArrowLeft" : "ArrowRight";
+    const back = rtl() ? "ArrowRight" : "ArrowLeft";
     switch (event.key) {
       case "ArrowUp":
       case forward:

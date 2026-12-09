@@ -4,6 +4,7 @@ import classNames from "clsx";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAgentControl } from "../internal/agentRegistry.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
+import { readingKey } from "../internal/direction.js";
 import { revealInStrip } from "../internal/revealInStrip.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Flex } from "./Flex.js";
@@ -179,7 +180,7 @@ const SegmentedControl = ({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const focusedIndex = buttonRefs.current.findIndex((ref) => ref === document.activeElement);
 
-    switch (event.key) {
+    switch (readingKey(event.key, event.currentTarget)) {
       case "ArrowLeft":
       case "ArrowUp":
         event.preventDefault();

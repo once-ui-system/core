@@ -10,6 +10,8 @@ import { SegmentedControl } from "../../components/SegmentedControl.js";
 import { Text } from "../../components/Text.js";
 import { ToggleButton } from "../../components/ToggleButton.js";
 import type { IconName } from "../../icons.js";
+import { readingKey } from "../../internal/direction.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import type { WorkspaceController } from "./useWorkspace.js";
 import type { WorkspaceTab, WorkspaceTabMode } from "./workspace.js";
 
@@ -101,7 +103,7 @@ export function WorkspacePanel<T>({
   empty,
   ...rest
 }: WorkspacePanelProps<T>) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("workspacePanel", DEFAULT_LABELS, labelsProp);
   const stripRef = useRef<HTMLDivElement>(null);
   const { state, active } = workspace;
 
@@ -126,9 +128,9 @@ export function WorkspacePanel<T>({
 
   const onStripKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const index = state.tabs.findIndex((tab) => tab.key === active.key);
-    if (event.key === "ArrowRight") focusTab((index + 1) % state.tabs.length);
-    else if (event.key === "ArrowLeft")
-      focusTab((index - 1 + state.tabs.length) % state.tabs.length);
+    const key = readingKey(event.key, event.currentTarget);
+    if (key === "ArrowRight") focusTab((index + 1) % state.tabs.length);
+    else if (key === "ArrowLeft") focusTab((index - 1 + state.tabs.length) % state.tabs.length);
     else if (event.key === "Home") focusTab(0);
     else if (event.key === "End") focusTab(state.tabs.length - 1);
     else if (event.key === "Delete") {

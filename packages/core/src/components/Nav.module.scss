@@ -108,11 +108,11 @@
 .expandable {
     position: relative;
     z-index: 2;
-    margin-right: 0;
+    margin-inline-end: 0;
     transition:
         width var(--transition-duration-macro-medium) var(--transition-eased),
         min-width var(--transition-duration-macro-medium) var(--transition-eased),
-        margin-right var(--transition-duration-macro-medium) var(--transition-eased),
+        margin-inline-end var(--transition-duration-macro-medium) var(--transition-eased),
         background-color var(--transition-duration-macro-medium) var(--transition-eased),
         box-shadow var(--transition-duration-macro-medium) var(--transition-eased);
 
@@ -124,7 +124,7 @@
 .expanded.expanded {
     width: var(--nav-expanded-width);
     min-width: var(--nav-expanded-width);
-    margin-right: calc(var(--nav-collapsed-width) - var(--nav-expanded-width));
+    margin-inline-end: calc(var(--nav-collapsed-width) - var(--nav-expanded-width));
     background-color: var(--surface-background);
     backdrop-filter: var(--backdrop-filter);
     box-shadow: var(--shadow-l);

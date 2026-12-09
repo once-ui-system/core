@@ -3,7 +3,8 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import type { LeafProps } from "../interfaces.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
-import { mergeLabels } from "../internal/labels.js";
+import { readingKey } from "../internal/direction.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { Input } from "./Input.js";
@@ -94,7 +95,7 @@ const OTPInput = ({
   // described by it; Input marks them invalid from `error`.
   const errorId = `${idPrefix}otp-error`;
   const showsErrorMessage = error && Boolean(errorMessage);
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("otpInput", DEFAULT_LABELS, labels);
   // The fields read as one labelled group, the code, rather than as loose
   // fields; a caller's own name for it wins.
   const groupName =
@@ -192,10 +193,10 @@ const OTPInput = ({
         newValues[index - 1] = "";
         setValues(newValues);
       }
-    } else if (event.key === "ArrowLeft" && index > 0) {
+    } else if (readingKey(event.key, event.currentTarget) === "ArrowLeft" && index > 0) {
       event.preventDefault();
       inputsRef.current[index - 1]?.focus();
-    } else if (event.key === "ArrowRight" && index < length - 1) {
+    } else if (readingKey(event.key, event.currentTarget) === "ArrowRight" && index < length - 1) {
       event.preventDefault();
       inputsRef.current[index + 1]?.focus();
     }

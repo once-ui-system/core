@@ -6,7 +6,7 @@
 .skipLink:focus-visible {
   position: fixed;
   top: var(--static-space-12);
-  left: var(--static-space-12);
+  inset-inline-start: var(--static-space-12);
   z-index: 100;
   padding: var(--static-space-8) var(--static-space-16);
   border-radius: var(--radius-m);

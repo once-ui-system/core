@@ -143,7 +143,7 @@
 
 .top {
   top: calc(var(--safe-area-top, 0px) + 1rem);
-  right: calc(var(--safe-area-right, 0px) + 1rem);
+  inset-inline-end: calc(var(--safe-area-right, 0px) + 1rem);
 }
 
 .bottom {

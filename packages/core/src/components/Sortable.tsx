@@ -12,7 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import {
   arrayMove,
   blockScroll,
@@ -116,7 +116,7 @@ const Sortable = ({
   const ownName = useId();
   const instructionsId = `${ownName}-sortable-instructions`;
   const nav = useNavStyle();
-  const text = useMemo(() => mergeLabels(DEFAULT_SORTABLE_LABELS, labels), [labels]);
+  const text = useLabels("sortable", DEFAULT_SORTABLE_LABELS, labels);
   const elementRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => elementRef.current as HTMLDivElement);
 

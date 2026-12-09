@@ -83,7 +83,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    right: -5px;
+    inset-inline-end: -5px;
     width: 9px;
     cursor: col-resize;
     touch-action: none;
@@ -95,7 +95,7 @@
         position: absolute;
         top: var(--static-space-12);
         bottom: var(--static-space-12);
-        left: 3px;
+        inset-inline-start: 3px;
         width: 2px;
         border-radius: 2px;
         background: transparent;

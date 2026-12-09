@@ -1,3 +1,4 @@
+import { readingKey } from "./direction.js";
 /**
  * The drag engine behind Sortable.
  *
@@ -829,7 +830,7 @@ export function keyDown(event: KeyboardEvent, item: HTMLElement) {
   };
   const keys = (e: KeyboardEvent) => {
     if (session !== s || s.settling) return;
-    switch (e.key) {
+    switch (readingKey(e.key, list.direction() === "column" ? null : list.el)) {
       case "ArrowUp":
       case "ArrowLeft":
         step(s, -1);

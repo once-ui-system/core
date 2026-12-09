@@ -46,6 +46,7 @@ export * from "./InlineCode.js";
 export * from "./Input.js";
 export * from "./InsideControl.js";
 export * from "./Kbd.js";
+export * from "./LabelsProvider.js";
 export * from "./Line.js";
 export * from "./List.js";
 export * from "./ListItem.js";

@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 import type { ChangeDetails } from "../internal/changeDetails.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Flex } from "./Flex.js";
 import { useFieldSize } from "./FormContext.js";
@@ -64,7 +64,7 @@ const TagInput = ({
   const [announcement, setAnnouncement] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("tagInput", DEFAULT_LABELS, labels);
   // The tag row is pulled up 8px into the field; at xxs it keeps 4px clear
   // of the field's edges rather than 8.
   const compact = useFieldSize(inputProps.size) === "xxs";
