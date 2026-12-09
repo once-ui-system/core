@@ -186,6 +186,16 @@ export { StatusIndicator, type StatusIndicatorProps } from "./components/StatusI
 export { Switch, type SwitchProps } from "./components/Switch";
 export type { Length, SpacingValue } from "./components/spacing";
 export {
+  TabBar,
+  type TabBarBreakpoint,
+  TabBarItem,
+  type TabBarItemProps,
+  TabBarMore,
+  type TabBarMorePlace,
+  type TabBarMoreProps,
+  type TabBarProps,
+} from "./components/TabBar";
+export {
   extractText,
   Table,
   type TableAction,

@@ -1,0 +1,24 @@
+{
+ "name": "TabBarItem",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "One place in a TabBar, an icon over a short label.",
+ "mixins": [],
+ "reactNative": [
+  "PressableProps"
+ ],
+ "props": {
+  "icon": "!IconName",
+  "label": "!string",
+  "selected": "boolean = false",
+  "badge": "number | boolean",
+  "onClick": "() => void",
+  "href": "string",
+  "style": "ViewStyle"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>"
+ }
+}

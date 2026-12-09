@@ -1,0 +1,17 @@
+{
+ "name": "TabBar",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "The phone's navigation, a bar along the bottom edge with the few places people go most.",
+ "mixins": [],
+ "props": {
+  "aria-label": "!string",
+  "showBelow": "TabBarBreakpoint | false = false",
+  "children": "!ReactNode",
+  "testID": "string",
+  "style": "ViewStyle"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "TabBarBreakpoint": "\"xs\" | \"s\" | \"m\" | \"l\""
+ }
+}

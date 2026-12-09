@@ -1,0 +1,34 @@
+{
+ "name": "TabBarMore",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "The last item of a TabBar, opening a bottom sheet with every other place as a tile and a foot slot for the workspace and account.",
+ "mixins": [
+  "TabBarItemProps"
+ ],
+ "reactNative": [
+  "PressableProps"
+ ],
+ "props": {
+  "places": "!readonly TabBarMorePlace[]",
+  "label": "string = \"More\"",
+  "icon": "IconName = \"moreHorizontal\"",
+  "title": "ReactNode",
+  "footer": "ReactNode",
+  "columns": "2 | 3 | 4 = 3",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void"
+ },
+ "resolvedMixins": {
+  "TabBarItemProps": {
+   "style": "ViewStyle",
+   "selected": "boolean",
+   "badge": "number | boolean"
+  }
+ },
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "TabBarMorePlace": "{ icon: IconName; label: string; onPress?: () => void; href?: string; selected?: boolean; badge?: number | boolean }"
+ }
+}

@@ -52,6 +52,7 @@
     "reactions": 48,
     "markdown": 49,
     "statTile": 50,
-    "emptyState": 51
+    "emptyState": 51,
+    "tabBar": 52
   }
 }
