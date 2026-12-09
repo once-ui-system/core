@@ -129,6 +129,7 @@ describe("Slider: interaction", () => {
     });
     const divs = Array.from(container.querySelectorAll("div"));
     expect(divs.find((d) => d.style.width !== "")?.style.width).toBe("0%");
-    expect(divs.find((d) => d.style.left !== "")?.style.left).toBe("0%");
+    const at = (d: HTMLDivElement) => d.style.getPropertyValue("--slider-at");
+    expect(at(divs.find((d) => at(d) !== "") as HTMLDivElement)).toBe("0%");
   });
 });

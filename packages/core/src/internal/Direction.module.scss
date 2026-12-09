@@ -1,0 +1,6 @@
+// A direction icon (a chevron or arrow that means next or previous) points
+// the other way in right-to-left text. `scale` composes with any `transform`
+// the element already has (hover motion, a press), so nothing is overridden.
+.mirror:dir(rtl) {
+  scale: -1 1;
+}

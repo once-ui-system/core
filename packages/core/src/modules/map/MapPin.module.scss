@@ -59,7 +59,7 @@
 }
 
 .pill:has(.disc) {
-  padding-left: var(--static-space-2);
+  padding-inline-start: var(--static-space-2);
 }
 
 .pill.toned {

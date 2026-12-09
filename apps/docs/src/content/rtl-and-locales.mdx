@@ -1,0 +1,130 @@
+---
+title: "Right to left and locales"
+github: "packages/core/src/components/LabelsProvider.tsx"
+summary: "Run Once UI in another language: one LabelsProvider with a locale pack names every button in Hungarian, German, French, Spanish or Arabic, and dir=\"rtl\" mirrors the layout, the icons and the arrow keys."
+updatedAt: "2026-12-08"
+docs: "once-ui/rtl-and-locales.mdx"
+navLabel: "RTL and locales"
+navIcon: "language"
+---
+
+Components write some words of their own: the names of icon buttons ("Next page"), screen-reader announcements ("3 results") and a few visible labels ("Rows per page"). They are English by default. Every component that writes them takes a `labels` prop, and a `LabelsProvider` gives all of them their words at once.
+
+Pick a language and a direction below. The pager's arrows are named in that language (hover them, or read them with a screen reader), and in Arabic the whole block mirrors: the breadcrumb chevrons, the switch, the slider's fill and the pager.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<RtlLocaleExample />}
+  codes={[
+    {
+      code:
+`import { Column, LabelsProvider, Pagination, Slider, Switch } from "@once-ui-system/core";
+import { ar } from "@once-ui-system/core/locales/ar";
+
+<LabelsProvider labels={ar}>
+  <Column dir="rtl" lang="ar" gap="20">
+    <Switch label="راسلني عند وصول الردود" checked={on} onCheckedChange={setOn} />
+    <Slider label="مستوى الصوت" value={volume} onValueChange={setVolume} />
+    <Pagination total={12} defaultPage={4} />
+  </Column>
+</LabelsProvider>`,
+      language: "tsx",
+      label: "Arabic, right to left",
+    },
+  ]}
+/>
+
+## Locale packs
+
+A pack is a plain object of words, keyed by component. Each language is its own entry point, so an app ships only the one it imports:
+
+| Import | Language |
+|---|---|
+| `@once-ui-system/core/locales/hu` | Hungarian (`hu`) |
+| `@once-ui-system/core/locales/de` | German (`de`) |
+| `@once-ui-system/core/locales/fr` | French (`fr`) |
+| `@once-ui-system/core/locales/es` | Spanish (`es`) |
+| `@once-ui-system/core/locales/ar` | Arabic (`ar`) |
+
+Put the provider around the app, inside the other providers. It holds functions (`results: (count) => …`), so it is rendered from a client component, or from a layout that imports the pack itself:
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`"use client";
+
+import { LabelsProvider } from "@once-ui-system/core";
+import { hu } from "@once-ui-system/core/locales/hu";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <LabelsProvider labels={hu}>{children}</LabelsProvider>;
+}`,
+      language: "tsx",
+      label: "Providers.tsx",
+    },
+  ]}
+/>
+
+## Which words win
+
+A component's own `labels` prop wins over the provider, the provider wins over the English default, and each is merged key by key: anything left out falls through to the next.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`<LabelsProvider labels={hu}>
+  {/* "Tovább" for next, the pack's "Előző oldal" for previous */}
+  <Pagination total={5} labels={{ next: "Tovább" }} />
+
+  {/* A provider inside another changes only what it names */}
+  <LabelsProvider labels={{ table: { noResults: "Nincs ilyen ügyfél" } }}>
+    <Table columns={columns} rows={clients} searchable />
+  </LabelsProvider>
+</LabelsProvider>`,
+      language: "tsx",
+      label: "Overrides",
+    },
+    {
+      code:
+`import { hu } from "@once-ui-system/core/locales/hu";
+
+// A pack with your changes, or a language of your own
+const myHu = { ...hu, select: { ...hu.select, search: "Szűrés" } };
+
+const nl = {
+  pagination: { previous: "Vorige pagina", next: "Volgende pagina" },
+  select: { search: "Zoeken", clear: "Wissen" },
+};`,
+      language: "tsx",
+      label: "Your own pack",
+    },
+  ]}
+/>
+
+The keys are `alarms` (Annunciator and AlarmList), `calendar`, `canvas`, `colorInput`, `colorPicker`, `combobox`, `confirmButton`, `datePicker` (DatePicker, DateInput and DateRangeInput), `kbar`, `map`, `mediaLibrary`, `mediaPicker`, `otpInput`, `pagination`, `photoViewer`, `richTextEditor`, `scene`, `schematic`, `scroller`, `select`, `sidebar`, `sidebarTrigger`, `sortable`, `table`, `tagInput`, `themeSwitcher`, `transformHandles`, `workspacePanel` and `workspaceSwitcher`. Each takes the same shape as that component's `labels` prop.
+
+Dates and numbers are not words: month and weekday names come from `Intl` through each date component's `locale` prop.
+
+<PropsTable
+  component="LabelsProvider"
+  label="LabelsProvider"
+/>
+
+## Right to left
+
+Set `dir="rtl"` on `<html>` (with `lang`) for Arabic, Hebrew or Persian, or on any element for a part of the page. There is nothing to set per component:
+
+- **Layout.** `Row`, `Grid` and the components' own styles use logical properties (start and end, not left and right), so they mirror: a chat bubble's corners, a table's text alignment, a switch's thumb, a slider's fill, the sidebar's resize handle.
+- **Icons.** Chevrons and arrows that mean previous and next (Pagination, Breadcrumbs, Carousel, Scroller, PhotoViewer, the calendars, `Arrow`) point the other way.
+- **Keys.** Left and Right follow reading order: in RTL, Left is next in Tabs, SegmentedControl, RadioGroup, OTPInput, the date grids, the emoji and reaction pickers and SplitView's divider, and it raises a Slider, as a native range input does.
+- **Menus.** A Submenu opens to the left, and Dropdown and Tooltip placements ending in `-start` and `-end` align to the reading start and end.
+- **Sidebar.** Dragging and the arrow keys resize it from its inner edge, and on a phone its drawer comes in from the right.
+
+Some things stay as they are on purpose: chart axes, a media player's timeline and seek keys, CompareImage, ColorPicker's colour area and the canvas's transform handles are drawn in physical space.

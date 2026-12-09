@@ -5,7 +5,7 @@ import type React from "react";
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
 import { AgentOwnedContext, useAgentControl } from "../internal/agentRegistry.js";
 import type { ChangeDetails } from "../internal/changeDetails.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { Placement } from "../types.js";
 import { Column } from "./Column.js";
@@ -213,7 +213,7 @@ const Select = ({
   labels,
   ...rest
 }: SelectProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("select", DEFAULT_LABELS, labels);
   // An xxs Select (its own `size` or a Form's) gets an xxs search field in
   // its panel; every other size keeps the `s` one it always had.
   const searchSize = useFieldSize(rest.size) === "xxs" ? "xxs" : "s";

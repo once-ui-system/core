@@ -6,6 +6,7 @@ import { Flex } from "../components/Flex.js";
 import { IconButton } from "../components/IconButton.js";
 import { Media } from "../components/Media.js";
 import { Row } from "../components/Row.js";
+import dirStyles from "./Direction.module.scss";
 import { prefersReducedMotionNow } from "./reducedMotion.js";
 import styles from "./SnapCarousel.module.scss";
 import { useScrollableTabStop } from "./scrollableTabStop.js";
@@ -339,6 +340,7 @@ const SnapCarousel = ({
                         onClick={handlePrevClick}
                         variant="secondary"
                         icon="chevronLeft"
+                        className={dirStyles.mirror}
                         aria-label="Previous slide"
                       />
                     </Flex>
@@ -362,6 +364,7 @@ const SnapCarousel = ({
                         onClick={handleNextClick}
                         variant="secondary"
                         icon="chevronRight"
+                        className={dirStyles.mirror}
                         aria-label="Next slide"
                       />
                     </Flex>

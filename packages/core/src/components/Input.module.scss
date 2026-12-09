@@ -256,8 +256,8 @@
 
 .label {
   position: absolute;
-  left: var(--fld-inset);
-  transition: transform 0.3s, top 0.3s, left 0.3s;
+  inset-inline-start: var(--fld-inset);
+  transition: transform 0.3s, top 0.3s, inset-inline-start 0.3s;
   color: var(--neutral-on-background-medium);
   pointer-events: none;
   /* `left top`, not the default `left center`: scaling about the top edge makes

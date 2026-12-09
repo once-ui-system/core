@@ -78,7 +78,7 @@ describe("Slider", () => {
       { wrapper },
     );
     const fill = container.querySelector<HTMLElement>("[style*='width: 25%']");
-    const thumb = container.querySelector<HTMLElement>("[style*='left: 25%']");
+    const thumb = container.querySelector<HTMLElement>("[style*='--slider-at: 25%']");
     expect(fill).not.toBeNull();
     expect(thumb).not.toBeNull();
   });
@@ -157,7 +157,7 @@ describe("Slider: uncontrolled", () => {
     const { container } = render(<Slider aria-label="Volume" defaultValue={20} />, { wrapper });
     fireEvent.change(screen.getByRole("slider"), { target: { value: "60" } });
     expect(container.querySelector("[style*='width: 60%']")).not.toBeNull();
-    expect(container.querySelector("[style*='left: 60%']")).not.toBeNull();
+    expect(container.querySelector("[style*='--slider-at: 60%']")).not.toBeNull();
   });
 
   it("starts at `min` without a defaultValue, and needs no onChange", () => {

@@ -163,7 +163,7 @@
     .verticalTimeLabel {
       writing-mode: vertical-lr;
       transform: rotate(180deg);
-      margin-right: var(--static-space-8);
+      margin-inline-end: var(--static-space-8);
     }
     
     .timeSelector {

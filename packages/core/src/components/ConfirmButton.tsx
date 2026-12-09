@@ -3,7 +3,7 @@
 import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Button, type ButtonProps } from "./Button.js";
 import styles from "./ConfirmButton.module.scss";
@@ -93,7 +93,7 @@ const ConfirmButton = ({
   ref,
   ...rest
 }: ConfirmButtonProps) => {
-  const labels = mergeLabels(defaultLabels, labelsProp);
+  const labels = useLabels("confirmButton", defaultLabels, labelsProp);
   const [armed, setArmed] = useControllableState({
     value: armedProp,
     defaultValue: defaultArmed,

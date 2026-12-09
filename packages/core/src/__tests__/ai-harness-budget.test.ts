@@ -43,7 +43,9 @@ const BUNDLES: Record<string, number> = {
   settings: 46_800,
 };
 
-const SLICE_MAX = 6_800;
+// 6,900 (9 Dec 2026): LabelsProvider's slice names every component's labels
+// type, and DatePicker's presets and FileTree's labels land in it with 3.5.
+const SLICE_MAX = 6_900;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -53,7 +55,8 @@ const SLICE_MEDIAN = 800;
 // its one prop names every component's labels type), DatePicker's
 // isDateDisabled, presets and minRange/maxRange (about 670) and FileTree's
 // checkable, loadChildren and labels (about 280).
-const SLICE_TOTAL = 330_000;
+// +2,000 (9 Dec 2026): the four OAuth consent blocks.
+const SLICE_TOTAL = 332_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -80,8 +83,9 @@ describe("ai harness byte budgets", () => {
 
   it("keeps the component index small", () => {
     // 4,850 (7 Dec 2026): the billing blocks' names.
-    // 5,000 (9 Dec 2026): the OAuth consent blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_000)).toBeNull();
+    // 4,950 (9 Dec 2026): useForm and LabelsProvider (3.5's app-depth gaps).
+    // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_050)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
