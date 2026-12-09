@@ -23,7 +23,8 @@ load Stripe.js and a standard OAuth consent screen, and every app's sidebar can 
 compact spec: tighter Nav rows, small strong `NavSection` headings and a 32px
 `WorkspaceSwitcher`. Also new: `SkipLink`, `MapModel` (3D models on a `Map`), paste to
 upload in the media pickers and `SplitView defaultPanel`; a `Map` whose GPU fails now shows
-its fallback. One visual change: normal Nav rows sit 8px tighter (see Changed).
+its fallback. Two visual changes: normal Nav rows sit 8px tighter, and controls in pill
+`Setting` rows are fully round (see Changed).
 `foundations`, `fx` and `blocks` are 3.5.0 too (blocks needs core 3.5); the CLI is 0.4.0
 (`once-ui create --payments`).
 
