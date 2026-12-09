@@ -147,6 +147,10 @@ its fallback. One visual change: normal Nav rows sit 8px tighter (see Changed).
 
 ### Fixed
 
+- **`Map` stops at the first GPU failure.** When the browser can't compile MapLibre's
+  shaders, the map removes itself and shows its "map unavailable" fallback, instead of
+  throwing from the render loop many times a second. Tile and sprite misses are still
+  ignored.
 - **RTL: styles that were left and right are start and end.** Chat bubbles' joined
   corners, ConversationItem, Alarm rows' state edge, Table alignment and its sticky
   actions column, Switch's thumb, Slider's fill and thumbs, the floating Input
