@@ -5,7 +5,7 @@
 // nothing beside it moves.
 .sidebar {
     // 52 = a compact Nav's 36px icon column plus SidebarContent's 8px a side;
-    // 80 = a normal Nav's 64px column. The icons sit centred either way.
+    // 64 = a normal Nav's 48px column. The icons sit centred either way.
     --sidebar-rail-width: 52px;
     position: relative;
     flex: none;
@@ -15,7 +15,7 @@
 
     &:has(nav[data-density="normal"]),
     &:has(nav[data-density="spacious"]) {
-        --sidebar-rail-width: 80px;
+        --sidebar-rail-width: 64px;
     }
 
     &[data-state="rail"] {
@@ -83,7 +83,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    right: -5px;
+    inset-inline-end: -5px;
     width: 9px;
     cursor: col-resize;
     touch-action: none;
@@ -95,7 +95,7 @@
         position: absolute;
         top: var(--static-space-12);
         bottom: var(--static-space-12);
-        left: 3px;
+        inset-inline-start: 3px;
         width: 2px;
         border-radius: 2px;
         background: transparent;

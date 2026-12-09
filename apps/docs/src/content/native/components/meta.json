@@ -50,6 +50,9 @@
     "workingIndicator": 46,
     "logoSpinner": 47,
     "reactions": 48,
-    "markdown": 49
+    "markdown": 49,
+    "statTile": 50,
+    "emptyState": 51,
+    "tabBar": 52
   }
 }

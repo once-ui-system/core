@@ -4,7 +4,7 @@ import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useId, useRef, useState } from "react";
 import type { ChangeDetails } from "../internal/changeDetails.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { Placement } from "../types.js";
 import { Column } from "./Column.js";
@@ -127,7 +127,7 @@ const Combobox = ({
   fillWidth = true,
   ...rest
 }: ComboboxProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("combobox", DEFAULT_LABELS, labels);
   const [text, setText] = useControllableState({
     value,
     defaultValue,

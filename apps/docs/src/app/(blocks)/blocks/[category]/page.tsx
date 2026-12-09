@@ -1,4 +1,5 @@
 import { Meta, Schema } from "@once-ui-system/core";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@once-ui-system/core/next";
 import type { Metadata } from "next";
 import { baseURL } from "@/resources";
 import { blockCategories, findCategoryGroupTitle, findCategoryMeta } from "../components/blockMeta";
@@ -28,7 +29,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: describe(category),
     path: `/blocks/${category}`,
   });
-  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
+  // The generated card's size, so link previews can lay it out before it loads.
+  const openGraph = {
+    ...metadata.openGraph,
+    images: metadata.openGraph.images.map((image) => ({
+      ...image,
+      width: OG_IMAGE_WIDTH,
+      height: OG_IMAGE_HEIGHT,
+    })),
+  };
+  return { ...metadata, openGraph, alternates: { canonical: metadata.openGraph.url } };
 }
 
 /** Every category the catalogue links to, so the whole surface is static. */

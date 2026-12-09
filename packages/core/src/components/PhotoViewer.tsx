@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useAdapters } from "../contexts/AdapterProvider.js";
-import { mergeLabels } from "../internal/labels.js";
+import dirStyles from "../internal/Direction.module.scss";
+import { readingKey } from "../internal/direction.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { prefersReducedMotionNow } from "../internal/reducedMotion.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { useOverlay } from "../internal/useOverlay.js";
@@ -324,7 +326,7 @@ export function PhotoViewer({
   unoptimized,
   labels,
 }: PhotoViewerProps) {
-  const text = mergeLabels(DEFAULT_LABELS, labels);
+  const text = useLabels("photoViewer", DEFAULT_LABELS, labels);
   const statusId = useId();
   const origin = useCallback((i: number) => getOrigin?.(i) ?? null, [getOrigin]);
 
@@ -776,10 +778,11 @@ export function PhotoViewer({
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (phaseRef.current === "closing") return;
-      if (e.key === "ArrowLeft") {
+      const key = readingKey(e.key, prevButtonRef.current ?? nextButtonRef.current);
+      if (key === "ArrowLeft") {
         e.preventDefault();
         go(-1);
-      } else if (e.key === "ArrowRight") {
+      } else if (key === "ArrowRight") {
         e.preventDefault();
         go(1);
       }
@@ -1280,6 +1283,7 @@ export function PhotoViewer({
                 <IconButton
                   ref={prevButtonRef}
                   icon="chevronLeft"
+                  className={dirStyles.mirror}
                   variant="tertiary"
                   aria-label={text.previous}
                   disabled={index === 0}
@@ -1305,6 +1309,7 @@ export function PhotoViewer({
                 <IconButton
                   ref={nextButtonRef}
                   icon="chevronRight"
+                  className={dirStyles.mirror}
                   variant="tertiary"
                   aria-label={text.next}
                   disabled={index === total - 1}

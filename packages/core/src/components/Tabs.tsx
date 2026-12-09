@@ -15,6 +15,7 @@ import {
 } from "react";
 import { useAgentControl } from "../internal/agentRegistry.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
+import { isRtl } from "../internal/direction.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
 import { ToggleButton, type ToggleButtonProps } from "./ToggleButton.js";
@@ -248,7 +249,7 @@ const TabList = ({ ref, children, onKeyDown, ...flex }: TabListProps) => {
     if (index === -1) return;
 
     const vertical = orientation === "vertical";
-    const rtl = !vertical && list.closest("[dir]")?.getAttribute("dir") === "rtl";
+    const rtl = !vertical && isRtl(list);
     const previousKey = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     const nextKey = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
 

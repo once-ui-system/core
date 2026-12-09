@@ -2,11 +2,13 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import { Column } from "./Column.js";
 import styles from "./FileTree.module.scss";
+import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
+import box from "./SharedInteractiveStyles.module.scss";
 import { Skeleton } from "./Skeleton.js";
 import { Text } from "./Text.js";
 
@@ -23,9 +25,40 @@ export interface FileTreeFolder {
   type: "folder";
   icon?: IconName;
   children: FileTreeItem[];
+  /**
+   * The folder's children come from `loadChildren` the first time it opens.
+   * Leave `children` empty; once they have loaded, the tree keeps them.
+   */
+  lazy?: boolean;
 }
 
 export type FileTreeItem = FileTreeFile | FileTreeFolder;
+
+/** A row's check state with `checkable`: a folder is `"mixed"` when some of
+ *  its descendants are checked and some are not. */
+export type FileTreeCheckState = "checked" | "unchecked" | "mixed";
+
+/** The tree's own words, for another language. */
+export interface FileTreeLabels {
+  /** The tree's accessible name. Defaults to "File tree"; `aria-label` wins. */
+  tree?: string;
+  /** Shown when `items` is empty. Defaults to "No files"; `emptyState` wins. */
+  empty?: string;
+  /** Shown while a lazy folder loads. Defaults to "Loading". */
+  loading?: string;
+  /** Shown when a lazy folder fails to load. Defaults to "Couldn't load this folder". */
+  loadError?: string;
+  /** The button that tries a failed folder again. Defaults to "Retry". */
+  retry?: string;
+}
+
+const DEFAULT_LABELS: Required<FileTreeLabels> = {
+  tree: "File tree",
+  empty: "No files",
+  loading: "Loading",
+  loadError: "Couldn't load this folder",
+  retry: "Retry",
+};
 
 export interface FileTreeProps
   extends Omit<React.ComponentProps<typeof Column>, "children" | "onSelect"> {
@@ -65,6 +98,30 @@ export interface FileTreeProps
    * row in small text, for a sidebar of folders beside other content.
    */
   size?: "s" | "m";
+  /**
+   * Draw a checkbox on every row. Checking a folder checks everything in it;
+   * a folder whose descendants are partly checked shows a dash. Space checks
+   * the focused row, Enter still selects it.
+   */
+  checkable?: boolean;
+  /**
+   * The checked ids, controlled. Folders are included when everything in them
+   * is checked, so the list says what the person sees.
+   */
+  checkedIds?: string[];
+  /** Initially checked ids when `checkedIds` is uncontrolled. Checking a
+   *  folder here checks its descendants too. */
+  defaultCheckedIds?: string[];
+  /** Called with the next checked ids and the row that was toggled. */
+  onCheckedIdsChange?: (checkedIds: string[], item: FileTreeItem) => void;
+  /**
+   * Loads a `lazy` folder's children the first time it opens. A row shows a
+   * spinner while it runs, and a Retry when it fails. A checked folder's
+   * loaded children arrive checked.
+   */
+  loadChildren?: (folder: FileTreeFolder) => Promise<FileTreeItem[]>;
+  /** The tree's own words, for another language. */
+  labels?: FileTreeLabels;
 }
 
 interface VisibleItem {
@@ -76,16 +133,52 @@ interface VisibleItem {
 function flattenVisible(
   items: FileTreeItem[],
   expanded: Set<string>,
+  childrenOf: (folder: FileTreeFolder) => FileTreeItem[],
   depth = 1,
   parentId?: string,
 ): VisibleItem[] {
   return items.flatMap((item) => [
     { item, depth, parentId },
     ...(item.type === "folder" && expanded.has(item.id)
-      ? flattenVisible(item.children, expanded, depth + 1, item.id)
+      ? flattenVisible(childrenOf(item), expanded, childrenOf, depth + 1, item.id)
       : []),
   ]);
 }
+
+/**
+ * Every row's check state, worked out from the leaves up. A file, or a folder
+ * with nothing in it yet (a lazy folder before it loads), is checked when its
+ * id is in `raw`; a folder with children follows them.
+ */
+function checkStates(
+  items: FileTreeItem[],
+  raw: Set<string>,
+  childrenOf: (folder: FileTreeFolder) => FileTreeItem[],
+): Map<string, FileTreeCheckState> {
+  const states = new Map<string, FileTreeCheckState>();
+  const walk = (item: FileTreeItem): FileTreeCheckState => {
+    const children = item.type === "folder" ? childrenOf(item) : [];
+    let state: FileTreeCheckState;
+    if (children.length === 0) {
+      state = raw.has(item.id) ? "checked" : "unchecked";
+    } else {
+      const own = children.map(walk);
+      state = own.every((s) => s === "checked")
+        ? "checked"
+        : own.every((s) => s === "unchecked")
+          ? "unchecked"
+          : "mixed";
+    }
+    states.set(item.id, state);
+    return state;
+  };
+  items.forEach(walk);
+  return states;
+}
+
+/** The ids a set of states reports as checked, in tree order. */
+const checkedOf = (states: Map<string, FileTreeCheckState>) =>
+  Array.from(states).flatMap(([id, state]) => (state === "checked" ? [id] : []));
 
 const FileTree = ({
   ref,
@@ -104,11 +197,19 @@ const FileTree = ({
   loadingState,
   className,
   style,
-  "aria-label": ariaLabel = "File tree",
+  "aria-label": ariaLabelProp,
   size = "m",
+  checkable = false,
+  checkedIds,
+  defaultCheckedIds,
+  onCheckedIdsChange,
+  loadChildren,
+  labels: labelsProp,
   onKeyDown,
   ...columnProps
 }: FileTreeProps) => {
+  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const ariaLabel = ariaLabelProp ?? labels.tree;
   const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState(defaultSelectedId ?? null);
   const [uncontrolledExpandedIds, setUncontrolledExpandedIds] = useState(defaultExpandedIds);
   const [activeId, setActiveId] = useState(selectedId ?? defaultSelectedId ?? items[0]?.id ?? null);
@@ -119,7 +220,112 @@ const FileTree = ({
     [controlledExpansion, expandedIds, uncontrolledExpandedIds],
   );
   const currentSelectedId = selectedId === undefined ? uncontrolledSelectedId : selectedId;
-  const visibleItems = useMemo(() => flattenVisible(items, expanded), [items, expanded]);
+
+  // Children a lazy folder loaded, and folders loading or failed.
+  const [loaded, setLoaded] = useState<Record<string, FileTreeItem[]>>({});
+  const [loadState, setLoadState] = useState<Record<string, "loading" | "error">>({});
+  const childrenOf = useCallback(
+    (folder: FileTreeFolder) =>
+      folder.children.length > 0 ? folder.children : (loaded[folder.id] ?? []),
+    [loaded],
+  );
+  const waitsToLoad = (folder: FileTreeFolder) =>
+    Boolean(folder.lazy && loadChildren && folder.children.length === 0 && !loaded[folder.id]);
+  const canOpen = (folder: FileTreeFolder) => childrenOf(folder).length > 0 || waitsToLoad(folder);
+
+  // Check state. The raw set is what was asked for; the states follow the
+  // tree, so a folder reads checked only while everything in it is.
+  const controlledChecks = checkedIds !== undefined;
+  const [uncontrolledChecked, setUncontrolledChecked] = useState<string[] | null>(null);
+  const rawChecked = useMemo(
+    () => new Set(controlledChecks ? checkedIds : (uncontrolledChecked ?? defaultCheckedIds ?? [])),
+    [controlledChecks, checkedIds, uncontrolledChecked, defaultCheckedIds],
+  );
+  // A default naming a folder checks what is inside it, as a click would.
+  const seededChecks = useMemo(() => {
+    if (controlledChecks || uncontrolledChecked !== null || !defaultCheckedIds?.length)
+      return rawChecked;
+    const next = new Set(rawChecked);
+    const add = (item: FileTreeItem, on: boolean) => {
+      const checked = on || next.has(item.id);
+      if (checked) next.add(item.id);
+      if (item.type === "folder") for (const child of childrenOf(item)) add(child, checked);
+    };
+    for (const item of items) add(item, false);
+    return next;
+  }, [controlledChecks, uncontrolledChecked, defaultCheckedIds, rawChecked, items, childrenOf]);
+  const checkState = useMemo(
+    () => (checkable ? checkStates(items, seededChecks, childrenOf) : new Map()),
+    [checkable, items, seededChecks, childrenOf],
+  );
+  const checkStateRef = useRef(checkState);
+  checkStateRef.current = checkState;
+
+  const commitChecks = (next: Set<string>, item: FileTreeItem) => {
+    const ids = checkedOf(checkStates(items, next, childrenOf));
+    if (!controlledChecks) setUncontrolledChecked(ids);
+    onCheckedIdsChange?.(ids, item);
+  };
+
+  const toggleCheck = (item: FileTreeItem) => {
+    const target = checkState.get(item.id) !== "checked";
+    const next = new Set(seededChecks);
+    const apply = (node: FileTreeItem) => {
+      if (target) next.add(node.id);
+      else next.delete(node.id);
+      if (node.type === "folder") childrenOf(node).forEach(apply);
+    };
+    apply(item);
+    commitChecks(next, item);
+  };
+
+  const loadingRef = useRef(new Set<string>());
+  const load = (folder: FileTreeFolder) => {
+    if (!loadChildren || loadingRef.current.has(folder.id)) return;
+    loadingRef.current.add(folder.id);
+    setLoadState((current) => ({ ...current, [folder.id]: "loading" }));
+    loadChildren(folder).then(
+      (children) => {
+        loadingRef.current.delete(folder.id);
+        setLoaded((current) => ({ ...current, [folder.id]: children }));
+        setLoadState(({ [folder.id]: _done, ...rest }) => rest);
+        // A folder checked before it loaded keeps everything in it checked.
+        if (checkable && checkStateRef.current.get(folder.id) === "checked") {
+          const descendants: string[] = [];
+          const collect = (node: FileTreeItem) => {
+            descendants.push(node.id);
+            if (node.type === "folder") node.children.forEach(collect);
+          };
+          children.forEach(collect);
+          const next = new Set([...checkedOf(checkStateRef.current), ...descendants]);
+          if (!controlledChecks) setUncontrolledChecked(Array.from(next));
+          onCheckedIdsChange?.(Array.from(next), folder);
+        }
+      },
+      () => {
+        loadingRef.current.delete(folder.id);
+        setLoadState((current) => ({ ...current, [folder.id]: "error" }));
+      },
+    );
+  };
+
+  // A lazy folder that starts open, or is opened from outside, loads too.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: loads follow the open set and what has loaded
+  useEffect(() => {
+    const visit = (nodes: FileTreeItem[]) => {
+      for (const node of nodes) {
+        if (node.type !== "folder" || !expanded.has(node.id)) continue;
+        if (waitsToLoad(node) && !loadState[node.id]) load(node);
+        visit(childrenOf(node));
+      }
+    };
+    visit(items);
+  }, [items, expanded, loaded]);
+
+  const visibleItems = useMemo(
+    () => flattenVisible(items, expanded, childrenOf),
+    [items, expanded, childrenOf],
+  );
   const visibleIds = visibleItems.map(({ item }) => item.id);
   const currentActiveId =
     activeId && visibleIds.includes(activeId) ? activeId : (visibleIds[0] ?? null);
@@ -142,7 +348,10 @@ const FileTree = ({
   const toggleFolder = (item: FileTreeFolder) => {
     const next = new Set(expanded);
     if (next.has(item.id)) next.delete(item.id);
-    else next.add(item.id);
+    else {
+      next.add(item.id);
+      if (waitsToLoad(item) && loadState[item.id] !== "loading") load(item);
+    }
     const nextIds = Array.from(next);
     if (!controlledExpansion) setUncontrolledExpandedIds(nextIds);
     onExpandedIdsChange?.(nextIds, item);
@@ -170,9 +379,9 @@ const FileTree = ({
         destination = visibleIds[visibleIds.length - 1];
         break;
       case "ArrowRight":
-        if (current.item.type === "folder") {
+        if (current.item.type === "folder" && canOpen(current.item)) {
           if (!expanded.has(current.item.id)) toggleFolder(current.item);
-          else destination = current.item.children[0]?.id;
+          else destination = childrenOf(current.item)[0]?.id;
         }
         break;
       case "ArrowLeft":
@@ -180,8 +389,12 @@ const FileTree = ({
           toggleFolder(current.item);
         else destination = current.parentId;
         break;
-      case "Enter":
       case " ":
+        event.preventDefault();
+        if (checkable) toggleCheck(current.item);
+        else selectItem(current.item);
+        break;
+      case "Enter":
         event.preventDefault();
         selectItem(current.item);
         break;
@@ -198,10 +411,13 @@ const FileTree = ({
   const renderNodes = (nodes: FileTreeItem[], depth: number): React.ReactNode =>
     nodes.map((item, index) => {
       const isFolder = item.type === "folder";
-      const isExpandable = isFolder && item.children.length > 0;
+      const isExpandable = isFolder && canOpen(item);
       const isExpanded = isExpandable && expanded.has(item.id);
       const isSelected = currentSelectedId === item.id;
       const accessibleLabel = item.name;
+      const check = checkable ? (checkState.get(item.id) ?? "unchecked") : undefined;
+      const status = isFolder ? loadState[item.id] : undefined;
+      const children = isFolder ? childrenOf(item) : [];
 
       return (
         // Keyboard input is handled once at the tree root for roving focus.
@@ -220,6 +436,8 @@ const FileTree = ({
           aria-setsize={nodes.length}
           aria-selected={isSelected}
           aria-expanded={isExpandable ? isExpanded : undefined}
+          aria-checked={check ? (check === "mixed" ? "mixed" : check === "checked") : undefined}
+          aria-busy={status === "loading" || undefined}
           tabIndex={currentActiveId === item.id ? 0 : -1}
           onFocus={(event) => {
             event.stopPropagation();
@@ -232,11 +450,38 @@ const FileTree = ({
             setActiveId(item.id);
             onItemClick?.(item);
             selectItem(item);
-            if (item.type === "folder" && item.children.length > 0) toggleFolder(item);
+            if (item.type === "folder" && canOpen(item)) toggleFolder(item);
           }}
           style={{ "--tree-depth": depth } as React.CSSProperties}
         >
           <span className={styles.itemContent}>
+            {check && (
+              // The row is the checkbox (`aria-checked`); this draws it.
+              <Flex
+                aria-hidden="true"
+                radius="xs"
+                horizontal="center"
+                vertical="center"
+                className={classNames(
+                  box.element,
+                  styles.check,
+                  check !== "unchecked" && box.checked,
+                )}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setActiveId(item.id);
+                  toggleCheck(item);
+                }}
+              >
+                {check !== "unchecked" && (
+                  <Icon
+                    onSolid="brand-strong"
+                    name={check === "mixed" ? "minus" : "check"}
+                    size="xs"
+                  />
+                )}
+              </Flex>
+            )}
             <Icon
               name={item.icon ?? (isFolder ? "folder" : "file")}
               size="xs"
@@ -263,8 +508,43 @@ const FileTree = ({
             <div role="group" className={styles.group}>
               {/* The group opens from nothing to its height: a one-row grid
                   whose row grows from 0fr, with the rows clipped inside. */}
-              <div className={styles.groupInner}>{renderNodes(item.children, depth + 1)}</div>
+              <div className={styles.groupInner}>{renderNodes(children, depth + 1)}</div>
             </div>
+          )}
+          {isFolder && expanded.has(item.id) && status && (
+            <span
+              className={styles.status}
+              style={{ "--tree-depth": depth + 1 } as React.CSSProperties}
+              // Announced as it appears: the wait politely, a failure at once.
+              role={status === "error" ? "alert" : "status"}
+            >
+              {status === "loading" ? (
+                <>
+                  <Skeleton shape="line" width="24" aria-hidden="true" />
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
+                    {labels.loading}
+                  </Text>
+                </>
+              ) : (
+                <>
+                  <Text textVariant="body-default-s" onBackground="danger-weak">
+                    {labels.loadError}
+                  </Text>
+                  {/* A plain button keeps Button's weight out of every tree;
+                      it is styled as a quiet text link. */}
+                  <button
+                    type="button"
+                    className={styles.retry}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      load(item);
+                    }}
+                  >
+                    {labels.retry}
+                  </button>
+                </>
+              )}
+            </span>
           )}
         </div>
       );
@@ -291,7 +571,7 @@ const FileTree = ({
             </Column>
           ))
         : items.length === 0
-          ? (emptyState ?? <Text className={styles.empty}>No files</Text>)
+          ? (emptyState ?? <Text className={styles.empty}>{labels.empty}</Text>)
           : renderNodes(items, 1)}
     </Column>
   );

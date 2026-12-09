@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 import { useDebounce } from "../hooks/useDebounce.js";
+import { readingKey } from "../internal/direction.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Column } from "./Column.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
@@ -246,7 +247,7 @@ const EmojiGrid = ({
 
       let newIndex = focusedEmojiIndex;
 
-      switch (e.key) {
+      switch (readingKey(e.key, e.currentTarget)) {
         case "ArrowRight":
           e.preventDefault();
           newIndex = focusedEmojiIndex < filteredEmojis.length - 1 ? focusedEmojiIndex + 1 : 0;

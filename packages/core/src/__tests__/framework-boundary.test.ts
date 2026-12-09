@@ -81,7 +81,7 @@ describe("framework coupling boundary", () => {
     expect(offenders).toEqual(["modules/map/Map.impl.tsx"]);
   });
 
-  it("loads three only from Scene.impl, behind the lazy /scene entry", () => {
+  it("loads three only from Scene.impl and MapModel.impl, behind the lazy /scene entry", () => {
     // `three/addons/*` counts too: the controls and the glTF loader pull in
     // the whole library.
     const runtime =
@@ -89,7 +89,10 @@ describe("framework coupling boundary", () => {
     const offenders = collectSourceFiles(SRC_ROOT)
       .filter((file) => runtime.test(readFileSync(file, "utf8")))
       .map((file) => relative(SRC_ROOT, file).split(sep).join("/"));
-    expect(offenders).toEqual(["modules/scene/Scene.impl.tsx"]);
+    expect(offenders.sort()).toEqual([
+      "modules/scene/MapModel.impl.tsx",
+      "modules/scene/Scene.impl.tsx",
+    ]);
   });
 
   it("imports recharts nowhere: the charts draw their own SVG since 3.0", () => {

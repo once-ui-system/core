@@ -11,6 +11,7 @@ import { Text } from "../../components/Text.js";
 import { useTheme } from "../../contexts/ThemeProvider.js";
 import { elementTheme, useElementTheme } from "../../hooks/useElementTheme.js";
 import { useReducedMotion } from "../../hooks/useReducedMotion.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import styles from "./Map.module.scss";
 import { MapContext, type MapContextValue } from "./MapContext.js";
 import { DEFAULT_MAP_STYLE } from "./mapStyles.js";
@@ -242,7 +243,7 @@ const MapImpl = ({
   className,
   ...flex
 }: MapProps) => {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("map", DEFAULT_LABELS, labelsProp);
   const container = useRef<HTMLDivElement>(null);
   // The theme the map is drawn in: a nested or inverted `data-theme` around
   // it wins over the page's.
@@ -336,10 +337,30 @@ const MapImpl = ({
     instance.on("click", (event) => {
       latest.current.onMapClick?.([event.lngLat.lng, event.lngLat.lat]);
     });
+    // A GPU that cannot draw the map (a shader that will not compile, WebGL
+    // refused) throws from the render loop on every frame. Stop the map at the
+    // first such error and show the fallback, rather than throwing until the
+    // tab closes.
+    let stopped = false;
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      window.removeEventListener("error", onWindowError);
+      setFailed(true);
+      setMap(null);
+      // After the throwing frame has unwound.
+      setTimeout(() => instance.remove(), 0);
+    };
+    const isGpuFailure = (error: unknown) =>
+      error instanceof Error && /webgl|shader|could not compile/i.test(error.message);
+    const onWindowError = (event: ErrorEvent) => {
+      if (isGpuFailure(event.error)) stop();
+    };
+    window.addEventListener("error", onWindowError);
     instance.on("error", (event) => {
       // Tile and sprite misses are routine (offline, a provider hiccup); a
-      // lost WebGL context is not.
-      if (/webgl/i.test(String(event.error?.message))) setFailed(true);
+      // GPU failure is not.
+      if (isGpuFailure(event.error)) stop();
     });
     const canvas = instance.getCanvas();
     canvas.setAttribute("aria-label", labels.map);
@@ -347,8 +368,10 @@ const MapImpl = ({
 
     setMap(instance);
     return () => {
+      window.removeEventListener("error", onWindowError);
       setMap(null);
-      instance.remove();
+      if (!stopped) instance.remove();
+      stopped = true;
     };
   }, []);
 

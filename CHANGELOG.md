@@ -13,7 +13,86 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-09
+
+Minor. Forms get state (`useForm`), `FileTree` gets checkboxes and lazy folders, `DatePicker`
+gets blocked dates and range presets, and about 40 components read right to left and take
+locale packs (Hungarian, German, French, Spanish, Arabic) through `LabelsProvider`. Personal
+settings move into a dialog (`SettingsDialog` in blocks), apps get billing blocks that never
+load Stripe.js and a standard OAuth consent screen, and every app's sidebar can match one
+compact spec: tighter Nav rows, small strong `NavSection` headings and a 32px
+`WorkspaceSwitcher`. Also new: `SkipLink`, `MapModel` (3D models on a `Map`), paste to
+upload in the media pickers and `SplitView defaultPanel`; a `Map` whose GPU fails now shows
+its fallback. Two visual changes: normal Nav rows sit 8px tighter, and controls in pill
+`Setting` rows are fully round (see Changed).
+`foundations`, `fx` and `blocks` are 3.5.0 too (blocks needs core 3.5); the CLI is 0.4.0
+(`once-ui create --payments`).
+
 ### Added
+
+- **`OAuthConsent`** (`@once-ui-system/blocks`): the MCP / OAuth consent
+  screen every app can share. The two logos joined by a link mark
+  (`ConsentLogos`), who is asking, what it will be able to do, and the places
+  it may act in as checkbox cards with each one's logo or icon and name
+  (`ConsentChoiceList`, `choices`): pick several so one connection reaches
+  several venues or workspaces, with Select all; `multiple: false` makes it a
+  pick-one list. Approve stays off until one is picked. `OAuthConsentNotice`
+  covers loading, expired and nothing-to-approve; `consentClientAvatar` and
+  `consentReturnHost` are the helpers the apps already used. It draws only:
+  each app keeps its own OAuth server.
+
+- **`MapModel`** (`@once-ui-system/core/scene`): a glTF model, or a three.js
+  object built in code, standing on a `Map`. It draws into the map's own WebGL
+  canvas through one shared MapLibre custom layer, so it sits at a position, is
+  sized in metres, turns to a `heading` and tilts with the camera among the 3D
+  buildings; `minPixelSize` keeps it visible zoomed out. It lives in `/scene`
+  because it needs `three`, so `/map` still loads only `maplibre-gl`.
+- **`useForm`**: a form's values, validation, and touched and dirty state, wired
+  to the components that show them. `form.field(path)` goes on a `Field` (its
+  error appears once the field is left or a submit was tried), `form.control(path)`
+  on any value control (`value` + `onValueChange`), `form.checkbox(path)` on a
+  `Checkbox` or `Switch`, `form.handleSubmit` on `<Form as="form" onSubmit>` (the
+  form stays pending while `onSubmit` runs), and `form.summary` on a
+  `FormErrorSummary`, keyed by control id. Validation takes any Standard Schema
+  (Zod, Valibot, ArkType; core imports none) and/or a `validate` function, which
+  may be async. `form.array(path)` gives rows with stable keys, and errors move
+  with their rows. The docs add a React Hook Form recipe.
+- **FileTree checkboxes and lazy folders**: `checkable` draws a checkbox on every
+  row. Checking a folder checks everything in it, and a partly checked folder
+  shows a dash (`aria-checked="mixed"`). Space checks, Enter still selects.
+  `checkedIds` / `defaultCheckedIds` / `onCheckedIdsChange` hold the set, folders
+  included once everything in them is checked. A folder with `lazy: true` gets
+  its children from `loadChildren(folder)` the first time it opens, with a
+  loading row while it waits and a Retry when it fails; a checked folder's
+  children arrive checked. `labels` sets the tree's own words.
+
+- **Blocked dates, range presets and range length on `DatePicker` and `DateInput`.**
+  `isDateDisabled(date)` blocks days beside `minDate`/`maxDate`: they draw disabled,
+  the arrow keys pass over them, and a range can't reach across one. With `range`,
+  `presets` puts quick picks beside the calendar (`{ label, range() }`, or `true` for
+  Today, Last 7 days, Last 30 days, This month and Last month from `dateRangePresets()`,
+  named through `labels.presetRanges`), and `minRange`/`maxRange` (days, both ends
+  counted) disable the ends that would make a range too short or too long.
+- **`LabelsProvider` and locale packs.** Every component that writes words of its
+  own (button names, screen-reader announcements, a few visible labels) now reads
+  them from the closest `LabelsProvider` when its own `labels` prop leaves them
+  out: own prop, then provider, then English, merged key by key. Packs for
+  Hungarian, German, French, Spanish and Arabic are separate entry points
+  (`@once-ui-system/core/locales/hu`, `/de`, `/fr`, `/es`, `/ar`), each a plain
+  object keyed by component (`pagination`, `table`, `datePicker`, `select`…), so
+  an app ships only the language it imports. 29 keys cover Select, Table,
+  Pagination, DatePicker, ColorPicker, Kbar, MediaLibrary, Sidebar and the rest.
+  Docs: RTL and locales.
+- **Right-to-left layouts.** Under `dir="rtl"` on `<html>` or any ancestor,
+  previous and next chevrons mirror (Pagination, Breadcrumbs, Carousel,
+  Scroller, PhotoViewer, Calendar, DatePicker, MegaMenu, `Arrow`), and Left and
+  Right swap in SegmentedControl, OTPInput, the DatePicker and Calendar day grids,
+  ArrowNavigation lists and grids, EmojiPicker, Reactions, WorkspacePanel's tabs,
+  Sortable rows, PhotoViewer, SplitView's divider and the Sidebar's resize handle,
+  as they already did in Tabs, RadioGroup and RangeSlider. One internal helper
+  reads the direction for all of them.
+- **`WorkspaceSwitcher` `size`.** `"s"` draws the default trigger 32px tall with
+  an `xs` avatar, to sit with a compact `Nav`'s rows; `"m"` (40px) stays the default.
 
 - **Billing blocks** (`@once-ui-system/blocks`): `PlanPicker`, `BillingOverview`,
   `AddonList`, `CreditsCard`, `InvoiceList`, `CheckoutDialog` and `UpgradeNotice`
@@ -50,6 +129,20 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **Pill `Setting` rows round their controls.** A `Button`, `IconButton`, `ToggleButton` or
+  `Input` inside `Setting variant="pill"` takes a fully round radius, so it follows the
+  row's shape; a `Dropdown` panel opened from the row keeps its normal radius.
+
+- **Nav rows sit tighter.** A normal or spacious `Nav`'s rows narrow the button's
+  side padding from 16px to 8px, so the icon sits 16px into the row instead of
+  24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
+  collapsed icon column follow, and a `Sidebar` rail around a normal Nav is
+  64px wide (was 80). Compact Navs are unchanged.
+- **`NavSection` headings are small and strong.** The heading is `label-strong-xs`
+  in `neutral-medium` at every density, lined up with the rows' icons, so labelled
+  groups replace divider lines. The Sidebar docs example now groups its rows
+  with NavSections instead of `Line`s.
+
 - **Aveiro's canonical mascot** is its current chubby chat bubble (no window bar or
   dots), the same body, eye size and colour the Aveiro app draws.
 - **`ColorButton` opens Once UI's `ColorPicker`.** A click opens the picker in a dropdown
@@ -70,6 +163,21 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- **`Map` stops at the first GPU failure.** When the browser can't compile MapLibre's
+  shaders, the map removes itself and shows its "map unavailable" fallback, instead of
+  throwing from the render loop many times a second. Tile and sprite misses are still
+  ignored.
+- **RTL: styles that were left and right are start and end.** Chat bubbles' joined
+  corners, ConversationItem, Alarm rows' state edge, Table alignment and its sticky
+  actions column, Switch's thumb, Slider's fill and thumbs, the floating Input
+  label, Tag's remove button, AvatarGroup's overlap, Nav's expanding rail, Tooltip,
+  ThemeSwitcher, WorkspaceSwitcher, SkipLink, TabBar's badge, Map's controls,
+  PhotoViewer's close button, Fieldset's legend, RichTextEditor's lists and quotes
+  and the Sidebar's resize handle now mirror under `dir="rtl"`.
+- **RTL: Scroller scrolls the right way.** Its buttons showed and scrolled from the
+  wrong end, as `scrollLeft` counts down from 0 in right-to-left text.
+- **RTL: Sidebar resizes from its inner edge.** Dragging and the arrow keys widened
+  it the wrong way, and on a phone its drawer now comes in from the right.
 - **`WorkspacePanel` header:** the Preview / Edit switch was 16px wide (`width={16}` is a token, not 16rem) and the title row could shrink to nothing, so a status tag ran into the switch. The switch is 13rem and the title row keeps 12rem, so a narrow panel wraps the switch onto its own line.
 - **`Mascot working="cube"` starts from your mascot.** With a `seed` or any look props, the
   blob the cube rests as, firms from and softens back into is that character: its colour,

@@ -8,6 +8,7 @@ import type { LeafProps } from "../interfaces.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
 import type { RadiusSize, Tone, TShirtSizes } from "../types.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
+import { useControlRadius } from "./ControlLabelContext.js";
 import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerContext.js";
 import { ElementType } from "./ElementType.js";
 import { Flex } from "./Flex.js";
@@ -93,6 +94,7 @@ const ToggleButton = ({
   // As a Dropdown's trigger it is the control: it says what it opens, and the
   // Dropdown's wrapper stops claiming role="button" around it.
   const trigger = useDropdownTrigger();
+  const rowRadius = useControlRadius();
   const triggerProps = dropdownTriggerProps(trigger, href, props.onClick);
   // Without an href it is a button even with no handler yet: as a div it
   // was skipped by Tab. A plain toggle says whether it is on with
@@ -135,7 +137,7 @@ const ToggleButton = ({
           ? "radius-none"
           : corners
             ? `radius-${radius ?? size}-${corners}`
-            : `radius-${radius ?? size}`,
+            : `radius-${radius ?? rowRadius ?? size}`,
         "text-decoration-none",
         "button",
         disabled ? "cursor-not-allowed" : "cursor-interactive",

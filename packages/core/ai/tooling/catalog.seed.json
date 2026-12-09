@@ -237,6 +237,16 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "ConsentChoiceList": {
+    "purpose": "Checkbox cards picking the places an OAuth grant covers",
+    "tags": ["form", "auth", "selection"],
+    "pairsWith": ["OAuthConsent"]
+  },
+  "ConsentLogos": {
+    "purpose": "Two logos joined: which app connects to which",
+    "tags": ["auth", "branding"],
+    "pairsWith": ["OAuthConsent"]
+  },
   "ContactSection": {
     "purpose": "Site section: contact details as links",
     "tags": ["marketing"],
@@ -283,7 +293,7 @@
     "pairsWith": ["DatePicker", "Form"]
   },
   "DatePicker": {
-    "purpose": "Inline calendar for a date and optional time, with min/max; `range` picks a range",
+    "purpose": "Inline calendar for a date and optional time, min/max, isDateDisabled; `range` picks a range, with presets",
     "tags": ["form"],
     "pairsWith": ["DateInput", "ChartHeader", "Column"]
   },
@@ -384,7 +394,7 @@
     "pairsWith": ["ScrollLock"]
   },
   "Form": {
-    "purpose": "Grid of form fields with one density, and an onSubmit whose promise drives a pending state",
+    "purpose": "Grid of form fields with one density, and an onSubmit whose promise drives a pending state; useForm holds values and errors",
     "tags": ["form", "layout"],
     "pairsWith": ["Input", "Select", "Textarea", "Button"]
   },
@@ -438,6 +448,16 @@
     "purpose": "Invoices newest first with date, amount, status and links",
     "tags": ["billing", "list"],
     "pairsWith": ["BillingProvider", "BillingOverview"]
+  },
+  "OAuthConsent": {
+    "purpose": "MCP / OAuth consent screen: logos, place cards, permissions, Approve",
+    "tags": ["auth", "page", "form"],
+    "pairsWith": ["ConsentChoiceList", "OAuthConsentNotice"]
+  },
+  "OAuthConsentNotice": {
+    "purpose": "Consent screen's loading, expired and empty states",
+    "tags": ["auth", "feedback"],
+    "pairsWith": ["OAuthConsent"]
   },
   "PayoutAccountCard": {
     "purpose": "A seller's connected payout account: status, what Stripe still needs, setup link",
@@ -538,6 +558,11 @@
     "purpose": "Keyboard key as a key cap; with `keys` a whole shortcut (⌘ on Apple platforms, Ctrl elsewhere) beside its action",
     "tags": ["typography"],
     "pairsWith": ["Row", "Text", "Tooltip"]
+  },
+  "LabelsProvider": {
+    "purpose": "All components' words in one language: core/locales/{hu,de,fr,es,ar}",
+    "tags": ["provider", "i18n"],
+    "pairsWith": ["LayoutProvider", "ThemeProvider"]
   },
   "LayoutProvider": {
     "purpose": "Root provider for breakpoints with next/link and next/image, for Next.js apps, from core/next",
@@ -722,6 +747,11 @@
     "purpose": "React content at a map position",
     "tags": ["map", "location"],
     "pairsWith": ["Map", "MapPin", "Avatar"]
+  },
+  "MapModel": {
+    "purpose": "3D glTF model on a Map, sized in metres",
+    "tags": ["3d", "map"],
+    "pairsWith": ["Map", "MapRoute"]
   },
   "MapMarkers": {
     "purpose": "Markers from data, clustered, one active",

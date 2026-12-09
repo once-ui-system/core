@@ -1,0 +1,72 @@
+---
+title: "TabBar"
+summary: "The phone's bottom navigation: a few places in thumb reach, and More for the rest, for React Native."
+updatedAt: "2026-12-09"
+docs: "once-ui/native/components/tabBar.mdx"
+github: "packages/native/src/components/TabBar.tsx"
+navLabel: "TabBar"
+navIcon: "components"
+status: "unreleased"
+---
+
+`TabBar` is the phone's navigation: a bar along the bottom edge with the two to five places people go most. `TabBarMore` as the last item opens a bottom sheet with every other place as a tile. See the [web TabBar](/components/tabBar) for the browser version.
+
+## Basic usage
+
+Put the bar last in the screen's column, under the scrolling content. It sits on the page background behind a hairline and keeps clear of the home indicator.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, Scroller, TabBar, TabBarItem, TabBarMore } from "@once-ui-system/native";
+
+export function Shell({ tab, setTab, children }) {
+  return (
+    <Column flex={1} background="page">
+      <Scroller direction="column" flex={1}>{children}</Scroller>
+      <TabBar aria-label="Main">
+        <TabBarItem icon="home" label="Today" selected={tab === "today"} onPress={() => setTab("today")} />
+        <TabBarItem icon="chat" label="Messages" badge={3} selected={tab === "messages"} onPress={() => setTab("messages")} />
+        <TabBarMore
+          places={[
+            { icon: "settings", label: "Settings", selected: tab === "settings", onPress: () => setTab("settings") },
+            { icon: "person", label: "Team", onPress: () => setTab("team") },
+          ]}
+        />
+      </TabBar>
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "TabBar"
+  }
+]} />
+
+## Differences from the web
+
+- The bar is in the layout, not fixed, so there is no `spacer`: put it after the scrolling content.
+- `showBelow` defaults to `false` (always shown), since a phone app has no Sidebar to take over. Set it to hide the bar on a tablet.
+- Items take `onPress` (or core's `onClick`); `href` opens a URL with `Linking`. A `TabBarMore` place takes `onPress` or `href`.
+- `TabBarSidebarTrigger` is web-only for now: use `TabBarMore`.
+
+## API reference
+
+**TabBar**: `aria-label` (required), `showBelow` (`"xs" | "s" | "m" | "l" | false`, default `false`), `children`.
+
+| TabBarItem prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `IconName` | | The icon. |
+| `label` | `string` | | One short word. |
+| `selected` | `boolean` | `false` | The current screen. |
+| `badge` | `number \| boolean` | | A count (0 hides it, above 9 prints 9+) or `true` for a dot. |
+| `onPress` / `href` | `() => void` / `string` | | What a tap does. |
+
+| TabBarMore prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `places` | `{ icon, label, onPress?, href?, selected?, badge? }[]` | | The places on the sheet. |
+| `label` / `icon` | `string` / `IconName` | `"More"` / `moreHorizontal` | The item itself. |
+| `title` | `ReactNode` | `label` | The sheet's heading. |
+| `footer` | `ReactNode` | | Under the tiles: workspace, account, help. |
+| `columns` | `2 \| 3 \| 4` | `3` | Tiles per row. |
+| `open` / `onOpenChange` | `boolean` / `(open) => void` | | Control it from outside. |

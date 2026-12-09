@@ -15,6 +15,11 @@ import {
   Pagination,
   Row,
   Slider,
+  StatTile,
+  StatTiles,
+  TabBar,
+  TabBarItem,
+  TabBarMore,
   Text,
   Timeline,
   User,
@@ -55,86 +60,114 @@ export function Stats() {
   const [range, setRange] = useState<"week" | "month">("week");
   const [page, setPage] = useState(1);
   return (
-    <ScrollView style={{ backgroundColor: theme.color("page-background") }}>
-      <Banner>Saturday was your best day this month</Banner>
-      <Column padding="20" gap="20">
-        <Row vertical="center" horizontal="between">
-          <User name="Morning Coffee" subline="Owner view" avatarProps={{ value: "MC" }} />
-          <DropdownWrapper
-            placement="bottom-end"
-            selectedOption={range}
-            onSelect={(v) => setRange(v as "week" | "month")}
-            trigger={
-              <Button
-                variant="secondary"
-                size="s"
-                label={range === "week" ? "This week" : "This month"}
-                suffixIcon="chevronDown"
-              />
-            }
-            dropdown={
-              <>
-                <Option value="week" label="This week" />
-                <Option value="month" label="This month" />
-              </>
-            }
-          />
-        </Row>
+    <Column flex={1} background="page">
+      <ScrollView style={{ flex: 1 }}>
+        <Banner>Saturday was your best day this month</Banner>
+        <Column padding="20" gap="20">
+          <Row vertical="center" horizontal="between">
+            <User name="Morning Coffee" subline="Owner view" avatarProps={{ value: "MC" }} />
+            <DropdownWrapper
+              placement="bottom-end"
+              selectedOption={range}
+              onSelect={(v) => setRange(v as "week" | "month")}
+              trigger={
+                <Button
+                  variant="secondary"
+                  size="s"
+                  label={range === "week" ? "This week" : "This month"}
+                  suffixIcon="chevronDown"
+                />
+              }
+              dropdown={
+                <>
+                  <Option value="week" label="This week" />
+                  <Option value="month" label="This month" />
+                </>
+              }
+            />
+          </Row>
 
-        <BarChart
-          title="Cups sold"
-          description="Tap a day for its numbers"
-          height="18rem"
-          data={WEEK}
-          series={[
-            { key: "latte", color: "orange" },
-            { key: "tea", color: "cyan" },
+          <StatTiles>
+            <StatTile
+              label="Cups today"
+              value="128"
+              delta={{ label: "+14", direction: "up", tone: "success" }}
+              hint="goal 120"
+            />
+            <StatTile label="Open orders" value="3" icon="hourglass" />
+          </StatTiles>
+
+          <BarChart
+            title="Cups sold"
+            description="Tap a day for its numbers"
+            height="18rem"
+            data={WEEK}
+            series={[
+              { key: "latte", color: "orange" },
+              { key: "tea", color: "cyan" },
+            ]}
+          />
+
+          <LineChart
+            title="Visits by hour"
+            height="16rem"
+            data={MONTHS[range]}
+            series={[{ key: "visits", color: "yellow" }]}
+          />
+
+          <Column gap="16">
+            <Row vertical="center" gap="8">
+              <Heading textVariant="heading-strong-s">Today's goal</Heading>
+              <InfoTip>Cups to sell before closing. Staff see it on the counter screen.</InfoTip>
+            </Row>
+            <Slider label="Cups" min={50} max={200} step={5} defaultValue={120} showValue />
+            <NumberInput label="Baristas on shift" defaultValue={3} min={1} max={8} />
+          </Column>
+
+          <Column gap="12">
+            <Heading textVariant="heading-strong-s">Order 0042</Heading>
+            <ContextMenu
+              dropdown={
+                <>
+                  <Option value="refund" label="Refund" />
+                  <Option value="print" label="Print receipt" />
+                  <Option value="cancel" label="Cancel order" danger />
+                </>
+              }
+            >
+              <Timeline
+                size="s"
+                items={[
+                  { label: "Ordered", description: "8:02", state: "success", marker: "1" },
+                  {
+                    label: "Brewing",
+                    description: "About 4 minutes",
+                    state: "active",
+                    marker: "2",
+                  },
+                  { label: "Ready for pickup", marker: "3" },
+                ]}
+              />
+            </ContextMenu>
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
+              Long-press the order for actions.
+            </Text>
+          </Column>
+
+          <Pagination total={5} page={page} onPageChange={setPage} />
+        </Column>
+      </ScrollView>
+      <TabBar aria-label="Main">
+        <TabBarItem icon="home" label="Today" selected />
+        <TabBarItem icon="calendar" label="Bookings" badge={4} />
+        <TabBarItem icon="chat" label="Messages" badge />
+        <TabBarMore
+          places={[
+            { icon: "settings", label: "Settings" },
+            { icon: "person", label: "Team" },
           ]}
         />
-
-        <LineChart
-          title="Visits by hour"
-          height="16rem"
-          data={MONTHS[range]}
-          series={[{ key: "visits", color: "yellow" }]}
-        />
-
-        <Column gap="16">
-          <Row vertical="center" gap="8">
-            <Heading textVariant="heading-strong-s">Today's goal</Heading>
-            <InfoTip>Cups to sell before closing. Staff see it on the counter screen.</InfoTip>
-          </Row>
-          <Slider label="Cups" min={50} max={200} step={5} defaultValue={120} showValue />
-          <NumberInput label="Baristas on shift" defaultValue={3} min={1} max={8} />
-        </Column>
-
-        <Column gap="12">
-          <Heading textVariant="heading-strong-s">Order 0042</Heading>
-          <ContextMenu
-            dropdown={
-              <>
-                <Option value="refund" label="Refund" />
-                <Option value="print" label="Print receipt" />
-                <Option value="cancel" label="Cancel order" danger />
-              </>
-            }
-          >
-            <Timeline
-              size="s"
-              items={[
-                { label: "Ordered", description: "8:02", state: "success", marker: "1" },
-                { label: "Brewing", description: "About 4 minutes", state: "active", marker: "2" },
-                { label: "Ready for pickup", marker: "3" },
-              ]}
-            />
-          </ContextMenu>
-          <Text textVariant="body-default-xs" onBackground="neutral-weak">
-            Long-press the order for actions.
-          </Text>
-        </Column>
-
-        <Pagination total={5} page={page} onPageChange={setPage} />
-      </Column>
-    </ScrollView>
+      </TabBar>
+    </Column>
   );
 }

@@ -3,7 +3,7 @@
 import classNames from "clsx";
 import type React from "react";
 import { useMemo } from "react";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import styles from "./Schematic.module.scss";
 import { VisuallyHidden } from "./VisuallyHidden.js";
 
@@ -222,7 +222,7 @@ const Schematic = ({
   ref,
   ...rest
 }: SchematicProps) => {
-  const labels = useMemo(() => mergeLabels(defaultLabels, labelsProp), [labelsProp]);
+  const labels = useLabels("schematic", defaultLabels, labelsProp);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const viewBox = useMemo(() => {
     if (viewBoxProp) return viewBoxProp;

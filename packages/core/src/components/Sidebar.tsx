@@ -15,7 +15,9 @@ import {
 import { DEFAULT_BREAKPOINTS } from "../contexts/LayoutProvider.js";
 import { useHotkeys } from "../hooks/useHotkeys.js";
 import type { IconName } from "../icons.js";
+import { isRtl, readingKey } from "../internal/direction.js";
 import { isApplePlatform, labelCombo } from "../internal/hotkeys.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { useHoverExpand } from "../internal/useHoverExpand.js";
@@ -24,6 +26,13 @@ import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./Sidebar.module.scss";
+
+const SIDEBAR_LABELS = { resize: "Resize sidebar", menu: "Menu" };
+const TRIGGER_LABELS = {
+  collapse: "Collapse sidebar",
+  expand: "Expand sidebar",
+  menu: "Open menu",
+};
 
 /** How far past the minimum width a drag has to go before it folds the sidebar away. */
 const SNAP = 48;
@@ -243,7 +252,7 @@ interface SidebarProps
   expandOnHover?: boolean;
   /**
    * The rail's width in pixels. Left out, it fits the Nav inside: 52 for a
-   * compact Nav, 80 for a normal or spacious one, so the icons sit centred.
+   * compact Nav, 64 for a normal or spacious one, so the icons sit centred.
    */
   railWidth?: number;
   /** Its words, for another language. */
@@ -370,6 +379,8 @@ function SidebarFrame({
     const handle = event.currentTarget;
     handle.setPointerCapture?.(event.pointerId);
     const startX = event.clientX;
+    // The edge the handle sits on is the inline end: the left one in RTL.
+    const sign = isRtl(handle) ? -1 : 1;
     const panel = handle.parentElement;
     // From what is on screen: the rail's own width when folded.
     const startWidth = collapsed ? (panel?.getBoundingClientRect().width ?? 0) : width;
@@ -381,7 +392,7 @@ function SidebarFrame({
     setDrag(next);
 
     const move = (moveEvent: PointerEvent) => {
-      const raw = startWidth + (moveEvent.clientX - startX);
+      const raw = startWidth + sign * (moveEvent.clientX - startX);
       next =
         collapsible !== false && raw < minWidth - SNAP
           ? { width, collapsed: true }
@@ -405,7 +416,8 @@ function SidebarFrame({
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const step = event.shiftKey ? STEP_LARGE : STEP;
-    switch (event.key) {
+    // Right widens in LTR; in RTL the sidebar sits on the right, so Left does.
+    switch (readingKey(event.key, event.currentTarget)) {
       case "ArrowLeft":
         event.preventDefault();
         if (collapsed) return;
@@ -441,7 +453,15 @@ function SidebarFrame({
     ...style,
   } as React.CSSProperties;
 
-  const menuLabel = labels?.menu ?? "Menu";
+  const sidebarLabels = useLabels("sidebar", SIDEBAR_LABELS, labels);
+  const menuLabel = sidebarLabels.menu;
+
+  // The drawer comes in from the reading start: the right edge in RTL. It is
+  // portalled to the body, so the page's direction is the one that counts.
+  const [rtlPage, setRtlPage] = useState(false);
+  useEffect(() => {
+    if (mobile) setRtlPage(isRtl(document.documentElement));
+  }, [mobile]);
 
   if (mobile) {
     // A drawer the trigger opens. Following a link in it closes it.
@@ -449,7 +469,7 @@ function SidebarFrame({
       <Drawer
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
-        side={mobileSide}
+        side={mobileSide === "left" && rtlPage ? "right" : mobileSide}
         size={mobileSide === "bottom" ? "l" : "s"}
         title={menuLabel}
         flush
@@ -493,7 +513,7 @@ function SidebarFrame({
             role="separator"
             tabIndex={0}
             aria-orientation="vertical"
-            aria-label={labels?.resize ?? "Resize sidebar"}
+            aria-label={sidebarLabels.resize}
             aria-valuemin={minWidth}
             aria-valuemax={maxWidth}
             aria-valuenow={live.collapsed ? 0 : live.width}
@@ -604,11 +624,8 @@ function SidebarTrigger({
   const { collapsed, toggle, mobile, mobileOpen, shortcut } = useSidebar();
   const [apple, setApple] = useState(false);
   useEffect(() => setApple(isApplePlatform()), []);
-  const label = mobile
-    ? (labels?.menu ?? "Open menu")
-    : collapsed
-      ? (labels?.expand ?? "Expand sidebar")
-      : (labels?.collapse ?? "Collapse sidebar");
+  const words = useLabels("sidebarTrigger", TRIGGER_LABELS, labels);
+  const label = mobile ? words.menu : collapsed ? words.expand : words.collapse;
   const keys = shortcut ? labelCombo(shortcut, apple) : [];
   const hint = keys.length ? ` (${keys.map((k) => k.cap).join(apple ? "" : "+")})` : "";
   return (

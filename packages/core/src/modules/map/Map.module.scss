@@ -159,7 +159,7 @@
 .controls {
   position: absolute;
   top: var(--static-space-12);
-  right: var(--static-space-12);
+  inset-inline-end: var(--static-space-12);
   z-index: 2;
 }
 

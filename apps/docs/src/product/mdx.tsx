@@ -198,6 +198,7 @@ import {
   BasicDatePickerExample,
   BasicDateRangeInputExample,
   BasicDialog,
+  BlockedDatesDatePickerExample,
   BasicDropdown,
   BasicEmojiPickerDropdown,
   BasicRawDropdown,
@@ -244,8 +245,11 @@ import {
   DataTableToolbarExample,
   DateInputExample,
   DateRangeInputExamples,
+  DateRangeInputPresetsExample,
+  DateRangeLengthExample,
   DateRangePickerExample,
   DateRangePickerPresetsExample,
+  DateRangeWithPresetsExample,
   DateTimeInputExample,
   DateTimePickerExample,
   DescriptionRawDropdown,
@@ -353,6 +357,8 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
+import { FileTreeLazyExample } from "@/product/FileTreeLazyExample";
+import { UseFormExample } from "@/product/UseFormExample";
 import { WorkspaceExample } from "@/product/WorkspaceExample";
 import {
   MediaLibraryExample,
@@ -370,6 +376,7 @@ import {
   RichTextEditorControlledExample,
   RichTextEditorFieldExample,
 } from "@/product/NewPagesExamples";
+import { RtlLocaleExample } from "@/product/RtlLocaleExample";
 import { TabBarExample } from "@/product/TabBarExample";
 
 // Markdown renders through the core map from `@once-ui-system/core/mdx`:
@@ -502,6 +509,7 @@ const mdxComponents = createMdxComponents({
   VoiceStatesExample,
   MascotStatesExample,
   TabBarExample,
+  RtlLocaleExample,
   TabBarMoreExample,
   TreemapDetailsExample,
   PageTabsExample,
@@ -634,6 +642,10 @@ const mdxComponents = createMdxComponents({
   LocalizedDatePickerExample,
   DateRangePickerExample,
   DateRangePickerPresetsExample,
+  BlockedDatesDatePickerExample,
+  DateRangeWithPresetsExample,
+  DateRangeLengthExample,
+  DateRangeInputPresetsExample,
   BasicDateRangeInputExample,
   CustomLabelDateRangeInputExample,
   DateRangeInputExamples,
@@ -677,6 +689,8 @@ const mdxComponents = createMdxComponents({
   SettingsDialogExample,
   StylePanelSiteExample,
   WorkspaceExample,
+  UseFormExample,
+  FileTreeLazyExample,
   FamilyFooterExample,
   BasicSwitch,
   SwitchWithFeedback,

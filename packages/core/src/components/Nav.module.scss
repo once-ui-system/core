@@ -68,8 +68,16 @@
     }
 }
 
-// The 48px row. It keeps the `l` padding so its text lines up with a normal
-// nav's; only the height grows.
+// A normal or spacious row: the `l` button's 16px side padding narrowed to
+// 8px, so with the label's 8px inset the icon sits 16px in, not 24px.
+// Doubled to outrank ToggleButton's size rules.
+.inset.inset {
+    padding-left: var(--static-space-8);
+    padding-right: var(--static-space-8);
+}
+
+// The 48px row. It keeps the normal row's padding so its text lines up with a
+// normal nav's; only the height grows.
 .spacious.spacious {
     height: var(--static-space-48);
     min-height: var(--static-space-48);
@@ -78,9 +86,9 @@
 // A collapsed nav is one icon column wide. Its width is the row's and its
 // padding sits outside it (content-box), so a host's `padding` never eats
 // into the icon column. A NavItem's icon starts at the ToggleButton padding
-// plus its label's inset: 16 + 8 in an `l` row, 8 + 2 in a compact `m` row.
+// plus its label's inset: 8 + 8 in an `l` row, 8 + 2 in a compact `m` row.
 .collapsed {
-    --nav-collapsed-width: calc(var(--static-space-24) * 2 + var(--static-space-16));
+    --nav-collapsed-width: calc(var(--static-space-16) * 2 + var(--static-space-16));
     box-sizing: content-box;
     width: var(--nav-collapsed-width);
     min-width: var(--nav-collapsed-width);
@@ -100,11 +108,11 @@
 .expandable {
     position: relative;
     z-index: 2;
-    margin-right: 0;
+    margin-inline-end: 0;
     transition:
         width var(--transition-duration-macro-medium) var(--transition-eased),
         min-width var(--transition-duration-macro-medium) var(--transition-eased),
-        margin-right var(--transition-duration-macro-medium) var(--transition-eased),
+        margin-inline-end var(--transition-duration-macro-medium) var(--transition-eased),
         background-color var(--transition-duration-macro-medium) var(--transition-eased),
         box-shadow var(--transition-duration-macro-medium) var(--transition-eased);
 
@@ -116,7 +124,7 @@
 .expanded.expanded {
     width: var(--nav-expanded-width);
     min-width: var(--nav-expanded-width);
-    margin-right: calc(var(--nav-collapsed-width) - var(--nav-expanded-width));
+    margin-inline-end: calc(var(--nav-collapsed-width) - var(--nav-expanded-width));
     background-color: var(--surface-background);
     backdrop-filter: var(--backdrop-filter);
     box-shadow: var(--shadow-l);

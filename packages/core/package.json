@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "publishConfig": {
     "access": "public"
   },
@@ -256,6 +256,10 @@
     "./components/Kbd": {
       "types": "./dist/components/Kbd.d.ts",
       "default": "./dist/components/Kbd.js"
+    },
+    "./components/LabelsProvider": {
+      "types": "./dist/components/LabelsProvider.d.ts",
+      "default": "./dist/components/LabelsProvider.js"
     },
     "./components/Line": {
       "types": "./dist/components/Line.d.ts",
@@ -597,6 +601,26 @@
     "./icons/solid": {
       "types": "./dist/icons/solid.d.ts",
       "default": "./dist/icons/solid.js"
+    },
+    "./locales/ar": {
+      "types": "./dist/locales/ar.d.ts",
+      "default": "./dist/locales/ar.js"
+    },
+    "./locales/de": {
+      "types": "./dist/locales/de.d.ts",
+      "default": "./dist/locales/de.js"
+    },
+    "./locales/es": {
+      "types": "./dist/locales/es.d.ts",
+      "default": "./dist/locales/es.js"
+    },
+    "./locales/fr": {
+      "types": "./dist/locales/fr.d.ts",
+      "default": "./dist/locales/fr.js"
+    },
+    "./locales/hu": {
+      "types": "./dist/locales/hu.d.ts",
+      "default": "./dist/locales/hu.js"
     },
     "./package.json": "./package.json"
   },

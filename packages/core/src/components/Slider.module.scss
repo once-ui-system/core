@@ -29,7 +29,7 @@
 .fill {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 100%;
   background-color: var(--brand-solid-medium);
   pointer-events: none;
@@ -54,7 +54,9 @@
 .thumb {
   position: absolute;
   top: 50%;
-  transform: translate(-50%, -50%);
+  // Placed from the reading start, the fill's own side, and centred on it.
+  inset-inline-start: var(--slider-at);
+  transform: translate(calc(-50% * var(--slider-dir, 1)), -50%);
   width: var(--slider-thumb, var(--static-space-16));
   height: var(--slider-thumb, var(--static-space-16));
   background-color: var(--brand-on-solid-strong);
@@ -65,14 +67,18 @@
   box-shadow: var(--shadow-s);
 }
 
+.thumb:dir(rtl) {
+  --slider-dir: -1;
+}
+
 .dragging .thumb {
-  transform: translate(-50%, -50%) scale(1.2);
+  transform: translate(calc(-50% * var(--slider-dir, 1)), -50%) scale(1.2);
   cursor: grabbing;
 }
 
 @media (hover: hover) {
   .sliderWrapper:hover .thumb {
-    transform: translate(-50%, -50%) scale(1.2);
+    transform: translate(calc(-50% * var(--slider-dir, 1)), -50%) scale(1.2);
     cursor: grabbing;
   }
 }
@@ -160,7 +166,7 @@
 .rowFill {
   position: absolute;
   inset-block: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: -1;
   border-radius: inherit;
   background-color: var(--neutral-alpha-medium);
@@ -171,11 +177,16 @@
 .rowHandle {
   position: absolute;
   top: 50%;
+  inset-inline-start: var(--slider-at);
   width: var(--static-space-2);
   height: 36%;
   // Just inside the fill's rounded end; at 0 it stays inside the pill.
   transform: translate(calc(-1 * var(--static-space-12)), -50%);
   border-radius: var(--radius-full);
+
+  &:dir(rtl) {
+    transform: translate(var(--static-space-12), -50%);
+  }
   background-color: var(--neutral-on-background-weak);
   pointer-events: none;
   transition:

@@ -27,10 +27,15 @@
     }
 }
 
+// Drilling in comes from the inline end: the left in right-to-left text.
+.view:dir(rtl) {
+    --drill-sign: -1;
+}
+
 @keyframes mega-menu-drill-in {
     from {
         opacity: 0;
-        transform: translateX(var(--static-space-24));
+        transform: translateX(calc(var(--drill-sign, 1) * var(--static-space-24)));
     }
     to {
         opacity: 1;
@@ -41,7 +46,7 @@
 @keyframes mega-menu-drill-back {
     from {
         opacity: 0;
-        transform: translateX(calc(-1 * var(--static-space-24)));
+        transform: translateX(calc(var(--drill-sign, 1) * -1 * var(--static-space-24)));
     }
     to {
         opacity: 1;
