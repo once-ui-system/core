@@ -55,9 +55,13 @@ export async function generateMetadata({
   const platform = platformOfSlug(doc.slug);
   const isExport = /^[A-Za-z]\w*$/.test(doc.metadata.title) && doc.metadata.title !== "Setup";
   const kind = isExport ? SEARCH_KIND[slug[0]] : undefined;
+  // The platform's own overview is titled after the platform ("React
+  // Native"), which "for React Native" would repeat.
   const titleBase =
     platform.id === "native"
-      ? `${doc.metadata.title} for ${platform.label}`
+      ? doc.metadata.title === platform.label
+        ? `${platform.label} UI components`
+        : `${doc.metadata.title} for ${platform.label}`
       : kind
         ? `${doc.metadata.title}: ${kind}`
         : doc.metadata.title;
