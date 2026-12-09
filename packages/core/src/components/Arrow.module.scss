@@ -8,6 +8,11 @@ $ease: var(--icon-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
     width: var(--static-space-16);
     height: var(--static-space-16);
     flex-shrink: 0;
+
+    // Forward is leftward in right-to-left text.
+    &:dir(rtl) {
+        scale: -1 1;
+    }
 }
 
 .glyph {

@@ -2,6 +2,7 @@
 
 import React, { type ReactNode, useContext, useEffect, useId, useRef, useState } from "react";
 import { DEFAULT_BREAKPOINTS } from "../contexts/LayoutProvider.js";
+import { useLabels } from "../internal/localeLabels.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { Avatar } from "./Avatar.js";
@@ -177,7 +178,7 @@ function WorkspaceSwitcher({
   onOpenChange,
   labels: labelsProp,
 }: WorkspaceSwitcherProps) {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("workspaceSwitcher", DEFAULT_LABELS, labelsProp);
   const [value, setValue] = useControllableState<string | undefined>({
     value: valueProp,
     defaultValue,

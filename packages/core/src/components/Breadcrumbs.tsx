@@ -3,6 +3,7 @@
 import type React from "react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import dirStyles from "../internal/Direction.module.scss";
 import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
@@ -47,7 +48,7 @@ interface BreadcrumbsProps extends Omit<React.ComponentProps<typeof Row>, "child
 const Breadcrumbs = ({
   ref,
   items,
-  separator = <Icon name="chevronRight" size="xs" />,
+  separator = <Icon name="chevronRight" size="xs" className={dirStyles.mirror} />,
   maxItems,
   "aria-label": ariaLabel = "Breadcrumb",
   ...flex

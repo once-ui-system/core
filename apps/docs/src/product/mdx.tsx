@@ -379,6 +379,7 @@ import {
   RichTextEditorControlledExample,
   RichTextEditorFieldExample,
 } from "@/product/NewPagesExamples";
+import { RtlLocaleExample } from "@/product/RtlLocaleExample";
 import { TabBarExample } from "@/product/TabBarExample";
 
 // Markdown renders through the core map from `@once-ui-system/core/mdx`:
@@ -511,6 +512,7 @@ const mdxComponents = createMdxComponents({
   VoiceStatesExample,
   MascotStatesExample,
   TabBarExample,
+  RtlLocaleExample,
   TabBarMoreExample,
   TreemapDetailsExample,
   PageTabsExample,

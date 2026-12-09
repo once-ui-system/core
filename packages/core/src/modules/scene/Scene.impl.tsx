@@ -9,6 +9,7 @@ import { Icon } from "../../components/Icon.js";
 import { Text } from "../../components/Text.js";
 import { useElementTheme } from "../../hooks/useElementTheme.js";
 import { useReducedMotion } from "../../hooks/useReducedMotion.js";
+import { useLabels } from "../../internal/localeLabels.js";
 import { resolveSceneColor } from "./color.js";
 import styles from "./Scene.module.scss";
 import {
@@ -123,7 +124,7 @@ const SceneImpl = ({
   className,
   ...flex
 }: SceneProps) => {
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("scene", DEFAULT_LABELS, labelsProp);
   const container = useRef<HTMLDivElement>(null);
   const theme = useElementTheme(container);
   const { prefersReducedMotion } = useReducedMotion();

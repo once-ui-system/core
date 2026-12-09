@@ -539,6 +539,11 @@
     "tags": ["typography"],
     "pairsWith": ["Row", "Text", "Tooltip"]
   },
+  "LabelsProvider": {
+    "purpose": "All components' words in one language: core/locales/{hu,de,fr,es,ar}",
+    "tags": ["provider", "i18n"],
+    "pairsWith": ["LayoutProvider", "ThemeProvider"]
+  },
   "LayoutProvider": {
     "purpose": "Root provider for breakpoints with next/link and next/image, for Next.js apps, from core/next",
     "tags": ["provider", "next"],

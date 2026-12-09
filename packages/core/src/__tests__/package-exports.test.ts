@@ -112,6 +112,11 @@ describe("the 3.0 exports map", () => {
       "./catalog/a2ui",
       "./catalog/map",
       "./icons/solid",
+      "./locales/ar",
+      "./locales/de",
+      "./locales/es",
+      "./locales/fr",
+      "./locales/hu",
       "./package.json",
     ]);
   });

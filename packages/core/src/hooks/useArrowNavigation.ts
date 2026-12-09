@@ -1,6 +1,7 @@
 "use client";
 
 import { KeyboardEvent, RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { readingKey } from "../internal/direction.js";
 
 export type NavigationLayout = "row" | "column" | "grid";
 
@@ -209,7 +210,8 @@ export const useArrowNavigation = ({
 
       let newIndex = focusedIndex;
 
-      switch (e.key) {
+      // Left and Right follow reading order: in RTL, Left is the next item.
+      switch (readingKey(e.key, containerRef?.current ?? e.currentTarget)) {
         case "ArrowRight":
           e.preventDefault();
           if (layout === "row" || layout === "grid") {
@@ -286,7 +288,7 @@ export const useArrowNavigation = ({
         setFocusedIndex(newIndex);
       }
     },
-    [layout, itemCount, focusedIndex, columns, wrap, onSelect, disabled],
+    [layout, itemCount, focusedIndex, columns, wrap, onSelect, disabled, containerRef],
   );
 
   /**

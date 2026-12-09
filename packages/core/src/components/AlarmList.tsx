@@ -11,7 +11,7 @@ import {
   sortAlarms,
 } from "../hooks/useAlarms.js";
 import { alarmTime, defaultAlarmLabels } from "../internal/alarmText.js";
-import { mergeLabels } from "../internal/labels.js";
+import { useLabels } from "../internal/localeLabels.js";
 import styles from "./Alarm.module.scss";
 import { AlarmMark } from "./AlarmMark.js";
 import type { AnnunciatorLabels } from "./Annunciator.js";
@@ -64,7 +64,7 @@ const AlarmList = ({
   ref,
   ...rest
 }: AlarmListProps) => {
-  const labels = useMemo(() => mergeLabels(defaultAlarmLabels, labelsProp), [labelsProp]);
+  const labels = useLabels("alarms", defaultAlarmLabels, labelsProp);
   const rows = useMemo(
     () =>
       sortAlarms(alarms).filter((a) => {
