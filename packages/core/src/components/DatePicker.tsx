@@ -11,6 +11,7 @@ import React, {
 } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import dirStyles from "../internal/Direction.module.scss";
+import { mergeLabels } from "../internal/labels.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { CondensedTShirtSizes } from "../types.js";
 import { getCalendarNames } from "../utils/calendarLocale.js";
@@ -1402,7 +1403,7 @@ const RangeCalendars = ({
   ...rest
 }: RangeDatePickerProps) => {
   const dual = months === 2;
-  const names = mergeLabels(DEFAULT_LABELS, labels);
+  const names = useLabels("datePicker", DEFAULT_LABELS, labels);
   const initial = value ?? defaultValue;
   const [internalValue, setInternalValue] = useState<DateRange>({
     startDate: initial?.startDate || undefined,
