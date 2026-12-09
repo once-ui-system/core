@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `Form` takes `noValidate` (with `as="form"`), so `useForm` shows its own errors instead of the browser's `required` and `type="email"` bubbles getting in first.
+
 ### Changed
 
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.

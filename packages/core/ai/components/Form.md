@@ -5,6 +5,7 @@ Grid of form fields with one density, and an onSubmit whose promise drives a pen
 - size?: FieldSize
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
+- noValidate?: boolean
 - pending?: boolean
 - className?: string
 - style?: React.CSSProperties

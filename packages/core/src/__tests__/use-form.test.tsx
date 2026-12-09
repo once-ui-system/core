@@ -187,3 +187,12 @@ describe("useForm", () => {
     expect(result.current.submitCount).toBe(1);
   });
 });
+
+describe("Form noValidate", () => {
+  it("turns off the browser's checks on a real form only", () => {
+    const { container, rerender } = render(<Form as="form" noValidate />);
+    expect(container.querySelector("form")?.noValidate).toBe(true);
+    rerender(<Form as="div" noValidate />);
+    expect(container.querySelector("div")?.hasAttribute("novalidate")).toBe(false);
+  });
+});
