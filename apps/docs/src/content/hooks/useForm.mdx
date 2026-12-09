@@ -1,0 +1,189 @@
+---
+title: "useForm"
+summary: "A form's values, validation, and touched and dirty state, wired to Field, the value controls and FormErrorSummary."
+updatedAt: "2026-12-08"
+docs: "once-ui/hooks/useForm.mdx"
+github: "hooks/useForm.ts"
+navLabel: "useForm"
+navIcon: "code"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`useForm` holds what a form needs between its controls: the values, the errors, which fields the person has left, whether anything changed, and whether a submit is running. It hands each piece to the component that shows it. [Field](/form-controls/field) gets its error at the right moment, every value control gets `value` and `onValueChange`, and [FormErrorSummary](/form-controls/formErrorSummary) gets entries that focus their controls.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<UseFormExample />}
+  codes={[
+    {
+      code:
+`import {
+  Button, Checkbox, Field, Form, FormErrorSummary, Input, SubmitButton, useForm,
+} from "@once-ui-system/core";
+import { z } from "zod";
+
+const schema = z.object({
+  workspace: z.string().trim().min(1, "Name the workspace"),
+  members: z.array(z.object({ email: z.string().email("Enter a valid email") })),
+  terms: z.literal(true, { message: "Accept the terms" }),
+});
+
+export function InviteForm() {
+  const form = useForm({
+    initialValues: { workspace: "", members: [{ email: "" }], terms: false },
+    schema,
+    onSubmit: (values) => invite(values),
+  });
+  const members = form.array("members");
+
+  return (
+    <Form as="form" onSubmit={form.handleSubmit}>
+      <FormErrorSummary errors={form.summary} />
+      <Field label="Workspace" {...form.field("workspace")}>
+        <Input {...form.control("workspace")} />
+      </Field>
+      {members.items.map((row) => (
+        <Field key={row.key} label={\`Member \${row.index + 1}\`} {...form.field(\`members.\${row.index}.email\`)}>
+          <Input {...form.control(\`members.\${row.index}.email\`)} />
+        </Field>
+      ))}
+      <Button variant="secondary" onClick={() => members.append({ email: "" })}>
+        Add member
+      </Button>
+      <Field {...form.field("terms")}>
+        <Checkbox label="I accept the terms" {...form.checkbox("terms")} />
+      </Field>
+      <SubmitButton>Send invites</SubmitButton>
+    </Form>
+  );
+}`,
+      language: "tsx",
+      label: "InviteForm.tsx"
+    }
+  ]}
+/>
+
+## What it wires
+
+- `form.field(path)` goes on a `Field`: the control's id, and the error once the field has been left or a submit was tried. A form never opens red.
+- `form.control(path)` goes on a value control: `Input`, `Textarea`, `Select`, `NumberInput`, `Combobox`, `DateInput`, `RadioGroup`. They all take `value` and `onValueChange`, so one helper fits all of them.
+- `form.checkbox(path)` goes on a `Checkbox` or a `Switch`: `checked` and `onCheckedChange`.
+- `form.handleSubmit` goes on the `onSubmit` of a `Form` with `as="form"`. It validates, and calls your `onSubmit` only when the values pass. It returns a promise, so the form stays pending while `onSubmit` runs and a [SubmitButton](/form-controls/submitButton) shows its spinner.
+- `form.summary` goes on a `FormErrorSummary`. It is empty until the first submit attempt, and each entry is keyed by its control's id, so activating it focuses the control.
+
+Paths are dot strings, `"members.0.email"`, and TypeScript checks them against your values.
+
+## Validation
+
+Pass a schema, a function, or both.
+
+- `schema` takes any [Standard Schema](https://standardschema.dev): Zod (3.24 and later), Valibot or ArkType. Core imports none of them. Each issue becomes an error at its path.
+- `validate` takes your values and returns a message per path. It can be async, for a check against a server. A check that finishes after a newer one is dropped. Where both report the same path, its message wins.
+
+`validateOn` decides when errors are first worked out. The default, `"blur"`, checks a field when the person leaves it. `"change"` checks on every keystroke, and `"submit"` only on submit. Once a field shows an error, every change checks it again, so the error clears as soon as the value is fixed.
+
+## Lists of rows
+
+`form.array(path)` gives the rows of an array value: `items`, with a stable `key` for each, and `append`, `prepend`, `insert`, `remove`, `move` and `replace`. Errors and touched state move with their rows. Remove the first of three members and the error on the second moves up with it.
+
+## Server errors
+
+A server that rejects the values can still mark fields. Call `form.setErrors({ email: "Already invited" })` with paths, or `form.setError(path, message)` for one field.
+
+## With React Hook Form
+
+Already on React Hook Form? Keep it. Its `register` targets native inputs, so wrap each Once UI control in a `Controller`, and pass its error to `Field`. The control ids that `FormErrorSummary` links to are the ids you give the controls.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import { Field, Form, FormErrorSummary, Input, SubmitButton } from "@once-ui-system/core";
+
+export function ProfileForm() {
+  const { control, handleSubmit, formState } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { name: "", email: "" },
+  });
+  // Keyed by control id, so each entry focuses its control.
+  const summary = { email: formState.errors.email?.message };
+
+  return (
+    <Form as="form" onSubmit={handleSubmit(save)}>
+      {formState.submitCount > 0 && <FormErrorSummary errors={summary} />}
+      <Controller
+        name="email"
+        control={control}
+        render={({ field, fieldState }) => (
+          <Field label="Email" controlId="email" error={fieldState.error?.message}>
+            <Input
+              id="email"
+              name={field.name}
+              value={field.value}
+              onValueChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
+            />
+          </Field>
+        )}
+      />
+      <SubmitButton>Save</SubmitButton>
+    </Form>
+  );
+}`,
+      language: "tsx",
+      label: "ProfileForm.tsx"
+    }
+  ]}
+/>
+
+`handleSubmit(save)` returns a promise, so `Form` stays pending while `save` runs here too.
+
+## API reference
+
+### Options
+
+<PropsTable
+  content={[
+    ["initialValues", "T", "-"],
+    ["schema", "Standard Schema", "-"],
+    ["validate", "(values: T) => FormErrors | Promise<FormErrors>", "-"],
+    ["validateOn", ["\"blur\"", "\"change\"", "\"submit\""], "\"blur\""],
+    ["onSubmit", "(values: T, form) => unknown", "-"],
+    ["focusOnError", "boolean", "true"],
+    ["idPrefix", "string", "generated"]
+  ]}
+/>
+
+### Returns
+
+<PropsTable
+  content={[
+    ["values", "T", "-"],
+    ["errors", "Record<string, string>", "-"],
+    ["touched", "Record<string, boolean>", "-"],
+    ["isDirty", "boolean", "-"],
+    ["isValid", "boolean", "-"],
+    ["isSubmitting", "boolean", "-"],
+    ["isValidating", "boolean", "-"],
+    ["submitCount", "number", "-"],
+    ["summary", "Record<string, string>", "-"],
+    ["field(path)", "{ controlId, error }", "-"],
+    ["control(path)", "{ id, name, value, onValueChange, onBlur }", "-"],
+    ["checkbox(path)", "{ id, name, checked, onCheckedChange, onBlur }", "-"],
+    ["array(path)", "{ items, append, prepend, insert, remove, move, replace }", "-"],
+    ["handleSubmit", "(event?) => Promise<boolean>", "-"],
+    ["getValue / setValue / setValues", "-", "-"],
+    ["error / setError / setErrors / setTouched", "-", "-"],
+    ["isFieldDirty(path)", "boolean", "-"],
+    ["validate()", "Promise<boolean>", "-"],
+    ["reset(next?)", "-", "-"],
+    ["id(path)", "string", "-"]
+  ]}
+/>
