@@ -128,6 +128,10 @@ its fallback. One visual change: normal Nav rows sit 8px tighter (see Changed).
 
 ### Changed
 
+- **Pill `Setting` rows round their controls.** A `Button`, `IconButton`, `ToggleButton` or
+  `Input` inside `Setting variant="pill"` takes a fully round radius, so it follows the
+  row's shape; a `Dropdown` panel opened from the row keeps its normal radius.
+
 - **Nav rows sit tighter.** A normal or spacious `Nav`'s rows narrow the button's
   side padding from 16px to 8px, so the icon sits 16px into the row instead of
   24px. `NavGroup`'s header inset and rail, `NavSection`'s heading and the
