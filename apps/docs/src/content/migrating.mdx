@@ -1,0 +1,79 @@
+---
+title: "Upgrading to 3.0"
+docs: "once-ui/migrating.mdx"
+github: "MIGRATING.md"
+navLabel: "Upgrading to 3.0"
+updatedAt: "2026-12-09"
+summary: "Move a 2.x app to Once UI 3.0: run the codemod, upgrade to React 19, then fix the few lines it reports. What changed, in the order that keeps the app building."
+navIcon: "refresh"
+---
+
+Most of a 2.x app moves to 3.0 with one command. The codemod rewrites renamed components and props, moved imports and the new number scale, and lists the few lines it can't rewrite safely for you to fix by hand. Every step below is in the order that keeps the app building between them. The complete list, with every rename, is [MIGRATING.md](https://github.com/once-ui-system/core/blob/main/MIGRATING.md).
+
+## 1. Check you are on 2.x
+
+The codemod reads 2.x code. Check what is installed, not only the range in `package.json`: a lockfile can still pin 1.x.
+
+<CodeBlock compact marginBottom="32" marginTop="8"
+ codes={[
+  {
+    code: "npm ls @once-ui-system/core",
+    language: "bash"
+  }
+]} />
+
+On 1.x, run the 2.0 migration first (`once-ui migrate 2.0`). The 3.0 codemod stops before it writes anything if the project still looks like 1.x.
+
+## 2. Upgrade React
+
+`react` and `react-dom` 19 are the floor. Upgrade them before anything else. Components take `ref` as an ordinary prop now, so `ref={…}` keeps working with nothing to change.
+
+## 3. Run the codemod
+
+Commit first, so you can review the diff. Then preview the changes, and run it:
+
+<CodeBlock marginBottom="32" marginTop="8"
+codes={[
+  {
+    code: `npx @once-ui-system/cli migrate 3.0 src --dry-run   # see what it would change
+npx @once-ui-system/cli migrate 3.0 src`,
+    language: "bash",
+    label: "CLI"
+  }
+]} />
+
+The CLI downloads the codemod from the newest 3.x release, runs it with your Node and deletes it afterwards. It only touches Once UI's own components (found through your imports, or by name in MDX), never a same-named component of yours, and running it twice changes nothing.
+
+Run it **once**, before you write any 3.0 code: it reads every bare number the 2.x way, so a size you already wrote the 3.0 way would be converted again.
+
+When it is done:
+
+- Fix the lines it marked `!`. Each one comes with its file and line.
+- Run your formatter on the files it lists (`biome check --write`, `prettier --write`). A rewrite stays on its own line, so a line can grow past your print width.
+- Add `@once-ui-system/fx` or `@once-ui-system/blocks` to your dependencies if it says your files now import them.
+- Install the 3.0 version it names.
+
+## What changed
+
+The codemod handles each of these. You only need this list to read its report, or to fix content it can't reach, such as MDX in a CMS.
+
+| Change | In 3.0 |
+| --- | --- |
+| **One value contract** | Every field, picker and control follows one rule: `value` / `defaultValue` / `onValueChange`, `checked` / `onCheckedChange`, `open` / `onOpenChange`. It is controlled only when the state prop is set. `onChange` is only ever the native DOM event, so `{...register("x")}` from a form library works on every field. |
+| **Numbers are on the token scale** | A bare length means the spacing token of the same name: `16` is `"16"`, 1rem. A time is milliseconds, and `speed` is a multiplier. |
+| **Tone and variant** | `tone` is the semantic palette (`brand`, `accent`, `neutral`, `info`, `success`, `warning`, `danger`) on every component. `variant` is how it looks, never its colour. |
+| **Badge and Chip are Tag** | `<Tag variant="announce">` is the old Badge. A Tag with `selected`, `onClick` or `onRemove` is the old Chip; `selected` now defaults to false. |
+| **Merged components** | Twenty-three components fold into the one that already did most of their job, as a mode or a prop of it. |
+| **Entry points** | One import entry per feature (`@once-ui-system/core`, `/data`, `/map`, `/richtext`, …) and no deep imports. The sixteen effects (`RevealFx`, `ParticleFx`, …) move to `@once-ui-system/fx`, and `Banner`, `LogoCloud`, `StylePanel` and a few other sections to `@once-ui-system/blocks`. |
+| **Leaf components** | Only layout components (`Flex`, `Row`, `Column`, `Grid`, and those built on them, such as `Card`) take layout props. A leaf takes its own props, its element's attributes and a small shared set. |
+| **Removed and internal names** | `Particle` is `ParticleFx`, Dialog `hideClose` is `showClose={false}`, and the parts other components are built from are no longer exported. |
+| **Utility classes** | Spacing, offset and grid-column classes are spelled out, so they never clash with Tailwind's short names. Props are unchanged. |
+| **Icons** | Once UI draws its own icons, with the same names and one stroke. `check` is now a plain mark: use `checkCircle` for the 2.x look. |
+
+## Charts without Recharts
+
+Once UI's charts draw themselves in 3.0. If your app installed `recharts` only for them, the codemod says so and you can remove it.
+
+## Need a hand?
+
+Ask in [Discord](https://discord.com/invite/5EyAQ4eNdS), or open an issue on [GitHub](https://github.com/once-ui-system/core/issues) with the codemod's output.
