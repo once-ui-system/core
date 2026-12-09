@@ -1,7 +1,7 @@
 "use client";
 
 import { type ConsentChoice, OAuthConsent } from "@once-ui-system/blocks";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const venues: ConsentChoice[] = [
   { id: "fjell", name: "Fjell Coffee", description: "fjell.tavilio.app · Owner", icon: "coffee" },
@@ -16,8 +16,17 @@ const venues: ConsentChoice[] = [
   },
 ];
 
+const more: ConsentChoice[] = ["Birch", "Cove", "Dune", "Elm", "Fern", "Grove", "Harbor", "Isle"].map(
+  (name) => ({ id: name.toLowerCase(), name: `${name} Bakery`, description: "Admin", icon: "store" }),
+);
+
 export default function OAuthConsentProof() {
   const [selected, setSelected] = useState<string[]>(["fjell", "halden"]);
+  // ?many shows a long list, to check that it scrolls inside the card.
+  const [items, setItems] = useState(venues);
+  useEffect(() => {
+    if (window.location.search.includes("many")) setItems([...venues, ...more]);
+  }, []);
   return (
     <OAuthConsent
       client={{ value: "C" }}
@@ -29,7 +38,7 @@ export default function OAuthConsentProof() {
       choices={{
         title: "Venues it can use",
         selectAllLabel: "Select all",
-        items: venues,
+        items,
         selected,
         onSelectedChange: setSelected,
       }}

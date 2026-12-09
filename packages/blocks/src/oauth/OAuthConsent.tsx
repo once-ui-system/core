@@ -63,6 +63,8 @@ function ConsentShell({ backdrop, children }: { backdrop?: ReactNode; children: 
       {backdrop}
       <Column
         maxWidth={480}
+        maxHeight="calc(100vh - 2rem)"
+        overflowY="auto"
         gap="24"
         padding="32"
         radius="xl"
@@ -281,30 +283,52 @@ export function ConsentChoiceList({
     onSelectedChange(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
   };
 
+  const toggleAll = () => onSelectedChange(allPicked ? [] : pickable);
+
   const showSelectAll = multiple && selectAllLabel && pickable.length >= 3;
 
   return (
-    <Column fillWidth gap="8" role="group" aria-label={title}>
+    <Column fillWidth gap="8" role="group" aria-label={title} flex={1} minHeight="0">
       {(title || showSelectAll) && (
-        <Row fillWidth vertical="center" horizontal="between" gap="12" paddingX="4">
+        <Row
+          fillWidth
+          vertical="center"
+          horizontal="between"
+          gap="12"
+          paddingLeft="4"
+          paddingRight="16"
+        >
           {title && (
             <Text textVariant="label-default-s" onBackground="neutral-weak">
               {title}
             </Text>
           )}
           {showSelectAll && (
-            <Checkbox
-              size="s"
-              label={selectAllLabel}
-              checked={allPicked}
-              indeterminate={somePicked && !allPicked}
-              disabled={disabled}
-              onCheckedChange={() => onSelectedChange(allPicked ? [] : pickable)}
-            />
+            // Label first, box last: the box sits in the column of the cards' boxes.
+            <Row vertical="center" gap="12">
+              <Row
+                aria-hidden="true"
+                cursor={disabled ? "not-allowed" : "interactive"}
+                onClick={disabled ? undefined : toggleAll}
+              >
+                <Text textVariant="label-default-s" onBackground="neutral-medium">
+                  {selectAllLabel}
+                </Text>
+              </Row>
+              <Checkbox
+                aria-label={selectAllLabel}
+                checked={allPicked}
+                indeterminate={somePicked && !allPicked}
+                disabled={disabled}
+                onCheckedChange={toggleAll}
+              />
+            </Row>
           )}
         </Row>
       )}
-      <Column fillWidth gap="8">
+      {/* A long list scrolls here, not the whole card, and never shrinks
+          below about two and a half cards. */}
+      <Column fillWidth gap="8" flex={1} minHeight={176} overflowY="auto" scrollbar="minimal">
         {items.map((item) => (
           <ChoiceCard
             key={item.id}
@@ -471,7 +495,7 @@ export function OAuthConsent({
           </Text>
           <Column as="ul" fillWidth gap="12" margin="0" padding="0" style={{ listStyle: "none" }}>
             {permissions.items.map((item) => (
-              <Row as="li" key={item.text} fillWidth gap="12" vertical="start">
+              <Row as="li" key={item.text} fillWidth gap="12" vertical="center">
                 <Row
                   width={24}
                   minWidth={24}
@@ -489,7 +513,7 @@ export function OAuthConsent({
             ))}
           </Column>
           {permissions.note && (
-            <Row fillWidth gap="12" vertical="start">
+            <Row fillWidth gap="12" vertical="center">
               <Row width={24} minWidth={24} height={24} center>
                 <Icon name="lock" size="xs" onBackground="neutral-weak" />
               </Row>
