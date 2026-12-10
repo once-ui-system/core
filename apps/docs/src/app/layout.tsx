@@ -66,16 +66,13 @@ export async function generateMetadata() {
       siteName: meta.home.title,
       locale: schema.locale,
     },
+    // The 1.x docs stay readable for old links, but the current docs at the
+    // site root are the ones search engines should rank.
+    alternates: { canonical: "https://docs.once-ui.com" },
     robots: {
-      index: true,
+      index: false,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
+      googleBot: { index: false, follow: true },
     },
   };
 }

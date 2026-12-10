@@ -58,6 +58,18 @@ const nextConfig = {
     ],
   },
   
+  // Every 1.x page is noindex, whatever its own metadata says: the current
+  // docs at the site root are the ones to rank. Sent from this deployment so
+  // it survives the main docs site's /v1 proxy.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+    ];
+  },
+
   // Add redirects from /docs/slug to /slug
   async redirects() {
     return [
