@@ -56,7 +56,10 @@ const SLICE_MEDIAN = 800;
 // isDateDisabled, presets and minRange/maxRange (about 670) and FileTree's
 // checkable, loadChildren and labels (about 280).
 // +2,000 (9 Dec 2026): the four OAuth consent blocks.
-const SLICE_TOTAL = 332_000;
+// +7,500 (10 Dec 2026): AppShell and AppAppearance. Most of it is the
+// AppManifest and adapter types app.json needs; the settings blocks' adapters
+// stay out of AppShell's slice (appSettingsSections takes them).
+const SLICE_TOTAL = 339_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

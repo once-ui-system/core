@@ -10,6 +10,8 @@ export interface AppShellLabels {
   noNotifications: string;
   settings: string;
   account: string;
+  security: string;
+  workspaceSettings: string;
   plans: string;
   signOut: string;
   more: string;
@@ -37,6 +39,8 @@ export const defaultAppShellLabels: AppShellLabels = {
   noNotifications: "You're all caught up.",
   settings: "Settings",
   account: "Account",
+  security: "Security",
+  workspaceSettings: "Workspace",
   plans: "Plans and billing",
   signOut: "Sign out",
   more: "More",
@@ -79,6 +83,8 @@ export const appShellLabelsHu: AppShellLabels = {
   noNotifications: "Nincs új értesítés.",
   settings: "Beállítások",
   account: "Fiók",
+  security: "Biztonság",
+  workspaceSettings: "Munkaterület",
   plans: "Csomagok és számlázás",
   signOut: "Kijelentkezés",
   more: "Továbbiak",

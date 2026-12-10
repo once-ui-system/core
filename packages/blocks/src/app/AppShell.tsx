@@ -31,15 +31,8 @@ import {
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
 import { Fragment, type ReactNode, useMemo, useState } from "react";
-import { AccountSettings } from "../settings/AccountSettings.js";
-import { OrganizationSettings } from "../settings/OrganizationSettings.js";
-import { SecuritySettings } from "../settings/SecuritySettings.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
-import type {
-  AccountAdapter,
-  OrganizationAdapter,
-  SettingsDialogSection,
-} from "../settings/types.js";
+import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
 import { AppAppearance, useAppAppearanceDefaults } from "./AppAppearance.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
@@ -76,11 +69,11 @@ export interface AppShellAdapters {
   onSignOut?: () => void;
   /** The app's own ⌘K entries, for a source the manifest names beyond nav, workspaces and settings. */
   commands?: Record<string, KbarItem[]>;
-  /** Profile and Security sections draw themselves from it. */
-  account?: AccountAdapter;
-  /** The workspace's General section draws itself from it. */
-  organization?: OrganizationAdapter;
-  /** Content for settings sections the shell does not draw, by the name in the manifest. */
+  /**
+   * Content for the settings sections the manifest lists, by name (Appearance
+   * is the shell's own). `appSettingsSections({ account, organization })`
+   * fills profile, security and general from the settings blocks.
+   */
   settingsSections?: Record<string, Omit<SettingsDialogSection, "value">>;
   /** Called after an appearance choice, to keep it on the person's account. */
   onAppearanceChange?: (key: string, value: string) => void;
@@ -160,12 +153,14 @@ const initials = (name: string) =>
 export function AppShell({
   manifest,
   pathname,
-  adapters = NO_ADAPTERS,
-  slots = NO_SLOTS,
+  adapters: adaptersProp,
+  slots: slotsProp,
   saved,
   labels: labelsProp,
   children,
 }: AppShellProps) {
+  const adapters = adaptersProp ?? NO_ADAPTERS;
+  const slots = slotsProp ?? NO_SLOTS;
   const labels = useMemo(() => ({ ...defaultAppShellLabels, ...labelsProp }), [labelsProp]);
   const t = (text: string | undefined) => appLabel(text, adapters.translate);
   const workspace = adapters.workspaces?.current;
@@ -234,30 +229,6 @@ export function AppShell({
               onAccentChange={adapters.accent?.onChange}
             />
           ),
-        });
-      else if (name === "profile" && adapters.account)
-        list.push({
-          value: name,
-          group,
-          icon: "person",
-          label: labels.account,
-          content: <AccountSettings adapter={adapters.account} hideHeader />,
-        });
-      else if (name === "security" && adapters.account)
-        list.push({
-          value: name,
-          group,
-          icon: "security",
-          label: "Security",
-          content: <SecuritySettings adapter={adapters.account} hideHeader />,
-        });
-      else if (name === "general" && adapters.organization)
-        list.push({
-          value: name,
-          group,
-          icon: "settings",
-          label: "Workspace",
-          content: <OrganizationSettings adapter={adapters.organization} hideHeader />,
         });
     };
     for (const name of manifest.settings?.account ?? []) add(name, "account");

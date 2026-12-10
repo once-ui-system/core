@@ -4,6 +4,7 @@ import {
   type AppManifest,
   AppShell,
   appExampleManifest,
+  appSettingsSections,
   createDemoAccountAdapter,
   resolveAppNav,
 } from "@once-ui-system/blocks";
@@ -50,7 +51,10 @@ export default function AppShellProof() {
       ? "owner"
       : (new URLSearchParams(window.location.search).get("role") ?? "owner"),
   );
-  const account = useMemo(() => createDemoAccountAdapter({ latency: 0 }), []);
+  const settingsSections = useMemo(
+    () => appSettingsSections({ account: createDemoAccountAdapter({ latency: 0 }) }),
+    [],
+  );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,
   );
@@ -72,7 +76,7 @@ export default function AppShellProof() {
           notifications: { unread: 2 },
           onFeedback: () => {},
           onSignOut: () => {},
-          account,
+          settingsSections,
         }}
         slots={{
           StorageMeter: (
