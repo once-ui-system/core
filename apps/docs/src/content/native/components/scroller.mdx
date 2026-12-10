@@ -64,6 +64,24 @@ export function Bookings({ reload }: { reload: () => Promise<void> }) {
   }
 ]} />
 
+## A form above the keyboard
+
+Give a scroller that holds a form `keyboard`, instead of wrapping the screen in `KeyboardAvoidingView`.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<Scroller direction="column" flex={1} padding="20" gap="16" keyboard>
+  <Input id="email" label="Email" type="email" />
+  <Input id="password" label="Password" type="password" />
+  <Button label="Sign in" fillWidth />
+</Scroller>`,
+    language: "tsx",
+    label: "Keyboard"
+  }
+]} />
+
 ## Differences from the web
 
 - There are no scroll buttons or edge fades, since a phone scrolls by touch. `fadeColor`, `onItemClick` and `labels` are left out.
@@ -78,4 +96,6 @@ export function Bookings({ reload }: { reload: () => Promise<void> }) {
 | `onRefresh` | `() => unknown` | | Pull to refresh, on a `"column"` scroller. A returned promise keeps the spinner showing until it settles. |
 | `refreshing` | `boolean` | | Shows the refresh spinner, when you drive it yourself. |
 | `showScrollbar` | `boolean` | `false` | Shows the scroll bar. |
+| `keyboard` | `boolean` | `false` | For a form: keeps the focused field above the keyboard (iOS insets the content; Android resizes the window), a drag dismisses the keyboard, and buttons answer taps while it is open. |
+| ScrollView props | | | `keyboardShouldPersistTaps`, `keyboardDismissMode`, `onScroll`, `scrollEventThrottle`, `onMomentumScrollEnd`, `pagingEnabled`, `snapToInterval`, `stickyHeaderIndices` and the other scroll props pass through as they are, and win over `keyboard`'s. |
 | `...FlexProps` | `FlexProps` | | Spacing, size, surface and position props, as on `Flex`. |

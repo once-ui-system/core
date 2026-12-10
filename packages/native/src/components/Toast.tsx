@@ -125,6 +125,11 @@ export function useToast() {
   return context;
 }
 
+/** The toast context when there is a `ToastProvider` above, else null: for parts that only help it. */
+export function useToastContext() {
+  return useContext(ToastContext);
+}
+
 /** Core's `ToastProvider`: shows toasts stacked at the bottom of the screen, newest last. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastContextValue["toasts"]>([]);

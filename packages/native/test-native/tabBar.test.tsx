@@ -1,7 +1,9 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import type { ReactNode } from "react";
+import { Button } from "../src/components/Button";
 import { TabBar, TabBarItem, TabBarMore } from "../src/components/TabBar";
+import { ToastProvider, useToast } from "../src/components/Toast";
 import { ThemeProvider } from "../src/theme";
 
 const wrap = (node: ReactNode) => render(<ThemeProvider theme="dark">{node}</ThemeProvider>);
@@ -41,5 +43,38 @@ describe("TabBar", () => {
     await fireEvent.press(more);
     await fireEvent.press(await screen.findByText("Settings"));
     expect(onSettings).toHaveBeenCalledTimes(1);
+  });
+
+  it("lifts toasts above itself under a ToastProvider", async () => {
+    function Screen() {
+      const { addToast } = useToast();
+      return (
+        <Button
+          label="Save"
+          onPress={() => addToast({ tone: "success", message: "Saved", testID: "saved" })}
+        />
+      );
+    }
+    await wrap(
+      <ToastProvider>
+        <Screen />
+        <TabBar aria-label="Main">
+          <TabBarItem icon="home" label="Today" selected />
+        </TabBar>
+      </ToastProvider>,
+    );
+    await fireEvent(screen.getByLabelText("Main"), "layout", {
+      nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 90 } },
+    });
+    await fireEvent.press(screen.getByText("Save"));
+    type Host = { props: { style?: unknown }; parent: Host | null };
+    let node: Host | null = (await screen.findByTestId("saved")) as unknown as Host;
+    let bottom: unknown;
+    while (node && bottom === undefined) {
+      const style = Object.assign({}, ...[node.props.style].flat(Infinity).filter(Boolean));
+      if (style.position === "absolute") bottom = style.bottom;
+      node = node.parent;
+    }
+    expect(bottom).toBeGreaterThan(90);
   });
 });
