@@ -27,6 +27,8 @@ function appWithPages(skip: string[] = []): string {
     "auth",
     "welcome",
     "new",
+    "(legal)/terms-of-use",
+    "(legal)/privacy-policy",
   ];
   for (const page of pages) {
     if (skip.includes(page)) continue;
