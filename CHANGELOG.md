@@ -21,6 +21,10 @@ item (see `ROADMAP.md`, Week 4).
 
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.
 
+### Fixed
+
+- `Dropdown` with a trigger that is the app's own native button (`<button>`, or `Row`/`Flex` `as="button"`) no longer wraps it in a second `role="button"` (axe `nested-interactive`, and two tab stops for one control). The button gets `aria-haspopup` and `aria-expanded` unless it sets them, as a `Button` trigger does.
+
 ## [3.5.0] - 2026-12-09
 
 Minor. Forms get state (`useForm`), `FileTree` gets checkboxes and lazy folders, `DatePicker`

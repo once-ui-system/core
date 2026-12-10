@@ -8,6 +8,7 @@ import { Column } from "../components/Column";
 import { Dropdown } from "../components/Dropdown";
 import { Input } from "../components/Input";
 import { Option } from "../components/Option";
+import { Row } from "../components/Row";
 import { resetScrollLockState } from "../components/ScrollLock";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
@@ -424,5 +425,45 @@ describe("DropdownWrapper around a plain trigger", () => {
     await user.click(screen.getByText("More"));
     await waitForOpen();
     expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+/**
+ * A trigger that is the caller's own native button (`<Row as="button">`, as
+ * the docs' platform and version switcher) is the control, like a Button:
+ * no `role="button"` wrapper around it (axe nested-interactive), one tab
+ * stop, and the popup state on the button itself.
+ */
+describe("DropdownWrapper with a native button trigger", () => {
+  it("does not wrap it in a second button and puts the popup state on it", async () => {
+    const user = userEvent.setup();
+    function Switcher() {
+      const [open, setOpen] = useState(false);
+      return (
+        <Dropdown
+          open={open}
+          onOpenChange={setOpen}
+          trigger={
+            <Row as="button" aria-label="Web Version 3.5.0" onClick={() => setOpen(!open)}>
+              Web Version 3.5.0
+            </Row>
+          }
+        >
+          {list}
+        </Dropdown>
+      );
+    }
+    const { container } = render(<Switcher />, { wrapper: wrap });
+    const button = trigger("Web Version 3.5.0");
+    expect(button.tagName).toBe("BUTTON");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(container.querySelector('[role="button"]')).toBeNull();
+    expect(button).toHaveAttribute("aria-haspopup", "listbox");
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    await expectNoAxeViolations(container);
+
+    await user.click(button);
+    await waitForOpen();
+    expect(button).toHaveAttribute("aria-expanded", "true");
   });
 });
