@@ -67,19 +67,13 @@ describe("TabBar", () => {
       nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 90 } },
     });
     await fireEvent.press(screen.getByText("Save"));
-    let node = (await screen.findByTestId("saved")) as unknown as {
-      parent: { props: { style?: unknown } } | null;
-    };
+    type Host = { props: { style?: unknown }; parent: Host | null };
+    let node: Host | null = (await screen.findByTestId("saved")) as unknown as Host;
     let bottom: unknown;
-    while (node.parent && bottom === undefined) {
-      node = node.parent as typeof node;
-      const style = Object.assign(
-        {},
-        ...[(node as unknown as { props: { style?: unknown } }).props.style]
-          .flat(Infinity)
-          .filter(Boolean),
-      );
+    while (node && bottom === undefined) {
+      const style = Object.assign({}, ...[node.props.style].flat(Infinity).filter(Boolean));
       if (style.position === "absolute") bottom = style.bottom;
+      node = node.parent;
     }
     expect(bottom).toBeGreaterThan(90);
   });
