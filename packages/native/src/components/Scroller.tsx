@@ -1,12 +1,41 @@
 import { type ComponentRef, forwardRef, type ReactNode, useState } from "react";
-import { RefreshControl, ScrollView, type ViewStyle } from "react-native";
+import {
+  Platform,
+  RefreshControl,
+  ScrollView,
+  type ScrollViewProps,
+  type ViewStyle,
+} from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, flexStyle, wrapText } from "./Flex";
 import type { RefComponent, Writable } from "./refs";
 
 export type ScrollerRef = ComponentRef<typeof ScrollView>;
 
-export interface ScrollerProps extends Omit<FlexProps, "overflow"> {
+/** The ScrollView props a Scroller passes through as they are. */
+export type ScrollerScrollViewProps = Pick<
+  ScrollViewProps,
+  | "keyboardShouldPersistTaps"
+  | "keyboardDismissMode"
+  | "automaticallyAdjustKeyboardInsets"
+  | "onScroll"
+  | "onScrollBeginDrag"
+  | "onScrollEndDrag"
+  | "onMomentumScrollEnd"
+  | "onContentSizeChange"
+  | "scrollEventThrottle"
+  | "scrollEnabled"
+  | "pagingEnabled"
+  | "snapToInterval"
+  | "snapToAlignment"
+  | "decelerationRate"
+  | "stickyHeaderIndices"
+  | "nestedScrollEnabled"
+  | "contentInsetAdjustmentBehavior"
+  | "bounces"
+>;
+
+export interface ScrollerProps extends Omit<FlexProps, "overflow">, ScrollerScrollViewProps {
   children?: ReactNode;
   /** The scroll axis, as core's `Scroller`: `"row"` by default, `"column"` for a screen. */
   direction?: "row" | "column";
@@ -18,6 +47,13 @@ export interface ScrollerProps extends Omit<FlexProps, "overflow"> {
   refreshing?: boolean;
   /** Shows the scroll bar. Off by default, as core hides it. */
   showScrollbar?: boolean;
+  /**
+   * Keeps a focused field above the keyboard, for a form on a `"column"`
+   * scroller: the content insets by the keyboard's height on iOS, a drag
+   * dismisses the keyboard, and a tap on a button works while it is open.
+   * Android resizes the window itself (Expo's default `adjustResize`).
+   */
+  keyboard?: boolean;
 }
 
 // These size and place the scroll view itself; every other Flex prop styles the content.
@@ -76,6 +112,7 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
     onRefresh,
     refreshing: refreshingProp,
     showScrollbar = false,
+    keyboard = false,
     children,
     ...props
   },
@@ -121,6 +158,12 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
           />
         ) : undefined
       }
+      {...(keyboard && {
+        keyboardShouldPersistTaps: "handled" as const,
+        keyboardDismissMode:
+          Platform.OS === "ios" ? ("interactive" as const) : ("on-drag" as const),
+        automaticallyAdjustKeyboardInsets: true,
+      })}
       {...rest}
       style={[outer, userStyle]}
       contentContainerStyle={content}
