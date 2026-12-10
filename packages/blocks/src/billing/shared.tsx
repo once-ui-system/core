@@ -440,11 +440,6 @@ export function useBilling(): BillingContextValue {
   return context;
 }
 
-/** True when a block sits under a `BillingProvider`. */
-export function useHasBilling() {
-  return useContext(BillingContext) !== null;
-}
-
 /* ------------------------------------------------------------------ */
 /* Shared pieces                                                       */
 /* ------------------------------------------------------------------ */

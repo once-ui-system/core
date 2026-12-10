@@ -26,7 +26,7 @@ export const MegaMenuAccordion = ({ menuGroups, onClose, ...flex }: MegaMenuAcco
   // render as plain links.
   return (
     <OptionRoleContext.Provider value="none">
-      <Column fillWidth gap="4" {...flex}>
+      <Column as="nav" fillWidth gap="4" {...flex}>
         {menuGroups.map((group) => {
           if (group.href && !group.sections) {
             return (

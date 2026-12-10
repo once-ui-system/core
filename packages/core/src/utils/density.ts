@@ -58,5 +58,3 @@ export const DENSITY_CONTROLS = [
   "RadioGroup",
   "Slider",
 ] as const;
-
-export type DensityControl = (typeof DENSITY_CONTROLS)[number];

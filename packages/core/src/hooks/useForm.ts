@@ -16,7 +16,7 @@ import { useCallback, useId, useMemo, useRef, useState } from "react";
  * ```tsx
  * const form = useForm({ initialValues: { email: "" }, schema, onSubmit: save });
  *
- * <Form as="form" onSubmit={form.handleSubmit}>
+ * <Form as="form" noValidate onSubmit={form.handleSubmit}>
  *   <FormErrorSummary errors={form.summary} />
  *   <Field label="Email" {...form.field("email")}>
  *     <Input {...form.control("email")} />

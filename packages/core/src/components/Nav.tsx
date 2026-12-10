@@ -226,6 +226,7 @@ interface NavSectionProps extends Omit<React.ComponentProps<typeof Column>, "tit
  * A titled block of rows: "Projects", "Pinned", "Resources". The heading is
  * small and strong, in line with the rows' icons, so it groups the rows
  * without a divider; it stays a step dimmer than them so the rows are what you read.
+ * Sixteen pixels above the heading set sections apart, four below lift it off its rows.
  */
 const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps) => {
   const { sizes, collapsed } = useNavStyle();
@@ -240,7 +241,8 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
           minHeight="24"
           paddingLeft={sizes.toggle === "m" ? "12" : "16"}
           paddingRight="4"
-          paddingTop="8"
+          paddingTop="16"
+          paddingBottom="4"
           textVariant={`label-strong-${sizes.section}`}
           onBackground="neutral-medium"
           opacity={collapsed ? 0 : 100}
