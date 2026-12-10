@@ -78,6 +78,13 @@ const fixtures: Record<string, Record<string, unknown>> = {
     onSelectedChange: () => {},
   },
   LandingPage: { plan: Blocks.editorialExamplePlan },
+  // The shell from the worked app.json, on its home page.
+  AppShell: {
+    manifest: Blocks.appExampleManifest,
+    pathname: "/fjell/home",
+    children: "Home",
+  },
+  AppAppearance: { appearance: Blocks.appExampleManifest.appearance },
   // The landing kit's parts take a section as a plan writes it.
   ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },
   CountingStats: {

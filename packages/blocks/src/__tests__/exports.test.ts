@@ -156,6 +156,33 @@ const LANDING_KIT = [
   "StageHeader",
 ];
 
+/** The app shell kit (`app/`): app.json's format, schema, check, resolvers, example and AppShell. */
+const APP_SHELL = [
+  "AppAppearance",
+  "AppShell",
+  "adjustableAppearance",
+  "appAccountSections",
+  "appAppearanceValues",
+  "appAuthRedirect",
+  "appExampleManifest",
+  "appFootItems",
+  "appHrefMatchesRoute",
+  "appLabel",
+  "appManifestKeys",
+  "appManifestSchema",
+  "appManifestVersion",
+  "appShellLabelsHu",
+  "appSlotNames",
+  "appWorkspaceSections",
+  "appearanceStyle",
+  "checkAppManifest",
+  "defaultAppShellLabels",
+  "fillAppHref",
+  "formatAppCheck",
+  "resolveAppNav",
+  "useAppAppearanceDefaults",
+];
+
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */
 const SECTIONS = [
   "Root",
@@ -219,6 +246,7 @@ describe("@once-ui-system/blocks", () => {
         ...BILLING,
         ...OAUTH,
         ...LANDING_KIT,
+        ...APP_SHELL,
       ].sort(),
     );
   });
@@ -232,6 +260,7 @@ describe("@once-ui-system/blocks", () => {
     ...BILLING,
     ...OAUTH,
     ...MASCOT_PANEL,
+    ...APP_SHELL,
     "useStylePanel",
   ])("%s is not on @once-ui-system/core", (name) => {
     expect(name in core).toBe(false);

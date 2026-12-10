@@ -40,6 +40,10 @@
       "types": "./dist/landing/index.d.ts",
       "default": "./dist/landing/index.js"
     },
+    "./app": {
+      "types": "./dist/app/index.d.ts",
+      "default": "./dist/app/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

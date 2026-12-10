@@ -9,6 +9,9 @@ export default defineConfig({
       "@once-ui-system/blocks/landing": fileURLToPath(
         new URL("../blocks/src/landing/index.ts", import.meta.url),
       ),
+      "@once-ui-system/blocks/app": fileURLToPath(
+        new URL("../blocks/src/app/index.ts", import.meta.url),
+      ),
     },
   },
   test: {
