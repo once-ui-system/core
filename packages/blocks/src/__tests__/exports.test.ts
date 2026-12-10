@@ -184,6 +184,24 @@ const APP_SHELL = [
   "useAppAppearanceDefaults",
 ];
 
+/** The sign-in flow (`auth/`): the screen, its adapters, labels and helpers. */
+const AUTH = [
+  "AuthError",
+  "AuthFlow",
+  "authErrorCodes",
+  "authLabelsHu",
+  "authLayouts",
+  "authMethods",
+  "authViews",
+  "betterAuthAdapter",
+  "createDemoAuthAdapter",
+  "defaultAuthLabels",
+  "parseAuthView",
+  "resolveAuthSpec",
+  "safeAuthNext",
+  "supabaseAuthAdapter",
+];
+
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */
 const SECTIONS = [
   "Root",
@@ -248,6 +266,7 @@ describe("@once-ui-system/blocks", () => {
         ...OAUTH,
         ...LANDING_KIT,
         ...APP_SHELL,
+        ...AUTH,
       ].sort(),
     );
   });
@@ -262,6 +281,7 @@ describe("@once-ui-system/blocks", () => {
     ...OAUTH,
     ...MASCOT_PANEL,
     ...APP_SHELL,
+    ...AUTH,
     "useStylePanel",
   ])("%s is not on @once-ui-system/core", (name) => {
     expect(name in core).toBe(false);

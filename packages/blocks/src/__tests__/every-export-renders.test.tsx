@@ -52,6 +52,11 @@ const fixtures: Record<string, Record<string, unknown>> = {
   BalanceCard: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   PayoutList: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   UpgradeNotice: { feature: "Analytics", href: "/billing" },
+  // The sign-in flow on the in-memory adapter.
+  AuthFlow: {
+    manifest: { app: { name: "Halden", home: "/" }, auth: { providers: ["google"] } },
+    adapter: Blocks.createDemoAuthAdapter({ latency: 0 }),
+  },
   // The consent screen with a pick of two venues.
   OAuthConsent: {
     client: { value: "C" },

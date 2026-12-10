@@ -85,6 +85,8 @@ describe("checkAppManifest", () => {
       "/auth",
       "/welcome",
       "/new",
+      "/(legal)/terms-of-use",
+      "/(legal)/privacy-policy",
     ];
     expect(checkAppManifest(appExampleManifest, { routes }).errors).toEqual([]);
     const missing = checkAppManifest(appExampleManifest, { routes: routes.slice(1) });

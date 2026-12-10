@@ -1,3 +1,4 @@
+import { authLayouts, authMethods } from "../auth/types.js";
 import { appAppearanceValues, appFootItems, appSlotNames } from "./manifest.js";
 
 // The manifest as JSON Schema (draft 2020-12), for editors and models that
@@ -89,6 +90,45 @@ export const appManifestSchema = {
         signIn: href,
         protect: { type: "array", items: { type: "string" }, minItems: 1 },
         onboarding: href,
+        after: href,
+        methods: {
+          type: "array",
+          items: { enum: [...authMethods] },
+          minItems: 1,
+          uniqueItems: true,
+          description: "Ways in by email; the first is the default tab.",
+        },
+        providers: {
+          type: "array",
+          items: { type: "string" },
+          uniqueItems: true,
+          description: "Social sign-in in the order shown: google, github, apple…",
+        },
+        signUp: {
+          oneOf: [
+            { const: false },
+            {
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                consent: { enum: ["checkbox", "notice"] },
+                fields: { type: "array", items: { enum: ["name"] }, uniqueItems: true },
+              },
+            },
+          ],
+        },
+        legal: {
+          type: "object",
+          additionalProperties: false,
+          properties: { terms: href, privacy: href },
+        },
+        layout: { enum: [...authLayouts] },
+        twoFactor: { type: "boolean" },
+        password: {
+          type: "object",
+          additionalProperties: false,
+          properties: { minLength: { type: "integer", minimum: 6 } },
+        },
       },
     },
     nav: {

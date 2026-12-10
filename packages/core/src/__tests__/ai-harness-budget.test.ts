@@ -59,7 +59,9 @@ const SLICE_MEDIAN = 800;
 // +7,500 (10 Dec 2026): AppShell and AppAppearance. Most of it is the
 // AppManifest and adapter types app.json needs; the settings blocks' adapters
 // stay out of AppShell's slice (appSettingsSections takes them).
-const SLICE_TOTAL = 339_500;
+// +5,000 (10 Dec 2026): AuthFlow, and app.json's auth section (AuthSpec) in
+// AppShell's slice. The adapters' provider client shapes are not in a slice.
+const SLICE_TOTAL = 344_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
