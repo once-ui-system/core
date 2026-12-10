@@ -1,6 +1,16 @@
 "use client";
 
-import { Column, Dropdown, Icon, Line, Option, Row, Tag, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Dropdown,
+  Icon,
+  Line,
+  Option,
+  Row,
+  Tag,
+  Text,
+  VisuallyHidden,
+} from "@once-ui-system/core";
 import corePackage from "@once-ui-system/core/package.json";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -76,7 +86,6 @@ export function DocsContextSwitcher({ slugs }: { slugs: string[] }) {
           border="neutral-alpha-medium"
           background="surface"
           cursor="interactive"
-          aria-label={`${platform.label} docs, version ${currentVersion.label}. Change platform or version`}
           onClick={() => setOpen(!open)}
           style={{ textAlign: "left" }}
         >
@@ -99,6 +108,7 @@ export function DocsContextSwitcher({ slugs }: { slugs: string[] }) {
             <Text textVariant="label-default-xs" onBackground="neutral-weak">
               Version {releaseOf(currentVersion)}
             </Text>
+            <VisuallyHidden>Change platform or version</VisuallyHidden>
           </Column>
           <Icon name="chevronUpDown" size="xs" onBackground="neutral-weak" />
         </Row>

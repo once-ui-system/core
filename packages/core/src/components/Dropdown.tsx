@@ -318,7 +318,19 @@ const DropdownMenu = ({
   const triggerIsButton =
     React.isValidElement(trigger) && (trigger.type === Button || trigger.type === IconButton);
 
-  const wrapperIsTrigger = buttonTriggers === 0 && !triggerIsButton && !isCombobox;
+  /**
+   * A trigger that is a native `<button>` of the caller's own (`<button>`,
+   * or a Row/Flex `as="button"`) is the control as well. The wrappers stay
+   * out of the way for it as they do for a Button, or it is a button nested
+   * in a `role="button"` and two tab stops; it gets `aria-haspopup` and
+   * `aria-expanded` below unless the caller set them.
+   */
+  const triggerIsNativeButton =
+    React.isValidElement(trigger) &&
+    (trigger.type === "button" || (trigger.props as { as?: unknown }).as === "button");
+
+  const wrapperIsTrigger =
+    buttonTriggers === 0 && !triggerIsButton && !triggerIsNativeButton && !isCombobox;
 
   const handleOpenChange = useCallback(
     (newIsOpen: boolean) => {
@@ -1204,7 +1216,12 @@ const DropdownMenu = ({
             className="dropdown-trigger"
           >
             <DropdownTriggerContext.Provider value={triggerState}>
-              {trigger}
+              {triggerIsNativeButton && React.isValidElement<Record<string, unknown>>(trigger)
+                ? React.cloneElement(trigger, {
+                    "aria-haspopup": trigger.props["aria-haspopup"] ?? triggerState.haspopup,
+                    "aria-expanded": trigger.props["aria-expanded"] ?? isOpen,
+                  })
+                : trigger}
             </DropdownTriggerContext.Provider>
           </Row>
           {isOpen &&
