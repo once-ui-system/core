@@ -34,6 +34,7 @@
     "@once-ui-system/fx": "workspace:*",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "front-matter": "^4.0.2",
     "maplibre-gl": "^6.21.0",
     "next": "^16.5.0",
