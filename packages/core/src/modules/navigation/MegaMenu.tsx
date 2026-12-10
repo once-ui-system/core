@@ -428,6 +428,9 @@ const MegaMenuBar = ({
   return (
     <Flex
       ref={rootRef}
+      // A nav landmark, so screen readers list the site menu; pass `as` to
+      // change it where the menu already sits inside the page's own <nav>.
+      as="nav"
       fitHeight
       className={className}
       onKeyDown={handleKeyDown}

@@ -98,6 +98,19 @@
   transition:
     background var(--transition-duration-micro-medium) var(--transition-eased),
     width var(--transition-duration-micro-medium) var(--transition-eased);
+  position: relative;
+
+  /* The dot stays 8px, the target is 24px (WCAG 2.5.8): an invisible box
+     centred on it. The row's 16px gap keeps neighbouring targets apart. */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--static-space-24));
+    height: var(--static-space-24);
+    transform: translate(-50%, -50%);
+  }
 
   @media (hover: hover) {
     &:hover {

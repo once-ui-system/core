@@ -452,7 +452,7 @@ const ScrollTrack = ({
   );
 
   const markerRow = markerSide ? (
-    <Row fillWidth gap="8" horizontal="center" vertical="center" paddingY="4">
+    <Row fillWidth gap="16" horizontal="center" vertical="center" paddingY="4">
       {items.map((_, i) => (
         <button
           // The list is positional and its entries are arbitrary nodes, so

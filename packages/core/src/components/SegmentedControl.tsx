@@ -360,7 +360,14 @@ const SegmentedControl = ({
               [styles.twoLine]: description !== undefined,
               [styles.onPill]: slides && pillReady && index === selectedIndex,
             })}
-            style={{ opacity: index !== selectedIndex ? 0.6 : 1, ...style }}
+            // Unselected segments dim with a text token, not opacity: opacity blends
+            // the strong ink toward the page and fell under 4.5:1 on light
+            // brand pages, while the token keeps each theme's own ratio.
+            style={
+              index !== selectedIndex
+                ? { color: "var(--neutral-on-background-medium)", ...style }
+                : style
+            }
             aria-selected={radio ? undefined : index === selectedIndex}
             aria-checked={radio ? index === selectedIndex : undefined}
             // No made-up `aria-controls`: it pointed at `panel-<value>`,

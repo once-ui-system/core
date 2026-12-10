@@ -16,10 +16,15 @@ item (see `ROADMAP.md`, Week 4).
 ### Added
 
 - `Form` takes `noValidate` (with `as="form"`), so `useForm` shows its own errors instead of the browser's `required` and `type="email"` bubbles getting in first.
+- `Logo` takes `alt`, the name it is read out by when it shows no `text` (the brand's name rather than "Trademark"); `alt=""` makes it decoration beside something that already names it.
 
 ### Changed
 
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.
+- `Logo` is named once, on its link or wrapper; the images inside have an empty `alt`, so a screen reader no longer reads "Trademark" for each theme's copy.
+- `SegmentedControl` dims unselected segments with the `neutral-on-background-medium` text colour instead of 60% opacity, which fell under 4.5:1 contrast on light brand pages.
+- `MegaMenu` renders a `nav` landmark (bar, accordion and drill alike); pass `as` to change it where the menu already sits in a `nav`.
+- `Scroller` markers have a 24px hit area around the 8px dot (WCAG 2.5.8), with 16px between them.
 
 ## [3.5.0] - 2026-12-09
 
