@@ -51,6 +51,16 @@ export default function AppShellProof() {
       ? "owner"
       : (new URLSearchParams(window.location.search).get("role") ?? "owner"),
   );
+  // A stand-in for the person's account: choices kept for this tab only.
+  const preferences = useMemo(() => {
+    const saved: Record<string, string> = {};
+    return {
+      load: async () => saved,
+      save: (key: string, value: string) => {
+        saved[key] = value;
+      },
+    };
+  }, []);
   const settingsSections = useMemo(
     () => appSettingsSections({ account: createDemoAccountAdapter({ latency: 0 }) }),
     [],
@@ -77,6 +87,7 @@ export default function AppShellProof() {
           onFeedback: () => {},
           onSignOut: () => {},
           settingsSections,
+          preferences,
         }}
         slots={{
           StorageMeter: (

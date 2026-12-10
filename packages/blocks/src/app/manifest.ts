@@ -130,7 +130,10 @@ export interface AppAppearanceSpec {
    * to a seed. Never a free colour.
    */
   accent?: AppAppearanceSetting<string>;
-  /** `local`: this browser. `account`: follows the person (the `preferences` adapter). */
+  /**
+   * `local`: this browser. `account`: follows the person, through AppShell's
+   * `preferences` adapter (without one, it stays in this browser).
+   */
   persist?: "local" | "account";
 }
 

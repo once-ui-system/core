@@ -34,7 +34,11 @@ import { Fragment, type ReactNode, useMemo, useState } from "react";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
-import { AppAppearance, useAppAppearanceDefaults } from "./AppAppearance.js";
+import {
+  AppAppearance,
+  type AppAppearancePreferences,
+  useAppAppearanceDefaults,
+} from "./AppAppearance.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
@@ -75,8 +79,8 @@ export interface AppShellAdapters {
    * fills profile, security and general from the settings blocks.
    */
   settingsSections?: Record<string, Omit<SettingsDialogSection, "value">>;
-  /** Called after an appearance choice, to keep it on the person's account. */
-  onAppearanceChange?: (key: string, value: string) => void;
+  /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
+  preferences?: AppAppearancePreferences;
   accent?: { current: string; onChange: (name: string) => void };
 }
 
@@ -168,7 +172,7 @@ export function AppShell({
   const persist = `${slug(manifest.app.name)}-rail`;
   const settings = useSettingsDialog();
   const [searchOpen, setSearchOpen] = useState(false);
-  useAppAppearanceDefaults(manifest.appearance);
+  useAppAppearanceDefaults(manifest.appearance, adapters.preferences, adapters.accent?.onChange);
 
   const nav = useMemo(
     () =>
@@ -224,7 +228,7 @@ export function AppShell({
             <AppAppearance
               appearance={manifest.appearance}
               labels={labels}
-              onChange={adapters.onAppearanceChange}
+              onChange={adapters.preferences?.save}
               accent={adapters.accent?.current}
               onAccentChange={adapters.accent?.onChange}
             />

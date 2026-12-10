@@ -1,7 +1,7 @@
 import { iconLibrary, LayoutProvider, ThemeProvider } from "@once-ui-system/core";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as appEntry from "../app/index.js";
 import {
   AppAppearance,
@@ -15,6 +15,7 @@ import {
   checkAppManifest,
   formatAppCheck,
   resolveAppNav,
+  useAppAppearanceDefaults,
 } from "../index.js";
 
 const wrap = (node: ReactNode) => (
@@ -253,5 +254,41 @@ describe("AppAppearance", () => {
       "Default",
       "Large",
     ]);
+  });
+});
+
+describe("useAppAppearanceDefaults", () => {
+  afterEach(() => {
+    localStorage.clear();
+    for (const key of ["density", "scaling", "border", "theme"])
+      document.documentElement.removeAttribute(`data-${key}`);
+  });
+
+  function Probe({
+    preferences,
+  }: {
+    preferences?: Parameters<typeof useAppAppearanceDefaults>[1];
+  }) {
+    useAppAppearanceDefaults(appExampleManifest.appearance, preferences);
+    return null;
+  }
+
+  it("puts the app's defaults on the page until the person chooses", async () => {
+    render(wrap(<Probe />));
+    await waitFor(() =>
+      expect(document.documentElement.getAttribute("data-density")).toBe("compact"),
+    );
+  });
+
+  it("takes the person's saved choices from their account, and only adjustable ones", async () => {
+    const load = vi.fn(async () => ({ density: "spacious", border: "playful", scaling: "250" }));
+    render(wrap(<Probe preferences={{ load, save: () => {} }} />));
+    await waitFor(() =>
+      expect(document.documentElement.getAttribute("data-density")).toBe("spacious"),
+    );
+    expect(load).toHaveBeenCalledOnce();
+    // Corners are locked in the example, and 250 is not a text size it offers.
+    expect(document.documentElement.getAttribute("data-border")).toBe("rounded");
+    expect(document.documentElement.getAttribute("data-scaling")).not.toBe("250");
   });
 });

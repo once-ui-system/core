@@ -15,7 +15,7 @@ export const appExampleManifest: AppManifest = {
     density: { default: "compact", userAdjustable: true },
     scaling: { default: "100", userAdjustable: true, options: ["95", "100", "105"] },
     border: { default: "rounded" },
-    persist: "local",
+    persist: "account",
   },
   roles: ["viewer", "editor", "admin", "owner"],
   workspaces: { route: "/{workspace}", create: "/new" },

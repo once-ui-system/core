@@ -1,7 +1,6 @@
 "use client";
 
 import { Column, SegmentedControl, Setting, useStyle, useTheme } from "@once-ui-system/core";
-import { useEffect } from "react";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppAppearanceSpec } from "./manifest.js";
 import { appAppearanceValues } from "./manifest.js";
@@ -81,39 +80,7 @@ export function AppAppearance({
   );
 }
 
-function storedChoice(key: string): string | null {
-  try {
-    return window.localStorage.getItem(`data-${key}`);
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Puts the manifest's appearance on the page: a locked setting always takes
- * its default, an adjustable one only until the person has made a choice of
- * their own (kept under `data-<key>`, as core's ThemeInit reads it before paint).
- */
-export function useAppAppearanceDefaults(appearance?: AppAppearanceSpec) {
-  const { theme, setTheme } = useTheme();
-  const style = useStyle();
-  const { setStyle } = style;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: run once per manifest, not on every choice
-  useEffect(() => {
-    if (!appearance) return;
-    const theirs = (key: string, adjustable?: boolean) => adjustable && storedChoice(key) !== null;
-    const spec = appearance.theme;
-    if (spec && !theirs("theme", spec.userAdjustable) && theme !== spec.default) {
-      setTheme(spec.default);
-    }
-    const next: Record<string, string> = {};
-    for (const key of ["density", "scaling", "border"] as const) {
-      const setting = appearance[key];
-      if (!setting || theirs(key, setting.userAdjustable)) continue;
-      if ((style as unknown as Record<string, string | undefined>)[key] !== setting.default) {
-        next[key] = setting.default;
-      }
-    }
-    if (Object.keys(next).length) setStyle(next as Parameters<typeof setStyle>[0]);
-  }, [appearance]);
-}
+export {
+  type AppAppearancePreferences,
+  useAppAppearanceDefaults,
+} from "./useAppAppearanceDefaults.js";
