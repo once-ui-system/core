@@ -216,15 +216,17 @@ function Fleet({
       })}
       {fleet.map((truck) => {
         const { position, heading } = along(truck.path, progressOf(truck, time));
-        const active = truck.id === selected;
         return (
           <MapModel
             key={truck.id}
             object={models[truck.id]}
             position={position}
             heading={heading}
-            size={12}
-            minPixelSize={active ? 120 : 60}
+            // Drawn at a readable, exaggerated size in metres so it scales with
+            // the map like the buildings do; the floor only keeps it visible
+            // when the camera is far out.
+            size={140}
+            minPixelSize={40}
           />
         );
       })}
