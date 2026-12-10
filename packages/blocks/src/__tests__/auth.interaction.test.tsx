@@ -123,7 +123,7 @@ describe("AuthFlow", () => {
     expect(
       await screen.findByText("We sent a confirmation link to mira@halden.example."),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Send again in \d+s/ })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: /Send again in \d+s/ })).toBeDisabled();
   });
 
   it("asks for consent with a checkbox when the app says so", async () => {

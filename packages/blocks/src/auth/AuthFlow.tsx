@@ -104,8 +104,8 @@ function toShown(error: unknown): Shown {
   return { code: "unknown" };
 }
 
-function useCountdown() {
-  const [left, setLeft] = useState(0);
+function useCountdown(from = 0) {
+  const [left, setLeft] = useState(from);
   useEffect(() => {
     if (left <= 0) return;
     const timer = setTimeout(() => setLeft((s) => s - 1), 1000);
@@ -816,11 +816,11 @@ function ResetView({ ctx, token }: { ctx: ViewContext; token: string | null }) {
 
 function CheckEmailView({ ctx, sent }: { ctx: ViewContext; sent: Sent }) {
   const { adapter, spec, labels, next, finish, go, codeLength, resendAfter } = ctx;
-  const [left, setLeft] = useCountdown();
+  // Starts counting on the first paint, so "Send again" never flashes enabled.
+  const [left, setLeft] = useCountdown(resendAfter);
   const [problem, setProblem] = useState<Shown | null>(null);
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => setLeft(resendAfter), [resendAfter, setLeft]);
 
   const withCode =
     (sent.kind === "link" || sent.kind === "code") &&
