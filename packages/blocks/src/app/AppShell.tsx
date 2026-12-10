@@ -1,0 +1,659 @@
+"use client";
+
+import {
+  Avatar,
+  Column,
+  Dropdown,
+  Icon,
+  type IconName,
+  Kbar,
+  type KbarItem,
+  Logo,
+  Nav,
+  NavGroup,
+  NavItem,
+  NavSection,
+  Option,
+  Row,
+  Sidebar,
+  SidebarContent,
+  type SidebarCookieState,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarProvider,
+  SidebarTrigger,
+  TabBar,
+  TabBarItem,
+  TabBarMore,
+  Text,
+  useNavStyle,
+  WorkspaceSwitcher,
+  type WorkspaceSwitcherItem,
+} from "@once-ui-system/core";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
+import { SettingsDialog } from "../settings/SettingsDialog.js";
+import type { SettingsDialogSection } from "../settings/types.js";
+import { useSettingsDialog } from "../settings/useSettingsDialog.js";
+import {
+  AppAppearance,
+  type AppAppearancePreferences,
+  useAppAppearanceDefaults,
+} from "./AppAppearance.js";
+import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
+import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
+import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
+
+/**
+ * What the app knows at runtime. The manifest says what the shell holds;
+ * these say who is looking, what they may see and how many things wait.
+ */
+export interface AppShellAdapters {
+  user?: { name: string; email?: string; avatar?: string };
+  workspaces?: {
+    items: WorkspaceSwitcherItem[];
+    current: string;
+    /** Usually a navigation to the same page in the other workspace. */
+    onChange: (value: string) => void;
+    /** Opens "New workspace"; left out, the manifest's `workspaces.create` link. */
+    onCreate?: () => void;
+  };
+  /** Answers `can` on nav entries. The server still guards every route. */
+  can?: (capability: string) => boolean;
+  /** Answers `feature` on nav entries. */
+  feature?: (key: string) => boolean;
+  /** A feature this workspace has as New: its rows get a New badge. */
+  featureIsNew?: (key: string) => boolean;
+  /** The person's role, ranked by the manifest's `roles`. */
+  role?: string;
+  /** Words for `t:` labels. */
+  translate?: (key: string) => string;
+  /** Counts beside nav entries, by the entry's `badge` key. */
+  badges?: Record<string, number | undefined>;
+  notifications?: { unread: number; panel?: ReactNode };
+  /** Opens the Chirio widget on its feedback form or its changelog. */
+  onFeedback?: (view: "feedback" | "changelog") => void;
+  onSignOut?: () => void;
+  /** The app's own ⌘K entries, for a source the manifest names beyond nav, workspaces and settings. */
+  commands?: Record<string, KbarItem[]>;
+  /**
+   * Content for the settings sections the manifest lists, by name (Appearance
+   * is the shell's own). `appSettingsSections({ account, organization })`
+   * fills profile, security and general from the settings blocks.
+   */
+  settingsSections?: Record<string, Omit<SettingsDialogSection, "value">>;
+  /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
+  preferences?: AppAppearancePreferences;
+  accent?: { current: string; onChange: (name: string) => void };
+}
+
+export interface AppShellProps {
+  manifest: AppManifest;
+  /** The current path, from the router (`usePathname()` in Next.js). */
+  pathname: string;
+  adapters?: AppShellAdapters;
+  /** The components the manifest's `slots` name, by that name. */
+  slots?: Record<string, ReactNode>;
+  /** The rail's width and fold from its cookie, read on the server for the first paint. */
+  saved?: SidebarCookieState;
+  labels?: Partial<AppShellLabels>;
+  children: ReactNode;
+}
+
+/**
+ * Keeps the hover-opened rail open while one of its menus is open. A menu
+ * renders in a portal outside the rail, so when it takes focus the rail's
+ * blur handler sees focus leave and folds it under the pointer. A blur into a
+ * dropdown stops here, before it reaches the rail (Aveiro's and Chirio's).
+ */
+function HoldOpenForMenus({ children }: { children: ReactNode }) {
+  return (
+    <Column
+      fillWidth
+      gap="4"
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Element && next.closest('[data-role="dropdown-portal"]')) {
+          event.stopPropagation();
+        }
+      }}
+    >
+      {children}
+    </Column>
+  );
+}
+
+/** Shows its content only while the rail is open: a folded rail has no room for it. */
+function OpenRailOnly({ children }: { children: ReactNode }) {
+  const { collapsed } = useNavStyle();
+  return collapsed ? null : children;
+}
+
+/**
+ * A row's icon with a brand dot on its corner while the rail is folded, when
+ * the row has a count: the folded rail hides the count itself.
+ */
+function RailIcon({ name, count }: { name: IconName; count?: number }) {
+  const { collapsed } = useNavStyle();
+  return (
+    <Row vertical="center">
+      <Icon name={name} size="xs" onBackground="neutral-weak" />
+      {collapsed && count ? (
+        <Row
+          position="absolute"
+          top="0"
+          right="0"
+          width="8"
+          height="8"
+          radius="full"
+          solid="brand-strong"
+        />
+      ) : null}
+    </Row>
+  );
+}
+
+const NO_ADAPTERS: AppShellAdapters = {};
+const NO_SLOTS: Record<string, ReactNode> = {};
+
+/** The narrowest the icon rail opens to; the header is laid out at it. */
+const RAIL_OPEN_MIN = 224;
+
+const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "app";
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+/**
+ * The whole signed-in frame from an `app.json`: core's Sidebar as an icon rail
+ * (or open rows), the workspace switcher on top, labelled nav sections, Help,
+ * the bell and the account at the foot, a tab bar on phones, ⌘K and the
+ * settings dialog. The app writes its pages, passes the adapters, and fills
+ * the slots its manifest names.
+ */
+export function AppShell({
+  manifest,
+  pathname,
+  adapters: adaptersProp,
+  slots: slotsProp,
+  saved,
+  labels: labelsProp,
+  children,
+}: AppShellProps) {
+  const adapters = adaptersProp ?? NO_ADAPTERS;
+  const slots = slotsProp ?? NO_SLOTS;
+  const labels = useMemo(() => ({ ...defaultAppShellLabels, ...labelsProp }), [labelsProp]);
+  const t = (text: string | undefined) => appLabel(text, adapters.translate);
+  const workspace = adapters.workspaces?.current;
+  const icons = manifest.nav.rail === "icons";
+  const persist = `${slug(manifest.app.name)}-rail`;
+  const settings = useSettingsDialog();
+  const [searchOpen, setSearchOpen] = useState(false);
+  useAppAppearanceDefaults(manifest.appearance, adapters.preferences, adapters.accent?.onChange);
+
+  const nav = useMemo(
+    () =>
+      resolveAppNav(manifest, {
+        pathname,
+        workspace,
+        can: adapters.can,
+        feature: adapters.feature,
+        featureIsNew: adapters.featureIsNew,
+        role: adapters.role,
+        translate: adapters.translate,
+      }),
+    [
+      manifest,
+      pathname,
+      workspace,
+      adapters.can,
+      adapters.feature,
+      adapters.featureIsNew,
+      adapters.role,
+      adapters.translate,
+    ],
+  );
+
+  const slot = (name: AppSlotName): ReactNode => {
+    const component = manifest.slots?.[name];
+    return component ? (slots[component] ?? null) : null;
+  };
+  const badge = (key?: string): ReactNode => {
+    if (!key) return undefined;
+    if (key === "new") return labels.newTag;
+    const count = adapters.badges?.[key];
+    return count ? count : undefined;
+  };
+  const count = (key?: string) => (key && key !== "new" ? adapters.badges?.[key] : undefined);
+  const fill = (href: string) => fillAppHref(href, workspace);
+
+  // Settings: the sections the manifest lists that the shell can draw or the app filled.
+  const sections = useMemo(() => {
+    const list: SettingsDialogSection[] = [];
+    const add = (name: string, group: string) => {
+      const own = adapters.settingsSections?.[name];
+      if (own) {
+        list.push({ value: name, group, ...own });
+        return;
+      }
+      if (name === "appearance")
+        list.push({
+          value: name,
+          group,
+          icon: "brush",
+          label: labels.appearance,
+          keywords: [labels.theme, labels.density, labels.scaling],
+          content: (
+            <AppAppearance
+              appearance={manifest.appearance}
+              labels={labels}
+              onChange={adapters.preferences?.save}
+              accent={adapters.accent?.current}
+              onAccentChange={adapters.accent?.onChange}
+            />
+          ),
+        });
+    };
+    for (const name of manifest.settings?.account ?? []) add(name, "account");
+    for (const name of manifest.settings?.workspace ?? []) add(name, "workspace");
+    return list;
+  }, [manifest, adapters, labels]);
+
+  // ⌘K: the nav, the workspaces, the settings sections and the app's own.
+  const commands = useMemo(() => {
+    const items: KbarItem[] = [];
+    for (const source of manifest.commands?.sources ?? []) {
+      if (source === "nav") {
+        for (const item of nav.items) {
+          items.push({
+            id: `nav-${item.id}`,
+            name: item.label,
+            section: labels.pages,
+            shortcut: [],
+            keywords: item.label.toLowerCase(),
+            href: item.href,
+            icon: item.icon,
+          });
+          for (const child of item.items ?? [])
+            items.push({
+              id: `nav-${child.id}`,
+              name: `${item.label} › ${child.label}`,
+              section: labels.pages,
+              shortcut: [],
+              keywords: child.label.toLowerCase(),
+              href: child.href,
+              icon: item.icon,
+            });
+        }
+      } else if (source === "workspaces" && adapters.workspaces) {
+        for (const ws of adapters.workspaces.items)
+          if (ws.value !== adapters.workspaces.current)
+            items.push({
+              id: `workspace-${ws.value}`,
+              name: ws.label,
+              section: labels.workspaces,
+              shortcut: [],
+              keywords: [ws.label, ...(ws.keywords ?? [])].join(" ").toLowerCase(),
+              perform: () => adapters.workspaces?.onChange(ws.value),
+              icon: "arrowsRightLeft",
+            });
+      } else if (source === "settings") {
+        for (const section of sections)
+          items.push({
+            id: `settings-${section.value}`,
+            name: typeof section.label === "string" ? section.label : section.value,
+            section: labels.settings,
+            shortcut: [],
+            keywords: (section.keywords ?? []).join(" ").toLowerCase(),
+            perform: () => settings.openSettings(section.value),
+            icon: section.icon ?? "settings",
+          });
+      } else {
+        items.push(...(adapters.commands?.[source] ?? []));
+      }
+    }
+    return items;
+  }, [manifest, nav, sections, adapters, labels, settings]);
+
+  const foot = new Set<AppFootItem>(manifest.nav.foot ?? []);
+  const help = foot.has("help");
+  const placement = icons ? "right-end" : "top-start";
+
+  const navRow = (item: ResolvedNavItem) =>
+    item.items ? (
+      <NavGroup
+        key={item.id}
+        label={item.label}
+        icon={item.icon}
+        selected={item.selected}
+        defaultOpen={item.selected}
+        badge={badge(item.badge)}
+      >
+        {item.items.map((child) => (
+          <NavItem
+            key={child.id}
+            label={child.label}
+            href={child.href}
+            selected={child.selected}
+            badge={badge(child.badge)}
+          />
+        ))}
+      </NavGroup>
+    ) : (
+      <NavItem
+        key={item.id}
+        icon={count(item.badge) ? undefined : item.icon}
+        prefix={
+          count(item.badge) ? <RailIcon name={item.icon} count={count(item.badge)} /> : undefined
+        }
+        label={item.label}
+        href={item.href}
+        selected={item.selected}
+        badge={badge(item.badge)}
+      />
+    );
+
+  const helpOptions = (
+    <>
+      {foot.has("feedback") && adapters.onFeedback ? (
+        <Option
+          value="feedback"
+          label={labels.feedback}
+          prefix={<Icon name="lightbulb" size="s" onBackground="neutral-weak" />}
+          onClick={() => adapters.onFeedback?.("feedback")}
+        />
+      ) : null}
+      {foot.has("changelog") && adapters.onFeedback ? (
+        <Option
+          value="changelog"
+          label={labels.changelog}
+          prefix={<Icon name="megaphone" size="s" onBackground="neutral-weak" />}
+          onClick={() => adapters.onFeedback?.("changelog")}
+        />
+      ) : null}
+      {foot.has("docs") && manifest.docs ? (
+        <Option
+          value="docs"
+          label={labels.docs}
+          href={manifest.docs}
+          prefix={<Icon name="book" size="s" onBackground="neutral-weak" />}
+        />
+      ) : null}
+      {foot.has("search") ? (
+        <Option
+          value="search"
+          label={labels.search}
+          prefix={<Icon name="search" size="s" onBackground="neutral-weak" />}
+          suffix={
+            <Text textVariant="label-default-xs" onBackground="neutral-weak">
+              ⌘K
+            </Text>
+          }
+          onClick={() => setSearchOpen(true)}
+        />
+      ) : null}
+    </>
+  );
+
+  const user = adapters.user;
+  const accountMenu = (
+    <Column padding="4" gap="2" minWidth="14rem">
+      {user ? (
+        <Column paddingX="12" paddingY="8">
+          <Text textVariant="label-strong-s">{user.name}</Text>
+          {user.email ? (
+            <Text textVariant="body-default-xs" onBackground="neutral-weak">
+              {user.email}
+            </Text>
+          ) : null}
+        </Column>
+      ) : null}
+      {sections.length > 0 ? (
+        <Option
+          value="settings"
+          label={labels.settings}
+          prefix={<Icon name="settings" size="s" onBackground="neutral-weak" />}
+          onClick={() => settings.openSettings()}
+        />
+      ) : null}
+      {manifest.billing ? (
+        <Option
+          value="plans"
+          label={labels.plans}
+          href={fill(manifest.billing.plans)}
+          prefix={<Icon name="payment" size="s" onBackground="neutral-weak" />}
+        />
+      ) : null}
+      {slot("account.menu")}
+      {adapters.onSignOut ? (
+        <Option
+          value="sign-out"
+          label={labels.signOut}
+          prefix={<Icon name="logout" size="s" onBackground="neutral-weak" />}
+          onClick={adapters.onSignOut}
+        />
+      ) : null}
+    </Column>
+  );
+
+  const unread = adapters.notifications?.unread ?? 0;
+  const aboveFoot = slot("rail.aboveFoot");
+  const footRows = (
+    <Nav density="compact" gap="4" aria-label={labels.more}>
+      {aboveFoot ? <OpenRailOnly>{aboveFoot}</OpenRailOnly> : null}
+      {help ? (
+        <Dropdown
+          fillWidth
+          openOn="hover"
+          placement={placement}
+          trigger={<NavItem icon="help" label={labels.help} />}
+        >
+          <Column padding="4" gap="2" minWidth="14rem">
+            {helpOptions}
+          </Column>
+        </Dropdown>
+      ) : (
+        <>
+          {foot.has("feedback") && adapters.onFeedback ? (
+            <NavItem
+              icon="lightbulb"
+              label={labels.feedback}
+              onClick={() => adapters.onFeedback?.("feedback")}
+            />
+          ) : null}
+          {foot.has("changelog") && adapters.onFeedback ? (
+            <NavItem
+              icon="megaphone"
+              label={labels.changelog}
+              onClick={() => adapters.onFeedback?.("changelog")}
+            />
+          ) : null}
+          {foot.has("docs") && manifest.docs ? (
+            <NavItem icon="book" label={labels.docs} href={manifest.docs} />
+          ) : null}
+          {foot.has("search") ? (
+            <NavItem icon="search" label={labels.search} onClick={() => setSearchOpen(true)} />
+          ) : null}
+        </>
+      )}
+      {foot.has("notifications") && manifest.notifications?.bell !== false ? (
+        <Dropdown
+          fillWidth
+          openOn="hover"
+          placement={placement}
+          minWidth="20rem"
+          trigger={<NavItem icon="bell" label={labels.notifications} badge={unread || undefined} />}
+        >
+          {adapters.notifications?.panel ?? (
+            <Column padding="16">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
+                {labels.noNotifications}
+              </Text>
+            </Column>
+          )}
+        </Dropdown>
+      ) : null}
+      {foot.has("settings") && sections.length > 0 ? (
+        <NavItem icon="settings" label={labels.settings} onClick={() => settings.openSettings()} />
+      ) : null}
+      {foot.has("account") ? (
+        <Dropdown
+          fillWidth
+          openOn="hover"
+          placement={placement}
+          trigger={
+            <NavItem
+              label={user?.name ?? labels.account}
+              prefix={
+                <Avatar
+                  size="xs"
+                  src={user?.avatar}
+                  value={user ? initials(user.name) : undefined}
+                />
+              }
+            />
+          }
+        >
+          {accountMenu}
+        </Dropdown>
+      ) : null}
+    </Nav>
+  );
+
+  const header = adapters.workspaces ? (
+    <WorkspaceSwitcher
+      size="s"
+      items={adapters.workspaces.items}
+      value={adapters.workspaces.current}
+      onValueChange={adapters.workspaces.onChange}
+      onCreate={
+        adapters.workspaces.onCreate ??
+        (typeof manifest.workspaces?.create === "string"
+          ? () => {
+              window.location.assign(manifest.workspaces?.create as string);
+            }
+          : undefined)
+      }
+      footer={slot("workspace.footer") ?? undefined}
+      labels={{ create: labels.newWorkspace }}
+    />
+  ) : (
+    <Row paddingX="8" paddingY="4">
+      <Logo
+        size="s"
+        text={t(manifest.app.name)}
+        monogram
+        icon={manifest.app.logo}
+        href={fill(manifest.app.home)}
+      />
+    </Row>
+  );
+
+  // Phones: the tab bar's entries, and the rest under More.
+  const tabIds = manifest.phone?.tabBar ?? [];
+  const tabs = tabIds
+    .map((id) => nav.items.find((item) => item.id === id))
+    .filter((item): item is ResolvedNavItem => !!item);
+  const rest = nav.items.filter((item) => !tabIds.includes(item.id));
+
+  return (
+    <SidebarProvider
+      persist={persist}
+      defaultWidth={saved?.width ?? 240}
+      defaultCollapsed={saved?.collapsed ?? icons}
+    >
+      <Row fillWidth height="100dvh" padding="8" gap="8" s={{ padding: "0", gap: "0" }}>
+        <Sidebar
+          aria-label={t(manifest.app.name)}
+          collapsible={icons ? "rail" : undefined}
+          expandOnHover={icons}
+          minWidth={icons ? RAIL_OPEN_MIN : undefined}
+          mobileSide={manifest.phone ? "bottom" : "left"}
+        >
+          <SidebarHeader>
+            <Row fillWidth minWidth={icons ? RAIL_OPEN_MIN : undefined} gap="4" vertical="center">
+              <Column flex={1} minWidth={0}>
+                {header}
+              </Column>
+              <SidebarTrigger icon="sidebar" />
+            </Row>
+            {slot("rail.header")}
+          </SidebarHeader>
+          <SidebarContent>
+            <Nav density="compact" gap="4" tone="brand" aria-label={labels.nav}>
+              {nav.sections.map((section) =>
+                section.label ? (
+                  <NavSection key={section.id} label={section.label}>
+                    {section.items.map(navRow)}
+                  </NavSection>
+                ) : (
+                  <Fragment key={section.id}>{section.items.map(navRow)}</Fragment>
+                ),
+              )}
+            </Nav>
+          </SidebarContent>
+          <SidebarFooter>
+            <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
+          </SidebarFooter>
+        </Sidebar>
+        <Column
+          as="main"
+          id="main"
+          flex={1}
+          minWidth={0}
+          overflowY="auto"
+          background="surface"
+          border
+          radius="l"
+          s={{ radius: undefined }}
+        >
+          {slot("main.banner")}
+          {slot("main.header")}
+          <Column fillWidth flex={1}>
+            {children}
+          </Column>
+        </Column>
+        {slot("dock")}
+      </Row>
+      {manifest.phone ? (
+        <TabBar aria-label={labels.nav}>
+          {tabs.map((item) => (
+            <TabBarItem
+              key={item.id}
+              icon={item.icon}
+              label={item.label}
+              href={item.href}
+              selected={item.selected}
+              badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
+            />
+          ))}
+          {manifest.phone.more && rest.length > 0 ? (
+            <TabBarMore
+              label={labels.more}
+              places={rest.map((item) => ({
+                href: item.href,
+                icon: item.icon,
+                label: item.label,
+                selected: item.selected,
+              }))}
+            />
+          ) : null}
+        </TabBar>
+      ) : null}
+      {commands.length > 0 ? (
+        <Kbar items={commands} open={searchOpen} onOpenChange={setSearchOpen} />
+      ) : null}
+      {sections.length > 0 ? (
+        <SettingsDialog {...settings.dialogProps} sections={sections} title={labels.settings} />
+      ) : null}
+    </SidebarProvider>
+  );
+}

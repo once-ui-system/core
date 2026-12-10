@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { add } from "./commands/add.js";
+import { app } from "./commands/app.js";
 import { brand } from "./commands/brand.js";
 import { create } from "./commands/create.js";
 import { landing } from "./commands/landing.js";
@@ -45,6 +46,9 @@ Usage
   once-ui landing plan --preset <world,purpose,rendering> [--product Name] [--write]
                                 A first draft of landing.plan.json from three words
   once-ui landing check [file]  Check landing.plan.json before building the page
+  once-ui app example [--write] A worked app.json: the signed-in shell AppShell draws
+  once-ui app schema [--write]  app.json's JSON Schema
+  once-ui app check [file]      Check app.json against this app's routes and icons
   once-ui list                  Surfaces and slices in the current Stack release, and which you own
   once-ui login [--no-browser]  Sign in through once-ui.com in your browser
   once-ui login --token oui_…   Or save an access token (pipe one in, or set ONCE_UI_TOKEN)
@@ -124,6 +128,9 @@ async function main(argv: string[]) {
         dryRun: values["dry-run"],
         install: !values["no-install"],
       });
+    case "app":
+      process.exitCode = await app(rest, { write: values.write });
+      return;
     case "landing":
       process.exitCode = await landing(rest, {
         write: values.write,

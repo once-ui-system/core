@@ -1,0 +1,225 @@
+// An app manifest (`app.json`) describes a signed-in app's shell: its nav, the
+// workspace switcher, the rail's foot, the phone's tab bar, ⌘K, the settings
+// dialog's sections and which appearance settings people may change. `AppShell`
+// draws the whole frame from it; the app writes only its pages. It is plain
+// JSON, so an agent, the CLI (`once-ui app check`) and an editor all read the
+// same file, and it holds no secrets and no logic: who is signed in, their
+// workspaces, what they may see and the unread counts come from the app's
+// adapters at runtime.
+
+/** The manifest format's version; a newer major is refused rather than misread. */
+export const appManifestVersion = 1;
+
+/**
+ * Text in the shell: plain words, or `"t:<key>"` for a key the app's
+ * `translate` adapter turns into words in the person's language.
+ */
+export type AppLabel = string;
+
+/** A capability (or any of several) the person must hold to see an entry. */
+export type AppCapability = string | string[];
+
+/** One row of the nav. */
+export interface AppNavItem {
+  /** Stays when entries move; the phone tab bar and `commands` name it. */
+  id: string;
+  label: AppLabel;
+  /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
+  icon: string;
+  /** The page. `{workspace}` is filled in with the current workspace. */
+  href: string;
+  /** More path prefixes that select this row (`"/{workspace}/audience"`). */
+  match?: string[];
+  /**
+   * A feature switch key; the row shows only while the app's `feature` adapter
+   * says it is on (and gets a New badge while `featureIsNew` says so).
+   * `!key` shows it only while the feature is off: the page it replaces.
+   */
+  feature?: string;
+  /** Capabilities, any one of which shows the row (the app's `can` adapter). */
+  can?: AppCapability;
+  /** The lowest role (from `roles`) that sees the row. */
+  role?: string;
+  /**
+   * A count beside the label, read from the app's `badges` adapter by this
+   * key (`"inbox"`), or `"new"` for a New tag.
+   */
+  badge?: string;
+  /** Rows inside, shown as a group that opens. */
+  items?: AppNavChild[];
+}
+
+/** A row inside a group: no icon, no further level. */
+export type AppNavChild = Omit<AppNavItem, "icon" | "items">;
+
+/** A labelled group of rows. The first section may leave its label out. */
+export interface AppNavSection {
+  id: string;
+  label?: AppLabel;
+  items: AppNavItem[];
+}
+
+/** What the rail's foot can hold, in the order given. */
+export const appFootItems = [
+  "help",
+  "feedback",
+  "changelog",
+  "docs",
+  "search",
+  "notifications",
+  "settings",
+  "account",
+] as const;
+export type AppFootItem = (typeof appFootItems)[number];
+
+/** The regions an app can fill with its own React component. */
+export const appSlotNames = [
+  "rail.header",
+  "rail.aboveFoot",
+  "workspace.footer",
+  "account.menu",
+  "main.banner",
+  "main.header",
+  "dock",
+] as const;
+export type AppSlotName = (typeof appSlotNames)[number];
+
+/** Account sections the settings dialog draws itself, or names the app fills. */
+export const appAccountSections = [
+  "profile",
+  "security",
+  "notifications",
+  "appearance",
+  "connections",
+] as const;
+
+/** Workspace sections the settings dialog draws itself, or names the app fills. */
+export const appWorkspaceSections = ["general", "members", "billing", "features"] as const;
+
+/** One appearance setting: the app's default, and whether people may change it. */
+export interface AppAppearanceSetting<T extends string> {
+  default: T;
+  /** Shows a control for it in Settings › Appearance. Off by default. */
+  userAdjustable?: boolean;
+  /** The choices people get; all of them when left out. Must hold `default`. */
+  options?: T[];
+}
+
+/** Every value each appearance setting can take. */
+export const appAppearanceValues = {
+  theme: ["dark", "light", "system"],
+  density: ["compact", "normal", "spacious"],
+  scaling: ["90", "95", "100", "105", "110"],
+  border: ["conservative", "rounded", "playful"],
+} as const;
+
+export type AppTheme = (typeof appAppearanceValues.theme)[number];
+export type AppDensity = (typeof appAppearanceValues.density)[number];
+export type AppScaling = (typeof appAppearanceValues.scaling)[number];
+export type AppBorder = (typeof appAppearanceValues.border)[number];
+
+/**
+ * The look the app starts with and the few settings people may change: a
+ * small, fixed set, so apps keep looking like themselves. The choice is
+ * written to `<html>` as `data-theme`, `data-density`, `data-scaling` and
+ * `data-border`, which ThemeInit applies before the first paint.
+ */
+export interface AppAppearanceSpec {
+  theme?: AppAppearanceSetting<AppTheme>;
+  density?: AppAppearanceSetting<AppDensity>;
+  scaling?: AppAppearanceSetting<AppScaling>;
+  border?: AppAppearanceSetting<AppBorder>;
+  /**
+   * An accent by name, from the app's own short list: the app maps each name
+   * to a seed. Never a free colour.
+   */
+  accent?: AppAppearanceSetting<string>;
+  /**
+   * `local`: this browser. `account`: follows the person, through AppShell's
+   * `preferences` adapter (without one, it stays in this browser).
+   */
+  persist?: "local" | "account";
+}
+
+export interface AppManifest {
+  /** `https://once-ui.com/schema/app.v1.json`, so editors validate the file. */
+  $schema?: string;
+  version: typeof appManifestVersion;
+  app: {
+    name: string;
+    /** An image path for the mark; left out, the name's monogram. */
+    logo?: string;
+    /** Where the logo and Home go. */
+    home: string;
+  };
+  appearance?: AppAppearanceSpec;
+  /** Roles from lowest to highest, for `role` on nav entries. */
+  roles?: string[];
+  workspaces?: {
+    /**
+     * The path segment the switcher swaps: `"/{workspace}"`. Left out, the
+     * workspace is not in the URL (a cookie picks it) and hrefs hold no
+     * `{workspace}`.
+     */
+    route?: string;
+    /** Where people make a new one; left out or false, no New row. */
+    create?: string | false;
+  };
+  auth?: {
+    /** Where a signed-out visitor goes. */
+    signIn: string;
+    /** Route patterns that need a session (`/{workspace}/**`, `/account/**`). */
+    protect: string[];
+    /** Where people go while onboarding is pending. */
+    onboarding?: string;
+  };
+  nav: {
+    /** `icons`: a rail of icons that opens with labels on hover (Aveiro 2.0). `full`: open rows. */
+    rail: "icons" | "full";
+    sections: AppNavSection[];
+    /** The rail's foot, in this order. */
+    foot?: AppFootItem[];
+  };
+  /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
+  phone?: { tabBar: string[]; more?: boolean };
+  commands?: {
+    /** `"mod+k"` by default. */
+    shortcut?: string;
+    /** `nav`, `workspaces`, `settings`, or a name the app's `search` adapter answers. */
+    sources: string[];
+  };
+  settings?: {
+    account?: string[];
+    workspace?: string[];
+  };
+  billing?: {
+    /** The plans page; the account menu and the trial banner link to it. */
+    plans: string;
+    /** A banner over the page while the workspace is on a trial or past due. */
+    banner?: "trial" | false;
+  };
+  notifications?: { bell: boolean };
+  feedback?: { provider: "chirio"; board: string };
+  /** Docs, for the Help menu. */
+  docs?: string;
+  /** Regions filled by the app's own components, by the name it registers them under. */
+  slots?: Partial<Record<AppSlotName, string>>;
+}
+
+/** The shell's own parts in an `app.json`, for tools that list them. */
+export const appManifestKeys = [
+  "app",
+  "appearance",
+  "roles",
+  "workspaces",
+  "auth",
+  "nav",
+  "phone",
+  "commands",
+  "settings",
+  "billing",
+  "notifications",
+  "feedback",
+  "docs",
+  "slots",
+] as const;
