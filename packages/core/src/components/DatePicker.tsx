@@ -739,6 +739,70 @@ const Calendar = ({
 
     const days = [];
 
+    /**
+     * Disabled days are drawn as one shape: every run of disabled cells
+     * that touch, side by side or week over week, fills as a single blob,
+     * whichever month they belong to (the previous and next month's days in
+     * the grid are always disabled). The fill sits on the cell, not the
+     * button, and each cell rounds only the corners where neither neighbour
+     * on that side is disabled. An enabled cell tucked into the shape's
+     * inside corner gets a small concave fillet, so the step reads as one
+     * curve.
+     */
+    const off: boolean[] = [];
+    for (let i = 0; i < totalGridSpots; i++) {
+      const day = i - firstDay + 1;
+      off.push(
+        day < 1 || day > daysInMonth || isUnavailable(new Date(currentYear, currentMonth, day)),
+      );
+    }
+    const isOff = (row: number, col: number) =>
+      row >= 0 && col >= 0 && col < 7 && row * 7 + col < totalGridSpots && off[row * 7 + col];
+    const bandProps = (i: number): { className?: string; style?: React.CSSProperties } => {
+      const row = Math.floor(i / 7);
+      const col = i % 7;
+      const up = isOff(row - 1, col);
+      const down = isOff(row + 1, col);
+      const left = isOff(row, col - 1);
+      const right = isOff(row, col + 1);
+      const round = "var(--radius-m)";
+      if (off[i]) {
+        return {
+          className: styles.band,
+          style: {
+            borderTopLeftRadius: up || left ? 0 : round,
+            borderTopRightRadius: up || right ? 0 : round,
+            borderBottomLeftRadius: down || left ? 0 : round,
+            borderBottomRightRadius: down || right ? 0 : round,
+          },
+        };
+      }
+      const fillets = [
+        up && left && isOff(row - 1, col - 1) && "tl",
+        up && right && isOff(row - 1, col + 1) && "tr",
+        down && left && isOff(row + 1, col - 1) && "bl",
+        down && right && isOff(row + 1, col + 1) && "br",
+      ].filter(Boolean) as string[];
+      if (fillets.length === 0) return {};
+      // One layer per corner, so a cell in two inside corners gets both.
+      const at = { tl: "100% 100%", tr: "0 100%", bl: "100% 0", br: "0 0" } as const;
+      const place = { tl: "top left", tr: "top right", bl: "bottom left", br: "bottom right" };
+      return {
+        className: styles.fillet,
+        style: {
+          backgroundImage: fillets
+            .map(
+              (corner) =>
+                `radial-gradient(circle at ${at[corner as keyof typeof at]}, transparent calc(var(--fillet) - 0.5px), var(--fillet-fill) var(--fillet))`,
+            )
+            .join(", "),
+          backgroundPosition: fillets
+            .map((corner) => place[corner as keyof typeof place])
+            .join(", "),
+        },
+      };
+    };
+
     // Previous month's days
     for (let i = 0; i < firstDay; i++) {
       const prevMonthDay = daysInPrevMonth - firstDay + i + 1;
@@ -748,18 +812,13 @@ const Calendar = ({
           width={cellSize}
           height={cellSize}
           key={`prev-${currentYear}-${currentMonth}-${i}`}
+          // The same transparent border as the month's own days, so the
+          // numbers sit on one line.
+          borderTop="transparent"
+          borderBottom="transparent"
+          {...bandProps(i)}
         >
-          <Button
-            fillWidth
-            weight="default"
-            variant="tertiary"
-            corners={
-              firstDay === 1 ? undefined : i === 0 ? "left" : i === firstDay - 1 ? "right" : "none"
-            }
-            size={size}
-            type="button"
-            disabled
-          >
+          <Button fillWidth weight="default" variant="tertiary" size={size} type="button" disabled>
             {prevMonthDay}
           </Button>
         </Flex>,
@@ -802,45 +861,7 @@ const Calendar = ({
 
       const isDisabled = isUnavailable(currentDate);
 
-      // Calculate border radius for disabled days
-      let disabledRadius: "left" | "right" | "none" | undefined = undefined;
-      if (isDisabled) {
-        // Find consecutive disabled days
-        let consecutiveDisabledStart = day;
-        let consecutiveDisabledEnd = day;
-
-        // Look backwards for start of consecutive disabled days
-        while (consecutiveDisabledStart > 1) {
-          const prevDate = new Date(currentYear, currentMonth, consecutiveDisabledStart - 1);
-          if (isUnavailable(prevDate)) {
-            consecutiveDisabledStart--;
-          } else {
-            break;
-          }
-        }
-
-        // Look forwards for end of consecutive disabled days
-        while (consecutiveDisabledEnd < daysInMonth) {
-          const nextDate = new Date(currentYear, currentMonth, consecutiveDisabledEnd + 1);
-          if (isUnavailable(nextDate)) {
-            consecutiveDisabledEnd++;
-          } else {
-            break;
-          }
-        }
-
-        const totalConsecutiveDisabled = consecutiveDisabledEnd - consecutiveDisabledStart + 1;
-
-        if (totalConsecutiveDisabled === 1) {
-          disabledRadius = undefined;
-        } else if (day === consecutiveDisabledStart) {
-          disabledRadius = "left";
-        } else if (day === consecutiveDisabledEnd) {
-          disabledRadius = "right";
-        } else {
-          disabledRadius = "none";
-        }
-      }
+      const band = bandProps(firstDay + day - 1);
 
       days.push(
         <Row
@@ -854,12 +875,13 @@ const Calendar = ({
           borderBottom={isInRange(currentDate) ? "neutral-alpha-weak" : "transparent"}
           leftRadius={isFirstInRange ? "m" : undefined}
           rightRadius={isLastInRange ? "m" : undefined}
+          className={band.className}
+          style={band.style}
         >
           <Button
             fillWidth
             weight={isSelected ? "strong" : "default"}
             variant={isSelected ? "primary" : isHovered ? "secondary" : "tertiary"}
-            corners={disabledRadius}
             tabIndex={day === tabStopDay ? 0 : -1}
             size={size}
             data-value={currentDate.toISOString()}
@@ -895,28 +917,16 @@ const Calendar = ({
       days.push(
         <Row
           role="gridcell"
-          marginTop="2"
           width={cellSize}
           height={cellSize}
           key={`next-${currentYear}-${currentMonth}-${i}`}
+          // The same transparent border as the month's own days, so the
+          // numbers sit on one line.
+          borderTop="transparent"
+          borderBottom="transparent"
+          {...bandProps(firstDay + daysInMonth + i - 1)}
         >
-          <Button
-            fillWidth
-            weight="default"
-            variant="tertiary"
-            corners={
-              remainingDays === 1
-                ? undefined
-                : i === 1
-                  ? "left"
-                  : i === remainingDays
-                    ? "right"
-                    : "none"
-            }
-            size={size}
-            type="button"
-            disabled
-          >
+          <Button fillWidth weight="default" variant="tertiary" size={size} type="button" disabled>
             {i}
           </Button>
         </Row>,
