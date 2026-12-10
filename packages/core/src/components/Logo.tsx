@@ -116,6 +116,15 @@ interface LogoProps
    */
   showIn?: "dark" | "light";
   brand?: { copy?: boolean; url?: string };
+  /**
+   * The logo's accessible name when it shows no `text`, usually the brand's
+   * name. Defaults to "Trademark". Pass `alt=""` when something beside the
+   * logo already names it, such as a link with its own label, so the logo
+   * is announced as decoration.
+   *
+   * @example <Logo icon="/logo.svg" alt="Acme" href="/" />
+   */
+  alt?: string;
 }
 
 const Logo = ({
@@ -133,6 +142,7 @@ const Logo = ({
   showIn,
   brand,
   fillWidth,
+  alt: altProp,
   ...rest
 }: LogoProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const [leaf, props] = takeLeafProps(rest);
@@ -166,8 +176,12 @@ const Logo = ({
     typeof source === "string" ? source : source?.light;
 
   // With a text wordmark the text names the logo, so the images beside it
-  // are decorative; an image-only logo keeps "Trademark".
-  const alt = text ? "" : "Trademark";
+  // are decorative. Without text the logo is named by `alt` ("Trademark"
+  // when unset), and `alt=""` makes it decoration. The name sits on the
+  // wrapper (link or box), so the images inside stay silent rather than
+  // announcing it twice.
+  const name = text ? undefined : (altProp ?? "Trademark") || undefined;
+  const alt = "";
 
   const renderSource = (source: LogoSource | undefined) => {
     if (!source) return null;
@@ -195,9 +209,7 @@ const Logo = ({
     const height = `var(--static-space-${sizeMap[size]})`;
     // Beside text the mark is decoration; alone it is the logo, named like
     // an image-only one.
-    const a11y = text
-      ? { "aria-hidden": true as const }
-      : { role: "img", "aria-label": "Trademark" };
+    const a11y = name ? { role: "img", "aria-label": name } : { "aria-hidden": true as const };
     const box: React.CSSProperties = {
       display: "inline-flex",
       alignItems: "center",
@@ -421,7 +433,7 @@ const Logo = ({
           // aria-hidden). A label would have to contain every visible
           // character, the monogram's letter included, or axe 4.14 reports
           // label-content-name-mismatch.
-          aria-label={text ? undefined : "Trademark"}
+          aria-label={name}
           {...props}
         >
           {content}
@@ -436,7 +448,8 @@ const Logo = ({
           fitHeight
           fillWidth={fillWidth}
           style={{ ...layout.style, ...style }}
-          aria-label={text ? undefined : "Trademark"}
+          role={name ? "img" : undefined}
+          aria-label={name}
         >
           {content}
         </Flex>

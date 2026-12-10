@@ -86,6 +86,7 @@ export const MegaMenuDrill = ({ menuGroups, onClose, ...flex }: MegaMenuDrillPro
     <OptionRoleContext.Provider value="none">
       <Column
         key={open ? `group-${open.id}` : "root"}
+        as="nav"
         fillWidth
         gap="4"
         className={styles.view}
