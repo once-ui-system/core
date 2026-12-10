@@ -61,6 +61,8 @@ export interface AppShellAdapters {
   can?: (capability: string) => boolean;
   /** Answers `feature` on nav entries. */
   feature?: (key: string) => boolean;
+  /** A feature this workspace has as New: its rows get a New badge. */
+  featureIsNew?: (key: string) => boolean;
   /** The person's role, ranked by the manifest's `roles`. */
   role?: string;
   /** Words for `t:` labels. */
@@ -95,6 +97,29 @@ export interface AppShellProps {
   saved?: SidebarCookieState;
   labels?: Partial<AppShellLabels>;
   children: ReactNode;
+}
+
+/**
+ * Keeps the hover-opened rail open while one of its menus is open. A menu
+ * renders in a portal outside the rail, so when it takes focus the rail's
+ * blur handler sees focus leave and folds it under the pointer. A blur into a
+ * dropdown stops here, before it reaches the rail (Aveiro's and Chirio's).
+ */
+function HoldOpenForMenus({ children }: { children: ReactNode }) {
+  return (
+    <Column
+      fillWidth
+      gap="4"
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (next instanceof Element && next.closest('[data-role="dropdown-portal"]')) {
+          event.stopPropagation();
+        }
+      }}
+    >
+      {children}
+    </Column>
+  );
 }
 
 /** Shows its content only while the rail is open: a folded rail has no room for it. */
@@ -181,6 +206,7 @@ export function AppShell({
         workspace,
         can: adapters.can,
         feature: adapters.feature,
+        featureIsNew: adapters.featureIsNew,
         role: adapters.role,
         translate: adapters.translate,
       }),
@@ -190,6 +216,7 @@ export function AppShell({
       workspace,
       adapters.can,
       adapters.feature,
+      adapters.featureIsNew,
       adapters.role,
       adapters.translate,
     ],
@@ -573,7 +600,9 @@ export function AppShell({
               )}
             </Nav>
           </SidebarContent>
-          <SidebarFooter>{footRows}</SidebarFooter>
+          <SidebarFooter>
+            <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
+          </SidebarFooter>
         </Sidebar>
         <Column
           as="main"

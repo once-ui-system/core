@@ -124,6 +124,33 @@ describe("checkAppManifest", () => {
 });
 
 describe("resolveAppNav", () => {
+  it("shows a `!key` entry only while that feature is off, and marks New features", () => {
+    const m = clone();
+    const [create] = m.nav.sections.filter((section) => section.id !== "top");
+    create.items.push({
+      id: "old-keys",
+      label: "Keys",
+      icon: "key",
+      href: "/{workspace}/keys",
+      feature: "!hub",
+    });
+    const ids = (on: boolean) =>
+      resolveAppNav(m, {
+        pathname: "/fjell/home",
+        workspace: "fjell",
+        feature: (k) => (k === "hub" ? on : true),
+      }).items.map((item) => item.id);
+    expect(ids(false)).toContain("old-keys");
+    expect(ids(true)).not.toContain("old-keys");
+    const inbox = resolveAppNav(m, {
+      pathname: "/fjell/home",
+      workspace: "fjell",
+      featureIsNew: (k) => k === "messaging",
+    }).items.find((item) => item.id === "inbox");
+    // Inbox has its own count badge, which wins over New.
+    expect(inbox?.badge).toBe("inbox");
+  });
+
   it("fills in the workspace and selects the longest match", () => {
     const nav = resolveAppNav(appExampleManifest, {
       pathname: "/fjell/audience/campaigns",

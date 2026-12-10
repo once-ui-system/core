@@ -175,9 +175,14 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
 
   // workspaces
   if (m.workspaces !== undefined) {
-    if (!isObject(m.workspaces) || typeof m.workspaces.route !== "string") {
-      error("missing", "workspaces.route", 'Name the segment the switcher swaps: "/{workspace}".');
-    } else if (!m.workspaces.route.includes("{workspace}")) {
+    if (!isObject(m.workspaces)) {
+      error("type", "workspaces", "workspaces is an object.");
+    } else if (m.workspaces.route !== undefined && typeof m.workspaces.route !== "string") {
+      error("type", "workspaces.route", 'The segment the switcher swaps: "/{workspace}".');
+    } else if (
+      typeof m.workspaces.route === "string" &&
+      !m.workspaces.route.includes("{workspace}")
+    ) {
       error("placeholder", "workspaces.route", "The route holds {workspace}.");
     }
     if (isObject(m.workspaces) && typeof m.workspaces.create === "string")
@@ -219,8 +224,15 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
       if (caps.length === 0 || !caps.every((c) => typeof c === "string" && c))
         error("type", `${path}.can`, "can is a capability, or a list of them.");
     }
-    if (item.feature !== undefined && (typeof item.feature !== "string" || !item.feature))
-      error("type", `${path}.feature`, "feature is a feature switch key.");
+    if (
+      item.feature !== undefined &&
+      (typeof item.feature !== "string" || !item.feature.replace(/^!/, ""))
+    )
+      error(
+        "type",
+        `${path}.feature`,
+        "feature is a feature switch key, or `!key` for while it is off.",
+      );
     for (const key of Object.keys(item)) {
       if (!ITEM_KEYS.has(key))
         warn("unknown-key", `${path}.${key}`, `"${key}" is not a nav entry key; it is ignored.`);

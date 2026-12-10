@@ -24,6 +24,8 @@ export interface AppNavContext {
   can?: (capability: string) => boolean;
   /** Answers `feature` on an entry. Left out, every feature is on. */
   feature?: (key: string) => boolean;
+  /** A feature this workspace has as New: its entries get the `new` badge. */
+  featureIsNew?: (key: string) => boolean;
   /** The person's role, ranked by the manifest's `roles`. */
   role?: string;
   /** Words for `t:` labels. Left out, the key after `t:` is shown. */
@@ -81,7 +83,11 @@ function visible(
   manifest: AppManifest,
   ctx: AppNavContext,
 ): boolean {
-  if (entry.feature && ctx.feature && !ctx.feature(entry.feature)) return false;
+  if (entry.feature && ctx.feature) {
+    // `!key` shows the entry while the feature is off: the page it replaces.
+    const off = entry.feature.startsWith("!");
+    if (ctx.feature(off ? entry.feature.slice(1) : entry.feature) === off) return false;
+  }
   if (entry.can && ctx.can) {
     const caps = Array.isArray(entry.can) ? entry.can : [entry.can];
     if (!caps.some((c) => ctx.can?.(c))) return false;
@@ -92,6 +98,14 @@ function visible(
 
 function pathOf(href: string): string {
   return (href.split(/[?#]/)[0] ?? "").replace(/\/$/, "") || "/";
+}
+
+/** The entry's badge key: its own, else `new` while its feature is New. */
+function badgeOf(entry: AppNavItem | AppNavChild, ctx: AppNavContext): string | undefined {
+  if (entry.badge) return entry.badge;
+  if (entry.feature && !entry.feature.startsWith("!") && ctx.featureIsNew?.(entry.feature))
+    return "new";
+  return undefined;
 }
 
 /** How well a path selects an href: its length on a match, -1 when it does not. */
@@ -132,7 +146,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
             id: child.id,
             label: appLabel(child.label, ctx.translate),
             href: fill(child.href),
-            badge: child.badge,
+            badge: badgeOf(child, ctx),
             selected: false,
           };
         });
@@ -141,7 +155,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
         label: appLabel(item.label, ctx.translate),
         icon: item.icon as IconName,
         href: fill(item.href),
-        badge: item.badge,
+        badge: badgeOf(item, ctx),
         selected: false,
         ...(children && children.length > 0 ? { items: children } : {}),
       });

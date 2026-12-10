@@ -30,7 +30,11 @@ export interface AppNavItem {
   href: string;
   /** More path prefixes that select this row (`"/{workspace}/audience"`). */
   match?: string[];
-  /** A feature switch key; the row shows only while the app's `feature` adapter says it is on. */
+  /**
+   * A feature switch key; the row shows only while the app's `feature` adapter
+   * says it is on (and gets a New badge while `featureIsNew` says so).
+   * `!key` shows it only while the feature is off: the page it replaces.
+   */
   feature?: string;
   /** Capabilities, any one of which shows the row (the app's `can` adapter). */
   can?: AppCapability;
@@ -152,8 +156,12 @@ export interface AppManifest {
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
   workspaces?: {
-    /** The path segment the switcher swaps: `"/{workspace}"`. */
-    route: string;
+    /**
+     * The path segment the switcher swaps: `"/{workspace}"`. Left out, the
+     * workspace is not in the URL (a cookie picks it) and hrefs hold no
+     * `{workspace}`.
+     */
+    route?: string;
     /** Where people make a new one; left out or false, no New row. */
     create?: string | false;
   };

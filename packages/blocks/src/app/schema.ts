@@ -16,7 +16,10 @@ const href = {
   description: "A path in the app ({workspace} is filled in) or an https URL.",
 };
 const gate = {
-  feature: { type: "string", description: "A feature switch key." },
+  feature: {
+    type: "string",
+    description: "A feature switch key; `!key` shows the entry only while that feature is off.",
+  },
   can: {
     description: "Capabilities, any one of which shows the entry.",
     oneOf: [{ type: "string" }, { type: "array", items: { type: "string" }, minItems: 1 }],
@@ -72,7 +75,6 @@ export const appManifestSchema = {
     roles: { type: "array", items: { type: "string" }, uniqueItems: true },
     workspaces: {
       type: "object",
-      required: ["route"],
       additionalProperties: false,
       properties: {
         route: { type: "string", pattern: "\\{workspace\\}" },
