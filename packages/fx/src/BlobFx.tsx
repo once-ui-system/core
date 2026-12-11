@@ -1,6 +1,6 @@
 "use client";
 
-import { Background, Row } from "@once-ui-system/core";
+import { Background, Row, useReducedMotion } from "@once-ui-system/core";
 import type React from "react";
 
 export interface BlobFxProps extends React.ComponentProps<typeof Row> {
@@ -8,6 +8,10 @@ export interface BlobFxProps extends React.ComponentProps<typeof Row> {
 }
 
 const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
+  // Under reduced motion the blobs hold still where they start.
+  const { prefersReducedMotion } = useReducedMotion();
+  const drift = (name: string, seconds: number) =>
+    prefersReducedMotion ? "none" : `${name} ${seconds}s ease-in-out infinite`;
   // Generate pseudo-random values based on seed for consistent variation
   const random1 = ((seed * 9301 + 49297) % 233280) / 233280;
   const random2 = ((seed * 4877 + 37991) % 233280) / 233280;
@@ -46,7 +50,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "35%",
         }}
         style={{
-          animation: `blob2-${seed} ${duration2}s ease-in-out infinite`,
+          animation: drift(`blob2-${seed}`, duration2),
         }}
       />
 
@@ -63,7 +67,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "25%",
         }}
         style={{
-          animation: `blob3-${seed} ${duration3}s ease-in-out infinite`,
+          animation: drift(`blob3-${seed}`, duration3),
           mixBlendMode: "plus-lighter",
         }}
       />
@@ -81,7 +85,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "35%",
         }}
         style={{
-          animation: `blob1-${seed} ${duration1}s ease-in-out infinite`,
+          animation: drift(`blob1-${seed}`, duration1),
           mixBlendMode: "screen",
         }}
       />
