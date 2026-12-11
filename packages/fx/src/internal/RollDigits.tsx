@@ -97,10 +97,20 @@ interface RollDigitsProps {
   ease: (progress: number) => number;
   /** 0 turns the motion blur off; 1 is the designed amount. */
   motionBlur: number;
+  /** Which way the wheels turn; by default the way the count goes. */
+  direction?: "up" | "down";
   ref?: React.Ref<RollHandle>;
 }
 
-export function RollDigits({ from, to, format, ease, motionBlur, ref }: RollDigitsProps) {
+export function RollDigits({
+  from,
+  to,
+  format,
+  ease,
+  motionBlur,
+  direction: forced,
+  ref,
+}: RollDigitsProps) {
   const fromText = format(from);
   const toText = format(to);
   const tokens = useMemo(() => buildRollTokens(fromText, toText), [fromText, toText]);
@@ -118,7 +128,8 @@ export function RollDigits({ from, to, format, ease, motionBlur, ref }: RollDigi
   const fontPx = useRef(16);
 
   const planRun = () => {
-    const direction = to >= from ? 1 : -1;
+    const counted = to >= from ? 1 : -1;
+    const direction = forced === "up" ? 1 : forced === "down" ? -1 : counted;
     let rank = tokens.filter((token) => token.kind === "digit").length;
     plans.current = tokens.map((token) => {
       if (token.kind !== "digit") return null;
@@ -128,7 +139,9 @@ export function RollDigits({ from, to, format, ease, motionBlur, ref }: RollDigi
       // How many times the count passes this wheel's digit; past ten the
       // wheel turns whole laps too, at most MAX_LAPS of them.
       const passes = Math.abs(wholeAt(toText, token.place) - wholeAt(fromText, token.place));
-      const laps = Math.min(MAX_LAPS, Math.floor(passes / 10));
+      // Turned against the count (a countdown wrapping 00 to 59), the change
+      // is one step back, not a run through the numbers: no extra laps.
+      const laps = direction === counted ? Math.min(MAX_LAPS, Math.floor(passes / 10)) : 0;
       const near = direction > 0 ? mod10(target - start) : -mod10(start - target);
       return {
         start,

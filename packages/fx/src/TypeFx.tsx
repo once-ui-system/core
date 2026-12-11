@@ -5,6 +5,19 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { type FadeState, fadingLetters } from "./internal/FadingLetters.js";
 import { prefersReducedMotionNow } from "./internal/reducedMotion.js";
+import styles from "./TypeFx.module.scss";
+
+/**
+ * How long to wait after typing `char`: a beat longer after a space and a
+ * real pause after punctuation, the way people type, instead of an even tick.
+ */
+const typingPause = (char: string | undefined, charDuration: number) => {
+  if (char === undefined) return charDuration;
+  if (/[.!?;:]/.test(char)) return charDuration * 5;
+  if (char === ",") return charDuration * 3;
+  if (char === " ") return charDuration * 2;
+  return charDuration;
+};
 
 export interface TypeFxProps extends Omit<React.ComponentProps<typeof Text>, "children" | "ref"> {
   ref?: React.Ref<HTMLSpanElement>;
@@ -81,6 +94,7 @@ const TypingFx = ({
 }: TypeFxProps) => {
   const [displayText, setDisplayText] = useState("");
   const [isComplete, setIsComplete] = useState(false);
+  const [erasing, setErasing] = useState(false);
   const [triggered, setTriggered] = useState(trigger === "instant");
   const timeoutRef = useRef<number | null>(null);
   const { prefersReducedMotion } = useReducedMotion();
@@ -138,10 +152,11 @@ const TypingFx = ({
       while (active) {
         const currentWord = wordsArray[currentIndex];
 
+        setErasing(false);
         for (let i = 0; i <= currentWord.length; i++) {
           if (!active) return;
           setDisplayText(currentWord.substring(0, i));
-          await sleep(charDuration);
+          await sleep(typingPause(currentWord[i - 1], charDuration));
         }
 
         // Without `loop` the last word stays: it used to be deleted too,
@@ -154,6 +169,7 @@ const TypingFx = ({
         if (!active) return;
         await sleep(hold);
 
+        setErasing(true);
         for (let i = currentWord.length; i >= 0; i--) {
           if (!active) return;
           setDisplayText(currentWord.substring(0, i));
@@ -188,8 +204,19 @@ const TypingFx = ({
           and the cursor not at all. */}
       <VisuallyHidden>{(Array.isArray(words) ? words : [words]).join(", ")}</VisuallyHidden>
       <span aria-hidden="true">
-        {displayText}
-        {!isComplete && <span style={{ opacity: 0.5 }}>|</span>}
+        {displayText.slice(0, -1)}
+        {displayText && (
+          // Keyed by length, so each new letter plays its arrival; while
+          // erasing, the letters just go.
+          <span key={displayText.length} className={erasing ? undefined : styles.letter}>
+            {displayText.slice(-1)}
+          </span>
+        )}
+        {!isComplete && (
+          <span className={styles.cursor} style={{ opacity: 0.7 }}>
+            |
+          </span>
+        )}
       </span>
     </Text>
   );

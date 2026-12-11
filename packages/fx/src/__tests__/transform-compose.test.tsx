@@ -37,18 +37,20 @@ describe("FlipFx transform", () => {
   it("composes the flip with translateX/translateY", () => {
     const { getByRole } = render(<FlipFx translateY={16} flipped front="front" back="back" />);
     expect(getByRole("button").style.transform).toBe(
-      "translate(0, var(--static-space-16)) rotateY(180deg)",
+      "translate(0, var(--static-space-16)) perspective(1200px) rotateY(180deg)",
     );
   });
 
   it("keeps the translate when not flipped", () => {
     const { getByRole } = render(<FlipFx translateX="m" front="front" back="back" />);
-    expect(getByRole("button").style.transform).toBe("translate(var(--responsive-space-m), 0)");
+    expect(getByRole("button").style.transform).toBe(
+      "translate(var(--responsive-space-m), 0) perspective(1200px) rotateY(0deg)",
+    );
   });
 
-  it("writes none with neither", () => {
+  it("writes only the turn with neither", () => {
     const { getByRole } = render(<FlipFx front="front" back="back" />);
-    expect(getByRole("button").style.transform).toBe("none");
+    expect(getByRole("button").style.transform).toBe("perspective(1200px) rotateY(0deg)");
   });
 });
 

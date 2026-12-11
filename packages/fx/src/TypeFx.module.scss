@@ -1,0 +1,39 @@
+// TypeFx: the newest letter arrives out of a short blur instead of popping
+// in, and the cursor breathes instead of standing at half opacity.
+
+.letter {
+  display: inline-block;
+  white-space: pre;
+  animation: type-fx-letter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cursor {
+  display: inline-block;
+  margin-inline-start: 0.04em;
+  animation: type-fx-cursor 1.1s ease-in-out infinite;
+}
+
+@keyframes type-fx-letter {
+  from {
+    opacity: 0;
+    filter: blur(0.12em);
+    transform: translateY(0.08em);
+  }
+}
+
+@keyframes type-fx-cursor {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .cursor {
+    animation: none;
+  }
+}

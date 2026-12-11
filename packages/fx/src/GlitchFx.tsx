@@ -71,7 +71,7 @@ const GlitchFx = ({
       ref={ref}
       inline
       zIndex={0}
-      className={classNames(isGlitching && styles.active)}
+      className={classNames(styles.glitchFx, isGlitching && styles.active)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{ ["--glitch-duration" as string]: cycle, ...style }}

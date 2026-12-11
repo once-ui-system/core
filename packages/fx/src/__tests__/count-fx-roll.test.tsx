@@ -82,4 +82,24 @@ describe("CountFx roll", () => {
     act(() => frames.step(12));
     expect(wheelDigits(container)).toEqual([9, 0]);
   });
+
+  it("turns back one step when told to go down (a countdown wrapping 00 to 59)", () => {
+    const frames = controlAnimationFrames();
+    const pad = (n: number) => String(Math.round(n)).padStart(2, "0");
+    const { container, rerender } = render(
+      <CountFx value={0} format={pad} effect="roll" direction="down" duration={160} />,
+      { wrapper },
+    );
+    rerender(<CountFx value={59} format={pad} effect="roll" direction="down" duration={160} />);
+    act(() => frames.step(2));
+    // The ones wheel is between 0 and 9 on its way down, not climbing 1, 2, 3.
+    const strips = Array.from(container.querySelectorAll<HTMLElement>("span")).filter(
+      (el) => el.children.length === 11,
+    );
+    const ones = strips[strips.length - 1];
+    const em = -Number(ones.style.transform.match(/translate3d\(0(?:px)?, (-?[\d.]+)em/)?.[1]);
+    expect(em / 1.25).toBeGreaterThan(9);
+    act(() => frames.step(12));
+    expect(wheelDigits(container)).toEqual([5, 9]);
+  });
 });

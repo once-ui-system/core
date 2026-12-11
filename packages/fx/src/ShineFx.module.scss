@@ -32,10 +32,14 @@
   animation: shine 5s linear infinite;
 }
 
+// The sweep takes the first 40% of the cycle and eases out; the rest is a
+// pause, so the shine reads as a glint rather than a conveyor belt.
 @keyframes shine {
   0% {
     background-position: 100%;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
+  40%,
   100% {
     background-position: -100%;
   }
