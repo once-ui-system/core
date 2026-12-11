@@ -44,11 +44,20 @@
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  // Every sibling in one row; two a row on tablets, one on phones.
+  grid-template-columns: repeat(var(--family-count, 5), minmax(0, 1fr));
   gap: var(--static-space-8);
   list-style: none;
   margin: 0;
   padding: 0;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tile {

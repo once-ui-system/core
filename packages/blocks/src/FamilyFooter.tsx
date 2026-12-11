@@ -1,4 +1,5 @@
 import {
+  Accordion,
   Button,
   Column,
   Grid,
@@ -294,11 +295,21 @@ export function FamilyFooter({
 
       {siblings.length > 0 && (
         <Row fillWidth horizontal="center" className={styles.family}>
-          <Column fillWidth maxWidth={width} paddingX="24" paddingY="32" gap="16">
-            <Heading as="h2" textVariant="label-default-s" onBackground="neutral-weak">
-              {words.moreFrom}
-            </Heading>
-            <ul className={styles.tiles} aria-label={words.family}>
+          <Column fillWidth maxWidth={width} paddingX="12" paddingY="16">
+            <Accordion
+              size="s"
+              titleVariant="label-default-s"
+              title={
+                <Heading as="h2" textVariant="label-default-s" onBackground="neutral-weak">
+                  {words.moreFrom}
+                </Heading>
+              }
+            >
+            <ul
+              className={styles.tiles}
+              aria-label={words.family}
+              style={{ ["--family-count" as string]: siblings.length }}
+            >
               {siblings.map((product) => (
                 <li key={product.id}>
                   <a className={styles.tile} href={familyHref(product.href, current)}>
@@ -316,6 +327,7 @@ export function FamilyFooter({
                 </li>
               ))}
             </ul>
+            </Accordion>
           </Column>
         </Row>
       )}

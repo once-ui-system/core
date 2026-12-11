@@ -5,7 +5,7 @@ import {
   ThemeProvider,
   ToastProvider,
 } from "@once-ui-system/core";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type React from "react";
 import { describe, expect, it } from "vitest";
 import { FamilyFooter, familyFooterLabelsHu } from "../FamilyFooter.js";
@@ -83,9 +83,12 @@ describe("familySiblings", () => {
     expect(familySiblings(family, "fjell").map((p) => p.id)).toEqual(["ember"]);
   });
 
-  it("ships the Dopler family with Sigilio held back until it is public", () => {
+  it("ships the Dopler family with Sigilio and Frametic held back, each with its mascot", () => {
     const ids = familySiblings(familyProducts).map((p) => p.id);
-    expect(ids).toEqual(["once-ui", "stack", "chirio", "aveiro", "frametic", "tavilio"]);
+    expect(ids).toEqual(["once-ui", "stack", "chirio", "aveiro", "tavilio"]);
+    for (const product of familyProducts) {
+      expect(product.mark, product.name).toMatch(/^data:image\/svg\+xml,/);
+    }
     for (const product of familyProducts) {
       const words = product.line.split(/\s+/).length;
       expect(words, product.name).toBeGreaterThanOrEqual(4);
@@ -110,10 +113,18 @@ describe("FamilyFooter", () => {
     expect(within(root).getByText("© 2026 Halden & Co")).toBeInTheDocument();
   });
 
+  it("keeps the family row closed until its title is pressed", () => {
+    footer();
+    const toggle = screen.getByRole("button", { name: "More from Halden & Co" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("links each live sibling with the ref, and leaves the current product out", () => {
     footer();
-    const row = screen.getByRole("list", { name: "Other products" });
-    const tiles = within(row).getAllByRole("link");
+    const row = screen.getByRole("list", { name: "Other products", hidden: true });
+    const tiles = within(row).getAllByRole("link", { hidden: true });
     expect(tiles).toHaveLength(1);
     expect(tiles[0]).toHaveAttribute("href", "https://ember.example/?ref=fjell-footer");
     expect(tiles[0]).toHaveTextContent("EmberBookings for small cafés");
