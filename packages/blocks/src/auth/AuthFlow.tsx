@@ -5,7 +5,6 @@ import {
   Checkbox,
   Column,
   Feedback,
-  Field,
   Form,
   Grid,
   Heading,
@@ -13,6 +12,8 @@ import {
   Input,
   Line,
   Logo,
+  Mascot,
+  type MascotProps,
   OTPInput,
   Row,
   SegmentedControl,
@@ -22,7 +23,7 @@ import {
   useForm,
   useIcons,
 } from "@once-ui-system/core";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type FocusEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { mergeLabels } from "../internal/labels.js";
 import { type AuthLabels, defaultAuthLabels } from "./labels.js";
 import {
@@ -78,10 +79,57 @@ export interface AuthFlowProps {
   footer?: ReactNode;
   /** Icon per provider id. Left out, a provider's id is its icon name when the app registered one. */
   providerIcons?: Record<string, IconName>;
+  /**
+   * A mascot that watches the form: it follows the email, shuts its eyes while
+   * the password is typed and looks glum at an error. `true` draws core's
+   * `Mascot`; a function draws the app's own with the pose it is given.
+   */
+  mascot?: boolean | ((pose: AuthMascotPose) => ReactNode);
   /** Seconds before an email can be sent again. Default 60. */
   resendAfter?: number;
   /** Digits in an emailed or authenticator code. Default 6. */
   codeLength?: number;
+}
+
+/** What the mascot is doing: spread it on a core `Mascot` or the app's own. */
+export type AuthMascotPose = Required<Pick<MascotProps, "state" | "mood" | "lookAt">>;
+
+type Focused = "email" | "password" | "other" | null;
+
+function focusedOf(target: EventTarget | null): Focused {
+  if (!(target instanceof HTMLInputElement)) return null;
+  if (target.type === "password") return "password";
+  if (target.type === "email") return "email";
+  return "other";
+}
+
+type FieldState = { controlId: string; error?: string };
+
+/** An input's error state in a fused group, pointing at the message under the group. */
+function invalid(field: FieldState) {
+  return field.error
+    ? { error: true, "aria-invalid": true as const, "aria-describedby": `${field.controlId}-error` }
+    : {};
+}
+
+/** The messages of a fused group, under it, each named by its input. */
+function GroupErrors({ fields }: { fields: FieldState[] }) {
+  const shown = fields.filter((f) => f.error);
+  if (shown.length === 0) return null;
+  return (
+    <Column fillWidth gap="4" paddingX="4">
+      {shown.map((f) => (
+        <Text
+          key={f.controlId}
+          id={`${f.controlId}-error`}
+          textVariant="body-default-s"
+          onBackground="danger-weak"
+        >
+          {f.error}
+        </Text>
+      ))}
+    </Column>
+  );
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -141,9 +189,11 @@ export function AuthFlow({
   signUpExtra,
   footer,
   providerIcons,
+  mascot,
   resendAfter = 60,
   codeLength = 6,
 }: AuthFlowProps) {
+  const [focused, setFocused] = useState<Focused>(null);
   const labels = useMemo(() => mergeLabels(defaultAuthLabels, labelsInput), [labelsInput]);
   const spec = useMemo(
     () => resolveAuthSpec(manifest.auth, manifest.app.home),
@@ -240,15 +290,53 @@ export function AuthFlow({
     "two-factor": labels.titles.twoFactor,
   }[shown];
 
+  const split = spec.layout === "split";
+  // Beside the form the mascot looks left at it; above the form it looks down.
+  const toForm = split ? { x: -0.8, y: 0.2 } : { x: 0, y: 0.7 };
+  const pose: AuthMascotPose =
+    shown === "check-email"
+      ? { state: "idle", mood: "happy", lookAt: "center" }
+      : arrival
+        ? { state: "idle", mood: "sad", lookAt: "center" }
+        : focused === "password"
+          ? { state: "sleeping", mood: "neutral", lookAt: "center" }
+          : focused
+            ? { state: "listening", mood: "happy", lookAt: toForm }
+            : { state: "idle", mood: "neutral", lookAt: "pointer" };
+  const drawMascot = (size: number) =>
+    !mascot ? null : mascot === true ? (
+      <Mascot size={size} {...pose} aria-label={manifest.app.name} />
+    ) : (
+      mascot(pose)
+    );
+  const logo = manifest.app.logo ? (
+    <Logo icon={manifest.app.logo} href={manifest.app.home} alt={manifest.app.name} />
+  ) : (
+    <Logo text={manifest.app.name} monogram href={manifest.app.home} />
+  );
+  const onFocusCapture = (event: FocusEvent) => setFocused(focusedOf(event.target));
+  const onBlurCapture = (event: FocusEvent) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(null);
+  };
+
   const body = (
-    <Column fillWidth gap="24">
-      <Column fillWidth gap="20" horizontal="center">
-        {manifest.app.logo ? (
-          <Logo icon={manifest.app.logo} href={manifest.app.home} alt={manifest.app.name} />
-        ) : (
-          <Logo text={manifest.app.name} monogram href={manifest.app.home} />
-        )}
-        <Heading as="h1" textVariant="heading-strong-xl" align="center" wrap="balance">
+    <Column fillWidth gap="32" onFocusCapture={onFocusCapture} onBlurCapture={onBlurCapture}>
+      <Column fillWidth gap="20" horizontal={split ? "start" : "center"}>
+        {split
+          ? mascot && (
+              <Row hide s={{ hide: false }}>
+                {drawMascot(88)}
+              </Row>
+            )
+          : mascot
+            ? drawMascot(88)
+            : logo}
+        <Heading
+          as="h1"
+          textVariant="display-strong-xs"
+          align={split ? "left" : "center"}
+          wrap="balance"
+        >
           {title}
         </Heading>
       </Column>
@@ -270,7 +358,13 @@ export function AuthFlow({
   );
 
   return (
-    <AuthFrame layout={spec.layout} aside={aside} backdrop={backdrop} manifest={manifest}>
+    <AuthFrame
+      layout={spec.layout}
+      aside={aside ?? (mascot ? drawMascot(240) : undefined)}
+      backdrop={backdrop}
+      manifest={manifest}
+      logo={logo}
+    >
       {body}
     </AuthFrame>
   );
@@ -288,36 +382,51 @@ interface ViewContext {
   resendAfter: number;
 }
 
+/** The form's column: Aveiro's and Tavilio's measure. */
+const MEASURE = "24rem";
+
 /** The page around the form: a card, a split with an image side, or the bare page. */
 function AuthFrame({
   layout,
   aside,
   backdrop,
   manifest,
+  logo,
   children,
 }: {
   layout: ResolvedAuthSpec["layout"];
   aside?: ReactNode;
   backdrop?: ReactNode;
   manifest: AuthManifest;
+  logo: ReactNode;
   children: ReactNode;
 }) {
   if (layout === "split") {
     return (
       <Grid as="main" fillWidth columns="2" minHeight="100dvh" s={{ columns: 1 }}>
-        <Column fillWidth center paddingX="24" paddingY="64">
-          <Column maxWidth="xs">{children}</Column>
+        <Column fillWidth padding="40" gap="40" s={{ padding: "24" }}>
+          <Row fillWidth>{logo}</Row>
+          <Column fillWidth flex={1} center paddingBottom="80" s={{ paddingBottom: "24" }}>
+            <Column maxWidth={MEASURE}>{children}</Column>
+          </Column>
         </Column>
-        <Column fill s={{ hide: true }} overflow="hidden" borderLeft>
-          {aside ?? (
-            <Column fill center background="brand-alpha-weak">
-              {manifest.app.logo ? (
+        <Column fillWidth padding="16" s={{ hide: true }}>
+          <Column
+            fillWidth
+            flex={1}
+            center
+            radius="xl"
+            overflow="hidden"
+            background="brand-alpha-weak"
+            border="brand-alpha-weak"
+          >
+            {aside ??
+              (manifest.app.logo ? (
                 <Logo icon={manifest.app.logo} size="xl" alt={manifest.app.name} />
               ) : (
                 <Logo text={manifest.app.name} monogram size="xl" />
-              )}
-            </Column>
-          )}
+              ))}
+          </Column>
         </Column>
       </Grid>
     );
@@ -334,7 +443,7 @@ function AuthFrame({
         overflow="hidden"
       >
         {backdrop}
-        <Column maxWidth="xs">{children}</Column>
+        <Column maxWidth={MEASURE}>{children}</Column>
       </Column>
     );
   }
@@ -347,16 +456,19 @@ function AuthFrame({
       paddingX="16"
       paddingY="64"
       overflow="hidden"
+      s={{ paddingY: "16" }}
     >
       {backdrop}
       <Column
-        maxWidth="xs"
-        padding="32"
+        maxWidth="30rem"
+        paddingX="48"
+        paddingTop="56"
+        paddingBottom="40"
         radius="xl"
         border
         background="surface"
         shadow="l"
-        s={{ padding: "20" }}
+        s={{ paddingX: "24", paddingTop: "40", paddingBottom: "32" }}
       >
         {children}
       </Column>
@@ -537,13 +649,26 @@ function PasswordSignIn({
           )}
         </ErrorNote>
       )}
-      <Form as="form" size="s" noValidate onSubmit={form.handleSubmit}>
-        <Field label={labels.email} required {...form.field("email")}>
-          <Input type="email" autoComplete="email" {...form.control("email")} />
-        </Field>
-        <Field label={labels.password} required {...form.field("password")}>
-          <Input type="password" autoComplete="current-password" {...form.control("password")} />
-        </Field>
+      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+        <Column fillWidth gap="-1">
+          <Input
+            label={labels.email}
+            type="email"
+            autoComplete="email"
+            corners="top"
+            {...invalid(form.field("email"))}
+            {...form.control("email")}
+          />
+          <Input
+            label={labels.password}
+            type="password"
+            autoComplete="current-password"
+            corners="bottom"
+            {...invalid(form.field("password"))}
+            {...form.control("password")}
+          />
+        </Column>
+        <GroupErrors fields={[form.field("email"), form.field("password")]} />
         {adapter.password?.requestReset && (
           <Row fillWidth horizontal="end">
             <Button size="s" variant="tertiary" onClick={() => go("forgot")}>
@@ -604,15 +729,27 @@ function EmailSignIn({
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" size="s" noValidate onSubmit={form.handleSubmit}>
-        {withName && (
-          <Field label={labels.name} {...form.field("name")}>
-            <Input autoComplete="name" {...form.control("name")} />
-          </Field>
-        )}
-        <Field label={labels.email} required {...form.field("email")}>
-          <Input type="email" autoComplete="email" {...form.control("email")} />
-        </Field>
+      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+        <Column fillWidth gap="-1">
+          {withName && (
+            <Input
+              label={labels.name}
+              autoComplete="name"
+              corners="top"
+              {...invalid(form.field("name"))}
+              {...form.control("name")}
+            />
+          )}
+          <Input
+            label={labels.email}
+            type="email"
+            autoComplete="email"
+            corners={withName ? "bottom" : undefined}
+            {...invalid(form.field("email"))}
+            {...form.control("email")}
+          />
+        </Column>
+        <GroupErrors fields={[form.field("name"), form.field("email")]} />
         {consent}
         <SubmitButton fillWidth arrowIcon>
           {byLink ? labels.sendLink : labels.sendCode}
@@ -706,18 +843,37 @@ function SignUpView({
       {byPassword ? (
         <>
           {problem && <ErrorNote shown={problem} labels={labels} />}
-          <Form as="form" size="s" noValidate onSubmit={form.handleSubmit}>
-            {withName && (
-              <Field label={labels.name} {...form.field("name")}>
-                <Input autoComplete="name" {...form.control("name")} />
-              </Field>
-            )}
-            <Field label={labels.email} required {...form.field("email")}>
-              <Input type="email" autoComplete="email" {...form.control("email")} />
-            </Field>
-            <Field label={labels.password} required {...form.field("password")}>
-              <Input type="password" autoComplete="new-password" {...form.control("password")} />
-            </Field>
+          <Form as="form" noValidate onSubmit={form.handleSubmit}>
+            <Column fillWidth gap="-1">
+              {withName && (
+                <Input
+                  label={labels.name}
+                  autoComplete="name"
+                  corners="top"
+                  {...invalid(form.field("name"))}
+                  {...form.control("name")}
+                />
+              )}
+              <Input
+                label={labels.email}
+                type="email"
+                autoComplete="email"
+                corners={withName ? "none" : "top"}
+                {...invalid(form.field("email"))}
+                {...form.control("email")}
+              />
+              <Input
+                label={labels.password}
+                type="password"
+                autoComplete="new-password"
+                corners="bottom"
+                {...invalid(form.field("password"))}
+                {...form.control("password")}
+              />
+            </Column>
+            <GroupErrors
+              fields={[form.field("name"), form.field("email"), form.field("password")]}
+            />
             {consent}
             <SubmitButton fillWidth arrowIcon>
               {labels.createAccount}
@@ -767,10 +923,17 @@ function ForgotView({ ctx, onSent }: { ctx: ViewContext; onSent: (sent: Sent) =>
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" size="s" noValidate onSubmit={form.handleSubmit}>
-        <Field label={labels.email} required {...form.field("email")}>
-          <Input type="email" autoComplete="email" {...form.control("email")} />
-        </Field>
+      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+        <Column fillWidth gap="-1">
+          <Input
+            label={labels.email}
+            type="email"
+            autoComplete="email"
+            {...invalid(form.field("email"))}
+            {...form.control("email")}
+          />
+        </Column>
+        <GroupErrors fields={[form.field("email")]} />
         <SubmitButton fillWidth arrowIcon>
           {labels.sendReset}
         </SubmitButton>
@@ -802,10 +965,17 @@ function ResetView({ ctx, token }: { ctx: ViewContext; token: string | null }) {
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" size="s" noValidate onSubmit={form.handleSubmit}>
-        <Field label={labels.newPassword} required {...form.field("password")}>
-          <Input type="password" autoComplete="new-password" {...form.control("password")} />
-        </Field>
+      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+        <Column fillWidth gap="-1">
+          <Input
+            label={labels.newPassword}
+            type="password"
+            autoComplete="new-password"
+            {...invalid(form.field("password"))}
+            {...form.control("password")}
+          />
+        </Column>
+        <GroupErrors fields={[form.field("password")]} />
         <SubmitButton fillWidth arrowIcon>
           {labels.savePassword}
         </SubmitButton>
@@ -968,10 +1138,16 @@ function TwoFactorView({
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
       {backup ? (
-        <Form as="form" size="s" noValidate onSubmit={backupForm.handleSubmit}>
-          <Field label={labels.backupCode} required {...backupForm.field("code")}>
-            <Input autoComplete="one-time-code" {...backupForm.control("code")} />
-          </Field>
+        <Form as="form" noValidate onSubmit={backupForm.handleSubmit}>
+          <Column fillWidth gap="-1">
+            <Input
+              label={labels.backupCode}
+              autoComplete="one-time-code"
+              {...invalid(backupForm.field("code"))}
+              {...backupForm.control("code")}
+            />
+          </Column>
+          <GroupErrors fields={[backupForm.field("code")]} />
           <SubmitButton fillWidth arrowIcon>
             {labels.verify}
           </SubmitButton>
@@ -1058,6 +1234,7 @@ function FlowFooter({
   const { terms, privacy } = spec.legal;
   return (
     <Column fillWidth gap="12" horizontal="center">
+      <Line maxWidth="40" marginBottom="8" />
       {switcher && (
         <Row fillWidth center gap="4" wrap textVariant="body-default-s">
           {switcher}

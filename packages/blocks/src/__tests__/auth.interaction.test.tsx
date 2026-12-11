@@ -110,6 +110,21 @@ describe("AuthFlow", () => {
     expect(await screen.findByText("Confirmation email sent.")).toBeInTheDocument();
   });
 
+  it("hands the mascot a pose: listening at the email, asleep at the password", async () => {
+    render(
+      <AuthFlow
+        manifest={manifest()}
+        adapter={createDemoAuthAdapter({ latency: 0 })}
+        mascot={(pose) => <span data-testid="mascot">{pose.state}</span>}
+      />,
+    );
+    expect(screen.getByTestId("mascot")).toHaveTextContent("idle");
+    await userEvent.click(screen.getByLabelText(/^Email/));
+    expect(screen.getByTestId("mascot")).toHaveTextContent("listening");
+    await userEvent.click(screen.getByLabelText(/^Password/));
+    expect(screen.getByTestId("mascot")).toHaveTextContent("sleeping");
+  });
+
   it("signs up, then waits for the confirmation with a resend countdown", async () => {
     render(<AuthFlow manifest={manifest()} adapter={createDemoAuthAdapter({ latency: 0 })} />);
     await userEvent.click(screen.getByRole("button", { name: "Sign up" }));

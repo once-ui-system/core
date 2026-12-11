@@ -12,7 +12,7 @@ import { Suspense, useMemo } from "react";
 
 // The sign-in flow drawn from an app.json's auth section on the in-memory
 // adapter, for the demo brand Fjell. ?layout=split|fullBleed, ?lang=hu,
-// ?view=sign-up|forgot|reset|two-factor, ?closed=1 (invite-only).
+// ?view=sign-up|forgot|reset|two-factor, ?closed=1 (invite-only), ?mascot=1.
 // demo@example.com / password123 signs in; every code is 123456.
 
 function Proof() {
@@ -39,6 +39,7 @@ function Proof() {
       manifest={manifest}
       adapter={adapter}
       labels={params.get("lang") === "hu" ? authLabelsHu : undefined}
+      mascot={Boolean(params.get("mascot"))}
       onSignedIn={(next) => console.info(`Signed in, going to ${next}`)}
     />
   );
