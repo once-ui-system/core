@@ -305,28 +305,33 @@ export function FamilyFooter({
                 </Heading>
               }
             >
-            <ul
-              className={styles.tiles}
-              aria-label={words.family}
-              style={{ ["--family-count" as string]: siblings.length }}
-            >
-              {siblings.map((product) => (
-                <li key={product.id}>
-                  <a className={styles.tile} href={familyHref(product.href, current)}>
-                    <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
-                    <span className={styles.tileText}>
-                      <Text textVariant="label-strong-s" onBackground="neutral-strong">
-                        {product.name}
-                      </Text>
-                      <Text textVariant="body-default-xs" onBackground="neutral-weak">
-                        {product.line}
-                      </Text>
-                    </span>
-                    <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
-                  </a>
-                </li>
-              ))}
-            </ul>
+              <ul
+                className={styles.tiles}
+                aria-label={words.family}
+                style={{ ["--family-count" as string]: siblings.length }}
+              >
+                {siblings.map((product) => (
+                  <li key={product.id}>
+                    <a className={styles.tile} href={familyHref(product.href, current)}>
+                      <Mark
+                        mark={product.mark}
+                        name={product.name}
+                        color={product.color}
+                        size={32}
+                      />
+                      <span className={styles.tileText}>
+                        <Text textVariant="label-strong-s" onBackground="neutral-strong">
+                          {product.name}
+                        </Text>
+                        <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                          {product.line}
+                        </Text>
+                      </span>
+                      <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </Accordion>
           </Column>
         </Row>
