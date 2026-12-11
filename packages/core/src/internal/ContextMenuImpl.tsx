@@ -24,6 +24,7 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "./menuTree.js";
+import { useScopeAttributes } from "./scopeAttributes.js";
 
 export interface ContextMenuImplProps {
   children: ReactNode;
@@ -141,6 +142,8 @@ const ContextMenuImpl = ({
   // Control open state internally if not provided
   const isControlled = open !== undefined;
   const isDropdownOpen = isControlled ? open : internalIsOpen;
+  // The menu portals to <body>: carry the region's StyleScope look along.
+  const scope = useScopeAttributes(containerRef, !!isDropdownOpen);
 
   /** For Submenus inside: see menuTree. */
   const treeId = `context-menu-${React.useId()}`;
@@ -451,6 +454,7 @@ const ContextMenuImpl = ({
     isBrowser &&
     createPortal(
       <Flex
+        {...scope}
         position="fixed"
         zIndex={10}
         tabIndex={0}
