@@ -275,3 +275,17 @@ describe("@once-ui-system/blocks", () => {
     expect(Object.keys(blocks.StylePanel).filter((key) => /^[A-Z]/.test(key))).toEqual([]);
   });
 });
+
+describe("consent helpers", () => {
+  it("live outside the client module, so a server page can call them", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const source = fs.readFileSync(path.join(__dirname, "../oauth/helpers.ts"), "utf8");
+    expect(source).not.toMatch(/^["']use client["']/m);
+    expect(blocks.consentReturnHost("https://claude.ai/api/mcp/auth_callback")).toBe("claude.ai");
+    expect(blocks.consentReturnHost("cursor://anysphere.cursor-mcp/oauth")).toBe(
+      "anysphere.cursor-mcp",
+    );
+    expect(blocks.consentClientAvatar({ name: "acme" })).toEqual({ value: "A" });
+  });
+});
