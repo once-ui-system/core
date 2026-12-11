@@ -226,7 +226,7 @@ const LetterFx = ({
                   <span
                     className={classNames(
                       styles.glyph,
-                      index < settled ? styles.settled : styles.scrambling,
+                      index < settled ? styles.settled : undefined,
                     )}
                   >
                     {glyph}

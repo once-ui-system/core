@@ -84,7 +84,10 @@ const CountdownFx = ({
           format={padZero}
           effect="roll"
           direction="down"
-          duration={600}
+          // A tick should ease off its digit and into the next, not snap:
+          // ease-in-out over most of the second, then roll's small settle.
+          duration={800}
+          easing="ease-in-out"
           {...countFxProps}
         />
       );

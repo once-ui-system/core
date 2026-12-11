@@ -32,14 +32,15 @@
   animation: shine 5s linear infinite;
 }
 
-// The sweep takes the first 40% of the cycle and eases out; the rest is a
-// pause, so the shine reads as a glint rather than a conveyor belt.
+// The sweep takes the first half of the cycle at an even pace (the band
+// crosses the text in the middle of its travel, so any ease would crawl
+// off-screen and rush across the words); the second half is a rest, so the
+// shine reads as a glint rather than a conveyor belt.
 @keyframes shine {
   0% {
     background-position: 100%;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
   }
-  40%,
+  50%,
   100% {
     background-position: -100%;
   }

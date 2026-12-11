@@ -1,6 +1,7 @@
 // LetterFx: while it scrambles each letter holds the width of its real
-// letter, so the line never jitters, and the stand-in glyphs sit dimmed.
-// Letters settle left to right, each arriving out of a short blur.
+// letter, so the line never jitters. Letters settle left to right, each
+// coming into focus out of a short blur (no fade: the stand-ins are as
+// bright as the text, so only sharpness changes).
 
 .cell {
   display: inline-grid;
@@ -25,17 +26,12 @@
   white-space: pre;
 }
 
-.scrambling {
-  opacity: 0.5;
-}
-
 .settled {
   animation: letter-fx-settle var(--letter-fx-settle, 320ms) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes letter-fx-settle {
   from {
-    opacity: 0.5;
     filter: blur(0.14em);
     transform: translateY(0.06em) scale(1.04);
   }
