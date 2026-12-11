@@ -1,0 +1,44 @@
+// LetterFx: while it scrambles each letter holds the width of its real
+// letter, so the line never jitters. Letters settle left to right, each
+// coming into focus out of a short blur (no fade: the stand-ins are as
+// bright as the text, so only sharpness changes).
+
+.cell {
+  display: inline-grid;
+  white-space: pre;
+
+  // The real letter, invisible, sizes the cell.
+  &::after {
+    content: attr(data-char);
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+}
+
+.glyph {
+  grid-area: 1 / 1;
+  // Zero intrinsic width: the hidden letter alone decides the column, and a
+  // wider stand-in overflows evenly on both sides instead of pushing.
+  width: 0;
+  min-width: 100%;
+  display: flex;
+  justify-content: center;
+  white-space: pre;
+}
+
+.settled {
+  animation: letter-fx-settle var(--letter-fx-settle, 320ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes letter-fx-settle {
+  from {
+    filter: blur(0.14em);
+    transform: translateY(0.06em) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settled {
+    animation: none;
+  }
+}

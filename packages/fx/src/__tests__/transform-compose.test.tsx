@@ -90,6 +90,63 @@ describe("TiltFx", () => {
     expect(tilt.style.transform).toMatch(/^perspective\(1000px\)/);
   });
 
+  /** A frame queue the test steps by hand, 1/60 s apart. */
+  const frames = () => {
+    let queue: FrameRequestCallback[] = [];
+    let time = 0;
+    let id = 1;
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      queue.push(callback);
+      return id++;
+    });
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ x: 0, y: 0, width: 100, height: 100 }),
+    );
+    return (count: number) => {
+      for (let i = 0; i < count && queue.length; i++) {
+        const run = queue;
+        queue = [];
+        time += 1000 / 60;
+        for (const callback of run) callback(time);
+      }
+      return queue.length;
+    };
+  };
+  const angle = (el: HTMLElement, axis: "X" | "Y") =>
+    Number(el.style.transform.match(new RegExp(`rotate${axis}\\((-?[\\d.]+)deg\\)`))?.[1]);
+
+  it("follows the pointer on a spring and settles flat after leaving", () => {
+    const step = frames();
+    const { getByText } = render(<TiltFx reducedMotion={false}>tilt</TiltFx>);
+    const tilt = getByText("tilt") as HTMLElement;
+    fireEvent.mouseMove(tilt, { clientX: 100, clientY: 50 });
+    step(1);
+    // One frame in, the card is on its way, not already there.
+    const early = angle(tilt, "Y");
+    expect(early).toBeLessThan(0);
+    expect(early).toBeGreaterThan(-2);
+    step(120);
+    expect(angle(tilt, "Y")).toBeCloseTo(-2, 2);
+    expect(tilt.style.getPropertyValue("--tilt-fx-x")).toBe("100.00%");
+    fireEvent.mouseLeave(tilt);
+    expect(step(240)).toBe(0);
+    expect(angle(tilt, "Y")).toBe(0);
+    expect(tilt.style.getPropertyValue("--tilt-fx-light")).toBe("0.000");
+  });
+
+  it("draws the light unless told not to", () => {
+    frames();
+    const { getByText, rerender } = render(<TiltFx reducedMotion={false}>tilt</TiltFx>);
+    expect(getByText("tilt").querySelector('[aria-hidden="true"]')).not.toBeNull();
+    rerender(
+      <TiltFx reducedMotion={false} light={false}>
+        tilt
+      </TiltFx>,
+    );
+    expect(getByText("tilt").querySelector('[aria-hidden="true"]')).toBeNull();
+  });
+
   it("does not tilt where the pointer cannot hover", () => {
     tiltSetup();
     hoverNone();
