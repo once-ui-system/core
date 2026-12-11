@@ -28,6 +28,9 @@
 // The link's colour is its Text's; hover underlines it, which reads the same
 // whatever colour the brand gave the words.
 .link {
+  // Its own box, so the text inside sits on the same line as plain text
+  // beside it (an inline link takes the page's line height).
+  display: inline-flex;
   color: inherit;
   text-decoration: none;
   text-underline-offset: 0.25em;
