@@ -153,12 +153,12 @@ Execute a function when the countdown reaches zero.
   describe={{
     targetDate: "What it counts down to.",
     format: "Which units to show.",
-    effect: "How the digits change. Roll (the default) turns a wheel per digit, downward, with motion blur.",
+    effect: "How the digits change. Roll (the default) turns a wheel per digit, downward, with motion blur, easing in and out over 800ms.",
     onComplete: "Called once the target passes.",
   }}
   content={[
     ["speed", "number", "1000"],
-    ["easing", ["linear","ease-out","ease-in-out","out-quart"], "ease-out"],
+    ["easing", ["linear","ease-out","ease-in-out","out-quart"], "ease-in-out"],
     ["...text"]
   ]}
 />
