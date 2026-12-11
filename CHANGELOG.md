@@ -15,11 +15,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `ThemeSwitcher` takes `tone` (default `"neutral"`), so a quiet spot such as a footer can show the active theme in the brand colour.
 - `Form` takes `noValidate` (with `as="form"`), so `useForm` shows its own errors instead of the browser's `required` and `type="email"` bubbles getting in first.
+- **App shell from one `app.json`** (blocks, CLI). `@once-ui-system/blocks/app` holds the manifest's types, its JSON Schema (`https://once-ui.com/schema/app.v1.json`), `checkAppManifest` and the resolvers (nav with `can` / `feature` / `role` gates, auth redirect, appearance), with a worked example (`appExampleManifest`, the Aveiro 2.0 layout as "Fjell"). `<AppShell manifest adapters slots>` draws the global shell from it: rail with workspace switcher, sectioned nav and foot (help, feedback, changelog, docs, search, notifications, settings, account), phone tab bar with More, ⌘K command bar, and SettingsDialog. `appearance` declares each app's theme, density, text size and corners with a default and `userAdjustable`; `AppAppearance` is the Settings › Appearance section for the adjustable ones. CLI: `once-ui app example | schema | check`. Preview only; no app uses it yet.
+- **Sign-in flow from `app.json`** (blocks). `AuthFlow` draws an app's whole sign-in from the `auth` section of its app.json (`methods`, `providers`, `signUp`, `legal`, `layout`, `twoFactor`, `after`): sign in by password, emailed link or code, social providers, sign-up with consent, forgot and reset password, email confirmation with a resend countdown, and the two-step code with backup codes. It works through an `AuthAdapter`; `supabaseAuthAdapter` and `betterAuthAdapter` are typed by the clients' shape, so blocks depends on neither, and `createDemoAuthAdapter` runs it in memory. Provider errors map to one set of codes with English and Hungarian words (`authLabelsHu`), and `next` never leaves the site. Its proportions follow Aveiro's and Tavilio's sign-in: a 24rem column, email and password fused into one block with floating labels, a display heading, and in `split` the form beside an inset panel. Google, GitHub, Apple, Microsoft and X buttons carry their own marks unless the app registered icons for them. `mascot` adds a mascot that follows the email and shuts its eyes while the password is typed (core's `Mascot`, or the app's own from the pose it is given). Also from `@once-ui-system/blocks/auth`. Preview only; no app uses it yet.
 - `Logo` takes `alt`, the name it is read out by when it shows no `text` (the brand's name rather than "Trademark"); `alt=""` makes it decoration beside something that already names it.
 
 ### Changed
 
+- **Family footer's "More from Dopler" folds away** (blocks). `FamilyFooter`'s family row is an Accordion, closed by default; open, the siblings sit in one row (two a row on tablets, one on phones). Every product in `familyProducts` carries its flat mascot as its mark, and Frametic is held back (`live: false`) with Sigilio until it is public. A new `layout="card"` draws the family row first, then one bordered card (brand, a short rule before `extra`, the co-brand line and the link columns, with ©, legal, language, a collapsed theme switch and social on its bottom line), as Tavilio's footer; `"bands"` stays the default.
+
+- `DatePicker` draws disabled days as one shape: days that touch, side by side or week over week, and the previous or next month's days shown in the grid fill as a single blob, rounded only on its outer corners, with a curved inside corner where it steps. Before, each run stopped at the month's edge and at each week as its own pill.
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.
 - `Logo` is named once, on its link or wrapper; the images inside have an empty `alt`, so a screen reader no longer reads "Trademark" for each theme's copy.
 - `SegmentedControl` dims unselected segments with the `neutral-on-background-medium` text colour instead of 60% opacity, which fell under 4.5:1 contrast on light brand pages.
@@ -28,6 +34,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `consentReturnHost` and `consentClientAvatar` (blocks) can be called in a server consent page. They lived in the `"use client"` OAuthConsent module, so on the server they were client references and calling one threw (React #441). They now sit in their own module, exported from the same place.
 - `Dropdown` with a trigger that is the app's own native button (`<button>`, or `Row`/`Flex` `as="button"`) no longer wraps it in a second `role="button"` (axe `nested-interactive`, and two tab stops for one control). The button gets `aria-haspopup` and `aria-expanded` unless it sets them, as a `Button` trigger does.
 
 ## [3.5.0] - 2026-12-09

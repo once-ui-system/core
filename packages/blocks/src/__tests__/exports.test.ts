@@ -156,6 +156,52 @@ const LANDING_KIT = [
   "StageHeader",
 ];
 
+/** The app shell kit (`app/`): app.json's format, schema, check, resolvers, example and AppShell. */
+const APP_SHELL = [
+  "AppAppearance",
+  "AppShell",
+  "adjustableAppearance",
+  "appAccountSections",
+  "appAppearanceValues",
+  "appAuthRedirect",
+  "appExampleManifest",
+  "appFootItems",
+  "appHrefMatchesRoute",
+  "appLabel",
+  "appManifestKeys",
+  "appManifestSchema",
+  "appManifestVersion",
+  "appSettingsSections",
+  "appShellLabelsHu",
+  "appSlotNames",
+  "appWorkspaceSections",
+  "appearanceStyle",
+  "checkAppManifest",
+  "defaultAppShellLabels",
+  "fillAppHref",
+  "formatAppCheck",
+  "resolveAppNav",
+  "useAppAppearanceDefaults",
+];
+
+/** The sign-in flow (`auth/`): the screen, its adapters, labels and helpers. */
+const AUTH = [
+  "AuthError",
+  "AuthFlow",
+  "authErrorCodes",
+  "authLabelsHu",
+  "authLayouts",
+  "authMethods",
+  "authViews",
+  "betterAuthAdapter",
+  "createDemoAuthAdapter",
+  "defaultAuthLabels",
+  "parseAuthView",
+  "resolveAuthSpec",
+  "safeAuthNext",
+  "supabaseAuthAdapter",
+];
+
 /** 3.0, F11: StylePanel's sections are plain named exports, not statics on StylePanel. */
 const SECTIONS = [
   "Root",
@@ -219,6 +265,8 @@ describe("@once-ui-system/blocks", () => {
         ...BILLING,
         ...OAUTH,
         ...LANDING_KIT,
+        ...APP_SHELL,
+        ...AUTH,
       ].sort(),
     );
   });
@@ -232,6 +280,8 @@ describe("@once-ui-system/blocks", () => {
     ...BILLING,
     ...OAUTH,
     ...MASCOT_PANEL,
+    ...APP_SHELL,
+    ...AUTH,
     "useStylePanel",
   ])("%s is not on @once-ui-system/core", (name) => {
     expect(name in core).toBe(false);
@@ -243,5 +293,19 @@ describe("@once-ui-system/blocks", () => {
 
   it("attaches no sections to StylePanel", () => {
     expect(Object.keys(blocks.StylePanel).filter((key) => /^[A-Z]/.test(key))).toEqual([]);
+  });
+});
+
+describe("consent helpers", () => {
+  it("live outside the client module, so a server page can call them", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const source = fs.readFileSync(path.join(__dirname, "../oauth/helpers.ts"), "utf8");
+    expect(source).not.toMatch(/^["']use client["']/m);
+    expect(blocks.consentReturnHost("https://claude.ai/api/mcp/auth_callback")).toBe("claude.ai");
+    expect(blocks.consentReturnHost("cursor://anysphere.cursor-mcp/oauth")).toBe(
+      "anysphere.cursor-mcp",
+    );
+    expect(blocks.consentClientAvatar({ name: "acme" })).toEqual({ value: "A" });
   });
 });

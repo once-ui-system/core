@@ -48,6 +48,7 @@ export function Shell({ tab, setTab, children }) {
 - The bar is in the layout, not fixed, so there is no `spacer`: put it after the scrolling content.
 - `showBelow` defaults to `false` (always shown), since a phone app has no Sidebar to take over. Set it to hide the bar on a tablet.
 - Items take `onPress` (or core's `onClick`); `href` opens a URL with `Linking`. A `TabBarMore` place takes `onPress` or `href`.
+- Under a `ToastProvider`, toasts stack above the bar on their own.
 - `TabBarSidebarTrigger` is web-only for now: use `TabBarMore`.
 
 ## API reference

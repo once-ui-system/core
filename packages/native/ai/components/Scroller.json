@@ -14,7 +14,8 @@
   "direction": "\"row\" | \"column\" = \"row\"",
   "onRefresh": "() => unknown",
   "refreshing": "boolean",
-  "showScrollbar": "boolean = false"
+  "showScrollbar": "boolean = false",
+  "keyboard": "boolean = false"
  },
  "resolvedMixins": {
   "FlexProps": {

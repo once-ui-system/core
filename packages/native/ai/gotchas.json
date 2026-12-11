@@ -4,7 +4,7 @@
     "components": ["Input", "Select"]
   },
   "web.setting": {
-    "rule": "There is no Setting: a settings row is a Row vertical=\"center\" gap=\"16\" paddingY=\"12\" with a Column flex={1} (label Text, description Text onBackground=\"neutral-weak\") and the control after it. Switch and Checkbox carry their own label and description; pass reverse to put the control on the right.",
+    "rule": "A settings row is core's Setting: label (and info for a tap-to-open explainer) on the left, one control as children on the right. Stack variant=\"pill\" rows in a Column gap=\"8\". A text label names the control for screen readers, so a Switch, Slider or Select inside needs no label or aria-label of its own (a Switch with its own label would read it twice). Setting control open groups sub-settings; Setting axes puts X and Y of one property in one row.",
     "components": ["Switch", "Checkbox"]
   },
   "web.table": {

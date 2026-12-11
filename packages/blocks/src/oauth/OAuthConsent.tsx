@@ -16,6 +16,7 @@ import {
   Text,
 } from "@once-ui-system/core";
 import { type MouseEvent, type ReactNode, useId } from "react";
+import type { ConsentAvatar } from "./helpers.js";
 
 /**
  * The OAuth consent screen an assistant (Claude, ChatGPT, Cursor) lands on
@@ -27,35 +28,6 @@ import { type MouseEvent, type ReactNode, useId } from "react";
  * It draws only. Each app keeps its own OAuth server and decides what Approve
  * and Deny do. Words come in as props, so it works with any i18n.
  */
-
-/** A logo or avatar on the screen: an image or, failing that, a letter. */
-export type ConsentAvatar = { src: string; unoptimized?: boolean } | { value: string };
-
-/**
- * The connecting app's logo: its own mark when the redirect URI proves who it
- * is, else the https logo it registered, else its initial. Never pick a mark
- * by name: anyone can register a client called "Claude".
- */
-export function consentClientAvatar(client: {
-  name: string;
-  mark?: string | null;
-  logo?: string | null;
-}): ConsentAvatar {
-  if (client.mark) return { src: client.mark };
-  if (client.logo?.startsWith("https://")) return { src: client.logo, unoptimized: true };
-  return { value: (client.name.trim().slice(0, 1) || "?").toUpperCase() };
-}
-
-/** The host a redirect URI sends the person back to, or a scheme for apps (cursor://). */
-export function consentReturnHost(redirectUri: string | null | undefined): string | null {
-  if (!redirectUri) return null;
-  try {
-    const url = new URL(redirectUri);
-    return url.host || url.protocol.replace(/:$/, "");
-  } catch {
-    return null;
-  }
-}
 
 function ConsentShell({ backdrop, children }: { backdrop?: ReactNode; children: ReactNode }) {
   return (

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Pressable, type PressableProps, View, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { pressHandler } from "./Button";
@@ -7,6 +7,7 @@ import { Column, Row } from "./Flex";
 import { Grid, type GridSize } from "./Grid";
 import { Icon, type IconName } from "./Icon";
 import { Text } from "./Text";
+import { useToastContext } from "./Toast";
 
 export type TabBarBreakpoint = "xs" | "s" | "m" | "l";
 
@@ -28,14 +29,23 @@ export interface TabBarProps {
  * Core's `TabBar`: the phone's navigation, a bar along the bottom edge with
  * the few places people go most. Put it last in the screen's column, under the
  * scrolling content: it sits on the page background behind a hairline and
- * keeps clear of the home indicator.
+ * keeps clear of the home indicator. Under a `ToastProvider`, toasts stack
+ * above it.
  */
 export function TabBar({ showBelow = false, children, style, ...rest }: TabBarProps) {
   const theme = useTheme();
-  if (showBelow && theme.width > theme.breakpoints[showBelow]) return null;
+  const toasts = useToastContext();
+  const setBottomOffset = toasts?.setBottomOffset;
+  const shown = !showBelow || theme.width <= theme.breakpoints[showBelow];
+  useEffect(() => {
+    if (!shown || !setBottomOffset) return;
+    return () => setBottomOffset(0);
+  }, [shown, setBottomOffset]);
+  if (!shown) return null;
   return (
     <View
       role="tablist"
+      onLayout={(event) => setBottomOffset?.(event.nativeEvent.layout.height)}
       {...rest}
       style={[
         {

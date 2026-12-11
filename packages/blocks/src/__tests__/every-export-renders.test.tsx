@@ -52,6 +52,11 @@ const fixtures: Record<string, Record<string, unknown>> = {
   BalanceCard: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   PayoutList: { adapter: Blocks.createDemoPayoutsAdapter({ latency: 0 }) },
   UpgradeNotice: { feature: "Analytics", href: "/billing" },
+  // The sign-in flow on the in-memory adapter.
+  AuthFlow: {
+    manifest: { app: { name: "Halden", home: "/" }, auth: { providers: ["google"] } },
+    adapter: Blocks.createDemoAuthAdapter({ latency: 0 }),
+  },
   // The consent screen with a pick of two venues.
   OAuthConsent: {
     client: { value: "C" },
@@ -78,6 +83,13 @@ const fixtures: Record<string, Record<string, unknown>> = {
     onSelectedChange: () => {},
   },
   LandingPage: { plan: Blocks.editorialExamplePlan },
+  // The shell from the worked app.json, on its home page.
+  AppShell: {
+    manifest: Blocks.appExampleManifest,
+    pathname: "/fjell/home",
+    children: "Home",
+  },
+  AppAppearance: { appearance: Blocks.appExampleManifest.appearance },
   // The landing kit's parts take a section as a plan writes it.
   ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },
   CountingStats: {

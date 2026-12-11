@@ -1,0 +1,117 @@
+/** The shell's own words. Pass `labels` to AppShell for another language. */
+export interface AppShellLabels {
+  nav: string;
+  help: string;
+  feedback: string;
+  changelog: string;
+  docs: string;
+  search: string;
+  notifications: string;
+  noNotifications: string;
+  settings: string;
+  account: string;
+  security: string;
+  workspaceSettings: string;
+  plans: string;
+  signOut: string;
+  more: string;
+  newWorkspace: string;
+  appearance: string;
+  theme: string;
+  density: string;
+  scaling: string;
+  border: string;
+  accent: string;
+  pages: string;
+  workspaces: string;
+  newTag: string;
+  values: Record<string, string>;
+}
+
+export const defaultAppShellLabels: AppShellLabels = {
+  nav: "Main",
+  help: "Help",
+  feedback: "Send feedback",
+  changelog: "What's new",
+  docs: "Docs",
+  search: "Search",
+  notifications: "Notifications",
+  noNotifications: "You're all caught up.",
+  settings: "Settings",
+  account: "Account",
+  security: "Security",
+  workspaceSettings: "Workspace",
+  plans: "Plans and billing",
+  signOut: "Sign out",
+  more: "More",
+  newWorkspace: "New workspace",
+  appearance: "Appearance",
+  theme: "Theme",
+  density: "Density",
+  scaling: "Text size",
+  border: "Corners",
+  accent: "Accent",
+  pages: "Pages",
+  workspaces: "Workspaces",
+  newTag: "New",
+  values: {
+    dark: "Dark",
+    light: "Light",
+    system: "System",
+    compact: "Compact",
+    normal: "Normal",
+    spacious: "Spacious",
+    "90": "Smaller",
+    "95": "Small",
+    "100": "Default",
+    "105": "Large",
+    "110": "Larger",
+    conservative: "Square",
+    rounded: "Rounded",
+    playful: "Round",
+  },
+};
+
+export const appShellLabelsHu: AppShellLabels = {
+  nav: "Fő menü",
+  help: "Súgó",
+  feedback: "Visszajelzés",
+  changelog: "Újdonságok",
+  docs: "Dokumentáció",
+  search: "Keresés",
+  notifications: "Értesítések",
+  noNotifications: "Nincs új értesítés.",
+  settings: "Beállítások",
+  account: "Fiók",
+  security: "Biztonság",
+  workspaceSettings: "Munkaterület",
+  plans: "Csomagok és számlázás",
+  signOut: "Kijelentkezés",
+  more: "Továbbiak",
+  newWorkspace: "Új munkaterület",
+  appearance: "Megjelenés",
+  theme: "Téma",
+  density: "Sűrűség",
+  scaling: "Szövegméret",
+  border: "Sarkok",
+  accent: "Kiemelőszín",
+  pages: "Oldalak",
+  workspaces: "Munkaterületek",
+  newTag: "Új",
+  values: {
+    dark: "Sötét",
+    light: "Világos",
+    system: "Rendszer",
+    compact: "Tömör",
+    normal: "Normál",
+    spacious: "Tágas",
+    "90": "Kisebb",
+    "95": "Kicsi",
+    "100": "Alap",
+    "105": "Nagy",
+    "110": "Nagyobb",
+    conservative: "Szögletes",
+    rounded: "Lekerekített",
+    playful: "Kerek",
+  },
+};

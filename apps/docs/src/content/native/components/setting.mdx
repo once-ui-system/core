@@ -1,0 +1,95 @@
+---
+title: "Setting"
+summary: "A settings row with a label and one control, for React Native."
+updatedAt: "2026-12-11"
+docs: "once-ui/native/components/setting.mdx"
+github: "packages/native/src/components/Setting.tsx"
+navLabel: "Setting"
+navIcon: "components"
+status: "unreleased"
+---
+
+`Setting` is one row of a settings screen: the label on the left, one control on the right. The control is the row's `children`, so any control fits. Stack `variant="pill"` rows in a `Column` with `gap="8"` for a settings panel. See the [web Setting](/components/setting) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, Select, Setting, Switch } from "@once-ui-system/native";
+
+export function Notifications() {
+  return (
+    <Column gap="8">
+      <Setting variant="pill" label="Push notifications" info="When a booking comes in">
+        <Switch defaultChecked />
+      </Setting>
+      <Setting variant="pill" label="Language">
+        <Select
+          defaultValue="en"
+          options={[
+            { value: "en", label: "English" },
+            { value: "hu", label: "Magyar" },
+          ]}
+        />
+      </Setting>
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Setting"
+  }
+]} />
+
+## Groups and axes
+
+With `control`, the row is a group: its header control (usually a `Switch`) gates the sub-settings, which are the `children`, shown inside the same box while `open`. With `axes`, one row carries the axes of a single property, such as X and Y of an offset.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<Setting
+  label="Reminders"
+  control={<Switch checked={on} onCheckedChange={setOn} />}
+  open={on}
+>
+  <Setting label="Send at">
+    <Select defaultValue="18" options={times} />
+  </Setting>
+</Setting>
+
+<Setting
+  label="Offset"
+  axes={[
+    { label: "X", control: <Slider defaultValue={30} /> },
+    { label: "Y", control: <Slider defaultValue={70} /> },
+  ]}
+/>`,
+    language: "tsx",
+    label: "Group and axes"
+  }
+]} />
+
+## Differences from the web
+
+- A phone's screen reader has no `aria-labelledby`, so a text `label` is handed to the control as its name. A `Switch`, `Checkbox`, `Slider`, `Select` or `SegmentedControl` in the row needs no `aria-label` (one it is given still wins). Each axis is named after the row and the axis, "Offset X".
+- `info` is an `InfoTip`: a tap opens it, as there is no hover.
+- In a pill row, an `Input` or `Select` is 40 points tall and fully rounded, and a `Select` fills the control area.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | | The row's name. As text, it names the control too. |
+| `description` | `ReactNode` | | A line under the label. |
+| `info` | `ReactNode` | | An explainer behind an info icon beside the label. |
+| `variant` | `"default" \| "pill"` | `"default"` | `pill`: a filled, fully rounded row with a larger label and no border. |
+| `controlWidth` | `number \| Length` | `"14rem"` | Cap on the control area, so the label keeps its room. |
+| `children` | `ReactNode` | | The control; in a group, the sub-settings. |
+| `control` | `ReactNode` | | Makes the row a group: the header control. |
+| `open` | `boolean` | | Shows a group's sub-settings. |
+| `axes` | `{ label, control }[]` | | One entry per axis of a single property. |
+| `axisWidth` | `number \| Length` | `"13rem"` | Width each axis holds before the row wraps. |
+| `...FlexProps` | `FlexProps` | | As on `Flex`. |

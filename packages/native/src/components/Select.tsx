@@ -2,6 +2,12 @@ import { type ReactNode, useState } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
+import {
+  ControlFillContext,
+  ControlRadiusContext,
+  useControlFill,
+  useControlLabel,
+} from "./ControlContext";
 import { Dialog } from "./Dialog";
 import { Column, Row } from "./Flex";
 import { FormCellContext } from "./FormContext";
@@ -156,6 +162,8 @@ export function Select({
   style,
   testID,
 }: SelectProps) {
+  const settingLabel = useControlLabel();
+  const fill = useControlFill();
   const [open, setOpen] = useControlledValue(openProp, defaultOpen, onOpenChange);
   const [current, setCurrent] = useControlledValue(value, defaultValue, (v) => {
     if (v !== undefined) onValueChange?.(v);
@@ -185,11 +193,11 @@ export function Select({
   };
 
   return (
-    <View style={style}>
+    <View style={[fill && { flexGrow: 1, flexShrink: 1, minWidth: 0 }, style]}>
       <Pressable
         accessibilityRole="combobox"
         testID={testID}
-        accessibilityLabel={label ?? accessibilityLabel}
+        accessibilityLabel={label ?? accessibilityLabel ?? settingLabel}
         accessibilityHint={accessibilityHint}
         // The field below is hidden from screen readers, so the choice is read from here.
         accessibilityValue={{ text: shown || placeholder }}
@@ -217,50 +225,55 @@ export function Select({
       </Pressable>
       {/* The sheet's search box is not the form's field: it keeps its own corners. */}
       <FormCellContext.Provider value={null}>
-        <Dialog
-          open={open}
-          onClose={() => {
-            setOpen(false);
-            setQuery("");
-          }}
-          title={label ?? accessibilityLabel}
-          testID={testID && `${testID}-sheet`}
-        >
-          <Column gap="4">
-            {searchable && (
-              <Row paddingBottom="8">
-                <Input
-                  label={labels?.search ?? "Search"}
-                  value={query}
-                  onChangeText={setQuery}
-                  size="s"
-                  prefix={<Icon name="search" size="s" onBackground="neutral-weak" />}
-                  testID={testID && `${testID}-search`}
-                />
-              </Row>
-            )}
-            {visible.length === 0 ? (
-              <Text
-                textVariant="body-default-s"
-                onBackground="neutral-weak"
-                paddingX="12"
-                paddingY="8"
-              >
-                {emptyState}
-              </Text>
-            ) : (
-              visible.map((o) => (
-                <Option
-                  key={o.value}
-                  {...o}
-                  selected={chosen.includes(o.value)}
-                  onPress={pick}
-                  testID={o.testID ?? (testID && `${testID}-${o.value}`)}
-                />
-              ))
-            )}
-          </Column>
-        </Dialog>
+        {/* The sheet is not part of the row: its search field keeps its own shape. */}
+        <ControlRadiusContext.Provider value={undefined}>
+          <ControlFillContext.Provider value={false}>
+            <Dialog
+              open={open}
+              onClose={() => {
+                setOpen(false);
+                setQuery("");
+              }}
+              title={label ?? accessibilityLabel ?? settingLabel}
+              testID={testID && `${testID}-sheet`}
+            >
+              <Column gap="4">
+                {searchable && (
+                  <Row paddingBottom="8">
+                    <Input
+                      label={labels?.search ?? "Search"}
+                      value={query}
+                      onChangeText={setQuery}
+                      size="s"
+                      prefix={<Icon name="search" size="s" onBackground="neutral-weak" />}
+                      testID={testID && `${testID}-search`}
+                    />
+                  </Row>
+                )}
+                {visible.length === 0 ? (
+                  <Text
+                    textVariant="body-default-s"
+                    onBackground="neutral-weak"
+                    paddingX="12"
+                    paddingY="8"
+                  >
+                    {emptyState}
+                  </Text>
+                ) : (
+                  visible.map((o) => (
+                    <Option
+                      key={o.value}
+                      {...o}
+                      selected={chosen.includes(o.value)}
+                      onPress={pick}
+                      testID={o.testID ?? (testID && `${testID}-${o.value}`)}
+                    />
+                  ))
+                )}
+              </Column>
+            </Dialog>
+          </ControlFillContext.Provider>
+        </ControlRadiusContext.Provider>
       </FormCellContext.Provider>
     </View>
   );

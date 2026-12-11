@@ -196,3 +196,31 @@
       overflow: hidden;
     }
   }
+/* Disabled days fill as one shape across the grid: the fill is on the cell,
+   so the button inside stays clear and neighbouring cells join seamlessly.
+   Corners come from the cell's neighbours (inline radii). */
+/* The day cells carry a transparent 1px border (the range band uses it):
+   the fill and the fillets reach through it so rows meet without a seam. */
+.band,
+.fillet {
+  background-clip: border-box;
+  background-origin: border-box;
+}
+
+.band {
+  background-color: var(--neutral-background-medium);
+
+  > [data-disabled][data-disabled] {
+    background: transparent;
+  }
+}
+
+/* An enabled cell in the shape's inside corner: a quarter-circle fillet in
+   the shape's colour per corner (layers set inline), so the step curves
+   instead of meeting at a point. */
+.fillet {
+  --fillet: var(--radius-m);
+  --fillet-fill: var(--neutral-background-medium);
+  background-repeat: no-repeat;
+  background-size: var(--fillet) var(--fillet);
+}

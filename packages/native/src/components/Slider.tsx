@@ -9,6 +9,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
+import { useControlLabel } from "./ControlContext";
 import { Row } from "./Flex";
 import { Text } from "./Text";
 import { touchSlop } from "./touch";
@@ -194,6 +195,7 @@ export function Slider({
   testID,
 }: SliderProps) {
   const theme = useTheme();
+  const settingLabel = useControlLabel();
   const [raw, setValue] = useControlledValue(value, defaultValue ?? min, onValueChange);
   const current = Math.min(max, Math.max(min, raw));
   const [dragging, setDragging] = useState(false);
@@ -238,7 +240,7 @@ export function Slider({
       <View
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={ariaLabel ?? label}
+        accessibilityLabel={ariaLabel ?? label ?? settingLabel}
         testID={testID}
         accessibilityValue={{ min, max, now: current }}
         aria-disabled={disabled}

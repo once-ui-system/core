@@ -7,6 +7,7 @@
     "Row",
     "Heading",
     "Text",
+    "Setting",
     "Avatar",
     "Button",
     "Switch",
@@ -28,8 +29,8 @@
     "spacing.tokens"
   ],
   "quality": {
-    "sections": "A label-default-s section title over a panel (background=\"surface\" border radius=\"l\" paddingX=\"16\") of rows, a Line between rows",
-    "rows": "One control per row, paddingY=\"12\"; Switch reverse with its own label and description puts the control on the right",
+    "sections": "A label-default-s section title over a Column gap=\"8\" of Setting variant=\"pill\" rows",
+    "rows": "One control per Setting row, passed as children with no label of its own; helper copy goes in info, not a description line",
     "editing": "Editing happens in a Dialog sheet: fields in a Column gap=\"16\" inside KeyboardAvoidingView, Cancel and Save in the footer",
     "danger": "Sign out last, Button variant=\"secondary\" tone=\"danger\" fillWidth, confirmed in a Dialog"
   }

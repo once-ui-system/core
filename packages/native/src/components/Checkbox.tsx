@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
+import { useControlLabel } from "./ControlContext";
 import { type ControlChromeProps, controlChrome, InteractiveDetails } from "./InteractiveDetails";
 import { touchSlop } from "./touch";
 import { useControllable } from "./useControllable";
@@ -35,7 +36,7 @@ export function Checkbox({
   label,
   description,
   disabled = false,
-  "aria-label": ariaLabel = "Checkbox",
+  "aria-label": ariaLabel,
   size,
   error,
   errorMessage,
@@ -43,6 +44,7 @@ export function Checkbox({
   testID,
 }: CheckboxProps) {
   const theme = useTheme();
+  const settingLabel = useControlLabel();
   const chrome = controlChrome({ size: size ?? theme.controlSize, error, errorMessage });
   const [on, toggle] = useControllable(checked, defaultChecked, onCheckedChange);
   const filled = on || indeterminate;
@@ -53,7 +55,9 @@ export function Checkbox({
     <Pressable
       accessibilityRole="checkbox"
       testID={testID}
-      accessibilityLabel={typeof label === "string" ? label : ariaLabel}
+      accessibilityLabel={
+        typeof label === "string" ? label : (ariaLabel ?? settingLabel ?? "Checkbox")
+      }
       aria-checked={indeterminate ? "mixed" : on}
       aria-disabled={disabled}
       disabled={disabled}

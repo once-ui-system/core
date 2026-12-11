@@ -118,6 +118,14 @@ Also takes React Native's TextProps.
 - truncate?: boolean — One line, ending in an ellipsis.
 - style?: TextStyle | TextStyle[]
 
+### Setting
+Settings row: label and description left, one control right; `axes` for X/Y pairs, `control` and `open` for a group
+Mixins: FlexProps, SettingRowProps, SpacingProps.
+Also takes React Native's ViewProps.
+- axes?: undefined — One entry per axis: a short axis name and its control.
+- control?: undefined — The header control, usually the switch or select that gates the body.
+- open?: undefined — Show the nested body.
+
 ### Avatar
 An image, or initials on a neutral circle.
 - size?: TShirtSizes | number | Length = "m" — A t-shirt size, a number of points (px, as in core 3.0: `40`), or a `"40px"` / `"2.5rem"` string.
@@ -340,6 +348,11 @@ Also takes React Native's ViewProps.
 - radius?: RadiusSize
 - style?: StyleProp<ViewStyle>
 
+### SettingRowProps
+- label?: ReactNode
+- info?: ReactNode — An explainer behind an info icon beside the label; a tap opens it.
+- children?: ReactNode — The control.
+
 ### SpacingProps
 - padding?, paddingLeft?, paddingRight?, paddingTop?, paddingBottom?, paddingX?, paddingY?, margin?, marginLeft?, marginRight?, marginTop?, marginBottom?, marginX?, marginY?, gap?: SpacingValue
 
@@ -398,7 +411,7 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 ## Gotchas
 
-- There is no Setting: a settings row is a Row vertical="center" gap="16" paddingY="12" with a Column flex={1} (label Text, description Text onBackground="neutral-weak") and the control after it. Switch and Checkbox carry their own label and description; pass reverse to put the control on the right.
+- A settings row is core's Setting: label (and info for a tap-to-open explainer) on the left, one control as children on the right. Stack variant="pill" rows in a Column gap="8". A text label names the control for screen readers, so a Switch, Slider or Select inside needs no label or aria-label of its own (a Switch with its own label would read it twice). Setting control open groups sub-settings; Setting axes puts X and Y of one property in one row.
 - There is no Form: fields go in a Column gap="16", and the submit Button reads their state. Two fields side by side are a Row gap="12" with flex={1} on a Column around each.
 - State props are core 3.0's: checked/defaultChecked/onCheckedChange (Switch, Checkbox, RadioButton), value/defaultValue/onValueChange (Input, Select, SegmentedControl, RadioGroup, Tabs), open/defaultOpen/onOpenChange (Select, Accordion). onToggle, onChange and isChecked are older names and type errors.
 - Color is tone, look is variant: Button variant="secondary" tone="danger", Tag tone="success", Feedback tone="warning", addToast({ tone: "success", message }). variant="danger" was 2.x.
@@ -409,8 +422,8 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 ## Quality bar
 
-- A label-default-s section title over a panel (background="surface" border radius="l" paddingX="16") of rows, a Line between rows
-- One control per row, paddingY="12"; Switch reverse with its own label and description puts the control on the right
+- A label-default-s section title over a Column gap="8" of Setting variant="pill" rows
+- One control per Setting row, passed as children with no label of its own; helper copy goes in info, not a description line
 - Editing happens in a Dialog sheet: fields in a Column gap="16" inside KeyboardAvoidingView, Cancel and Save in the footer
 - Sign out last, Button variant="secondary" tone="danger" fillWidth, confirmed in a Dialog
 
@@ -432,9 +445,9 @@ import {
   Feedback,
   Heading,
   Input,
-  Line,
   Row,
   Select,
+  Setting,
   Switch,
   Text,
   useToast,
@@ -445,12 +458,10 @@ import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Column gap="8">
-      <Text textVariant="label-default-s" onBackground="neutral-weak">
+      <Text textVariant="label-default-s" onBackground="neutral-weak" paddingX="12">
         {title}
       </Text>
-      <Column background="surface" border radius="l" paddingX="16">
-        {children}
-      </Column>
+      <Column gap="8">{children}</Column>
     </Column>
   );
 }
@@ -491,31 +502,17 @@ export function SettingsScreen() {
           </Row>
 
           <Section title="Notifications">
-            <Column paddingY="12">
-              <Switch
-                reverse
-                label="Push notifications"
-                description="When your order is ready"
-                checked={push}
-                onCheckedChange={setPush}
-              />
-            </Column>
-            <Line />
-            <Column paddingY="12">
-              <Switch
-                reverse
-                label="Offers by email"
-                description="At most one a week"
-                checked={email}
-                onCheckedChange={setEmail}
-              />
-            </Column>
+            <Setting variant="pill" label="Push notifications" info="When your order is ready">
+              <Switch checked={push} onCheckedChange={setPush} />
+            </Setting>
+            <Setting variant="pill" label="Offers by email" info="At most one a week">
+              <Switch checked={email} onCheckedChange={setEmail} />
+            </Setting>
           </Section>
 
           <Section title="Preferences">
-            <Column paddingY="12">
+            <Setting variant="pill" label="Language">
               <Select
-                label="Language"
                 value={language}
                 onValueChange={(value) => setLanguage(value as string)}
                 options={[
@@ -524,7 +521,7 @@ export function SettingsScreen() {
                   { value: "de", label: "Deutsch" },
                 ]}
               />
-            </Column>
+            </Setting>
           </Section>
 
           {!push && (
