@@ -68,7 +68,7 @@
   padding: var(--static-space-12);
   border-radius: 12px;
   border: 1px solid var(--neutral-alpha-weak);
-  background: var(--neutral-alpha-weak);
+  background: var(--surface-background);
   color: inherit;
   text-decoration: none;
   transition:
@@ -76,8 +76,7 @@
     border-color var(--transition-micro-medium, 0.15s) ease;
 
   &:hover {
-    background: var(--neutral-alpha-medium);
-    border-color: var(--neutral-alpha-medium);
+    border-color: var(--neutral-alpha-strong);
   }
 
   &:focus-visible {
