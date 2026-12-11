@@ -9,6 +9,7 @@ import {
   Grid,
   Heading,
   type IconName,
+  IconProvider,
   Input,
   Line,
   Logo,
@@ -26,6 +27,7 @@ import {
 import { type FocusEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { mergeLabels } from "../internal/labels.js";
 import { type AuthLabels, defaultAuthLabels } from "./labels.js";
+import { providerMarks } from "./providerMarks.js";
 import {
   type AuthAdapter,
   AuthError,
@@ -404,13 +406,14 @@ function AuthFrame({
   if (layout === "split") {
     return (
       <Grid as="main" fillWidth columns="2" minHeight="100dvh" s={{ columns: 1 }}>
-        <Column fillWidth padding="40" gap="40" s={{ padding: "24" }}>
-          <Row fillWidth>{logo}</Row>
+        <Column fillWidth padding="40" gap="40" horizontal="center" s={{ padding: "24" }}>
+          {/* The logo stands on the form's left edge, over the heading. */}
+          <Row maxWidth={MEASURE}>{logo}</Row>
           <Column fillWidth flex={1} center paddingBottom="80" s={{ paddingBottom: "24" }}>
             <Column maxWidth={MEASURE}>{children}</Column>
           </Column>
         </Column>
-        <Column fillWidth padding="16" s={{ hide: true }}>
+        <Column fillWidth padding="8" s={{ hide: true }}>
           <Column
             fillWidth
             flex={1}
@@ -508,6 +511,8 @@ function ProviderButtons({ ctx, onError }: { ctx: ViewContext; onError: (s: Show
   const { icons } = useIcons();
   const [pending, setPending] = useState<string | null>(null);
   const { adapter, spec, labels, next, providerIcons } = ctx;
+  // The app's own icons win; a provider it registered none for gets its mark.
+  const withMarks = useMemo(() => ({ ...providerMarks, ...icons }), [icons]);
   if (!adapter.providers || spec.providers.length === 0) return null;
   const start = async (provider: string) => {
     setPending(provider);
@@ -519,33 +524,35 @@ function ProviderButtons({ ctx, onError }: { ctx: ViewContext; onError: (s: Show
     }
   };
   return (
-    <Column fillWidth gap="8">
-      {spec.providers.map((id) => {
-        const name = labels.providers[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
-        const icon = providerIcons?.[id] ?? (isIconName(id, icons) ? id : undefined);
-        return (
-          <Button
-            key={id}
-            fillWidth
-            variant="secondary"
-            weight="default"
-            prefixIcon={icon}
-            loading={pending === id}
-            disabled={pending !== null && pending !== id}
-            onClick={() => void start(id)}
-          >
-            {labels.continueWith(name)}
-          </Button>
-        );
-      })}
-      <Row fillWidth vertical="center" gap="16" paddingY="8">
-        <Line />
-        <Text textVariant="label-default-s" onBackground="neutral-weak">
-          {labels.or}
-        </Text>
-        <Line />
-      </Row>
-    </Column>
+    <IconProvider icons={withMarks}>
+      <Column fillWidth gap="8">
+        {spec.providers.map((id) => {
+          const name = labels.providers[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
+          const icon = providerIcons?.[id] ?? (isIconName(id, withMarks) ? id : undefined);
+          return (
+            <Button
+              key={id}
+              fillWidth
+              variant="secondary"
+              weight="default"
+              prefixIcon={icon}
+              loading={pending === id}
+              disabled={pending !== null && pending !== id}
+              onClick={() => void start(id)}
+            >
+              {labels.continueWith(name)}
+            </Button>
+          );
+        })}
+        <Row fillWidth vertical="center" gap="16" paddingY="8">
+          <Line />
+          <Text textVariant="label-default-s" onBackground="neutral-weak">
+            {labels.or}
+          </Text>
+          <Line />
+        </Row>
+      </Column>
+    </IconProvider>
   );
 }
 
@@ -650,32 +657,35 @@ function PasswordSignIn({
         </ErrorNote>
       )}
       <Form as="form" noValidate onSubmit={form.handleSubmit}>
-        <Column fillWidth gap="-1">
-          <Input
-            label={labels.email}
-            type="email"
-            autoComplete="email"
-            corners="top"
-            {...invalid(form.field("email"))}
-            {...form.control("email")}
-          />
-          <Input
-            label={labels.password}
-            type="password"
-            autoComplete="current-password"
-            corners="bottom"
-            {...invalid(form.field("password"))}
-            {...form.control("password")}
-          />
+        {/* The reset link belongs to the password, so it sits on the field, away from Sign in. */}
+        <Column fillWidth gap="4" paddingBottom="8">
+          <Column fillWidth gap="-1">
+            <Input
+              label={labels.email}
+              type="email"
+              autoComplete="email"
+              corners="top"
+              {...invalid(form.field("email"))}
+              {...form.control("email")}
+            />
+            <Input
+              label={labels.password}
+              type="password"
+              autoComplete="current-password"
+              corners="bottom"
+              {...invalid(form.field("password"))}
+              {...form.control("password")}
+            />
+          </Column>
+          <GroupErrors fields={[form.field("email"), form.field("password")]} />
+          {adapter.password?.requestReset && (
+            <Row fillWidth horizontal="end">
+              <Button size="s" variant="tertiary" onClick={() => go("forgot")}>
+                {labels.forgotLink}
+              </Button>
+            </Row>
+          )}
         </Column>
-        <GroupErrors fields={[form.field("email"), form.field("password")]} />
-        {adapter.password?.requestReset && (
-          <Row fillWidth horizontal="end">
-            <Button size="s" variant="tertiary" onClick={() => go("forgot")}>
-              {labels.forgotLink}
-            </Button>
-          </Row>
-        )}
         <SubmitButton fillWidth arrowIcon>
           {labels.signIn}
         </SubmitButton>
