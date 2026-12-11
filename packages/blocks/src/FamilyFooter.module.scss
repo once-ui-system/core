@@ -28,6 +28,9 @@
 // The link's colour is its Text's; hover underlines it, which reads the same
 // whatever colour the brand gave the words.
 .link {
+  // Its own box, so the text inside sits on the same line as plain text
+  // beside it (an inline link takes the page's line height).
+  display: inline-flex;
   color: inherit;
   text-decoration: none;
   text-underline-offset: 0.25em;
@@ -44,11 +47,20 @@
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  // Every sibling in one row; two a row on tablets, one on phones.
+  grid-template-columns: repeat(var(--family-count, 5), minmax(0, 1fr));
   gap: var(--static-space-8);
   list-style: none;
   margin: 0;
   padding: 0;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tile {
@@ -59,7 +71,7 @@
   padding: var(--static-space-12);
   border-radius: 12px;
   border: 1px solid var(--neutral-alpha-weak);
-  background: var(--neutral-alpha-weak);
+  background: var(--surface-background);
   color: inherit;
   text-decoration: none;
   transition:
@@ -67,8 +79,7 @@
     border-color var(--transition-micro-medium, 0.15s) ease;
 
   &:hover {
-    background: var(--neutral-alpha-medium);
-    border-color: var(--neutral-alpha-medium);
+    border-color: var(--neutral-alpha-strong);
   }
 
   &:focus-visible {
@@ -160,4 +171,53 @@
   .tileArrow {
     transition: none;
   }
+}
+
+// The card layout's co-brand line, which opens the family's tiles.
+.familyDetails {
+  width: 100%;
+
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--transition-macro-medium, 0.3s) ease,
+      content-visibility var(--transition-macro-medium, 0.3s) allow-discrete;
+    interpolate-size: allow-keywords;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.familySummary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--static-space-8);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-solid-strong);
+    outline-offset: 4px;
+  }
+}
+
+.familyChevron {
+  color: var(--neutral-on-background-weak);
+  transition: transform var(--transition-micro-medium, 0.15s) ease;
+
+  .familyDetails[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.familyPanel {
+  padding-top: var(--static-space-16);
 }

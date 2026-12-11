@@ -5,6 +5,7 @@ import React from "react";
 import { type Theme, useTheme } from "../contexts/ThemeProvider.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { radioGroupKeyDown } from "../internal/radioKeys.js";
+import type { Tone } from "../types.js";
 import { Column } from "./Column.js";
 import { IconButton } from "./IconButton.js";
 import { Row } from "./Row.js";
@@ -80,6 +81,13 @@ interface ThemeSwitcherProps extends Omit<React.ComponentProps<typeof Row>, "onC
    * with `aria-label` or `aria-labelledby`.
    */
   semantics?: "toggle" | "radio";
+  /**
+   * The palette of the active option. `"neutral"` (the default) suits a top
+   * bar, where a brand-solid circle shouts louder than the page; `"brand"`
+   * suits a quiet spot such as a footer, where the active theme may carry the
+   * product's colour.
+   */
+  tone?: Tone;
 }
 
 const ThemeSwitcher = ({
@@ -90,6 +98,7 @@ const ThemeSwitcher = ({
   value,
   onValueChange,
   semantics = "toggle",
+  tone = "neutral",
   className,
   ...flex
 }: ThemeSwitcherProps) => {
@@ -179,9 +188,9 @@ const ThemeSwitcher = ({
         <IconButton
           icon={icon}
           variant={active ? "primary" : "tertiary"}
-          // Neutral: a theme picker sits in a top bar, where a brand-solid
-          // circle (with `solid: "color"`) shouts louder than the page.
-          tone="neutral"
+          // Neutral by default: a theme picker sits in a top bar, where a
+          // brand-solid circle (with `solid: "color"`) shouts louder than the page.
+          tone={tone}
           onClick={() => choose(option)}
           aria-label={names[option]}
           {...state}

@@ -1,4 +1,5 @@
 import {
+  Accordion,
   Button,
   Column,
   Grid,
@@ -6,6 +7,7 @@ import {
   Icon,
   IconButton,
   type IconName,
+  Line,
   Logo,
   Row,
   Tag,
@@ -66,6 +68,11 @@ export interface FamilyFooterBrand {
   name: string;
   /** The product's logo; defaults to its name with a monogram on a brand tile. */
   logo?: ReactNode;
+  /**
+   * The product's symbol, drawn at 20 × 20 beside the parent's in the card
+   * layout's "A product by" line: an image path or a node.
+   */
+  mark?: string | ReactNode;
   /** Where the logo links. Defaults to `"/"`. */
   href?: string;
   /** The one-line promise under the logo. */
@@ -105,6 +112,14 @@ export interface FamilyFooterProps extends Omit<ComponentProps<typeof Column>, "
   decoration?: ReactNode;
   /** How wide the content runs: `"s"`, `"m"` or `"l"` (default). */
   width?: "s" | "m" | "l";
+  /**
+   * `"bands"` (default): full-bleed bands, the brand band on top and the
+   * co-brand bar at the foot. `"card"`: the family row first, then one
+   * bordered card holding the brand, a short rule, `extra`, the co-brand line
+   * and the columns, with ©, legal, language, a collapsed theme switch and
+   * social along its bottom line (Tavilio's footer).
+   */
+  layout?: "bands" | "card";
   labels?: FamilyFooterLabels;
 }
 
@@ -179,6 +194,7 @@ export function FamilyFooter({
   builtWith,
   decoration,
   width = "l",
+  layout = "bands",
   labels,
   className,
   ...rest
@@ -202,6 +218,245 @@ export function FamilyFooter({
   // A translation that already names the parent ("A Dopler terméke") is
   // shown as it is; the English default gets the name after it.
   const productByNamesParent = Boolean(productBy?.includes(parent.name));
+
+  const tiles = (
+    <ul
+      className={styles.tiles}
+      aria-label={words.family}
+      style={{ ["--family-count" as string]: siblings.length }}
+    >
+      {siblings.map((product) => (
+        <li key={product.id}>
+          <a className={styles.tile} href={familyHref(product.href, current)}>
+            <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
+            <span className={styles.tileText}>
+              <Text textVariant="label-strong-s" onBackground="neutral-strong">
+                {product.name}
+              </Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {product.line}
+              </Text>
+            </span>
+            <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const familyRow = siblings.length > 0 && (
+    <Accordion
+      size="s"
+      titleVariant="label-default-s"
+      title={
+        <Heading as="h2" textVariant="label-default-s" onBackground="neutral-weak">
+          {words.moreFrom}
+        </Heading>
+      }
+    >
+      {tiles}
+    </Accordion>
+  );
+
+  const productByText = (
+    <Text textVariant="label-default-s" onBackground="neutral-medium">
+      {productByNamesParent ? (
+        productBy
+      ) : (
+        <>
+          {words.productBy}{" "}
+          <Text as="span" onBackground="neutral-strong">
+            {parent.name}
+          </Text>
+        </>
+      )}
+    </Text>
+  );
+
+  const parentLink = (
+    <a className={styles.parent} href={familyHref(parent.href, current)}>
+      <Mark mark={parent.mark} name={parent.name} size={20} className={styles.parentMark} />
+      {productByText}
+    </a>
+  );
+
+  const socialButtons = social.length > 0 && (
+    <Row gap="4">
+      {social.map((item) => (
+        <IconButton
+          key={`${item.label}-${item.href}`}
+          icon={item.icon}
+          href={item.href}
+          tooltip={item.label}
+          aria-label={item.label}
+          size="s"
+          variant="tertiary"
+        />
+      ))}
+    </Row>
+  );
+
+  const builtWithLink = showBuiltWith && (
+    <a href={familyHref("https://once-ui.com", current)} className={styles.link}>
+      <Text
+        textVariant={layout === "card" ? "label-default-xs" : "label-default-s"}
+        onBackground="neutral-medium"
+      >
+        {words.builtWith}
+      </Text>
+    </a>
+  );
+
+  const legalLink = parent.legalHref && (
+    <a href={parent.legalHref} className={styles.link}>
+      <Text
+        textVariant={layout === "card" ? "label-default-xs" : "label-default-s"}
+        onBackground="neutral-medium"
+      >
+        {words.legal}
+      </Text>
+    </a>
+  );
+
+  if (layout === "card") {
+    return (
+      <Row
+        as="footer"
+        fillWidth
+        horizontal="center"
+        padding="l"
+        className={classNames(styles.footer, className)}
+        {...rest}
+      >
+        <Column fillWidth maxWidth={width === "l" ? "xl" : width} gap="8">
+          <Column
+            fillWidth
+            padding="40"
+            paddingBottom="24"
+            gap="32"
+            border="neutral-alpha-medium"
+            radius="l"
+            s={{ padding: "24" }}
+          >
+            <Row fillWidth gap="xl" m={{ direction: "column" }}>
+              <Column fillWidth gap="12">
+                <Row>
+                  {brand.logo ?? (
+                    <Logo
+                      text={brand.name}
+                      monogram
+                      tone="brand"
+                      size="s"
+                      href={brand.href ?? "/"}
+                    />
+                  )}
+                </Row>
+                {brand.tagline && (
+                  <Row maxWidth="22rem">
+                    <Text
+                      as="p"
+                      textVariant="label-default-s"
+                      onBackground="neutral-weak"
+                      wrap="balance"
+                    >
+                      {brand.tagline}
+                    </Text>
+                  </Row>
+                )}
+                {brand.action && (
+                  <Row paddingTop="8">
+                    <Button href={brand.action.href} size="s" arrowIcon>
+                      {brand.action.label}
+                    </Button>
+                  </Row>
+                )}
+                {brand.extra && (
+                  <>
+                    <Line maxWidth="40" background="neutral-alpha-medium" marginY="12" />
+                    {brand.extra}
+                  </>
+                )}
+              </Column>
+              {links.length > 0 && (
+                <nav aria-label={words.navigation} className={styles.nav}>
+                  <Row fitWidth gap="32" s={{ direction: "column" }}>
+                    {links.map((column) => (
+                      <Column key={column.title} minWidth="8rem" gap="16">
+                        <Heading as="h2" textVariant="label-strong-s" onBackground="neutral-strong">
+                          {column.title}
+                        </Heading>
+                        <Column as="ul" gap="12" className={styles.list}>
+                          {column.links.map((link) => (
+                            <Row
+                              as="li"
+                              key={`${link.label}-${link.href}`}
+                              gap="8"
+                              vertical="center"
+                            >
+                              <a href={link.href} className={styles.link}>
+                                <Text textVariant="label-default-s" onBackground="neutral-medium">
+                                  {link.label}
+                                </Text>
+                              </a>
+                              {link.tag && (
+                                <Tag size="s" tone="brand">
+                                  {link.tag}
+                                </Tag>
+                              )}
+                            </Row>
+                          ))}
+                        </Column>
+                      </Column>
+                    ))}
+                  </Row>
+                </nav>
+              )}
+            </Row>
+            {siblings.length > 0 ? (
+              // The co-brand line opens the family: no script, so it works
+              // in a server-rendered footer, and the panel animates where
+              // the browser can size to `auto`.
+              <details className={styles.familyDetails}>
+                <summary className={styles.familySummary}>
+                  {/* The parent's symbol a step larger than the product's:
+                    Dopler's is drawn thin. */}
+                  <Mark
+                    mark={parent.mark}
+                    name={parent.name}
+                    size={24}
+                    className={styles.parentMark}
+                  />
+                  {brand.mark && <Mark mark={brand.mark} name={brand.name} size={20} />}
+                  {productByText}
+                  <Icon name="chevronDown" size="xs" className={styles.familyChevron} decorative />
+                </summary>
+                <div className={styles.familyPanel}>{tiles}</div>
+              </details>
+            ) : (
+              <Row>{parentLink}</Row>
+            )}
+            <Column fillWidth gap="24">
+              <Line background="neutral-alpha-weak" />
+              <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
+                <Row gap="16" vertical="center" wrap>
+                  <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                    © {shownYear} {legal ?? parent.name}
+                  </Text>
+
+                  {builtWithLink}
+                </Row>
+                <Row gap="16" vertical="center" wrap>
+                  {languageSwitch}
+                  {themeSwitch && <ThemeSwitcher collapsed />}
+                  {socialButtons}
+                </Row>
+              </Row>
+            </Column>
+          </Column>
+        </Column>
+      </Row>
+    );
+  }
 
   return (
     <Column
@@ -294,28 +549,8 @@ export function FamilyFooter({
 
       {siblings.length > 0 && (
         <Row fillWidth horizontal="center" className={styles.family}>
-          <Column fillWidth maxWidth={width} paddingX="24" paddingY="32" gap="16">
-            <Heading as="h2" textVariant="label-default-s" onBackground="neutral-weak">
-              {words.moreFrom}
-            </Heading>
-            <ul className={styles.tiles} aria-label={words.family}>
-              {siblings.map((product) => (
-                <li key={product.id}>
-                  <a className={styles.tile} href={familyHref(product.href, current)}>
-                    <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
-                    <span className={styles.tileText}>
-                      <Text textVariant="label-strong-s" onBackground="neutral-strong">
-                        {product.name}
-                      </Text>
-                      <Text textVariant="body-default-xs" onBackground="neutral-weak">
-                        {product.line}
-                      </Text>
-                    </span>
-                    <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <Column fillWidth maxWidth={width} paddingX="12" paddingY="16">
+            {familyRow}
           </Column>
         </Row>
       )}
@@ -332,56 +567,16 @@ export function FamilyFooter({
           wrap
           s={{ direction: "column", horizontal: "start", vertical: "start" }}
         >
-          <a className={styles.parent} href={familyHref(parent.href, current)}>
-            <Mark mark={parent.mark} name={parent.name} size={20} className={styles.parentMark} />
-            <Text textVariant="label-default-s" onBackground="neutral-medium">
-              {productByNamesParent ? (
-                productBy
-              ) : (
-                <>
-                  {words.productBy}{" "}
-                  <Text as="span" onBackground="neutral-strong">
-                    {parent.name}
-                  </Text>
-                </>
-              )}
-            </Text>
-          </a>
+          {parentLink}
           <Row gap="16" vertical="center" wrap>
             <Text textVariant="label-default-s" onBackground="neutral-weak">
               © {shownYear} {legal ?? parent.name}
             </Text>
-            {parent.legalHref && (
-              <a href={parent.legalHref} className={styles.link}>
-                <Text textVariant="label-default-s" onBackground="neutral-medium">
-                  {words.legal}
-                </Text>
-              </a>
-            )}
+            {legalLink}
             {languageSwitch}
             {themeSwitch && <ThemeSwitcher />}
-            {social.length > 0 && (
-              <Row gap="4">
-                {social.map((item) => (
-                  <IconButton
-                    key={`${item.label}-${item.href}`}
-                    icon={item.icon}
-                    href={item.href}
-                    tooltip={item.label}
-                    aria-label={item.label}
-                    size="s"
-                    variant="tertiary"
-                  />
-                ))}
-              </Row>
-            )}
-            {showBuiltWith && (
-              <a href={familyHref("https://once-ui.com", current)} className={styles.link}>
-                <Text textVariant="label-default-s" onBackground="neutral-medium">
-                  {words.builtWith}
-                </Text>
-              </a>
-            )}
+            {socialButtons}
+            {builtWithLink}
           </Row>
         </Row>
       </Row>
