@@ -16,7 +16,8 @@ const screen =
   param === "calendar" ||
   param === "table" ||
   param === "assistant" ||
-  param === "post"
+  param === "post" ||
+  param === "settings"
     ? param
     : "card";
 const root = document.getElementById("root");

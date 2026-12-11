@@ -18,6 +18,7 @@ import {
 } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
+import { useControlRadius } from "./ControlContext";
 import { Column, Row } from "./Flex";
 import { FormCellContext, useFormFieldDefaults } from "./FormContext";
 import { IconButton } from "./IconButton";
@@ -139,7 +140,10 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
     const theme = useTheme();
     const form = useFormFieldDefaults();
     const cell = useContext(FormCellContext);
-    const size = ownSize ?? form.size ?? "m";
+    // In a pill Setting row a field rounds with the row, as on the web, and
+    // takes its height: 40 inside the row's 48.
+    const inPill = useControlRadius() === "full";
+    const size = ownSize ?? form.size ?? (inPill ? "xs" : "m");
     const disabled = ownDisabled ?? form.disabled ?? false;
     const [focused, setFocused] = useState(false);
     // Kept here as well as handed on, so a tap anywhere on the field can focus it.
@@ -194,7 +198,7 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
     const restSize = Number(restText.fontSize ?? 14);
     const floatLine = Number(floatText.lineHeight ?? floatSize * 1.4);
     const restLine = Number(restText.lineHeight ?? restSize * 1.4);
-    const round = theme.radius("l");
+    const round = theme.radius(inPill ? "full" : "l");
     const keep = corners ? CORNERS[corners] : cell;
     const radii = keep
       ? {
@@ -212,7 +216,7 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
         <Pressable accessible={false} disabled={disabled} onPress={() => input.current?.focus()}>
           <Row
             vertical={multiline ? "start" : "center"}
-            radius="l"
+            radius={inPill ? "full" : "l"}
             border={
               ghost
                 ? "transparent"

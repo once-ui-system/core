@@ -177,6 +177,7 @@ export {
   type SegmentedControlProps,
 } from "./components/SegmentedControl";
 export { Option, type OptionProps, Select, type SelectProps } from "./components/Select";
+export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { Spinner, type SpinnerProps } from "./components/Spinner";

@@ -29,6 +29,7 @@ import { Guests } from "./Guests";
 import { Menu } from "./Menu";
 import { Order } from "./Order";
 import { Post } from "./Post";
+import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
 
@@ -153,7 +154,8 @@ export function App({
     | "calendar"
     | "table"
     | "assistant"
-    | "post";
+    | "post"
+    | "settings";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -178,6 +180,8 @@ export function App({
           <Assistant />
         ) : screen === "post" ? (
           <Post />
+        ) : screen === "settings" ? (
+          <Settings />
         ) : (
           <Order sheet={screen === "sheet"} />
         )}
