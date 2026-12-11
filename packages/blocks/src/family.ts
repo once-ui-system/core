@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { createElement } from "react";
+import { DoplerMark } from "./dopler-mark.js";
 import { familyMarks } from "./family-marks.js";
 
 /**
@@ -40,6 +42,7 @@ export interface FamilyParent {
 export const familyParent: FamilyParent = {
   name: "Dopler",
   href: "https://dopler.app",
+  mark: createElement(DoplerMark),
   legalHref: "https://dopler.app/legal",
 };
 

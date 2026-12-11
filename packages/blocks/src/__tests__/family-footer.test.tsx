@@ -113,15 +113,16 @@ describe("FamilyFooter", () => {
     expect(within(root).getByText("© 2026 Halden & Co")).toBeInTheDocument();
   });
 
-  it("draws the card layout with the family row first and the same parts", () => {
-    footer({ layout: "card" });
+  it("draws the card layout, its co-brand line opening the family", () => {
+    const { container } = footer({ layout: "card" });
     const root = screen.getByRole("contentinfo");
-    const toggle = within(root).getByRole("button", { name: "More from Halden & Co" });
-    const nav = within(root).getByRole("navigation", { name: "Footer" });
-    expect(toggle.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(root).getByText("Trail maps for the north")).toBeInTheDocument();
     expect(within(root).getByText("© 2026 Halden & Co")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /A product by Halden & Co/ })).toBeInTheDocument();
+    const details = container.querySelector("details");
+    expect(details).not.toBeNull();
+    expect(details?.open).toBe(false);
+    expect(details?.querySelector("summary")).toHaveTextContent("A product by Halden & Co");
+    expect(details?.querySelectorAll("li a")).toHaveLength(1);
   });
 
   it("keeps the family row closed until its title is pressed", () => {

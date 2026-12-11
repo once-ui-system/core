@@ -68,6 +68,11 @@ export interface FamilyFooterBrand {
   name: string;
   /** The product's logo; defaults to its name with a monogram on a brand tile. */
   logo?: ReactNode;
+  /**
+   * The product's symbol, drawn at 20 × 20 beside the parent's in the card
+   * layout's "A product by" line: an image path or a node.
+   */
+  mark?: string | ReactNode;
   /** Where the logo links. Defaults to `"/"`. */
   href?: string;
   /** The one-line promise under the logo. */
@@ -214,6 +219,31 @@ export function FamilyFooter({
   // shown as it is; the English default gets the name after it.
   const productByNamesParent = Boolean(productBy?.includes(parent.name));
 
+  const tiles = (
+    <ul
+      className={styles.tiles}
+      aria-label={words.family}
+      style={{ ["--family-count" as string]: siblings.length }}
+    >
+      {siblings.map((product) => (
+        <li key={product.id}>
+          <a className={styles.tile} href={familyHref(product.href, current)}>
+            <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
+            <span className={styles.tileText}>
+              <Text textVariant="label-strong-s" onBackground="neutral-strong">
+                {product.name}
+              </Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {product.line}
+              </Text>
+            </span>
+            <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
   const familyRow = siblings.length > 0 && (
     <Accordion
       size="s"
@@ -224,46 +254,29 @@ export function FamilyFooter({
         </Heading>
       }
     >
-      <ul
-        className={styles.tiles}
-        aria-label={words.family}
-        style={{ ["--family-count" as string]: siblings.length }}
-      >
-        {siblings.map((product) => (
-          <li key={product.id}>
-            <a className={styles.tile} href={familyHref(product.href, current)}>
-              <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
-              <span className={styles.tileText}>
-                <Text textVariant="label-strong-s" onBackground="neutral-strong">
-                  {product.name}
-                </Text>
-                <Text textVariant="body-default-xs" onBackground="neutral-weak">
-                  {product.line}
-                </Text>
-              </span>
-              <Icon name="arrowUpRight" size="xs" className={styles.tileArrow} decorative />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {tiles}
     </Accordion>
+  );
+
+  const productByText = (
+    <Text textVariant="label-default-s" onBackground="neutral-medium">
+      {productByNamesParent ? (
+        productBy
+      ) : (
+        <>
+          {words.productBy}{" "}
+          <Text as="span" onBackground="neutral-strong">
+            {parent.name}
+          </Text>
+        </>
+      )}
+    </Text>
   );
 
   const parentLink = (
     <a className={styles.parent} href={familyHref(parent.href, current)}>
       <Mark mark={parent.mark} name={parent.name} size={20} className={styles.parentMark} />
-      <Text textVariant="label-default-s" onBackground="neutral-medium">
-        {productByNamesParent ? (
-          productBy
-        ) : (
-          <>
-            {words.productBy}{" "}
-            <Text as="span" onBackground="neutral-strong">
-              {parent.name}
-            </Text>
-          </>
-        )}
-      </Text>
+      {productByText}
     </a>
   );
 
@@ -316,7 +329,6 @@ export function FamilyFooter({
         {...rest}
       >
         <Column fillWidth maxWidth={width === "l" ? "xl" : width} gap="8">
-          {familyRow}
           <Column
             fillWidth
             padding="40"
@@ -364,7 +376,6 @@ export function FamilyFooter({
                     {brand.extra}
                   </>
                 )}
-                <Row paddingTop="16">{parentLink}</Row>
               </Column>
               {links.length > 0 && (
                 <nav aria-label={words.navigation} className={styles.nav}>
@@ -401,18 +412,43 @@ export function FamilyFooter({
                 </nav>
               )}
             </Row>
+            {siblings.length > 0 ? (
+              // The co-brand line opens the family: no script, so it works
+              // in a server-rendered footer, and the panel animates where
+              // the browser can size to `auto`.
+              <details className={styles.familyDetails}>
+                <summary className={styles.familySummary}>
+                  {/* The parent's symbol a step larger than the product's:
+                    Dopler's is drawn thin. */}
+                  <Mark
+                    mark={parent.mark}
+                    name={parent.name}
+                    size={24}
+                    className={styles.parentMark}
+                  />
+                  {brand.mark && <Mark mark={brand.mark} name={brand.name} size={20} />}
+                  {productByText}
+                  <Icon name="chevronDown" size="xs" className={styles.familyChevron} decorative />
+                </summary>
+                <div className={styles.familyPanel}>{tiles}</div>
+              </details>
+            ) : (
+              <Row>{parentLink}</Row>
+            )}
             <Column fillWidth gap="24">
               <Line background="neutral-alpha-weak" />
               <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
-                <Text textVariant="label-default-xs" onBackground="neutral-weak">
-                  © {shownYear} {legal ?? parent.name}
-                </Text>
                 <Row gap="16" vertical="center" wrap>
-                  {legalLink}
+                  <Text textVariant="label-default-xs" onBackground="neutral-weak">
+                    © {shownYear} {legal ?? parent.name}
+                  </Text>
+
+                  {builtWithLink}
+                </Row>
+                <Row gap="16" vertical="center" wrap>
                   {languageSwitch}
                   {themeSwitch && <ThemeSwitcher collapsed />}
                   {socialButtons}
-                  {builtWithLink}
                 </Row>
               </Row>
             </Column>

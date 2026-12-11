@@ -169,3 +169,52 @@
     transition: none;
   }
 }
+
+// The card layout's co-brand line, which opens the family's tiles.
+.familyDetails {
+  width: 100%;
+
+  &::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--transition-macro-medium, 0.3s) ease,
+      content-visibility var(--transition-macro-medium, 0.3s) allow-discrete;
+    interpolate-size: allow-keywords;
+  }
+
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.familySummary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--static-space-8);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-solid-strong);
+    outline-offset: 4px;
+  }
+}
+
+.familyChevron {
+  color: var(--neutral-on-background-weak);
+  transition: transform var(--transition-micro-medium, 0.15s) ease;
+
+  .familyDetails[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.familyPanel {
+  padding-top: var(--static-space-16);
+}
