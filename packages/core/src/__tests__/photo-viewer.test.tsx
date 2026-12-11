@@ -165,7 +165,11 @@ describe("PhotoViewer: keyboard", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(onClose).toHaveBeenCalledExactlyOnceWith(1);
-    expect(screen.getByRole("button", { name: "View A ridge in fog" })).toHaveFocus();
+    // Focus comes back in the overlay's unmount cleanup, a passive effect
+    // that can land a tick after the dialog leaves the DOM: wait for it too.
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "View A ridge in fog" })).toHaveFocus(),
+    );
   });
 
   it("closes from its close button", async () => {
