@@ -1,7 +1,7 @@
 ---
 title: "CountFx"
 summary: "CountFx is a wrapper for numbers with different animation effects."
-updatedAt: "2025-05-11"
+updatedAt: "2026-12-11"
 docs: "once-ui/effects/countFx.mdx"
 github: "components/CountFx.tsx"
 navLabel: "CountFx"
@@ -53,6 +53,34 @@ useEffect(() => {
 />`,
       language: "tsx",
       label: "CountFx"
+    }
+  ]}
+/>
+
+## Roll
+
+`effect="roll"` turns a wheel per digit. Each wheel rolls in the direction of the count to its new digit, the wheels land one after another from the left with a slight settle, and a fast wheel blurs along its motion (`motionBlur={0}` turns that off). A column that only one end has, such as the fifth digit of 9,999 → 10,000, widens in as it rolls. `from` starts the number there and counts to `value` once it scrolls into view. Under reduced motion the number changes at once.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  reloadButton
+  preview={
+    <CountFxRollExample />
+  }
+  codes={[
+    {
+      code:
+`<CountFx
+    textVariant="display-strong-l"
+    value={value}
+    from={0}
+    separator=","
+    effect="roll"
+    duration={1500}
+/>`,
+      language: "tsx",
+      label: "Roll"
     }
   ]}
 />
@@ -164,7 +192,9 @@ function ScrollCountExample() {
     value: "The number to count to. Change it and the count runs again — there is no trigger prop.",
     duration: "How long the count takes, in milliseconds. Was speed until 3.0.",
     easing: "How the count accelerates and settles.",
-    effect: "How the digits change: a plain count, a wheel, or a smooth blur.",
+    effect: "How the digits change: a plain count, a wheel, a smooth blur, or roll (a wheel per digit with motion blur).",
+    from: "Start here and count to value once the number scrolls into view.",
+    motionBlur: "Roll only: how much the wheels blur while they turn; 0 is off.",
     format: "Turn the number into the string shown, for a currency or a unit.",
     separator: "Thousands separator.",
     decimals: "Decimal places to hold.",
