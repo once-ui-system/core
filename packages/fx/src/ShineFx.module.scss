@@ -35,14 +35,17 @@
 // The sweep takes the first half of the cycle at an even pace (the band
 // crosses the text in the middle of its travel, so any ease would crawl
 // off-screen and rush across the words); the second half is a rest, so the
-// shine reads as a glint rather than a conveyor belt.
+// shine reads as a glint rather than a conveyor belt. The gradient tiles, so
+// one sweep is one tile: 150% and -50% are the same frame, with the bright
+// band between two copies, off the text. (100% to -100% also loops, but
+// parks the band on the first word for the whole rest.)
 @keyframes shine {
   0% {
-    background-position: 100%;
+    background-position: 150%;
   }
   50%,
   100% {
-    background-position: -100%;
+    background-position: -50%;
   }
 }
 

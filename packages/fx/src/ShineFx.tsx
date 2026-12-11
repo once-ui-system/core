@@ -20,7 +20,7 @@ export interface ShineFxProps extends Omit<React.ComponentProps<typeof Text>, "r
 
 const ShineFx = ({
   ref,
-  duration = 1600,
+  duration = 2000,
   disabled = false,
   inverse = false,
   baseOpacity = 0.3,
