@@ -22,7 +22,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
-- **Family footer's "More from Dopler" folds away** (blocks). `FamilyFooter`'s family row is an Accordion, closed by default; open, the siblings sit in one row (two a row on tablets, one on phones). Every product in `familyProducts` carries its flat mascot as its mark, and Frametic is held back (`live: false`) with Sigilio until it is public.
+- **Family footer's "More from Dopler" folds away** (blocks). `FamilyFooter`'s family row is an Accordion, closed by default; open, the siblings sit in one row (two a row on tablets, one on phones). Every product in `familyProducts` carries its flat mascot as its mark, and Frametic is held back (`live: false`) with Sigilio until it is public. A new `layout="card"` draws the family row first, then one bordered card (brand, a short rule before `extra`, the co-brand line and the link columns, with ©, legal, language, a collapsed theme switch and social on its bottom line), as Tavilio's footer; `"bands"` stays the default.
 
 - `DatePicker` draws disabled days as one shape: days that touch, side by side or week over week, and the previous or next month's days shown in the grid fill as a single blob, rounded only on its outer corners, with a curved inside corner where it steps. Before, each run stopped at the month's edge and at each week as its own pill.
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.

@@ -113,6 +113,17 @@ describe("FamilyFooter", () => {
     expect(within(root).getByText("© 2026 Halden & Co")).toBeInTheDocument();
   });
 
+  it("draws the card layout with the family row first and the same parts", () => {
+    footer({ layout: "card" });
+    const root = screen.getByRole("contentinfo");
+    const toggle = within(root).getByRole("button", { name: "More from Halden & Co" });
+    const nav = within(root).getByRole("navigation", { name: "Footer" });
+    expect(toggle.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(root).getByText("Trail maps for the north")).toBeInTheDocument();
+    expect(within(root).getByText("© 2026 Halden & Co")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /A product by Halden & Co/ })).toBeInTheDocument();
+  });
+
   it("keeps the family row closed until its title is pressed", () => {
     footer();
     const toggle = screen.getByRole("button", { name: "More from Halden & Co" });
