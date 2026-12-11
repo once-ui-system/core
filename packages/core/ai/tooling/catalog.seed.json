@@ -44,6 +44,11 @@
     "tags": ["layout", "navigation", "app"],
     "pairsWith": ["AppAppearance", "SettingsDialog"]
   },
+  "AuthFlow": {
+    "purpose": "Whole sign-in flow (password, link, code, reset, 2FA) from app.json's auth",
+    "tags": ["auth", "forms", "app"],
+    "pairsWith": ["AppShell", "SettingsDialog"]
+  },
   "AlarmList": {
     "purpose": "Alarms in working order with priority, state in words and Acknowledge",
     "tags": ["data", "feedback"],

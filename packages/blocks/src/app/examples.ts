@@ -19,7 +19,16 @@ export const appExampleManifest: AppManifest = {
   },
   roles: ["viewer", "editor", "admin", "owner"],
   workspaces: { route: "/{workspace}", create: "/new" },
-  auth: { signIn: "/auth", protect: ["/{workspace}/**", "/account/**"], onboarding: "/welcome" },
+  auth: {
+    signIn: "/auth",
+    protect: ["/{workspace}/**", "/account/**"],
+    onboarding: "/welcome",
+    methods: ["password", "magicLink"],
+    providers: ["google", "github"],
+    signUp: { consent: "notice" },
+    legal: { terms: "/terms-of-use", privacy: "/privacy-policy" },
+    layout: "centered",
+  },
   nav: {
     rail: "icons",
     sections: [

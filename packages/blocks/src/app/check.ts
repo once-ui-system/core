@@ -1,3 +1,4 @@
+import { authLayouts, authMethods } from "../auth/types.js";
 import {
   type AppManifest,
   appAppearanceValues,
@@ -67,6 +68,86 @@ const ITEM_KEYS = new Set([
   "badge",
   "items",
 ]);
+
+const AUTH_KEYS = new Set([
+  "signIn",
+  "protect",
+  "onboarding",
+  "after",
+  "methods",
+  "providers",
+  "signUp",
+  "legal",
+  "layout",
+  "twoFactor",
+  "password",
+]);
+
+type Report = (code: string, path: string, message: string) => void;
+
+/** The sign-in flow's keys in `auth` (`AuthSpec`): known values, real pages. */
+function checkAuthFlow(
+  auth: Record<string, unknown>,
+  href: (value: unknown, path: string, required?: boolean) => void,
+  error: Report,
+  warn: Report,
+) {
+  for (const key of Object.keys(auth)) {
+    if (!AUTH_KEYS.has(key))
+      warn("unknown-key", `auth.${key}`, `"${key}" is not part of auth; AuthFlow ignores it.`);
+  }
+  if (auth.after !== undefined) href(auth.after, "auth.after");
+  const list = (value: unknown, path: string, allowed?: readonly string[]) => {
+    if (value === undefined) return;
+    if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) {
+      error("type", path, `${path} is a list of names.`);
+      return;
+    }
+    if (new Set(value).size !== value.length) error("duplicate-id", path, "Name each one once.");
+    if (allowed)
+      value.forEach((v, i) => {
+        if (!allowed.includes(v))
+          error("value", `${path}[${i}]`, `"${v}" is not one of ${allowed.join(", ")}.`);
+      });
+  };
+  list(auth.methods, "auth.methods", authMethods);
+  if (Array.isArray(auth.methods) && auth.methods.length === 0)
+    error("missing", "auth.methods", "Give at least one way in, or leave methods out.");
+  list(auth.providers, "auth.providers");
+  if (auth.layout !== undefined && !authLayouts.includes(auth.layout as never))
+    error("value", "auth.layout", `layout is one of ${authLayouts.join(", ")}.`);
+  if (auth.twoFactor !== undefined && typeof auth.twoFactor !== "boolean")
+    error("type", "auth.twoFactor", "twoFactor is true or false.");
+  if (auth.signUp !== undefined && auth.signUp !== false) {
+    if (!isObject(auth.signUp)) error("type", "auth.signUp", "signUp is false or an object.");
+    else {
+      const consent = auth.signUp.consent;
+      if (consent !== undefined && consent !== "checkbox" && consent !== "notice")
+        error("value", "auth.signUp.consent", 'consent is "checkbox" or "notice".');
+      list(auth.signUp.fields, "auth.signUp.fields", ["name"]);
+    }
+  }
+  if (auth.legal !== undefined) {
+    if (!isObject(auth.legal)) error("type", "auth.legal", "legal is { terms, privacy }.");
+    else {
+      href(auth.legal.terms, "auth.legal.terms", false);
+      href(auth.legal.privacy, "auth.legal.privacy", false);
+    }
+  }
+  const consentAsked =
+    isObject(auth.signUp) && auth.signUp.consent === "checkbox" && !isObject(auth.legal);
+  if (consentAsked)
+    warn(
+      "missing",
+      "auth.legal",
+      "A consent checkbox needs legal.terms or legal.privacy to link to.",
+    );
+  if (auth.password !== undefined) {
+    const min = isObject(auth.password) ? auth.password.minLength : undefined;
+    if (!isObject(auth.password) || (min !== undefined && (typeof min !== "number" || min < 6)))
+      error("value", "auth.password.minLength", "minLength is a number, 6 or more.");
+  }
+}
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -197,6 +278,7 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
       if (!Array.isArray(m.auth.protect) || m.auth.protect.length === 0)
         error("missing", "auth.protect", "List the routes that need a session.");
       if (m.auth.onboarding !== undefined) href(m.auth.onboarding, "auth.onboarding");
+      checkAuthFlow(m.auth, href, error, warn);
     }
   }
 

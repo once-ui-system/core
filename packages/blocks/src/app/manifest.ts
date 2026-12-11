@@ -7,6 +7,8 @@
 // workspaces, what they may see and the unread counts come from the app's
 // adapters at runtime.
 
+import type { AuthSpec } from "../auth/types.js";
+
 /** The manifest format's version; a newer major is refused rather than misread. */
 export const appManifestVersion = 1;
 
@@ -165,7 +167,11 @@ export interface AppManifest {
     /** Where people make a new one; left out or false, no New row. */
     create?: string | false;
   };
-  auth?: {
+  /**
+   * Who may see what, and the sign-in flow `AuthFlow` draws on `signIn`
+   * (methods, providers, sign-up, legal links, layout: see `AuthSpec`).
+   */
+  auth?: AuthSpec & {
     /** Where a signed-out visitor goes. */
     signIn: string;
     /** Route patterns that need a session (`/{workspace}/**`, `/account/**`). */

@@ -140,11 +140,13 @@ const MASCOT_PANEL_PARTS = [
 ].map((part) => `MascotPanel${part}`);
 /** The app shell drawn from app.json, and its Appearance section. */
 const APP_SHELL = ["AppAppearance", "AppShell"];
+/** The sign-in flow drawn from app.json's auth. */
+const AUTH = ["AuthFlow"];
 const PACKAGES = [
   ["@once-ui-system/fx", FX, []],
   [
     "@once-ui-system/blocks",
-    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING, ...OAUTH, ...APP_SHELL],
+    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING, ...OAUTH, ...APP_SHELL, ...AUTH],
     [...SECTIONS, "SettingsLabelsProvider", ...MASCOT_PANEL_PARTS],
   ],
 ] as const;
