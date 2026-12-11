@@ -23,7 +23,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
-- `RevealFx` eases with expo-out instead of `ease-in-out`, so content arrives at once and settles instead of starting slow. Under reduced motion `RevealFx`, `GlitchFx` and `BlobFx` now hold still (no blur wipe, shake or drift); before they ignored the setting.
+- `RevealFx` eases with expo-out instead of `ease-in-out`, so content arrives at once and settles instead of starting slow. Under reduced motion `RevealFx` and `GlitchFx` now hold still (no blur wipe or shake); before they ignored the setting.
 - `DatePicker` draws disabled days as one shape: days that touch, side by side or week over week, and the previous or next month's days shown in the grid fill as a single blob, rounded only on its outer corners, with a curved inside corner where it steps. Before, each run stopped at the month's edge and at each week as its own pill.
 - `NavSection` headings sit further from the section above (16px, was 8px) and 4px off their own rows, so sections read as groups at a glance.
 - `Logo` is named once, on its link or wrapper; the images inside have an empty `alt`, so a screen reader no longer reads "Trademark" for each theme's copy.
