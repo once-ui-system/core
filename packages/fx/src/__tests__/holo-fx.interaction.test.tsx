@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HoloFx } from "../HoloFx.js";
 import { expectNoAxeViolations } from "../test/axe.js";
 import {
+  controlAnimationFrames,
   installIntersectingObserver,
   mockReducedMotion,
   resetIntersectionObserver,
@@ -59,14 +60,24 @@ describe("HoloFx", () => {
     await expectNoAxeViolations(container);
   });
 
-  it("follows the pointer with the highlight", () => {
+  it("follows the pointer with the highlight, eased over a few frames", () => {
     mockReducedMotion(false);
+    const frames = controlAnimationFrames();
     const { container } = render(<HoloFx reducedMotion={false}>Card</HoloFx>, { wrapper });
     const el = container.firstElementChild as HTMLElement;
     rect(el);
     fireEvent.mouseMove(document, { clientX: 150, clientY: 25 });
-    expect(el.style.getPropertyValue("--gradient-pos-x")).toBe("50%");
-    expect(el.style.getPropertyValue("--gradient-pos-y")).toBe("-50%");
+    const read = (name: string) => parseFloat(el.style.getPropertyValue(name));
+    frames.step();
+    // On its way, not there yet.
+    expect(read("--holo-x")).toBeGreaterThan(50);
+    expect(read("--holo-x")).toBeLessThan(75);
+    frames.step(60);
+    // Settled where the pointer is: three quarters across, a quarter down.
+    expect(read("--holo-x")).toBeCloseTo(75, 0);
+    expect(read("--holo-y")).toBeCloseTo(25, 0);
+    expect(read("--gradient-pos-x")).toBeCloseTo(50, 0);
+    expect(read("--gradient-pos-y")).toBeCloseTo(-50, 0);
   });
 
   it("holds still under prefers-reduced-motion", () => {

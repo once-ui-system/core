@@ -23,7 +23,7 @@ export interface CountFxProps extends Omit<React.ComponentProps<typeof Text>, "r
    * How the digits change. `"roll"` turns a wheel per digit like an odometer:
    * the ones wheel spins, a carry rolls through the columns, fast wheels blur
    * along their motion, and new columns widen in. Values below zero fall back
-   * to `"simple"`.
+   * to `"simple"`. `"smooth"` is drawn as `"roll"` since 3.6.
    */
   effect?: "simple" | "wheel" | "smooth" | "roll";
   /**
@@ -33,6 +33,11 @@ export interface CountFxProps extends Omit<React.ComponentProps<typeof Text>, "r
   from?: number;
   /** `roll` only: how much the wheels blur while they turn. 0 is off; 1 is the default. */
   motionBlur?: number;
+  /**
+   * `roll` only: which way the wheels turn. By default they follow the count;
+   * a countdown passes `"down"` so 00 → 59 turns back one step.
+   */
+  direction?: "up" | "down";
   children?: React.ReactNode;
   ref?: React.Ref<HTMLDivElement>;
 }
@@ -45,16 +50,19 @@ const CountFx = ({
   format,
   separator,
   decimals,
-  effect = "simple",
+  effect: effectProp = "simple",
   from,
   motionBlur = 1,
+  direction,
   children,
   ...text
 }: CountFxProps) => {
+  // `smooth` drew a strip per digit by re-rendering every frame and showed
+  // stray digits above and below the line; `roll` does what it meant to.
+  const effect = effectProp === "smooth" ? "roll" : effectProp;
   const initialValue = from ?? value;
   const easing = easingProp ?? (effect === "roll" ? "out-quart" : "ease-out");
   const [displayValue, setDisplayValue] = useState(initialValue);
-  const [animationProgress, setAnimationProgress] = useState(1);
   const animationRef = useRef<number | undefined>(undefined);
   // What the display currently reads, mirrored on every frame. A run starts
   // from here rather than from the last *completed* value: when `value` is
@@ -62,9 +70,6 @@ const CountFx = ({
   // and returned early, having already cancelled the frame, stranding the
   // number at whatever it happened to be showing.
   const displayValueRef = useRef<number>(initialValue);
-  // Where the run in flight started. `smooth` renders its digit wheels from
-  // this origin, so it has to track the current run, not the last finished one.
-  const previousValueRef = useRef<number>(initialValue);
   const { prefersReducedMotion } = useReducedMotion();
   // `roll` lays its columns out for both ends of the run in flight.
   const [rollSpan, setRollSpan] = useState({ from: initialValue, to: initialValue });
@@ -216,96 +221,11 @@ const CountFx = ({
     }).reverse();
   };
 
-  // Smooth animation: animate each digit independently from start to target
-  const renderSmoothDigits = (startValue: number, targetValue: number, progress: number) => {
-    const startStr = startValue.toString().padStart(targetValue.toString().length, "0");
-    const targetStr = targetValue.toString();
-    const maxLength = Math.max(startStr.length, targetStr.length);
-
-    return Array.from({ length: maxLength }, (_, index) => {
-      const startDigit = parseInt(startStr[maxLength - 1 - index] || "0");
-      const targetDigit = parseInt(targetStr[maxLength - 1 - index] || "0");
-
-      // Calculate the shortest path between digits (handles wrapping around 0-9)
-      let digitDifference = targetDigit - startDigit;
-      if (Math.abs(digitDifference) > 5) {
-        // Take the shorter path around the wheel
-        digitDifference = digitDifference > 0 ? digitDifference - 10 : digitDifference + 10;
-      }
-
-      // Calculate the current digit position based on progress
-      const currentDigitPosition = startDigit + digitDifference * progress;
-
-      // Create wheel effect for this digit
-      const wheelDigits = [];
-      for (let i = 0; i <= 9; i++) {
-        // Calculate the position of each digit in the wheel
-        let position = 0;
-
-        // Calculate the relative position of this digit to the current position
-        let relativePosition = i - currentDigitPosition;
-
-        // Handle wrapping around the wheel
-        if (relativePosition > 5) relativePosition -= 10;
-        if (relativePosition < -5) relativePosition += 10;
-
-        // Convert to percentage position
-        position = relativePosition * 200; // 200% for full wheel height
-
-        const opacity = Math.max(0, 1 - Math.abs(relativePosition) * 2);
-
-        wheelDigits.push(
-          <Row
-            center
-            position="absolute"
-            top="0"
-            left="0"
-            right="0"
-            bottom="0"
-            pointerEvents="none"
-            fillWidth
-            key={i}
-            style={{
-              height: "1em",
-              transform: `translateY(${position}%)`,
-              transition: "none",
-              opacity: opacity,
-            }}
-          >
-            {i}
-          </Row>,
-        );
-      }
-
-      return (
-        <Row key={index} style={{ height: "1em" }}>
-          <Row
-            align="center"
-            inline
-            overflow="hidden"
-            style={{
-              opacity: 1,
-              height: "2em",
-              lineHeight: "1em",
-              position: "relative",
-              isolation: "isolate",
-            }}
-          >
-            {/* The target digit, unseen, sizes the strip to the glyph's own width. */}
-            <span style={{ visibility: "hidden" }}>{targetDigit}</span>
-            {wheelDigits}
-          </Row>
-        </Row>
-      );
-    }).reverse();
-  };
-
   useEffect(() => {
     if (!ready) return;
     if (value === displayValueRef.current) return;
 
     const startValue = displayValueRef.current;
-    previousValueRef.current = startValue;
     const endValue = value;
     const difference = endValue - startValue;
 
@@ -320,9 +240,7 @@ const CountFx = ({
     if (prefersReducedMotion || prefersReducedMotionNow()) {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
       animationRef.current = undefined;
-      previousValueRef.current = endValue;
       commit(endValue);
-      setAnimationProgress(1);
       setRollSpan({ from: endValue, to: endValue });
       return;
     }
@@ -349,14 +267,6 @@ const CountFx = ({
             ? parseFloat((startValue + difference * easedProgress).toFixed(decimals))
             : Math.floor(startValue + difference * easedProgress);
         commit(currentValue);
-      } else if (effect === "smooth") {
-        // For smooth animation, we track progress and animate digits independently
-        setAnimationProgress(easedProgress);
-        const currentValue =
-          decimals !== undefined
-            ? parseFloat((startValue + difference * easedProgress).toFixed(decimals))
-            : Math.floor(startValue + difference * easedProgress);
-        commit(currentValue);
       } else {
         // Simple animation
         const currentValue = startValue + difference * easedProgress;
@@ -371,7 +281,6 @@ const CountFx = ({
         animationRef.current = requestAnimationFrame(animate);
       } else {
         commit(endValue);
-        setAnimationProgress(1);
         if (roll) rollRef.current?.update(1);
       }
     };
@@ -417,6 +326,7 @@ const CountFx = ({
             format={formatValue}
             ease={getEasing}
             motionBlur={motionBlur}
+            direction={direction}
           />
           <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
           {children}
@@ -440,29 +350,6 @@ const CountFx = ({
           {/* The strips print 0-9 per digit; read the number instead. */}
           <span aria-hidden="true" style={{ display: "contents" }}>
             {withSeparators(renderWheelDigits(displayValue, value))}
-          </span>
-          <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
-          {children}
-        </Text>
-      </span>
-    );
-  }
-
-  if (effect === "smooth") {
-    return (
-      <span ref={setRoot}>
-        <Text
-          {...text}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            fontVariantNumeric: "tabular-nums",
-            ...text.style,
-          }}
-        >
-          {/* The strips print 0-9 per digit; read the number instead. */}
-          <span aria-hidden="true" style={{ display: "contents" }}>
-            {withSeparators(renderSmoothDigits(previousValueRef.current, value, animationProgress))}
           </span>
           <VisuallyHidden>{formatValue(value)}</VisuallyHidden>
           {children}

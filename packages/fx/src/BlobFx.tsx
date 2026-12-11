@@ -46,7 +46,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "35%",
         }}
         style={{
-          animation: `blob2-${seed} ${duration2}s ease-in-out infinite`,
+          animation: `blob2-${seed} ${duration2}s cubic-bezier(0.45, 0, 0.55, 1) infinite`,
         }}
       />
 
@@ -63,7 +63,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "25%",
         }}
         style={{
-          animation: `blob3-${seed} ${duration3}s ease-in-out infinite`,
+          animation: `blob3-${seed} ${duration3}s cubic-bezier(0.45, 0, 0.55, 1) infinite`,
           mixBlendMode: "plus-lighter",
         }}
       />
@@ -81,7 +81,7 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
           height: "35%",
         }}
         style={{
-          animation: `blob1-${seed} ${duration1}s ease-in-out infinite`,
+          animation: `blob1-${seed} ${duration1}s cubic-bezier(0.45, 0, 0.55, 1) infinite`,
           mixBlendMode: "screen",
         }}
       />
@@ -90,42 +90,44 @@ const BlobFx = ({ ref, seed = 0, ...flex }: BlobFxProps) => {
         dangerouslySetInnerHTML={{
           // The keyframes exist only when motion is welcome: under
           // prefers-reduced-motion the animation names resolve to nothing
-          // and the blobs hold still.
+          // and the blobs hold still. Each blob drifts on both axes and
+          // breathes a little in size, on its own period, so the three
+          // never move in step.
           __html: `
           @media (prefers-reduced-motion: no-preference) {
           @keyframes blob1-${seed} {
             0%, 100% {
-              transform: translateX(0);
+              transform: translate(0, 0) scale(1);
             }
             33% {
-              transform: translateX(${4 * offset1}rem);
+              transform: translate(${4 * offset1}rem, -1.5rem) scale(1.08);
             }
             66% {
-              transform: translateX(${-3 * offset1}rem);
+              transform: translate(${-3 * offset1}rem, 1rem) scale(0.94);
             }
           }
 
           @keyframes blob2-${seed} {
             0%, 100% {
-              transform: translateX(0);
+              transform: translate(0, 0) scale(1);
             }
             33% {
-              transform: translateX(${-7 * offset2}rem);
+              transform: translate(${-7 * offset2}rem, 1rem) scale(0.92);
             }
             66% {
-              transform: translateX(${5 * offset2}rem);
+              transform: translate(${5 * offset2}rem, -1.25rem) scale(1.06);
             }
           }
 
           @keyframes blob3-${seed} {
             0%, 100% {
-              transform: translateX(0);
+              transform: translate(0, 0) scale(1);
             }
             33% {
-              transform: translateX(${6 * offset3}rem);
+              transform: translate(${6 * offset3}rem, -1rem) scale(1.1);
             }
             66% {
-              transform: translateX(${-6 * offset3}rem);
+              transform: translate(${-6 * offset3}rem, 1.5rem) scale(0.96);
             }
           }
           }

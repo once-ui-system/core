@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { CountFx, type CountFxProps } from "./CountFx.js";
 
 export interface CountdownFxProps
-  extends Omit<CountFxProps, "value" | "format" | "separator" | "effect"> {
+  extends Omit<CountFxProps, "value" | "format" | "separator" | "effect" | "from" | "direction"> {
   targetDate: Date | string;
   format?: "HH:MM:SS" | "DD:HH:MM:SS" | "MM:SS";
   effect?: CountFxProps["effect"];
@@ -16,7 +16,7 @@ const CountdownFx = ({
   ref,
   targetDate,
   format = "HH:MM:SS",
-  effect = "wheel",
+  effect = "roll",
   onComplete,
   ...countFxProps
 }: CountdownFxProps) => {
@@ -74,6 +74,24 @@ const CountdownFx = ({
   const padZero = (num: number) => num.toString().padStart(2, "0");
 
   const renderTimeUnit = (value: number, key: string) => {
+    // On roll, a unit is one number on two wheels that turn backwards, so
+    // 00 → 59 steps back once and a tens wheel rolls as the ones wheel wraps.
+    if (effect === "roll" || effect === "smooth") {
+      return (
+        <CountFx
+          key={key}
+          value={value}
+          format={padZero}
+          effect="roll"
+          direction="down"
+          // A tick should ease off its digit and into the next, not snap:
+          // ease-in-out over most of the second, then roll's small settle.
+          duration={800}
+          easing="ease-in-out"
+          {...countFxProps}
+        />
+      );
+    }
     const paddedValue = padZero(value);
     const digits = paddedValue.split("");
 
