@@ -47,7 +47,7 @@ LetterFx animates text character-by-character using randomized symbols that reso
     children: "The text to resolve into.",
     trigger: "What starts it. \"custom\" waits for the function handed to onTrigger.",
     speed: "How fast the letters settle: a multiplier (1 is the default), or \"slow\", \"medium\", \"fast\" (0.5, 1, 2).",
-    charset: "Characters it scrambles through on the way.",
+    charset: "Characters it scrambles through on the way. Each letter only takes stand-ins about as wide as itself, so the line holds still.",
     onTrigger: "Receives a function that starts it, when trigger is \"custom\".",
   }}
   content={[

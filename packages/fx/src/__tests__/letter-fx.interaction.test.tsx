@@ -45,6 +45,22 @@ describe("LetterFx", () => {
     expect(shown(el)).toBe("Hi there");
   });
 
+  it("settles letters left to right, each cell sized by its real letter", async () => {
+    render(<LetterFx charset={["#"]}>Hey</LetterFx>);
+    const el = screen.getByText("Hey");
+    fireEvent.mouseOver(el);
+    const cells = Array.from(el.querySelectorAll("[data-char]"));
+    expect(cells.map((cell) => cell.getAttribute("data-char")).join("")).toBe("Hey");
+    // 300ms of scramble, then a letter every 30ms.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300 + 30 + 30 + 5);
+    });
+    expect(shown(el)).toBe("He#");
+    await settle();
+    expect(el.querySelector("[data-char]")).toBeNull();
+    expect(el.textContent).toBe("Hey");
+  });
+
   it("ignores hovers while a run is in flight", async () => {
     const random = vi.spyOn(Math, "random");
     render(<LetterFx speed="slow">Hello</LetterFx>);
