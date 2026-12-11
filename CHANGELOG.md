@@ -30,6 +30,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `consentReturnHost` and `consentClientAvatar` (blocks) can be called in a server consent page. They lived in the `"use client"` OAuthConsent module, so on the server they were client references and calling one threw (React #441). They now sit in their own module, exported from the same place.
 - `Dropdown` with a trigger that is the app's own native button (`<button>`, or `Row`/`Flex` `as="button"`) no longer wraps it in a second `role="button"` (axe `nested-interactive`, and two tab stops for one control). The button gets `aria-haspopup` and `aria-expanded` unless it sets them, as a `Button` trigger does.
 
 ## [3.5.0] - 2026-12-09
