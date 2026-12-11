@@ -13,9 +13,9 @@ import {
   Feedback,
   Heading,
   Input,
-  Line,
   Row,
   Select,
+  Setting,
   Switch,
   Text,
   useToast,
@@ -26,12 +26,10 @@ import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Column gap="8">
-      <Text textVariant="label-default-s" onBackground="neutral-weak">
+      <Text textVariant="label-default-s" onBackground="neutral-weak" paddingX="12">
         {title}
       </Text>
-      <Column background="surface" border radius="l" paddingX="16">
-        {children}
-      </Column>
+      <Column gap="8">{children}</Column>
     </Column>
   );
 }
@@ -72,31 +70,17 @@ export function SettingsScreen() {
           </Row>
 
           <Section title="Notifications">
-            <Column paddingY="12">
-              <Switch
-                reverse
-                label="Push notifications"
-                description="When your order is ready"
-                checked={push}
-                onCheckedChange={setPush}
-              />
-            </Column>
-            <Line />
-            <Column paddingY="12">
-              <Switch
-                reverse
-                label="Offers by email"
-                description="At most one a week"
-                checked={email}
-                onCheckedChange={setEmail}
-              />
-            </Column>
+            <Setting variant="pill" label="Push notifications" info="When your order is ready">
+              <Switch checked={push} onCheckedChange={setPush} />
+            </Setting>
+            <Setting variant="pill" label="Offers by email" info="At most one a week">
+              <Switch checked={email} onCheckedChange={setEmail} />
+            </Setting>
           </Section>
 
           <Section title="Preferences">
-            <Column paddingY="12">
+            <Setting variant="pill" label="Language">
               <Select
-                label="Language"
                 value={language}
                 onValueChange={(value) => setLanguage(value as string)}
                 options={[
@@ -105,7 +89,7 @@ export function SettingsScreen() {
                   { value: "de", label: "Deutsch" },
                 ]}
               />
-            </Column>
+            </Setting>
           </Section>
 
           {!push && (

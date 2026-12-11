@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
+import { useControlLabel } from "./ControlContext";
 import { type ControlChromeProps, controlChrome, InteractiveDetails } from "./InteractiveDetails";
 import { Spinner } from "./Spinner";
 import { touchSlop } from "./touch";
@@ -43,7 +44,7 @@ export function Switch({
   loading = false,
   disabled = false,
   reverse = false,
-  "aria-label": ariaLabel = "Toggle switch",
+  "aria-label": ariaLabel,
   size,
   error,
   errorMessage,
@@ -51,6 +52,7 @@ export function Switch({
   testID,
 }: SwitchProps) {
   const theme = useTheme();
+  const settingLabel = useControlLabel();
   const chrome = controlChrome({ size: size ?? theme.controlSize, error, errorMessage });
   const [on, toggle] = useControllable(checked, defaultChecked, onCheckedChange);
   const track = TRACK[chrome.size];
@@ -63,7 +65,9 @@ export function Switch({
     <Pressable
       accessibilityRole="switch"
       testID={testID}
-      accessibilityLabel={typeof label === "string" ? label : ariaLabel}
+      accessibilityLabel={
+        typeof label === "string" ? label : (ariaLabel ?? settingLabel ?? "Toggle switch")
+      }
       aria-checked={on}
       aria-disabled={disabled}
       aria-busy={loading}

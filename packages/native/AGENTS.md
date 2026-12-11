@@ -62,7 +62,7 @@ npx create-expo-app@latest phone --template default --no-install
 Then, for each feature:
 
 - Keep content and data (copy, lists, prices, types) in `shared`; only the screens differ.
-- Write the same component tree where the platforms agree. Where they differ, follow these rules: a web `Table` is a `FlatList` of rows, a `Setting` a `Switch` with `reverse`, a `Dialog` opens as a bottom sheet, the sidebar `Nav` the bottom tab bar.
+- Write the same component tree where the platforms agree. Where they differ, follow these rules: a web `Table` is a `FlatList` of rows, a `Dialog` opens as a bottom sheet, the sidebar `Nav` the bottom tab bar.
 - Check both: `npx tsc --noEmit` in `web` and in `phone`.
 
 ## Setup

@@ -67,6 +67,7 @@
   "SearchInput": {"purpose":"A search field: an `Input` with a search icon, a clear button once there is text, and the keyboard's Search key."},
   "SegmentedControl": {"purpose":"A row of toggle buttons where one is selected."},
   "Select": {"purpose":"An `Input`-styled field that opens its options in a bottom sheet."},
+  "Setting": {"purpose":"Settings row: label and description left, one control right; `axes` for X/Y pairs, `control` and `open` for a group"},
   "Skeleton": {"purpose":"A pulsing placeholder while content loads."},
   "Slider": {"purpose":"One thumb on a track."},
   "Spinner": {"purpose":"Rotating loader for async and streaming states"},

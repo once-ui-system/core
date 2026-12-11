@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
+import { useControlLabel, useControlRadius } from "./ControlContext";
 import { Row, useOwnWidth } from "./Flex";
 import { type IconSlot, renderIcon } from "./Icon";
 import { Text } from "./Text";
@@ -59,13 +60,16 @@ export function SegmentedControl({
     onValueChange,
   );
   const height = theme.space("32");
+  const settingLabel = useControlLabel();
+  const pill = useControlRadius() === "full";
 
   return (
     <Row
       accessibilityRole="tablist"
+      accessibilityLabel={settingLabel}
       gap="2"
       padding={compact ? undefined : "2"}
-      radius="l"
+      radius={pill ? "full" : "l"}
       border={compact ? undefined : "neutral-alpha-weak"}
       style={[fillWidth ? { alignSelf: "stretch" } : ownWidth, style ?? {}]}
       testID={testID}
@@ -94,7 +98,7 @@ export function SegmentedControl({
               gap: theme.space("8"),
               height,
               paddingHorizontal: theme.space("12"),
-              borderRadius: theme.radius("m"),
+              borderRadius: theme.radius(pill ? "full" : "m"),
               borderWidth: 1,
               borderColor:
                 on || pressed || compact ? theme.color("neutral-alpha-weak") : "transparent",
