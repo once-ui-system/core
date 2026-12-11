@@ -77,7 +77,7 @@ Use different animation effects from CountFx.
 
 <CountdownFx
     targetDate={targetDate}
-    effect="smooth"
+    effect="roll"
 />
 
 <CountdownFx
@@ -153,7 +153,7 @@ Execute a function when the countdown reaches zero.
   describe={{
     targetDate: "What it counts down to.",
     format: "Which units to show.",
-    effect: "How the digits change.",
+    effect: "How the digits change. Roll (the default) turns a wheel per digit, downward, with motion blur.",
     onComplete: "Called once the target passes.",
   }}
   content={[
