@@ -31,6 +31,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Dropdown` (and the context menu) keep a `StyleScope`'s look in the panel they portal to the page body: its theme, border, brand and custom scheme, as `Drawer` and `HeaderMenu` already did. A dropdown in a dark, rounded scope on a light, playful page drew a light panel with the page's corners.
 - `consentReturnHost` and `consentClientAvatar` (blocks) can be called in a server consent page. They lived in the `"use client"` OAuthConsent module, so on the server they were client references and calling one threw (React #441). They now sit in their own module, exported from the same place.
 - `Dropdown` with a trigger that is the app's own native button (`<button>`, or `Row`/`Flex` `as="button"`) no longer wraps it in a second `role="button"` (axe `nested-interactive`, and two tab stops for one control). The button gets `aria-haspopup` and `aria-expanded` unless it sets them, as a `Button` trigger does.
 
