@@ -70,6 +70,7 @@
   "./components/PeerCursor": 4618,
   "./components/PhotoViewer": 55777,
   "./components/ProgressBar": 9710,
+  "./components/PullToRefresh": 29020,
   "./components/RadioButton": 46189,
   "./components/RadioGroup": 47699,
   "./components/Row": 8220,
