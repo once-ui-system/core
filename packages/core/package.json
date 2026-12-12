@@ -345,6 +345,10 @@
       "types": "./dist/components/ProgressBar.d.ts",
       "default": "./dist/components/ProgressBar.js"
     },
+    "./components/PullToRefresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "default": "./dist/components/PullToRefresh.js"
+    },
     "./components/RadioButton": {
       "types": "./dist/components/RadioButton.d.ts",
       "default": "./dist/components/RadioButton.js"
