@@ -45,7 +45,7 @@ export function InfoTip({
   const px = theme.space(ICON[size]);
   const edge = theme.space("16");
   const gap = theme.space("8");
-  const maxWidth = Math.min(theme.space(18), screen.width - edge * 2);
+  const maxWidth = Math.min(theme.space("18rem"), screen.width - edge * 2);
 
   const show = () => {
     setOpen(true);
