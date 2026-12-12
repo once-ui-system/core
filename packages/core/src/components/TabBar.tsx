@@ -2,8 +2,9 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";
 import { ElementType } from "./ElementType.js";
@@ -33,6 +34,17 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
    * `var(--tab-bar-height)` yourself when the TabBar sits outside it.
    */
   spacer?: boolean;
+  /**
+   * `docked` (default): edge to edge along the bottom, behind a hairline.
+   * `floating`: a rounded, translucent pill a step in from the edges, the
+   * page showing through it, as Instagram's and iOS 26's bars do.
+   */
+  variant?: "docked" | "floating";
+  /**
+   * Slide the bar away while the page scrolls down and bring it back on the
+   * first scroll up, giving a phone's screen to the content. Default false.
+   */
+  hideOnScroll?: boolean;
   /** Two to five TabBarItems; a TabBarSidebarTrigger as the last one. */
   children: ReactNode;
 }
@@ -50,12 +62,27 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
  * its full share of the bar, icon and label centred, so the tap target and the
  * highlight are the same shape.
  */
-function TabBar({ showBelow = "s", spacer = true, className, children, ...nav }: TabBarProps) {
+function TabBar({
+  showBelow = "s",
+  spacer = true,
+  variant = "docked",
+  hideOnScroll = false,
+  className,
+  children,
+  ...nav
+}: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
+  const hidden = useHideOnScroll(hideOnScroll);
   return (
     <>
-      {spacer && <div className={classNames(styles.spacer, shown)} aria-hidden="true" />}
-      <nav className={classNames(styles.bar, shown, className)} {...nav}>
+      {spacer && (
+        <div className={classNames(styles.spacer, styles[variant], shown)} aria-hidden="true" />
+      )}
+      <nav
+        className={classNames(styles.bar, styles[variant], shown, className)}
+        data-hidden={hidden || undefined}
+        {...nav}
+      >
         {children}
       </nav>
     </>
@@ -63,6 +90,33 @@ function TabBar({ showBelow = "s", spacer = true, className, children, ...nav }:
 }
 
 TabBar.displayName = "TabBar";
+
+/** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
+const SCROLL_SLOP = 8;
+
+/** True while the page has scrolled down since it last scrolled up. */
+function useHideOnScroll(enabled: boolean) {
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  useEffect(() => {
+    if (!enabled) {
+      setHidden(false);
+      return;
+    }
+    last.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - last.current;
+      if (Math.abs(delta) < SCROLL_SLOP) return;
+      // Near the top it always shows; past it, down hides and up shows.
+      setHidden(delta > 0 && y > 64);
+      last.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [enabled]);
+  return hidden;
+}
 
 interface TabBarItemProps {
   /** Where it goes. Rendered through the app's Link adapter, like NavItem. */
@@ -99,6 +153,11 @@ function TabBarItem({
   ...aria
 }: TabBarItemProps) {
   const count = typeof badge === "number" ? badge : 0;
+  // A light tick when the place changes, as a native tab bar gives.
+  const press = (event: React.MouseEvent<HTMLElement>) => {
+    if (!selected) haptic("selection");
+    onClick?.(event);
+  };
   const content = (
     <>
       <span className={styles.icon}>
@@ -117,7 +176,7 @@ function TabBarItem({
   return (
     <ElementType
       href={href}
-      onClick={onClick}
+      onClick={press}
       type={href ? undefined : "button"}
       className={classNames(styles.item, className)}
       style={style}
