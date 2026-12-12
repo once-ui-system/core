@@ -54,6 +54,8 @@
     "statTile": 50,
     "emptyState": 51,
     "tabBar": 52,
-    "setting": 53
+    "setting": 53,
+    "themeSwitcher": 54,
+    "smartLink": 55
   }
 }

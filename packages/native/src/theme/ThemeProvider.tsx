@@ -19,8 +19,18 @@ import { DENSITIES, defaultSettings } from "./resolve";
 import { createTheme, type FontFamilies, type Insets, NO_INSETS, type OnceTheme } from "./theme";
 
 export interface ThemeProviderProps {
-  /** `"system"` follows the device's appearance. */
+  /**
+   * `"system"` follows the device's appearance. The provider keeps the theme
+   * a `ThemeSwitcher` (or `useThemeChoice().setTheme`) picks; a new value
+   * here replaces that choice.
+   */
   theme?: Theme;
+  /**
+   * Called with the theme a person picks, so the app can store it (in
+   * AsyncStorage, say) and pass it back as `theme` on the next launch: a
+   * phone has no `localStorage` for the provider to keep it in, as the web's does.
+   */
+  onThemeChange?: (theme: Theme) => void;
   /**
    * The theme `"system"` falls back to when the device reports no appearance.
    * Taken so a web app's `once-ui.config` style spreads in unchanged; on the
@@ -85,6 +95,17 @@ export interface ThemeProviderProps {
 
 const ThemeContext = createContext<OnceTheme | null>(null);
 
+export interface ThemeChoice {
+  /** The theme picked: `"system"`, `"dark"` or `"light"`. */
+  theme: Theme;
+  /** What it resolves to on this device now. */
+  resolvedTheme: "dark" | "light";
+  /** Picks a theme, as core's `useTheme().setTheme`. */
+  setTheme: (theme: Theme) => void;
+}
+
+const ThemeChoiceContext = createContext<ThemeChoice | null>(null);
+
 /**
  * Takes the style options of core's `ThemeProvider` (same names, same
  * defaults) and resolves them against the shared token export, so a native
@@ -92,7 +113,8 @@ const ThemeContext = createContext<OnceTheme | null>(null);
  * radii and type.
  */
 export function ThemeProvider({
-  theme = "system",
+  theme: themeProp = "system",
+  onThemeChange,
   defaultTheme = "dark",
   transition: _transition,
   fonts,
@@ -106,6 +128,14 @@ export function ThemeProvider({
   children,
   ...options
 }: ThemeProviderProps) {
+  // The provider owns the choice, so a ThemeSwitcher works with nothing else
+  // wired; a different `theme` from the app replaces it.
+  const [theme, setChoice] = useState<Theme>(themeProp);
+  const [lastProp, setLastProp] = useState<Theme>(themeProp);
+  if (themeProp !== lastProp) {
+    setLastProp(themeProp);
+    setChoice(themeProp);
+  }
   const deviceScheme = useColorScheme();
   // A web build rendered on the server (Expo Router's static or server output)
   // can't know the visitor's appearance, and React keeps the server's styles
@@ -141,7 +171,33 @@ export function ThemeProvider({
       customSchemeTokens(seeds, scales),
     );
   }, [key, width]);
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  const choice = useMemo<ThemeChoice>(
+    () => ({
+      theme,
+      resolvedTheme,
+      setTheme: (next) => {
+        setChoice(next);
+        onThemeChange?.(next);
+      },
+    }),
+    [theme, resolvedTheme, onThemeChange],
+  );
+  return (
+    <ThemeChoiceContext.Provider value={choice}>
+      <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+    </ThemeChoiceContext.Provider>
+  );
+}
+
+/**
+ * The theme picked and a way to change it: the native side of core's
+ * `useTheme()` (`theme`, `setTheme`), which on native is taken by the
+ * resolved theme object. Outside a `ThemeProvider`, dark and a no-op.
+ */
+export function useThemeChoice(): ThemeChoice {
+  return (
+    useContext(ThemeChoiceContext) ?? { theme: "dark", resolvedTheme: "dark", setTheme: () => {} }
+  );
 }
 
 /** The resolved theme. Outside a `ThemeProvider`, core's defaults in dark. */
