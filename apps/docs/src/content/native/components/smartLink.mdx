@@ -17,16 +17,21 @@ status: "unreleased"
 codes={[
   {
     code:
-`import { SmartLink } from "@once-ui-system/native";
+`import { Column, SmartLink } from "@once-ui-system/native";
 import { router } from "expo-router";
 
-<SmartLink onPress={() => router.push("/pricing")} suffixIcon="arrowRight">
-  See pricing
-</SmartLink>
-
-<SmartLink href="https://once-ui.com" suffixIcon="arrowUpRight">
-  Website
-</SmartLink>`,
+export function Links() {
+  return (
+    <Column gap="12">
+      <SmartLink onPress={() => router.push("/pricing")} suffixIcon="arrowRight">
+        See pricing
+      </SmartLink>
+      <SmartLink href="https://once-ui.com" suffixIcon="arrowUpRight">
+        Website
+      </SmartLink>
+    </Column>
+  );
+}`,
     language: "tsx",
     label: "SmartLink"
   }
