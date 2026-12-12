@@ -1,7 +1,7 @@
 {
  "version": "0.2.0-beta.1",
  "importFrom": "@once-ui-system/native",
- "hooks": ["useFormPending","useIcons","useNavStyle","useToast","useTheme"],
+ "hooks": ["useFormPending","useIcons","useNavStyle","useToast","useTheme","useThemeChoice"],
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
  "components": {
   "Accordion": {"purpose":"A header that shows and hides the content under it."},
@@ -70,6 +70,7 @@
   "Setting": {"purpose":"Settings row: label and description left, one control right; `axes` for X/Y pairs, `control` and `open` for a group"},
   "Skeleton": {"purpose":"A pulsing placeholder while content loads."},
   "Slider": {"purpose":"One thumb on a track."},
+  "SmartLink": {"purpose":"A text link with optional icons, in the brand colour, that opens `href` (or runs `onPress`)."},
   "Spinner": {"purpose":"Rotating loader for async and streaming states"},
   "StatTile": {"purpose":"One number that matters, with its label and context."},
   "StatTiles": {"purpose":"A strip of StatTiles."},
@@ -88,6 +89,7 @@
   "Text": {"purpose":"Body, label and display text with variant, weight and colour tokens"},
   "Textarea": {"purpose":"An `Input` that takes several lines."},
   "ThemeProvider": {"purpose":"Root provider: core's style options with core's defaults (theme, brand, neutral, solid, border, scaling…), plus fonts and the screen's safe-area insets"},
+  "ThemeSwitcher": {"purpose":"System, dark and light as three round icon buttons."},
   "Timeline": {"purpose":"Steps joined by a line, each with a dot coloured by its state."},
   "Toast": {"purpose":"A short message on a surface card that hides itself."},
   "ToastProvider": {"purpose":"Shows toasts stacked at the bottom of the screen, newest last."},

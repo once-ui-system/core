@@ -131,10 +131,13 @@ export function useOverlay({
     target?.focus({ preventScroll: true });
   }, [open, returnFocusRef]);
 
-  // Unmounted while open: still give focus back.
+  // Unmounted while open: still give focus back. A layout effect, so it
+  // happens in the same commit that removes the overlay (after the page's
+  // inert is lifted above) rather than whenever passive cleanups get flushed:
+  // until then focus sat on <body>, for a screen reader and for a test.
   const latestReturnFocusRef = useRef(returnFocusRef);
   latestReturnFocusRef.current = returnFocusRef;
-  useEffect(
+  useIsomorphicLayoutEffect(
     () => () => {
       if (!wasOpen.current) return;
       (latestReturnFocusRef.current?.current ?? returnFocusTo.current)?.focus({

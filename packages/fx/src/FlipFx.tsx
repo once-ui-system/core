@@ -1,6 +1,6 @@
 "use client";
 
-import { Flex } from "@once-ui-system/core";
+import { Flex, useReducedMotion } from "@once-ui-system/core";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { composeTransform, translateTransform } from "./internal/translate.js";
@@ -39,7 +39,23 @@ const FlipFx = ({ ref, ...props }: FlipFxProps) => {
   const [internalFlipped, setInternalFlipped] = useState(false);
   const flippedState = flipped ?? internalFlipped;
 
+  const { prefersReducedMotion } = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
+  const lastFlipped = useRef(flippedState);
+
+  // The card lifts toward the viewer half way through the turn and settles
+  // back as it lands, so the flip has depth instead of folding flat. `scale`
+  // is its own property, so it composes with the rotation and any translate.
+  useEffect(() => {
+    if (lastFlipped.current === flippedState) return;
+    lastFlipped.current = flippedState;
+    const card = cardRef.current;
+    if (!card || prefersReducedMotion || typeof card.animate !== "function") return;
+    card.animate([{ scale: "1" }, { scale: "1.06", offset: 0.4 }, { scale: "1" }], {
+      duration: timing,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+  }, [flippedState, prefersReducedMotion, timing]);
   const frontRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLDivElement>(null);
 
@@ -98,12 +114,21 @@ const FlipFx = ({ ref, ...props }: FlipFxProps) => {
       className={className}
       style={{
         transformStyle: "preserve-3d",
-        transition: `transform ${timing}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+        // Under reduced motion the card turns over at once.
+        transition: prefersReducedMotion
+          ? "none"
+          : `transform ${timing}ms cubic-bezier(0.22, 1, 0.36, 1)`,
         // The flip composes with a translate prop instead of replacing it.
+        // `perspective()` sits in the card's own transform: the `perspective`
+        // property below only gives depth to the faces inside, so the turn
+        // itself used to be drawn flat, the card narrowing to a line.
         transform:
           composeTransform(
             translateTransform(translateX, translateY),
-            flippedState && (flipDirection === "vertical" ? "rotateX(180deg)" : "rotateY(180deg)"),
+            "perspective(1200px)",
+            flipDirection === "vertical"
+              ? `rotateX(${flippedState ? 180 : 0}deg)`
+              : `rotateY(${flippedState ? 180 : 0}deg)`,
           ) ?? "none",
         perspective: "1000px",
         ...style,

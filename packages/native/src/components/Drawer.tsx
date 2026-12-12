@@ -1,8 +1,11 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
   Modal,
+  PanResponder,
+  type PanResponderGestureState,
   ScrollView,
+  StyleSheet,
   useWindowDimensions,
   View,
   type ViewStyle,
@@ -16,10 +19,30 @@ import { Heading, Text } from "./Text";
 import { useReduceMotion } from "./useReduceMotion";
 
 export interface DrawerProps {
-  /** Whether the drawer is open. The drawer never closes itself: `onClose` asks. */
+  /** Whether the drawer is open. The drawer never opens or closes itself: it asks. */
   open: boolean;
-  /** Called on the back button, a tap on the backdrop and the close button. */
-  onClose: () => void;
+  /** Called on the back button, a tap on the backdrop, the close button and a swipe closed. */
+  onClose?: () => void;
+  /**
+   * Called with the state the drawer asks for: `true` when a swipe from the
+   * edge opens it, `false` wherever `onClose` is called. Set `open` from it.
+   */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * A `left` or `right` drawer opens with a swipe from that screen edge, as
+   * side drawers do on iOS and Android: the panel follows the finger and
+   * settles open or shut on release, by how far and how fast it went. Place
+   * the drawer at the screen's root, since the edge it listens on is its
+   * parent's. A drag back on the open panel closes it.
+   */
+  swipeFromEdge?: boolean;
+  /** How far in from the edge a swipe may start, in points. Default 20. */
+  edgeWidth?: number;
+  /**
+   * Dragging the open panel towards its edge closes it. On by default for a
+   * drawer with `swipeFromEdge`.
+   */
+  swipeToClose?: boolean;
   /** The edge the drawer slides in from. */
   side?: "left" | "right" | "top" | "bottom";
   /**
@@ -47,6 +70,27 @@ export interface DrawerProps {
 
 const SIZES = { s: 20, m: 28, l: 40 } as const;
 
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+/** Slides `progress` to `value`, at once when motion is reduced. */
+function slideTo(progress: Animated.Value, value: number, reduce: boolean, done?: () => void) {
+  Animated.timing(progress, {
+    toValue: value,
+    duration: reduce ? 0 : 200,
+    useNativeDriver: nativeDriver,
+  }).start(done);
+}
+
+/**
+ * Where a released drag settles: a flick decides by its direction, a slow
+ * release by whether the panel is more than half in. `velocity` is in points
+ * per millisecond, positive towards open.
+ */
+export function settleOpen(progress: number, velocity: number): boolean {
+  if (Math.abs(velocity) > 0.5) return velocity > 0;
+  return progress > 0.5;
+}
+
 /**
  * Core's `Drawer`: a panel that slides in from one edge and floats a step in
  * from it, clear of the notch and the home indicator. Same props as core.
@@ -54,6 +98,10 @@ const SIZES = { s: 20, m: 28, l: 40 } as const;
 export function Drawer({
   open,
   onClose,
+  onOpenChange,
+  swipeFromEdge = false,
+  edgeWidth = 20,
+  swipeToClose,
   side = "right",
   size = "m",
   title,
@@ -73,6 +121,14 @@ export function Drawer({
   const progress = useRef(new Animated.Value(open ? 1 : 0)).current;
   // Stays mounted through the slide out, then unmounts.
   const [mounted, setMounted] = useState(open);
+  // A swipe from the edge is under way while the drawer is still shut: the
+  // panel follows the finger in the screen's own layer, since opening the
+  // modal mid-touch would end the touch.
+  const [dragging, setDragging] = useState(false);
+  const requestClose = () => {
+    onClose?.();
+    onOpenChange?.(false);
+  };
 
   useEffect(() => {
     if (open) setMounted(true);
@@ -98,12 +154,61 @@ export function Drawer({
   const room = horizontal
     ? window.width - edges.left - edges.right
     : window.height - edges.top - edges.bottom;
-  const extent = size === "full" ? room : Math.min(theme.space(SIZES[size]), room);
+  const extent = size === "full" ? room : Math.min(theme.space(`${SIZES[size]}rem`), room);
 
   // Slides from beyond its edge, as core's `translateX(calc(-100% - inset))`.
   const distance = extent + edges[side];
   const offscreen = side === "left" || side === "top" ? -distance : distance;
   const translate = progress.interpolate({ inputRange: [0, 1], outputRange: [offscreen, 0] });
+
+  // Swipes. `toward` is the sign of a finger moving the panel in.
+  const swipes = horizontal && swipeFromEdge;
+  const closes = horizontal && (swipeToClose ?? swipeFromEdge);
+  const toward = side === "left" ? 1 : -1;
+  const latest = useRef({ distance, open, onOpenChange, requestClose, reduceMotion });
+  latest.current = { distance, open, onOpenChange, requestClose, reduceMotion };
+  const edgePan = useMemo(() => {
+    const at = (g: PanResponderGestureState) => clamp((toward * g.dx) / latest.current.distance);
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_, g) => toward * g.dx > 4 && Math.abs(g.dx) > Math.abs(g.dy),
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: () => {
+        progress.stopAnimation();
+        progress.setValue(0);
+        setDragging(true);
+      },
+      onPanResponderMove: (_, g) => progress.setValue(at(g)),
+      onPanResponderRelease: (_, g) => {
+        if (settleOpen(at(g), toward * g.vx) && latest.current.onOpenChange) {
+          // The modal takes over from here at the same place, and the open
+          // animation finishes the slide.
+          latest.current.onOpenChange(true);
+          setDragging(false);
+        } else slideTo(progress, 0, latest.current.reduceMotion, () => setDragging(false));
+      },
+      onPanResponderTerminate: () =>
+        slideTo(progress, 0, latest.current.reduceMotion, () => setDragging(false)),
+    });
+  }, [toward, progress]);
+  const panelPan = useMemo(() => {
+    const at = (g: PanResponderGestureState) =>
+      clamp(1 + (toward * g.dx) / latest.current.distance);
+    return PanResponder.create({
+      // Only a drag towards the edge, clearly sideways: taps and vertical
+      // scrolls in the panel stay with its content.
+      onMoveShouldSetPanResponderCapture: (_, g) =>
+        toward * g.dx < -8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: () => progress.stopAnimation(),
+      onPanResponderMove: (_, g) => progress.setValue(at(g)),
+      onPanResponderRelease: (_, g) => {
+        if (settleOpen(at(g), toward * g.vx)) slideTo(progress, 1, latest.current.reduceMotion);
+        else latest.current.requestClose();
+      },
+      onPanResponderTerminate: () => slideTo(progress, 1, latest.current.reduceMotion),
+    });
+  }, [toward, progress]);
 
   const panel: ViewStyle = {
     position: "absolute",
@@ -123,62 +228,85 @@ export function Drawer({
         }),
   };
   const showHeader = !flush && !!(title || description || showClose);
+  const onClosePress = () => requestClose();
+  const content = (
+    <>
+      {showHeader && (
+        <Row paddingX="24" paddingTop="20" paddingBottom="12" gap="12" vertical="start">
+          <Column flex={1} gap="4">
+            {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
+            {description && (
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
+                {description}
+              </Text>
+            )}
+          </Column>
+          {showClose && (
+            <IconButton icon="close" variant="tertiary" aria-label="Close" onPress={onClosePress} />
+          )}
+        </Row>
+      )}
+      <ScrollView
+        style={{ flexGrow: horizontal || size === "full" ? 1 : 0 }}
+        contentContainerStyle={
+          flush
+            ? undefined
+            : {
+                paddingHorizontal: theme.space("24"),
+                paddingTop: showHeader ? 0 : theme.space("24"),
+                paddingBottom: theme.space("24"),
+              }
+        }
+      >
+        {children}
+      </ScrollView>
+      {flush && showClose && (
+        <View style={{ position: "absolute", top: theme.space("12"), right: theme.space("12") }}>
+          <IconButton icon="close" variant="secondary" aria-label="Close" onPress={onClosePress} />
+        </View>
+      )}
+      {footer && (
+        <Row paddingX="24" paddingY="16" gap="8" horizontal="end" borderTop="neutral-alpha-weak">
+          {footer}
+        </Row>
+      )}
+    </>
+  );
+  const slide = { transform: [horizontal ? { translateX: translate } : { translateY: translate }] };
 
   return (
-    <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose}>
-      <Scrim theme={theme} progress={progress} onPress={closeOnClickaway ? onClose : undefined} />
-      <Animated.View
-        accessibilityViewIsModal
-        aria-modal
-        aria-label={ariaLabel}
-        role="dialog"
-        testID={testID}
-        style={[
-          panel,
-          { transform: [horizontal ? { translateX: translate } : { translateY: translate }] },
-          style,
-        ]}
-      >
-        {showHeader && (
-          <Row paddingX="24" paddingTop="20" paddingBottom="12" gap="12" vertical="start">
-            <Column flex={1} gap="4">
-              {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
-              {description && (
-                <Text textVariant="body-default-s" onBackground="neutral-weak">
-                  {description}
-                </Text>
-              )}
-            </Column>
-            {showClose && (
-              <IconButton icon="close" variant="tertiary" aria-label="Close" onPress={onClose} />
-            )}
-          </Row>
-        )}
-        <ScrollView
-          style={{ flexGrow: horizontal || size === "full" ? 1 : 0 }}
-          contentContainerStyle={
-            flush
-              ? undefined
-              : {
-                  paddingHorizontal: theme.space("24"),
-                  paddingTop: showHeader ? 0 : theme.space("24"),
-                  paddingBottom: theme.space("24"),
-                }
-          }
+    <>
+      {swipes && !open && !mounted && (
+        <View
+          testID={testID && `${testID}-edge`}
+          style={{ position: "absolute", top: 0, bottom: 0, [side]: 0, width: edgeWidth }}
+          {...edgePan.panHandlers}
+        />
+      )}
+      {dragging && !mounted && (
+        <View style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Scrim theme={theme} progress={progress} />
+          <Animated.View style={[panel, slide, style]}>{content}</Animated.View>
+        </View>
+      )}
+      <Modal visible={mounted} transparent animationType="none" onRequestClose={requestClose}>
+        <Scrim
+          theme={theme}
+          progress={progress}
+          onPress={closeOnClickaway ? requestClose : undefined}
+        />
+        <Animated.View
+          accessibilityViewIsModal
+          aria-modal
+          aria-label={ariaLabel}
+          role="dialog"
+          testID={testID}
+          style={[panel, slide, style]}
+          {...(closes ? panelPan.panHandlers : {})}
         >
-          {children}
-        </ScrollView>
-        {flush && showClose && (
-          <View style={{ position: "absolute", top: theme.space("12"), right: theme.space("12") }}>
-            <IconButton icon="close" variant="secondary" aria-label="Close" onPress={onClose} />
-          </View>
-        )}
-        {footer && (
-          <Row paddingX="24" paddingY="16" gap="8" horizontal="end" borderTop="neutral-alpha-weak">
-            {footer}
-          </Row>
-        )}
-      </Animated.View>
-    </Modal>
+          {content}
+        </Animated.View>
+      </Modal>
+    </>
   );
 }

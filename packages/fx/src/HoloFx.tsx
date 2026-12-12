@@ -38,7 +38,7 @@ const formatMask = (maskPosition: string = "100 200"): string => {
   const [x, y] = maskPosition.split(" ");
   const formattedX = `${x}%`;
   const formattedY = `${y ? y : x}%`;
-  return `radial-gradient(ellipse ${formattedX} ${formattedY} at var(--gradient-pos-x, 50%) var(--gradient-pos-y, 50%), black 50%, transparent 100%)`;
+  return `radial-gradient(ellipse ${formattedX} ${formattedY} at var(--holo-x, 50%) var(--holo-y, 50%), black 50%, transparent 100%)`;
 };
 
 const getMaskStyle = (mask?: MaskOptions): string => {
@@ -100,8 +100,31 @@ const HoloFx = ({
     mask: getMaskStyle(texture?.mask),
   };
 
+  // The light follows the pointer with a little lag, eased each frame,
+  // instead of jumping to it. The masks are centred where the pointer is on
+  // the card (--holo-x/y, 0-100%); before, they read the -100..100 offset the
+  // texture uses, so at the card's centre the light sat in its top-left corner.
   useEffect(() => {
     if (!isActive) return;
+
+    const target = { x: 50, y: 50 };
+    const current = { x: 50, y: 50 };
+    let frame: number | null = null;
+
+    const step = () => {
+      frame = null;
+      const element = internalRef.current;
+      if (!element) return;
+      current.x += (target.x - current.x) * 0.18;
+      current.y += (target.y - current.y) * 0.18;
+      element.style.setProperty("--holo-x", `${current.x.toFixed(2)}%`);
+      element.style.setProperty("--holo-y", `${current.y.toFixed(2)}%`);
+      element.style.setProperty("--gradient-pos-x", `${((current.x - 50) * 2).toFixed(2)}%`);
+      element.style.setProperty("--gradient-pos-y", `${((current.y - 50) * 2).toFixed(2)}%`);
+      if (Math.abs(target.x - current.x) > 0.05 || Math.abs(target.y - current.y) > 0.05) {
+        frame = requestAnimationFrame(step);
+      }
+    };
 
     const handleMouseMove = (event: MouseEvent) => {
       const now = Date.now();
@@ -112,23 +135,17 @@ const HoloFx = ({
       if (!element) return;
 
       const rect = element.getBoundingClientRect();
-      const offsetX = event.clientX - rect.left;
-      const offsetY = event.clientY - rect.top;
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-
-      const deltaX = ((offsetX - centerX) / centerX) * 100;
-      const deltaY = ((offsetY - centerY) / centerY) * 100;
-
-      element.style.setProperty("--gradient-pos-x", `${deltaX}%`);
-      element.style.setProperty("--gradient-pos-y", `${deltaY}%`);
+      if (rect.width === 0 || rect.height === 0) return;
+      target.x = ((event.clientX - rect.left) / rect.width) * 100;
+      target.y = ((event.clientY - rect.top) / rect.height) * 100;
+      if (frame === null) frame = requestAnimationFrame(step);
     };
 
     document.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
+      if (frame !== null) cancelAnimationFrame(frame);
     };
   }, [isActive]);
 

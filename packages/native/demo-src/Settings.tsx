@@ -7,8 +7,10 @@ import {
   Select,
   Setting,
   Slider,
+  SmartLink,
   Switch,
   Text,
+  ThemeSwitcher,
   useTheme,
 } from "../src";
 
@@ -25,6 +27,9 @@ export function Settings() {
           <Text textVariant="label-default-s" onBackground="neutral-weak" paddingX="12">
             Notifications
           </Text>
+          <Setting variant="pill" label="Appearance">
+            <ThemeSwitcher />
+          </Setting>
           <Setting variant="pill" label="Push notifications" info="When a booking comes in">
             <Switch checked={push} onCheckedChange={setPush} />
           </Setting>
@@ -78,6 +83,9 @@ export function Settings() {
             ]}
           />
         </Column>
+        <SmartLink href="https://once-ui.com/native" suffixIcon="arrowUpRight">
+          Read the docs
+        </SmartLink>
       </Column>
     </ScrollView>
   );

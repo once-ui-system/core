@@ -183,11 +183,31 @@ export function schemeAlphaVariants(scheme: SchemeRamp): Record<string, string> 
   };
 }
 
-/** Any colour `parseSeed` reads, as hex; anything else unchanged. */
+/**
+ * The alpha a colour carries: `rgba()`'s fourth part, `oklch()`'s `/ a`, as a
+ * fraction or a percentage. `undefined` when it has none or is opaque.
+ */
+function parseAlpha(value: string): number | undefined {
+  const v = value.trim();
+  const read = (part: string | undefined) => {
+    if (part === undefined) return undefined;
+    const n = part.endsWith("%") ? parseFloat(part) / 100 : parseFloat(part);
+    return Number.isNaN(n) || n >= 1 ? undefined : clamp01(n);
+  };
+  const rgb = v.match(/^rgba?\(([^)]+)\)$/i);
+  if (rgb) return read(rgb[1].split(/[\s,/]+/).filter(Boolean)[3]);
+  const oklch = v.match(/\/\s*([\d.]+%?)\s*\)$/);
+  return oklch ? read(oklch[1]) : undefined;
+}
+
+/**
+ * Any colour `parseSeed` reads, as hex, keeping its alpha as an 8-digit hex
+ * (a scale's `600-15` is translucent); anything else unchanged.
+ */
 export function toHex(value: string): string {
   if (value.startsWith("#")) return value;
   const lch = parseSeed(value);
-  return lch ? format(lch) : value;
+  return lch ? format(lch, parseAlpha(value)) : value;
 }
 
 /** The schemes an app can supply with `brand`, `accent` or `neutral` set to `"custom"`. */

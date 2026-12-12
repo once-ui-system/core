@@ -61,7 +61,9 @@ const SLICE_MEDIAN = 800;
 // stay out of AppShell's slice (appSettingsSections takes them).
 // +5,000 (10 Dec 2026): AuthFlow, and app.json's auth section (AuthSpec) in
 // AppShell's slice. The adapters' provider client shapes are not in a slice.
-const SLICE_TOTAL = 344_500;
+// +500 (11 Dec 2026): CountFx's roll props (`from`, `motionBlur`, `direction`,
+// `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
+const SLICE_TOTAL = 345_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

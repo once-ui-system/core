@@ -72,7 +72,7 @@ export const CountdownFxEffects = () => {
         <CountdownFx
           targetDate={new Date(Date.now() + 2 * 60 * 60 * 1000)}
           textVariant="display-strong-m"
-          effect="smooth"
+          effect="roll"
         />
       </Column>
       <Column gap="8">

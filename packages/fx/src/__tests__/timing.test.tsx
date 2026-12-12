@@ -23,7 +23,8 @@ describe("time is milliseconds, speed a multiplier", () => {
     act(() => void vi.advanceTimersByTime(0));
     const shine = r(<ShineFx duration={1200}>s</ShineFx>).container
       .firstElementChild as HTMLElement;
-    expect(shine.style.animationDuration).toBe("1200ms");
+    // A 1200ms sweep, then a rest as long: one 2400ms cycle.
+    expect(shine.style.animationDuration).toBe("2400ms");
   });
 
   it("GlitchFx speed sets the glitch cycle", () => {

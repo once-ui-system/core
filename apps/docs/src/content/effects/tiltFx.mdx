@@ -114,7 +114,8 @@ See [useReducedMotion](/hooks/useReducedMotion) for details.
   component="TiltFx"
   describe={{
     children: "What tilts toward the pointer.",
-    intensity: "How far it tilts.",
+    intensity: "How far it tilts. It follows the pointer on a spring and settles back flat, with a small overshoot, when the pointer leaves.",
+    light: "A soft highlight that follows the pointer across the face. On by default.",
     reducedMotion: "\"auto\" follows the reader's system setting, which is the right default for anything ambient.",
   }}
   content={[

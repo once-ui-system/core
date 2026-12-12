@@ -1,6 +1,6 @@
 .overlay {
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
 }
 
@@ -18,7 +18,9 @@
 
             .shine {
                 transform: translateX(-1px) translateY(-1px);
-                opacity: var(--light-opacity);
+                // Was `--light-opacity`, a variable nothing set, so the shine
+                // layer never showed.
+                opacity: var(--shine-opacity);
                 z-index: 2;
             }
 

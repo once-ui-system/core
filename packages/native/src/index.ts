@@ -180,6 +180,7 @@ export { Option, type OptionProps, Select, type SelectProps } from "./components
 export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
+export { SmartLink, type SmartLinkProps } from "./components/SmartLink";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
 export {
   StatTile,
@@ -220,6 +221,11 @@ export {
 } from "./components/Tabs";
 export { Tag, type TagProps } from "./components/Tag";
 export { Heading, type HeadingProps, Text, type TextProps } from "./components/Text";
+export {
+  ThemeSwitcher,
+  type ThemeSwitcherLabels,
+  type ThemeSwitcherProps,
+} from "./components/ThemeSwitcher";
 export { Timeline, type TimelineItem, type TimelineProps } from "./components/Timeline";
 export {
   Toast,
@@ -251,7 +257,13 @@ export {
   type TokenValue,
   tokens,
 } from "./theme/resolve";
-export { ThemeProvider, type ThemeProviderProps, useTheme } from "./theme/ThemeProvider";
+export {
+  type ThemeChoice,
+  ThemeProvider,
+  type ThemeProviderProps,
+  useTheme,
+  useThemeChoice,
+} from "./theme/ThemeProvider";
 export {
   type Breakpoints,
   createTheme,

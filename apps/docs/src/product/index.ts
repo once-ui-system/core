@@ -14,6 +14,7 @@ export * from "./CopyPage";
 export * from "./CountdownFxExample";
 export * from "./CountFxDecimalExample";
 export * from "./CountFxExample";
+export * from "./CountFxRollExample";
 export * from "./Cta";
 export * from "./DataTableExamples";
 export * from "./DatePickerExamples";

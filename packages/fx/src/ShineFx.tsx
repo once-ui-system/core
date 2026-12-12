@@ -7,7 +7,9 @@ import styles from "./ShineFx.module.scss";
 
 export interface ShineFxProps extends Omit<React.ComponentProps<typeof Text>, "ref"> {
   ref?: React.Ref<HTMLSpanElement>;
-  /** Milliseconds one sweep takes. Was `speed` until 3.0 (and seconds until 2.0). */
+  /**
+   * Milliseconds one sweep takes; each sweep is followed by a rest as long. Was `speed` until 3.0 (and seconds until 2.0).
+   */
   duration?: number;
   disabled?: boolean;
   inverse?: boolean;
@@ -18,7 +20,7 @@ export interface ShineFxProps extends Omit<React.ComponentProps<typeof Text>, "r
 
 const ShineFx = ({
   ref,
-  duration = 1000,
+  duration = 2000,
   disabled = false,
   inverse = false,
   baseOpacity = 0.3,
@@ -30,7 +32,8 @@ const ShineFx = ({
 }: ShineFxProps) => {
   const { shouldAnimate } = useReducedMotion(reducedMotion);
   const isDisabled = disabled || !shouldAnimate;
-  const animationDuration = `${duration}ms`;
+  // The keyframes sweep in the first half of the cycle and rest in the second.
+  const animationDuration = `${duration * 2}ms`;
 
   return (
     <Text
