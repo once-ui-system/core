@@ -1213,7 +1213,7 @@
         "safe-area-right": "env(safe-area-inset-right, 0px)",
         "safe-area-bottom": "env(safe-area-inset-bottom, 0px)",
         "safe-area-left": "env(safe-area-inset-left, 0px)",
-        "touch-target": "2.75rem"
+        "touch-target": "max(2.75rem, 44px)"
       }
     },
     {
@@ -1778,7 +1778,7 @@
         "line-height-label-multiplier": 1,
         "font-scaling-desktop": "16px",
         "font-scaling-tablet": "16px",
-        "font-scaling-mobile": "15px",
+        "font-scaling-mobile": "16px",
         "cursor-interactive": "pointer",
         "solid-inset-distance": 0,
         "solid-inset-size": 0,

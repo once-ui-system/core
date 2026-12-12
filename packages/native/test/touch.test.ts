@@ -6,9 +6,11 @@ describe("touchSlop", () => {
   const phone = createTheme({ ...defaultSettings, theme: "light" }, 390);
   const tablet = createTheme({ ...defaultSettings, theme: "light" }, 900);
 
-  it("grows a small control to core's 2.75rem touch target", () => {
-    // 2.75rem at 15pt rem on phones is 41.25pt; a 24pt control gets 8.625pt each side.
-    expect(touchSlop(phone, 24)).toEqual({ top: 8.625, bottom: 8.625, left: 8.625, right: 8.625 });
+  it("grows a small control to core's touch target, never under 44pt", () => {
+    // max(2.75rem, 44px): 44pt at the 16pt phone rem; a 24pt control gets 10pt each side.
+    expect(touchSlop(phone, 24)).toEqual({ top: 10, bottom: 10, left: 10, right: 10 });
+    const small = createTheme({ ...defaultSettings, theme: "light", mobileSize: "13" }, 390);
+    expect(touchSlop(small, 24)).toEqual({ top: 10, bottom: 10, left: 10, right: 10 });
     expect(touchSlop(tablet, 24, Number.POSITIVE_INFINITY)).toEqual({
       top: 10,
       bottom: 10,
