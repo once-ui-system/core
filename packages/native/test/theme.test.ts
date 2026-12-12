@@ -71,3 +71,20 @@ describe("theme", () => {
     expect(s.elevation).toBeGreaterThan(0);
   });
 });
+
+describe("custom scales keep their alpha", () => {
+  it("turns rgba() and oklch() alpha steps into 8-digit hex, not opaque", async () => {
+    const { customSchemeTokens, toHex } = await import("../src/theme/colorScheme");
+    expect(toHex("rgba(144,134,123,0.15)")).toMatch(/^#[0-9a-f]{6}26$/);
+    expect(toHex("rgb(144 134 123 / 30%)")).toMatch(/^#[0-9a-f]{6}4d$/);
+    expect(toHex("oklch(0.6 0.02 70 / 0.5)")).toMatch(/^#[0-9a-f]{6}80$/);
+    expect(toHex("rgb(144,134,123)")).toMatch(/^#[0-9a-f]{6}$/);
+    const tokens = customSchemeTokens(
+      {},
+      { neutral: { 600: "rgb(144,134,123)", "600-15": "rgba(144,134,123,0.15)" } },
+    );
+    expect(tokens["scheme-neutral-600-15"]).toMatch(/26$/);
+    // The steps left out are still made from 600.
+    expect(tokens["scheme-neutral-600-30"]).toMatch(/4d$/);
+  });
+});
