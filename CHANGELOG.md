@@ -38,6 +38,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `StylePanelSite` tiles (blocks): the sample button scales down on a narrow tile (four to a row on a phone, with a long label), and sits half of cartoon's offset shadow up and left, so the button and its shadow stay inside the tile.
 - `Sidebar` folded to a rail sizes itself from the Navs in `SidebarContent` only. A Nav in the header that holds just the mark kept the theme's density and widened a compact rail to 64px, which pushed its icons off centre.
 - `NavSection` in a rail folded to icons shows a short line under the icon column where its heading was, so the space it keeps (rows don't jump when the rail opens) reads as a break between groups, not a missing row.
 - `consentReturnHost` and `consentClientAvatar` (blocks) can be called in a server consent page. They lived in the `"use client"` OAuthConsent module, so on the server they were client references and calling one threw (React #441). They now sit in their own module, exported from the same place.
