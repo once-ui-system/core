@@ -1,10 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Nav } from "../components/Nav";
 import { NavItem } from "../components/NavItem";
 import { Sidebar, SidebarContent, SidebarProvider } from "../components/Sidebar";
 import { TabBar, TabBarItem, TabBarSidebarTrigger } from "../components/TabBar";
+import styles from "../components/TabBar.module.scss";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
 
@@ -95,5 +96,63 @@ describe("TabBarSidebarTrigger on a phone", () => {
     expect(dialog.getAttribute("data-side")).toBe("bottom");
     fireEvent.click(await screen.findByRole("link", { name: "Settings" }));
     expect(more.getAttribute("aria-expanded")).toBe("false");
+  });
+});
+
+describe("TabBar on a phone, native feel", () => {
+  it("floats as a pill, the spacer making room for its inset", () => {
+    render(
+      <TabBar aria-label="Product" variant="floating">
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    expect(screen.getByRole("navigation")).toHaveClass(styles.floating);
+    expect(document.querySelector(`.${styles.spacer}`)).toHaveClass(styles.floating);
+  });
+
+  it("slides away while the page scrolls down and comes back on the way up", () => {
+    render(
+      <TabBar aria-label="Product" hideOnScroll>
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    const nav = screen.getByRole("navigation");
+    const scrollTo = (y: number) =>
+      act(() => {
+        Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+        window.dispatchEvent(new Event("scroll"));
+      });
+    scrollTo(400);
+    expect(nav).toHaveAttribute("data-hidden");
+    scrollTo(380);
+    expect(nav).not.toHaveAttribute("data-hidden");
+    scrollTo(0);
+  });
+
+  it("ticks when the place changes, not on the current one", async () => {
+    const vibrate = vi.fn();
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      writable: true,
+      value: vibrate,
+    });
+    render(
+      <TabBar aria-label="Product">
+        <TabBarItem icon="home" label="Overview" selected onClick={() => {}} />
+        <TabBarItem icon="people" label="Clients" onClick={() => {}} />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Overview" }));
+    expect(vibrate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Clients" }));
+    expect(vibrate).toHaveBeenCalledTimes(1);
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
   });
 });

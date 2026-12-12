@@ -97,6 +97,19 @@ An app with no Sidebar drawer ends the bar with `TabBarMore`. It opens a bottom 
 
 The bar sits over the page, so it leaves a `spacer` of its own height where it is rendered: put it at the end of the scrolling column and the last content never hides under it. The spacer shows and hides with the bar, and both leave room for the phone's safe area at the bottom. Pass `spacer={false}` when your layout already makes room.
 
+## Floating, and out of the way
+
+`variant="floating"` draws the bar as a translucent pill a step in from the
+edges and the home indicator, the page showing through it, as Instagram's
+and iOS 26's bars do. The default, `docked`, runs edge to edge behind a
+hairline. `hideOnScroll` slides the bar away while the page scrolls down and
+brings it back on the first scroll up.
+
+On a touch screen an item sinks a little as it is pressed, and changing place
+gives a light haptic tick where the phone allows it (Android, iOS Safari,
+Capacitor; `data-haptics="off"` on `<html>` or reduced motion turns it off).
+The same tick is `haptic()` from `@once-ui-system/core` for your own controls.
+
 ## Accessibility
 
 The bar is a `nav`; give it an `aria-label`. The current item carries `aria-current="page"`, a badge's count is read as "3 unread", and the More trigger reports `aria-haspopup="dialog"` and whether the drawer is open.
@@ -108,6 +121,8 @@ The bar is a `nav`; give it an `aria-label`. The current item carries `aria-curr
   describe={{
     showBelow: "Shown at and below this breakpoint, hidden above it. false shows it always.",
     spacer: "Leave room for the bar where it is rendered. Default true.",
+    variant: "docked (edge to edge) or floating (a translucent pill). Default docked.",
+    hideOnScroll: "Slide away while the page scrolls down, back on scroll up. Default false.",
   }}
 />
 
