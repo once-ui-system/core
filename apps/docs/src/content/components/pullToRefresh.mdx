@@ -1,0 +1,53 @@
+---
+title: "PullToRefresh"
+summary: "Pull a phone screen down from the top to reload it, as a native list does."
+updatedAt: "2026-12-12"
+docs: "once-ui/components/pullToRefresh.mdx"
+github: "components/PullToRefresh.tsx"
+navLabel: "PullToRefresh"
+navIcon: "components"
+---
+
+Wrap a screen whose data can go stale. On a touch screen, pulling it down from
+the top makes the content follow the finger with some resistance. Once letting
+go would refresh, the arrow turns and the phone gives a light tick. When you let
+go, a spinner holds the content down until `onRefresh` settles. An installed web
+app has no reload button, so this is how people refresh it.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`"use client";
+import { PullToRefresh } from "@once-ui-system/core";
+import { useRouter } from "next/navigation";
+
+export function Bookings({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  return <PullToRefresh onRefresh={() => router.refresh()}>{children}</PullToRefresh>;
+}`,
+      language: "tsx",
+      label: "Next.js"
+    }
+  ]}
+/>
+
+It only takes the gesture when the page, and every scrolling box above the
+touch, is at the top. Otherwise the drag scrolls as usual. A mouse and a
+keyboard reload the page their own way. `onRefresh` can return a promise; while
+it is pending, a screen reader hears `refreshingLabel` ("Refreshing").
+
+## API reference
+
+<PropsTable
+  component="PullToRefresh"
+  describe={{
+    onRefresh: "Called when a pull passes the threshold and is let go. A promise keeps the spinner until it settles.",
+    threshold: "How far, in px, the content must be pulled. Default 64.",
+    disabled: "Turn the gesture off.",
+    refreshingLabel: "Read out while it refreshes. Default Refreshing.",
+    children: "The screen's content.",
+  }}
+/>

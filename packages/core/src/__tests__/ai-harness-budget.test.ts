@@ -93,7 +93,8 @@ describe("ai harness byte budgets", () => {
     // 4,850 (7 Dec 2026): the billing blocks' names.
     // 4,950 (9 Dec 2026): useForm and LabelsProvider (3.5's app-depth gaps).
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_050)).toBeNull();
+    // 5,100 (12 Dec 2026): PullToRefresh.
+    expect(over(path.join(AI, "index.md"), 5_100)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

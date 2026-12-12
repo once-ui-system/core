@@ -78,6 +78,8 @@ const NOT_A_TYPE = new Set([
   "Message",
   "Messages",
   "Preview",
+  // PullToRefresh's default `refreshingLabel`
+  "Refreshing",
   "Remove",
   "Retry",
   "Send",

@@ -1086,6 +1086,11 @@
     "tags": ["seo"],
     "pairsWith": ["Meta"]
   },
+  "PullToRefresh": {
+    "purpose": "Pull a phone screen down from the top to reload its data; spinner holds until onRefresh settles",
+    "tags": ["feedback", "layout"],
+    "pairsWith": ["Column", "Spinner", "Table"]
+  },
   "Scroller": {
     "purpose": "Scrolling row with arrows and fades; track props make a carousel track, auto a marquee (2.x AutoScroll)",
     "tags": ["layout"],
