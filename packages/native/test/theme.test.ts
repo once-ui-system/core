@@ -32,11 +32,11 @@ describe("theme", () => {
   it("uses the phone breakpoint and root size on narrow screens", () => {
     const phone = createTheme(dark, 390);
     const desktop = createTheme(dark, 1440);
-    expect(phone.rem).toBe(15);
+    expect(phone.rem).toBe(16);
     expect(desktop.rem).toBe(16);
     // responsive-space-m is static-space-24 on desktop, static-space-12 on phones.
     expect(desktop.space("m")).toBe(24);
-    expect(phone.space("m")).toBe(12 * (15 / 16));
+    expect(phone.space("m")).toBe(12);
     expect(createTheme({ ...dark, mobileSize: "17" }, 390).rem).toBe(17);
   });
 

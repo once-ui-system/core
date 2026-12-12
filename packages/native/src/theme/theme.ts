@@ -63,7 +63,7 @@ export interface OnceTheme {
   insets: Insets;
   /** The size a control takes when given none: the density's (m when normal). */
   controlSize: "s" | "m" | "l";
-  /** px per rem for this screen: 15 on phones, 16 on tablets, as on the web. */
+  /** px per rem for this screen: 16 on phones and tablets by default, as on the web (`mobileSize`, `tabletSize`). */
   rem: number;
   /** Every resolved token, by its CSS name without `--`. */
   tokens: Record<string, TokenValue>;
