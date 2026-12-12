@@ -1,0 +1,52 @@
+---
+title: "SmartLink"
+summary: "A text link with optional icons, for React Native."
+updatedAt: "2026-12-12"
+docs: "once-ui/native/components/smartLink.mdx"
+github: "packages/native/src/components/SmartLink.tsx"
+navLabel: "SmartLink"
+navIcon: "components"
+status: "unreleased"
+---
+
+`SmartLink` is a text link in the brand colour, with optional icons. It opens `href` with `Linking`, or runs `onPress` (a router's `push`). See the [web SmartLink](/components/smartLink) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { SmartLink } from "@once-ui-system/native";
+import { router } from "expo-router";
+
+<SmartLink onPress={() => router.push("/pricing")} suffixIcon="arrowRight">
+  See pricing
+</SmartLink>
+
+<SmartLink href="https://once-ui.com" suffixIcon="arrowUpRight">
+  Website
+</SmartLink>`,
+    language: "tsx",
+    label: "SmartLink"
+  }
+]} />
+
+## Differences from the web
+
+- Native text inherits no size, so `textVariant` sets it (`body-default-m` by default).
+- A pressable cannot sit inside a sentence. For a link in running text, nest a `Text` with `onPress` and `accessibilityRole="link"`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` | | Opened with `Linking` when there is no `onPress`. |
+| `onPress` | `(event) => void` | | Runs instead of opening `href`. |
+| `prefixIcon` | `IconName \| ReactNode` | | Icon before the text. |
+| `suffixIcon` | `IconName \| ReactNode` | | Icon after the text. |
+| `iconSize` | `TShirtSizes` | `"xs"` | The icons' size. |
+| `selected` | `boolean` | `false` | The current page: underlined, strong neutral. |
+| `unstyled` | `boolean` | `false` | No link colour or side padding. |
+| `textVariant` | `TextVariant` | `"body-default-m"` | The text style. |
+| `fillWidth` | `boolean` | `false` | Takes the full width, text on one line. |

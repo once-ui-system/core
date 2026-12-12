@@ -1,0 +1,35 @@
+{
+ "name": "SmartLink",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A text link with optional icons, in the brand colour, that opens `href` (or runs `onPress`).",
+ "mixins": [],
+ "props": {
+  "href": "string",
+  "onPress": "(event: GestureResponderEvent) => void",
+  "onClick": "() => void",
+  "prefixIcon": "IconSlot",
+  "suffixIcon": "IconSlot",
+  "iconSize": "TShirtSizes = \"xs\"",
+  "selected": "boolean = false",
+  "unstyled": "boolean = false",
+  "textVariant": "TextVariant = \"body-default-m\"",
+  "fillWidth": "boolean = false",
+  "children": "!ReactNode",
+  "aria-label": "string",
+  "style": "ViewStyle",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "IconSlot": "IconName | ReactNode",
+  "TextSize": "TShirtSizes",
+  "TextType": "\"body\" | \"heading\" | \"display\" | \"label\" | \"code\"",
+  "TextVariant": "`${TextType}-${TextWeight}-${TextSize}`",
+  "TextWeight": "\"default\" | \"normal\" | \"medium\" | \"strong\"",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}

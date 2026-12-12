@@ -1,4 +1,4 @@
-import { Card, Column, Icon, Line, Text } from "@once-ui-system/native";
+import { Card, Column, Icon, Line, Setting, Text, ThemeSwitcher } from "@once-ui-system/native";
 import { router } from "expo-router";
 import { Fragment } from "react";
 import { Screen } from "../../../components/Screen";
@@ -11,6 +11,11 @@ export default function SettingsScreen() {
   const items = group && "items" in group ? group.items : [];
   return (
     <Screen title="Settings">
+      {/* Sets the theme on the root ThemeProvider. To keep it across launches,
+          give the provider onThemeChange, store the theme, and pass it back as theme. */}
+      <Setting variant="pill" label="Appearance">
+        <ThemeSwitcher />
+      </Setting>
       <Column background="surface" border radius="l" overflow="hidden">
         {items.map((link, index) => (
           <Fragment key={link.href}>

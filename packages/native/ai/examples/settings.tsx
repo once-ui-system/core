@@ -18,6 +18,7 @@ import {
   Setting,
   Switch,
   Text,
+  ThemeSwitcher,
   useToast,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
@@ -79,6 +80,9 @@ export function SettingsScreen() {
           </Section>
 
           <Section title="Preferences">
+            <Setting variant="pill" label="Appearance">
+              <ThemeSwitcher />
+            </Setting>
             <Setting variant="pill" label="Language">
               <Select
                 value={language}

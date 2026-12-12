@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Pressable, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
-import { useControlLabel, useControlRadius } from "./ControlContext";
+import { useControlFill, useControlLabel, useControlRadius } from "./ControlContext";
 import { Row, useOwnWidth } from "./Flex";
 import { type IconSlot, renderIcon } from "./Icon";
 import { Text } from "./Text";
@@ -62,6 +62,8 @@ export function SegmentedControl({
   const height = theme.space("32");
   const settingLabel = useControlLabel();
   const pill = useControlRadius() === "full";
+  // In a Setting row (a row, not a column) stretching does not widen it: grow instead.
+  const fill = useControlFill();
 
   return (
     <Row
@@ -71,7 +73,12 @@ export function SegmentedControl({
       padding={compact ? undefined : "2"}
       radius={pill ? "full" : "l"}
       border={compact ? undefined : "neutral-alpha-weak"}
-      style={[fillWidth ? { alignSelf: "stretch" } : ownWidth, style ?? {}]}
+      style={[
+        fillWidth
+          ? { alignSelf: "stretch", ...(fill && { flexGrow: 1, flexShrink: 1 }) }
+          : ownWidth,
+        style ?? {},
+      ]}
       testID={testID}
     >
       {buttons.map((b) => {
