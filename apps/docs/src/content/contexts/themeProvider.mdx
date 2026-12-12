@@ -367,7 +367,7 @@ the fields built on it follow it once their `s` size lands.
 
 ## Root font size and cursor
 
-`desktopSize`, `tabletSize` and `mobileSize` set the root font size, in px, for each width range, which is what every `rem` in the system resolves to. `cursorInteractive` sets the cursor over buttons, links and other interactive elements. They have no defaults of their own: left unset, nothing is written to `<html>` and the stylesheet's values apply (16px, 16px, 15px and `pointer`).
+`desktopSize`, `tabletSize` and `mobileSize` set the root font size, in px, for each width range, which is what every `rem` in the system resolves to. `cursorInteractive` sets the cursor over buttons, links and other interactive elements. They have no defaults of their own: left unset, nothing is written to `<html>` and the stylesheet's values apply (16px, 16px, 16px and `pointer`).
 
 ```tsx
 <ThemeProvider desktopSize="17" mobileSize="14" cursorInteractive="default">
@@ -428,7 +428,7 @@ and `remove` may return a promise; nothing waits on them.
     ["bodyLineHeight", ["90", "100", "110", "120"], "100"],
     ["desktopSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px above 1024px. Unset, the stylesheet's 16px applies."],
     ["tabletSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px from 769px to 1024px. Unset, the stylesheet's 16px applies."],
-    ["mobileSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px at 768px and below. Unset, the stylesheet's 15px applies."],
+    ["mobileSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px at 768px and below. Unset, the stylesheet's 16px applies."],
     ["cursorInteractive", ["pointer", "default"], "-", "The cursor over interactive elements. Unset, the stylesheet's pointer applies."],
     ["cursor", ["soft", "rounded", "dot", "system"], "-", "A cursor preset for the whole app. Unset, the browser's own cursors."],
     ["brandSeed", "string", "-", "A colour to generate the brand scheme from. Implies brand=\"custom\" when brand is not set."],
