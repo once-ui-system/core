@@ -36,6 +36,16 @@ describe("MascotLoader", () => {
     expect(status.textContent).toContain("Still opening your workspace");
   });
 
+  it("spins the mascot only while it hops", () => {
+    vi.useFakeTimers();
+    const { container } = render(<MascotLoader waitAfter={1000} />);
+    expect(container.querySelectorAll('[data-loader-motion="spin"]')).toHaveLength(1);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(container.querySelector("[data-loader-motion]")).toBeNull();
+  });
+
   it("jumps when done and calls onComplete once it lands", () => {
     vi.useFakeTimers();
     const onComplete = vi.fn();

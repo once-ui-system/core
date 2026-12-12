@@ -7,7 +7,7 @@ import { Text } from "../../components/Text.js";
 import { VisuallyHidden } from "../../components/VisuallyHidden.js";
 import type { LeafPropsOf } from "../../interfaces.js";
 import type { CSSUnit } from "../../types.js";
-import { Mascot, type MascotProps } from "./Mascot.js";
+import { Mascot, type MascotProps, mascotLook } from "./Mascot.js";
 import styles from "./MascotLoader.module.scss";
 
 /** Where the loader is: hopping, waiting past `waitAfter`, or arriving once `done`. */
@@ -38,6 +38,14 @@ export interface MascotLoaderProps extends Omit<LeafPropsOf<"div">, "children"> 
 /** How long the arrive jump takes, in ms; `onComplete` fires when it lands. */
 const ARRIVE_MS = 640;
 
+const SCHEMES = new Set(["brand", "accent", "neutral"]);
+
+/** The mascot's colour as CSS, for the speed arcs beside it. */
+function mascotColor(seed: string | number, color: MascotProps["color"]) {
+  const value = String(color ?? mascotLook(seed).color ?? "brand");
+  return SCHEMES.has(value) ? `var(--function-${value}-500)` : value;
+}
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   typeof window.matchMedia === "function" &&
@@ -45,7 +53,9 @@ const prefersReducedMotion = () =>
 
 /**
  * A product's mascot on an empty page while something loads, such as the
- * dashboard after sign-in. It hops (squash, leap, land) while it loads; after
+ * dashboard after sign-in. While it loads it hops twice and then jumps and
+ * spins (the face turns round the head with speed arcs either side; what it
+ * wears lifts off and lands late; the eyes shut on each landing); after
  * `waitAfter` it settles, looks around thinking and shows `status`; when
  * `done` turns on it jumps once, happy, and `onComplete` fires as it lands, so
  * the next screen can fade in. Under reduced motion it stands still and only
@@ -100,12 +110,22 @@ const MascotLoader = ({
       role="status"
       data-phase={phase}
       className={classNames(styles.loader, className)}
-      style={{ ...style, ["--mascot-loader-size" as string]: height }}
+      style={{
+        ...style,
+        ["--mascot-loader-size" as string]: height,
+        ["--mascot-loader-color" as string]: mascotColor(seed, mascot?.color),
+      }}
       {...flex}
     >
       <VisuallyHidden>{ariaLabel}</VisuallyHidden>
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.body}>
+          <svg className={styles.swish} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <path d="M12 62Q-6 104 12 146" strokeWidth={6} />
+            <path d="M0 80Q-10 104 0 128" strokeWidth={4} />
+            <path d="M188 62Q206 104 188 146" strokeWidth={6} />
+            <path d="M200 80Q210 104 200 128" strokeWidth={4} />
+          </svg>
           <Mascot
             seed={seed}
             {...mascot}
@@ -116,6 +136,7 @@ const MascotLoader = ({
             shadow={false}
             poke={false}
             lookAt={mascot?.lookAt ?? "center"}
+            data-loader-motion={phase === "hop" ? "spin" : undefined}
             aria-hidden="true"
           />
         </div>
