@@ -160,6 +160,12 @@ export function remFor(resolved: Record<string, TokenValue>, width: number, file
 export function toPx(value: TokenValue | undefined, rem: number): number | undefined {
   if (typeof value === "number") return value;
   if (typeof value !== "string") return undefined;
+  // `max(2.75rem, 44px)` (the touch target's floor): the largest of its parts.
+  const max = value.match(/^max\((.+)\)$/);
+  if (max) {
+    const parts = max[1].split(",").map((part) => toPx(part.trim(), rem));
+    return parts.every((part) => part !== undefined) ? Math.max(...(parts as number[])) : undefined;
+  }
   const m = value.match(/^(-?[\d.]+)(rem|px)?$/);
   if (!m) return undefined;
   const n = Number.parseFloat(m[1]);
