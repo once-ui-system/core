@@ -5,7 +5,11 @@
  "mixins": [],
  "props": {
   "open": "!boolean",
-  "onClose": "!() => void",
+  "onClose": "() => void",
+  "onOpenChange": "(open: boolean) => void",
+  "swipeFromEdge": "boolean = false",
+  "edgeWidth": "number = 20",
+  "swipeToClose": "boolean",
   "side": "\"left\" | \"right\" | \"top\" | \"bottom\" = \"right\"",
   "size": "\"s\" | \"m\" | \"l\" | \"full\" = \"m\"",
   "title": "ReactNode",
