@@ -1,0 +1,134 @@
+// Hop: squash, leap, land on a 900 ms loop. Wait: a slow breathe while the
+// mascot thinks. Arrive: one happy jump. The floor shadow shrinks as it rises.
+
+.loader {
+  --mascot-loader-size: 128px;
+  --mascot-loader-leap: calc(var(--mascot-loader-size) * 0.22);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--mascot-loader-leap);
+}
+
+.body {
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.floor {
+  width: calc(var(--mascot-loader-size) * 0.62);
+  height: calc(var(--mascot-loader-size) * 0.08);
+  margin-top: calc(var(--mascot-loader-size) * -0.02);
+  border-radius: 50%;
+  background: var(--neutral-alpha-strong);
+  opacity: 0.6;
+}
+
+.loader[data-phase="hop"] .body {
+  animation: mascot-loader-hop 900ms cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+
+.loader[data-phase="hop"] .floor {
+  animation: mascot-loader-floor 900ms cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+
+.loader[data-phase="wait"] .body {
+  animation: mascot-loader-breathe 2400ms ease-in-out infinite;
+}
+
+.loader[data-phase="arrive"] .body {
+  animation: mascot-loader-arrive 640ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+.loader[data-phase="arrive"] .floor {
+  animation: mascot-loader-floor-arrive 640ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+.status {
+  animation: mascot-loader-status 400ms ease-out both;
+}
+
+@keyframes mascot-loader-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.1, 0.88);
+  }
+  16% {
+    transform: translateY(0) scale(0.94, 1.08);
+  }
+  50% {
+    transform: translateY(calc(var(--mascot-loader-leap) * -1)) scale(0.98, 1.03);
+  }
+  84% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+}
+
+@keyframes mascot-loader-floor {
+  0%,
+  100% {
+    transform: scale(1.08);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(0.6);
+    opacity: 0.25;
+  }
+}
+
+@keyframes mascot-loader-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes mascot-loader-arrive {
+  0% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  40% {
+    transform: translateY(calc(var(--mascot-loader-leap) * -1.4)) scale(0.94, 1.08);
+  }
+  75% {
+    transform: translateY(0) scale(1.12, 0.88);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascot-loader-floor-arrive {
+  0%,
+  75%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+}
+
+@keyframes mascot-loader-status {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .floor,
+  .status {
+    animation: none !important;
+  }
+}

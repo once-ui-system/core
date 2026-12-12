@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`MascotLoader`** (ai). An app's splash while something loads, such as the dashboard after sign-in: the product's mascot (a canonical seed such as `stack` or `aveiro` draws that product's own character) hops on a 900 ms squash-and-leap loop; past `waitAfter` (4 s) it settles, thinks and shows `status`; when `done` turns on it jumps once, happy, and `onComplete` fires as it lands. A `status` region named "Loading"; with reduced motion it stands still and `onComplete` fires at once.
 - **`CountFx effect="roll"`** (fx). A wheel per digit: on a change each wheel turns in the direction of the count to its new digit, the wheels land one after another from the left with a slight weighted settle, a wheel the count passes many times spins at most two extra laps instead of flickering, and a fast wheel is blurred along its motion (`motionBlur`, 0 to turn off). A column only one end has widens in as it rolls instead of showing a leading zero. Frames are written straight to the wheels, without a React render per frame; under reduced motion the number changes at once. New with it: `easing="out-quart"` (roll's default) and `from`, which starts the number there and counts to `value` once it scrolls into view.
 - `ThemeSwitcher` takes `tone` (default `"neutral"`), so a quiet spot such as a footer can show the active theme in the brand colour.
 - `Form` takes `noValidate` (with `as="form"`), so `useForm` shows its own errors instead of the browser's `required` and `type="email"` bubbles getting in first.
