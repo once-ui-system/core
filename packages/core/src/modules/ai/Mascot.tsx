@@ -920,7 +920,9 @@ const FlatMascot = ({
                     }}
                   />
                 </g>
-                {worn.front && <g className={styles.accessory}>{worn.front}</g>}
+                {worn.front && (
+                  <g className={classNames(styles.accessory, styles.front)}>{worn.front}</g>
+                )}
               </MediumWrap>
             </g>
           </g>

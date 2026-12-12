@@ -654,6 +654,11 @@
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
   },
+  "MascotLoader": {
+    "purpose": "App splash: the product's mascot hops while loading",
+    "tags": ["feedback", "ai"],
+    "pairsWith": ["Mascot"]
+  },
   "Mascot": {
     "purpose": "Animated assistant character: one-color shape with eyes; states, moods, pulses with audio",
     "tags": ["ai", "chat", "decoration"],
