@@ -2,7 +2,7 @@
 title: "AI"
 export: "WorkingIndicator"
 summary: "Pieces for AI products: a loader drawn from the Once UI mark, a working line that cycles through playful verbs, voice chat animations that follow the audio, and a customizable mascot."
-updatedAt: "2026-10-20"
+updatedAt: "2026-12-12"
 docs: "once-ui/modules/ai.mdx"
 github: "modules/ai/WorkingIndicator.tsx"
 navLabel: "AI"
@@ -562,6 +562,39 @@ takes the mascot's color, and every look prop carries over; `sides` only applies
   ]}
 />
 
+## MascotLoader
+
+The product's own mascot on an empty page while something loads, such as the dashboard after
+sign-in. It hops while it loads. Past `waitAfter` (4 seconds by default) it settles, looks around
+thinking, and shows `status` under it. When `done` turns on, it jumps once, happy, and `onComplete`
+fires as it lands, so the next screen can fade in. Pass a canonical seed and every product loads the
+same way with its own face.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<MascotLoaderExample />}
+  codes={[
+    {
+      code:
+`<MascotLoader seed="stack" />
+
+// A splash that hands over to the dashboard once it has rendered
+<MascotLoader
+  seed="aveiro"
+  done={dashboardReady}
+  status="Still opening your workspace"
+  onComplete={() => router.replace(href)}
+/>
+
+// Your own character: any Mascot props
+<MascotLoader mascot={{ color: "#ff7a1a", eyes: "round", mouth: "smile" }} />`,
+      language: "tsx",
+      label: "MascotLoader"
+    }
+  ]}
+/>
+
 ## LogoSpinner
 
 The four tiles of the Once UI mark, moving. `twist` parts the tiles, turns a quarter and clicks
@@ -606,6 +639,10 @@ height, because that is feedback the person needs while they talk.
 holds still and keeps its poses and expressions; it does not blink, bob or pulse on its own, and
 the cube shows while it thinks but does not turn.
 
+`MascotLoader` is a `status` region named "Loading" (or its `aria-label`); the mascot inside is
+hidden from screen readers. With reduced motion it does not hop or jump, and `onComplete` fires
+as soon as `done` turns on.
+
 ## API reference
 
 <PropsTable
@@ -622,6 +659,20 @@ the cube shows while it thinks but does not turn.
     loader: "The loader before the words; false for none.",
     size: "Text and loader size.",
     "aria-label": "What screen readers announce once.",
+  }}
+/>
+
+<PropsTable
+  component="MascotLoader"
+  describe={{
+    seed: "Picks the mascot; a canonical name draws that product's character. once-ui by default.",
+    mascot: "Any other Mascot props, which win over seed.",
+    size: "Height of the mascot, in px or a CSS length.",
+    done: "The work is done: one happy jump, then onComplete.",
+    waitAfter: "Milliseconds of hopping before it waits and shows status.",
+    status: "A quiet line under the mascot once it waits.",
+    onComplete: "Fires when the arrive jump lands.",
+    "aria-label": "What screen readers hear; Loading by default.",
   }}
 />
 

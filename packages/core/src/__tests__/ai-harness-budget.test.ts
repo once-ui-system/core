@@ -63,7 +63,8 @@ const SLICE_MEDIAN = 800;
 // AppShell's slice. The adapters' provider client shapes are not in a slice.
 // +500 (11 Dec 2026): CountFx's roll props (`from`, `motionBlur`, `direction`,
 // `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
-const SLICE_TOTAL = 345_000;
+// +600 (12 Dec 2026): MascotLoader, the mascot splash every Dopler app loads with.
+const SLICE_TOTAL = 345_600;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
