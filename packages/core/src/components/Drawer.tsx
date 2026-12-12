@@ -6,6 +6,7 @@ import { type ReactNode, type RefObject, useCallback, useId, useRef } from "reac
 import { createPortal } from "react-dom";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { useOverlay } from "../internal/useOverlay.js";
+import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import { Column } from "./Column.js";
 import styles from "./Drawer.module.scss";
 import { Flex } from "./Flex.js";
@@ -24,6 +25,14 @@ type DrawerSize = NonNullable<DrawerProps["size"]>;
 
 /** How long the panel takes to slide out, matching the `macro-medium` transition. */
 const EXIT_MS = 300;
+
+/** Each side's off-screen transform, as Drawer.module.scss writes its closed state. */
+const CLOSED_TRANSFORM: Record<"left" | "right" | "top" | "bottom", string> = {
+  left: "translateX(calc(-100% - var(--drawer-inset-left)))",
+  right: "translateX(calc(100% + var(--drawer-inset-right)))",
+  top: "translateY(calc(-100% - var(--drawer-inset-top)))",
+  bottom: "translateY(calc(100% + var(--drawer-inset-bottom)))",
+};
 
 interface DrawerProps extends Omit<React.ComponentProps<typeof Column>, "title"> {
   /** Whether the drawer is open. The drawer never closes itself: `onClose` asks. */
@@ -59,6 +68,19 @@ interface DrawerProps extends Omit<React.ComponentProps<typeof Column>, "title">
    * screen readers only. For a navigation list or media.
    */
   flush?: boolean;
+  /**
+   * Dragging the panel toward its edge closes it, on a touch screen: it
+   * follows the finger, and letting go past a third of its size or with a
+   * flick closes it; otherwise it springs back. Scrolling content keeps the
+   * drag until it is scrolled to its start. On by default for a `bottom`
+   * drawer, as on a native sheet. Same name as native's Drawer.
+   */
+  swipeToClose?: boolean;
+  /**
+   * A grab bar at the top of a `bottom` drawer, saying it can be pulled down.
+   * Shown by default when `swipeToClose` is on.
+   */
+  handle?: boolean;
   /** The element to focus on open, instead of the first focusable one. */
   initialFocusRef?: RefObject<HTMLElement | null>;
   /** The element to focus on close, instead of the one that had focus before it opened. */
@@ -88,6 +110,8 @@ const Drawer = ({
   closeLabel = "Close",
   closeOnClickaway = true,
   flush = false,
+  swipeToClose,
+  handle,
   initialFocusRef,
   returnFocusRef,
   children,
@@ -114,6 +138,17 @@ const Drawer = ({
   const openSide = useRef(side);
   if (open) openSide.current = side;
   const shownSide = openSide.current;
+
+  const swipes = swipeToClose ?? shownSide === "bottom";
+  const showHandle = (handle ?? swipes) && shownSide === "bottom";
+  useSwipeToClose({
+    ref: panelRef,
+    edge: shownSide,
+    enabled: swipes && entered,
+    onClose,
+    closedTransform: CLOSED_TRANSFORM[shownSide],
+    exitMs: EXIT_MS,
+  });
 
   const setPanelRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -198,6 +233,17 @@ const Drawer = ({
           )}
           onKeyDown={onKeyDown}
         >
+          {showHandle && (
+            <Row
+              fillWidth
+              horizontal="center"
+              paddingTop="8"
+              aria-hidden="true"
+              data-drawer-handle=""
+            >
+              <Row width="40" height="4" radius="full" background="neutral-alpha-strong" />
+            </Row>
+          )}
           <FocusTrap
             active={open}
             initialFocusRef={initialFocusRef}
