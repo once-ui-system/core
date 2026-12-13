@@ -52,6 +52,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `SegmentedControl` (and `CodeBlock`'s file tabs): the option under the pointer no longer draws its own hover fill while the selected background slides to it, so a click shows one moving pill instead of a slide and a fade at once.
+
 - `DatePicker range`: the picked range is tinted in the brand colour (its days' numbers too), so it no longer reads like the grey band of days that can't be picked. Its rows meet with no line between them.
 - `StylePanelSite` tiles (blocks): the sample button scales down on a narrow tile (four to a row on a phone, with a long label), and sits half of cartoon's offset shadow up and left, so the button and its shadow stay inside the tile.
 - `Sidebar` folded to a rail sizes itself from the Navs in `SidebarContent` only. A Nav in the header that holds just the mark kept the theme's density and widened a compact rail to 64px, which pushed its icons off centre.
