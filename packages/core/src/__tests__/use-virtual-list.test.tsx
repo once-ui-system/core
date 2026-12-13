@@ -175,8 +175,7 @@ describe("Table virtualize, step 2", () => {
   });
 
   it("warns in development when a table renders over a thousand rows at once", () => {
-    const env = process.env.NODE_ENV;
-    process.env.NODE_ENV = "development";
+    vi.stubEnv("NODE_ENV", "development");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(
       <Table
@@ -190,6 +189,6 @@ describe("Table virtualize, step 2", () => {
     );
     expect(warn.mock.calls.some(([message]) => String(message).includes("virtualize"))).toBe(true);
     warn.mockRestore();
-    process.env.NODE_ENV = env;
+    vi.unstubAllEnvs();
   });
 });
