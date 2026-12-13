@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- **`Mascot`'s thinking trail moves more like a thought.** While `state="thinking"`, the three beads bud from the head one after another, swell into place with a small spring, float, then drift up and dissolve, smallest first, while the trail sways slightly. Before, all three only pulsed in place. With reduced motion the trail stands still, with all three beads showing. Next to a thinking mascot, use `WorkingIndicator loader={false}` so no spinner appears beside it.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at

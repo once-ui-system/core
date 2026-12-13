@@ -341,20 +341,27 @@
   }
 }
 
-/* Thinking: a rising trail of thought, one bead at a time, so the state reads at a glance. */
+/* Thinking: a trail of thought that rises from the head one bead at a time. Each bead buds
+   near the head, swells into place with a little spring, floats while the next one follows,
+   then drifts up and dissolves, smallest first, so the trail keeps moving away from the face. */
 .thought {
-  fill: color-mix(in srgb, var(--mascot-color) 70%, transparent);
+  fill: color-mix(in srgb, var(--mascot-color) 72%, transparent);
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: mascot-thought-sway calc(3.6s * var(--tempo)) ease-in-out infinite;
 
   circle {
+    opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: mascot-thought calc(1.5s * var(--tempo)) ease-in-out infinite;
+    animation: mascot-thought calc(2.4s * var(--tempo)) cubic-bezier(0.45, 0, 0.25, 1) infinite
+      backwards;
   }
   circle:nth-child(2) {
-    animation-delay: calc(0.2s * var(--tempo));
+    animation-delay: calc(0.3s * var(--tempo));
   }
   circle:nth-child(3) {
-    animation-delay: calc(0.4s * var(--tempo));
+    animation-delay: calc(0.6s * var(--tempo));
   }
 }
 
@@ -830,14 +837,37 @@
 }
 
 @keyframes mascot-thought {
+  0% {
+    opacity: 0;
+    transform: translate(-3px, 5px) scale(0.35);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.12);
+  }
+  26% {
+    transform: translate(0, -0.5px) scale(0.96);
+  }
+  34% {
+    transform: translate(0, -1px) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(1px, -3px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -9px) scale(0.7);
+  }
+}
+
+@keyframes mascot-thought-sway {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.8);
+    transform: rotate(0deg);
   }
-  40% {
-    opacity: 1;
-    transform: scale(1);
+  50% {
+    transform: rotate(-4deg);
   }
 }
 
@@ -1424,5 +1454,14 @@
 @media (prefers-reduced-motion: reduce) {
   .layerMotion {
     animation: none;
+  }
+}
+
+/* Without motion the trail stands still, all three beads shown. */
+@media (prefers-reduced-motion: reduce) {
+  .thought,
+  .thought circle {
+    animation: none;
+    opacity: 1;
   }
 }
