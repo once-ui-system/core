@@ -27,6 +27,7 @@ export * from "./Drawer.js";
 export * from "./Dropdown.js";
 export * from "./EmptyState.js";
 export * from "./Fade.js";
+export * from "./LiquidGlass.js";
 export * from "./Feedback.js";
 export * from "./Field.js";
 export * from "./Fieldset.js";

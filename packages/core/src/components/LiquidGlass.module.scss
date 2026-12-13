@@ -1,0 +1,44 @@
+// Liquid glass: one look for every browser, and refraction where it paints.
+//
+// Every browser gets CSS glass: the backdrop blurred and saturated, a faint
+// tint, a light rim (brighter at the top, where the light comes from) and a
+// specular sheen across the upper half. In Chromium the component replaces
+// the blur with an SVG filter that also bends the backdrop at the rim
+// (internal/liquidGlass.tsx); the rim, tint and sheen stay.
+.glass {
+  --glass-tint: color-mix(in srgb, var(--page-background) var(--glass-tint-mix, 22%), transparent);
+  --glass-rim: rgb(255 255 255 / 0.32);
+  --glass-rim-low: rgb(255 255 255 / 0.08);
+  --glass-sheen: rgb(255 255 255 / 0.16);
+  --glass-shadow: rgb(0 0 0 / 0.22);
+
+  position: relative;
+  isolation: isolate;
+  background-color: var(--glass-tint);
+  background-image:
+    linear-gradient(180deg, var(--glass-sheen) 0%, transparent 46%),
+    radial-gradient(120% 80% at 50% -20%, var(--glass-sheen), transparent 60%);
+  border: 1px solid transparent;
+  border-color: color-mix(in srgb, var(--glass-rim) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 -1px 0 var(--glass-rim-low),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    0 0.5rem 1.5rem -0.5rem var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur, 0.75rem)) saturate(var(--glass-saturation, 1.8));
+}
+
+// Where the browser paints an SVG backdrop filter, it replaces the CSS blur.
+.refract {
+  backdrop-filter: var(--glass-filter);
+}
+
+// Asked for less transparency or more contrast: a plain surface with an edge.
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass,
+  .refract {
+    background: var(--surface-background);
+    backdrop-filter: none;
+    border-color: var(--neutral-alpha-strong);
+  }
+}

@@ -157,6 +157,26 @@ $solid-tokens: brand, danger, neutral;
   }
 }
 
+// Liquid glass (LiquidGlass.module.scss draws the glass): the label in the
+// page's strong text colour, a brighter sheen on hover, a small press.
+.glass {
+  color: var(--button-on-background);
+  transition: var(--transition-micro-medium);
+
+  &[data-disabled] {
+    opacity: 0.6;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not([data-disabled]) {
+      --glass-sheen: rgb(255 255 255 / 0.26);
+      --glass-tint-mix: 14%;
+    }
+  }
+  &:active:not([data-disabled]) {
+    scale: 0.97;
+  }
+}
+
 .link {
   border: none;
   background: var(--static-transparent);
