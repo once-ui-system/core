@@ -9,6 +9,8 @@ import { Flex } from "./Flex.js";
 import styles from "./LiquidGlass.module.scss";
 
 export interface LiquidGlassProps extends React.ComponentProps<typeof Flex> {
+  /** The element it renders: `nav` for a navbar, `header`, `div` (default). */
+  as?: React.ElementType;
   /**
    * How strongly the rim bends what is behind it, 0 to 1. Default 0.6. Only
    * Chromium paints the bend; Safari and Firefox show the same glass without it.
