@@ -13,6 +13,21 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-14
+
+Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
+the rim in Chromium), and phones feel more like native apps: `PullToRefresh`, a floating `TabBar`
+that hides on scroll, `haptic()`, swipe-to-close `Drawer`s, `Dropdown`s that open as a bottom sheet, press feedback on touch, and a 16px root on phones (was 15px; set
+`mobileSize="15"` for the old look). Also new: a notification center (`NotificationBell`, `NotificationPanel`, `NotificationRow`), `MascotLoader`, `CountFx effect="roll"`, `Form
+noValidate`, `Logo alt`, and in blocks a preview of the app shell and sign-in flow from one
+`app.json` (`AppShell`, `AuthFlow`). fx motion is reworked across `LetterFx`, `TiltFx`, `CountdownFx`,
+`TypeFx`, `ShineFx`, `FlipFx`, `GlitchFx`, `HoloFx`, `BlobFx` and `RevealFx`. Accessibility fixes for
+`Logo`, `SegmentedControl`, `MegaMenu`, `Scroller` and `Dropdown`; `NavSection` gets more room above
+its heading and a line in a folded rail. Visual changes: phone root size, `NavSection` spacing,
+`DatePicker` disabled days as one shape (see Changed).
+`foundations`, `fx` and `blocks` are 3.6.0 too (blocks needs core 3.6); the CLI is 0.5.0
+(`once-ui app example | schema | check`).
+
 ### Added
 
 - **Notification center.** `NotificationBell` (a header bell with an unread dot, named with the count, that opens its panel beside it and as a swipe-down bottom sheet on a phone), `NotificationPanel` (grouped under Today, Yesterday, This week and Earlier, with a title, unread count, Mark all as read, View all, and loading, empty and error states) and `NotificationRow` (tinted icon, title, one line of detail, time, unread dot, open as a button or link, archive or restore, in-place actions). They draw what they are given: wording, icons and links stay the app's, and every label can be replaced. Lifted from Aveiro's and Tavilio's centers. Proof page: `apps/dev` `/notification-center-proof`.
