@@ -186,6 +186,8 @@ export const appManifestSchema = {
       properties: {
         tabBar: { type: "array", items: { type: "string" }, maxItems: 4 },
         more: { type: "boolean" },
+        style: { enum: ["floating", "docked"] },
+        onScroll: { enum: ["shrink", "hide", "none"] },
       },
     },
     commands: {

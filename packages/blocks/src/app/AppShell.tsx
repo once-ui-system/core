@@ -624,7 +624,11 @@ export function AppShell({
         {slot("dock")}
       </Row>
       {manifest.phone ? (
-        <TabBar aria-label={labels.nav}>
+        <TabBar
+          aria-label={labels.nav}
+          variant={manifest.phone?.style ?? "floating"}
+          collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
+        >
           {tabs.map((item) => (
             <TabBarItem
               key={item.id}

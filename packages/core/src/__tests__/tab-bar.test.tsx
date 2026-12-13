@@ -111,6 +111,49 @@ describe("TabBar on a phone, native feel", () => {
     expect(document.querySelector(`.${styles.spacer}`)).toHaveClass(styles.floating);
   });
 
+  it("shrinks a floating bar while the page scrolls down; scrolling up or a tap restores it", () => {
+    render(
+      <TabBar aria-label="Product" variant="floating" collapseOnScroll="shrink">
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    const nav = screen.getByRole("navigation");
+    const scrollTo = (y: number) =>
+      act(() => {
+        Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+        window.dispatchEvent(new Event("scroll"));
+      });
+    scrollTo(400);
+    expect(nav).toHaveAttribute("data-shrunk");
+    expect(nav).not.toHaveAttribute("data-hidden");
+    scrollTo(380);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollTo(800);
+    expect(nav).toHaveAttribute("data-shrunk");
+    fireEvent.pointerDown(nav);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollTo(0);
+  });
+
+  it("hides a docked bar when asked to shrink", () => {
+    render(
+      <TabBar aria-label="Product" collapseOnScroll="shrink">
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 400 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-hidden");
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+  });
+
   it("slides away while the page scrolls down and comes back on the way up", () => {
     render(
       <TabBar aria-label="Product" hideOnScroll>
