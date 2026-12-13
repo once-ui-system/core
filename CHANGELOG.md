@@ -19,6 +19,7 @@ item (see `ROADMAP.md`, Week 4).
 
 - **`Dropdown` opens as a bottom sheet on phones.** On a touch screen at or below `s`, a dropdown (a header's account menu, notifications, feedback) opens as Drawer's bottom sheet: a step in from the edges, behind a dim backdrop, with a grab bar, swiped down or the backdrop tapped to close. Nested submenus, `alignSelected` panels and field controls (`Select`, `Combobox`, `DateInput`, `ColorInput`, the DatePicker's month and year) stay anchored; `sheet={false}` keeps any other one anchored.
 
+- **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
 - `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
 
 - `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.
@@ -55,6 +56,8 @@ item (see `ROADMAP.md`, Week 4).
 - `Scroller` markers have a 24px hit area around the 8px dot (WCAG 2.5.8), with 16px between them.
 
 ### Fixed
+
+- `SegmentedControl` (and `CodeBlock`'s file tabs): the option under the pointer no longer draws its own hover fill while the selected background slides to it, so a click shows one moving pill instead of a slide and a fade at once.
 
 - `DatePicker range`: the picked range is tinted in the brand colour (its days' numbers too), so it no longer reads like the grey band of days that can't be picked. Its rows meet with no line between them.
 - `StylePanelSite` tiles (blocks): the sample button scales down on a narrow tile (four to a row on a phone, with a long label), and sits half of cartoon's offset shadow up and left, so the button and its shadow stay inside the tile.

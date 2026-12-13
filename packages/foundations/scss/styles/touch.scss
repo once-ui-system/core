@@ -27,3 +27,28 @@
     }
 }
 
+
+/*
+ * Press feedback on a touch screen: while a finger is down the control
+ * shrinks a little and springs back on release, as native buttons do. For
+ * compact controls (buttons, icon buttons, chips, tab items); large tiles
+ * and rows take a press tint instead, since scaling them looks wobbly.
+ *
+ * Uses the `scale` property, not `transform`, so it composes with any
+ * transform the control already has. Pass `$transition` when the control's
+ * own `transition` does not already cover `scale` (an `all` transition does).
+ * Off on a fine pointer and under reduced motion.
+ */
+$press-scale: 0.97;
+
+@mixin press($transition: false) {
+    @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+        @if $transition {
+            transition: $transition, scale var(--transition-duration-micro-medium) cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        &:active:not([data-disabled]):not(:disabled):not([aria-disabled="true"]) {
+            scale: $press-scale;
+        }
+    }
+}
