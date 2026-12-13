@@ -870,18 +870,21 @@ const Calendar = ({
           aria-selected={isSelected}
           width={cellSize}
           height={cellSize}
-          background={isInRange(currentDate) ? "neutral-alpha-weak" : undefined}
-          borderTop={isInRange(currentDate) ? "neutral-alpha-weak" : "transparent"}
-          borderBottom={isInRange(currentDate) ? "neutral-alpha-weak" : "transparent"}
+          // The range is tinted in the brand, so it reads as picked and never
+          // as the grey band of days that can't be picked.
+          background={isInRange(currentDate) ? "brand-alpha-weak" : undefined}
+          borderTop="transparent"
+          borderBottom="transparent"
           leftRadius={isFirstInRange ? "m" : undefined}
           rightRadius={isLastInRange ? "m" : undefined}
-          className={band.className}
+          className={classNames(band.className, isInRange(currentDate) && styles.range)}
           style={band.style}
         >
           <Button
             fillWidth
             weight={isSelected ? "strong" : "default"}
             variant={isSelected ? "primary" : isHovered ? "secondary" : "tertiary"}
+            tone={!isSelected && isInRange(currentDate) ? "brand" : undefined}
             tabIndex={day === tabStopDay ? 0 : -1}
             size={size}
             data-value={currentDate.toISOString()}
