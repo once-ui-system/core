@@ -104,6 +104,7 @@ const NavGroup = ({
     return (
       <Row ref={rootRef} fillWidth data-sortable-open="" {...row}>
         <Dropdown
+          sheet={false}
           placement="right-start"
           minWidth={192}
           style={{ width: "100%" }}

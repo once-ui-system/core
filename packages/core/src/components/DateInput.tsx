@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useCallback, useId, useRef } from "react";
+import type React from "react";
+import { useCallback, useId, useRef } from "react";
 import type { ChangeDetails } from "../internal/changeDetails.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { CSSUnit } from "../types.js";
@@ -190,6 +191,7 @@ const SingleDateInput = ({
   return (
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
+        sheet={false}
         ref={ref}
         trigger={
           <Input
@@ -506,6 +508,7 @@ const RangeDateInput = ({
   return (
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
+        sheet={false}
         ref={ref}
         fillWidth={fillWidth}
         // Filling, the panel takes the field's width but never less than the
