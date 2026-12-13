@@ -4,7 +4,7 @@ import classNames from "clsx";
 import type React from "react";
 import type { CSSProperties } from "react";
 import { useOwnRef } from "../internal/agentRegistry.js";
-import { useLiquidGlass } from "../internal/liquidGlass.js";
+import { GlassFilter } from "../internal/liquidGlass.js";
 import { Flex } from "./Flex.js";
 import styles from "./LiquidGlass.module.scss";
 
@@ -44,14 +44,12 @@ const LiquidGlass = ({
   ...flex
 }: LiquidGlassProps) => {
   const [ownRef, setOwnRef] = useOwnRef<HTMLElement>(ref as React.Ref<HTMLElement>);
-  const glass = useLiquidGlass(ownRef, { refraction, blur: blur ?? 1.5, saturation });
   return (
     <Flex
       ref={setOwnRef}
-      className={classNames(styles.glass, glass.backdropFilter && styles.refract, className)}
+      className={classNames(styles.glass, className)}
       style={
         {
-          ...(glass.backdropFilter && { "--glass-filter": glass.backdropFilter }),
           ...(blur !== undefined && { "--glass-blur": `${blur}px` }),
           "--glass-saturation": saturation,
           ...(tint !== undefined && { "--glass-tint-mix": `${tint}%` }),
@@ -61,7 +59,12 @@ const LiquidGlass = ({
       {...flex}
     >
       {children}
-      {glass.svg}
+      <GlassFilter
+        target={ownRef}
+        refraction={refraction}
+        blur={blur ?? 1.5}
+        saturation={saturation}
+      />
     </Flex>
   );
 };

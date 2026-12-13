@@ -1,5 +1,6 @@
 @use "../styles/density.scss" as density;
 @use "../styles/touch.scss" as touch;
+@use "../styles/glass.scss" as glass;
 @use "../styles/glow.scss" as glow;
 
 .button {
@@ -157,9 +158,10 @@ $solid-tokens: brand, danger, neutral;
   }
 }
 
-// Liquid glass (LiquidGlass.module.scss draws the glass): the label in the
+// Liquid glass (styles/glass.scss, bent at the rim in Chromium): the label in the
 // page's strong text colour, a brighter sheen on hover, a small press.
 .glass {
+  @include glass.surface;
   color: var(--button-on-background);
   transition: var(--transition-micro-medium);
 

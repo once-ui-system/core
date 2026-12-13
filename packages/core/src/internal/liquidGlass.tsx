@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useId, useState } from "react";
+import { type RefObject, useEffect, useId, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
@@ -222,3 +222,28 @@ export function useLiquidGlass(
   );
   return { backdropFilter: `url(#${id})`, svg };
 }
+
+/**
+ * The refraction as a component: measures `target`, and in Chromium puts the
+ * SVG backdrop filter on it (inline, over the CSS glass's blur) and renders
+ * the filter. Renders nothing elsewhere. Button loads it lazily for
+ * `variant="glass"`, so other buttons don't carry it.
+ */
+export function GlassFilter({
+  target,
+  ...options
+}: LiquidGlassOptions & { target: RefObject<HTMLElement | null> }) {
+  const glass = useLiquidGlass(target, options);
+  const value = glass.backdropFilter;
+  useLayoutEffect(() => {
+    const el = target.current;
+    if (!el || !value) return;
+    el.style.backdropFilter = value;
+    return () => {
+      el.style.backdropFilter = "";
+    };
+  }, [target, value]);
+  return glass.svg;
+}
+
+export default GlassFilter;

@@ -2,13 +2,12 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { accessibleName, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
 import { defaultButtonTone } from "../internal/buttonTone.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
-import { useLiquidGlass } from "../internal/liquidGlass.js";
 import type { Tone, TShirtSizes } from "../types.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Arrow } from "./Arrow.js";
@@ -18,8 +17,9 @@ import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerConte
 import { ElementType } from "./ElementType.js";
 import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
-import glassStyles from "./LiquidGlass.module.scss";
 import { Spinner } from "./Spinner.js";
+
+const GlassFilter = lazy(() => import("../internal/liquidGlass.js"));
 
 /** A button's appearance. 2.x's `quaternary` is `ghost`. */
 export type ButtonVariant =
@@ -208,14 +208,6 @@ const Button = ({
   const trigger = useDropdownTrigger();
   const rowRadius = useControlRadius();
   const [ownRef, setOwnRef] = useOwnRef<HTMLButtonElement>(ref);
-  // `glass`: liquid glass over what is behind the button, bent at the rim in
-  // Chromium (see LiquidGlass).
-  const glass = useLiquidGlass(ownRef, {
-    enabled: variant === "glass",
-    refraction: 0.5,
-    blur: 1,
-    saturation: 1.6,
-  });
   useAgentControl({
     kind: href ? "link" : "button",
     element: () => ownRef.current,
@@ -244,8 +236,6 @@ const Button = ({
       className={classNames(
         styles.button,
         styles[variant],
-        variant === "glass" && glassStyles.glass,
-        glass.backdropFilter && glassStyles.refract,
         styles[`tone-${tone ?? defaultButtonTone(variant)}`],
         styles[size],
         auto && styles.auto,
@@ -271,14 +261,15 @@ const Button = ({
         ...layout.classes,
         className,
       )}
-      style={{
-        ...layout.style,
-        ...(glass.backdropFilter && { "--glass-filter": glass.backdropFilter }),
-        ...style,
-      }}
+      style={{ ...layout.style, ...style }}
       {...props}
     >
-      {glass.svg}
+      {variant === "glass" && (
+        // The bend at the rim (Chromium), loaded only by glass buttons.
+        <Suspense fallback={null}>
+          <GlassFilter target={ownRef} refraction={0.5} blur={1} saturation={1.6} />
+        </Suspense>
+      )}
       {hover === "pixel" && <PixelFill size={pixelSize} />}
       {(hover === "sweep" || hover === "rise" || hover === "shine") && (
         <span className={styles.hoverFx} aria-hidden="true" />
