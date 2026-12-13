@@ -16,6 +16,9 @@ item (see `ROADMAP.md`, Week 4).
 ### Added
 
 - **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
+- `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
+
+- `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.
 
 - `LiquidGlass`, a liquid glass surface for floating navbars, toolbars and tab bars over live content, and `Button variant="glass"`. Every browser gets CSS glass (blur, saturation, a lit rim, a specular sheen). In Chromium the backdrop also bends at the rim through an SVG `backdrop-filter`, with a displacement map drawn for the element's own size and radius; it is redrawn only on resize. Safari and Firefox don't paint SVG backdrop filters, so they keep the CSS glass. Reduced transparency and more contrast get a plain surface.
 - **`PullToRefresh`**: pull a phone screen down from the top to reload it. The content follows the finger with resistance, an arrow turns with a haptic tick once letting go would refresh, and a spinner holds until `onRefresh` (a promise, or `router.refresh()`) settles. Touch only, and only when everything above the touch is scrolled to the top.
@@ -50,6 +53,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `DatePicker range`: the picked range is tinted in the brand colour (its days' numbers too), so it no longer reads like the grey band of days that can't be picked. Its rows meet with no line between them.
 - `StylePanelSite` tiles (blocks): the sample button scales down on a narrow tile (four to a row on a phone, with a long label), and sits half of cartoon's offset shadow up and left, so the button and its shadow stay inside the tile.
 - `Sidebar` folded to a rail sizes itself from the Navs in `SidebarContent` only. A Nav in the header that holds just the mark kept the theme's density and widened a compact rail to 64px, which pushed its icons off centre.
 - `NavSection` in a rail folded to icons shows a short line under the icon column where its heading was, so the space it keeps (rows don't jump when the rail opens) reads as a break between groups, not a missing row.

@@ -2,7 +2,7 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
@@ -41,9 +41,16 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
    */
   variant?: "docked" | "floating";
   /**
-   * Slide the bar away while the page scrolls down and bring it back on the
-   * first scroll up, giving a phone's screen to the content. Default false.
+   * What the bar does while the page scrolls down, giving a phone's screen to
+   * the content; the first scroll up brings it back.
+   * `shrink`: a floating bar draws itself smaller and stays in reach, as
+   * Instagram's does; a tap on it brings it back to full size. Suits long
+   * screens people read or browse (feeds, chat, lists, docs), not forms or
+   * screens with a sticky action near the bar. A docked bar hides instead.
+   * `hide`: slides out of view. Default `none`.
    */
+  collapseOnScroll?: "none" | "shrink" | "hide";
+  /** Same as `collapseOnScroll="hide"`. */
   hideOnScroll?: boolean;
   /** Two to five TabBarItems; a TabBarSidebarTrigger as the last one. */
   children: ReactNode;
@@ -67,12 +74,18 @@ function TabBar({
   spacer = true,
   variant = "docked",
   hideOnScroll = false,
+  collapseOnScroll = hideOnScroll ? "hide" : "none",
   className,
   children,
   ...nav
 }: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
-  const hidden = useHideOnScroll(hideOnScroll);
+  const collapse =
+    collapseOnScroll === "shrink" && variant !== "floating" ? "hide" : collapseOnScroll;
+  const [collapsed, expand] = useCollapseOnScroll(collapse !== "none");
+  const navRef = useRef<HTMLElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
+  const pillReady = useSlidingPill(navRef, pillRef);
   return (
     <>
       {spacer && (
@@ -80,9 +93,15 @@ function TabBar({
       )}
       <nav
         className={classNames(styles.bar, styles[variant], shown, className)}
-        data-hidden={hidden || undefined}
+        data-hidden={(collapsed && collapse === "hide") || undefined}
+        data-shrunk={(collapsed && collapse === "shrink") || undefined}
+        // A press on a shrunk bar brings it back; the tap still goes through.
+        onPointerDown={collapsed && collapse === "shrink" ? expand : undefined}
+        data-pill={pillReady || undefined}
         {...nav}
+        ref={navRef}
       >
+        <span ref={pillRef} className={styles.pill} aria-hidden="true" />
         {children}
       </nav>
     </>
@@ -91,11 +110,81 @@ function TabBar({
 
 TabBar.displayName = "TabBar";
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * One tile behind the items that slides to the selected one, as
+ * SegmentedControl's pill does: it only moves, and the items themselves show
+ * no tile and change no colour over time, so nothing fades while it travels.
+ * Until it is placed (and on the server) the selected item keeps its own tile.
+ */
+function useSlidingPill(
+  navRef: React.RefObject<HTMLElement | null>,
+  pillRef: React.RefObject<HTMLSpanElement | null>,
+) {
+  const [ready, setReady] = useState(false);
+  const shown = useRef(false);
+
+  // After every render, since selection is each item's own prop.
+  useIsomorphicLayoutEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const selected = nav.querySelector<HTMLElement>("[data-selected]");
+    if (!selected) {
+      pill.style.opacity = "0";
+      shown.current = false;
+      return;
+    }
+    // Appearing (first paint, or after no item was selected), it starts in
+    // place instead of sliding in from wherever it was last.
+    const jump = !shown.current;
+    if (jump) pill.style.transition = "none";
+    pill.style.width = `${selected.offsetWidth}px`;
+    pill.style.height = `${selected.offsetHeight}px`;
+    pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+    pill.style.opacity = "1";
+    if (jump) {
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    }
+    shown.current = true;
+    if (!ready) setReady(true);
+  });
+
+  // The bar resizing (rotation, a label changing) moves the item under the
+  // pill: follow it there without the slide.
+  useEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill || typeof ResizeObserver === "undefined") return;
+    let first = true;
+    const observer = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
+      const selected = nav.querySelector<HTMLElement>("[data-selected]");
+      if (!selected) return;
+      pill.style.transition = "none";
+      pill.style.width = `${selected.offsetWidth}px`;
+      pill.style.height = `${selected.offsetHeight}px`;
+      pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    });
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [navRef, pillRef]);
+
+  return ready;
+}
+
 /** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
 const SCROLL_SLOP = 8;
 
-/** True while the page has scrolled down since it last scrolled up. */
-function useHideOnScroll(enabled: boolean) {
+/** True while the page has scrolled down since it last scrolled up; and a way to undo it. */
+function useCollapseOnScroll(enabled: boolean): [boolean, () => void] {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
   useEffect(() => {
@@ -115,7 +204,7 @@ function useHideOnScroll(enabled: boolean) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [enabled]);
-  return hidden;
+  return [hidden, () => setHidden(false)];
 }
 
 interface TabBarItemProps {
