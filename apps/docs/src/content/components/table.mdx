@@ -434,9 +434,9 @@ warns in development.
       code:
 `const table = useRef<TableHandle>(null);
 
-<Table columns={columns} rows={products} getRowId={(p) => p.sku} virtualize stickyHeader maxHeight={640} tableRef={table} />
+<Table columns={columns} rows={rows} virtualize stickyHeader maxHeight={640} tableRef={table} />
 
-table.current?.scrollToRow("SKU-4021", { align: "center" });`,
+table.current?.scrollToRow("4021", { align: "center" });`,
       language: "tsx",
       label: "Virtual rows"
     }
