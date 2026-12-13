@@ -41,12 +41,14 @@
     border-radius: var(--radius-full);
 }
 
-// With the pill placed, items draw no tile of their own and switch ink at
-// once, so the only motion is the pill travelling. Positioned so they paint
-// over it.
+// With the pill placed, items draw no tile of their own and their background
+// changes at once (as SegmentedControl's options do), so the pill is the one
+// thing that moves; only the ink eases. Positioned so they paint over it.
 .bar[data-pill] .item {
     position: relative;
-    transition: transform var(--transition-duration-micro-short) var(--transition-eased);
+    transition:
+        color var(--transition-duration-micro-medium) var(--transition-eased),
+        transform var(--transition-duration-micro-short) var(--transition-eased);
 
     &[data-selected] {
         background: transparent;
