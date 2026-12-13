@@ -23,4 +23,18 @@ export const feedback = {
       : undefined,
 };
 
+/**
+ * The header's account menu reads who is signed in on once-ui.com from the
+ * same session (once-ui.com/api/docs-session: name, avatar, plan), on the
+ * production deployment only, as the token above. Sign in and out happen on
+ * once-ui.com, which sends people back to the docs page they came from.
+ */
+export const account = {
+  sessionUrl:
+    process.env.VERCEL_ENV === "production"
+      ? "https://once-ui.com/api/docs-session"
+      : undefined,
+  site: "https://once-ui.com",
+};
+
 export const feedbackBoardUrl = `${feedback.chirio}/b/${feedback.board}`;
