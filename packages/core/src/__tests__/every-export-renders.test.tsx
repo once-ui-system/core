@@ -55,6 +55,10 @@ const fixtures: Record<string, Record<string, unknown>> = {
   },
   FileTree: { items: [{ id: "readme", name: "README.md", type: "file" }] },
   FormErrorSummary: { errors: { email: "Enter an email" } },
+  NotificationPanel: {
+    entries: [{ id: "a", icon: "bell", title: "Ada asked to join", time: "2m" }],
+  },
+  NotificationRow: { icon: "bell", title: "Ada asked to join", time: "2m" },
   InfiniteScroll: {
     items: ["a", "b"],
     renderItem: (item: string) => item,
