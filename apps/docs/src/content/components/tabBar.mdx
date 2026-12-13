@@ -102,8 +102,15 @@ The bar sits over the page, so it leaves a `spacer` of its own height where it i
 `variant="floating"` draws the bar as a translucent pill a step in from the
 edges and the home indicator, the page showing through it, as Instagram's
 and iOS 26's bars do. The default, `docked`, runs edge to edge behind a
-hairline. `hideOnScroll` slides the bar away while the page scrolls down and
-brings it back on the first scroll up.
+hairline.
+
+`collapseOnScroll` gives a phone's screen to the content while the page
+scrolls down, and the first scroll up brings the bar back. `shrink` draws a
+floating bar smaller near the bottom edge, still in reach, as Instagram's
+does; a tap on it brings it back to full size. It suits long screens people
+read or browse (feeds, chat, lists, docs), not forms or screens with a sticky
+action near the bar. `hide` slides the bar away (a docked bar asked to shrink
+hides). The selected item's tile slides from place to place.
 
 On a touch screen an item sinks a little as it is pressed, and changing place
 gives a light haptic tick where the phone allows it (Android, iOS Safari,
@@ -122,7 +129,8 @@ The bar is a `nav`; give it an `aria-label`. The current item carries `aria-curr
     showBelow: "Shown at and below this breakpoint, hidden above it. false shows it always.",
     spacer: "Leave room for the bar where it is rendered. Default true.",
     variant: "docked (edge to edge) or floating (a translucent pill). Default docked.",
-    hideOnScroll: "Slide away while the page scrolls down, back on scroll up. Default false.",
+    collapseOnScroll: "While the page scrolls down: shrink (floating only; a docked bar hides), hide, or none. Default none.",
+    hideOnScroll: "Same as collapseOnScroll=\"hide\".",
   }}
 />
 

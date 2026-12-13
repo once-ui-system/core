@@ -98,8 +98,13 @@
 }
 
 // The selected option shows the pill through it. Repeated to win over the
-// button's own selected, hover and focus backgrounds.
-.onPill.onPill.onPill.onPill {
+// button's own selected, hover and focus backgrounds: `.selected:hover`
+// is as specific as four classes and loads later, so with four the option
+// under the pointer drew its own fill, fading in while the pill slid under it.
+// Its own fill goes at once, without the button's fade: the pill is the
+// one thing that moves.
+.onPill.onPill.onPill.onPill.onPill {
     background-color: transparent;
     border-color: transparent;
+    transition-property: color;
 }

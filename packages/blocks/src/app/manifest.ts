@@ -187,7 +187,17 @@ export interface AppManifest {
     foot?: AppFootItem[];
   };
   /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
-  phone?: { tabBar: string[]; more?: boolean };
+  phone?: {
+    tabBar: string[];
+    more?: boolean;
+    /** The bar's look: `floating` (default), a translucent pill; `docked`, edge to edge. */
+    style?: "floating" | "docked";
+    /**
+     * While the page scrolls down: `shrink` (default) draws the bar smaller and
+     * in reach, `hide` slides it away, `none` leaves it.
+     */
+    onScroll?: "shrink" | "hide" | "none";
+  };
   commands?: {
     /** `"mod+k"` by default. */
     shortcut?: string;

@@ -31,6 +31,7 @@
 
     &.clickable {
         transition: border-color var(--transition-micro-medium);
+        @include touch.press(border-color var(--transition-micro-medium));
 
         @media (hover: hover) {
             &:hover {
@@ -208,6 +209,13 @@
         background-color var(--transition-micro-medium),
         border-color var(--transition-micro-medium),
         color var(--transition-micro-medium);
+    @include touch.press(
+        (
+            background-color var(--transition-micro-medium),
+            border-color var(--transition-micro-medium),
+            color var(--transition-micro-medium)
+        )
+    );
 
     &.unselected {
         background: transparent;
