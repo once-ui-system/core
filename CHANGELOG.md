@@ -13,6 +13,21 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-14
+
+Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
+the rim in Chromium), and phones feel more like native apps: `PullToRefresh`, a floating `TabBar`
+that hides on scroll, `haptic()`, swipe-to-close `Drawer`s, and a 16px root on phones (was 15px; set
+`mobileSize="15"` for the old look). Also new: `MascotLoader`, `CountFx effect="roll"`, `Form
+noValidate`, `Logo alt`, and in blocks a preview of the app shell and sign-in flow from one
+`app.json` (`AppShell`, `AuthFlow`). fx motion is reworked across `LetterFx`, `TiltFx`, `CountdownFx`,
+`TypeFx`, `ShineFx`, `FlipFx`, `GlitchFx`, `HoloFx`, `BlobFx` and `RevealFx`. Accessibility fixes for
+`Logo`, `SegmentedControl`, `MegaMenu`, `Scroller` and `Dropdown`; `NavSection` gets more room above
+its heading and a line in a folded rail. Visual changes: phone root size, `NavSection` spacing,
+`DatePicker` disabled days as one shape (see Changed).
+`foundations`, `fx` and `blocks` are 3.6.0 too (blocks needs core 3.6); the CLI is 0.5.0
+(`once-ui app example | schema | check`).
+
 ### Added
 
 - `LiquidGlass`, a liquid glass surface for floating navbars, toolbars and tab bars over live content, and `Button variant="glass"`. Every browser gets CSS glass (blur, saturation, a lit rim, a specular sheen). In Chromium the backdrop also bends at the rim through an SVG `backdrop-filter`, with a displacement map drawn for the element's own size and radius; it is redrawn only on resize. Safari and Firefox don't paint SVG backdrop filters, so they keep the CSS glass. Reduced transparency and more contrast get a plain surface.
