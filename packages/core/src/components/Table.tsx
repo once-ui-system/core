@@ -8,11 +8,13 @@ import {
   useCallback,
   useEffect,
   useId,
+  useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { useVirtualList, type VirtualAlign } from "../hooks/useVirtualList.js";
 import { type ColumnHide, columnHideClasses } from "../internal/columnHide.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { pageCount } from "../internal/pagination.js";
@@ -347,14 +349,17 @@ interface TableProps<T>
    */
   stickyHeader?: boolean;
   /**
-   * Render only the rows in view, for thousands of rows in one scroll area.
-   * Needs `maxHeight`; rows are taken to be one height (`rowHeight`, measured
-   * from the first row once it renders). Screen readers still hear each row's
-   * place in the whole table.
+   * Render only the rows in view, for thousands of rows. With `maxHeight` the
+   * rows scroll in the table's own box; without it, in the nearest box that
+   * scrolls, or the page. Rows may be any height: each is measured as it
+   * renders. The row holding focus stays rendered when it scrolls away, and
+   * screen readers still hear each row's place in the whole table.
    */
   virtualize?: boolean;
-  /** The height of a row in pixels, for `virtualize`, until one is measured. Default 49. */
+  /** The height of a row in pixels, for `virtualize`, until rows are measured. Default 49. */
   rowHeight?: number;
+  /** A ref that gets `scrollToRow`, to bring a row into view by its id. */
+  tableRef?: React.Ref<TableHandle>;
   /** Alternate row backgrounds. */
   striped?: boolean;
   /** Highlight the row under the pointer. */
@@ -370,6 +375,22 @@ interface TableProps<T>
 }
 
 type Entry<T> = { row: T; index: number; id: string };
+
+/** What `tableRef` gets. */
+interface TableHandle {
+  /**
+   * Scrolls the row with this id into view: by default only as far as it
+   * takes. False when no row on screen (after search, filters and the page)
+   * has the id.
+   */
+  scrollToRow: (
+    id: string,
+    options?: { align?: VirtualAlign; behavior?: ScrollBehavior },
+  ) => boolean;
+}
+
+/** Rows past which a table that neither pages nor virtualizes slows down, for the dev warning. */
+const MANY_ROWS = 1000;
 
 const fieldOf = (row: unknown, key: string, position = -1): unknown => {
   if (Array.isArray(row)) return position >= 0 ? row[position] : undefined;
@@ -538,6 +559,7 @@ function Table<T>({
   maxHeight,
   virtualize = false,
   rowHeight = 49,
+  tableRef,
   striped = false,
   hoverable = true,
   compact = false,
@@ -689,10 +711,13 @@ function Table<T>({
     Math.max(1, Math.floor((pageControlled ? page : uncontrolledPage) || 1)),
   );
 
-  const visible =
-    paged && !server
-      ? sortedEntries.slice((currentPage - 1) * currentPerPage, currentPage * currentPerPage)
-      : sortedEntries;
+  const visible = useMemo(
+    () =>
+      paged && !server
+        ? sortedEntries.slice((currentPage - 1) * currentPerPage, currentPage * currentPerPage)
+        : sortedEntries,
+    [paged, server, sortedEntries, currentPage, currentPerPage],
+  );
 
   const currentQuery: TableQuery = {
     page: currentPage,
@@ -821,41 +846,82 @@ function Table<T>({
   // Rows kept on screen while the next ones load; without rows yet, skeletons.
   const dimmed = loading && keepRowsWhileLoading && visible.length > 0;
 
-  // Virtual rows: only the slice in view, between two spacers that keep the
-  // scroll height. The window follows the scroll position and the box height.
-  const virtual = virtualize && maxHeight !== undefined;
-  const scrollNode = useRef<HTMLDivElement | null>(null);
-  const [viewport, setViewport] = useState({ top: 0, height: 0 });
-  const [measuredHeight, setMeasuredHeight] = useState<number | null>(null);
+  // Virtual rows: only the rows in and near the view, with spacers between
+  // them that keep the scroll height. The hook follows the table's own box
+  // (with `maxHeight`) or whatever scrolls around it.
+  const virtual = virtualize;
+  const [scrollNode, setScrollNodeState] = useState<HTMLDivElement | null>(null);
   const setScrollNode = useCallback(
     (node: HTMLDivElement | null) => {
-      scrollNode.current = node;
       scrollRef(node);
-      if (node) setViewport({ top: node.scrollTop, height: node.clientHeight });
+      setScrollNodeState(node);
     },
     [scrollRef],
   );
-  const onScroll = virtual
-    ? (event: React.UIEvent<HTMLDivElement>) => {
-        const node = event.currentTarget;
-        setViewport({ top: node.scrollTop, height: node.clientHeight });
-      }
-    : undefined;
-  const firstRowRef = useRef<HTMLTableRowElement | null>(null);
+  const theadRef = useRef<HTMLTableSectionElement | null>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
   useLayoutEffect(() => {
-    if (!virtual) return;
-    const height = firstRowRef.current?.getBoundingClientRect().height;
-    if (height && Math.abs(height - (measuredHeight ?? 0)) > 0.5) setMeasuredHeight(height);
+    if (!stickyHeader) return;
+    const height = theadRef.current?.getBoundingClientRect().height ?? 0;
+    if (Math.abs(height - headerHeight) > 0.5) setHeaderHeight(height);
   });
-  const lineHeight = measuredHeight ?? rowHeight;
-  const overscan = 6;
-  // Before the box has a height (the server render, a test), a screenful.
-  const inView = viewport.height > 0 ? Math.ceil(viewport.height / lineHeight) : 20;
-  const windowStart = virtual ? Math.max(0, Math.floor(viewport.top / lineHeight) - overscan) : 0;
-  const windowEnd = virtual
-    ? Math.min(visible.length, windowStart + inView + overscan * 2)
-    : visible.length;
-  const rowsToRender = virtual ? visible.slice(windowStart, windowEnd) : visible;
+  // The row holding focus, by id, kept rendered while it is out of view.
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const indexById = useMemo(() => {
+    const map = new Map<string, number>();
+    visible.forEach((entry, position) => {
+      map.set(entry.id, position);
+    });
+    return map;
+  }, [visible]);
+  const focusedIndex = focusedId === null ? undefined : indexById.get(focusedId);
+  const keep = useMemo(() => (focusedIndex === undefined ? [] : [focusedIndex]), [focusedIndex]);
+  const keyOfRow = useCallback((position: number) => visible[position]?.id ?? position, [visible]);
+  const rowList = useVirtualList({
+    count: visible.length,
+    estimateSize: rowHeight,
+    getKey: keyOfRow,
+    scroller: maxHeight !== undefined ? scrollNode : undefined,
+    keep,
+    scrollPaddingStart: stickyHeader ? headerHeight : 0,
+    enabled: virtual,
+  });
+  const tbodyRef = useRef<HTMLTableSectionElement | null>(null);
+  const setTbody = useCallback(
+    (node: HTMLTableSectionElement | null) => {
+      tbodyRef.current = node;
+      rowList.listRef(node);
+    },
+    [rowList.listRef],
+  );
+  useImperativeHandle(
+    tableRef,
+    () => ({
+      scrollToRow: (id, options) => {
+        const position = indexById.get(id);
+        if (position === undefined) return false;
+        if (virtual) {
+          rowList.scrollToIndex(position, options);
+          return true;
+        }
+        const align = options?.align ?? "auto";
+        tbodyRef.current?.rows[position]?.scrollIntoView({
+          block: align === "auto" ? "nearest" : align,
+          behavior: options?.behavior,
+        });
+        return true;
+      },
+    }),
+    [indexById, virtual, rowList.scrollToIndex],
+  );
+  const warnedManyRows = useRef(false);
+  useEffect(() => {
+    if (virtual || paged || warnedManyRows.current || visible.length <= MANY_ROWS) return;
+    warnedManyRows.current = true;
+    dev.warn(
+      `Table: ${visible.length} rows render at once, which slows the page. Add \`virtualize\` to render only the rows in view, or \`paginated\`.`,
+    );
+  }, [virtual, paged, visible.length]);
   // "No results" is for rows the search or filters left out. On a server
   // page there is no telling, so an empty page under a query counts as one.
   const noResults = filtering && visible.length === 0 && (server || entries.length > 0);
@@ -1007,7 +1073,7 @@ function Table<T>({
     );
   };
 
-  const renderRow = (entry: Entry<T>, slot = 0) => {
+  const renderRow = (entry: Entry<T>, position: number) => {
     const isSelected = selectable && selectedSet.has(entry.id);
     return (
       <tr
@@ -1018,8 +1084,9 @@ function Table<T>({
           rowClassName?.(entry.row, entry.index),
         )}
         data-selected={isSelected ? "true" : undefined}
-        ref={virtual && slot === 0 ? firstRowRef : undefined}
-        aria-rowindex={virtual ? windowStart + slot + 2 : undefined}
+        ref={virtual ? rowList.measureRef : undefined}
+        data-index={virtual ? position : undefined}
+        aria-rowindex={virtual ? position + 2 : undefined}
         onClick={onRowClick ? () => onRowClick(entry.row, entry.index) : undefined}
       >
         {selectable && (
@@ -1079,21 +1146,28 @@ function Table<T>({
     );
   };
 
-  const spacer = (key: string, rowsHigh: number) =>
-    rowsHigh > 0 ? (
+  const spacer = (key: string, height: number) =>
+    height > 0.5 ? (
       // biome-ignore lint/a11y/noAriaHiddenOnFocusable: a table row is not focusable, and a spacer holds nothing
       <tr key={key} aria-hidden="true" className={styles.spacer}>
-        <td colSpan={columnCount} style={{ height: rowsHigh * lineHeight }} />
+        <td colSpan={columnCount} style={{ height }} />
       </tr>
     ) : null;
+  const renderVirtualRows = () => {
+    const out: React.ReactNode[] = [];
+    let end = 0;
+    for (const item of rowList.items) {
+      const entry = visible[item.index];
+      if (!entry) continue;
+      out.push(spacer(`spacer-${item.index}`, item.start - end));
+      out.push(renderRow(entry, item.index));
+      end = item.start + item.size;
+    }
+    out.push(spacer("spacer-end", rowList.totalSize - end));
+    return out;
+  };
   const renderRows = () =>
-    virtual
-      ? [
-          spacer("spacer-top", windowStart),
-          ...rowsToRender.map((entry, slot) => renderRow(entry, slot)),
-          spacer("spacer-bottom", visible.length - windowEnd),
-        ]
-      : visible.map((entry) => renderRow(entry));
+    virtual ? renderVirtualRows() : visible.map((entry, position) => renderRow(entry, position));
 
   // Placeholders with nothing to read: the table says it is busy, and the
   // rows stay out of the accessibility tree rather than reading as empty.
@@ -1250,7 +1324,6 @@ function Table<T>({
         // A table wider than its box scrolls, and a keyboard can only scroll
         // what it can focus: a tab stop while it overflows.
         ref={setScrollNode}
-        onScroll={onScroll}
         fillWidth
         radius="l"
         border="neutral-alpha-medium"
@@ -1273,7 +1346,7 @@ function Table<T>({
           aria-busy={loading || undefined}
           aria-rowcount={virtual ? visible.length + 1 : undefined}
         >
-          <thead className={tableStyles.thead}>
+          <thead ref={theadRef} className={tableStyles.thead}>
             <tr>
               {selectable && (
                 <th scope="col" className={classNames(tableStyles.th, styles.selectCell)}>
@@ -1298,7 +1371,31 @@ function Table<T>({
               )}
             </tr>
           </thead>
-          <tbody className={classNames(tableStyles.tbody, { [styles.dimmedBody]: dimmed })}>
+          <tbody
+            ref={virtual ? setTbody : tbodyRef}
+            className={classNames(tableStyles.tbody, {
+              [styles.dimmedBody]: dimmed,
+              [styles.virtualBody]: virtual,
+            })}
+            onFocus={
+              virtual
+                ? (event) => {
+                    const row = (event.target as HTMLElement).closest("tr[data-index]");
+                    const position = Number(row?.getAttribute("data-index"));
+                    const id = Number.isInteger(position) ? visible[position]?.id : undefined;
+                    if (id !== undefined && id !== focusedId) setFocusedId(id);
+                  }
+                : undefined
+            }
+            onBlur={
+              virtual
+                ? (event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+                      setFocusedId(null);
+                  }
+                : undefined
+            }
+          >
             {dimmed
               ? renderRows()
               : loading
@@ -1355,6 +1452,7 @@ export type {
   TableColumnFilter,
   TableFilters,
   TableFilterValue,
+  TableHandle,
   TableLabels,
   TableProps,
   TableQuery,

@@ -10,3 +10,4 @@ export * from "./useInViewport.js";
 export * from "./useReducedMotion.js";
 export * from "./useStreamingData.js";
 export * from "./useStreamingViewport.js";
+export * from "./useVirtualList.js";
