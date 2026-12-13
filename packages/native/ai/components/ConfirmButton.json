@@ -1,0 +1,58 @@
+{
+ "name": "ConfirmButton",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A button for an action that is hard to take back.",
+ "mixins": [
+  "ButtonProps"
+ ],
+ "reactNative": [
+  "PressableProps"
+ ],
+ "props": {
+  "onConfirm": "!() => void",
+  "mode": "\"twice\" | \"hold\" = \"twice\"",
+  "labels": "Partial<ConfirmButtonLabels>",
+  "timeout": "number = 4000",
+  "holdDuration": "number = 1500",
+  "armed": "boolean",
+  "defaultArmed": "boolean = false",
+  "onArmedChange": "(armed: boolean) => void",
+  "armedTone": "ButtonProps[\"tone\"] = \"danger\"",
+  "variant": "ButtonVariant = \"secondary\""
+ },
+ "resolvedMixins": {
+  "ButtonProps": {
+   "style": "ViewStyle",
+   "children": "ReactNode",
+   "horizontal": "\"start\" | \"center\" | \"end\" | \"between\"",
+   "wrap": "boolean",
+   "fillWidth": "boolean",
+   "disabled": "boolean",
+   "variant": "ButtonVariant",
+   "tone": "Tone",
+   "size": "TShirtSizes",
+   "corners": "ButtonCorners",
+   "label": "string",
+   "weight": "\"default\" | \"strong\"",
+   "rounded": "boolean",
+   "prefixIcon": "IconSlot",
+   "suffixIcon": "IconSlot",
+   "loading": "boolean",
+   "href": "string"
+  }
+ },
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "ButtonCorners": "\"none\" | \"top\" | \"right\" | \"bottom\" | \"left\" | \"top-left\" | \"top-right\" | \"bottom-right\" | \"bottom-left\"",
+  "ButtonProps": "Button props",
+  "ButtonVariant": "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"link\" | \"subtle\"",
+  "ColorScheme": "\"neutral\" | \"brand\" | \"accent\" | \"info\" | \"danger\" | \"warning\" | \"success\"",
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "ConfirmButtonLabels": "{ confirm: string; armed: string; holding: string }",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "IconSlot": "IconName | ReactNode",
+  "Tone": "ColorScheme",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}

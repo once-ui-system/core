@@ -17,6 +17,11 @@ export {
 export { Card, type CardProps } from "./components/Card";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
+export {
+  ConfirmButton,
+  type ConfirmButtonLabels,
+  type ConfirmButtonProps,
+} from "./components/ConfirmButton";
 export { ContextMenu, type ContextMenuProps } from "./components/ContextMenu";
 export { BarChart, type BarChartProps } from "./components/charts/BarChart";
 export type {
@@ -102,6 +107,7 @@ export {
 export { Kbd, type KbdProps } from "./components/Kbd";
 export { Line, type LineProps } from "./components/Line";
 export { List, ListItem, type ListItemProps, type ListProps } from "./components/List";
+export { Logo, type LogoProps, type LogoSource, monogramShape } from "./components/Logo";
 export {
   LogoSpinner,
   type LogoSpinnerProps,
