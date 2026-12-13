@@ -313,6 +313,18 @@
       "types": "./dist/components/NavItem.d.ts",
       "default": "./dist/components/NavItem.js"
     },
+    "./components/NotificationBell": {
+      "types": "./dist/components/NotificationBell.d.ts",
+      "default": "./dist/components/NotificationBell.js"
+    },
+    "./components/NotificationPanel": {
+      "types": "./dist/components/NotificationPanel.d.ts",
+      "default": "./dist/components/NotificationPanel.js"
+    },
+    "./components/NotificationRow": {
+      "types": "./dist/components/NotificationRow.d.ts",
+      "default": "./dist/components/NotificationRow.js"
+    },
     "./components/NumberInput": {
       "types": "./dist/components/NumberInput.d.ts",
       "default": "./dist/components/NumberInput.js"
@@ -392,6 +404,10 @@
     "./components/Skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "default": "./dist/components/Skeleton.js"
+    },
+    "./components/SkipLink": {
+      "types": "./dist/components/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink.js"
     },
     "./components/Slider": {
       "types": "./dist/components/Slider.d.ts",
@@ -493,17 +509,13 @@
       "types": "./dist/components/User.d.ts",
       "default": "./dist/components/User.js"
     },
-    "./components/WorkspaceSwitcher": {
-      "types": "./dist/components/WorkspaceSwitcher.d.ts",
-      "default": "./dist/components/WorkspaceSwitcher.js"
-    },
-    "./components/SkipLink": {
-      "types": "./dist/components/SkipLink.d.ts",
-      "default": "./dist/components/SkipLink.js"
-    },
     "./components/VisuallyHidden": {
       "types": "./dist/components/VisuallyHidden.d.ts",
       "default": "./dist/components/VisuallyHidden.js"
+    },
+    "./components/WorkspaceSwitcher": {
+      "types": "./dist/components/WorkspaceSwitcher.d.ts",
+      "default": "./dist/components/WorkspaceSwitcher.js"
     },
     "./css/styles.css": "./dist/css/styles.css",
     "./css/tokens.css": "./dist/css/tokens.css",

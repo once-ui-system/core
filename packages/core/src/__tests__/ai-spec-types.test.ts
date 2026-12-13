@@ -80,6 +80,8 @@ const NOT_A_TYPE = new Set([
   "Preview",
   // PullToRefresh's default `refreshingLabel`
   "Refreshing",
+  // NotificationBell's default `label`
+  "Notifications",
   "Remove",
   "Retry",
   "Send",
