@@ -15,6 +15,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
+
 - `LiquidGlass`, a liquid glass surface for floating navbars, toolbars and tab bars over live content, and `Button variant="glass"`. Every browser gets CSS glass (blur, saturation, a lit rim, a specular sheen). In Chromium the backdrop also bends at the rim through an SVG `backdrop-filter`, with a displacement map drawn for the element's own size and radius; it is redrawn only on resize. Safari and Firefox don't paint SVG backdrop filters, so they keep the CSS glass. Reduced transparency and more contrast get a plain surface.
 - **`PullToRefresh`**: pull a phone screen down from the top to reload it. The content follows the finger with resistance, an arrow turns with a haptic tick once letting go would refresh, and a spinner holds until `onRefresh` (a promise, or `router.refresh()`) settles. Touch only, and only when everything above the touch is scrolled to the top.
 

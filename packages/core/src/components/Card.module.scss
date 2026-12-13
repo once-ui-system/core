@@ -5,6 +5,14 @@
         }
     }
 
+    // A tile is too big to shrink under a finger: it tints while pressed.
+    @media (pointer: coarse) {
+        &[class*="cursor-interactive"]:active {
+            background-color: var(--neutral-alpha-weak);
+            transition-duration: 0s;
+        }
+    }
+
     // A menu opened from inside the card keeps it lit while the pointer is in
     // the menu.
     &:has(:global(.dropdown-trigger)[data-state="open"]) {

@@ -202,6 +202,26 @@ describe("mobile-ready core", () => {
     ).toBe(true);
   });
 
+  it("shrinks compact controls a little while pressed, on touch and with motion allowed", () => {
+    const pressed: Array<[string, string]> = [
+      ["components/Button.module.scss", ".button"],
+      ["components/ToggleButton.module.scss", ".button"],
+      ["components/Tag.module.scss", ".tag.clickable"],
+      ["components/Tag.module.scss", ".toggle"],
+    ];
+    const missing = pressed.filter(([file, selector]) => {
+      const css = compiled.get(join(SRC, file)) ?? "";
+      return !rules(css).some(
+        (r) =>
+          r.at.some((a) => /\(pointer:\s*coarse\)/.test(a)) &&
+          r.at.some((a) => /prefers-reduced-motion:\s*no-preference/.test(a)) &&
+          r.selector.startsWith(`${selector}:active`) &&
+          /scale: 0\.97/.test(r.body),
+      );
+    });
+    expect(missing).toEqual([]);
+  });
+
   it("checks every module it reads", () => {
     expect(modules.length).toBeGreaterThan(50);
     expect(modules.map((m) => basename(m))).toContain("Button.module.scss");
