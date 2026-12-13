@@ -444,6 +444,13 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         if (typeof id !== "string" || !topIds.has(id))
           error("tab-bar", `phone.tabBar[${i}]`, `"${String(id)}" is not a top-level nav id.`);
       });
+      if (m.phone.style !== undefined && m.phone.style !== "floating" && m.phone.style !== "docked")
+        error("type", "phone.style", 'style is "floating" or "docked".');
+      if (
+        m.phone.onScroll !== undefined &&
+        !["shrink", "hide", "none"].includes(m.phone.onScroll as string)
+      )
+        error("type", "phone.onScroll", 'onScroll is "shrink", "hide" or "none".');
     }
   }
 

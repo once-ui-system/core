@@ -41,9 +41,16 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
    */
   variant?: "docked" | "floating";
   /**
-   * Slide the bar away while the page scrolls down and bring it back on the
-   * first scroll up, giving a phone's screen to the content. Default false.
+   * What the bar does while the page scrolls down, giving a phone's screen to
+   * the content; the first scroll up brings it back.
+   * `shrink`: a floating bar draws itself smaller and stays in reach, as
+   * Instagram's does; a tap on it brings it back to full size. Suits long
+   * screens people read or browse (feeds, chat, lists, docs), not forms or
+   * screens with a sticky action near the bar. A docked bar hides instead.
+   * `hide`: slides out of view. Default `none`.
    */
+  collapseOnScroll?: "none" | "shrink" | "hide";
+  /** Same as `collapseOnScroll="hide"`. */
   hideOnScroll?: boolean;
   /** Two to five TabBarItems; a TabBarSidebarTrigger as the last one. */
   children: ReactNode;
@@ -67,12 +74,15 @@ function TabBar({
   spacer = true,
   variant = "docked",
   hideOnScroll = false,
+  collapseOnScroll = hideOnScroll ? "hide" : "none",
   className,
   children,
   ...nav
 }: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
-  const hidden = useHideOnScroll(hideOnScroll);
+  const collapse =
+    collapseOnScroll === "shrink" && variant !== "floating" ? "hide" : collapseOnScroll;
+  const [collapsed, expand] = useCollapseOnScroll(collapse !== "none");
   const navRef = useRef<HTMLElement | null>(null);
   const pillRef = useRef<HTMLSpanElement | null>(null);
   const pillReady = useSlidingPill(navRef, pillRef);
@@ -83,7 +93,10 @@ function TabBar({
       )}
       <nav
         className={classNames(styles.bar, styles[variant], shown, className)}
-        data-hidden={hidden || undefined}
+        data-hidden={(collapsed && collapse === "hide") || undefined}
+        data-shrunk={(collapsed && collapse === "shrink") || undefined}
+        // A press on a shrunk bar brings it back; the tap still goes through.
+        onPointerDown={collapsed && collapse === "shrink" ? expand : undefined}
         data-pill={pillReady || undefined}
         {...nav}
         ref={navRef}
@@ -170,8 +183,8 @@ function useSlidingPill(
 /** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
 const SCROLL_SLOP = 8;
 
-/** True while the page has scrolled down since it last scrolled up. */
-function useHideOnScroll(enabled: boolean) {
+/** True while the page has scrolled down since it last scrolled up; and a way to undo it. */
+function useCollapseOnScroll(enabled: boolean): [boolean, () => void] {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
   useEffect(() => {
@@ -191,7 +204,7 @@ function useHideOnScroll(enabled: boolean) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [enabled]);
-  return hidden;
+  return [hidden, () => setHidden(false)];
 }
 
 interface TabBarItemProps {
