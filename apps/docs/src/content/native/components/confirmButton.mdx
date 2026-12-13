@@ -1,0 +1,64 @@
+---
+title: "ConfirmButton"
+summary: "A button for an action that is hard to take back, for React Native."
+updatedAt: "2026-12-13"
+docs: "once-ui/native/components/confirmButton.mdx"
+github: "packages/native/src/components/ConfirmButton.tsx"
+navLabel: "ConfirmButton"
+navIcon: "components"
+status: "unreleased"
+---
+
+`ConfirmButton` is for an action that is hard to take back: a delete, a send, a refund. One press never does it. See the [web ConfirmButton](/components/confirmButton) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { ConfirmButton } from "@once-ui-system/native";
+
+export function DeleteVenue({ onDelete }: { onDelete: () => void }) {
+  return <ConfirmButton label="Delete venue" prefixIcon="trash" onConfirm={onDelete} />;
+}`,
+    language: "tsx",
+    label: "Press twice"
+  }
+]} />
+
+In `"twice"` mode (the default) the first press arms it: the label asks for a second press, the button turns `armedTone`, and a bar runs down the time left. A second press within `timeout` runs `onConfirm`. A second press faster than a double tap is ignored. In `"hold"` mode a bar fills while the button is held and it acts when full; letting go early cancels.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { ConfirmButton } from "@once-ui-system/native";
+
+export function Refund({ onRefund }: { onRefund: () => void }) {
+  return <ConfirmButton mode="hold" holdDuration={1200} label="Refund" onConfirm={onRefund} />;
+}`,
+    language: "tsx",
+    label: "Hold"
+  }
+]} />
+
+## Differences from the web
+
+- There is no Escape key or focus to lose: the armed state ends when the time runs out or the action is confirmed.
+- The armed state is announced to screen readers with `labels.armed`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onConfirm` | `() => void` | | Runs once the press is confirmed. Required. |
+| `mode` | `"twice" \| "hold"` | `"twice"` | Press twice, or hold. |
+| `timeout` | `number` | `4000` | How long it stays armed, in ms. |
+| `holdDuration` | `number` | `1500` | How long to hold, in ms. |
+| `armed` | `boolean` | | Armed, controlled. |
+| `defaultArmed` | `boolean` | `false` | Armed at first. |
+| `onArmedChange` | `(armed: boolean) => void` | | Called when it arms or disarms. |
+| `armedTone` | `Tone` | `"danger"` | The tone it turns while armed or held. |
+| `labels` | `{ confirm?, armed?, holding? }` | English | The words it writes and announces. |
+| `...ButtonProps` | `ButtonProps` | | As on `Button`, without `onPress` and `href`. |
