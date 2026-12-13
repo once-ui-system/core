@@ -13,6 +13,22 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `useVirtualList`: renders only the items in view, for lists of thousands, with no dependency.
+  Items may be any height (measured as they render, the view stays still when one above it
+  changes), and the list scrolls in its own box, a parent's or the page. `keep` holds items such
+  as the focused one, and `scrollToIndex` jumps to an item.
+- `Table` `tableRef`: `scrollToRow(id, { align, behavior })` brings a row into view.
+
+### Changed
+
+- `Table` `virtualize` runs on `useVirtualList`: rows may be any height (`rowHeight` is now only
+  the first guess), `maxHeight` is no longer needed (without it the rows follow the page's
+  scroll), and the row holding focus or an open edit stays rendered when it scrolls away. A
+  table that renders over 1,000 rows at once, without `virtualize` or `paginated`, warns in
+  development.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at

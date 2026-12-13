@@ -415,6 +415,36 @@ marked `aria-busy`, and sorting, selection and pagination are disabled.
 `maxHeight`, which caps the scroll area. `striped`, `hoverable` and `compact` change
 the look.
 
+## Thousands of rows
+
+`virtualize` renders only the rows in view, so 10,000 rows open in about 50ms and scroll
+at 60 frames a second. With `maxHeight` the rows scroll in the table's own box; without it,
+in the page (or the nearest box around the table that scrolls). Rows may be any height:
+each is measured as it renders, and `rowHeight` is only the first guess. The row holding
+focus, or an open edit, stays rendered when it scrolls away, and screen readers still hear
+each row's place in the whole table. `tableRef` gets `scrollToRow(id)` to bring a row into
+view. A table that renders over 1,000 rows at once, without `virtualize` or `paginated`,
+warns in development.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`const table = useRef<TableHandle>(null);
+
+<Table columns={columns} rows={products} getRowId={(p) => p.sku} virtualize stickyHeader maxHeight={640} tableRef={table} />
+
+table.current?.scrollToRow("SKU-4021", { align: "center" });`,
+      language: "tsx",
+      label: "Virtual rows"
+    }
+  ]}
+/>
+
+For your own lists, the same engine is the [useVirtualList](/hooks/useVirtualList) hook.
+
 ## API reference
 
 <PropsTable
@@ -467,6 +497,9 @@ the look.
     emptyState: "What to show when there are no rows.",
     noResultsState: "What to show when the search or filters match no rows.",
     stickyHeader: "Keep the header row in view while the rows scroll.",
+    virtualize: "Render only the rows in view, in the table's own box with maxHeight or in the page without it. Rows may be any height.",
+    rowHeight: "A row's height in pixels until rows are measured, for virtualize. Default 49.",
+    tableRef: "A ref that gets scrollToRow(id, { align, behavior }), which brings a row into view.",
     striped: "Alternate row backgrounds.",
     hoverable: "Highlight the row under the pointer.",
     compact: "Tighter rows.",
