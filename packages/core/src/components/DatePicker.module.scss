@@ -224,3 +224,9 @@
   background-repeat: no-repeat;
   background-size: var(--fillet) var(--fillet);
 }
+
+/* A picked range: its tint runs under the cells' transparent borders, so
+   rows of the range meet with no line between them. */
+.range {
+    background-clip: border-box;
+}
