@@ -17,8 +17,8 @@ item (see `ROADMAP.md`, Week 4).
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
 the rim in Chromium), and phones feel more like native apps: `PullToRefresh`, a floating `TabBar`
-that hides on scroll, `haptic()`, swipe-to-close `Drawer`s, and a 16px root on phones (was 15px; set
-`mobileSize="15"` for the old look). Also new: `MascotLoader`, `CountFx effect="roll"`, `Form
+that hides on scroll, `haptic()`, swipe-to-close `Drawer`s, `Dropdown`s that open as a bottom sheet, press feedback on touch, and a 16px root on phones (was 15px; set
+`mobileSize="15"` for the old look). Also new: a notification center (`NotificationBell`, `NotificationPanel`, `NotificationRow`), `MascotLoader`, `CountFx effect="roll"`, `Form
 noValidate`, `Logo alt`, and in blocks a preview of the app shell and sign-in flow from one
 `app.json` (`AppShell`, `AuthFlow`). fx motion is reworked across `LetterFx`, `TiltFx`, `CountdownFx`,
 `TypeFx`, `ShineFx`, `FlipFx`, `GlitchFx`, `HoloFx`, `BlobFx` and `RevealFx`. Accessibility fixes for
