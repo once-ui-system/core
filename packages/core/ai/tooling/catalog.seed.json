@@ -599,6 +599,11 @@
     "tags": ["decoration", "layout"],
     "pairsWith": ["Column", "Row"]
   },
+  "LiquidGlass": {
+    "purpose": "Glass surface for a floating navbar or toolbar over content",
+    "tags": ["effect"],
+    "pairsWith": ["Button", "Nav"]
+  },
   "LinearGauge": {
     "purpose": "Horizontal tick gauge for a value against a range — progress, health, capacity",
     "tags": ["data", "chart", "dashboard"],
