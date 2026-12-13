@@ -1011,6 +1011,7 @@ function SampleButton({ sample }: { sample: TileSample }) {
   const brand = current.brand && current.brand !== "custom" ? current.brand : undefined;
   return (
     <Flex
+      className={styles.sampleSolid}
       themeBorder={sample.border ?? current.border}
       themeSolid={sample.solid ?? current.solid}
       {...{ "data-solid-style": sample.solidStyle ?? current.solidStyle }}

@@ -63,7 +63,9 @@ const SLICE_MEDIAN = 800;
 // AppShell's slice. The adapters' provider client shapes are not in a slice.
 // +500 (11 Dec 2026): CountFx's roll props (`from`, `motionBlur`, `direction`,
 // `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
-const SLICE_TOTAL = 345_000;
+// +600 (12 Dec 2026): MascotLoader, the mascot splash every Dopler app loads with.
+// +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
+const SLICE_TOTAL = 346_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -92,7 +94,8 @@ describe("ai harness byte budgets", () => {
     // 4,850 (7 Dec 2026): the billing blocks' names.
     // 4,950 (9 Dec 2026): useForm and LabelsProvider (3.5's app-depth gaps).
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_050)).toBeNull();
+    // 5,100 (12 Dec 2026): PullToRefresh.
+    expect(over(path.join(AI, "index.md"), 5_100)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

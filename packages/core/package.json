@@ -265,6 +265,10 @@
       "types": "./dist/components/Line.d.ts",
       "default": "./dist/components/Line.js"
     },
+    "./components/LiquidGlass": {
+      "types": "./dist/components/LiquidGlass.d.ts",
+      "default": "./dist/components/LiquidGlass.js"
+    },
     "./components/List": {
       "types": "./dist/components/List.d.ts",
       "default": "./dist/components/List.js"
@@ -344,6 +348,10 @@
     "./components/ProgressBar": {
       "types": "./dist/components/ProgressBar.d.ts",
       "default": "./dist/components/ProgressBar.js"
+    },
+    "./components/PullToRefresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "default": "./dist/components/PullToRefresh.js"
     },
     "./components/RadioButton": {
       "types": "./dist/components/RadioButton.d.ts",

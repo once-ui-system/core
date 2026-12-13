@@ -5,6 +5,7 @@ import {
   Column,
   Input,
   Mascot,
+  MascotLoader,
   type MascotMood,
   type MascotState,
   readSeedWords,
@@ -251,6 +252,46 @@ export function MascotSeedExample() {
           ))}
         </Row>
       </Column>
+    </Column>
+  );
+}
+
+const LOADER_PHASES = [
+  { label: "Loading", value: "hop" },
+  { label: "Taking a while", value: "wait" },
+  { label: "Done", value: "done" },
+];
+
+// The same loader in four products: each hops with its own canonical mascot.
+export function MascotLoaderExample() {
+  const [phase, setPhase] = useState("hop");
+  const [run, setRun] = useState(0);
+
+  return (
+    <Column fillWidth gap="24" horizontal="center" paddingY="24">
+      <Row gap="40" vertical="end" wrap horizontal="center">
+        {["once-ui", "stack", "aveiro", "chirio"].map((seed) => (
+          <MascotLoader
+            key={`${seed}-${run}-${phase}`}
+            seed={seed}
+            size={96}
+            done={phase === "done"}
+            waitAfter={phase === "wait" ? 0 : 4000}
+            status="Still opening your workspace"
+          />
+        ))}
+      </Row>
+      <Row gap="12" vertical="center" wrap horizontal="center">
+        <SegmentedControl
+          aria-label="Loader phase"
+          buttons={LOADER_PHASES}
+          value={phase}
+          onValueChange={setPhase}
+        />
+        <Button size="s" variant="secondary" onClick={() => setRun((n) => n + 1)}>
+          Replay
+        </Button>
+      </Row>
     </Column>
   );
 }

@@ -130,6 +130,19 @@ useEffect(() => setOpen(false), [pathname]);`,
   ]}
 />
 
+## Swipe to close
+
+On a touch screen, a `bottom` drawer can be pulled down to close, as a native
+sheet can: it follows the finger, and letting go past a third of its height, or
+with a quick flick, closes it. Otherwise it springs back. A grab bar at the top
+says it can be pulled (`handle={false}` hides it). Content that scrolls keeps
+the drag until it is scrolled back to the top, and text fields, sliders and
+anything marked `data-no-swipe` keep their own drags.
+
+`swipeToClose` turns it on for the other sides too (a `right` drawer is swiped
+right), or off for a bottom one. A mouse keeps the close button, the overlay
+and Escape. The prop has the same name as on native's Drawer.
+
 ## Focus
 
 On open, focus moves to the first focusable element (the close button, unless
@@ -159,6 +172,8 @@ click on the overlay does not throw it away.
     showClose: "Show the close button.",
     closeOnClickaway: "Close when the overlay is clicked.",
     flush: "No header and no padding; the title is kept for screen readers.",
+    swipeToClose: "Drag the panel toward its edge to close it, on touch. On by default for a bottom drawer.",
+    handle: "A grab bar on a bottom drawer. Shown when swipeToClose is on.",
     initialFocusRef: "The element to focus on open, instead of the first focusable one.",
     returnFocusRef: "The element to focus on close, instead of the one that opened the drawer.",
     children: "The drawer's content. It scrolls.",

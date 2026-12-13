@@ -10,6 +10,7 @@ import type { SpacingToken, Tone } from "../types.js";
 import type { Density } from "../utils/density.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
+import { Line } from "./Line.js";
 import styles from "./Nav.module.scss";
 import { Row } from "./Row.js";
 
@@ -230,26 +231,52 @@ interface NavSectionProps extends Omit<React.ComponentProps<typeof Column>, "tit
  */
 const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps) => {
   const { sizes, collapsed } = useNavStyle();
+  const inset = sizes.toggle === "m" ? "12" : "16";
   return (
     <Column ref={ref} fillWidth gap={sizes.gap} {...column}>
       {(label || action) && (
         <Row
           fillWidth
+          position="relative"
           vertical="center"
           horizontal="between"
           gap="8"
           minHeight="24"
-          paddingLeft={sizes.toggle === "m" ? "12" : "16"}
+          paddingLeft={inset}
           paddingRight="4"
           paddingTop="16"
           paddingBottom="4"
           textVariant={`label-strong-${sizes.section}`}
           onBackground="neutral-medium"
-          opacity={collapsed ? 0 : 100}
-          transition="micro-medium"
         >
-          {label}
-          {action}
+          <Row
+            fillWidth
+            vertical="center"
+            horizontal="between"
+            gap="8"
+            opacity={collapsed ? 0 : 100}
+            transition="micro-medium"
+          >
+            {label}
+            {action}
+          </Row>
+          {/* Folded to icons, the heading's space keeps its height (so the
+              rows don't jump when the rail opens) and shows a short line
+              under the icon column instead, so it reads as a break between
+              groups rather than a missing row. */}
+          {collapsed && (
+            <Row
+              position="absolute"
+              left={inset}
+              top="0"
+              bottom="0"
+              paddingTop="12"
+              vertical="center"
+              aria-hidden="true"
+            >
+              <Line background="neutral-alpha-medium" style={{ width: "var(--static-space-16)" }} />
+            </Row>
+          )}
         </Row>
       )}
       {children}

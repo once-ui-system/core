@@ -5,7 +5,9 @@
 // nothing beside it moves.
 .sidebar {
     // 52 = a compact Nav's 36px icon column plus SidebarContent's 8px a side;
-    // 64 = a normal Nav's 48px column. The icons sit centred either way.
+    // 64 = a normal Nav's 48px column. The icons sit centred either way. Only
+    // the Navs in SidebarContent count: a header Nav that only holds the mark
+    // keeps the theme's density and must not widen a compact rail.
     --sidebar-rail-width: 52px;
     position: relative;
     flex: none;
@@ -13,8 +15,8 @@
     min-width: 0;
     transition: width var(--transition-duration-macro-medium) var(--transition-eased);
 
-    &:has(nav[data-density="normal"]),
-    &:has(nav[data-density="spacious"]) {
+    &:has(.content nav[data-density="normal"]),
+    &:has(.content nav[data-density="spacious"]) {
         --sidebar-rail-width: 64px;
     }
 

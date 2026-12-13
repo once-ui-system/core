@@ -599,6 +599,11 @@
     "tags": ["decoration", "layout"],
     "pairsWith": ["Column", "Row"]
   },
+  "LiquidGlass": {
+    "purpose": "Glass surface for a floating navbar or toolbar over content",
+    "tags": ["effect"],
+    "pairsWith": ["Button", "Nav"]
+  },
   "LinearGauge": {
     "purpose": "Horizontal tick gauge for a value against a range — progress, health, capacity",
     "tags": ["data", "chart", "dashboard"],
@@ -653,6 +658,11 @@
     "purpose": "Site section: client or press logos",
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
+  },
+  "MascotLoader": {
+    "purpose": "App splash: the product's mascot hops while loading",
+    "tags": ["feedback", "ai"],
+    "pairsWith": ["Mascot"]
   },
   "Mascot": {
     "purpose": "Animated assistant character: one-color shape with eyes; states, moods, pulses with audio",
@@ -1080,6 +1090,11 @@
     "purpose": "Schema.org JSON-LD script for a page, article or organization",
     "tags": ["seo"],
     "pairsWith": ["Meta"]
+  },
+  "PullToRefresh": {
+    "purpose": "Pull a phone screen down from the top to reload its data; spinner holds until onRefresh settles",
+    "tags": ["feedback", "layout"],
+    "pairsWith": ["Column", "Spinner", "Table"]
   },
   "Scroller": {
     "purpose": "Scrolling row with arrows and fades; track props make a carousel track, auto a marquee (2.x AutoScroll)",

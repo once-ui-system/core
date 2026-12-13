@@ -20,14 +20,14 @@
    "children": "ReactNode",
    "horizontal": "\"start\" | \"center\" | \"end\" | \"between\"",
    "fillWidth": "boolean",
-   "label": "ReactNode",
-   "size": "TShirtSizes",
    "variant": "\"ghost\" | \"outline\" | \"subtle\"",
+   "size": "TShirtSizes",
+   "label": "ReactNode",
    "weight": "\"default\" | \"strong\"",
-   "truncate": "boolean",
    "rounded": "boolean",
    "prefixIcon": "IconSlot",
-   "suffixIcon": "IconSlot"
+   "suffixIcon": "IconSlot",
+   "truncate": "boolean"
   }
  },
  "types": {

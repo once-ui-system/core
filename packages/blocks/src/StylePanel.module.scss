@@ -160,6 +160,9 @@
    picture of the option, so it never takes the pointer. */
 .tile {
     transition: var(--transition-micro-medium);
+    // The sample scales down on a narrow tile (four to a row on a phone,
+    // with a long label), so it and cartoon's offset shadow stay inside.
+    container-type: inline-size;
 
     @media (hover: hover) {
         &:hover:not([aria-checked="true"]) {
@@ -170,6 +173,23 @@
 
 .sample {
     pointer-events: none;
+
+    @container (max-width: 6.5rem) {
+        scale: 0.85;
+    }
+    @container (max-width: 5.5rem) {
+        scale: 0.75;
+    }
+    @container (max-width: 4.75rem) {
+        scale: 0.65;
+    }
+}
+
+/* The sample button's own box: drawn half its offset shadow up and left
+   (cartoon; zero under the other styles), so the button and its shadow sit
+   centred in the tile together. */
+.sampleSolid {
+    translate: calc(var(--solid-offset, 0rem) / -2) calc(var(--solid-offset, 0rem) / -2);
 }
 
 /* A font pairing's sample, drawn large in its heading face. */

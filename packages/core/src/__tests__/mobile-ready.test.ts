@@ -158,7 +158,7 @@ describe("mobile-ready core", () => {
     for (const side of ["top", "right", "bottom", "left"]) {
       expect(foundationsTokens).toContain(`--safe-area-${side}: env(safe-area-inset-${side}, 0px)`);
     }
-    expect(foundationsTokens).toContain("--touch-target: 2.75rem");
+    expect(foundationsTokens).toContain("--touch-target: max(2.75rem, 44px)");
   });
 
   it("gives small controls a 44px tap area on a coarse pointer", () => {

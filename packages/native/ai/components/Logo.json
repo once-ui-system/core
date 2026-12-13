@@ -1,0 +1,33 @@
+{
+ "name": "Logo",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "The brand's icon and wordmark images, or a text wordmark with a built-in mark (a shape, letters or a symbol, bare or on a `tone` tile) for a brand with no files yet.",
+ "mixins": [],
+ "props": {
+  "size": "TShirtSizes = \"m\"",
+  "icon": "LogoSource",
+  "wordmark": "LogoSource",
+  "text": "string",
+  "monogram": "boolean | string",
+  "symbol": "IconName",
+  "tone": "Tone",
+  "href": "string",
+  "onPress": "(event: GestureResponderEvent) => void",
+  "showIn": "\"dark\" | \"light\"",
+  "alt": "string",
+  "style": "ViewStyle",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "ColorScheme": "\"neutral\" | \"brand\" | \"accent\" | \"info\" | \"danger\" | \"warning\" | \"success\"",
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "LogoSource": "Source | { light: Source; dark: Source }",
+  "Source": "ImageSourcePropType | string",
+  "Tone": "ColorScheme",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}
