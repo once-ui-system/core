@@ -265,6 +265,10 @@
       "types": "./dist/components/Line.d.ts",
       "default": "./dist/components/Line.js"
     },
+    "./components/LiquidGlass": {
+      "types": "./dist/components/LiquidGlass.d.ts",
+      "default": "./dist/components/LiquidGlass.js"
+    },
     "./components/List": {
       "types": "./dist/components/List.d.ts",
       "default": "./dist/components/List.js"

@@ -64,7 +64,8 @@ const SLICE_MEDIAN = 800;
 // +500 (11 Dec 2026): CountFx's roll props (`from`, `motionBlur`, `direction`,
 // `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
 // +600 (12 Dec 2026): MascotLoader, the mascot splash every Dopler app loads with.
-const SLICE_TOTAL = 345_600;
+// +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
+const SLICE_TOTAL = 346_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

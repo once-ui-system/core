@@ -2337,6 +2337,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
               "link",
               "ghost",
               "subtle",
+              "glass",
               "primary",
               "secondary",
               "tertiary"
@@ -2426,6 +2427,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
               "link",
               "ghost",
               "subtle",
+              "glass",
               "primary",
               "secondary",
               "tertiary"
