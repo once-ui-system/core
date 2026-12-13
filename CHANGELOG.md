@@ -15,6 +15,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.
+
 - `LiquidGlass`, a liquid glass surface for floating navbars, toolbars and tab bars over live content, and `Button variant="glass"`. Every browser gets CSS glass (blur, saturation, a lit rim, a specular sheen). In Chromium the backdrop also bends at the rim through an SVG `backdrop-filter`, with a displacement map drawn for the element's own size and radius; it is redrawn only on resize. Safari and Firefox don't paint SVG backdrop filters, so they keep the CSS glass. Reduced transparency and more contrast get a plain surface.
 - **`PullToRefresh`**: pull a phone screen down from the top to reload it. The content follows the finger with resistance, an arrow turns with a haptic tick once letting go would refresh, and a spinner holds until `onRefresh` (a promise, or `router.refresh()`) settles. Touch only, and only when everything above the touch is scrolled to the top.
 

@@ -2,7 +2,7 @@
 
 import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
@@ -73,6 +73,9 @@ function TabBar({
 }: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
   const hidden = useHideOnScroll(hideOnScroll);
+  const navRef = useRef<HTMLElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
+  const pillReady = useSlidingPill(navRef, pillRef);
   return (
     <>
       {spacer && (
@@ -81,8 +84,11 @@ function TabBar({
       <nav
         className={classNames(styles.bar, styles[variant], shown, className)}
         data-hidden={hidden || undefined}
+        data-pill={pillReady || undefined}
         {...nav}
+        ref={navRef}
       >
+        <span ref={pillRef} className={styles.pill} aria-hidden="true" />
         {children}
       </nav>
     </>
@@ -90,6 +96,76 @@ function TabBar({
 }
 
 TabBar.displayName = "TabBar";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * One tile behind the items that slides to the selected one, as
+ * SegmentedControl's pill does: it only moves, and the items themselves show
+ * no tile and change no colour over time, so nothing fades while it travels.
+ * Until it is placed (and on the server) the selected item keeps its own tile.
+ */
+function useSlidingPill(
+  navRef: React.RefObject<HTMLElement | null>,
+  pillRef: React.RefObject<HTMLSpanElement | null>,
+) {
+  const [ready, setReady] = useState(false);
+  const shown = useRef(false);
+
+  // After every render, since selection is each item's own prop.
+  useIsomorphicLayoutEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const selected = nav.querySelector<HTMLElement>("[data-selected]");
+    if (!selected) {
+      pill.style.opacity = "0";
+      shown.current = false;
+      return;
+    }
+    // Appearing (first paint, or after no item was selected), it starts in
+    // place instead of sliding in from wherever it was last.
+    const jump = !shown.current;
+    if (jump) pill.style.transition = "none";
+    pill.style.width = `${selected.offsetWidth}px`;
+    pill.style.height = `${selected.offsetHeight}px`;
+    pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+    pill.style.opacity = "1";
+    if (jump) {
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    }
+    shown.current = true;
+    if (!ready) setReady(true);
+  });
+
+  // The bar resizing (rotation, a label changing) moves the item under the
+  // pill: follow it there without the slide.
+  useEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill || typeof ResizeObserver === "undefined") return;
+    let first = true;
+    const observer = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
+      const selected = nav.querySelector<HTMLElement>("[data-selected]");
+      if (!selected) return;
+      pill.style.transition = "none";
+      pill.style.width = `${selected.offsetWidth}px`;
+      pill.style.height = `${selected.offsetHeight}px`;
+      pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    });
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [navRef, pillRef]);
+
+  return ready;
+}
 
 /** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
 const SCROLL_SLOP = 8;

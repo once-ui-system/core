@@ -155,4 +155,27 @@ describe("TabBar on a phone, native feel", () => {
       value: undefined,
     });
   });
+
+  it("slides one pill to the selected item, the items drawing no tile of their own", () => {
+    const bar = (selected: number) => (
+      <TabBar aria-label="Product">
+        <TabBarItem icon="home" label="Overview" selected={selected === 0} onClick={() => {}} />
+        <TabBarItem icon="people" label="Clients" selected={selected === 1} onClick={() => {}} />
+      </TabBar>
+    );
+    const { rerender } = render(bar(0), { wrapper: wrap });
+    const nav = screen.getByRole("navigation", { name: "Product" });
+    const pill = nav.querySelector(`.${styles.pill}`) as HTMLElement;
+    expect(pill).toHaveAttribute("aria-hidden", "true");
+    expect(nav).toHaveAttribute("data-pill");
+    expect(pill.style.opacity).toBe("1");
+    const clients = screen.getByRole("button", { name: "Clients" });
+    Object.defineProperty(clients, "offsetLeft", { configurable: true, value: 120 });
+    Object.defineProperty(clients, "offsetWidth", { configurable: true, value: 100 });
+    rerender(bar(1));
+    expect(pill.style.transform).toBe("translate(120px, 0px)");
+    expect(pill.style.width).toBe("100px");
+    rerender(bar(-1));
+    expect(pill.style.opacity).toBe("0");
+  });
 });

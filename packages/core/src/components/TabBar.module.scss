@@ -17,6 +17,44 @@
     border-top: 1px solid var(--neutral-alpha-medium);
 }
 
+// The sliding tile behind the selected item (see useSlidingPill). It moves
+// and resizes, and never fades: opacity changes at once.
+.pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: var(--radius-l);
+    background: var(--neutral-alpha-medium);
+    transition:
+        transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        width 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        height 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.bar.floating .pill {
+    border-radius: var(--radius-full);
+}
+
+// With the pill placed, items draw no tile of their own and their background
+// changes at once (as SegmentedControl's options do), so the pill is the one
+// thing that moves; only the ink eases. Positioned so they paint over it.
+.bar[data-pill] .item {
+    position: relative;
+    transition:
+        color var(--transition-duration-micro-medium) var(--transition-eased),
+        transform var(--transition-duration-micro-short) var(--transition-eased);
+
+    &[data-selected] {
+        background: transparent;
+    }
+}
+
 .spacer {
     display: none;
     flex: none;
