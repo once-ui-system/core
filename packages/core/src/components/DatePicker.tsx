@@ -1,19 +1,13 @@
 "use client";
 
 import classNames from "clsx";
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import type React from "react";
+import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import dirStyles from "../internal/Direction.module.scss";
 import { mergeLabels } from "../internal/labels.js";
 import { useLabels } from "../internal/localeLabels.js";
-import { CondensedTShirtSizes } from "../types.js";
+import type { CondensedTShirtSizes } from "../types.js";
 import { getCalendarNames } from "../utils/calendarLocale.js";
 import {
   clearLastOpenedDropdown,
@@ -1044,6 +1038,7 @@ const Calendar = ({
             <Column fillWidth horizontal="center" gap="8">
               <Row gap="4" horizontal="center">
                 <Dropdown
+                  sheet={false}
                   nested={nested}
                   placement="bottom-start"
                   open={isMonthOpen}
@@ -1118,6 +1113,7 @@ const Calendar = ({
                 </Dropdown>
 
                 <Dropdown
+                  sheet={false}
                   nested={nested}
                   open={isYearOpen}
                   dropdownId="year-dropdown"

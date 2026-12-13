@@ -30,6 +30,10 @@ its heading and a line in a folded rail. Visual changes: phone root size, `NavSe
 
 ### Added
 
+- **Notification center.** `NotificationBell` (a header bell with an unread dot, named with the count, that opens its panel beside it and as a swipe-down bottom sheet on a phone), `NotificationPanel` (grouped under Today, Yesterday, This week and Earlier, with a title, unread count, Mark all as read, View all, and loading, empty and error states) and `NotificationRow` (tinted icon, title, one line of detail, time, unread dot, open as a button or link, archive or restore, in-place actions). They draw what they are given: wording, icons and links stay the app's, and every label can be replaced. Lifted from Aveiro's and Tavilio's centers. Proof page: `apps/dev` `/notification-center-proof`.
+
+- **`Dropdown` opens as a bottom sheet on phones.** On a touch screen at or below `s`, a dropdown (a header's account menu, notifications, feedback) opens as Drawer's bottom sheet: a step in from the edges, behind a dim backdrop, with a grab bar, swiped down or the backdrop tapped to close. Nested submenus, `alignSelected` panels and field controls (`Select`, `Combobox`, `DateInput`, `ColorInput`, the DatePicker's month and year) stay anchored; `sheet={false}` keeps any other one anchored.
+
 - **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
 - `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
 

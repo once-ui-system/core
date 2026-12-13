@@ -284,6 +284,7 @@ const ColorInput = ({
               {" "}
               {supportAlpha && !own && (
                 <Dropdown
+                  sheet={false}
                   open={isAlphaDropdownOpen}
                   onOpenChange={setIsAlphaDropdownOpen}
                   placement="top-end"
@@ -352,6 +353,7 @@ const ColorInput = ({
   return (
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
+        sheet={false}
         fillWidth
         // As wide as the field, but never narrower than the picker's own
         // 18rem plus padding, so HEX / RGB / OKLCH all fit beside a narrow

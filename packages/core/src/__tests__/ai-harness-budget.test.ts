@@ -65,7 +65,9 @@ const SLICE_MEDIAN = 800;
 // `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
 // +600 (12 Dec 2026): MascotLoader, the mascot splash every Dopler app loads with.
 // +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
-const SLICE_TOTAL = 346_500;
+// +3,000 (13 Dec 2026): the notification center (NotificationBell,
+// NotificationPanel, NotificationRow) and Dropdown's `sheet`.
+const SLICE_TOTAL = 349_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -95,7 +97,8 @@ describe("ai harness byte budgets", () => {
     // 4,950 (9 Dec 2026): useForm and LabelsProvider (3.5's app-depth gaps).
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
     // 5,100 (12 Dec 2026): PullToRefresh.
-    expect(over(path.join(AI, "index.md"), 5_100)).toBeNull();
+    // 5,250 (13 Dec 2026): the notification center's names.
+    expect(over(path.join(AI, "index.md"), 5_250)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
