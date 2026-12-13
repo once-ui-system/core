@@ -15,6 +15,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **`Dropdown` opens as a bottom sheet on phones.** On a touch screen at or below `s`, a dropdown (a header's account menu, notifications, feedback) opens as Drawer's bottom sheet: a step in from the edges, behind a dim backdrop, with a grab bar, swiped down or the backdrop tapped to close. Nested submenus, `alignSelected` panels and field controls (`Select`, `Combobox`, `DateInput`, `ColorInput`, the DatePicker's month and year) stay anchored; `sheet={false}` keeps any other one anchored.
+
 - `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
 
 - `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.

@@ -221,6 +221,16 @@ first enabled option; a selected option that is disabled is skipped.
 A panel that leads with something other than its list — a searchable `Select`
 and its query field — opens on that instead.
 
+## On a phone
+
+On a touch screen at or below the `s` breakpoint a dropdown opens as a bottom
+sheet: a step in from the edges and clear of the home indicator, behind a dim
+backdrop, with a grab bar. Swipe it down or tap the backdrop to close it, as
+Drawer's bottom sheet does. A header's account menu, notifications or
+feedback panel gets this with no change. Nested submenus stay anchored, and
+so do controls that open from a field (`Select`, `Combobox`, `DateInput`,
+`ColorInput`); pass `sheet={false}` to keep any other dropdown anchored.
+
 ## Button triggers
 
 A `Button` or `IconButton` passed as the `trigger` renders a real
@@ -408,6 +418,7 @@ The menu opens at the pointer, or at the element when it is opened from the keyb
     closeDelay: "With openOn=\"hover\": how long, in ms, the pointer may be away from the trigger and its panels before it closes.",
     disabled: "With openOn=\"contextmenu\": the region does not open the menu, and is dimmed.",
     contents: "With openOn=\"contextmenu\": no box around the trigger (display: contents).",
+    sheet: "On a phone (touch, at or below s), open as a bottom sheet that swipes down to close. Default true; false keeps it anchored to its trigger.",
     placement: "Which side of the trigger it opens on, and how it aligns.",
     open: "Controlled open state. Leave it out to let the component manage its own.",
     onOpenChange: "Called whenever it opens or closes, controlled or not.",
