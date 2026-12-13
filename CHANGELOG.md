@@ -23,6 +23,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- **`Mascot`'s thinking trail moves more like a thought.** While `state="thinking"`, the three beads bud from the head one after another, swell into place with a small spring, float, then drift up and dissolve, smallest first, while the trail sways slightly. Before, all three only pulsed in place. With reduced motion the trail stands still, with all three beads showing. Next to a thinking mascot, use `WorkingIndicator loader={false}` so no spinner appears beside it.
 - `Table` `virtualize` runs on `useVirtualList`: rows may be any height (`rowHeight` is now only
   the first guess), `maxHeight` is no longer needed (without it the rows follow the page's
   scroll), and the row holding focus or an open edit stays rendered when it scrolls away. A
