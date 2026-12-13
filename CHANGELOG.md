@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
 - `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
 
 - `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.
