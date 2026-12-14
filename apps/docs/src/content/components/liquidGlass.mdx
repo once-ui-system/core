@@ -27,13 +27,18 @@ something worth seeing through. For a button, use `Button variant="glass"`.
       code:
 `import { Button, LiquidGlass, Text } from "@once-ui-system/core";
 
-<LiquidGlass as="nav" radius="full" paddingX="16" paddingY="8" gap="16" vertical="center">
-  <Text variant="label-strong-m">Fjell</Text>
-  <Text variant="label-default-s">Trips</Text>
-  <Text variant="label-default-s">Gear</Text>
-</LiquidGlass>
-
-<Button variant="glass" size="l" prefixIcon="sparkle">Plan a trip</Button>`,
+export function GlassNav() {
+  return (
+    <>
+      <LiquidGlass as="nav" radius="full" paddingX="16" paddingY="8" gap="16" vertical="center">
+        <Text variant="label-strong-m">Fjell</Text>
+        <Text variant="label-default-s">Trips</Text>
+        <Text variant="label-default-s">Gear</Text>
+      </LiquidGlass>
+      <Button variant="glass" size="l" prefixIcon="sparkle">Plan a trip</Button>
+    </>
+  );
+}`,
       language: "tsx",
       label: "Glass"
     }
