@@ -85,11 +85,7 @@ export interface AppShellAdapters {
   /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
   preferences?: AppAppearancePreferences;
   accent?: { current: string; onChange: (name: string) => void };
-  /**
-   * Reloads the page's data for `phone.pullToRefresh` (`router.refresh` in
-   * Next.js); the spinner stays while a returned promise is pending. Left
-   * out, the page reloads.
-   */
+  /** `phone.pullToRefresh`'s reload (`router.refresh`); left out, the page reloads. */
   onRefresh?: () => unknown;
 }
 
@@ -182,9 +178,7 @@ const initials = (name: string) =>
 /**
  * The whole signed-in frame from an `app.json`: core's Sidebar as an icon rail
  * (or open rows), the workspace switcher on top, labelled nav sections, Help,
- * the bell and the account at the foot, a tab bar on phones (floating or
- * docked, shrinking or hiding on scroll, its More sheet and the menu drawer
- * pulled down to close, pull to refresh where the manifest asks), ⌘K and the
+ * the bell and the account at the foot, a tab bar on phones, ⌘K and the
  * settings dialog. The app writes its pages, passes the adapters, and fills
  * the slots its manifest names.
  */

@@ -166,11 +166,7 @@ export interface AppManifest {
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
   workspaces?: {
-    /**
-     * The path segment the switcher swaps: `"/{workspace}"`. Left out, the
-     * workspace is not in the URL (a cookie picks it) and hrefs hold no
-     * `{workspace}`.
-     */
+    /** The segment the switcher swaps (`"/{workspace}"`); left out, a cookie picks it. */
     route?: string;
     /** Where people make a new one; left out or false, no New row. */
     create?: string | false;
@@ -182,13 +178,13 @@ export interface AppManifest {
   auth?: AuthSpec & {
     /** Where a signed-out visitor goes. */
     signIn: string;
-    /** Route patterns that need a session (`/{workspace}/**`, `/account/**`). */
+    /** Routes that need a session (`/{workspace}/**`). */
     protect: string[];
-    /** Where people go while onboarding is pending. */
+    /** Where pending onboarding goes. */
     onboarding?: string;
   };
   nav: {
-    /** `icons`: a rail of icons that opens with labels on hover (Aveiro 2.0). `full`: open rows. */
+    /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
     /** The rail's foot, in this order. */
@@ -198,24 +194,17 @@ export interface AppManifest {
   phone?: {
     tabBar: string[];
     more?: boolean;
-    /** The bar's look: `floating` (default), a translucent pill; `docked`, edge to edge. */
+    /** `floating` (default, a pill) or `docked`. */
     style?: "floating" | "docked";
-    /**
-     * While the page scrolls down: `shrink` (default) draws the bar smaller and
-     * in reach, `hide` slides it away, `none` leaves it.
-     */
+    /** Scrolling down: `shrink` (default), `hide` or `none`. */
     onScroll?: "shrink" | "hide" | "none";
-    /**
-     * Pulling the page down from its top reloads it, as in a native app (an
-     * installed web app has no reload button). Touch only. The app's
-     * `onRefresh` adapter does the reload; without one, the page reloads.
-     */
+    /** Pull down to reload: `onRefresh`, else the page. */
     pullToRefresh?: boolean;
   };
   commands?: {
     /** `"mod+k"` by default. */
     shortcut?: string;
-    /** `nav`, `workspaces`, `settings`, or a name the app's `search` adapter answers. */
+    /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */
     sources: string[];
   };
   settings?: {
@@ -223,9 +212,9 @@ export interface AppManifest {
     workspace?: string[];
   };
   billing?: {
-    /** The plans page; the account menu and the trial banner link to it. */
+    /** The plans page (account menu, trial banner). */
     plans: string;
-    /** A banner over the page while the workspace is on a trial or past due. */
+    /** A banner while on a trial or past due. */
     banner?: "trial" | false;
   };
   notifications?: { bell: boolean };
