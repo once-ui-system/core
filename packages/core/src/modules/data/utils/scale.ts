@@ -211,9 +211,13 @@ export function roundedRect(
   );
 }
 
+/** A sweep this close to a whole turn is drawn as a whole circle. */
+const FULL_TURN = 359.99;
+
 /**
  * A ring or pie slice around `cx`,`cy`, from `start` to `end` degrees,
- * counter-clockwise from three o'clock as recharts drew them.
+ * counter-clockwise from three o'clock as recharts drew them. A whole turn
+ * draws the full circle or ring.
  */
 export function sectorPath(
   cx: number,
@@ -223,11 +227,20 @@ export function sectorPath(
   start: number,
   end: number,
 ): string {
-  const sweep = Math.min(359.999, end - start);
   const at = (r: number, deg: number) => {
     const rad = (-deg * Math.PI) / 180;
     return `${f(cx + r * Math.cos(rad))},${f(cy + r * Math.sin(rad))}`;
   };
+  // A whole circle (one slice of 100%): an arc can't start and stop on the
+  // same point, and a sweep just short of 360 rounds to one, so it is drawn
+  // as two half arcs. A ring's hole runs the other way, so it stays empty.
+  if (end - start >= FULL_TURN) {
+    const circle = (r: number, dir: 0 | 1) =>
+      `M${at(r, start)}A${f(r)},${f(r)} 0 1 ${dir} ${at(r, start + 180)}` +
+      `A${f(r)},${f(r)} 0 1 ${dir} ${at(r, start)}Z`;
+    return circle(outer, 0) + (inner > 0 ? circle(inner, 1) : "");
+  }
+  const sweep = end - start;
   const large = sweep > 180 ? 1 : 0;
   const stop = start + sweep;
   let d = `M${at(outer, start)}A${f(outer)},${f(outer)} 0 ${large} 0 ${at(outer, stop)}`;
@@ -254,6 +267,8 @@ export function roundedSectorPath(
   gap: number,
   corner: number,
 ): string {
+  // One slice of the whole: no neighbours to keep a gap from, no ends to round.
+  if (end - start >= FULL_TURN) return sectorPath(cx, cy, inner, outer, start, end);
   const g = gap / 2;
   const rad = (deg: number) => (-deg * Math.PI) / 180;
   // A point `r` out along `deg`, moved `off` px across it towards `side` degrees.

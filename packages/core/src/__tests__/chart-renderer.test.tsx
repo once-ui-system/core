@@ -16,6 +16,7 @@ import {
   linearScale,
   niceTicks,
   roundedRect,
+  roundedSectorPath,
   sectorPath,
   stackSeries,
   thinTicks,
@@ -149,6 +150,20 @@ describe("scales", () => {
     // Starts on the right, at the outer radius, and sweeps up to twelve o'clock.
     expect(quarter.startsWith("M180,100A80,80 0 0 0 100,20")).toBe(true);
     expect(quarter.endsWith("Z")).toBe(true);
+  });
+
+  it("draws one slice of 100% as a whole circle, and a whole ring with its hole", () => {
+    // Two half arcs that meet: a single arc from a point back to itself draws nothing.
+    expect(sectorPath(100, 100, 0, 80, 0, 360)).toBe(
+      "M180,100A80,80 0 1 0 20,100A80,80 0 1 0 180,100Z",
+    );
+    const ring = sectorPath(100, 100, 50, 80, 90, 450);
+    expect(ring).toBe(
+      "M100,20A80,80 0 1 0 100,180A80,80 0 1 0 100,20Z" +
+        "M100,50A50,50 0 1 1 100,150A50,50 0 1 1 100,50Z",
+    );
+    // Rounded and gapped slices take the same path when one slice is everything.
+    expect(roundedSectorPath(100, 100, 50, 80, 90, 450, 4, 6)).toBe(ring);
   });
 });
 

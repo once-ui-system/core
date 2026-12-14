@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `PieChart` drew nothing for a single slice of 100%: the arc's start and end rounded to one point. A whole turn is now drawn as a full circle, or a full ring with its hole (gap and corner radius don't apply to it).
 - `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
 
 ## [3.6.0] - 2026-12-14
