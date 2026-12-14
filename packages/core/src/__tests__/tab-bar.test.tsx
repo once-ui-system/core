@@ -136,6 +136,37 @@ describe("TabBar on a phone, native feel", () => {
     scrollTo(0);
   });
 
+  it("follows a page that scrolls in its own box, as an app shell's main does, and not a small one", () => {
+    render(
+      <>
+        <main data-testid="main" />
+        <ul data-testid="carousel" />
+        <TabBar aria-label="Product" variant="floating" collapseOnScroll="shrink">
+          <TabBarItem href="/" icon="home" label="Overview" selected />
+        </TabBar>
+      </>,
+      { wrapper: wrap },
+    );
+    const nav = screen.getByRole("navigation");
+    const main = screen.getByTestId("main");
+    const carousel = screen.getByTestId("carousel");
+    Object.defineProperty(main, "clientHeight", { configurable: true, value: window.innerHeight });
+    Object.defineProperty(carousel, "clientHeight", { configurable: true, value: 120 });
+    const scrollBox = (box: HTMLElement, y: number) =>
+      act(() => {
+        Object.defineProperty(box, "scrollTop", { configurable: true, value: y });
+        box.dispatchEvent(new Event("scroll"));
+      });
+    scrollBox(carousel, 0);
+    scrollBox(carousel, 400);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollBox(main, 0);
+    scrollBox(main, 400);
+    expect(nav).toHaveAttribute("data-shrunk");
+    scrollBox(main, 380);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+  });
+
   it("hides a docked bar when asked to shrink", () => {
     render(
       <TabBar aria-label="Product" collapseOnScroll="shrink">

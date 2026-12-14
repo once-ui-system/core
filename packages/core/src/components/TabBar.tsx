@@ -183,26 +183,52 @@ function useSlidingPill(
 /** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
 const SCROLL_SLOP = 8;
 
+/**
+ * How far a scroll event's box is scrolled, when it is the page's own scroll:
+ * the window, or a box at least half the screen tall (an app shell's `main`
+ * scrolls in its own box). Small inner scrollers return null.
+ */
+function pageScrollTop(target: EventTarget | null): number | null {
+  if (!(target instanceof HTMLElement) || target === document.documentElement)
+    return window.scrollY;
+  return target.clientHeight >= window.innerHeight / 2 ? target.scrollTop : null;
+}
+
 /** True while the page has scrolled down since it last scrolled up; and a way to undo it. */
 function useCollapseOnScroll(enabled: boolean): [boolean, () => void] {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
+  const source = useRef<EventTarget | null>(null);
   useEffect(() => {
     if (!enabled) {
       setHidden(false);
       return;
     }
     last.current = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
+    source.current = null;
+    const onScroll = (event: Event) => {
+      const y = pageScrollTop(event.target);
+      if (y === null) return;
+      // Another box took over the scrolling: start measuring from it. The
+      // window and the document are one page scroll.
+      const box = event.target;
+      const target =
+        box instanceof HTMLElement && box !== document.documentElement ? box : document;
+      if (source.current === null) source.current = document;
+      if (target !== source.current) {
+        source.current = target;
+        last.current = y;
+        return;
+      }
       const delta = y - last.current;
       if (Math.abs(delta) < SCROLL_SLOP) return;
       // Near the top it always shows; past it, down hides and up shows.
       setHidden(delta > 0 && y > 64);
       last.current = y;
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // Capture, so a scrolling box's events arrive too (they do not bubble).
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", onScroll, { capture: true });
   }, [enabled]);
   return [hidden, () => setHidden(false)];
 }
