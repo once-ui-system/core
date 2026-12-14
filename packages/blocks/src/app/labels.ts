@@ -20,6 +20,7 @@ export interface AppShellLabels {
   theme: string;
   density: string;
   scaling: string;
+  mobileSize: string;
   border: string;
   accent: string;
   pages: string;
@@ -49,6 +50,7 @@ export const defaultAppShellLabels: AppShellLabels = {
   theme: "Theme",
   density: "Density",
   scaling: "Text size",
+  mobileSize: "Text size on phones",
   border: "Corners",
   accent: "Accent",
   pages: "Pages",
@@ -66,6 +68,10 @@ export const defaultAppShellLabels: AppShellLabels = {
     "100": "Default",
     "105": "Large",
     "110": "Larger",
+    "15": "S",
+    "16": "M",
+    "17": "L",
+    "18": "XL",
     conservative: "Square",
     rounded: "Rounded",
     playful: "Round",
@@ -93,6 +99,7 @@ export const appShellLabelsHu: AppShellLabels = {
   theme: "Téma",
   density: "Sűrűség",
   scaling: "Szövegméret",
+  mobileSize: "Szövegméret telefonon",
   border: "Sarkok",
   accent: "Kiemelőszín",
   pages: "Oldalak",
@@ -110,6 +117,10 @@ export const appShellLabelsHu: AppShellLabels = {
     "100": "Alap",
     "105": "Nagy",
     "110": "Nagyobb",
+    "15": "S",
+    "16": "M",
+    "17": "L",
+    "18": "XL",
     conservative: "Szögletes",
     rounded: "Lekerekített",
     playful: "Kerek",

@@ -69,6 +69,7 @@ export const appManifestSchema = {
         density: setting(appAppearanceValues.density),
         scaling: setting(appAppearanceValues.scaling),
         border: setting(appAppearanceValues.border),
+        mobileSize: setting(appAppearanceValues.mobileSize),
         accent: setting(undefined),
         persist: { enum: ["local", "account"] },
       },
@@ -196,6 +197,7 @@ export const appManifestSchema = {
         more: { type: "boolean" },
         style: { enum: ["floating", "docked"] },
         onScroll: { enum: ["shrink", "hide", "none"] },
+        pullToRefresh: { type: "boolean" },
       },
     },
     commands: {
