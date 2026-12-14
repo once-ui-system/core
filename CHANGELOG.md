@@ -20,7 +20,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- blocks `AppShell` on phones showed two scrollbars: the main pane scrolled inside a 100dvh frame while the tab bar's spacer made the page scroll too. On phones the page itself scrolls now, so there is one scrollbar, the browser's bars collapse and the tab bar hides on scroll.
 - `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
+- `Drawer` and `Dialog` slide in on iPhone Safari again. The entrance waited only a timeout of 0,
+  which let Safari draw the open state first; it now waits until the closed state has been painted.
 - blocks `AppShell` on phones: the workspace switcher and the account were out of reach. With
   `phone.more`, the More sheet now ends with them and groups its places under the nav's section
   labels; without it, the tab bar gets a button that opens the sidebar.

@@ -78,17 +78,33 @@ export function useOverlay({
   // appears on the first client pass instead of throwing.
   useEffect(() => setMounted(true), []);
 
-  // Mount, then enter on the next tick; leave, then unmount.
+  // Mount, then enter once the closed state has been drawn; leave, then unmount.
   useEffect(() => {
     if (open) {
       setVisible(true);
-      const timer = setTimeout(() => setEntered(true), 0);
-      return () => clearTimeout(timer);
+      return;
     }
     setEntered(false);
     const timer = setTimeout(() => setVisible(false), exitMs);
     return () => clearTimeout(timer);
   }, [open, exitMs]);
+
+  // Enter only after the browser has styled the overlay in its closed state:
+  // a timeout of 0 let Safari apply both states before the first paint, so the
+  // panel appeared without sliding in. Reading the layout flushes the closed
+  // styles, and two frames make sure one was painted before `open` is added.
+  useIsomorphicLayoutEffect(() => {
+    if (!open || !visible) return;
+    overlayRef.current?.getBoundingClientRect();
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setEntered(true));
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [open, visible, mounted]);
 
   // A layout effect, so the page is interactive again before focus returns to it.
   useIsomorphicLayoutEffect(() => {

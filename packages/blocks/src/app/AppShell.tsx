@@ -41,6 +41,7 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
+import styles from "./AppShell.module.scss";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
@@ -588,7 +589,14 @@ export function AppShell({
       defaultWidth={saved?.width ?? 240}
       defaultCollapsed={saved?.collapsed ?? icons}
     >
-      <Row fillWidth height="100dvh" padding="8" gap="8" s={{ padding: "0", gap: "0" }}>
+      <Row
+        className={styles.frame}
+        fillWidth
+        height="100dvh"
+        padding="8"
+        gap="8"
+        s={{ padding: "0", gap: "0" }}
+      >
         <Sidebar
           aria-label={t(manifest.app.name)}
           collapsible={icons ? "rail" : undefined}
@@ -625,6 +633,7 @@ export function AppShell({
         <Column
           as="main"
           id="main"
+          className={styles.main}
           flex={1}
           minWidth={0}
           overflowY="auto"

@@ -206,6 +206,14 @@ Pass `as="form"` to render a real `<form>` and take `onSubmit`. Return a promise
 </Form>
 ```
 
+With [useForm](/hooks/useForm) checking the fields, pass `noValidate` too. It stops the browser's own bubbles for `required`, `type="email"` and the like, which would pop up before `onSubmit` runs, so errors show in the fields and the summary instead. It only applies with `as="form"`.
+
+```tsx
+<Form as="form" noValidate onSubmit={form.handleSubmit}>
+  …
+</Form>
+```
+
 ## Building blocks
 
 `Form` lays fields out. The pieces around them are separate components that work inside it:
