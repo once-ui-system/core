@@ -36,12 +36,12 @@ describe("colour props", () => {
     expect(cssColor("red", "data-")).toBe("var(--data-red)");
     // A chart's brand is the theme's brand at the palette's step; a tone and
     // weight is still that role's text colour.
-    // Dark themes lift it toward white (a navy seed's step 400 is near black).
+    // Dark themes lift it toward its step 700 (a navy seed's step 400 is near black).
     expect(cssColor("brand", "data-")).toBe(
-      "color-mix(in oklch, var(--function-brand-400), white var(--data-theme-lift, 0%))",
+      "color-mix(in oklch, var(--function-brand-400), var(--function-brand-700) var(--data-theme-lift, 0%))",
     );
     expect(cssColor("accent", "data-")).toBe(
-      "color-mix(in oklch, var(--function-accent-400), white var(--data-theme-lift, 0%))",
+      "color-mix(in oklch, var(--function-accent-400), var(--function-accent-700) var(--data-theme-lift, 0%))",
     );
     expect(cssColor("brand-strong", "data-")).toBe("var(--brand-on-background-strong)");
   });

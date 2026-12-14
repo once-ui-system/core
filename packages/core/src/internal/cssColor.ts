@@ -16,7 +16,7 @@
  * With a `prefix` (the charts pass `data-`), a palette hue is that palette's
  * token first: `blue` is `var(--data-blue)`, not the CSS colour `blue`; and
  * `brand` or `accent` is the theme's colour at the palette's step,
- * `var(--function-brand-400)`, lifted toward white in dark themes.
+ * `var(--function-brand-400)`, lifted toward its step 700 in dark themes.
  *
  * 2.x wrapped every value in `var(--…)`, so `#fff` became `var(--#fff)` and
  * `brand-weak` became `var(--brand-weak)`, neither of which paints anything.
@@ -90,11 +90,12 @@ export function cssColor(value: string, prefix = ""): string {
   // In a chart, `brand` and `accent` are the theme's colours at the step the
   // palette hues are drawn at, so they sit with them in light and dark. A
   // seeded ramp is the same in both themes, so a dark seed (a navy brand) left
-  // step 400 near black on a dark page: dark themes lift it toward white by
-  // `--data-theme-lift` (foundations' data.scss), light themes by 0%. A bare
+  // step 400 near black on a dark page: dark themes mix in the ramp's own step
+  // 700 by `--data-theme-lift` (foundations' data.scss; white would wash the
+  // hue out), light themes 0%. A bare
   // tone was `var(--data-brand)` before, which no theme defines.
   if (prefix && THEME_HUES.has(v)) {
-    return `color-mix(in oklch, var(--function-${v}-400), white var(--data-theme-lift, 0%))`;
+    return `color-mix(in oklch, var(--function-${v}-400), var(--function-${v}-700) var(--data-theme-lift, 0%))`;
   }
   if (isRawColor(v)) return v;
   if (v.startsWith("--")) return `var(${v})`;
