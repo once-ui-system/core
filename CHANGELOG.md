@@ -13,6 +13,9 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- **AppShell's `main.header` sits above the page surface** (blocks). The app's own top bar (a phone's venue or workspace switcher and account) used to render inside the surface, so on phones it sat on the surface's rounded card. It now renders above it, and the surface keeps its rounded corners under the bar on every width. Desktop, where apps hide that bar, looks the same.
 ### Added
 
 - `TabBarMore` places take a `group`: the More sheet shows one heading per group, in the order
