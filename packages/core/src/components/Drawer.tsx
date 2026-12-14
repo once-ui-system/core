@@ -153,17 +153,16 @@ const Drawer = ({
   // Chrome on iOS draws its bottom toolbar over the layout viewport (and the
   // on-screen keyboard covers it the same way), so a sheet pinned to the
   // bottom would run underneath. The visual viewport says how much is covered.
+  const shown = mounted && visible;
   useEffect(() => {
     const viewport = typeof window !== "undefined" ? window.visualViewport : null;
-    if (!mounted || !viewport) return;
+    if (!shown || !viewport) return;
     const update = () => {
       const panel = panelRef.current;
       if (!panel) return;
       const covered = Math.max(
         0,
-        Math.round(
-          document.documentElement.clientHeight - (viewport.height + viewport.offsetTop),
-        ),
+        Math.round(document.documentElement.clientHeight - (viewport.height + viewport.offsetTop)),
       );
       if (covered > 0) panel.style.setProperty("--drawer-viewport-bottom", `${covered}px`);
       else panel.style.removeProperty("--drawer-viewport-bottom");
@@ -175,7 +174,7 @@ const Drawer = ({
       viewport.removeEventListener("resize", update);
       viewport.removeEventListener("scroll", update);
     };
-  }, [mounted, visible]);
+  }, [shown]);
 
   const setPanelRef = useCallback(
     (node: HTMLDivElement | null) => {
