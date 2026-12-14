@@ -117,6 +117,14 @@ export const appManifestSchema = {
             },
           ],
         },
+        access: {
+          type: "object",
+          required: ["href"],
+          additionalProperties: false,
+          properties: { href, label: { type: "string" } },
+          description:
+            "While signUp is false: where someone without an invitation goes (request form, waitlist).",
+        },
         legal: {
           type: "object",
           additionalProperties: false,

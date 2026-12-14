@@ -213,7 +213,8 @@ export function AuthFlow({
   useEffect(() => {
     const params = readParams();
     if (!params) return;
-    const fromUrl = parseAuthView(params.get("view"));
+    // `?signup` (any value) is a sign-up link too, so a hand-written CTA can't miss.
+    const fromUrl = parseAuthView(params.get("view")) ?? (params.has("signup") ? "sign-up" : null);
     // `check-email` needs the address it was sent to: on a fresh load it falls back.
     if (fromUrl && fromUrl !== "check-email") setOwnView(fromUrl);
     setUrlNext(params.get("next"));
@@ -236,6 +237,7 @@ export function AuthFlow({
           const url = new URL(window.location.href);
           if (to === "sign-in") url.searchParams.delete("view");
           else url.searchParams.set("view", to);
+          url.searchParams.delete("signup");
           url.searchParams.delete("error");
           window.history.replaceState(window.history.state, "", url);
         }
@@ -277,7 +279,9 @@ export function AuthFlow({
 
   // Views the adapter can't serve fall back to signing in.
   let shown: AuthView = view;
-  if (shown === "sign-up" && spec.signUp === false) shown = "sign-in";
+  // A sign-up link on a closed flow says so and points the way, instead of a bare sign-in.
+  const closedSignUp = shown === "sign-up" && spec.signUp === false;
+  if (closedSignUp) shown = "sign-in";
   if (shown === "forgot" && !adapter.password?.requestReset) shown = "sign-in";
   if (shown === "reset" && !adapter.password?.reset) shown = "sign-in";
   if (shown === "two-factor" && !adapter.twoFactor) shown = "sign-in";
@@ -343,6 +347,14 @@ export function AuthFlow({
         </Heading>
       </Column>
       {notice}
+      {closedSignUp && !arrival && (
+        <Feedback
+          tone="info"
+          description={
+            spec.access ? labels.signUpClosed : `${labels.signUpClosed} ${labels.askForInvite}`
+          }
+        />
+      )}
       {arrival && <ErrorNote shown={arrival} labels={labels} />}
       {saved && shown === "sign-in" && (
         <Feedback tone="success" description={labels.passwordSaved} />
@@ -1216,7 +1228,19 @@ function FlowFooter({
 }) {
   const { spec, labels, go } = ctx;
   let switcher: ReactNode = null;
-  if (view === "sign-in" && spec.signUp !== false) {
+  if (view === "sign-in" && spec.signUp === false) {
+    // Sign-up is closed: still a way forward for someone without an invitation.
+    switcher = spec.access ? (
+      <>
+        <Text onBackground="neutral-weak">{labels.noAccount}</Text>
+        <Button size="s" variant="tertiary" href={spec.access.href}>
+          {spec.access.label ?? labels.requestAccess}
+        </Button>
+      </>
+    ) : (
+      <Text onBackground="neutral-weak">{labels.askForInvite}</Text>
+    );
+  } else if (view === "sign-in") {
     switcher = (
       <>
         <Text onBackground="neutral-weak">{labels.noAccount}</Text>
@@ -1234,7 +1258,7 @@ function FlowFooter({
         </Button>
       </>
     );
-  } else if (view !== "sign-in" && view !== "two-factor" && view !== "check-email") {
+  } else if (view !== "two-factor" && view !== "check-email") {
     switcher = (
       <Button size="s" variant="tertiary" prefixIcon="arrowLeft" onClick={() => go("sign-in")}>
         {labels.backToSignIn}
