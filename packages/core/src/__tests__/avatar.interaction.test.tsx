@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import type React from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { Avatar } from "../components/Avatar";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { expectNoAxeViolations } from "../test/axe";
@@ -108,11 +108,10 @@ describe("Avatar: states and sizes", () => {
     expect(screen.queryByText("LT")).not.toBeInTheDocument();
   });
 
-  it("refuses both value and src", () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(() => render(<Avatar value="LT" src="/me.png" />, { wrapper })).toThrow(
-      "Avatar cannot have both 'value' and 'src' props.",
-    );
+  it("shows the image when given both value and src", () => {
+    const { container } = render(<Avatar value="LT" src="/me.png" />, { wrapper });
+    expect(container.querySelector("img")).toBeInTheDocument();
+    expect(screen.queryByText("LT")).not.toBeInTheDocument();
   });
 
   it("forwards the ref to the root", () => {

@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
