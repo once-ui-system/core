@@ -77,6 +77,7 @@ const AUTH_KEYS = new Set([
   "methods",
   "providers",
   "signUp",
+  "access",
   "legal",
   "layout",
   "twoFactor",
@@ -127,6 +128,16 @@ function checkAuthFlow(
       list(auth.signUp.fields, "auth.signUp.fields", ["name"]);
     }
   }
+  if (auth.access !== undefined) {
+    if (!isObject(auth.access)) error("type", "auth.access", "access is { href, label }.");
+    else href(auth.access.href, "auth.access.href");
+  }
+  if (auth.signUp === false && auth.access === undefined)
+    warn(
+      "missing",
+      "auth.access",
+      "Sign-up is closed: give access.href (a request form or waitlist) so people without an invitation have a way in.",
+    );
   if (auth.legal !== undefined) {
     if (!isObject(auth.legal)) error("type", "auth.legal", "legal is { terms, privacy }.");
     else {
