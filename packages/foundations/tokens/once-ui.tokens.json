@@ -2699,6 +2699,7 @@
         "theme": "dark"
       },
       "tokens": {
+        "data-theme-lift": "35%",
         "data-blue": "{scheme-blue-400}",
         "data-aqua": "{scheme-aqua-400}",
         "data-magenta": "{scheme-magenta-400}",
@@ -2767,6 +2768,7 @@
         "theme": "light"
       },
       "tokens": {
+        "data-theme-lift": "0%",
         "data-blue": "{scheme-blue-400}",
         "data-indigo": "{scheme-indigo-400}",
         "data-green": "{scheme-green-400}",

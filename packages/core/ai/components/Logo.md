@@ -22,6 +22,6 @@ type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 
 ## Gotchas
 
-- No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
+- No designed logo yet: <Logo text="Pawly" symbol="paw" tone="brand" />, an app-icon tile in the brand colour with a symbol that fits the product; reuse it as the favicon and on empty states and the 404. A bare monogram reads as a placeholder. Never draw a mark SVG yourself. The owner's SVGs go in icon and wordmark (an image source, not text).
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

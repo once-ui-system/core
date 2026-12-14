@@ -1,0 +1,72 @@
+{
+ "name": "NotificationPanel",
+ "group": "components",
+ "props": {
+  "entries": "!NotificationEntry[] | null",
+  "error": "string | null",
+  "onRetry": "() => void",
+  "header": "ReactNode | false",
+  "unreadCount": "number = 0",
+  "onMarkAllRead": "() => void",
+  "footer": "ReactNode",
+  "viewAllHref": "string",
+  "onViewAll": "() => void",
+  "skeletonRows": "number = 3",
+  "maxHeight": "number | `${number}rem`",
+  "grouped": "boolean = true",
+  "empty": "{ icon?: IconName; visual?: ReactNode; title?: ReactNode; }",
+  "labels": "Partial<NotificationPanelLabels>"
+ },
+ "tags": [
+  "feedback",
+  "data"
+ ],
+ "pairsWith": [
+  "NotificationRow",
+  "NotificationBell",
+  "Drawer"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "NotificationEntry": {
+   "id": "!string",
+   "date": "!string",
+   "time": "!ReactNode",
+   "title": "!ReactNode",
+   "href": "string",
+   "description": "ReactNode",
+   "tone": "NotificationTone",
+   "icon": "!IconName",
+   "status": "ReactNode",
+   "timeTitle": "string",
+   "unread": "boolean",
+   "actions": "ReactNode",
+   "onOpen": "() => void",
+   "onArchive": "() => void",
+   "onRestore": "() => void"
+  },
+  "NotificationPanelLabels": {
+   "title": "!string",
+   "markAllRead": "!string",
+   "viewAll": "!string",
+   "retry": "!string",
+   "today": "!string",
+   "yesterday": "!string",
+   "thisWeek": "!string",
+   "earlier": "!string",
+   "empty": "!string",
+   "archive": "!string",
+   "restore": "!string",
+   "unread": "!string"
+  },
+  "NotificationTone": [
+   "neutral",
+   "brand",
+   "danger",
+   "warning",
+   "success"
+  ]
+ }
+}

@@ -40,7 +40,7 @@ Static panel (pricing tiers, stats, settings sections): `<Column background="sur
 - One raised `surface` for content on `page`; sections inside are spacing + `borderTop`, not grey cards
 - Alerts: `Feedback`, never a hand-built `role="alert"` box. Critical outranks status: `Feedback tone="danger"` or `Tag prefixIcon`; urgent is `danger`/`warning`, never `info`
 - Charts: `@once-ui-system/core/data` (`LineChart`, `BarChart`…), never hand-drawn SVG; `height="16rem"` (a string), series `color: "brand"`
-- Brand mark: `<Logo text="Name" monogram />`, never `Icon` + `Text`
+- Brand mark: `<Logo text="Name" symbol="paw" tone="brand" />` (a symbol that fits the product), never `Icon` + `Text`
 
 ## Typography
 

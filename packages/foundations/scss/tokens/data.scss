@@ -1,4 +1,8 @@
 [data-theme="dark"] {
+  // Charts' `brand`/`accent` (core cssColor) mix this much white into step
+  // 400: a seeded ramp is the same in both themes, and a dark seed's step 400
+  // would vanish on a dark page.
+  --data-theme-lift: 35%;
   --data-blue:     var(--scheme-blue-400);
   --data-aqua:     var(--scheme-aqua-400);
   --data-magenta:  var(--scheme-magenta-400);
@@ -53,6 +57,7 @@
 }
 
 [data-theme="light"] {
+  --data-theme-lift: 0%;
   --data-blue:     var(--scheme-blue-400);
   --data-indigo:   var(--scheme-indigo-400);
   --data-green:    var(--scheme-green-400);

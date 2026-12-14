@@ -1,0 +1,17 @@
+{
+ "name": "CreditsCard",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "title": "string"
+ },
+ "tags": [
+  "billing",
+  "data"
+ ],
+ "pairsWith": [
+  "BillingProvider",
+  "BillingOverview"
+ ],
+ "mixinsRef": []
+}
