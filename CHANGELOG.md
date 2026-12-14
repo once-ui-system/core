@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- `Drawer` and `Dialog` slide in on iPhone Safari again. The entrance waited only a timeout of 0,
+  which let Safari draw the open state first; it now waits until the closed state has been painted.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
