@@ -13,11 +13,15 @@
   "Breadcrumbs": {"purpose":"Where the current screen sits, as a trail of links that wraps onto more lines when it is longer than the screen is wide."},
   "Button": {"purpose":"Action button with variants, sizes, prefix/suffix icons and a loading state; onPress runs it"},
   "Card": {"purpose":"Pressable surface (onPress), with every Flex prop; a static panel is a Column with background, border and radius instead"},
+  "ChatComposer": {"purpose":"The input bar under a conversation, a field that grows with the draft, the picked files, and send."},
+  "ChatMessage": {"purpose":"One message in a conversation, with its bubble, author, time and delivery state."},
+  "ChatMessageList": {"purpose":"The scrolling column a conversation lives in."},
   "Checkbox": {"purpose":"Checkbox with label and description, including an indeterminate state"},
   "CodeBlock": {"purpose":"One or more snippets, with tabs between them, a copy button, line numbers and highlighted lines, coloured by a small built-in tokenizer in place of Prism."},
   "Column": {"purpose":"Vertical flex layout — default direction column"},
   "ConfirmButton": {"purpose":"A button for an action that is hard to take back."},
   "ContextMenu": {"purpose":"A long press on `children` opens a menu at the press point, the phone's right-click."},
+  "ConversationItem": {"purpose":"One row of an inbox, with the avatar, the name, the last message and its time, and an unread count."},
   "DateInput": {"purpose":"An `Input`-styled field showing the date, that opens a `DatePicker` in a bottom sheet."},
   "DatePicker": {"purpose":"A month of days to pick one from, with the month's name between previous and next buttons."},
   "Dialog": {"purpose":"Core's `Dialog`, shown as a bottom sheet by default: the shape phones use for a modal task (`variant=\"center\"` for a card in the middle)."},
@@ -97,6 +101,7 @@
   "ToastProvider": {"purpose":"Shows toasts stacked at the bottom of the screen, newest last."},
   "ToggleButton": {"purpose":"A quiet button that stays highlighted while `selected`."},
   "Tooltip": {"purpose":"The small surface bubble a hint is drawn in; it shows nothing on its own (InfoTip shows a tip on press)"},
+  "TypingIndicator": {"purpose":"Three pulsing dots that say someone is writing, or that a reply is being generated."},
   "User": {"purpose":"An avatar with a name, an optional tag and a subline, as in a list of people."},
   "WorkingIndicator": {"purpose":"Says an assistant is working, with the moving mark and a playful verb that changes every few seconds: \"Imagining…\", \"Noodling…\", \"Kerning…\"."}
  }

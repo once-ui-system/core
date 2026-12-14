@@ -15,6 +15,21 @@ export {
   type ButtonVariant,
 } from "./components/Button";
 export { Card, type CardProps } from "./components/Card";
+export {
+  ChatComposer,
+  type ChatComposerAttachment,
+  type ChatComposerMessage,
+  type ChatComposerProps,
+} from "./components/ChatComposer";
+export {
+  ChatMessage,
+  type ChatMessageProps,
+  type ChatMessageStatus,
+} from "./components/ChatMessage";
+export {
+  ChatMessageList,
+  type ChatMessageListProps,
+} from "./components/ChatMessageList";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
 export {
@@ -23,6 +38,10 @@ export {
   type ConfirmButtonProps,
 } from "./components/ConfirmButton";
 export { ContextMenu, type ContextMenuProps } from "./components/ContextMenu";
+export {
+  ConversationItem,
+  type ConversationItemProps,
+} from "./components/ConversationItem";
 export { BarChart, type BarChartProps } from "./components/charts/BarChart";
 export type {
   BarWidth,
@@ -37,6 +56,12 @@ export type {
   SeriesConfig,
 } from "./components/charts/interfaces";
 export { LineChart, type LineChartProps } from "./components/charts/LineChart";
+export {
+  type ChatTime,
+  type ChatTimeFormat,
+  formatChatTime,
+  formatRelativeChatTime,
+} from "./components/chatTime";
 export {
   DateInput,
   type DateInputProps,
@@ -242,6 +267,7 @@ export {
 } from "./components/Toast";
 export { ToggleButton, type ToggleButtonProps } from "./components/ToggleButton";
 export { Tooltip, type TooltipProps } from "./components/Tooltip";
+export { TypingIndicator, type TypingIndicatorProps } from "./components/TypingIndicator";
 export { touchSlop } from "./components/touch";
 export { User, type UserProps } from "./components/User";
 export { WorkingIndicator, type WorkingIndicatorProps } from "./components/WorkingIndicator";

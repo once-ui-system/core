@@ -1,0 +1,143 @@
+---
+title: "Chat"
+summary: "Message lists, bubbles, a composer, typing dots and inbox rows for React Native."
+updatedAt: "2026-12-14"
+docs: "once-ui/native/components/chat.mdx"
+github: "packages/native/src/components/ChatMessage.tsx"
+navLabel: "Chat"
+navIcon: "components"
+status: "unreleased"
+---
+
+The chat components build a conversation screen and its inbox with the same names and props as the [web chat module](/modules/chat): `ChatMessageList`, `ChatMessage`, `ChatComposer`, `TypingIndicator` and `ConversationItem`.
+
+## Conversation
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { KeyboardAvoidingView, Platform } from "react-native";
+import { ChatComposer, ChatMessage, ChatMessageList, TypingIndicator } from "@once-ui-system/native";
+
+type Message = { id: string; from: "self" | "other"; text: string; time: Date };
+
+export function Conversation({ initial }: { initial: Message[] }) {
+  const [messages, setMessages] = useState(initial);
+  return (
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <ChatMessageList stack>
+        {messages.map((m) => (
+          <ChatMessage key={m.id} from={m.from} name={m.from === "other" ? "Ana" : undefined} time={m.time}>
+            {m.text}
+          </ChatMessage>
+        ))}
+        <TypingIndicator label="Ana is typing" />
+      </ChatMessageList>
+      <ChatComposer
+        padding="12"
+        onSend={async ({ text }) => {
+          setMessages((list) => [...list, { id: String(Date.now()), from: "self", text, time: new Date() }]);
+        }}
+      />
+    </KeyboardAvoidingView>
+  );
+}`,
+    language: "tsx",
+    label: "Conversation"
+  }
+]} />
+
+`ChatMessageList` starts at the newest message and follows new ones while the reader is at the bottom. Scrolled up, a jump button appears, with a dot when something new arrived. `stack` joins a quick run of messages from one author: the name and avatar show once, the time under the last one.
+
+## Inbox
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, ConversationItem } from "@once-ui-system/native";
+
+export function Inbox({ onOpen }: { onOpen: (id: string) => void }) {
+  return (
+    <Column padding="8">
+      <ConversationItem
+        name="Ana Kovács"
+        preview="See you at 7"
+        time={new Date()}
+        unread={2}
+        avatarProps={{ value: "AK" }}
+        onClick={() => onOpen("ana")}
+      />
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Inbox row"
+  }
+]} />
+
+## Differences from the web
+
+- A phone has no hover. `ChatMessage` `actions` with `actionsPlacement="side"` show while the message is long-pressed open; `"below"` keeps them in view. `onLongPress` replaces the toggle with a menu of your own.
+- `ChatComposer` does not pick files: `onAttach` opens your picker (`expo-image-picker`, `expo-document-picker`), and the picked files come back as `attachments` with `onRemoveAttachment`. `onSend` gets `{ text, attachments }`.
+- Return starts a new line, as phone chats do; `sendOnEnter` makes it the send key. The field grows up to `maxLines` (6).
+- Put the screen in a `KeyboardAvoidingView` (or the screen's own keyboard handling) so the composer stays above the keyboard.
+
+## API reference
+
+### ChatMessage
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `from` | `"self" \| "other"` | `"other"` | Right with the brand tint, or left. |
+| `name` | `ReactNode` | | The author, above the bubble. |
+| `avatarProps` | `AvatarProps` | | The author's avatar. |
+| `time` | `Date \| ReactNode` | | When it was sent. |
+| `timeFormat` | `"clock" \| "relative"` | `"clock"` | How a `Date` reads. |
+| `status` | `"sending" \| "sent" \| "delivered" \| "read" \| "failed"` | | Delivery state. |
+| `statusLabels` | `Partial<Record<status, string>>` | English | The status words. |
+| `onRetry` | `() => void` | | A retry button on a failed send. |
+| `grouped` | `boolean` | `false` | A follow-up from the same author. |
+| `stack` | `"start" \| "middle" \| "end"` | | Its place in a stack; the list sets it. |
+| `variant` | `"bubble" \| "plain"` | `"bubble"` | A bubble or a flat team-chat row. |
+| `attachments` | `ReactNode` | | Content under the bubble. |
+| `footer` | `ReactNode` | | A row under that, such as `Reactions`. |
+| `actions` | `ReactNode` | | Reply, copy and the like. |
+| `actionsPlacement` | `"side" \| "below"` | `"side"` | See above. |
+| `onLongPress` | `() => void` | | Your own context menu. |
+
+### ChatMessageList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stickToBottom` | `boolean` | `true` | Follow new messages while at the bottom. |
+| `onReachStart` | `() => void` | | Load older messages. |
+| `stack` | `boolean` | `false` | Join quick runs from one author. |
+| `stackWithin` | `number` | `5` | Minutes between messages that still stack. |
+| `jumpToLatest` | `boolean` | `stickToBottom` | The jump button. |
+| `jumpLabel` | `string` | `"Jump to latest"` | Its accessible name. |
+| `gap`, `padding` | `SpacingToken` | `"16"` | Spacing. |
+| `...ScrollViewProps` | | | Passed to the `ScrollView`. |
+
+### ChatComposer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSend` | `({ text, attachments }) => void \| Promise<void>` | | Required. A promise shows loading; the draft clears when it resolves. |
+| `value`, `defaultValue`, `onValueChange` | | | The draft. |
+| `placeholder` | `string` | `"Write a message"` | |
+| `onAttach` | `() => void` | | Shows the attach button. |
+| `attachments` | `ChatComposerAttachment[]` | `[]` | `{ id, name, uri?, type? }`; images with a `uri` show as thumbnails. |
+| `onRemoveAttachment` | `(id: string) => void` | | Remove buttons. |
+| `sendOnEnter` | `boolean` | `false` | Return sends. |
+| `loading`, `disabled` | `boolean` | `false` | |
+| `prefix`, `actions`, `toolbar`, `hint` | `ReactNode` | | As on the web. |
+| `sendIcon` | `IconName` | `"send"` | |
+| `maxLength` | `number` | | |
+| `maxLines` | `number` | `6` | How tall the field grows. |
+
+### TypingIndicator and ConversationItem
+
+`TypingIndicator` takes `label`, `aria-label` and `bubble`. `ConversationItem` takes `name`, `preview`, `time`, `avatarProps`, `unread` (a count or `true`), `unreadLabel`, `selected`, `typing`, `typingLabel`, `onClick` or `href`, and is read as one row by screen readers.
