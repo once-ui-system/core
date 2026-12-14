@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 
 - The app starter (`ai/starters/app`) builds on a fresh create-next-app again. Next 16.5 turns on `cacheComponents`, and the starter's `(app)/layout.tsx` read the sidebar cookie outside a Suspense boundary, which fails the build ("uncached or runtime data during prerendering"). The cookie read now sits in a child component behind `<Suspense>`, so pages prerender as a partial shell and the sidebar still opens at the width and fold the person left it at.
 - blocks `AppShell` on phones showed two scrollbars: the main pane scrolled inside a 100dvh frame while the tab bar's spacer made the page scroll too. On phones the page itself scrolls now, so there is one scrollbar, the browser's bars collapse and the tab bar hides on scroll.
+- `PieChart` drew nothing for a single slice of 100%: the arc's start and end rounded to one point. A whole turn is now drawn as a full circle, or a full ring with its hole (gap and corner radius don't apply to it).
 - `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
 - `Drawer` and `Dialog` slide in on iPhone Safari again. The entrance waited only a timeout of 0,
   which let Safari draw the open state first; it now waits until the closed state has been painted.
