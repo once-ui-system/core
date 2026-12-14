@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- blocks `AppShell` on phones showed two scrollbars: the main pane scrolled inside a 100dvh frame while the tab bar's spacer made the page scroll too. On phones the page itself scrolls now, so there is one scrollbar, the browser's bars collapse and the tab bar hides on scroll.
 - `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
 
 ## [3.6.0] - 2026-12-14
