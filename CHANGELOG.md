@@ -13,6 +13,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-15
+
+Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`
+(it crashed blocks' `AppShell` for anyone with a photo), `Drawer` and `Dialog` slide in on iPhone
+Safari again, `Checkbox` and `RadioButton` inside a `<label>` are named by it and toggle once, and a
+single 100% `PieChart` slice draws. In blocks, `AppShell` on phones scrolls the page (one scrollbar),
+reaches the workspace switcher and account from More, and keeps its top bar above the page surface;
+`TabBarMore` places take a `group`. The app starter builds with `cacheComponents` (Next 16.5's
+default), and every `npx` command names the scoped package. `blocks` is 3.6.1 too (needs core
+3.6.1); `foundations`, `fx` and the CLI are unchanged.
+
 ### Changed
 
 - **AppShell's `main.header` sits above the page surface** (blocks). The app's own top bar (a phone's venue or workspace switcher and account) used to render inside the surface, so on phones it sat on the surface's rounded card. It now renders above it, and the surface keeps its rounded corners under the bar on every width. Desktop, where apps hide that bar, looks the same.
