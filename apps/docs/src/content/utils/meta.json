@@ -7,6 +7,7 @@
     "handleOGFetch": 3,
     "handleOGProxy": 4,
     "devLogger": 5,
-    "dropdownState": 6
+    "dropdownState": 6,
+    "haptic": 7
   }
 }
