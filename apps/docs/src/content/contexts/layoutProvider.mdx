@@ -33,7 +33,7 @@ Wrap your app with `LayoutProvider`.
 
 ## Next.js
 
-In a Next.js app, import `LayoutProvider` from `@once-ui-system/core/next`. It is the same provider with the Next adapters installed, so `SmartLink`, `Button`/`Card`/`ToggleButton` with an `href`, `Media`, `Logo`, `MegaMenu` and `Kbar` route through `next/link` and `next/image`. The export from the package root installs the plain DOM adapters instead: everything still renders, as a plain `<a>` and `<img>`, which is why it is easy to miss. `npx once-ui-validate-ai-code` flags it.
+In a Next.js app, import `LayoutProvider` from `@once-ui-system/core/next`. It is the same provider with the Next adapters installed, so `SmartLink`, `Button`/`Card`/`ToggleButton` with an `href`, `Media`, `Logo`, `MegaMenu` and `Kbar` route through `next/link` and `next/image`. The export from the package root installs the plain DOM adapters instead: everything still renders, as a plain `<a>` and `<img>`, which is why it is easy to miss. `npx -p @once-ui-system/core once-ui-validate-ai-code` flags it.
 
 <CodeBlock
   marginTop="16"

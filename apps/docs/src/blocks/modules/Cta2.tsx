@@ -16,7 +16,7 @@ const cta = {
   title: "From empty folder to live product in one command",
   description:
     "Scaffold an app with auth, a dashboard and a landing page, already themed and ready to deploy.",
-  command: "npx once-ui create my-app",
+  command: "npx @once-ui-system/cli create my-app",
   primary: { label: "Read the docs", href: "#" },
   image: "/images/blocks/dashboard-desktop.jpg",
 };

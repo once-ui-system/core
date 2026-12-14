@@ -65,7 +65,7 @@ Before generating or editing Once UI UI code in `packages/core` or `apps/*`:
 2. Read the one bundle that fits, `packages/core/ai/bundles/{id}.md` (`page.md` when none does), with `ai/components/<Name>.md` for a component it lacks, in one step (rules, components, types, gotchas and a gold example skeleton in one file). Never open `ai/tooling/`: it holds what tools read
 3. Validate: `pnpm --filter @once-ui-system/core validate-ai-code path/to/file.tsx` (`--fix` applies the mechanical fixes; `--next`/`--no-next` override Next.js detection)
 
-Consumer apps: run `npx once-ui-init-agent` once after install to scaffold project `AGENTS.md`, `CLAUDE.md` and `.cursor/rules/once-ui-codegen.mdc`. In a Next.js app, `LayoutProvider` comes from `@once-ui-system/core/next`.
+Consumer apps: run `npx -p @once-ui-system/core once-ui-init-agent` once after install to scaffold project `AGENTS.md`, `CLAUDE.md` and `.cursor/rules/once-ui-codegen.mdc`. In a Next.js app, `LayoutProvider` comes from `@once-ui-system/core/next`.
 
 Harness sources vs. generated files: in `ai/tooling/`, `rules*.md`, `layouts.md`, `recipes.md`, `gotchas.json`, `tasks/`, `examples/` and `catalog.seed.json` (the catalog's purposes, tags and pairings — every component in the spec needs an entry, or `ai-catalog.test.ts` fails) are written by hand, and so are `packages/core/AGENTS.md` outside its task table and `ai/starters/`. `spec.json`, `catalog.json`, `manifest.json`, `tokens.json`, `functions.json` and the JSON `components/` and `bundles/` under `ai/tooling/`, and `ai/index.md`, `ai/components/*.md` and `ai/bundles/*.md` come from `scripts/generate-ai-spec.cjs`. `src/__tests__/ai-harness-budget.test.ts` holds what agents read to byte budgets.
 

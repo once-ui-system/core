@@ -110,7 +110,7 @@ Browsers that ship WebMCP let their own assistant use the page. `registerTools(a
 
 ## Name every control
 
-An agent finds a control by its name, as a screen reader does. A Switch with no `label`, or an IconButton with no `tooltip` or `aria-label`, is invisible to both. `npx once-ui-validate-ai-code` reports these as `a11y.name`:
+An agent finds a control by its name, as a screen reader does. A Switch with no `label`, or an IconButton with no `tooltip` or `aria-label`, is invisible to both. `npx -p @once-ui-system/core once-ui-validate-ai-code` reports these as `a11y.name`:
 
 ```text
 a11y.name  An IconButton has no name: give it aria-label. Screen readers announce it by that name, and an agent operating the page finds it by it
