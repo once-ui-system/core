@@ -140,6 +140,30 @@ describe("TabBarMore", () => {
     );
     expect(screen.getByRole("button", { name: /Menu/ }).getAttribute("data-selected")).toBe("true");
   });
+
+  it("groups places under headings, ungrouped places first", () => {
+    render(
+      <TabBar aria-label="Product" showBelow={false} spacer={false}>
+        <TabBarMore
+          places={[
+            { href: "/clients", icon: "person", label: "Clients", group: "Work" },
+            { href: "/help", icon: "help", label: "Help" },
+            { href: "/settings", icon: "settings", label: "Settings", group: "Admin" },
+            { href: "/projects", icon: "grid", label: "Projects", group: "Work" },
+          ]}
+        />
+      </TabBar>,
+      { wrapper },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /More/ }));
+    const dialog = screen.getByRole("dialog");
+    const headings = Array.from(dialog.querySelectorAll("h3")).map((h) => h.textContent);
+    expect(headings).toEqual(["Work", "Admin"]);
+    const lists = Array.from(dialog.querySelectorAll("ul")).map((ul) =>
+      Array.from(ul.querySelectorAll("a")).map((a) => a.getAttribute("href")),
+    );
+    expect(lists).toEqual([["/help"], ["/clients", "/projects"], ["/settings"]]);
+  });
 });
 
 describe("StatTile size s and StatTiles", () => {

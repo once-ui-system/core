@@ -346,6 +346,11 @@ interface TabBarMorePlace {
   selected?: boolean;
   /** As on TabBarItem: a count, or `true` for a dot. */
   badge?: number | boolean;
+  /**
+   * A heading to group places under, such as the Sidebar section they come from. Groups
+   * keep the order their first place has; places without a group come first, unheaded.
+   */
+  group?: string;
 }
 
 interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "icon" | "label"> {
@@ -396,6 +401,13 @@ function TabBarMore({
     onOpenChange?.(next);
   };
   const inside = places.some((place) => place.selected);
+  const groups: { name?: string; places: TabBarMorePlace[] }[] = [];
+  for (const place of places) {
+    const found = groups.find((g) => g.name === place.group);
+    if (found) found.places.push(place);
+    else if (place.group === undefined) groups.unshift({ places: [place] });
+    else groups.push({ name: place.group, places: [place] });
+  }
   const unread = badge ?? (places.some((place) => place.badge) ? true : undefined);
 
   return (
@@ -417,54 +429,69 @@ function TabBarMore({
         title={title ?? label}
         footer={footer}
       >
-        <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
-          {places.map((place) => {
-            const count = typeof place.badge === "number" ? place.badge : 0;
-            return (
-              <Row as="li" key={place.href}>
-                <ElementType
-                  href={place.href}
-                  onClick={() => setOpen(false)}
-                  className="display-flex fill-width radius-l focus-ring text-decoration-none"
-                  aria-current={place.selected ? "page" : undefined}
-                >
-                  <Column
-                    fillWidth
-                    center
-                    gap="8"
-                    paddingX="8"
-                    paddingY="16"
-                    radius="l"
-                    background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
-                    border={place.selected ? "brand-alpha-medium" : "transparent"}
-                  >
-                    <span className={styles.icon}>
-                      <Icon
-                        name={place.icon}
-                        size="s"
-                        onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                      />
-                      {place.badge === true && <span className={styles.dot} aria-hidden="true" />}
-                      {count > 0 && (
-                        <span className={styles.count} aria-hidden="true">
-                          {count > 9 ? "9+" : count}
-                        </span>
-                      )}
-                    </span>
-                    <Text
-                      textVariant="label-default-s"
-                      align="center"
-                      onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                    >
-                      {place.label}
-                    </Text>
-                    {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
-                  </Column>
-                </ElementType>
-              </Row>
-            );
-          })}
-        </Grid>
+        <Column fillWidth gap="20">
+          {groups.map((group) => (
+            <Column key={group.name ?? ""} fillWidth gap="8">
+              {group.name && (
+                <Row paddingX="4">
+                  <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
+                    {group.name}
+                  </Text>
+                </Row>
+              )}
+              <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
+                {group.places.map((place) => {
+                  const count = typeof place.badge === "number" ? place.badge : 0;
+                  return (
+                    <Row as="li" key={place.href}>
+                      <ElementType
+                        href={place.href}
+                        onClick={() => setOpen(false)}
+                        className="display-flex fill-width radius-l focus-ring text-decoration-none"
+                        aria-current={place.selected ? "page" : undefined}
+                      >
+                        <Column
+                          fillWidth
+                          center
+                          gap="8"
+                          paddingX="8"
+                          paddingY="16"
+                          radius="l"
+                          background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
+                          border={place.selected ? "brand-alpha-medium" : "transparent"}
+                        >
+                          <span className={styles.icon}>
+                            <Icon
+                              name={place.icon}
+                              size="s"
+                              onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                            />
+                            {place.badge === true && (
+                              <span className={styles.dot} aria-hidden="true" />
+                            )}
+                            {count > 0 && (
+                              <span className={styles.count} aria-hidden="true">
+                                {count > 9 ? "9+" : count}
+                              </span>
+                            )}
+                          </span>
+                          <Text
+                            textVariant="label-default-s"
+                            align="center"
+                            onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                          >
+                            {place.label}
+                          </Text>
+                          {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                        </Column>
+                      </ElementType>
+                    </Row>
+                  );
+                })}
+              </Grid>
+            </Column>
+          ))}
+        </Column>
       </Drawer>
     </>
   );

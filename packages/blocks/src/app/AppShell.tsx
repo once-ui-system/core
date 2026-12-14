@@ -26,6 +26,7 @@ import {
   TabBar,
   TabBarItem,
   TabBarMore,
+  TabBarSidebarTrigger,
   Text,
   useNavStyle,
   WorkspaceSwitcher,
@@ -567,6 +568,20 @@ export function AppShell({
     .map((id) => nav.items.find((item) => item.id === id))
     .filter((item): item is ResolvedNavItem => !!item);
   const rest = nav.items.filter((item) => !tabIds.includes(item.id));
+  // On the More sheet, each place sits under its Sidebar section's label.
+  const sectionOf = new Map(
+    nav.sections.flatMap((section) =>
+      section.items.map((item) => [item.id, section.label] as const),
+    ),
+  );
+  // The Sidebar is a sheet on phones that nothing else opens, so its header (workspace) and
+  // foot (account, help) go under More's tiles.
+  const phoneFoot = (
+    <Column fillWidth gap="8">
+      {header}
+      {footRows}
+    </Column>
+  );
 
   return (
     <SidebarProvider
@@ -665,7 +680,7 @@ export function AppShell({
               badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
             />
           ))}
-          {manifest.phone.more && rest.length > 0 ? (
+          {manifest.phone.more ? (
             <TabBarMore
               label={labels.more}
               places={rest.map((item) => ({
@@ -673,9 +688,13 @@ export function AppShell({
                 icon: item.icon,
                 label: item.label,
                 selected: item.selected,
+                group: sectionOf.get(item.id),
               }))}
+              footer={phoneFoot}
             />
-          ) : null}
+          ) : (
+            <TabBarSidebarTrigger label={labels.more} />
+          )}
         </TabBar>
       ) : null}
       {commands.length > 0 ? (
