@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- **AppShell's `main.header` sits above the page surface** (blocks). The app's own top bar (a phone's venue or workspace switcher and account) used to render inside the surface, so on phones it sat on the surface's rounded card. It now renders above it, and the surface keeps its rounded corners under the bar on every width. Desktop, where apps hide that bar, looks the same.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
