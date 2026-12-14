@@ -443,7 +443,7 @@ function TabBarMore({
                 {group.places.map((place) => {
                   const count = typeof place.badge === "number" ? place.badge : 0;
                   return (
-                    <Row as="li" key={place.href}>
+                    <Row as="li" key={place.href} className={styles.place}>
                       <ElementType
                         href={place.href}
                         onClick={() => setOpen(false)}
@@ -479,6 +479,7 @@ function TabBarMore({
                             textVariant="label-default-s"
                             align="center"
                             onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                            className={styles.placeLabel}
                           >
                             {place.label}
                           </Text>
