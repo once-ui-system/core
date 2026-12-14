@@ -615,33 +615,37 @@ export function AppShell({
             <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
           </SidebarFooter>
         </Sidebar>
-        <Column
-          as="main"
-          id="main"
-          className={styles.main}
-          flex={1}
-          minWidth={0}
-          overflowY="auto"
-          background="surface"
-          border
-          radius="l"
-          s={{ radius: undefined }}
-        >
-          {slot("main.banner")}
+        {/* The app's own top bar sits above the surface, not on it, so the
+            surface keeps its rounded corners under it (a phone's top bar). */}
+        <Column flex={1} minWidth={0}>
           {slot("main.header")}
-          {manifest.phone?.pullToRefresh ? (
-            <PullToRefresh
-              fillWidth
-              flex={1}
-              onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
-            >
-              {children}
-            </PullToRefresh>
-          ) : (
-            <Column fillWidth flex={1}>
-              {children}
-            </Column>
-          )}
+          <Column
+            as="main"
+            id="main"
+            className={styles.main}
+            flex={1}
+            minHeight={0}
+            fillWidth
+            overflowY="auto"
+            background="surface"
+            border
+            radius="l"
+          >
+            {slot("main.banner")}
+            {manifest.phone?.pullToRefresh ? (
+              <PullToRefresh
+                fillWidth
+                flex={1}
+                onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+              >
+                {children}
+              </PullToRefresh>
+            ) : (
+              <Column fillWidth flex={1}>
+                {children}
+              </Column>
+            )}
+          </Column>
         </Column>
         {slot("dock")}
       </Row>
