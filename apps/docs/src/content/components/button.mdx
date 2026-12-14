@@ -12,7 +12,7 @@ navTagVariant: "success"
 
 A versatile component for triggering actions or navigating to different pages. Buttons communicate interactivity and guide users through their journey in the application.
 
-`variant` says how a button looks: `primary` (the default), `secondary`, `tertiary`, `ghost`, `link` or `subtle`. `tone` says which palette it draws in: `brand`, `accent`, `neutral`, `info`, `success`, `warning` or `danger`. Any variant takes any tone. Without one, `primary` is `brand` and the rest are `neutral`.
+`variant` says how a button looks: `primary` (the default), `secondary`, `tertiary`, `ghost`, `link`, `subtle` or `glass` (see [Glass](#glass)). `tone` says which palette it draws in: `brand`, `accent`, `neutral`, `info`, `success`, `warning` or `danger`. Any variant takes any tone. Without one, `primary` is `brand` and the rest are `neutral`.
 
 <Feedback
   marginTop="16"
@@ -391,6 +391,26 @@ Buttons can function as links when provided with an `href` property.
 <Button hover="pulse" size="l" variant="secondary" hoverTone="brand">Pulse</Button>`,
       language: "tsx",
       label: "Hover"
+    }
+  ]}
+/>
+
+## Glass
+
+`variant="glass"` is liquid glass: the backdrop is blurred, saturated and lit at the rim, and in Chromium the rim bends it like the edge of a lens (Safari and Firefox show the glass without the bend). Put it over a photo, a map or an effect, where there is something to see through; over a flat page use `secondary`. For a glass navbar or panel, see [LiquidGlass](/components/liquidGlass).
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="0"
+  preview={<LiquidGlassExample />}
+  codes={[
+    {
+      code:
+`<Button variant="glass" size="l" prefixIcon="sparkle">Plan a trip</Button>
+<Button variant="glass" size="l" rounded>Explore</Button>`,
+      language: "tsx",
+      label: "Glass"
     }
   ]}
 />

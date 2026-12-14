@@ -1,0 +1,15 @@
+// On a phone the page itself scrolls, not the main pane. Otherwise the frame
+// (100dvh) plus the tab bar's spacer makes the page a little taller than the
+// screen, so it scrolls too and shows a second scrollbar. A page scroll also
+// lets the browser's bars collapse, and the tab bar hides on scroll, which
+// reads `window.scrollY`.
+@media (max-width: 768px) {
+  .frame {
+    height: auto !important;
+    min-height: 100dvh;
+  }
+
+  .main {
+    overflow: visible !important;
+  }
+}
