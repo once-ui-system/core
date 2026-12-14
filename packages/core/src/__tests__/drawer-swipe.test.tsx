@@ -18,7 +18,7 @@ const open = (props: Partial<DrawerProps> = {}) => {
       </Drawer>
     </LayoutProvider>,
   );
-  act(() => vi.advanceTimersByTime(0));
+  act(() => vi.advanceTimersByTime(32)); // two frames: the entrance waits for a painted closed state
   const panel = screen.getByRole("dialog");
   Object.defineProperty(panel, "offsetHeight", { configurable: true, value: 400 });
   Object.defineProperty(panel, "offsetWidth", { configurable: true, value: 300 });
