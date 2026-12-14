@@ -224,6 +224,18 @@ The Logo component can function as a link when provided with an `href` property.
   ]}
 />
 
+## Name
+
+A logo without text is named by `alt`, which a screen reader reads and a link uses as its name. Give it your product's name. When the name is already beside it (a `Text` next to the mark, or a link named another way), pass `alt=""` and the logo is decoration. Left unset, it falls back to "Trademark", which says nothing about your product. A logo with `text` is named by the text, and `alt` is not used.
+
+```tsx
+<Logo icon="/trademarks/icon.svg" alt="Fjell" href="/" />
+<Row gap="8" vertical="center">
+  <Logo icon="/trademarks/icon.svg" alt="" />
+  <Text variant="label-strong-m">Fjell</Text>
+</Row>
+```
+
 ## Brand
 
 The `brand` prop provides a `copy` option for allowing the icon and wordmark to be separately copied as an svg to the clipboard on right click through a context menu. The `url` option displays a link to your brand page when provided.
@@ -264,6 +276,7 @@ The `brand` prop provides a `copy` option for allowing the icon and wordmark to 
     size: "Scale of whichever parts are shown.",
     href: "Makes it a link, usually home.",
     showIn: "Render only in the dark or the light theme (2.x's dark and light).",
+    alt: "Its name when it has no text: the product's name, or an empty string when the name is already beside it. Default Trademark.",
     brand: "Turns the logo into a brand menu: copy the assets as SVG, and link to a brand page.",
   }}
   content={[

@@ -1,0 +1,143 @@
+---
+title: "Notification center"
+summary: "A header bell, a panel grouped by day, and rows that open, archive or answer in place."
+updatedAt: "2026-12-14"
+docs: "once-ui/components/notificationCenter.mdx"
+github: "components/NotificationPanel.tsx"
+navLabel: "Notification center"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+Three components make the notification center every app grows:
+
+- `NotificationBell`: the header's bell, an `IconButton` with an unread dot. It
+  opens its panel beside it, and on a phone as a bottom sheet that swipes down
+  to close.
+- `NotificationPanel`: the list, grouped under Today, Yesterday, This week and
+  Earlier, with a title, the unread count, Mark all as read and View all, and
+  its loading, empty and error states.
+- `NotificationRow`: one notification. A tinted icon, what happened, when, and
+  an unread dot. Opening it is the whole row; archive and restore sit at its
+  end, and `actions` answer it in place.
+
+They draw only what they are given: the wording, icons and links stay the
+app's, and every label can be replaced.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={<NotificationCenterExample />}
+  codes={[
+    {
+      code:
+`"use client";
+import { NotificationBell, NotificationPanel, type NotificationEntry } from "@once-ui-system/core";
+
+const entries: NotificationEntry[] = [
+  { id: "1", date: "2026-12-14T09:00:00Z", icon: "payment", tone: "brand",
+    title: "Professional plan renewed", time: "1h", unread: true },
+  { id: "2", date: "2026-12-13T16:00:00Z", icon: "rocket", tone: "success",
+    title: "Site published: Fjell", description: "fjell.example.com", time: "1d" },
+];
+
+<NotificationBell unreadCount={unread} ring={unread}>
+  <NotificationPanel
+    entries={entries.map((entry) => ({ ...entry, onOpen: () => markRead(entry.id) }))}
+    unreadCount={unread}
+    onMarkAllRead={markAllRead}
+    viewAllHref="/notifications"
+    maxHeight="28rem"
+  />
+</NotificationBell>`,
+      language: "tsx",
+      label: "Bell"
+    }
+  ]}
+/>
+
+## States
+
+Pass `entries={null}` while the list loads (skeleton rows, `skeletonRows` of
+them) and `error` with `onRetry` when it could not be read. An empty list shows
+"You're all caught up"; `empty` takes your own `title`, `icon` or a `visual`
+such as the app's mascot.
+
+## A page of its own
+
+`NotificationPanel` also stands alone, for a full notifications page: leave out
+`maxHeight`, set `grouped={false}` for a flat list, and pass your own `header`
+or `footer` (`false` draws none).
+
+## Rows
+
+Each entry is a `NotificationRow`'s props plus an `id` and an ISO `date` for the
+day it is grouped under. `time` is already worded ("5 min ago"); `timeTitle` is
+the full date on hover. `onOpen` or `href` makes the row a button or a link,
+`onArchive` and `onRestore` add their buttons, `status` shows how it was settled
+(a `Tag` that says Accepted) and `actions` holds buttons that answer it in place.
+`tone` tints the icon: `neutral`, `brand`, `success`, `warning` or `danger`.
+
+`ring` on the bell changes the bell's icon to ring whenever its value changes,
+so pass the unread count and it rings when a new one arrives.
+
+## API reference
+
+<PropsTable
+  component="NotificationBell"
+  describe={{
+    unreadCount: "Unread notifications: a dot on the bell, and the count in its name.",
+    children: "What opens: a NotificationPanel.",
+    label: "The bell's name and tooltip. Default Notifications.",
+    unreadLabel: "How the count is read out after the label. Default `${n} unread`.",
+    placement: "Where the panel opens beside the bell on a wider screen. Default bottom-end.",
+    width: "The panel's width beside the bell. Default 22rem; a phone's sheet is full width.",
+    ring: "Rings the bell's icon when it changes.",
+    variant: "secondary, tertiary or ghost.",
+    open: "Controlled open state.",
+    onOpenChange: "Called when it opens or closes.",
+  }}
+/>
+
+<PropsTable
+  component="NotificationPanel"
+  describe={{
+    entries: "The notifications, newest first. Null while loading.",
+    error: "Set when the list could not be read.",
+    onRetry: "The error state's Retry.",
+    header: "Above the list. Unset: title, unread count and Mark all as read. false draws none.",
+    unreadCount: "Unread count beside the default header's title.",
+    onMarkAllRead: "Shows Mark all as read in the default header.",
+    footer: "Below the list. Unset: View all, when viewAllHref or onViewAll is given.",
+    viewAllHref: "Where View all leads.",
+    onViewAll: "View all as a button.",
+    skeletonRows: "Placeholder rows while loading. Default 3.",
+    maxHeight: "Cap on the list's height, with its own scroll, for a menu.",
+    grouped: "Group under Today, Yesterday, This week and Earlier. Default true.",
+    empty: "The empty state: icon, visual (takes the icon's place) and title.",
+    labels: "Replace any of the panel's and rows' words.",
+  }}
+/>
+
+<PropsTable
+  component="NotificationRow"
+  describe={{
+    icon: "What kind of notification it is.",
+    tone: "The icon's tint. Default neutral.",
+    title: "What happened.",
+    description: "One line of detail, only when the title does not say it.",
+    time: "When it came, already worded.",
+    timeTitle: "The full date, on hover.",
+    unread: "Shows the unread dot.",
+    status: "How it was settled, such as a Tag that says Accepted.",
+    actions: "Buttons that answer it in place.",
+    onOpen: "Opening it. The row reads as a button.",
+    href: "Opening it as a link.",
+    onArchive: "Adds the archive button.",
+    onRestore: "Adds the restore button.",
+    divided: "A line above it, in a list on one surface.",
+    labels: "Replace Archive, Restore and Unread.",
+  }}
+/>

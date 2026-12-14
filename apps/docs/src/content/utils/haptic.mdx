@@ -1,0 +1,46 @@
+---
+title: "haptic"
+summary: "A short tap of the phone's vibration motor, for feedback a person feels."
+updatedAt: "2026-12-14"
+docs: "once-ui/utils/haptic.mdx"
+github: "utils/haptic.ts"
+navLabel: "haptic"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+`haptic(kind)` gives a light tick where the device allows it. `TabBar`,
+`PullToRefresh` and swipe-to-close `Drawer`s already call it; use it for your
+own controls.
+
+```tsx
+import { haptic } from "@once-ui-system/core";
+
+<Switch
+  checked={on}
+  onCheckedChange={(next) => {
+    haptic("selection");
+    setOn(next);
+  }}
+/>
+```
+
+| Kind | When |
+|---|---|
+| `selection` (default) | A choice changes: a tab, a segment, a switch. |
+| `success` | An action lands. |
+| `warning` | It needs a second look. |
+| `threshold` | A drag passes the point where letting go acts. |
+
+Where it works:
+
+- **Android:** the Vibration API, with a pattern per kind.
+- **iOS Safari:** there is no Vibration API, so it toggles a hidden switch,
+  which iOS ticks for. That is one fixed tick whatever the kind, and only
+  inside a tap or click handler.
+- **Capacitor apps:** the Haptics plugin when it is present.
+
+Anywhere else it does nothing. It also does nothing when the person asked for
+reduced motion, or when `<html data-haptics="off">` is set, which an app can
+offer as a setting. Never make it the only feedback: pair it with something
+seen.
