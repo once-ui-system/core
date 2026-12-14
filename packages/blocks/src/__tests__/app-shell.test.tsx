@@ -185,6 +185,28 @@ describe("resolveAppNav", () => {
     expect(nav.selected).toBe("home");
   });
 
+  it("drops a group whose children are all hidden, and never selects it", () => {
+    const m = clone();
+    const [section] = m.nav.sections.filter((s) => s.id !== "top");
+    section.items.push({
+      id: "sales",
+      label: "Sales",
+      icon: "cart",
+      href: "/{workspace}/sales",
+      items: [
+        { id: "payments", label: "Payments", href: "/{workspace}/sales/payments", can: "payments" },
+        { id: "shop", label: "Shop", href: "/{workspace}/sales/shop", can: "shop" },
+      ],
+    });
+    const nav = (can: (key: string) => boolean) =>
+      resolveAppNav(m, { pathname: "/fjell/sales", workspace: "fjell", can });
+    const none = nav((key) => key !== "payments" && key !== "shop");
+    expect(none.items.map((i) => i.id)).not.toContain("sales");
+    expect(none.selected).not.toBe("sales");
+    const some = nav((key) => key !== "shop");
+    expect(some.items.find((i) => i.id === "sales")?.items?.map((c) => c.id)).toEqual(["payments"]);
+  });
+
   it("shows the admin entry from its role up", () => {
     const nav = resolveAppNav(appExampleManifest, { pathname: "/", role: "owner" });
     expect(nav.items.map((i) => i.id)).toContain("admin");
