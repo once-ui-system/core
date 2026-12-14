@@ -139,3 +139,61 @@ describe("RadioButton accessibility", () => {
     await expectNoAxeViolations(container);
   });
 });
+
+/**
+ * Wrapped in a plain `<label>` (as apps migrating from native inputs do), the
+ * drawn control takes the label's text as its name, and one click toggles once.
+ */
+describe("controls nested in a <label>", () => {
+  it("Checkbox takes its name from the wrapping label", () => {
+    render(
+      // biome-ignore lint/a11y/noLabelWithoutControl: the case under test
+      <label>
+        Accept terms <Checkbox />
+      </label>,
+      { wrapper: wrap },
+    );
+    expect(screen.getByRole("checkbox", { name: "Accept terms" })).toBeTruthy();
+  });
+
+  it("RadioButton takes its name from the wrapping label", () => {
+    render(
+      // biome-ignore lint/a11y/noLabelWithoutControl: the case under test
+      <label>
+        Monthly <RadioButton name="plan" value="m" />
+      </label>,
+      { wrapper: wrap },
+    );
+    expect(screen.getByRole("radio", { name: "Monthly" })).toBeTruthy();
+  });
+
+  it("an own aria-label still wins", () => {
+    render(
+      // biome-ignore lint/a11y/noLabelWithoutControl: the case under test
+      <label>
+        Accept terms <Checkbox aria-label="Terms" />
+      </label>,
+      { wrapper: wrap },
+    );
+    expect(screen.getByRole("checkbox", { name: "Terms" })).toBeTruthy();
+  });
+
+  it("a click on the box or on the label text toggles once", async () => {
+    const user = userEvent.setup();
+    const changes: boolean[] = [];
+    render(
+      // biome-ignore lint/a11y/noLabelWithoutControl: the case under test
+      <label>
+        <span>Accept terms</span> <Checkbox onCheckedChange={(next) => changes.push(next)} />
+      </label>,
+      { wrapper: wrap },
+    );
+    const box = screen.getByRole("checkbox");
+    await user.click(box);
+    expect(changes).toEqual([true]);
+    expect(box.getAttribute("aria-checked")).toBe("true");
+    await user.click(screen.getByText("Accept terms"));
+    expect(changes).toEqual([true, false]);
+    expect(box.getAttribute("aria-checked")).toBe("false");
+  });
+});
