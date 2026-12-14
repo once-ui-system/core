@@ -13,6 +13,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `TabBarMore` places take a `group`: the More sheet shows one heading per group, in the order
+  each group's first place comes, with ungrouped places first and unheaded.
+
+### Fixed
+
+- blocks `AppShell` on phones: the workspace switcher and the account were out of reach. With
+  `phone.more`, the More sheet now ends with them and groups its places under the nav's section
+  labels; without it, the tab bar gets a button that opens the sidebar.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
