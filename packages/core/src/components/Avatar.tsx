@@ -16,6 +16,7 @@ interface AvatarProps extends LeafPropsOf<"div"> {
    * A t-shirt size, a number on the token scale (`40` is 2.5rem), or a CSS length.
    */
   size?: TShirtSizes | number | CSSUnit;
+  /** Initials, shown when there is no `src`; with both, the image wins. */
   value?: string;
   src?: string;
   unoptimized?: boolean;
@@ -87,10 +88,8 @@ const Avatar = ({
   const scale = customSize ? undefined : (size as TShirtSizes);
   const isEmpty = empty || (!src && !value);
 
-  if (value && src) {
-    throw new Error("Avatar cannot have both 'value' and 'src' props.");
-  }
-
+  // With both, the image wins and the initials are the fallback for when there is no image:
+  // an account menu can pass both without checking which it has.
   if (loading) {
     return (
       <Skeleton
@@ -163,7 +162,7 @@ const Avatar = ({
 
   // role="img" makes everything inside presentational, so the name the
   // children used to carry lives on the wrapper (axe: role-img-alt).
-  const baseLabel = value ? `Avatar with initials ${value}` : isEmpty ? "Empty avatar" : "Avatar";
+  const baseLabel = value && !src ? `Avatar with initials ${value}` : isEmpty ? "Empty avatar" : "Avatar";
   const status = statusIndicator && (statusIndicator.tone ?? statusIndicator.scheme);
   const label = status ? `${baseLabel}, status: ${status}` : baseLabel;
 
