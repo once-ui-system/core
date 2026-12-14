@@ -101,13 +101,19 @@ const MediaPicker = ({
               {labels.hint}
             </Text>
           </Column>
-          <Row gap="8">
-            <Button variant="secondary" label={labels.cancel} onClick={onClose} />
-            <Button
-              label={chooseLabel}
-              disabled={picked.length === 0}
-              onClick={() => choose(picked)}
-            />
+          {/* On phones the two actions share the footer's width, Choose on the right. */}
+          <Row gap="8" s={{ flex: 1 }}>
+            <Row flex={1}>
+              <Button variant="secondary" label={labels.cancel} onClick={onClose} fillWidth />
+            </Row>
+            <Row flex={1}>
+              <Button
+                label={chooseLabel}
+                disabled={picked.length === 0}
+                onClick={() => choose(picked)}
+                fillWidth
+              />
+            </Row>
           </Row>
         </Row>
       }
