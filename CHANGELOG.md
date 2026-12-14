@@ -18,7 +18,8 @@ item (see `ROADMAP.md`, Week 4).
 Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`
 (it crashed blocks' `AppShell` for anyone with a photo), `Drawer` and `Dialog` slide in on iPhone
 Safari again, `Checkbox` and `RadioButton` inside a `<label>` are named by it and toggle once, and a
-single 100% `PieChart` slice draws. In blocks, `AppShell` on phones scrolls the page (one scrollbar),
+single 100% `PieChart` slice draws. On Chrome for iOS, bottom `Drawer`s clear the toolbar, the
+`TabBarMore` sheet no longer scrolls sideways, and `Scroller` rows no longer scroll vertically. In blocks, `AppShell` on phones scrolls the page (one scrollbar),
 reaches the workspace switcher and account from More, and keeps its top bar above the page surface;
 `TabBarMore` places take a `group`. The app starter builds with `cacheComponents` (Next 16.5's
 default), and every `npx` command names the scoped package. `blocks` is 3.6.1 too (needs core
