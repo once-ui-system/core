@@ -162,7 +162,8 @@ const Avatar = ({
 
   // role="img" makes everything inside presentational, so the name the
   // children used to carry lives on the wrapper (axe: role-img-alt).
-  const baseLabel = value && !src ? `Avatar with initials ${value}` : isEmpty ? "Empty avatar" : "Avatar";
+  const baseLabel =
+    value && !src ? `Avatar with initials ${value}` : isEmpty ? "Empty avatar" : "Avatar";
   const status = statusIndicator && (statusIndicator.tone ?? statusIndicator.scheme);
   const label = status ? `${baseLabel}, status: ${status}` : baseLabel;
 
