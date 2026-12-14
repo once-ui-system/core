@@ -1,6 +1,15 @@
 "use client";
 
-import { type FocusEvent, type Ref, useCallback, useRef } from "react";
+import {
+  type FocusEvent,
+  type MouseEvent,
+  type Ref,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 
 /**
  * Checkbox, RadioButton and Switch draw their own control and keep a hidden
@@ -32,6 +41,19 @@ export function useHiddenInput(forwarded: Ref<HTMLInputElement> | undefined) {
   }, []);
 
   /**
+   * The drawn control's click. It cancels the click's default so a `<label>`
+   * wrapped around the control does not click the input a second time (a
+   * click inside a label activates the label's input too), then activates.
+   */
+  const activateFromClick = useCallback(
+    (event: MouseEvent<HTMLElement>) => {
+      event.preventDefault();
+      activate();
+    },
+    [activate],
+  );
+
+  /**
    * Wraps a caller's `onFocus`/`onBlur` for the drawn control: the handler
    * hears the control's focus event with the input as its target, as if the
    * input itself had been focused. Called directly, not re-dispatched, so
@@ -53,7 +75,35 @@ export function useHiddenInput(forwarded: Ref<HTMLInputElement> | undefined) {
     [],
   );
 
-  return { inputRef, setRef, activate, relay };
+  return { inputRef, setRef, activate, activateFromClick, relay };
+}
+
+/**
+ * The id of a `<label>` wrapped around the drawn control, for its
+ * `aria-labelledby`. A label names only native inputs, and the input here is
+ * out of the accessibility tree, so a control written as
+ * `<label>Accept <Checkbox /></label>` would otherwise have no name. Nothing
+ * is looked up while `skip` is set (the control has its own label or name);
+ * a wrapping label without an id is given one.
+ */
+export function useWrappingLabel<T extends HTMLElement>(skip: boolean) {
+  const controlRef = useRef<T | null>(null);
+  const fallbackId = useId();
+  const [labelId, setLabelId] = useState<string>();
+  useEffect(() => {
+    if (skip) {
+      setLabelId(undefined);
+      return;
+    }
+    const label = controlRef.current?.parentElement?.closest("label");
+    if (!label) {
+      setLabelId(undefined);
+      return;
+    }
+    if (!label.id) label.id = fallbackId;
+    setLabelId(label.id);
+  }, [skip, fallbackId]);
+  return { controlRef, labelId };
 }
 
 /**

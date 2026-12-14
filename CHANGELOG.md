@@ -23,6 +23,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Checkbox` and `RadioButton` wrapped in a plain `<label>` (`<label>Accept <Checkbox /></label>`) take the label's text as their accessible name, and a click on the box toggles once. Before, the name went to the hidden native input, so the drawn control had none, and a click on the box toggled twice (the box, then the label clicking its input). An `aria-labelledby` passed without a `label` is now kept too.
 - The app starter (`ai/starters/app`) builds on a fresh create-next-app again. Next 16.5 turns on `cacheComponents`, and the starter's `(app)/layout.tsx` read the sidebar cookie outside a Suspense boundary, which fails the build ("uncached or runtime data during prerendering"). The cookie read now sits in a child component behind `<Suspense>`, so pages prerender as a partial shell and the sidebar still opens at the width and fold the person left it at.
 - blocks `AppShell` on phones showed two scrollbars: the main pane scrolled inside a 100dvh frame while the tab bar's spacer made the page scroll too. On phones the page itself scrolls now, so there is one scrollbar, the browser's bars collapse and the tab bar hides on scroll.
 - `PieChart` drew nothing for a single slice of 100%: the arc's start and end rounded to one point. A whole turn is now drawn as a full circle, or a full ring with its hole (gap and corner radius don't apply to it).
