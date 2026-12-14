@@ -274,3 +274,16 @@
     font-weight: 600;
     text-align: center;
 }
+
+/* A More sheet tile. Grid tracks are 1fr, whose minimum is the content's, so
+   one long word ("Funkciókapcsolók") would hold its column wide and push the
+   last one out of the sheet. The tile may shrink, and its label breaks. */
+.place {
+  min-width: 0;
+}
+
+.placeLabel {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
