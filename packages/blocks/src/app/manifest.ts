@@ -113,24 +113,32 @@ export const appAppearanceValues = {
   density: ["compact", "normal", "spacious"],
   scaling: ["90", "95", "100", "105", "110"],
   border: ["conservative", "rounded", "playful"],
+  mobileSize: ["15", "16", "17", "18"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
 export type AppDensity = (typeof appAppearanceValues.density)[number];
 export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
+export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
- * written to `<html>` as `data-theme`, `data-density`, `data-scaling` and
- * `data-border`, which ThemeInit applies before the first paint.
+ * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
+ * `data-border` and `data-mobile-size`, which ThemeInit applies before the
+ * first paint.
  */
 export interface AppAppearanceSpec {
   theme?: AppAppearanceSetting<AppTheme>;
   density?: AppAppearanceSetting<AppDensity>;
   scaling?: AppAppearanceSetting<AppScaling>;
   border?: AppAppearanceSetting<AppBorder>;
+  /**
+   * The root font size on phones (768px and below), in px: everything sized
+   * in rem follows, touch targets included. Core's default is 16.
+   */
+  mobileSize?: AppAppearanceSetting<AppMobileSize>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
@@ -197,6 +205,12 @@ export interface AppManifest {
      * in reach, `hide` slides it away, `none` leaves it.
      */
     onScroll?: "shrink" | "hide" | "none";
+    /**
+     * Pulling the page down from its top reloads it, as in a native app (an
+     * installed web app has no reload button). Touch only. The app's
+     * `onRefresh` adapter does the reload; without one, the page reloads.
+     */
+    pullToRefresh?: boolean;
   };
   commands?: {
     /** `"mod+k"` by default. */

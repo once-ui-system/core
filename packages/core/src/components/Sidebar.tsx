@@ -464,11 +464,13 @@ function SidebarFrame({
   }, [mobile]);
 
   if (mobile) {
-    // A drawer the trigger opens. Following a link in it closes it.
+    // A drawer the trigger opens. Following a link in it, or pushing it back
+    // toward its edge, closes it.
     return (
       <Drawer
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
+        swipeToClose
         side={mobileSide === "left" && rtlPage ? "right" : mobileSide}
         size={mobileSide === "bottom" ? "l" : "s"}
         title={menuLabel}

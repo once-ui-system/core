@@ -462,6 +462,8 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         !["shrink", "hide", "none"].includes(m.phone.onScroll as string)
       )
         error("type", "phone.onScroll", 'onScroll is "shrink", "hide" or "none".');
+      if (m.phone.pullToRefresh !== undefined && typeof m.phone.pullToRefresh !== "boolean")
+        error("type", "phone.pullToRefresh", "pullToRefresh is true or false.");
     }
   }
 
@@ -492,7 +494,7 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
           error(
             "appearance",
             path,
-            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border or accent.`,
+            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border, mobileSize or accent.`,
           );
           continue;
         }

@@ -20,7 +20,7 @@ export interface AppAppearanceProps {
 /**
  * Settings › Appearance from the app's manifest: a control for each setting
  * the app lets people change, and nothing for the ones it locks. Theme goes
- * through ThemeProvider; density, text size and corners through `setStyle`,
+ * through ThemeProvider; density, text size (on phones too) and corners through `setStyle`,
  * which writes `data-*` on `<html>` and stores it, so ThemeInit applies it
  * before the next first paint.
  */
@@ -42,6 +42,7 @@ export function AppAppearance({
     density: style.density,
     scaling: style.scaling,
     border: style.border,
+    mobileSize: style.mobileSize,
     accent,
   };
 
@@ -63,7 +64,11 @@ export function AppAppearance({
         return (
           <Setting
             key={setting.key}
-            label={labels[setting.key as "theme" | "density" | "scaling" | "border" | "accent"]}
+            label={
+              labels[
+                setting.key as "theme" | "density" | "scaling" | "mobileSize" | "border" | "accent"
+              ]
+            }
             control={
               <SegmentedControl
                 aria-label={labels[setting.key as "theme"]}

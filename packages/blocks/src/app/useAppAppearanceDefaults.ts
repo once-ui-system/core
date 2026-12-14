@@ -7,7 +7,7 @@ import { appAppearanceValues } from "./manifest.js";
 
 function storedChoice(key: string): string | null {
   try {
-    return window.localStorage.getItem(`data-${key}`);
+    return window.localStorage.getItem(`data-${storageKey(key)}`);
   } catch {
     return null;
   }
@@ -15,13 +15,16 @@ function storedChoice(key: string): string | null {
 
 /** Where appearance choices live when app.json says `persist: "account"`. */
 export interface AppAppearancePreferences {
-  /** The person's saved choices, by key (theme, density, scaling, border, accent). */
+  /** The person's saved choices, by key (theme, density, scaling, border, mobileSize, accent). */
   load?: () => Promise<Partial<Record<string, string>>>;
   /** Keeps one choice on the person's account. */
   save: (key: string, value: string) => void | Promise<void>;
 }
 
-const STYLE_KEYS = ["density", "scaling", "border"] as const;
+const STYLE_KEYS = ["density", "scaling", "border", "mobileSize"] as const;
+
+/** The key a choice is stored under: `data-mobile-size` for `mobileSize`. */
+const storageKey = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 /**
  * Puts the manifest's appearance on the page: a locked setting always takes

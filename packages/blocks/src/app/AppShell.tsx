@@ -14,6 +14,7 @@ import {
   NavItem,
   NavSection,
   Option,
+  PullToRefresh,
   Row,
   Sidebar,
   SidebarContent,
@@ -84,6 +85,12 @@ export interface AppShellAdapters {
   /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
   preferences?: AppAppearancePreferences;
   accent?: { current: string; onChange: (name: string) => void };
+  /**
+   * Reloads the page's data for `phone.pullToRefresh` (`router.refresh` in
+   * Next.js); the spinner stays while a returned promise is pending. Left
+   * out, the page reloads.
+   */
+  onRefresh?: () => unknown;
 }
 
 export interface AppShellProps {
@@ -175,7 +182,9 @@ const initials = (name: string) =>
 /**
  * The whole signed-in frame from an `app.json`: core's Sidebar as an icon rail
  * (or open rows), the workspace switcher on top, labelled nav sections, Help,
- * the bell and the account at the foot, a tab bar on phones, ⌘K and the
+ * the bell and the account at the foot, a tab bar on phones (floating or
+ * docked, shrinking or hiding on scroll, its More sheet and the menu drawer
+ * pulled down to close, pull to refresh where the manifest asks), ⌘K and the
  * settings dialog. The app writes its pages, passes the adapters, and fills
  * the slots its manifest names.
  */
@@ -250,7 +259,7 @@ export function AppShell({
           group,
           icon: "brush",
           label: labels.appearance,
-          keywords: [labels.theme, labels.density, labels.scaling],
+          keywords: [labels.theme, labels.density, labels.scaling, labels.mobileSize],
           content: (
             <AppAppearance
               appearance={manifest.appearance}
@@ -617,9 +626,19 @@ export function AppShell({
         >
           {slot("main.banner")}
           {slot("main.header")}
-          <Column fillWidth flex={1}>
-            {children}
-          </Column>
+          {manifest.phone?.pullToRefresh ? (
+            <PullToRefresh
+              fillWidth
+              flex={1}
+              onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+            >
+              {children}
+            </PullToRefresh>
+          ) : (
+            <Column fillWidth flex={1}>
+              {children}
+            </Column>
+          )}
         </Column>
         {slot("dock")}
       </Row>
