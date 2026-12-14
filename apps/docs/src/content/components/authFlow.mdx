@@ -1,0 +1,114 @@
+---
+title: "AuthFlow"
+summary: "Every sign-in screen from the auth section of an app.json, on Supabase, Better Auth or any provider."
+updatedAt: "2026-12-14"
+docs: "once-ui/components/authFlow.mdx"
+github: "blocks/src/auth"
+navLabel: "AuthFlow"
+navIcon: "components"
+navTag: "Preview"
+navTagVariant: "cyan"
+---
+
+`AuthFlow` from `@once-ui-system/blocks` draws the whole way in: sign in, sign
+up, forgot and reset password, check your email, and the two-step code. It
+handles the edge cases once (expired links, rate limits, unconfirmed
+addresses, a closed sign-up), and an **adapter** only talks to the provider.
+
+![AuthFlow for the demo brand Fjell: Google and GitHub, then email and password with a Password and Email link switch](/images/docs/app-shell/auth-flow.jpg)
+
+```tsx
+"use client";
+import manifest from "@/app.json";
+import { AuthFlow, supabaseAuthAdapter } from "@once-ui-system/blocks";
+import { createClient } from "@/lib/supabase/client";
+
+export default function AuthPage() {
+  const adapter = useMemo(() => supabaseAuthAdapter(createClient()), []);
+  return <AuthFlow manifest={manifest} adapter={adapter} mascot />;
+}
+```
+
+## The auth section
+
+The flow reads the `auth` section of the app's [app.json](/components/appShell)
+(an object with `app` and `auth` is enough on its own). Every key is optional:
+left out, it offers a password sign-in, sign-up and reset, centred on the page.
+
+```json
+"auth": {
+  "signIn": "/auth",
+  "methods": ["password", "magicLink", "emailCode"],
+  "providers": ["google", "github"],
+  "signUp": { "consent": "checkbox", "fields": ["name"] },
+  "legal": { "terms": "/terms-of-use", "privacy": "/privacy-policy" },
+  "layout": "split"
+}
+```
+
+- `signIn`: The route the flow lives on. Default `/auth`. Its views are `?view=` on it.
+- `after`: Where people land after signing in when nothing asked for a page. Default `app.home`.
+- `methods`: `password`, `magicLink`, `emailCode`. The first is the default tab.
+- `providers`: Social sign-in, in the order shown.
+- `signUp`: `{ consent, fields }`, or `false` while sign-up is closed (invite only). `consent: "checkbox"` asks for a tick; the default `notice` is a line under the button.
+- `access`: With sign-up closed: `{ href, label }`, where someone without an invitation goes (a request form, a waitlist).
+- `legal`: The terms and privacy pages a new account agrees to.
+- `layout`: `centered` (default), `split` or `fullBleed`.
+- `twoFactor`: The code screen after a password, for accounts that turned it on. Default `true`.
+- `password.minLength`: Default 8.
+
+## Adapters
+
+`supabaseAuthAdapter(client)` and `betterAuthAdapter(client)` take the
+provider's browser client; blocks depends on neither. Links and social
+sign-ins come back through the app's callback route (`/auth/callback` by
+default), which finishes the session and goes on to `next`. Both take
+`{ origin, signIn, callback }` to change those routes.
+
+An adapter of your own implements the groups it supports, each optional:
+`password` (`signIn`, `signUp`, `requestReset`, `reset`), `email` (`send`,
+`verifyCode`), `providers`, `resendVerification`, `twoFactor` and `signOut`.
+A group left out hides its screens, so the flow never offers a way in that
+cannot work. Throw `new AuthError(code)` for a failure the flow should word:
+`invalid_credentials`, `email_not_verified`, `user_exists`, `weak_password`,
+`signup_closed`, `invalid_code`, `expired_link`, `rate_limited`, and others.
+
+`createDemoAuthAdapter()` keeps accounts in memory for docs, tests and demo
+mode: `demo@example.com` / `password123` signs in, and every code is `123456`.
+
+## Sign-up links
+
+Every Sign up or Get started button outside the flow links to the sign-up
+view, never to the bare sign-in page:
+
+```tsx
+import { authHref } from "@once-ui-system/blocks";
+
+<Button href={authHref(manifest.auth, "sign-up")} label="Get started" />
+// "/auth?view=sign-up"
+```
+
+`?view=signup`, `?view=register` and a bare `?signup` open sign-up too. When
+sign-up is closed, a sign-up link lands on sign-in with a note that says so
+and points to `access.href`, or tells people to ask for an invitation, so
+nobody hits a dead end. `once-ui app check` warns when sign-up is closed and
+`access` is missing.
+
+## Props
+
+- `manifest`: `{ app, auth }`: an app.json fits as is.
+- `adapter`: The provider, as above.
+- `view`, `onViewChange`: Control the view. Left out, it follows `?view=` and keeps it in the URL.
+- `next`: Where to go after signing in. Left out: `?next=`, then `auth.after`, then `app.home`. Only paths on this site are followed.
+- `onSignedIn`: Default: a full page load of `next`, so the server sees the new session cookie.
+- `error`: An error code to show on arrival (`expired_link` from a callback). Left out: `?error=`.
+- `labels`: Replace any of its words; `authLabelsHu` is the Hungarian set.
+- `aside`: The image side of `layout: "split"`. Left out, a brand panel with the logo.
+- `backdrop`: Behind the form on `centered` and `fullBleed`.
+- `notice`: Above the form on every view: a Private beta tag, an invitation.
+- `signUpExtra`: More fields on the sign-up view.
+- `footer`: Under the legal links: a language switcher.
+- `providerIcons`: Icon per provider id.
+- `mascot`: A mascot that watches the form: it follows the email, shuts its eyes while the password is typed and looks glum at an error. `true` draws core's `Mascot`; a function draws your own from the pose it is given.
+- `resendAfter`: Seconds before an email can be sent again. Default 60.
+- `codeLength`: Digits in a code. Default 6.
