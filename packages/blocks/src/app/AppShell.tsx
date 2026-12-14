@@ -520,7 +520,7 @@ export function AppShell({
                 <Avatar
                   size="xs"
                   src={user?.avatar}
-                  value={user ? initials(user.name) : undefined}
+                  value={user && !user.avatar ? initials(user.name) : undefined}
                 />
               }
             />

@@ -20,6 +20,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
 - blocks `AppShell` on phones: the workspace switcher and the account were out of reach. With
   `phone.more`, the More sheet now ends with them and groups its places under the nav's section
   labels; without it, the tab bar gets a button that opens the sidebar.
