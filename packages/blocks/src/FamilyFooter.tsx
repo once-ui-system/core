@@ -26,6 +26,7 @@ import {
   familySiblings,
 } from "./family.js";
 import { mergeLabels } from "./internal/labels.js";
+import { safeHref } from "./internal/safeHref.js";
 
 export interface FamilyFooterLink {
   label: string;
@@ -227,7 +228,7 @@ export function FamilyFooter({
     >
       {siblings.map((product) => (
         <li key={product.id}>
-          <a className={styles.tile} href={familyHref(product.href, current)}>
+          <a className={styles.tile} href={safeHref(familyHref(product.href, current))}>
             <Mark mark={product.mark} name={product.name} color={product.color} size={32} />
             <span className={styles.tileText}>
               <Text textVariant="label-strong-s" onBackground="neutral-strong">
@@ -274,7 +275,7 @@ export function FamilyFooter({
   );
 
   const parentLink = (
-    <a className={styles.parent} href={familyHref(parent.href, current)}>
+    <a className={styles.parent} href={safeHref(familyHref(parent.href, current))}>
       <Mark mark={parent.mark} name={parent.name} size={20} className={styles.parentMark} />
       {productByText}
     </a>
@@ -308,7 +309,7 @@ export function FamilyFooter({
   );
 
   const legalLink = parent.legalHref && (
-    <a href={parent.legalHref} className={styles.link}>
+    <a href={safeHref(parent.legalHref)} className={styles.link}>
       <Text
         textVariant={layout === "card" ? "label-default-xs" : "label-default-s"}
         onBackground="neutral-medium"
@@ -393,7 +394,7 @@ export function FamilyFooter({
                               gap="8"
                               vertical="center"
                             >
-                              <a href={link.href} className={styles.link}>
+                              <a href={safeHref(link.href)} className={styles.link}>
                                 <Text textVariant="label-default-s" onBackground="neutral-medium">
                                   {link.label}
                                 </Text>
@@ -526,7 +527,7 @@ export function FamilyFooter({
                     <Column as="ul" gap="8" className={styles.list}>
                       {column.links.map((link) => (
                         <Row as="li" key={`${link.label}-${link.href}`} gap="8" vertical="center">
-                          <a href={link.href} className={styles.link}>
+                          <a href={safeHref(link.href)} className={styles.link}>
                             <Text textVariant="body-default-s" onBackground="neutral-weak">
                               {link.label}
                             </Text>

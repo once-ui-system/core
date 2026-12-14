@@ -939,6 +939,21 @@
     "tags": ["provider", "next"],
     "pairsWith": ["LayoutProvider"]
   },
+  "NotificationBell": {
+    "purpose": "A header's bell with an unread dot that opens a NotificationPanel beside it, or as a swipe-down bottom sheet on a phone",
+    "tags": ["navigation", "feedback"],
+    "pairsWith": ["NotificationPanel", "Dropdown"]
+  },
+  "NotificationPanel": {
+    "purpose": "Notifications grouped by day with a header (count, Mark all as read), View all, and loading, empty and error states",
+    "tags": ["feedback", "data"],
+    "pairsWith": ["NotificationRow", "NotificationBell", "Drawer"]
+  },
+  "NotificationRow": {
+    "purpose": "One notification: tinted icon, title, time, unread dot, open, archive and in-place actions",
+    "tags": ["feedback", "data"],
+    "pairsWith": ["NotificationPanel", "Tag", "Button"]
+  },
   "NumberInput": {
     "purpose": "Numeric field with increment/decrement controls, bounded by min, max and step",
     "tags": ["form", "settings"],

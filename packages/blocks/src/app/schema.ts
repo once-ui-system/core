@@ -69,6 +69,7 @@ export const appManifestSchema = {
         density: setting(appAppearanceValues.density),
         scaling: setting(appAppearanceValues.scaling),
         border: setting(appAppearanceValues.border),
+        mobileSize: setting(appAppearanceValues.mobileSize),
         accent: setting(undefined),
         persist: { enum: ["local", "account"] },
       },
@@ -116,6 +117,14 @@ export const appManifestSchema = {
               },
             },
           ],
+        },
+        access: {
+          type: "object",
+          required: ["href"],
+          additionalProperties: false,
+          properties: { href, label: { type: "string" } },
+          description:
+            "While signUp is false: where someone without an invitation goes (request form, waitlist).",
         },
         legal: {
           type: "object",
@@ -186,6 +195,9 @@ export const appManifestSchema = {
       properties: {
         tabBar: { type: "array", items: { type: "string" }, maxItems: 4 },
         more: { type: "boolean" },
+        style: { enum: ["floating", "docked"] },
+        onScroll: { enum: ["shrink", "hide", "none"] },
+        pullToRefresh: { type: "boolean" },
       },
     },
     commands: {

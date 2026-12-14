@@ -23,6 +23,7 @@
   }
 
   @include touch.target;
+  @include touch.press;
 }
 
 // `tone` picks the palette, `variant` how it is drawn. Each tone class sets

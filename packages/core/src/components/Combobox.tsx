@@ -224,6 +224,7 @@ const Combobox = ({
     // The field is the control: no `role="button"` around it, focus stays in it.
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
+        sheet={false}
         fillWidth={fillWidth}
         minWidth={minWidth}
         minHeight={minHeight}

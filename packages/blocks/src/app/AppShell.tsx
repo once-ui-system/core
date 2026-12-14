@@ -14,6 +14,7 @@ import {
   NavItem,
   NavSection,
   Option,
+  PullToRefresh,
   Row,
   Sidebar,
   SidebarContent,
@@ -84,6 +85,8 @@ export interface AppShellAdapters {
   /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
   preferences?: AppAppearancePreferences;
   accent?: { current: string; onChange: (name: string) => void };
+  /** `phone.pullToRefresh`'s reload (`router.refresh`); left out, the page reloads. */
+  onRefresh?: () => unknown;
 }
 
 export interface AppShellProps {
@@ -250,7 +253,7 @@ export function AppShell({
           group,
           icon: "brush",
           label: labels.appearance,
-          keywords: [labels.theme, labels.density, labels.scaling],
+          keywords: [labels.theme, labels.density, labels.scaling, labels.mobileSize],
           content: (
             <AppAppearance
               appearance={manifest.appearance}
@@ -617,14 +620,28 @@ export function AppShell({
         >
           {slot("main.banner")}
           {slot("main.header")}
-          <Column fillWidth flex={1}>
-            {children}
-          </Column>
+          {manifest.phone?.pullToRefresh ? (
+            <PullToRefresh
+              fillWidth
+              flex={1}
+              onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+            >
+              {children}
+            </PullToRefresh>
+          ) : (
+            <Column fillWidth flex={1}>
+              {children}
+            </Column>
+          )}
         </Column>
         {slot("dock")}
       </Row>
       {manifest.phone ? (
-        <TabBar aria-label={labels.nav}>
+        <TabBar
+          aria-label={labels.nav}
+          variant={manifest.phone?.style ?? "floating"}
+          collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
+        >
           {tabs.map((item) => (
             <TabBarItem
               key={item.id}

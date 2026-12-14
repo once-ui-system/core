@@ -1,0 +1,81 @@
+---
+title: "useVirtualList"
+summary: "Render only the items in view, for lists of thousands, with items of any height, in any scroller."
+updatedAt: "2026-12-13"
+docs: "once-ui/hooks/useVirtualList.mdx"
+github: "hooks/useVirtualList.ts"
+navLabel: "useVirtualList"
+navIcon: "code"
+---
+
+The `useVirtualList` hook renders only the items in and near the view, so a list of 10,000 or 100,000 items stays as quick as one of 30. It has no dependency.
+
+**Used in components:** [Table](/components/table) (`virtualize`)
+
+## Features
+
+- Items of any height: each is measured as it renders, and the view stays still when one above it changes
+- Scrolls in its own box, a parent's, or the page: left out, `scroller` is the nearest ancestor that scrolls
+- `keep` holds items rendered wherever the view is, such as the one with focus
+- `scrollToIndex` jumps to an item, and settles once the rows around it are measured
+
+## Basic usage
+
+Render a spacer for each stretch between the items the hook returns, so the scroll height and position stay true:
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`import { Fragment } from "react";
+import { useVirtualList } from "@once-ui-system/core";
+
+function People({ people }: { people: Person[] }) {
+  const list = useVirtualList({ count: people.length, estimateSize: 56, getKey: (i) => people[i].id });
+  let end = 0;
+  return (
+    <ul ref={list.listRef}>
+      {list.items.map((item) => {
+        const gap = item.start - end;
+        end = item.start + item.size;
+        return (
+          <Fragment key={item.key}>
+            {gap > 0 && <li aria-hidden style={{ height: gap }} />}
+            <li ref={list.measureRef} data-index={item.index}>{people[item.index].name}</li>
+          </Fragment>
+        );
+      })}
+      {list.totalSize > end && <li aria-hidden style={{ height: list.totalSize - end }} />}
+    </ul>
+  );
+}`,
+      language: "tsx",
+      label: "List"
+    }
+  ]}
+/>
+
+## API reference
+
+<PropsTable
+  content={[
+    ["count", "number"],
+    ["estimateSize", "number", "48"],
+    ["overscan", "number", "6"],
+    ["getKey", "(index: number) => string | number"],
+    ["scroller", "HTMLElement | Window | null", "nearest scrolling ancestor"],
+    ["keep", "readonly number[]"],
+    ["scrollPaddingStart", "number", "0"],
+    ["enabled", "boolean", "true"],
+  ]}
+/>
+
+## Return value
+
+- `listRef`: for the element the items sit in (a `ul`, a `tbody`), whose top is the first item's top
+- `measureRef`: for each item's element, with `data-index` set
+- `items`: `{ index, key, start, size }` for each item to render, in order
+- `totalSize`: the whole list's height in pixels
+- `scrollToIndex(index, { align, behavior })`: `align` is `"auto"` (as little as it takes), `"start"`, `"center"` or `"end"`

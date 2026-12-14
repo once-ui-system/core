@@ -77,6 +77,7 @@ const AUTH_KEYS = new Set([
   "methods",
   "providers",
   "signUp",
+  "access",
   "legal",
   "layout",
   "twoFactor",
@@ -127,6 +128,16 @@ function checkAuthFlow(
       list(auth.signUp.fields, "auth.signUp.fields", ["name"]);
     }
   }
+  if (auth.access !== undefined) {
+    if (!isObject(auth.access)) error("type", "auth.access", "access is { href, label }.");
+    else href(auth.access.href, "auth.access.href");
+  }
+  if (auth.signUp === false && auth.access === undefined)
+    warn(
+      "missing",
+      "auth.access",
+      "Sign-up is closed: give access.href (a request form or waitlist) so people without an invitation have a way in.",
+    );
   if (auth.legal !== undefined) {
     if (!isObject(auth.legal)) error("type", "auth.legal", "legal is { terms, privacy }.");
     else {
@@ -444,6 +455,15 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         if (typeof id !== "string" || !topIds.has(id))
           error("tab-bar", `phone.tabBar[${i}]`, `"${String(id)}" is not a top-level nav id.`);
       });
+      if (m.phone.style !== undefined && m.phone.style !== "floating" && m.phone.style !== "docked")
+        error("type", "phone.style", 'style is "floating" or "docked".');
+      if (
+        m.phone.onScroll !== undefined &&
+        !["shrink", "hide", "none"].includes(m.phone.onScroll as string)
+      )
+        error("type", "phone.onScroll", 'onScroll is "shrink", "hide" or "none".');
+      if (m.phone.pullToRefresh !== undefined && typeof m.phone.pullToRefresh !== "boolean")
+        error("type", "phone.pullToRefresh", "pullToRefresh is true or false.");
     }
   }
 
@@ -474,7 +494,7 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
           error(
             "appearance",
             path,
-            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border or accent.`,
+            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border, mobileSize or accent.`,
           );
           continue;
         }

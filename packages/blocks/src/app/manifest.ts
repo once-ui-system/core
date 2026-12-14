@@ -113,24 +113,32 @@ export const appAppearanceValues = {
   density: ["compact", "normal", "spacious"],
   scaling: ["90", "95", "100", "105", "110"],
   border: ["conservative", "rounded", "playful"],
+  mobileSize: ["15", "16", "17", "18"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
 export type AppDensity = (typeof appAppearanceValues.density)[number];
 export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
+export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
- * written to `<html>` as `data-theme`, `data-density`, `data-scaling` and
- * `data-border`, which ThemeInit applies before the first paint.
+ * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
+ * `data-border` and `data-mobile-size`, which ThemeInit applies before the
+ * first paint.
  */
 export interface AppAppearanceSpec {
   theme?: AppAppearanceSetting<AppTheme>;
   density?: AppAppearanceSetting<AppDensity>;
   scaling?: AppAppearanceSetting<AppScaling>;
   border?: AppAppearanceSetting<AppBorder>;
+  /**
+   * The root font size on phones (768px and below), in px: everything sized
+   * in rem follows, touch targets included. Core's default is 16.
+   */
+  mobileSize?: AppAppearanceSetting<AppMobileSize>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
@@ -158,11 +166,7 @@ export interface AppManifest {
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
   workspaces?: {
-    /**
-     * The path segment the switcher swaps: `"/{workspace}"`. Left out, the
-     * workspace is not in the URL (a cookie picks it) and hrefs hold no
-     * `{workspace}`.
-     */
+    /** The segment the switcher swaps (`"/{workspace}"`); left out, a cookie picks it. */
     route?: string;
     /** Where people make a new one; left out or false, no New row. */
     create?: string | false;
@@ -174,24 +178,33 @@ export interface AppManifest {
   auth?: AuthSpec & {
     /** Where a signed-out visitor goes. */
     signIn: string;
-    /** Route patterns that need a session (`/{workspace}/**`, `/account/**`). */
+    /** Routes that need a session (`/{workspace}/**`). */
     protect: string[];
-    /** Where people go while onboarding is pending. */
+    /** Where pending onboarding goes. */
     onboarding?: string;
   };
   nav: {
-    /** `icons`: a rail of icons that opens with labels on hover (Aveiro 2.0). `full`: open rows. */
+    /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };
   /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
-  phone?: { tabBar: string[]; more?: boolean };
+  phone?: {
+    tabBar: string[];
+    more?: boolean;
+    /** `floating` (default, a pill) or `docked`. */
+    style?: "floating" | "docked";
+    /** Scrolling down: `shrink` (default), `hide` or `none`. */
+    onScroll?: "shrink" | "hide" | "none";
+    /** Pull down to reload: `onRefresh`, else the page. */
+    pullToRefresh?: boolean;
+  };
   commands?: {
     /** `"mod+k"` by default. */
     shortcut?: string;
-    /** `nav`, `workspaces`, `settings`, or a name the app's `search` adapter answers. */
+    /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */
     sources: string[];
   };
   settings?: {
@@ -199,9 +212,9 @@ export interface AppManifest {
     workspace?: string[];
   };
   billing?: {
-    /** The plans page; the account menu and the trial banner link to it. */
+    /** The plans page (account menu, trial banner). */
     plans: string;
-    /** A banner over the page while the workspace is on a trial or past due. */
+    /** A banner while on a trial or past due. */
     banner?: "trial" | false;
   };
   notifications?: { bell: boolean };

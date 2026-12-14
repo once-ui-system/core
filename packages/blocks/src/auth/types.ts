@@ -38,6 +38,13 @@ export interface AuthSpec {
   providers?: string[];
   /** `false` while sign-up is closed (invite-only): no sign-up view, no new accounts by link. */
   signUp?: false | AuthSignUpSpec;
+  /**
+   * While sign-up is closed, where someone without an invitation goes: a request form, a
+   * waitlist, an https page. The sign-in view links to it, and a sign-up link that lands
+   * on a closed flow says so and points here. Left out, the flow tells them to ask for an
+   * invitation, so nobody hits a dead end.
+   */
+  access?: { href: string; label?: string };
   /** The terms and privacy pages a new account agrees to. */
   legal?: { terms?: string; privacy?: string };
   /** Default `centered`. */
@@ -155,6 +162,7 @@ export interface ResolvedAuthSpec {
   methods: AuthMethod[];
   providers: string[];
   signUp: false | Required<AuthSignUpSpec>;
+  access?: { href: string; label?: string };
   legal: { terms?: string; privacy?: string };
   layout: AuthLayout;
   twoFactor: boolean;
@@ -173,6 +181,7 @@ export function resolveAuthSpec(spec: AuthSpec = {}, home = "/"): ResolvedAuthSp
       spec.signUp === false
         ? false
         : { consent: spec.signUp?.consent ?? "notice", fields: spec.signUp?.fields ?? [] },
+    access: spec.access,
     legal: spec.legal ?? {},
     layout: spec.layout ?? "centered",
     twoFactor: spec.twoFactor ?? true,
@@ -192,7 +201,25 @@ export function safeAuthNext(value: string | null | undefined, fallback: string)
   return value;
 }
 
-/** The view in a `?view=` value, or `null` for anything the flow does not have. */
+/** The view in a `?view=` value, or `null` for anything the flow does not have. `signup` and `register` mean `sign-up`. */
 export function parseAuthView(value: string | null | undefined): AuthView | null {
+  if (value === "signup" || value === "register") return "sign-up";
   return (authViews as readonly string[]).includes(value ?? "") ? (value as AuthView) : null;
+}
+
+/**
+ * The link to one view of the flow, for every CTA outside it: a header's Sign up or Get
+ * started goes to `authHref(spec, "sign-up")` (`/auth?view=sign-up`), never to the bare
+ * sign-in page. `next` is where to land afterwards.
+ */
+export function authHref(
+  spec: { signIn?: string } = {},
+  view: AuthView = "sign-in",
+  next?: string,
+): string {
+  const params = new URLSearchParams();
+  if (view !== "sign-in") params.set("view", view);
+  if (next) params.set("next", next);
+  const query = params.toString();
+  return `${spec.signIn ?? "/auth"}${query ? `?${query}` : ""}`;
 }

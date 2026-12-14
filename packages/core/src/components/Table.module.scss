@@ -314,3 +314,9 @@
     }
   }
 }
+
+// Virtual rows measure themselves: the hook keeps the view still when a row
+// above it changes height, so the browser's own scroll anchoring stays out.
+.virtualBody {
+  overflow-anchor: none;
+}

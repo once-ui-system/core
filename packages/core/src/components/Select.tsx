@@ -598,6 +598,7 @@ const Select = ({
     <AgentOwnedContext.Provider value={true}>
       <DropdownComboboxContext.Provider value={true}>
         <Dropdown
+          sheet={false}
           fillWidth={fillWidth}
           minWidth={minWidth}
           maxWidth={maxWidth}

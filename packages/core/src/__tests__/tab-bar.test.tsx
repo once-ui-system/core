@@ -111,6 +111,80 @@ describe("TabBar on a phone, native feel", () => {
     expect(document.querySelector(`.${styles.spacer}`)).toHaveClass(styles.floating);
   });
 
+  it("shrinks a floating bar while the page scrolls down; scrolling up or a tap restores it", () => {
+    render(
+      <TabBar aria-label="Product" variant="floating" collapseOnScroll="shrink">
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    const nav = screen.getByRole("navigation");
+    const scrollTo = (y: number) =>
+      act(() => {
+        Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+        window.dispatchEvent(new Event("scroll"));
+      });
+    scrollTo(400);
+    expect(nav).toHaveAttribute("data-shrunk");
+    expect(nav).not.toHaveAttribute("data-hidden");
+    scrollTo(380);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollTo(800);
+    expect(nav).toHaveAttribute("data-shrunk");
+    fireEvent.pointerDown(nav);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollTo(0);
+  });
+
+  it("follows a page that scrolls in its own box, as an app shell's main does, and not a small one", () => {
+    render(
+      <>
+        <main data-testid="main" />
+        <ul data-testid="carousel" />
+        <TabBar aria-label="Product" variant="floating" collapseOnScroll="shrink">
+          <TabBarItem href="/" icon="home" label="Overview" selected />
+        </TabBar>
+      </>,
+      { wrapper: wrap },
+    );
+    const nav = screen.getByRole("navigation");
+    const main = screen.getByTestId("main");
+    const carousel = screen.getByTestId("carousel");
+    Object.defineProperty(main, "clientHeight", { configurable: true, value: window.innerHeight });
+    Object.defineProperty(carousel, "clientHeight", { configurable: true, value: 120 });
+    const scrollBox = (box: HTMLElement, y: number) =>
+      act(() => {
+        Object.defineProperty(box, "scrollTop", { configurable: true, value: y });
+        box.dispatchEvent(new Event("scroll"));
+      });
+    scrollBox(carousel, 0);
+    scrollBox(carousel, 400);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+    scrollBox(main, 0);
+    scrollBox(main, 400);
+    expect(nav).toHaveAttribute("data-shrunk");
+    scrollBox(main, 380);
+    expect(nav).not.toHaveAttribute("data-shrunk");
+  });
+
+  it("hides a docked bar when asked to shrink", () => {
+    render(
+      <TabBar aria-label="Product" collapseOnScroll="shrink">
+        <TabBarItem href="/" icon="home" label="Overview" selected />
+      </TabBar>,
+      { wrapper: wrap },
+    );
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 400 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-hidden");
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+  });
+
   it("slides away while the page scrolls down and comes back on the way up", () => {
     render(
       <TabBar aria-label="Product" hideOnScroll>
@@ -154,5 +228,28 @@ describe("TabBar on a phone, native feel", () => {
       writable: true,
       value: undefined,
     });
+  });
+
+  it("slides one pill to the selected item, the items drawing no tile of their own", () => {
+    const bar = (selected: number) => (
+      <TabBar aria-label="Product">
+        <TabBarItem icon="home" label="Overview" selected={selected === 0} onClick={() => {}} />
+        <TabBarItem icon="people" label="Clients" selected={selected === 1} onClick={() => {}} />
+      </TabBar>
+    );
+    const { rerender } = render(bar(0), { wrapper: wrap });
+    const nav = screen.getByRole("navigation", { name: "Product" });
+    const pill = nav.querySelector(`.${styles.pill}`) as HTMLElement;
+    expect(pill).toHaveAttribute("aria-hidden", "true");
+    expect(nav).toHaveAttribute("data-pill");
+    expect(pill.style.opacity).toBe("1");
+    const clients = screen.getByRole("button", { name: "Clients" });
+    Object.defineProperty(clients, "offsetLeft", { configurable: true, value: 120 });
+    Object.defineProperty(clients, "offsetWidth", { configurable: true, value: 100 });
+    rerender(bar(1));
+    expect(pill.style.transform).toBe("translate(120px, 0px)");
+    expect(pill.style.width).toBe("100px");
+    rerender(bar(-1));
+    expect(pill.style.opacity).toBe("0");
   });
 });

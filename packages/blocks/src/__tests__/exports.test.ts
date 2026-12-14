@@ -189,6 +189,7 @@ const AUTH = [
   "AuthError",
   "AuthFlow",
   "authErrorCodes",
+  "authHref",
   "authLabelsHu",
   "authLayouts",
   "authMethods",

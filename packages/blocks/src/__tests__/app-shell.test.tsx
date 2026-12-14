@@ -56,6 +56,13 @@ describe("checkAppManifest", () => {
     expect(result.warnings.map((w) => w.code)).toContain("unknown-icon");
   });
 
+  it("refuses a phone text size core has no step for, and a pullToRefresh that is not a boolean", () => {
+    const m = clone();
+    m.appearance = { ...m.appearance, mobileSize: { default: "20" as "16" } };
+    m.phone = { tabBar: ["home"], pullToRefresh: "yes" as unknown as boolean };
+    expect(codes(m)).toEqual(expect.arrayContaining(["appearance", "type"]));
+  });
+
   it("refuses more than four tabs", () => {
     const m = clone();
     m.phone = { tabBar: ["home", "sites", "social", "agents", "inbox"] };
@@ -219,6 +226,7 @@ describe("appearanceStyle", () => {
       defaultTheme: "dark",
       density: "compact",
       scaling: "100",
+      mobileSize: "16",
       border: "rounded",
     });
     expect(appearanceStyle({ theme: { default: "light" } })).toEqual({ theme: "light" });
@@ -282,14 +290,18 @@ describe("AppAppearance", () => {
       "Small",
       "Default",
       "Large",
+      "M",
+      "L",
+      "XL",
     ]);
+    expect(screen.getByText("Text size on phones")).toBeTruthy();
   });
 });
 
 describe("useAppAppearanceDefaults", () => {
   afterEach(() => {
     localStorage.clear();
-    for (const key of ["density", "scaling", "border", "theme"])
+    for (const key of ["density", "scaling", "border", "theme", "mobile-size"])
       document.documentElement.removeAttribute(`data-${key}`);
   });
 
@@ -306,6 +318,13 @@ describe("useAppAppearanceDefaults", () => {
     render(wrap(<Probe />));
     await waitFor(() =>
       expect(document.documentElement.getAttribute("data-density")).toBe("compact"),
+    );
+  });
+
+  it("puts the app's phone text size on the page as data-mobile-size", async () => {
+    render(wrap(<Probe />));
+    await waitFor(() =>
+      expect(document.documentElement.getAttribute("data-mobile-size")).toBe("16"),
     );
   });
 

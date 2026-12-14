@@ -66,6 +66,7 @@
     }
 
     @include touch.target;
+    @include touch.press;
 }
 
 // The icons keep their size while a long label gives way.

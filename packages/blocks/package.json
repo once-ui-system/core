@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/blocks",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "description": "Once UI blocks: Banner, Book, LogoCloud, ScrollToTop, StylePanel, StyleOverlay, page sections and the landing kit, compositions on top of @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -69,26 +69,26 @@
     "clsx": "^2.1.1"
   },
   "peerDependencies": {
-    "@once-ui-system/core": "^3.5.0",
+    "@once-ui-system/core": "^3.6.0",
     "@once-ui-system/fx": "^3.4.0",
     "react": ">=19",
     "react-dom": ">=19"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@biomejs/biome": "2.5.6",
     "@once-ui-system/core": "workspace:*",
     "@once-ui-system/fx": "workspace:*",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
-    "@types/node": "26.6.11",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "axe-core": "^4.14.1",
     "jsdom": "^30.0.0",
     "publint": "^0.3.25",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "typescript": "6.0.3",
     "vitest": "^4.1.12"
   }

@@ -4,6 +4,7 @@ import type {
   AppBorder,
   AppDensity,
   AppManifest,
+  AppMobileSize,
   AppNavChild,
   AppNavItem,
   AppScaling,
@@ -228,6 +229,7 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   density?: AppDensity;
   scaling?: AppScaling;
   border?: AppBorder;
+  mobileSize?: AppMobileSize;
 } {
   const style: ReturnType<typeof appearanceStyle> = {};
   if (appearance?.theme) {
@@ -237,12 +239,13 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   if (appearance?.density) style.density = appearance.density.default;
   if (appearance?.scaling) style.scaling = appearance.scaling.default;
   if (appearance?.border) style.border = appearance.border.default;
+  if (appearance?.mobileSize) style.mobileSize = appearance.mobileSize.default;
   return style;
 }
 
 /** The appearance settings people may change, with their choices, in display order. */
 export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) {
-  const order = ["theme", "density", "scaling", "border", "accent"] as const;
+  const order = ["theme", "density", "scaling", "mobileSize", "border", "accent"] as const;
   return order.flatMap((key) => {
     const setting = appearance?.[key];
     if (!setting?.userAdjustable) return [];

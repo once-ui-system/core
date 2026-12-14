@@ -1,0 +1,28 @@
+{
+ "name": "ConversationItem",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "One row of an inbox, with the avatar, the name, the last message and its time, and an unread count.",
+ "mixins": [],
+ "reactNative": [
+  "PressableProps"
+ ],
+ "props": {
+  "name": "!ReactNode",
+  "preview": "ReactNode",
+  "time": "ChatTime",
+  "avatarProps": "AvatarProps",
+  "unread": "number | boolean",
+  "unreadLabel": "(count: number | true) => string = defaultUnreadLabel",
+  "selected": "boolean = false",
+  "typing": "boolean = false",
+  "typingLabel": "ReactNode = \"typing…\"",
+  "href": "string",
+  "onClick": "() => void",
+  "style": "PressableProps[\"style\"]"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "AvatarProps": "Avatar props",
+  "ChatTime": "Date | ReactNode"
+ }
+}

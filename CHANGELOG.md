@@ -13,7 +13,38 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-14
+
+Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at
+the rim in Chromium), and phones feel more like native apps: `PullToRefresh`, a floating `TabBar`
+that hides on scroll, `haptic()`, swipe-to-close `Drawer`s, `Dropdown`s that open as a bottom sheet, press feedback on touch, and a 16px root on phones (was 15px; set
+`mobileSize="15"` for the old look). Also new: `useVirtualList` (with `Table virtualize` on it, any row height, page scroll), a notification center (`NotificationBell`, `NotificationPanel`, `NotificationRow`), `MascotLoader`, `CountFx effect="roll"`, `Form
+noValidate`, `Logo alt`, a livelier thinking trail on `Mascot`, and in blocks a preview of the app shell and sign-in flow from one
+`app.json` (`AppShell`, `AuthFlow`). fx motion is reworked across `LetterFx`, `TiltFx`, `CountdownFx`,
+`TypeFx`, `ShineFx`, `FlipFx`, `GlitchFx`, `HoloFx`, `BlobFx` and `RevealFx`. Accessibility fixes for
+`Logo`, `SegmentedControl`, `MegaMenu`, `Scroller` and `Dropdown`; `NavSection` gets more room above
+its heading and a line in a folded rail. Visual changes: phone root size, `NavSection` spacing,
+`DatePicker` disabled days as one shape (see Changed).
+`foundations`, `fx` and `blocks` are 3.6.0 too (blocks needs core 3.6); the CLI is 0.5.0
+(`once-ui app example | schema | check`).
+
 ### Added
+
+- `useVirtualList`: renders only the items in view, for lists of thousands, with no dependency.
+  Items may be any height (measured as they render, the view stays still when one above it
+  changes), and the list scrolls in its own box, a parent's or the page. `keep` holds items such
+  as the focused one, and `scrollToIndex` jumps to an item.
+- `Table` `tableRef`: `scrollToRow(id, { align, behavior })` brings a row into view.
+- **Notification center.** `NotificationBell` (a header bell with an unread dot, named with the count, that opens its panel beside it and as a swipe-down bottom sheet on a phone), `NotificationPanel` (grouped under Today, Yesterday, This week and Earlier, with a title, unread count, Mark all as read, View all, and loading, empty and error states) and `NotificationRow` (tinted icon, title, one line of detail, time, unread dot, open as a button or link, archive or restore, in-place actions). They draw what they are given: wording, icons and links stay the app's, and every label can be replaced. Lifted from Aveiro's and Tavilio's centers. Proof page: `apps/dev` `/notification-center-proof`.
+
+- **`Dropdown` opens as a bottom sheet on phones.** On a touch screen at or below `s`, a dropdown (a header's account menu, notifications, feedback) opens as Drawer's bottom sheet: a step in from the edges, behind a dim backdrop, with a grab bar, swiped down or the backdrop tapped to close. Nested submenus, `alignSelected` panels and field controls (`Select`, `Combobox`, `DateInput`, `ColorInput`, the DatePicker's month and year) stay anchored; `sheet={false}` keeps any other one anchored.
+
+- **Press feedback on touch screens.** `Button`, `IconButton`, `ToggleButton` (and so `SegmentedControl`), clickable `Tag`s and toggles shrink to 0.97 while a finger is down and spring back on release; `TabBar` items do the same (were 0.94). A clickable `Card` tints while pressed instead, since a large tile looks wobbly when it scales. Coarse pointers only, off under reduced motion. Components use the `touch.press` mixin (the `scale` property, so it composes with their own transforms).
+- `TabBar` takes `collapseOnScroll`: `shrink` draws a floating bar smaller near the bottom edge while the page scrolls down, as Instagram's does, and scrolling up or a tap brings it back; `hide` slides it away (as `hideOnScroll`, which stays). App shells set it from app.json: `phone.style` (`floating` by default) and `phone.onScroll` (`shrink` by default) (blocks).
+- app.json takes the rest of the touch layer (blocks): `phone.pullToRefresh` wraps the page in `PullToRefresh` (AppShell's `onRefresh` adapter reloads it, `router.refresh` in Next.js; without one the page reloads), and `appearance.mobileSize` (`15`–`18`) sets the phone root size, as a default or as Text size on phones in Settings › Appearance. The More sheet and the menu drawer close with a swipe: `Sidebar`'s phone drawer now takes `swipeToClose` from either edge.
+- `TabBar collapseOnScroll` follows a page that scrolls in its own box (AppShell's `main`), not only the window; small inner scrollers leave the bar alone.
+
+- `TabBar` slides one tile to the selected item, as `SegmentedControl` does: it only moves (0.32s, iOS-style ease), while the items drop their own tile at once (only the ink eases), as SegmentedControl's options do. The selected item keeps its own tile until the pill is placed, so the first paint is right; reduced motion jumps.
 
 - `LiquidGlass`, a liquid glass surface for floating navbars, toolbars and tab bars over live content, and `Button variant="glass"`. Every browser gets CSS glass (blur, saturation, a lit rim, a specular sheen). In Chromium the backdrop also bends at the rim through an SVG `backdrop-filter`, with a displacement map drawn for the element's own size and radius; it is redrawn only on resize. Safari and Firefox don't paint SVG backdrop filters, so they keep the CSS glass. Reduced transparency and more contrast get a plain surface.
 - **`PullToRefresh`**: pull a phone screen down from the top to reload it. The content follows the finger with resistance, an arrow turns with a haptic tick once letting go would refresh, and a spinner holds until `onRefresh` (a promise, or `router.refresh()`) settles. Touch only, and only when everything above the touch is scrolled to the top.
@@ -27,11 +58,17 @@ item (see `ROADMAP.md`, Week 4).
 - `ThemeSwitcher` takes `tone` (default `"neutral"`), so a quiet spot such as a footer can show the active theme in the brand colour.
 - `Form` takes `noValidate` (with `as="form"`), so `useForm` shows its own errors instead of the browser's `required` and `type="email"` bubbles getting in first.
 - **App shell from one `app.json`** (blocks, CLI). `@once-ui-system/blocks/app` holds the manifest's types, its JSON Schema (`https://once-ui.com/schema/app.v1.json`), `checkAppManifest` and the resolvers (nav with `can` / `feature` / `role` gates, auth redirect, appearance), with a worked example (`appExampleManifest`, the Aveiro 2.0 layout as "Fjell"). `<AppShell manifest adapters slots>` draws the global shell from it: rail with workspace switcher, sectioned nav and foot (help, feedback, changelog, docs, search, notifications, settings, account), phone tab bar with More, ⌘K command bar, and SettingsDialog. `appearance` declares each app's theme, density, text size and corners with a default and `userAdjustable`; `AppAppearance` is the Settings › Appearance section for the adjustable ones. CLI: `once-ui app example | schema | check`. Preview only; no app uses it yet.
-- **Sign-in flow from `app.json`** (blocks). `AuthFlow` draws an app's whole sign-in from the `auth` section of its app.json (`methods`, `providers`, `signUp`, `legal`, `layout`, `twoFactor`, `after`): sign in by password, emailed link or code, social providers, sign-up with consent, forgot and reset password, email confirmation with a resend countdown, and the two-step code with backup codes. It works through an `AuthAdapter`; `supabaseAuthAdapter` and `betterAuthAdapter` are typed by the clients' shape, so blocks depends on neither, and `createDemoAuthAdapter` runs it in memory. Provider errors map to one set of codes with English and Hungarian words (`authLabelsHu`), and `next` never leaves the site. Its proportions follow Aveiro's and Tavilio's sign-in: a 24rem column, email and password fused into one block with floating labels, a display heading, and in `split` the form beside an inset panel. Google, GitHub, Apple, Microsoft and X buttons carry their own marks unless the app registered icons for them. `mascot` adds a mascot that follows the email and shuts its eyes while the password is typed (core's `Mascot`, or the app's own from the pose it is given). Also from `@once-ui-system/blocks/auth`. Preview only; no app uses it yet.
+- **Sign-in flow from `app.json`** (blocks). `AuthFlow` draws an app's whole sign-in from the `auth` section of its app.json (`methods`, `providers`, `signUp`, `legal`, `layout`, `twoFactor`, `after`): sign in by password, emailed link or code, social providers, sign-up with consent, forgot and reset password, email confirmation with a resend countdown, and the two-step code with backup codes. It works through an `AuthAdapter`; `supabaseAuthAdapter` and `betterAuthAdapter` are typed by the clients' shape, so blocks depends on neither, and `createDemoAuthAdapter` runs it in memory. Provider errors map to one set of codes with English and Hungarian words (`authLabelsHu`), and `next` never leaves the site. Its proportions follow Aveiro's and Tavilio's sign-in: a 24rem column, email and password fused into one block with floating labels, a display heading, and in `split` the form beside an inset panel. Google, GitHub, Apple, Microsoft and X buttons carry their own marks unless the app registered icons for them. `mascot` adds a mascot that follows the email and shuts its eyes while the password is typed (core's `Mascot`, or the app's own from the pose it is given). Also from `@once-ui-system/blocks/auth`. Preview only; no app uses it yet. Every sign-up CTA outside the flow links `authHref(spec, "sign-up")` (`/auth?view=sign-up`); `?signup` and `?view=signup` open sign-up too. With `signUp: false`, `access` (`{ href, label }`, a request form or waitlist) is linked from sign-in, a sign-up link that lands there says sign-up is by invitation, and without `access` the flow tells people to ask for an invitation; `once-ui app check` warns when a closed sign-up has no `access`.
 - `Logo` takes `alt`, the name it is read out by when it shows no `text` (the brand's name rather than "Trademark"); `alt=""` makes it decoration beside something that already names it.
 
 ### Changed
 
+- **`Mascot`'s thinking trail moves more like a thought.** While `state="thinking"`, the three beads bud from the head one after another, swell into place with a small spring, float, then drift up and dissolve, smallest first, while the trail sways slightly. Before, all three only pulsed in place. With reduced motion the trail stands still, with all three beads showing. Next to a thinking mascot, use `WorkingIndicator loader={false}` so no spinner appears beside it.
+- `Table` `virtualize` runs on `useVirtualList`: rows may be any height (`rowHeight` is now only
+  the first guess), `maxHeight` is no longer needed (without it the rows follow the page's
+  scroll), and the row holding focus or an open edit stays rendered when it scrolls away. A
+  table that renders over 1,000 rows at once, without `virtualize` or `paginated`, warns in
+  development.
 - **Phones are no longer drawn smaller than desktop.** The root font size at 768px and below (`--font-scaling-mobile`, `mobileSize`) defaults to 16px instead of 15px, so text, controls and spacing on a phone are the size they are on a laptop, closer to a native app's (iOS body text is 17pt). An app that wants the old look sets `mobileSize="15"`. Native follows the same token: its phone `rem` is 16.
 - `--touch-target` is `max(2.75rem, 44px)`: it still grows with a larger root, and no longer drops under 44px when the root is set smaller (at the old 15px phone root it was 41px). Native's `touchSlop` reads the same floor.
 
@@ -48,6 +85,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Banner` and `FamilyFooter` (blocks) drop a `javascript:`, `data:` or other unsafe href from their plain links, as core's links already do.
+- `SegmentedControl` (and `CodeBlock`'s file tabs): the option under the pointer no longer draws its own hover fill while the selected background slides to it, so a click shows one moving pill instead of a slide and a fade at once.
+
+- `DatePicker range`: the picked range is tinted in the brand colour (its days' numbers too), so it no longer reads like the grey band of days that can't be picked. Its rows meet with no line between them.
 - `StylePanelSite` tiles (blocks): the sample button scales down on a narrow tile (four to a row on a phone, with a long label), and sits half of cartoon's offset shadow up and left, so the button and its shadow stay inside the tile.
 - `Sidebar` folded to a rail sizes itself from the Navs in `SidebarContent` only. A Nav in the header that holds just the mark kept the theme's density and widened a compact rail to 64px, which pushed its icons off centre.
 - `NavSection` in a rail folded to icons shows a short line under the icon column where its heading was, so the space it keeps (rows don't jump when the rail opens) reads as a break between groups, not a missing row.
