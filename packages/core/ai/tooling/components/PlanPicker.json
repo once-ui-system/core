@@ -1,0 +1,26 @@
+{
+ "name": "PlanPicker",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "defaultInterval": "BillingInterval",
+  "hide": "string[]"
+ },
+ "tags": [
+  "billing",
+  "pricing"
+ ],
+ "pairsWith": [
+  "BillingProvider",
+  "BillingOverview"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BillingInterval": [
+   "month",
+   "week",
+   "day",
+   "year"
+  ]
+ }
+}

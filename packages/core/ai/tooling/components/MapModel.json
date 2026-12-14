@@ -1,0 +1,56 @@
+{
+ "name": "MapModel",
+ "group": "scene",
+ "importFrom": "@once-ui-system/core/scene",
+ "props": {
+  "position": "!LngLat",
+  "src": "string",
+  "object": "Three.Object3D",
+  "heading": "number",
+  "size": "number",
+  "minPixelSize": "number",
+  "altitude": "number",
+  "color": "SceneColor",
+  "onLoad": "(model: Three.Object3D) => void",
+  "onError": "(error: unknown) => void"
+ },
+ "tags": [
+  "3d",
+  "map"
+ ],
+ "pairsWith": [
+  "Map",
+  "MapRoute"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "LngLat": {
+   "[key: number]": "number"
+  },
+  "SceneColor": [
+   "string & {}",
+   "neutral-strong",
+   "neutral-medium",
+   "neutral-weak",
+   "brand-strong",
+   "brand-medium",
+   "brand-weak",
+   "accent-strong",
+   "accent-medium",
+   "accent-weak",
+   "info-strong",
+   "info-medium",
+   "info-weak",
+   "danger-strong",
+   "danger-medium",
+   "danger-weak",
+   "warning-strong",
+   "warning-medium",
+   "warning-weak",
+   "success-strong",
+   "success-medium",
+   "success-weak",
+   "`--${string}`"
+  ]
+ }
+}

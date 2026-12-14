@@ -54,6 +54,7 @@
   "quality": {
     "frame": "Core's Sidebar family, mounted once in the `layout.tsx` of the routes it frames, never a hand-built sticky Column with its own collapse state: SidebarProvider (persist, the cookie read on the server for the first paint), Sidebar, SidebarHeader, SidebarContent, SidebarFooter",
     "look": "WorkspaceSwitcher and a SidebarTrigger icon=\"sidebar\" on top; flat Nav sections split by Line in the middle; Help and the account (NavItem with an Avatar prefix) at the foot",
+    "brand": "Not the library default: brand: \"custom\" + brandSeed, neutral: \"custom\" + a brand-tinted neutralSeed; white surface cards with one border on a near-white page, never cream on cream; the Logo tile on top; <Nav tone=\"brand\">",
     "current": "`selectNavHref` picks the one highlighted item; every row has an icon, so the folded rail stays usable",
     "phone": "Below s the Sidebar is a drawer opened by a SidebarTrigger in the content; an app used on a phone adds a TabBar with a TabBarSidebarTrigger and mobileSide=\"bottom\"",
     "pane": "The content panel scrolls, not the page: height=\"100dvh\" on the frame row, overflowY=\"auto\" and minWidth={0} on main, background=\"surface\" radius=\"l\"",

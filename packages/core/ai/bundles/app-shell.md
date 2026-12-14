@@ -43,7 +43,7 @@ Static panel (pricing tiers, stats, settings sections): `<Column background="sur
 - One raised `surface` for content on `page`; sections inside are spacing + `borderTop`, not grey cards
 - Alerts: `Feedback`, never a hand-built `role="alert"` box. Critical outranks status: `Feedback tone="danger"` or `Tag prefixIcon`; urgent is `danger`/`warning`, never `info`
 - Charts: `@once-ui-system/core/data` (`LineChart`, `BarChart`…), never hand-drawn SVG; `height="16rem"` (a string), series `color: "brand"`
-- Brand mark: `<Logo text="Name" monogram />`, never `Icon` + `Text`
+- Brand mark: `<Logo text="Name" symbol="…" tone="brand" />`, never `Icon` + `Text`
 
 
 ### Typography
@@ -631,7 +631,7 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 - A context menu is <Dropdown openOn="contextmenu" trigger={region}>{options}</Dropdown>: a real menu (menu roles, arrow keys, Escape returns focus) that opens at the pointer and stays on screen. Set contents so the trigger region renders no box of its own (display: contents) and an absolutely positioned or grid/flex child keeps its layout. Never hand-make a right-click menu.
 - Pass a Tag's text once, as label or as children — with both, the children are dropped. Badge and Chip are Tag in 3.0.
 - Write 3.0 prop names, not 1.x or 2.x ones from memory: open (not isOpen), checked (not isChecked), SegmentedControl value/onValueChange/defaultValue (not selected/onToggle/defaultSelected), Tag tone (not scheme or variant), Button tone="danger" (not variant="danger"), Text/Heading textVariant (not variant), field size/prefix/suffix/corners (not height/hasPrefix/hasSuffix/radius), Table onSelectedChange (not onSelectionChange), CodeBlock collapsible (not isCollapsible). The validator names the 3.0 prop.
-- No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
+- No designed logo yet: <Logo text="Pawly" symbol="paw" tone="brand" />, an app-icon tile in the brand colour with a symbol that fits the product; reuse it as the favicon and on empty states and the 404. A bare monogram reads as a placeholder. Never draw a mark SVG yourself. The owner's SVGs go in icon and wordmark (an image source, not text).
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
@@ -640,6 +640,7 @@ type WorkspaceSwitcherItem = { value: string; label: string; description?: React
 
 - Core's Sidebar family, mounted once in the `layout.tsx` of the routes it frames, never a hand-built sticky Column with its own collapse state: SidebarProvider (persist, the cookie read on the server for the first paint), Sidebar, SidebarHeader, SidebarContent, SidebarFooter
 - WorkspaceSwitcher and a SidebarTrigger icon="sidebar" on top; flat Nav sections split by Line in the middle; Help and the account (NavItem with an Avatar prefix) at the foot
+- Not the library default: brand: "custom" + brandSeed, neutral: "custom" + a brand-tinted neutralSeed; white surface cards with one border on a near-white page, never cream on cream; the Logo tile on top; <Nav tone="brand">
 - `selectNavHref` picks the one highlighted item; every row has an icon, so the folded rail stays usable
 - Below s the Sidebar is a drawer opened by a SidebarTrigger in the content; an app used on a phone adds a TabBar with a TabBarSidebarTrigger and mobileSide="bottom"
 - The content panel scrolls, not the page: height="100dvh" on the frame row, overflowY="auto" and minWidth={0} on main, background="surface" radius="l"

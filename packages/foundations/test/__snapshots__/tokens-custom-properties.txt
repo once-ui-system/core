@@ -84,6 +84,7 @@
 --data-orange
 --data-pink
 --data-red
+--data-theme-lift
 --data-violet
 --data-yellow
 --default-border
