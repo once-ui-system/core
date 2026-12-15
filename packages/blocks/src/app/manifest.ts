@@ -74,8 +74,9 @@ export const appFootItems = [
 ] as const;
 export type AppFootItem = (typeof appFootItems)[number];
 
-/** What the phone's More sheet can repeat under its tiles: the rail's foot items, its
- *  `workspace` header and its `rail.aboveFoot` slot (`rail`). */
+// What the phone's More sheet can repeat under its tiles: the rail's foot items, its
+// `workspace` header and its `rail.aboveFoot` slot (`rail`). An app with its own phone
+// top bar (`main.header`) lists only what that bar lacks, e.g. ["help", "account"].
 export const appMoreFootItems = ["workspace", "rail", ...appFootItems] as const;
 export type AppMoreFootItem = (typeof appMoreFootItems)[number];
 
@@ -205,11 +206,7 @@ export interface AppManifest {
     onScroll?: "shrink" | "hide" | "none";
     /** Pull down to reload: `onRefresh`, else the page. */
     pullToRefresh?: boolean;
-    /**
-     * What the More sheet repeats under its tiles from the rail: `workspace`, `rail` (the
-     * `rail.aboveFoot` slot) and `nav.foot` items. Everything by default. An app with its own
-     * phone top bar (`main.header`) lists only what that bar lacks, e.g. `["help", "account"]`.
-     */
+    /** The rail parts More repeats; all by default. */
     moreFoot?: AppMoreFootItem[];
   };
   commands?: {
