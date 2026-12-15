@@ -277,7 +277,9 @@
 
 /* A More sheet tile. Grid tracks are 1fr, whose minimum is the content's, so
    one long word ("Funkciókapcsolók") would hold its column wide and push the
-   last one out of the sheet. The tile may shrink, and its label breaks. */
+   last one out of the sheet. The tile may shrink, and its label breaks:
+   between words first ("Rental / calendar", not "calen-dar"), inside a
+   word only when it can't fit at all. */
 .place {
   min-width: 0;
 }
@@ -285,5 +287,5 @@
 .placeLabel {
   max-width: 100%;
   overflow-wrap: anywhere;
-  hyphens: auto;
+  hyphens: manual;
 }

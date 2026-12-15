@@ -171,6 +171,7 @@ const APP_SHELL = [
   "appManifestKeys",
   "appManifestSchema",
   "appManifestVersion",
+  "appMoreFootItems",
   "appSettingsSections",
   "appShellLabelsHu",
   "appSlotNames",
