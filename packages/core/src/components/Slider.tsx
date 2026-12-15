@@ -42,8 +42,13 @@ interface SliderFieldProps extends LeafProps {
    * sits inside on the left and the value on the right, the fill shows the
    * value and a thin handle marks it. Drag anywhere on the row; the arrow
    * keys step it as before. One thumb only: a `range` slider ignores it.
+   *
+   * `"inline"`: label, track and value on one line for editor panels, so
+   * the thumb never covers the label. `--slider-label-width` (6rem) and
+   * `--slider-value-width` (3.5rem) align a stack. `size="xs"`: 24px rows
+   * with a mouse.
    */
-  variant?: "default" | "row";
+  variant?: "default" | "row" | "inline";
 }
 
 /** One thumb on a native range input: the default. */
@@ -57,6 +62,8 @@ interface SingleSliderProps
   range?: false;
   /** The value, when the host owns the state. Pair with `onValueChange`. */
   value?: number;
+  /** Where the fill starts, marked by a tick: `0` for a bipolar control (Exposure -5…5). Defaults to `min`. */
+  origin?: number;
   /** Where the slider starts when it manages its own state. Defaults to `min`. */
   defaultValue?: number;
   /** Called with the new value, as a number, on every step of a drag. */
@@ -147,6 +154,7 @@ const SingleSlider = ({
   errorMessage: _errorMessage,
   size: _size,
   variant = "default",
+  origin,
   formatValue,
   sizeClassName,
   footer,
@@ -183,7 +191,22 @@ const SingleSlider = ({
   });
 
   // With min === max there is no range to fill: 0 / 0 made the width NaN%.
-  const percentage = max > min ? ((current - min) / (max - min)) * 100 : 0;
+  const toPercent = (n: number) =>
+    max > min ? ((Math.min(max, Math.max(min, n)) - min) / (max - min)) * 100 : 0;
+  const percentage = toPercent(current);
+  // The fill runs from the origin (min unless set) to the value, either way.
+  const originAt = origin === undefined ? 0 : toPercent(origin);
+  const fillStyle = {
+    "--slider-fill-from": `${Math.min(originAt, percentage)}%`,
+    width: `${Math.abs(percentage - originAt)}%`,
+  } as React.CSSProperties;
+  const originTick =
+    origin !== undefined && originAt > 0 && originAt < 100 ? (
+      <div
+        className={styles.origin}
+        style={{ "--slider-origin": `${originAt}%` } as React.CSSProperties}
+      />
+    ) : null;
 
   // The native `onChange` hears the range input's own event, as with any
   // `<input type="range">`; `onValueChange` hears the number.
@@ -268,7 +291,12 @@ const SingleSlider = ({
             [styles.dragging]: isDragging,
           })}
         >
-          <div className={styles.rowFill} style={{ width: `${percentage}%` }} />
+          <div
+            className={styles.rowFill}
+            style={fillStyle}
+            data-origin={origin === undefined ? undefined : ""}
+          />
+          {originTick}
           <div
             className={styles.rowHandle}
             style={
@@ -297,6 +325,66 @@ const SingleSlider = ({
     );
   }
 
+  const track = (
+    <Row
+      fillWidth
+      className={classNames(styles.sliderWrapper, {
+        [styles.disabled]: disabled,
+        [styles.dragging]: isDragging,
+      })}
+    >
+      <div className={styles.track}>
+        <div className={styles.fill} style={fillStyle} />
+      </div>
+      {originTick}
+      {input}
+      <div
+        className={styles.thumb}
+        style={{ "--slider-at": `${percentage}%` } as React.CSSProperties}
+      />
+    </Row>
+  );
+
+  if (variant === "inline") {
+    return (
+      <Column
+        {...leaf}
+        fillWidth={fillWidth}
+        gap="4"
+        className={classNames(
+          styles.container,
+          sizeClassName,
+          { [styles.error]: error },
+          className,
+        )}
+        style={style}
+      >
+        <Row fillWidth vertical="center" gap="12" className={styles.inline}>
+          {label && (
+            <Text
+              id={labelId}
+              textVariant="label-default-s"
+              onBackground="neutral-medium"
+              className={styles.inlineLabel}
+              truncate
+            >
+              {label}
+            </Text>
+          )}
+          {track}
+          <Text
+            textVariant="label-default-s"
+            onBackground="neutral-weak"
+            className={styles.inlineValue}
+          >
+            {shown}
+          </Text>
+        </Row>
+        {footer}
+      </Column>
+    );
+  }
+
   return (
     <Column
       {...leaf}
@@ -319,23 +407,7 @@ const SingleSlider = ({
           )}
         </Row>
       )}
-      <Row
-        fillWidth
-        height="40"
-        className={classNames(styles.sliderWrapper, {
-          [styles.disabled]: disabled,
-          [styles.dragging]: isDragging,
-        })}
-      >
-        <div className={styles.track}>
-          <div className={styles.fill} style={{ width: `${percentage}%` }} />
-        </div>
-        {input}
-        <div
-          className={styles.thumb}
-          style={{ "--slider-at": `${percentage}%` } as React.CSSProperties}
-        />
-      </Row>
+      {track}
       {footer}
     </Column>
   );

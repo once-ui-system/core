@@ -69,8 +69,10 @@ const SLICE_MEDIAN = 800;
 // +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
 // +3,000 (13 Dec 2026): the notification center (NotificationBell,
 // NotificationPanel, NotificationRow) and Dropdown's `sheet`.
+// +200 (15 Dec 2026): Table's phone layout (`phone`, `phoneLayout`), which
+// left preview 13 bytes over, and Slider's `origin` and `inline` variant.
 // +300 (15 Dec 2026): app.json `phone.moreFoot` in AppShell's slice.
-const SLICE_TOTAL = 349_800;
+const SLICE_TOTAL = 350_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

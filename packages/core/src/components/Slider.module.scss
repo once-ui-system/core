@@ -6,6 +6,9 @@
 }
 
 .sliderWrapper {
+  position: relative;
+  // The hit area: 40px, or 24px for xs on a fine pointer (editor panels).
+  height: var(--slider-hit, var(--static-space-40));
   cursor: grab;
 
   &.disabled {
@@ -29,7 +32,8 @@
 .fill {
   position: absolute;
   top: 0;
-  inset-inline-start: 0;
+  // From the origin (`origin`, else the start) to the value.
+  inset-inline-start: var(--slider-fill-from, 0%);
   height: 100%;
   background-color: var(--brand-solid-medium);
   pointer-events: none;
@@ -105,6 +109,11 @@
   --slider-thumb: var(--static-space-12);
   --slider-track: var(--static-space-2);
   --slider-row: var(--static-space-32);
+
+  // A compact panel row with a mouse; touch keeps the 40px target.
+  @media (pointer: fine) {
+    --slider-hit: var(--static-space-24);
+  }
 }
 
 @mixin s {
@@ -166,7 +175,7 @@
 .rowFill {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 0;
+  inset-inline-start: var(--slider-fill-from, 0%);
   z-index: -1;
   border-radius: inherit;
   background-color: var(--neutral-alpha-medium);
@@ -228,6 +237,56 @@
 
 .error .rowFill {
   background-color: var(--danger-alpha-medium);
+}
+
+// `origin`: a tick where the fill starts, for a bipolar control.
+.origin {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--slider-origin);
+  width: var(--static-space-2);
+  height: calc(var(--slider-track, var(--static-space-4)) + var(--static-space-8));
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-on-background-weak);
+  pointer-events: none;
+
+  &:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+}
+
+// From an origin inside the row the fill is a plain band, not a pill end,
+// and the handle sits on the value itself.
+.rowFill[data-origin] {
+  border-radius: 0;
+}
+
+.row:has(.rowFill[data-origin]) .rowHandle {
+  transform: translate(-50%, -50%);
+}
+
+.row .origin {
+  height: 36%;
+  opacity: 0.5;
+}
+
+// variant="inline": label, track, value on one line; the thumb stays clear
+// of the label. Stacks line up on --slider-label-width.
+.inline {
+  min-height: var(--slider-hit, var(--static-space-40));
+}
+
+.inlineLabel {
+  flex: 0 0 var(--slider-label-width, 6rem);
+  min-width: 0;
+}
+
+.inlineValue {
+  // A fixed column, so a stack's tracks end together whatever the values.
+  flex: 0 0 var(--slider-value-width, 3.5rem);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 
 .message {
