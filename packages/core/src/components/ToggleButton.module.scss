@@ -53,10 +53,18 @@
         border-color: var(--neutral-alpha-weak);
     }
 
+    // Disabled has no fill: a grey fill read like the selected state (also a
+    // grey fill), so a disabled option looked chosen. Dim text says it.
     &[data-disabled] {
-        background: var(--neutral-background-medium);
+        background: transparent;
         color: var(--neutral-on-background-weak);
         border-color: transparent;
+        cursor: not-allowed;
+    }
+
+    // A selected option that is also disabled keeps a faint mark of its choice.
+    &.selected[data-disabled] {
+        background: var(--neutral-alpha-weak);
     }
 
     // The tap area needs a positioned box. Only on touch, so nothing a
