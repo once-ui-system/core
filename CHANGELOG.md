@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `Table` has a phone layout. Below the `s` breakpoint each row is a list item instead of a table clipped at the right edge: the title and a trailing cell (a status) on the first line with the row's actions, a subtitle line, and short meta cells joined with " · ". A column's new `phone` role (`"title" | "subtitle" | "meta" | "trailing" | "hide"`) places it; unset, the first column is the title, a column named like a status (or else the last of three or more) is trailing and the rest are meta, so nothing drops out unseen. Selection, row clicks, actions and editing keep working; sorting moves to a "Sort by" select (new `TableLabels` `sortBy`, `sortNone`, `ascending`, `descending`, in every locale pack). CSS, so the server render is right. `phoneLayout="scroll"` keeps the old sideways-scrolling table.
+
 ## [3.6.1] - 2026-12-15
 
 Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`
