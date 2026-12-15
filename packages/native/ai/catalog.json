@@ -103,6 +103,7 @@
   "Tooltip": {"purpose":"The small surface bubble a hint is drawn in; it shows nothing on its own (InfoTip shows a tip on press)"},
   "TypingIndicator": {"purpose":"Three pulsing dots that say someone is writing, or that a reply is being generated."},
   "User": {"purpose":"An avatar with a name, an optional tag and a subline, as in a list of people."},
-  "WorkingIndicator": {"purpose":"Says an assistant is working, with the moving mark and a playful verb that changes every few seconds: \"Imagining…\", \"Noodling…\", \"Kerning…\"."}
+  "WorkingIndicator": {"purpose":"Says an assistant is working, with the moving mark and a playful verb that changes every few seconds: \"Imagining…\", \"Noodling…\", \"Kerning…\"."},
+  "WorkspaceSwitcher": {"purpose":"Switches between the workspaces, organizations, venues or sites a person belongs to."}
  }
 }

@@ -59,6 +59,7 @@
     "smartLink": 55,
     "confirmButton": 56,
     "logo": 57,
-    "chat": 58
+    "chat": 58,
+    "workspaceSwitcher": 59
   }
 }

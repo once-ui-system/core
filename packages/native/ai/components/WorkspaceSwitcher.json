@@ -1,0 +1,32 @@
+{
+ "name": "WorkspaceSwitcher",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "Switches between the workspaces, organizations, venues or sites a person belongs to.",
+ "mixins": [],
+ "props": {
+  "items": "!WorkspaceSwitcherItem[]",
+  "value": "string",
+  "defaultValue": "string",
+  "onValueChange": "(value: string) => void",
+  "groups": "WorkspaceSwitcherGroup[]",
+  "pinCurrent": "boolean = true",
+  "counts": "boolean = true",
+  "searchAbove": "number | false = 6",
+  "loading": "boolean = false",
+  "onCreate": "() => void",
+  "footer": "ReactNode",
+  "trigger": "ReactNode",
+  "size": "\"s\" | \"m\" = \"m\"",
+  "iconOnly": "boolean = false",
+  "open": "boolean",
+  "defaultOpen": "boolean = false",
+  "onOpenChange": "(open: boolean) => void",
+  "labels": "WorkspaceSwitcherLabels"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "WorkspaceSwitcherGroup": "{ id: string; label: string }",
+  "WorkspaceSwitcherItem": "{ value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }",
+  "WorkspaceSwitcherLabels": "{ title?: string; current?: string; search?: string; noMatch?: string; empty?: string; loading?: string; pick?: string; create?: string }"
+ }
+}
