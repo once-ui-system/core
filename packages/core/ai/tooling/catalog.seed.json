@@ -1524,7 +1524,7 @@
     "pairsWith": ["TabBar", "TabBarItem"]
   },
   "Table": {
-    "purpose": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states",
+    "purpose": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states, a list on phones",
     "tags": ["data", "dashboard"],
     "pairsWith": ["Pagination", "Tag", "Button"]
   },

@@ -232,6 +232,10 @@ export const hu: LocaleLabels = {
     clearFilters: "Szűrők törlése",
     results: (count) => `${count} találat`,
     edit: "Szerkesztés",
+    sortBy: "Rendezés",
+    sortNone: "Alapsorrend",
+    ascending: "növekvő",
+    descending: "csökkenő",
   },
   tagInput: {
     remove: (tag) => `${tag} címke eltávolítása`,

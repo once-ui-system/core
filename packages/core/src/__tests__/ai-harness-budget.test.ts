@@ -45,7 +45,9 @@ const BUNDLES: Record<string, number> = {
 
 // 6,900 (9 Dec 2026): LabelsProvider's slice names every component's labels
 // type, and DatePicker's presets and FileTree's labels land in it with 3.5.
-const SLICE_MAX = 6_900;
+// 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
+// ascending, descending) in TableLabels.
+const SLICE_MAX = 7_000;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
