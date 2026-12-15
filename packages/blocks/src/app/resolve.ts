@@ -138,19 +138,21 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
     const items: ResolvedNavItem[] = [];
     for (const item of section.items) {
       if (!visible(item, manifest, ctx)) continue;
+      const shownChildren = item.items?.filter((child) => visible(child, manifest, ctx));
+      // A group whose children are all hidden would show as a plain tile that
+      // opens a page the person can't use: leave it out.
+      if (item.items && item.items.length > 0 && shownChildren?.length === 0) continue;
       consider(item.id, [item.href, ...(item.match ?? [])]);
-      const children = item.items
-        ?.filter((child) => visible(child, manifest, ctx))
-        .map((child) => {
-          consider(child.id, [child.href, ...(child.match ?? [])]);
-          return {
-            id: child.id,
-            label: appLabel(child.label, ctx.translate),
-            href: fill(child.href),
-            badge: badgeOf(child, ctx),
-            selected: false,
-          };
-        });
+      const children = shownChildren?.map((child) => {
+        consider(child.id, [child.href, ...(child.match ?? [])]);
+        return {
+          id: child.id,
+          label: appLabel(child.label, ctx.translate),
+          href: fill(child.href),
+          badge: badgeOf(child, ctx),
+          selected: false,
+        };
+      });
       items.push({
         id: item.id,
         label: appLabel(item.label, ctx.translate),

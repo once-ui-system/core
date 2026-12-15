@@ -10,7 +10,7 @@ import {
   useControlChrome,
 } from "../internal/controlChrome.js";
 import { useFieldsetDisabled } from "../internal/fieldsetDisabled.js";
-import { splitAria, useHiddenInput } from "../internal/hiddenInput.js";
+import { splitAria, useHiddenInput, useWrappingLabel } from "../internal/hiddenInput.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Flex } from "./Flex.js";
@@ -95,7 +95,7 @@ const RadioButton = ({
     defaultValue: defaultChecked,
     onChange: onCheckedChange,
   });
-  const { setRef, activate, relay } = useHiddenInput(ref);
+  const { setRef, activate, activateFromClick, relay } = useHiddenInput(ref);
   const { aria, native } = splitAria(rest);
   const chrome = useControlChrome({ size: sizeProp, error, errorMessage });
   // The group's error marks its radios; the group's message stays the group's.
@@ -103,6 +103,10 @@ const RadioButton = ({
   const labelId = useId();
   const descriptionId = useId();
   const hasLabel = Boolean(label);
+  // Named by a <label> wrapped around it when it has no name of its own.
+  const { controlRef, labelId: wrappingLabelId } = useWrappingLabel<HTMLDivElement>(
+    hasLabel || Boolean(aria["aria-label"] || aria["aria-labelledby"]),
+  );
 
   // Every change goes through the native input, so its `onChange` hears
   // the same event a plain radio would send.
@@ -152,12 +156,15 @@ const RadioButton = ({
         aria-hidden="true"
       />
       <Flex
+        ref={controlRef}
         role="radio"
         {...aria}
         aria-checked={isChecked}
         // Named by the label text alone (not the description or help
         // button beside it); `aria-label` only when there is no label.
-        aria-labelledby={hasLabel ? labelId : undefined}
+        aria-labelledby={
+          hasLabel ? labelId : ((aria["aria-labelledby"] as string | undefined) ?? wrappingLabelId)
+        }
         aria-label={hasLabel ? undefined : (aria["aria-label"] as string | undefined)}
         aria-describedby={describedBy(
           hasLabel && description
@@ -170,7 +177,7 @@ const RadioButton = ({
         horizontal="center"
         vertical="center"
         radius="full"
-        onClick={disabled ? undefined : activate}
+        onClick={disabled ? undefined : activateFromClick}
         onKeyDown={handleKeyDown}
         onFocus={relay(onFocus)}
         onBlur={relay(onBlur)}

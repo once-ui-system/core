@@ -33,6 +33,7 @@ import { Post } from "./Post";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
+import { Workspaces } from "./Workspaces";
 
 /** A loyalty-card screen built only from the preview components. */
 function Screen() {
@@ -158,7 +159,8 @@ export function App({
     | "post"
     | "settings"
     | "chat"
-    | "inbox";
+    | "inbox"
+    | "workspaces";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -183,6 +185,8 @@ export function App({
           <Assistant />
         ) : screen === "post" ? (
           <Post />
+        ) : screen === "workspaces" ? (
+          <Workspaces />
         ) : screen === "chat" || screen === "inbox" ? (
           <Chat inbox={screen === "inbox"} />
         ) : screen === "settings" ? (

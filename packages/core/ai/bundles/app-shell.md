@@ -866,9 +866,18 @@ export const navLinks: NavLink[] = nav.flatMap((section) => section.items);
 ```tsx
 import { parseSidebarCookie, sidebarCookieName } from "@once-ui-system/core";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 import { AppShell } from "../../components/AppShell";
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense>
+      <SavedShell>{children}</SavedShell>
+    </Suspense>
+  );
+}
+
+async function SavedShell({ children }: { children: React.ReactNode }) {
   const saved = parseSidebarCookie((await cookies()).get(sidebarCookieName("app"))?.value);
   return <AppShell saved={saved}>{children}</AppShell>;
 }

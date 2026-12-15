@@ -3,8 +3,10 @@
 // biome-ignore lint/suspicious/noShadowRestrictedNames: the docs show the component under its own name
 import { type LngLat, Map, MapRoute } from "@once-ui-system/core/map";
 import { MapModel } from "@once-ui-system/core/scene";
-import { useEffect, useMemo, useState } from "react";
-import * as THREE from "three";
+import { useEffect, useState } from "react";
+// Types only: three is loaded when the example mounts (see below), so the
+// MDX map that every doc page carries does not ship it.
+import type * as THREE from "three";
 
 /** A short run along the Pest embankment, past the Parliament. */
 const ROUTE: LngLat[] = [
@@ -45,10 +47,10 @@ function along(path: LngLat[], progress: number): { position: LngLat; heading: n
  * A low-poly box truck built in code, about 12 m long, front on +Z and up on
  * +Y as glTF has it, so it stands in for the `truck.glb` of the snippet.
  */
-function buildTruck(): THREE.Group {
-  const truck = new THREE.Group();
+function buildTruck(three: typeof THREE): THREE.Group {
+  const truck = new three.Group();
   const paint = (color: string, roughness = 0.55, metalness = 0.1) =>
-    new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    new three.MeshStandardMaterial({ color, roughness, metalness });
   const cab = paint("#3d7bff", 0.4, 0.2);
   const cargo = paint("#e8ecef", 0.7, 0);
   const dark = paint("#1b1f24", 0.8, 0);
@@ -60,7 +62,7 @@ function buildTruck(): THREE.Group {
     material: THREE.Material,
     [x, y, z]: [number, number, number],
   ) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), material);
+    const mesh = new three.Mesh(new three.BoxGeometry(w, h, l), material);
     mesh.position.set(x, y, z);
     truck.add(mesh);
     return mesh;
@@ -70,11 +72,11 @@ function buildTruck(): THREE.Group {
   box(2.45, 2.5, 2.4, cab, [0, 2.15, 4.25]);
   box(2.2, 0.9, 0.05, glass, [0, 2.85, 5.46]);
   box(2.45, 0.5, 1.4, cab, [0, 3.6, 3.75]).rotation.x = -0.25;
-  const wheel = new THREE.CylinderGeometry(0.55, 0.55, 0.4, 16);
+  const wheel = new three.CylinderGeometry(0.55, 0.55, 0.4, 16);
   wheel.rotateZ(Math.PI / 2);
   for (const z of [4.1, -3.3, -4.6]) {
     for (const x of [-1.2, 1.2]) {
-      const mesh = new THREE.Mesh(wheel, dark);
+      const mesh = new three.Mesh(wheel, dark);
       mesh.position.set(x, 0.55, z);
       truck.add(mesh);
     }
@@ -84,8 +86,20 @@ function buildTruck(): THREE.Group {
 
 /** A truck driving a route among the 3D buildings; it holds still for reduced motion. */
 export function MapModelExample() {
-  const truck = useMemo(buildTruck, []);
+  const [truck, setTruck] = useState<THREE.Group | null>(null);
   const [progress, setProgress] = useState(0.4);
+
+  // three is heavy (~100 KB gzipped) and MapModel loads it lazily itself, so
+  // the example loads it the same way instead of importing it at the top.
+  useEffect(() => {
+    let live = true;
+    import("three").then((three) => {
+      if (live) setTruck(buildTruck(three));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -110,7 +124,15 @@ export function MapModelExample() {
       defaultViewport={{ center: [19.0505, 47.5017], zoom: 15.4, pitch: 60, bearing: -20 }}
     >
       <MapRoute path={ROUTE} progress={progress} />
-      <MapModel object={truck} position={position} heading={heading} size={12} minPixelSize={56} />
+      {truck && (
+        <MapModel
+          object={truck}
+          position={position}
+          heading={heading}
+          size={12}
+          minPixelSize={56}
+        />
+      )}
     </Map>
   );
 }

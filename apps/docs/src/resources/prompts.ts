@@ -36,7 +36,7 @@ const free: Prompt[] = [
     description:
       "Run once per project. Writes AGENTS.md, CLAUDE.md and a Cursor rule so every later prompt starts from the rules instead of guessing.",
     prompt: `npm install @once-ui-system/core
-npx once-ui-init-agent`,
+npx -p @once-ui-system/core once-ui-init-agent`,
   },
   {
     id: "marketing-hero",

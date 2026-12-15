@@ -19,10 +19,15 @@
      wider (the notch, the home indicator), so the sheet never runs under it. */
   --drawer-inset-top: max(var(--drawer-inset), var(--safe-area-top, 0px));
   --drawer-inset-right: max(var(--drawer-inset), var(--safe-area-right, 0px));
-  --drawer-inset-bottom: max(var(--drawer-inset), var(--safe-area-bottom, 0px));
+  /* Plus whatever covers the bottom of the layout viewport without resizing
+     it (Chrome's toolbar on iOS, the on-screen keyboard): Drawer measures it
+     from the visual viewport into --drawer-viewport-bottom. */
+  --drawer-inset-bottom: calc(
+    max(var(--drawer-inset), var(--safe-area-bottom, 0px)) + var(--drawer-viewport-bottom, 0px)
+  );
   --drawer-inset-left: max(var(--drawer-inset), var(--safe-area-left, 0px));
   max-width: calc(100% - var(--drawer-inset-left) - var(--drawer-inset-right));
-  max-height: calc(100% - var(--drawer-inset-top) - var(--drawer-inset-bottom));
+  max-height: calc(100dvh - var(--drawer-inset-top) - var(--drawer-inset-bottom));
 
   &.open {
     transform: none;
@@ -70,11 +75,11 @@
   right: var(--drawer-inset-right);
   max-height: min(
     var(--drawer-size),
-    calc(100% - var(--drawer-inset-top) - var(--drawer-inset-bottom))
+    calc(100dvh - var(--drawer-inset-top) - var(--drawer-inset-bottom))
   );
 
   &.full {
-    height: calc(100% - var(--drawer-inset-top) - var(--drawer-inset-bottom));
+    height: calc(100dvh - var(--drawer-inset-top) - var(--drawer-inset-bottom));
   }
 }
 

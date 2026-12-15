@@ -188,7 +188,7 @@ describe("Dialog", () => {
       vi.useFakeTimers();
     });
 
-    it("opens visible immediately and animates after a tick", () => {
+    it("opens visible immediately and animates two frames later", () => {
       const { rerender } = renderDialog({ open: false });
 
       rerender(<Dialog {...defaultProps} open />);
@@ -196,7 +196,7 @@ describe("Dialog", () => {
       expect(getOverlay()).toBeInTheDocument();
       expect(getOverlay()).not.toHaveClass(styles.open);
 
-      advanceTimers(0);
+      advanceTimers(32); // two frames
 
       expect(getOverlay()).toHaveClass(styles.open);
     });
@@ -204,7 +204,7 @@ describe("Dialog", () => {
     it("stops animating immediately on close and hides after 300ms", () => {
       const { rerender } = renderDialog();
 
-      advanceTimers(0);
+      advanceTimers(32); // two frames
       expect(getOverlay()).toHaveClass(styles.open);
 
       rerender(<Dialog {...defaultProps} open={false} />);
@@ -225,7 +225,7 @@ describe("Dialog", () => {
       rerender(<Dialog {...defaultProps} open={false} />);
       rerender(<Dialog {...defaultProps} open />);
 
-      advanceTimers(0);
+      advanceTimers(32); // two frames
       advanceTimers(300);
 
       expect(getOverlay()).toBeInTheDocument();
@@ -235,7 +235,7 @@ describe("Dialog", () => {
     it("handles rapid close-open-close without leaving the dialog visible", () => {
       const { rerender } = renderDialog();
 
-      advanceTimers(0);
+      advanceTimers(32); // two frames
       rerender(<Dialog {...defaultProps} open={false} />);
       rerender(<Dialog {...defaultProps} open />);
       rerender(<Dialog {...defaultProps} open={false} />);

@@ -36,7 +36,7 @@ In the npm package the tool-only files live under `ai/tooling/`; the export map 
 
 ```bash
 npm install @once-ui-system/core
-npx once-ui-init-agent   # writes AGENTS.md, CLAUDE.md and a Cursor rule in your app (one-time)
+npx -p @once-ui-system/core once-ui-init-agent   # writes AGENTS.md, CLAUDE.md and a Cursor rule in your app (one-time)
 ```
 
 ```tsx
@@ -52,7 +52,7 @@ Machine-readable discovery: `onceUi` field in `@once-ui-system/core` `package.js
 1. Read `AGENTS.md`, pick the one bundle that fits (`ai/bundles/page.md` when none does)
 2. Read that bundle, a slice (`ai/components/<Name>.md`) for each component it lacks and the files you will change, all in one step: an agent re-sends every file it has read on each later turn. Read one bundle, never two
 3. Generate code, and put every file in the final reply
-4. Validate: `npx once-ui-validate-ai-code path/to/file.tsx` (in a Next.js app it also checks that `LayoutProvider` comes from `@once-ui-system/core/next`)
+4. Validate: `npx -p @once-ui-system/core once-ui-validate-ai-code path/to/file.tsx` (in a Next.js app it also checks that `LayoutProvider` comes from `@once-ui-system/core/next`)
 
 ## MCP server
 

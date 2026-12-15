@@ -13,6 +13,44 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-15
+
+Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`
+(it crashed blocks' `AppShell` for anyone with a photo), `Drawer` and `Dialog` slide in on iPhone
+Safari again, `Checkbox` and `RadioButton` inside a `<label>` are named by it and toggle once, and a
+single 100% `PieChart` slice draws. On Chrome for iOS, bottom `Drawer`s clear the toolbar, the
+`TabBarMore` sheet no longer scrolls sideways, and `Scroller` rows no longer scroll vertically. In blocks, `AppShell` on phones scrolls the page (one scrollbar),
+reaches the workspace switcher and account from More, and keeps its top bar above the page surface;
+`TabBarMore` places take a `group`. The app starter builds with `cacheComponents` (Next 16.5's
+default), and every `npx` command names the scoped package. `blocks` is 3.6.1 too (needs core
+3.6.1); `foundations`, `fx` and the CLI are unchanged.
+
+### Changed
+
+- **AppShell's `main.header` sits above the page surface** (blocks). The app's own top bar (a phone's venue or workspace switcher and account) used to render inside the surface, so on phones it sat on the surface's rounded card. It now renders above it, and the surface keeps its rounded corners under the bar on every width. Desktop, where apps hide that bar, looks the same.
+### Added
+
+- `TabBarMore` places take a `group`: the More sheet shows one heading per group, in the order
+  each group's first place comes, with ungrouped places first and unheaded.
+
+### Fixed
+
+- Hydration error (React #418) on two-core machines, such as CI runners and low-end phones, on pages with an animated `fx` effect. `useReducedMotion` read the device's cores in its first render, so `shouldAnimate` was true on the server and false in the browser, and anything drawn only while animating (`TiltFx`'s light, new in 3.6.0) appeared on one side only. It now reads the device after mount.
+- `MediaLibrary` and `MediaPicker` on phones. The folder tree turns into one scrolling row of folder toggles instead of taking the top third of the screen. Search gets the full row with Upload as an icon button beside it. Tiles go three to a row. The picker's Cancel and Choose share the footer's width, with Choose on the right. Wide screens are unchanged.
+- blocks `resolveAppNav` (and so `AppShell`) leaves out a nav group whose children are all hidden by `can`, `feature` or `role`. It used to show as a plain entry opening a page the person couldn't use.
+- Phone fixes from Chrome on iOS. `TabBarMore`'s sheet no longer scrolls sideways when a place has a long one-word label: tiles may shrink, and the label breaks. A bottom `Drawer` no longer runs under Chrome's bottom toolbar or the on-screen keyboard: it measures what covers the layout viewport from the visual viewport, and its height limits use `dvh`. A horizontal `Scroller` (and so `SegmentedControl`'s default scroll) no longer scrolls or clips vertically by a pixel or two (`overflow-y: hidden` on the row).
+- `Checkbox` and `RadioButton` wrapped in a plain `<label>` (`<label>Accept <Checkbox /></label>`) take the label's text as their accessible name, and a click on the box toggles once. Before, the name went to the hidden native input, so the drawn control had none, and a click on the box toggled twice (the box, then the label clicking its input). An `aria-labelledby` passed without a `label` is now kept too.
+- Docs, READMEs, the agent harness and `once-ui-init-agent`'s output name the scoped package in every `npx` command: `npx -p @once-ui-system/core once-ui-init-agent`, `npx -p @once-ui-system/core once-ui-validate-ai-code`, `npx @once-ui-system/cli …`. Run outside a project, the bare `npx once-ui-init-agent` and `npx once-ui-validate-ai-code` fetch unrelated npm packages of those names (security placeholders today), and `npx once-ui` names a package nobody owns yet.
+- The app starter (`ai/starters/app`) builds on a fresh create-next-app again. Next 16.5 turns on `cacheComponents`, and the starter's `(app)/layout.tsx` read the sidebar cookie outside a Suspense boundary, which fails the build ("uncached or runtime data during prerendering"). The cookie read now sits in a child component behind `<Suspense>`, so pages prerender as a partial shell and the sidebar still opens at the width and fold the person left it at.
+- blocks `AppShell` on phones showed two scrollbars: the main pane scrolled inside a 100dvh frame while the tab bar's spacer made the page scroll too. On phones the page itself scrolls now, so there is one scrollbar, the browser's bars collapse and the tab bar hides on scroll.
+- `PieChart` drew nothing for a single slice of 100%: the arc's start and end rounded to one point. A whole turn is now drawn as a full circle, or a full ring with its hole (gap and corner radius don't apply to it).
+- `Avatar` no longer throws when given both `src` and `value`: the image wins, and the initials show only without one (the label follows). Blocks' `AppShell` account menu passed both for anyone with a photo, which crashed the dashboard on 3.6.0; it now passes initials only without an avatar.
+- `Drawer` and `Dialog` slide in on iPhone Safari again. The entrance waited only a timeout of 0,
+  which let Safari draw the open state first; it now waits until the closed state has been painted.
+- blocks `AppShell` on phones: the workspace switcher and the account were out of reach. With
+  `phone.more`, the More sheet now ends with them and groups its places under the nav's section
+  labels; without it, the tab bar gets a button that opens the sidebar.
+
 ## [3.6.0] - 2026-12-14
 
 Minor. Liquid glass arrives (`LiquidGlass` and `Button variant="glass"`, with the backdrop bending at

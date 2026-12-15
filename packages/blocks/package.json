@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/blocks",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "description": "Once UI blocks: Banner, Book, LogoCloud, ScrollToTop, StylePanel, StyleOverlay, page sections and the landing kit, compositions on top of @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -69,7 +69,7 @@
     "clsx": "^2.1.1"
   },
   "peerDependencies": {
-    "@once-ui-system/core": "^3.6.0",
+    "@once-ui-system/core": "^3.6.1",
     "@once-ui-system/fx": "^3.4.0",
     "react": ">=19",
     "react-dom": ">=19"

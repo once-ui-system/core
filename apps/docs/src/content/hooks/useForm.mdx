@@ -39,7 +39,7 @@ export function InviteForm() {
   const members = form.array("members");
 
   return (
-    <Form as="form" onSubmit={form.handleSubmit}>
+    <Form as="form" noValidate onSubmit={form.handleSubmit}>
       <FormErrorSummary errors={form.summary} />
       <Field label="Workspace" {...form.field("workspace")}>
         <Input {...form.control("workspace")} />

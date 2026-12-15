@@ -16,7 +16,9 @@ import {
   Tag,
   Text,
   useTheme,
+  WorkspaceSwitcher,
 } from "../src";
+import { VENUES } from "./Workspaces";
 
 const TABS = [
   { icon: "home", label: "Today" },
@@ -99,13 +101,10 @@ export function Shell({ drawer = false }: { drawer?: boolean }) {
         ))}
       </Nav>
 
-      <Drawer
-        open={menu}
-        onClose={() => setMenu(false)}
-        side="left"
-        size="s"
-        title="Morning Coffee"
-      >
+      <Drawer open={menu} onClose={() => setMenu(false)} side="left" size="s" title="Menu">
+        <Column paddingBottom="12">
+          <WorkspaceSwitcher size="s" items={VENUES} defaultValue="morning-coffee" />
+        </Column>
         <Nav density="compact" variant="subtle">
           <NavSection label="Venue">
             <NavItem icon="home" label="Today" selected onPress={() => setMenu(false)} />

@@ -25,11 +25,16 @@ function detectLowEndDevice(): boolean {
 }
 
 export function useReducedMotion(override?: boolean | "auto"): MotionCapability {
+  // Both start as the server sees them and are read after mount, so the first
+  // client render matches the server's HTML. Reading the device in the first
+  // render broke hydration on two-core machines (CI runners, cheap phones):
+  // anything drawn only while animating appeared on one side only.
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isLowEnd] = useState(() => detectLowEndDevice());
+  const [isLowEnd, setIsLowEnd] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setIsLowEnd(detectLowEndDevice());
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mq.matches);

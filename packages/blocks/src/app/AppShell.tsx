@@ -26,6 +26,7 @@ import {
   TabBar,
   TabBarItem,
   TabBarMore,
+  TabBarSidebarTrigger,
   Text,
   useNavStyle,
   WorkspaceSwitcher,
@@ -40,6 +41,7 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
+import styles from "./AppShell.module.scss";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
@@ -519,7 +521,7 @@ export function AppShell({
                 <Avatar
                   size="xs"
                   src={user?.avatar}
-                  value={user ? initials(user.name) : undefined}
+                  value={user && !user.avatar ? initials(user.name) : undefined}
                 />
               }
             />
@@ -566,6 +568,20 @@ export function AppShell({
     .map((id) => nav.items.find((item) => item.id === id))
     .filter((item): item is ResolvedNavItem => !!item);
   const rest = nav.items.filter((item) => !tabIds.includes(item.id));
+  // On the More sheet, each place sits under its Sidebar section's label.
+  const sectionOf = new Map(
+    nav.sections.flatMap((section) =>
+      section.items.map((item) => [item.id, section.label] as const),
+    ),
+  );
+  // The Sidebar is a sheet on phones that nothing else opens, so its header (workspace) and
+  // foot (account, help) go under More's tiles.
+  const phoneFoot = (
+    <Column fillWidth gap="8">
+      {header}
+      {footRows}
+    </Column>
+  );
 
   return (
     <SidebarProvider
@@ -573,7 +589,14 @@ export function AppShell({
       defaultWidth={saved?.width ?? 240}
       defaultCollapsed={saved?.collapsed ?? icons}
     >
-      <Row fillWidth height="100dvh" padding="8" gap="8" s={{ padding: "0", gap: "0" }}>
+      <Row
+        className={styles.frame}
+        fillWidth
+        height="100dvh"
+        padding="8"
+        gap="8"
+        s={{ padding: "0", gap: "0" }}
+      >
         <Sidebar
           aria-label={t(manifest.app.name)}
           collapsible={icons ? "rail" : undefined}
@@ -607,32 +630,37 @@ export function AppShell({
             <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
           </SidebarFooter>
         </Sidebar>
-        <Column
-          as="main"
-          id="main"
-          flex={1}
-          minWidth={0}
-          overflowY="auto"
-          background="surface"
-          border
-          radius="l"
-          s={{ radius: undefined }}
-        >
-          {slot("main.banner")}
+        {/* The app's own top bar sits above the surface, not on it, so the
+            surface keeps its rounded corners under it (a phone's top bar). */}
+        <Column flex={1} minWidth={0}>
           {slot("main.header")}
-          {manifest.phone?.pullToRefresh ? (
-            <PullToRefresh
-              fillWidth
-              flex={1}
-              onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
-            >
-              {children}
-            </PullToRefresh>
-          ) : (
-            <Column fillWidth flex={1}>
-              {children}
-            </Column>
-          )}
+          <Column
+            as="main"
+            id="main"
+            className={styles.main}
+            flex={1}
+            minHeight={0}
+            fillWidth
+            overflowY="auto"
+            background="surface"
+            border
+            radius="l"
+          >
+            {slot("main.banner")}
+            {manifest.phone?.pullToRefresh ? (
+              <PullToRefresh
+                fillWidth
+                flex={1}
+                onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+              >
+                {children}
+              </PullToRefresh>
+            ) : (
+              <Column fillWidth flex={1}>
+                {children}
+              </Column>
+            )}
+          </Column>
         </Column>
         {slot("dock")}
       </Row>
@@ -652,7 +680,7 @@ export function AppShell({
               badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
             />
           ))}
-          {manifest.phone.more && rest.length > 0 ? (
+          {manifest.phone.more ? (
             <TabBarMore
               label={labels.more}
               places={rest.map((item) => ({
@@ -660,9 +688,13 @@ export function AppShell({
                 icon: item.icon,
                 label: item.label,
                 selected: item.selected,
+                group: sectionOf.get(item.id),
               }))}
+              footer={phoneFoot}
             />
-          ) : null}
+          ) : (
+            <TabBarSidebarTrigger label={labels.more} />
+          )}
         </TabBar>
       ) : null}
       {commands.length > 0 ? (

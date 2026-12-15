@@ -199,11 +199,12 @@ import {
   BasicDatePickerExample,
   BasicDateRangeInputExample,
   BasicDialog,
-  BlockedDatesDatePickerExample,
   BasicDropdown,
   BasicEmojiPickerDropdown,
   BasicRawDropdown,
   BasicSwitch,
+  BillingBlocksExample,
+  BlockedDatesDatePickerExample,
   CalendarExample,
   CanvasExample,
   CelebrationFxExample,
@@ -229,8 +230,8 @@ import {
   CountdownFxLaunch,
   CountdownFxOnComplete,
   CountFxDecimalExample,
-  CountFxRollExample,
   CountFxExample,
+  CountFxRollExample,
   Cta,
   CustomBackgroundEmojiPickerDropdown,
   CustomColumnsEmojiPickerDropdown,
@@ -281,8 +282,8 @@ import {
   MapStatusExample,
   MascotCubeExample,
   MascotD20Example,
-  MascotSeedExample,
   MascotLoaderExample,
+  MascotSeedExample,
   MascotStatesExample,
   MatrixFxExample,
   MegaMenuCustomExample,
@@ -299,6 +300,7 @@ import {
   PageList,
   PaginationControlledExample,
   PasswordInputExample,
+  PayoutBlocksExample,
   PeerCursorExample,
   PhotoViewerExample,
   PlacementEmojiPickerDropdown,
@@ -324,8 +326,6 @@ import {
   SettingBasicExample,
   SettingGroupExample,
   SettingPillExample,
-  BillingBlocksExample,
-  PayoutBlocksExample,
   SettingsBlocksExample,
   SettingsDialogExample,
   SidebarExample,
@@ -361,9 +361,6 @@ import {
   WeatherFxExample,
 } from "@/product";
 import { AgentSettingsExample } from "@/product/AgentExample";
-import { FileTreeLazyExample } from "@/product/FileTreeLazyExample";
-import { UseFormExample } from "@/product/UseFormExample";
-import { WorkspaceExample } from "@/product/WorkspaceExample";
 import {
   MediaLibraryExample,
   MediaPickerExample,
@@ -372,7 +369,9 @@ import {
   TabBarMoreExample,
   TreemapDetailsExample,
 } from "@/product/AppGapsExamples";
+import { FileTreeLazyExample } from "@/product/FileTreeLazyExample";
 import { IconExplorer } from "@/product/IconExplorer";
+import { LiquidGlassExample, NotificationCenterExample } from "@/product/MobileFeelExamples";
 import {
   ComboboxControlledExample,
   ComboboxFilterExample,
@@ -382,6 +381,8 @@ import {
 } from "@/product/NewPagesExamples";
 import { RtlLocaleExample } from "@/product/RtlLocaleExample";
 import { TabBarExample } from "@/product/TabBarExample";
+import { UseFormExample } from "@/product/UseFormExample";
+import { WorkspaceExample } from "@/product/WorkspaceExample";
 
 // Markdown renders through the core map from `@once-ui-system/core/mdx`:
 // headings with ids and copy-link anchors (HeadingNav reads them), links
@@ -698,6 +699,8 @@ const mdxComponents = createMdxComponents({
   StylePanelSiteExample,
   WorkspaceExample,
   UseFormExample,
+  LiquidGlassExample,
+  NotificationCenterExample,
   FileTreeLazyExample,
   FamilyFooterExample,
   BasicSwitch,

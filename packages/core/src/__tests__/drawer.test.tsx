@@ -144,7 +144,7 @@ describe("Drawer: rendering", () => {
     vi.useFakeTimers();
     const { rerender } = renderDrawer();
     expect(screen.getByRole("dialog")).not.toHaveClass(styles.open);
-    act(() => vi.advanceTimersByTime(0));
+    act(() => vi.advanceTimersByTime(32)); // two frames: the entrance waits for a painted closed state
     expect(screen.getByRole("dialog")).toHaveClass(styles.open);
 
     rerender(
@@ -162,7 +162,7 @@ describe("Drawer: rendering", () => {
   it("slides out toward the side it came in from, even if side resets on close", () => {
     vi.useFakeTimers();
     const { rerender } = renderDrawer({ side: "left" });
-    act(() => vi.advanceTimersByTime(0));
+    act(() => vi.advanceTimersByTime(32)); // two frames: the entrance waits for a painted closed state
 
     // One state for both: closing also drops `side` back to its default.
     rerender(

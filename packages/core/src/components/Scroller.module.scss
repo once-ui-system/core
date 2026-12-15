@@ -13,6 +13,9 @@
   
 .row {
     overflow-x: auto;
+    /* overflow-x alone makes overflow-y compute to auto too, which lets a
+       row scroll (and clip) vertically on iOS by a pixel or two. */
+    overflow-y: hidden;
 }
   
 .column {
