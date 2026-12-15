@@ -43,12 +43,10 @@ interface SliderFieldProps extends LeafProps {
    * value and a thin handle marks it. Drag anywhere on the row; the arrow
    * keys step it as before. One thumb only: a `range` slider ignores it.
    *
-   * `"inline"` is one line for editor panels (Lightroom-style): the label on
-   * the left, the track in the middle, the value on the right, so the thumb
-   * never covers the label. `--slider-label-width` (default 6rem) and
-   * `--slider-value-width` (3.5rem) line up the tracks of a stack of them.
-   * With `size="xs"` the track's row is 24px high on a fine pointer (40px on
-   * touch), here and in the default variant.
+   * `"inline"`: label, track and value on one line for editor panels, so
+   * the thumb never covers the label. `--slider-label-width` (6rem) and
+   * `--slider-value-width` (3.5rem) align a stack. `size="xs"`: 24px rows
+   * with a mouse.
    */
   variant?: "default" | "row" | "inline";
 }
@@ -64,11 +62,7 @@ interface SingleSliderProps
   range?: false;
   /** The value, when the host owns the state. Pair with `onValueChange`. */
   value?: number;
-  /**
-   * Where the fill starts: the fill runs between `origin` and the value, so a
-   * bipolar control (Exposure -5…5, Temperature) fills from 0 either way. A
-   * tick marks it on the track. Defaults to `min`.
-   */
+  /** Where the fill starts, marked by a tick: `0` for a bipolar control (Exposure -5…5). Defaults to `min`. */
   origin?: number;
   /** Where the slider starts when it manages its own state. Defaults to `min`. */
   defaultValue?: number;
