@@ -15,10 +15,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- blocks: `phone.moreFoot` in app.json says what the phone More sheet repeats under its tiles from the rail: `workspace`, `rail` (the `rail.aboveFoot` slot) and `nav.foot` items. Everything by default. An app with its own phone top bar lists only what that bar lacks (`["help", "account"]`), so the sheet stops showing the switcher, AI chat and notifications twice.
 - `Table` has a phone layout. Below the `s` breakpoint each row is a list item instead of a table clipped at the right edge: the title and a trailing cell (a status) on the first line with the row's actions, a subtitle line, and short meta cells joined with " · ". A column's new `phone` role (`"title" | "subtitle" | "meta" | "trailing" | "hide"`) places it; unset, the first column is the title, a column named like a status (or else the last of three or more) is trailing and the rest are meta, so nothing drops out unseen. Selection, row clicks, actions and editing keep working; sorting moves to a "Sort by" select (new `TableLabels` `sortBy`, `sortNone`, `ascending`, `descending`, in every locale pack). CSS, so the server render is right. `phoneLayout="scroll"` keeps the old sideways-scrolling table.
 
 ### Changed
 
+- A More sheet tile breaks its label between words ("Rental / calendar") instead of hyphenating a word that fits on its own line ("calen-dar"). A word that can't fit still breaks.
 - A disabled `ToggleButton` (and so a disabled `NavItem` or filter toggle) has no grey fill any more, only dim text and a not-allowed cursor. The fill looked like the selected state, which is also grey, so a disabled option read as chosen. Selected keeps its grey fill; a selected option that is also disabled keeps a faint one.
 
 ## [3.6.1] - 2026-12-15

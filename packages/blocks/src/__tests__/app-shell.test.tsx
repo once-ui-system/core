@@ -63,6 +63,14 @@ describe("checkAppManifest", () => {
     expect(codes(m)).toEqual(expect.arrayContaining(["appearance", "type"]));
   });
 
+  it("takes a phone.moreFoot of rail parts and refuses an unknown one", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreFoot: ["help", "account"] };
+    expect(codes(m)).toEqual([]);
+    m.phone.moreFoot = ["help", "ghost" as never];
+    expect(codes(m)).toEqual(["type"]);
+  });
+
   it("refuses more than four tabs", () => {
     const m = clone();
     m.phone = { tabBar: ["home", "sites", "social", "agents", "inbox"] };

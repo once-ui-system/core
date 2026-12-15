@@ -451,10 +451,11 @@ export function AppShell({
 
   const unread = adapters.notifications?.unread ?? 0;
   const aboveFoot = slot("rail.aboveFoot");
-  const footRows = (
+  // The rail's foot; the More sheet passes what it repeats (`phone.moreFoot`).
+  const footRowsOf = (show: (id: AppFootItem) => boolean, withAbove: boolean) => (
     <Nav density="compact" gap="4" aria-label={labels.more}>
-      {aboveFoot ? <OpenRailOnly>{aboveFoot}</OpenRailOnly> : null}
-      {help ? (
+      {withAbove && aboveFoot ? <OpenRailOnly>{aboveFoot}</OpenRailOnly> : null}
+      {help && show("help") ? (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -465,31 +466,31 @@ export function AppShell({
             {helpOptions}
           </Column>
         </Dropdown>
-      ) : (
+      ) : help ? null : (
         <>
-          {foot.has("feedback") && adapters.onFeedback ? (
+          {show("feedback") && adapters.onFeedback ? (
             <NavItem
               icon="lightbulb"
               label={labels.feedback}
               onClick={() => adapters.onFeedback?.("feedback")}
             />
           ) : null}
-          {foot.has("changelog") && adapters.onFeedback ? (
+          {show("changelog") && adapters.onFeedback ? (
             <NavItem
               icon="megaphone"
               label={labels.changelog}
               onClick={() => adapters.onFeedback?.("changelog")}
             />
           ) : null}
-          {foot.has("docs") && manifest.docs ? (
+          {show("docs") && manifest.docs ? (
             <NavItem icon="book" label={labels.docs} href={manifest.docs} />
           ) : null}
-          {foot.has("search") ? (
+          {show("search") ? (
             <NavItem icon="search" label={labels.search} onClick={() => setSearchOpen(true)} />
           ) : null}
         </>
       )}
-      {foot.has("notifications") && manifest.notifications?.bell !== false ? (
+      {show("notifications") && manifest.notifications?.bell !== false ? (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -506,10 +507,10 @@ export function AppShell({
           )}
         </Dropdown>
       ) : null}
-      {foot.has("settings") && sections.length > 0 ? (
+      {show("settings") && sections.length > 0 ? (
         <NavItem icon="settings" label={labels.settings} onClick={() => settings.openSettings()} />
       ) : null}
-      {foot.has("account") ? (
+      {show("account") ? (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -532,6 +533,7 @@ export function AppShell({
       ) : null}
     </Nav>
   );
+  const footRows = footRowsOf((id) => foot.has(id), true);
 
   const header = adapters.workspaces ? (
     <WorkspaceSwitcher
@@ -576,10 +578,13 @@ export function AppShell({
   );
   // The Sidebar is a sheet on phones that nothing else opens, so its header (workspace) and
   // foot (account, help) go under More's tiles.
+  // `phone.moreFoot` trims that when the app's own top bar already holds some of it.
+  const moreFoot = manifest.phone?.moreFoot ? new Set<string>(manifest.phone.moreFoot) : null;
+  const inMore = (id: string) => !moreFoot || moreFoot.has(id);
   const phoneFoot = (
     <Column fillWidth gap="8">
-      {header}
-      {footRows}
+      {inMore("workspace") ? header : null}
+      {moreFoot ? footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail")) : footRows}
     </Column>
   );
 

@@ -4,6 +4,7 @@ import {
   appAppearanceValues,
   appFootItems,
   appManifestVersion,
+  appMoreFootItems,
   appSlotNames,
 } from "./manifest.js";
 
@@ -464,6 +465,19 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         error("type", "phone.onScroll", 'onScroll is "shrink", "hide" or "none".');
       if (m.phone.pullToRefresh !== undefined && typeof m.phone.pullToRefresh !== "boolean")
         error("type", "phone.pullToRefresh", "pullToRefresh is true or false.");
+      if (m.phone.moreFoot !== undefined) {
+        if (!Array.isArray(m.phone.moreFoot))
+          error("type", "phone.moreFoot", "moreFoot is a list.");
+        else
+          m.phone.moreFoot.forEach((id: unknown, i: number) => {
+            if (!(appMoreFootItems as readonly unknown[]).includes(id))
+              error(
+                "type",
+                `phone.moreFoot[${i}]`,
+                `"${String(id)}" is not one of ${appMoreFootItems.join(", ")}.`,
+              );
+          });
+      }
     }
   }
 
