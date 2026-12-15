@@ -6,9 +6,10 @@ import {
   appExampleManifest,
   appSettingsSections,
   createDemoAccountAdapter,
+  HelpMenu,
   resolveAppNav,
 } from "@once-ui-system/blocks";
-import { Column, Grid, Heading, StatTile, Text } from "@once-ui-system/core";
+import { Column, Grid, Heading, Row, StatTile, Text } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -85,6 +86,7 @@ export default function AppShellProof() {
           badges: { inbox: 3 },
           notifications: { unread: 2 },
           onFeedback: () => {},
+          feedbackUnread: true,
           onSignOut: () => {},
           settingsSections,
           preferences,
@@ -100,7 +102,11 @@ export default function AppShellProof() {
         }}
       >
         <Column maxWidth="l" paddingX="32" paddingY="40" gap="32">
-          <Heading textVariant="display-strong-xs">{page?.label ?? "Home"}</Heading>
+          <Row fillWidth vertical="center" horizontal="between" gap="16">
+            <Heading textVariant="display-strong-xs">{page?.label ?? "Home"}</Heading>
+            {/* An app's own header: one Help menu instead of a lightbulb and a megaphone. */}
+            <HelpMenu onFeedback={() => {}} onChangelog={() => {}} docs="/docs" unread />
+          </Row>
           <Grid columns="3" s={{ columns: "1" }} gap="16">
             <StatTile label="Visitors" value="12,480" />
             <StatTile label="Subscribers" value="3,912" />
