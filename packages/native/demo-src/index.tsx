@@ -19,7 +19,8 @@ const screen =
   param === "post" ||
   param === "settings" ||
   param === "chat" ||
-  param === "inbox"
+  param === "inbox" ||
+  param === "workspaces"
     ? param
     : "card";
 const root = document.getElementById("root");

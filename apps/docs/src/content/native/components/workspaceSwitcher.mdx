@@ -1,0 +1,75 @@
+---
+title: "WorkspaceSwitcher"
+summary: "Switch between workspaces, venues or sites from a sheet, for React Native."
+updatedAt: "2026-12-15"
+docs: "once-ui/native/components/workspaceSwitcher.mdx"
+github: "packages/native/src/components/WorkspaceSwitcher.tsx"
+navLabel: "WorkspaceSwitcher"
+navIcon: "components"
+status: "unreleased"
+---
+
+`WorkspaceSwitcher` switches between the workspaces, organizations, venues or sites a person belongs to. The trigger shows the current one; the list opens as a sheet from the bottom of the screen, as the [web WorkspaceSwitcher](/components/workspaceSwitcher) does on a phone. It pins the current item on top, groups the rest under headings with counts, searches once the list is long, and ends with a create button.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { WorkspaceSwitcher } from "@once-ui-system/native";
+
+const VENUES = [
+  { value: "morning-coffee", label: "Morning Coffee", description: "Owner", group: "venues" },
+  { value: "fjell", label: "Fjell Vans", description: "Admin", group: "venues" },
+  { value: "halden", label: "Halden & Co", description: "Client", group: "clients" },
+];
+
+export function VenueSwitcher({ venue, onVenue }: { venue: string; onVenue: (slug: string) => void }) {
+  return (
+    <WorkspaceSwitcher
+      items={VENUES}
+      value={venue}
+      onValueChange={onVenue}
+      groups={[
+        { id: "venues", label: "Venues" },
+        { id: "clients", label: "Clients" },
+      ]}
+      onCreate={() => {}}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Grouped"
+  }
+]} />
+
+## In the app's menu
+
+As in the web apps' sidebar, put it at the top of the menu `Drawer`, above the `Nav`, with `size="s"` to match a compact Nav's 32-point rows. A header with no room for the name takes `iconOnly`, or your own `trigger` (it is given `onClick`).
+
+## Differences from the web
+
+- The list is always a bottom sheet; there is no dropdown and no `mobileBelow` or `minWidth`.
+- Inside a Sidebar rail core shows the avatar alone; here that is `iconOnly`.
+- The search field is not focused when the sheet opens, so the keyboard does not cover the list.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `WorkspaceSwitcherItem[]` | | `{ value, label, description?, src?, prefix?, group?, keywords?, disabled? }`. Required. |
+| `value`, `defaultValue` | `string` | | The current item. |
+| `onValueChange` | `(value: string) => void` | | Another item was picked. |
+| `groups` | `{ id, label }[]` | | Headings, in order. |
+| `pinCurrent` | `boolean` | `true` | The current item on top. |
+| `counts` | `boolean` | `true` | Counts on the headings. |
+| `searchAbove` | `number \| false` | `6` | Search once there are more items. |
+| `loading` | `boolean` | `false` | Placeholders while loading. |
+| `onCreate` | `() => void` | | A create button at the foot. |
+| `footer` | `ReactNode` | | More at the foot. |
+| `trigger` | `ReactNode` | | Replaces the trigger; given `onClick`. |
+| `size` | `"s" \| "m"` | `"m"` | The trigger's height. |
+| `iconOnly` | `boolean` | `false` | The avatar alone as the trigger. |
+| `open`, `defaultOpen`, `onOpenChange` | | | The sheet. |
+| `labels` | `WorkspaceSwitcherLabels` | English | `title`, `current`, `search`, `noMatch`, `empty`, `loading`, `pick`, `create`. |
