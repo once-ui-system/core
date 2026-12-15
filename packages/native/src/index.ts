@@ -271,6 +271,13 @@ export { TypingIndicator, type TypingIndicatorProps } from "./components/TypingI
 export { touchSlop } from "./components/touch";
 export { User, type UserProps } from "./components/User";
 export { WorkingIndicator, type WorkingIndicatorProps } from "./components/WorkingIndicator";
+export {
+  WorkspaceSwitcher,
+  type WorkspaceSwitcherGroup,
+  type WorkspaceSwitcherItem,
+  type WorkspaceSwitcherLabels,
+  type WorkspaceSwitcherProps,
+} from "./components/WorkspaceSwitcher";
 export { workingVerbs } from "./components/workingVerbs";
 export type { IconNode } from "./icons/types";
 export {

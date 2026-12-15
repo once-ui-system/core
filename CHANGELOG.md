@@ -16,6 +16,11 @@ item (see `ROADMAP.md`, Week 4).
 ### Added
 
 - `Slider` for editor panels. `origin` sets where the fill starts, so a bipolar control (Exposure -5…5, Temperature) fills from 0 either way, with a tick on the track (default and `row` variants). `variant="inline"` puts label, track and value on one line, so the thumb never covers the label; `--slider-label-width` and `--slider-value-width` line up a stack's tracks. With `size="xs"` the track's row is 24px high with a mouse (40px on touch) instead of 40px.
+- `Table` has a phone layout. Below the `s` breakpoint each row is a list item instead of a table clipped at the right edge: the title and a trailing cell (a status) on the first line with the row's actions, a subtitle line, and short meta cells joined with " · ". A column's new `phone` role (`"title" | "subtitle" | "meta" | "trailing" | "hide"`) places it; unset, the first column is the title, a column named like a status (or else the last of three or more) is trailing and the rest are meta, so nothing drops out unseen. Selection, row clicks, actions and editing keep working; sorting moves to a "Sort by" select (new `TableLabels` `sortBy`, `sortNone`, `ascending`, `descending`, in every locale pack). CSS, so the server render is right. `phoneLayout="scroll"` keeps the old sideways-scrolling table.
+
+### Changed
+
+- A disabled `ToggleButton` (and so a disabled `NavItem` or filter toggle) has no grey fill any more, only dim text and a not-allowed cursor. The fill looked like the selected state, which is also grey, so a disabled option read as chosen. Selected keeps its grey fill; a selected option that is also disabled keeps a faint one.
 
 ## [3.6.1] - 2026-12-15
 
@@ -39,6 +44,7 @@ default), and every `npx` command names the scoped package. `blocks` is 3.6.1 to
 
 ### Fixed
 
+- Hydration error (React #418) on two-core machines, such as CI runners and low-end phones, on pages with an animated `fx` effect. `useReducedMotion` read the device's cores in its first render, so `shouldAnimate` was true on the server and false in the browser, and anything drawn only while animating (`TiltFx`'s light, new in 3.6.0) appeared on one side only. It now reads the device after mount.
 - `MediaLibrary` and `MediaPicker` on phones. The folder tree turns into one scrolling row of folder toggles instead of taking the top third of the screen. Search gets the full row with Upload as an icon button beside it. Tiles go three to a row. The picker's Cancel and Choose share the footer's width, with Choose on the right. Wide screens are unchanged.
 - blocks `resolveAppNav` (and so `AppShell`) leaves out a nav group whose children are all hidden by `can`, `feature` or `role`. It used to show as a plain entry opening a page the person couldn't use.
 - Phone fixes from Chrome on iOS. `TabBarMore`'s sheet no longer scrolls sideways when a place has a long one-word label: tiles may shrink, and the label breaks. A bottom `Drawer` no longer runs under Chrome's bottom toolbar or the on-screen keyboard: it measures what covers the layout viewport from the visual viewport, and its height limits use `dvh`. A horizontal `Scroller` (and so `SegmentedControl`'s default scroll) no longer scrolls or clips vertically by a pixel or two (`overflow-y: hidden` on the row).

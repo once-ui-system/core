@@ -233,6 +233,10 @@ export const ar: LocaleLabels = {
     clearFilters: "مسح عوامل التصفية",
     results: (count) => (count === 1 ? "نتيجة واحدة" : `${count} نتائج`),
     edit: "تعديل",
+    sortBy: "ترتيب حسب",
+    sortNone: "الترتيب الافتراضي",
+    ascending: "تصاعدي",
+    descending: "تنازلي",
   },
   tagInput: {
     remove: (tag) => `إزالة الوسم ${tag}`,
