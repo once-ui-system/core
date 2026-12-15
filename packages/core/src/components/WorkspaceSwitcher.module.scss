@@ -17,3 +17,17 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* In a rail folded to icons the trigger is a square as wide as a nav row,
+   so its mark sits on the rail's centre line with the nav icons. */
+.railTrigger {
+  --rail-row: calc(var(--static-space-32) + var(--static-space-4));
+  width: var(--rail-row);
+  min-width: var(--rail-row);
+  padding-inline: 0;
+  justify-content: center;
+}
+
+.railTrigger > :first-child {
+  flex: 0 0 auto;
+}
