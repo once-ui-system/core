@@ -35,6 +35,7 @@ default), and every `npx` command names the scoped package. `blocks` is 3.6.1 to
 
 ### Fixed
 
+- Hydration error (React #418) on two-core machines, such as CI runners and low-end phones, on pages with an animated `fx` effect. `useReducedMotion` read the device's cores in its first render, so `shouldAnimate` was true on the server and false in the browser, and anything drawn only while animating (`TiltFx`'s light, new in 3.6.0) appeared on one side only. It now reads the device after mount.
 - `MediaLibrary` and `MediaPicker` on phones. The folder tree turns into one scrolling row of folder toggles instead of taking the top third of the screen. Search gets the full row with Upload as an icon button beside it. Tiles go three to a row. The picker's Cancel and Choose share the footer's width, with Choose on the right. Wide screens are unchanged.
 - blocks `resolveAppNav` (and so `AppShell`) leaves out a nav group whose children are all hidden by `can`, `feature` or `role`. It used to show as a plain entry opening a page the person couldn't use.
 - Phone fixes from Chrome on iOS. `TabBarMore`'s sheet no longer scrolls sideways when a place has a long one-word label: tiles may shrink, and the label breaks. A bottom `Drawer` no longer runs under Chrome's bottom toolbar or the on-screen keyboard: it measures what covers the layout viewport from the visual viewport, and its height limits use `dvh`. A horizontal `Scroller` (and so `SegmentedControl`'s default scroll) no longer scrolls or clips vertically by a pixel or two (`overflow-y: hidden` on the row).
