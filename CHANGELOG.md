@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `Slider` for editor panels. `origin` sets where the fill starts, so a bipolar control (Exposure -5…5, Temperature) fills from 0 either way, with a tick on the track (default and `row` variants). `variant="inline"` puts label, track and value on one line, so the thumb never covers the label; `--slider-label-width` and `--slider-value-width` line up a stack's tracks. With `size="xs"` the track's row is 24px high with a mouse (40px on touch) instead of 40px.
+
 ## [3.6.1] - 2026-12-15
 
 Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`
