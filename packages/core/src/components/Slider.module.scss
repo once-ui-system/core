@@ -1,4 +1,5 @@
 @use "../styles/density.scss" as density;
+@use "../styles/tint.scss" as tint;
 
 .container {
   user-select: none;
@@ -156,6 +157,8 @@
 // variant="row": the whole pill is the slider. The fill shows the value, a
 // thin handle marks its edge and grows while the row is hovered or dragged.
 .row {
+  @include tint.scope;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -178,7 +181,8 @@
   inset-inline-start: var(--slider-fill-from, 0%);
   z-index: -1;
   border-radius: inherit;
-  background-color: var(--neutral-alpha-medium);
+  // Grey, or the colour of a `data-tint` around it (styles/tint.scss).
+  background-color: var(--tint-fill, var(--neutral-alpha-medium));
   pointer-events: none;
   transition: background-color 0.15s ease-out;
 }
@@ -196,7 +200,7 @@
   &:dir(rtl) {
     transform: translate(var(--static-space-12), -50%);
   }
-  background-color: var(--neutral-on-background-weak);
+  background-color: var(--tint-handle, var(--neutral-on-background-weak));
   pointer-events: none;
   transition:
     width 0.12s ease-out,
@@ -212,22 +216,22 @@
 
 @media (hover: hover) {
   .row:not(.disabled):hover .rowFill {
-    background-color: var(--neutral-alpha-strong);
+    background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
   }
 
   .row:not(.disabled):hover .rowHandle {
     width: var(--static-space-4);
-    background-color: var(--neutral-on-background-strong);
+    background-color: var(--tint-text, var(--neutral-on-background-strong));
   }
 }
 
 .row.dragging .rowFill {
-  background-color: var(--neutral-alpha-strong);
+  background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
 }
 
 .row.dragging .rowHandle {
   width: var(--static-space-4);
-  background-color: var(--neutral-on-background-strong);
+  background-color: var(--tint-text, var(--neutral-on-background-strong));
 }
 
 .row:has(.input:focus-visible) {
