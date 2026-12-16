@@ -13,6 +13,41 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-16
+
+Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an
+unread dot, Docs) replaces the separate feedback and changelog icons, `AppShell` keeps Help in the
+rail on wide screens and puts it in the phone's top bar, and `phone.moreFoot` trims what the More
+sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `origin`, an
+`inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
+selected, and avatars in a folded rail sit on the icons' centre line. `Slider` also takes `tone`
+and ticks on touch at its ends and origin, and `data-tint` (or `StyleScope`'s `tint`) colours every
+selected control inside it. Streamed AI answers get `useTextStream` (an even, word-by-word
+reveal of fetch, SSE or NDJSON with stop and retry) and `Markdown`/`StreamingMarkdown` in `/mdx`
+(no parser to install, no raw HTML, half-written endings drawn safely). In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
+and `choices`, and on phones `AppShell`'s surface runs under the tab bar. `blocks` is 3.7.0 too
+(needs core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
+
+### Added
+
+- Streaming text for AI answers, with no new dependency. `useTextStream` reads a `fetch` response, server-sent events, NDJSON, a `ReadableStream` or any async iterable and reveals the text at an even pace that speeds up as text piles up, by whole words, with `stop`, `retry`, `append`/`finish` for apps that parse their own stream, and instant text under reduced motion. `@once-ui-system/core/mdx` adds `Markdown`, which renders a Markdown string (headings, lists, quotes, fenced code, GFM tables, links, images, bare URLs) through the MDX elements without raw HTML and with only safe link targets, and `StreamingMarkdown`, which draws a half-written end as it will end up (an open code fence as code, a table once its delimiter row is in, a link's label until the link closes, `**bold` as bold) with a caret after the last character. `parseMarkdown` and `safeHref` are exported for custom renderers.
+- Landing pages get one styled call to action. The agent guide for landing pages (`marketing-hero` bundle, `once-ui landing structures`) now asks for a `hover` on the hero's and the closing CTA's primary button, picked for the world (`pixel` for screens and tools, `pulse` for live work, `shine` for premium goods, `glow` for night and neon, `sweep` for bold editorial, `rise` for warm places), and every other button plain. blocks: a landing plan's `style.ctaHover` puts it on the kit's stages and `ClosingCta` (`once-ui landing check` warns when it is missing), and `HeroSection` and `CtaSection` take `primaryHover`.
+- blocks: `HelpMenu`, one Help button for an app's header in place of a row of unlabelled icons (a lightbulb for feedback, a megaphone for the changelog). Its menu names each row: Send feedback, What's new, Docs, plus any `Option`s you pass. `unread` puts a dot on the button and on What's new. `onFeedback` and `onChangelog` open the app's own widget. `AppShell` takes `adapters.feedbackUnread` for the same dot on the rail's Help and its What's new row. On phones `AppShell` puts this Help button at the end of the top bar (beside the app's `main.header`, or alone), and the More sheet no longer repeats Help; wider screens keep Help in the rail's foot.
+- blocks: `phone.moreFoot` in app.json says what the phone More sheet repeats under its tiles from the rail: `workspace`, `rail` (the `rail.aboveFoot` slot) and `nav.foot` items. Everything by default. An app with its own phone top bar lists only what that bar lacks (`["help", "account"]`), so the sheet stops showing the switcher, AI chat and notifications twice.
+- `Slider` takes `tone` (brand, accent, info, success, warning, danger, neutral), as `ToggleButton` does: it tints the `row` variant's pill and handle, or the track's fill.
+- `Slider` ticks on touch screens (through `haptic()`) when a drag reaches `min` or `max`, or lands on or crosses `origin`; never on every step, and not for a mouse or the keys. `haptics={false}` turns it off.
+- `data-tint="brand" | "accent" | "neutral"` on `<html>` or any container colours selected and filled controls inside it: ToggleButton's selected state (chips, NavItem's current row, SegmentedControl's options and pill) and the `row` Slider. The nearest one wins, so a neutral panel can sit in a brand page. `StyleScope` takes `tint`. A control's own `tone` outranks it, `tone="neutral"` included; ToggleButton and Nav no longer default `tone` to `"neutral"`, so with no tint and no tone they look as before. Switch, Checkbox and the default Slider track keep their colours.
+- `Slider` for editor panels. `origin` sets where the fill starts, so a bipolar control (Exposure -5…5, Temperature) fills from 0 either way, with a tick on the track (default and `row` variants). `variant="inline"` puts label, track and value on one line, so the thumb never covers the label; `--slider-label-width` and `--slider-value-width` line up a stack's tracks. With `size="xs"` the track's row is 24px high with a mouse (40px on touch) instead of 40px.
+- `Table` has a phone layout. Below the `s` breakpoint each row is a list item instead of a table clipped at the right edge: the title and a trailing cell (a status) on the first line with the row's actions, a subtitle line, and short meta cells joined with " · ". A column's new `phone` role (`"title" | "subtitle" | "meta" | "trailing" | "hide"`) places it; unset, the first column is the title, a column named like a status (or else the last of three or more) is trailing and the rest are meta, so nothing drops out unseen. Selection, row clicks, actions and editing keep working; sorting moves to a "Sort by" select (new `TableLabels` `sortBy`, `sortNone`, `ascending`, `descending`, in every locale pack). CSS, so the server render is right. `phoneLayout="scroll"` keeps the old sideways-scrolling table.
+
+### Changed
+
+- blocks: `MascotPanel`'s five amounts (Roundness, Width, eye Size, Spacing, Height) are whole-row sliders with the name in the track and the value as a percentage; Height, a range around zero, fills from zero. The eye picker's row is called Shape (it sat under the Eyes heading as "Eyes" again). A Medium row picks vector, fur, plush, clay, pixel, low poly or toon (Surface hides for fur, low poly and toon, which paint their own body). A Seed row grows the look from a typed word, as `<Mascot seed>` does, keeping accessories, medium and how it works. `choices={{ accessories, mediums }}` offers only a product's own set. Inline row labels in StylePanel and MascotPanel keep to one line ("Eye color"); the control beside them gives way.
+- In a `Sidebar` folded to its icon rail, the `WorkspaceSwitcher` trigger is a nav-row-wide square, and `AppShell`'s account avatar sits in an icon-wide box, so both avatars line up on the rail's centre line with the nav icons (they sat 5px and 2px to the right).
+- A More sheet tile breaks its label between words ("Rental / calendar") instead of hyphenating a word that fits on its own line ("calen-dar"). A word that can't fit still breaks.
+- A disabled `ToggleButton` (and so a disabled `NavItem` or filter toggle) has no grey fill any more, only dim text and a not-allowed cursor. The fill looked like the selected state, which is also grey, so a disabled option read as chosen. Selected keeps its grey fill; a selected option that is also disabled keeps a faint one.
+- blocks: on a phone with a tab bar, `AppShell`'s surface runs on under the bar to the bottom of the page instead of ending in a rounded edge with the bar on a strip of backdrop below it. Content scrolls under the bar; the surface's bottom padding lets the last row clear it.
+
 ## [3.6.1] - 2026-12-15
 
 Patch. Fixes found by the apps on 3.6.0: `Avatar` no longer throws with both `src` and `value`

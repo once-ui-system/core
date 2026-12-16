@@ -1,4 +1,5 @@
 @use "../styles/density.scss" as density;
+@use "../styles/tint.scss" as tint;
 
 .container {
   user-select: none;
@@ -6,6 +7,9 @@
 }
 
 .sliderWrapper {
+  position: relative;
+  // The hit area: 40px, or 24px for xs on a fine pointer (editor panels).
+  height: var(--slider-hit, var(--static-space-40));
   cursor: grab;
 
   &.disabled {
@@ -29,7 +33,8 @@
 .fill {
   position: absolute;
   top: 0;
-  inset-inline-start: 0;
+  // From the origin (`origin`, else the start) to the value.
+  inset-inline-start: var(--slider-fill-from, 0%);
   height: 100%;
   background-color: var(--brand-solid-medium);
   pointer-events: none;
@@ -105,6 +110,11 @@
   --slider-thumb: var(--static-space-12);
   --slider-track: var(--static-space-2);
   --slider-row: var(--static-space-32);
+
+  // A compact panel row with a mouse; touch keeps the 40px target.
+  @media (pointer: fine) {
+    --slider-hit: var(--static-space-24);
+  }
 }
 
 @mixin s {
@@ -147,6 +157,8 @@
 // variant="row": the whole pill is the slider. The fill shows the value, a
 // thin handle marks its edge and grows while the row is hovered or dragged.
 .row {
+  @include tint.scope;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -166,10 +178,11 @@
 .rowFill {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: 0;
+  inset-inline-start: var(--slider-fill-from, 0%);
   z-index: -1;
   border-radius: inherit;
-  background-color: var(--neutral-alpha-medium);
+  // Grey, or the colour of a `data-tint` around it (styles/tint.scss).
+  background-color: var(--tint-fill, var(--neutral-alpha-medium));
   pointer-events: none;
   transition: background-color 0.15s ease-out;
 }
@@ -187,7 +200,7 @@
   &:dir(rtl) {
     transform: translate(var(--static-space-12), -50%);
   }
-  background-color: var(--neutral-on-background-weak);
+  background-color: var(--tint-handle, var(--neutral-on-background-weak));
   pointer-events: none;
   transition:
     width 0.12s ease-out,
@@ -203,22 +216,22 @@
 
 @media (hover: hover) {
   .row:not(.disabled):hover .rowFill {
-    background-color: var(--neutral-alpha-strong);
+    background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
   }
 
   .row:not(.disabled):hover .rowHandle {
     width: var(--static-space-4);
-    background-color: var(--neutral-on-background-strong);
+    background-color: var(--tint-text, var(--neutral-on-background-strong));
   }
 }
 
 .row.dragging .rowFill {
-  background-color: var(--neutral-alpha-strong);
+  background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
 }
 
 .row.dragging .rowHandle {
   width: var(--static-space-4);
-  background-color: var(--neutral-on-background-strong);
+  background-color: var(--tint-text, var(--neutral-on-background-strong));
 }
 
 .row:has(.input:focus-visible) {
@@ -230,6 +243,151 @@
   background-color: var(--danger-alpha-medium);
 }
 
+// `origin`: a tick where the fill starts, for a bipolar control.
+.origin {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--slider-origin);
+  width: var(--static-space-2);
+  height: calc(var(--slider-track, var(--static-space-4)) + var(--static-space-8));
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-full);
+  background-color: var(--neutral-on-background-weak);
+  pointer-events: none;
+
+  &:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+}
+
+// From an origin inside the row the fill is a plain band, not a pill end,
+// and the handle sits on the value itself.
+.rowFill[data-origin] {
+  border-radius: 0;
+}
+
+.row:has(.rowFill[data-origin]) .rowHandle {
+  transform: translate(-50%, -50%);
+}
+
+.row .origin {
+  height: 36%;
+  opacity: 0.5;
+}
+
+// variant="inline": label, track, value on one line; the thumb stays clear
+// of the label. Stacks line up on --slider-label-width.
+.inline {
+  min-height: var(--slider-hit, var(--static-space-40));
+}
+
+.inlineLabel {
+  flex: 0 0 var(--slider-label-width, 6rem);
+  min-width: 0;
+}
+
+.inlineValue {
+  // A fixed column, so a stack's tracks end together whatever the values.
+  flex: 0 0 var(--slider-value-width, 3.5rem);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
 .message {
   padding-inline: var(--static-space-4);
+}
+
+// `tone` tints the fill, as ToggleButton's `tone` tints its selected state.
+// Each tone class sets the palette; the rules are written once.
+.tone-brand {
+  --slider-tone-solid: var(--brand-solid-medium);
+  --slider-tone-fill: var(--brand-alpha-medium);
+  --slider-tone-fill-strong: var(--brand-alpha-strong);
+  --slider-tone-text: var(--brand-on-background-strong);
+  --slider-tone-handle: var(--brand-on-background-medium);
+}
+
+.tone-accent {
+  --slider-tone-solid: var(--accent-solid-medium);
+  --slider-tone-fill: var(--accent-alpha-medium);
+  --slider-tone-fill-strong: var(--accent-alpha-strong);
+  --slider-tone-text: var(--accent-on-background-strong);
+  --slider-tone-handle: var(--accent-on-background-medium);
+}
+
+.tone-neutral {
+  --slider-tone-solid: var(--neutral-solid-medium);
+  --slider-tone-fill: var(--neutral-alpha-medium);
+  --slider-tone-fill-strong: var(--neutral-alpha-strong);
+  --slider-tone-text: var(--neutral-on-background-strong);
+  --slider-tone-handle: var(--neutral-on-background-medium);
+}
+
+.tone-info {
+  --slider-tone-solid: var(--info-solid-medium);
+  --slider-tone-fill: var(--info-alpha-medium);
+  --slider-tone-fill-strong: var(--info-alpha-strong);
+  --slider-tone-text: var(--info-on-background-strong);
+  --slider-tone-handle: var(--info-on-background-medium);
+}
+
+.tone-success {
+  --slider-tone-solid: var(--success-solid-medium);
+  --slider-tone-fill: var(--success-alpha-medium);
+  --slider-tone-fill-strong: var(--success-alpha-strong);
+  --slider-tone-text: var(--success-on-background-strong);
+  --slider-tone-handle: var(--success-on-background-medium);
+}
+
+.tone-warning {
+  --slider-tone-solid: var(--warning-solid-medium);
+  --slider-tone-fill: var(--warning-alpha-medium);
+  --slider-tone-fill-strong: var(--warning-alpha-strong);
+  --slider-tone-text: var(--warning-on-background-strong);
+  --slider-tone-handle: var(--warning-on-background-medium);
+}
+
+.tone-danger {
+  --slider-tone-solid: var(--danger-solid-medium);
+  --slider-tone-fill: var(--danger-alpha-medium);
+  --slider-tone-fill-strong: var(--danger-alpha-strong);
+  --slider-tone-text: var(--danger-on-background-strong);
+  --slider-tone-handle: var(--danger-on-background-medium);
+}
+
+.toned {
+  .fill {
+    background-color: var(--slider-tone-solid);
+  }
+
+  .rowFill {
+    background-color: var(--slider-tone-fill);
+  }
+
+  .rowHandle {
+    background-color: var(--slider-tone-handle);
+  }
+
+  .row.dragging .rowFill {
+    background-color: var(--slider-tone-fill-strong);
+  }
+
+  .row.dragging .rowHandle {
+    background-color: var(--slider-tone-text);
+  }
+
+  @media (hover: hover) {
+    .row:not(.disabled):hover .rowFill {
+      background-color: var(--slider-tone-fill-strong);
+    }
+
+    .row:not(.disabled):hover .rowHandle {
+      background-color: var(--slider-tone-text);
+    }
+  }
+}
+
+// The error state outranks a tone.
+.toned.error .rowFill {
+  background-color: var(--danger-alpha-medium);
 }

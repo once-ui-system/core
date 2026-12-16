@@ -33,6 +33,12 @@ export {
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
 export {
+  Combobox,
+  type ComboboxLabels,
+  type ComboboxOption,
+  type ComboboxProps,
+} from "./components/Combobox";
+export {
   ConfirmButton,
   type ConfirmButtonLabels,
   type ConfirmButtonProps,
@@ -251,6 +257,7 @@ export {
   type TabsProps,
 } from "./components/Tabs";
 export { Tag, type TagProps } from "./components/Tag";
+export { TagInput, type TagInputLabels, type TagInputProps } from "./components/TagInput";
 export { Heading, type HeadingProps, Text, type TextProps } from "./components/Text";
 export {
   ThemeSwitcher,

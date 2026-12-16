@@ -45,7 +45,9 @@ const BUNDLES: Record<string, number> = {
 
 // 6,900 (9 Dec 2026): LabelsProvider's slice names every component's labels
 // type, and DatePicker's presets and FileTree's labels land in it with 3.5.
-const SLICE_MAX = 6_900;
+// 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
+// ascending, descending) in TableLabels.
+const SLICE_MAX = 7_000;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -67,7 +69,18 @@ const SLICE_MEDIAN = 800;
 // +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
 // +3,000 (13 Dec 2026): the notification center (NotificationBell,
 // NotificationPanel, NotificationRow) and Dropdown's `sheet`.
-const SLICE_TOTAL = 349_500;
+// +200 (15 Dec 2026): Table's phone layout (`phone`, `phoneLayout`), which
+// left preview 13 bytes over, and Slider's `origin` and `inline` variant.
+// +300 (15 Dec 2026): app.json `phone.moreFoot` in AppShell's slice.
+// +600 (15 Dec 2026): blocks HelpMenu's slice (one Help button for app headers)
+// and AppShell's `feedbackUnread` adapter.
+// +200 (16 Dec 2026): the landing CTA hover (`hover` on ClosingCta,
+// `primaryHover` on HeroSection and CtaSection).
+// +700 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows, Slider `tone`.
+// +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
+// +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
+// renderer for AI answers.
+const SLICE_TOTAL = 353_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

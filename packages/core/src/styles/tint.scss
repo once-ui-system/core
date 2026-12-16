@@ -1,0 +1,57 @@
+// `data-tint`, for component modules. Emits no CSS of its own.
+//
+// `data-tint="brand" | "accent" | "neutral"` on <html> or any container sets
+// the colour of selected and filled controls inside it (ToggleButton's
+// selected state, the nav's current row, SegmentedControl's pill, the row
+// Slider) without a `tone` on each. A component includes `scope` on its root
+// class and reads the variables with its own grey as the fallback:
+//
+//   background: var(--tint-selected, var(--neutral-alpha-medium));
+//
+// The nearest `data-tint` wins up to two levels deep (a neutral panel inside
+// a brand page). A component's own `tone` outranks it.
+
+@mixin palette($scheme) {
+  --tint-selected: var(--#{$scheme}-alpha-weak);
+  --tint-selected-hover: var(--#{$scheme}-alpha-medium);
+  --tint-selected-border: var(--static-transparent);
+  --tint-fill: var(--#{$scheme}-alpha-medium);
+  --tint-fill-strong: var(--#{$scheme}-alpha-strong);
+  --tint-text: var(--#{$scheme}-on-background-strong);
+  --tint-icon: var(--#{$scheme}-on-background-weak);
+  --tint-handle: var(--#{$scheme}-on-background-medium);
+}
+
+// Back to each component's own grey: `initial` makes var() take its fallback.
+@mixin reset {
+  --tint-selected: initial;
+  --tint-selected-hover: initial;
+  --tint-selected-border: initial;
+  --tint-fill: initial;
+  --tint-fill-strong: initial;
+  --tint-text: initial;
+  --tint-icon: initial;
+  --tint-handle: initial;
+}
+
+@mixin scope {
+  [data-tint="brand"] & {
+    @include palette(brand);
+  }
+
+  [data-tint="accent"] & {
+    @include palette(accent);
+  }
+
+  [data-tint] [data-tint="brand"] & {
+    @include palette(brand);
+  }
+
+  [data-tint] [data-tint="accent"] & {
+    @include palette(accent);
+  }
+
+  [data-tint] [data-tint="neutral"] & {
+    @include reset;
+  }
+}

@@ -160,6 +160,7 @@ const LANDING_KIT = [
 const APP_SHELL = [
   "AppAppearance",
   "AppShell",
+  "HelpMenu",
   "adjustableAppearance",
   "appAccountSections",
   "appAppearanceValues",
@@ -171,6 +172,7 @@ const APP_SHELL = [
   "appManifestKeys",
   "appManifestSchema",
   "appManifestVersion",
+  "appMoreFootItems",
   "appSettingsSections",
   "appShellLabelsHu",
   "appSlotNames",

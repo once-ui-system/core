@@ -15,6 +15,8 @@ export interface HeroSectionProps extends SectionBaseProps {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  /** The primary button's `hover`. */
+  primaryHover?: string;
   image?: string;
   imageAlt?: string;
   /**
@@ -56,6 +58,7 @@ export function HeroSection(props: HeroSectionProps) {
         primaryHref={props.primaryHref}
         secondaryLabel={props.secondaryLabel}
         secondaryHref={props.secondaryHref}
+        hover={props.primaryHover}
         resolveHref={props.resolveHref}
       />
     </>
@@ -217,6 +220,7 @@ export function HeroSection(props: HeroSectionProps) {
             primaryHref={props.primaryHref}
             secondaryLabel={props.secondaryLabel}
             secondaryHref={props.secondaryHref}
+            hover={props.primaryHover}
             resolveHref={props.resolveHref}
           />
         </Row>

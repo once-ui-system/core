@@ -350,7 +350,12 @@ function WorkspaceSwitcher({
   const avatar = size === "s" ? "xs" : "s";
 
   const defaultTrigger = rail ? (
-    <Button variant="tertiary" size={size} aria-label={name} className={styles.trigger}>
+    <Button
+      variant="tertiary"
+      size={size}
+      aria-label={name}
+      className={`${styles.trigger} ${styles.railTrigger}`}
+    >
       {pending ? (
         <Skeleton shape="circle" size={avatar} />
       ) : current ? (

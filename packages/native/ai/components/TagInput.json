@@ -1,0 +1,45 @@
+{
+ "name": "TagInput",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A field that turns what is typed into tags.",
+ "mixins": [
+  "InputProps"
+ ],
+ "reactNative": [
+  "TextInputProps"
+ ],
+ "props": {
+  "value": "string[]",
+  "defaultValue": "readonly string[]",
+  "onValueChange": "(value: string[]) => void",
+  "labels": "TagInputLabels"
+ },
+ "resolvedMixins": {
+  "InputProps": {
+   "style": "ViewStyle",
+   "disabled": "boolean",
+   "prefix": "ReactNode",
+   "label": "string",
+   "size": "TShirtSizes",
+   "error": "boolean",
+   "errorMessage": "ReactNode",
+   "description": "ReactNode",
+   "suffix": "ReactNode",
+   "variant": "\"default\" | \"ghost\"",
+   "corners": "\"none\" | \"top\" | \"right\" | \"bottom\" | \"left\" | \"top-left\" | \"top-right\" | \"bottom-right\" | \"bottom-left\"",
+   "span": "number",
+   "characterCount": "boolean",
+   "inputStyle": "TextStyle",
+   "type": "InputType",
+   "reveal": "boolean",
+   "loading": "boolean",
+   "onValueChange": "(value: string) => void"
+  }
+ },
+ "types": {
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "InputType": "\"text\" | \"password\" | \"email\" | \"tel\" | \"url\" | \"number\" | \"search\"",
+  "TagInputLabels": "{ remove?: (tag: string) => string; removed?: (tag: string) => string }",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}

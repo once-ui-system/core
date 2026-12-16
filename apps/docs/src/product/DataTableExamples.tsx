@@ -194,6 +194,30 @@ export function DataTableToolbarExample() {
   );
 }
 
+// On a phone each row is a list item: the customer leads, the status sits at
+// the end of its line, and the invoice number, date and amount follow as meta.
+const phoneColumns: TableColumn<Invoice>[] = columns.map((column) =>
+  column.key === "customer"
+    ? { ...column, phone: "title" }
+    : column.key === "id"
+      ? { ...column, phone: "meta" }
+      : column,
+);
+
+export function DataTablePhoneExample() {
+  return (
+    <Table
+      aria-label="Invoices on a phone"
+      columns={phoneColumns}
+      rows={INVOICES.slice(0, 6)}
+      getRowId={(invoice) => invoice.id}
+      getRowLabel={(invoice) => `Select ${invoice.id}`}
+      selectable
+      actions={[{ icon: "download", label: "Download", onClick: () => {} }]}
+    />
+  );
+}
+
 /** Stands in for an API that searches and filters as well. */
 function queryInvoices({ page, perPage, sort, search, filters }: TableQuery) {
   const query = search.trim().toLowerCase();

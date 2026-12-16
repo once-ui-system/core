@@ -145,7 +145,7 @@ Breakpoints, padding, background, border, radius, sizes and `hide` exist only on
     - `Card` is for **interactive** surfaces only (`href` or `onClick`). Static panels (pricing tiers, testimonials, stat boxes) = `Column`/`Row` with the surface recipe (#8), not `Card`
     - Image/video → `Media`, not `img`
     - Links → `SmartLink` / `Button href`, not `a`
-    - Status dot → `StatusIndicator`; progress → `ProgressBar`; loading → `Spinner` / `Skeleton`
+    - Status → a `Tag` with a tone and a text label (a `StatusIndicator` dot only beside its label, never alone); progress → `ProgressBar`; loading → `Spinner` / `Skeleton`
     - Labels/metadata → `Tag` (`variant="announce"` + `href` for the "New" pill above a hero; `selected` (+ `onClick`) or `onRemove` for a filter toggle), `Kbd`, `InlineCode`. Badge and Chip are Tag in 3.0
     - Tabs → `Tabs` > `TabList` > `Tab` with a `TabPanel` per value (`orientation="vertical"` for a settings nav). `SegmentedControl` picks a value; it is not a tab set
     - Mobile nav, filters, a side sheet → `Drawer` (`side`, `size`); it brings the focus trap, scroll lock and Escape a hand-made overlay misses

@@ -13,6 +13,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { useVirtualList, type VirtualAlign } from "../hooks/useVirtualList.js";
 import { type ColumnHide, columnHideClasses } from "../internal/columnHide.js";
@@ -75,6 +76,15 @@ interface TableColumnEdit<T> {
   disabled?: (row: T, index: number) => boolean;
 }
 
+/**
+ * Where a column's cell goes when a row is a list item on a phone
+ * (`phoneLayout="list"`, the default, below the `s` breakpoint): `title` the
+ * row's first line, `trailing` at its end (a status, an amount), `subtitle` a
+ * full second line, `meta` short facts joined with " · " under it, `hide`
+ * left out on the phone only.
+ */
+type TablePhoneRole = "title" | "subtitle" | "meta" | "trailing" | "hide";
+
 interface TableColumn<T> {
   /**
    * Names the column: its React key, the `key` a sort reports and, when the
@@ -119,6 +129,13 @@ interface TableColumn<T> {
    * `cell` while it is not being edited.
    */
   edit?: TableColumnEdit<T>;
+  /**
+   * The cell's place in a row on a phone, where rows are list items (see
+   * `phoneLayout`). Unset, the first column is the title, a column named like
+   * a status (or else, with three or more columns, the last) is trailing, and
+   * the others are meta: nothing drops out unless a column says `"hide"`.
+   */
+  phone?: TablePhoneRole;
 }
 
 /** A button in the actions column at the end of every row. */
@@ -178,6 +195,14 @@ interface TableLabels extends PaginationLabels {
   results: (count: number) => string;
   /** Added to an editable cell's name, and names its field. Default "Edit". */
   edit: string;
+  /** The phone layout's sort select. Default "Sort by". */
+  sortBy: string;
+  /** Its option for the rows' own order. Default "Default order". */
+  sortNone: string;
+  /** Added to a column's name in that select. Default "ascending". */
+  ascending: string;
+  /** As `ascending`. Default "descending". */
+  descending: string;
 }
 
 const DEFAULT_LABELS: Pick<
@@ -194,6 +219,10 @@ const DEFAULT_LABELS: Pick<
   | "clearFilters"
   | "results"
   | "edit"
+  | "sortBy"
+  | "sortNone"
+  | "ascending"
+  | "descending"
 > = {
   selectRow: "Select row",
   pagination: "Pagination",
@@ -207,6 +236,10 @@ const DEFAULT_LABELS: Pick<
   clearFilters: "Clear filters",
   results: (count) => (count === 1 ? "1 result" : `${count} results`),
   edit: "Edit",
+  sortBy: "Sort by",
+  sortNone: "Default order",
+  ascending: "ascending",
+  descending: "descending",
 };
 
 interface TableProps<T>
@@ -366,6 +399,14 @@ interface TableProps<T>
   hoverable?: boolean;
   /** Tighter rows, for dense data. */
   compact?: boolean;
+  /**
+   * How the table reads below the `s` breakpoint. `"list"` (the default):
+   * each row becomes a list item laid out by its columns' `phone` roles, with
+   * a select for the sort and a select-all checkbox above the rows. `"scroll"`:
+   * the desktop table, scrolling sideways. CSS only, so it holds in the server
+   * render.
+   */
+  phoneLayout?: "list" | "scroll";
   /** The names of the controls and the states, to translate them. */
   labels?: Partial<TableLabels>;
   /** The table's accessible name. */
@@ -480,6 +521,57 @@ const columnName = <T,>(column: TableColumn<T>) =>
     ? String(column.header)
     : column.key);
 
+const STATUS_LIKE = /status|state/i;
+
+/**
+ * Each shown column's phone role: its own `phone`, or the default. The first
+ * column shown on a phone is the title; a status-like column, or else with
+ * three or more columns the last, is trailing; the rest are meta.
+ */
+function phoneRoles<T>(shown: { column: TableColumn<T> }[]): TablePhoneRole[] {
+  const own = shown.map(({ column }) => column.phone);
+  const open = (i: number) => own[i] === undefined && shown[i]?.column.hide?.s !== true;
+  const indexes = shown.map((_, i) => i);
+  const title = own.includes("title") ? -1 : (indexes.find(open) ?? -1);
+  let trailing = -1;
+  if (!own.includes("trailing")) {
+    trailing =
+      indexes.find(
+        (i) =>
+          open(i) &&
+          i !== title &&
+          (STATUS_LIKE.test(shown[i].column.key) || STATUS_LIKE.test(columnName(shown[i].column))),
+      ) ?? -1;
+    const last = shown.length - 1;
+    if (trailing < 0 && shown.length >= 3 && open(last) && last !== title) trailing = last;
+  }
+  return own.map(
+    (role, i) => role ?? (i === title ? "title" : i === trailing ? "trailing" : "meta"),
+  );
+}
+
+const PHONE_CLASS: Record<TablePhoneRole, string> = {
+  title: tableStyles.phoneTitle,
+  subtitle: tableStyles.phoneSubtitle,
+  meta: tableStyles.phoneMeta,
+  trailing: tableStyles.phoneTrailing,
+  hide: tableStyles.phoneHide,
+};
+
+/** The `s` breakpoint and below, as the stylesheet's phone list reads it. */
+const PHONE_QUERY = "(max-width: 768px)";
+const subscribePhone = (onChange: () => void) => {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const query = window.matchMedia(PHONE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const readPhone = () =>
+  typeof window !== "undefined" && Boolean(window.matchMedia?.(PHONE_QUERY).matches);
+
+/** The phone sort select's value for no sort; never a column's. */
+const NO_SORT = "__once-ui-sort-none__";
+
 /** The option a filter select clears itself with; never a value of its own. */
 const CLEAR_FILTER = "__once-ui-filter-all__";
 
@@ -563,6 +655,7 @@ function Table<T>({
   striped = false,
   hoverable = true,
   compact = false,
+  phoneLayout = "list",
   labels,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
@@ -753,13 +846,16 @@ function Table<T>({
 
   // Ascending, then descending, then back to the rows' own order. A new
   // order starts again from the first page.
-  const cycleSort = (key: string) => {
-    const next: TableSort | null =
+  const cycleSort = (key: string) =>
+    applySort(
       currentSort === null || currentSort.key !== key
         ? { key, direction: "asc" }
         : currentSort.direction === "asc"
           ? { key, direction: "desc" }
-          : null;
+          : null,
+    );
+
+  const applySort = (next: TableSort | null) => {
     if (!sortControlled) setUncontrolledSort(next);
     onSortChange?.(next);
     if (paged) setPage(1, false);
@@ -927,6 +1023,11 @@ function Table<T>({
   const noResults = filtering && visible.length === 0 && (server || entries.length > 0);
   const hasOwnControls = toolbar !== undefined && toolbar !== null && toolbar !== false;
   const hasToolbar = searchable || filterColumns.length > 0 || columnsMenu || hasOwnControls;
+  const list = phoneLayout === "list";
+  const sortColumns = columns.filter((column) => column.sortable && column.key);
+  // The sort select is a phone control only: rendered once the screen is a
+  // phone's, so a desktop keeps one tab stop per sort, its headers.
+  const phone = useSyncExternalStore(subscribePhone, readPhone, () => false);
 
   const renderHeader = ({ column }: { column: TableColumn<T> }, index: number) => {
     const sortable = Boolean(column.sortable && column.key);
@@ -992,8 +1093,14 @@ function Table<T>({
     );
   };
 
-  const cellClass = (column: TableColumn<T>) =>
-    classNames(tableStyles.td, ALIGN[column.align ?? "left"].td, columnHideClasses(column.hide));
+  const roles = list ? phoneRoles(shownColumns) : [];
+  const cellClass = (column: TableColumn<T>, shownIndex: number) =>
+    classNames(
+      tableStyles.td,
+      ALIGN[column.align ?? "left"].td,
+      columnHideClasses(column.hide),
+      list && PHONE_CLASS[roles[shownIndex] ?? "meta"],
+    );
 
   const [editing, setEditing] = useState<{ id: string; key: string; draft: string } | null>(null);
   const editCellId = (entryId: string, key: string) => `${controlsId}-edit-${entryId}-${key}`;
@@ -1099,11 +1206,11 @@ function Table<T>({
             />
           </td>
         )}
-        {shownColumns.map(({ column, position }) => (
+        {shownColumns.map(({ column, position }, shownIndex) => (
           <td
             key={column.key || position}
             className={classNames(
-              cellClass(column),
+              cellClass(column, shownIndex),
               cellClassName?.(entry.row, entry.index, position),
             )}
           >
@@ -1177,13 +1284,13 @@ function Table<T>({
       // biome-ignore lint/a11y/noAriaHiddenOnFocusable: a table row is not focusable, and these hold no controls
       <tr
         key={`skeleton-${rowNumber}`}
-        className={classNames(tableStyles.row, skeletonStyles.group)}
+        className={classNames(tableStyles.row, tableStyles.skeletonRow, skeletonStyles.group)}
         style={{ animationDelay: `${rowNumber * 80}ms` }}
         aria-hidden="true"
       >
         {selectable && <td className={classNames(tableStyles.td, styles.selectCell)} />}
         {shownColumns.map(({ column, position }, columnIndex) => (
-          <td key={column.key || position} className={cellClass(column)}>
+          <td key={column.key || position} className={cellClass(column, columnIndex)}>
             <Skeleton
               shape="line"
               size="s"
@@ -1320,6 +1427,42 @@ function Table<T>({
           </VisuallyHidden>
         </Row>
       )}
+      {list && phone && sortColumns.length > 0 && (
+        // The phone list has no header row to sort from: a select stands in.
+        <Row hide s={{ hide: false }} fillWidth horizontal="end">
+          <Row minWidth="10rem" maxWidth="16rem" fillWidth>
+            <Select
+              id={`${controlsId}-sort`}
+              size="xxs"
+              label={text.sortBy}
+              disabled={loading}
+              value={currentSort ? `${currentSort.direction}:${currentSort.key}` : ""}
+              onValueChange={(picked) => {
+                const value = Array.isArray(picked) ? picked[0] : picked;
+                if (!value || value === NO_SORT) return applySort(null);
+                const split = value.indexOf(":");
+                applySort({
+                  key: value.slice(split + 1),
+                  direction: value.slice(0, split) === "desc" ? "desc" : "asc",
+                });
+              }}
+              options={[
+                { value: NO_SORT, label: text.sortNone },
+                ...sortColumns.flatMap((column) => [
+                  {
+                    value: `asc:${column.key}`,
+                    label: `${columnName(column)}, ${text.ascending}`,
+                  },
+                  {
+                    value: `desc:${column.key}`,
+                    label: `${columnName(column)}, ${text.descending}`,
+                  },
+                ]),
+              ]}
+            />
+          </Row>
+        </Row>
+      )}
       <Flex
         // A table wider than its box scrolls, and a keyboard can only scroll
         // what it can focus: a tab stop while it overflows.
@@ -1340,6 +1483,8 @@ function Table<T>({
             [tableStyles.compact]: compact,
             [tableStyles.stickyHeader]: stickyHeader,
             [tableStyles.clickable]: Boolean(onRowClick),
+            [tableStyles.phoneList]: list,
+            [tableStyles.phoneSelectable]: list && selectable,
           })}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
@@ -1454,6 +1599,7 @@ export type {
   TableFilterValue,
   TableHandle,
   TableLabels,
+  TablePhoneRole,
   TableProps,
   TableQuery,
   TableSort,

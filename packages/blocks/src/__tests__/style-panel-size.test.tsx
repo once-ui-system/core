@@ -26,10 +26,10 @@ describe("panel size", () => {
 
   it("tightens MascotPanel's rows and shrinks its tiles at size s", () => {
     const { unmount } = render(<MascotPanel value={{ v: 1 }} />, { wrapper });
-    const roomy = rowOf("Roundness").className;
+    const roomy = rowOf("Eye color").className;
     unmount();
     const { container } = render(<MascotPanel size="s" value={{ v: 1 }} />, { wrapper });
-    expect(rowOf("Roundness").className).not.toBe(roomy);
+    expect(rowOf("Eye color").className).not.toBe(roomy);
     expect(container.firstElementChild?.className).toMatch(/small/);
   });
 });
