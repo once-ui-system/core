@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- In a `Sortable` list with `handle`, a row's own text is selectable again. Only the grip blocks selection now; without `handle` the whole row still does, since a press and hold picks it up.
 - `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
 
 ## [3.7.0] - 2026-12-16

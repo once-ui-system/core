@@ -278,6 +278,27 @@ describe("Sortable handles and disabled rows", () => {
     expect(onReorder).toHaveBeenCalledWith(["b", "a"], { id: "a", from: 0, to: 1 });
   });
 
+  it("keeps a row's text selectable when only its handle drags", () => {
+    const { container, rerender } = render(
+      <Sortable items={["a"]} handle>
+        <SortableItem id="a" label="First">
+          <SortableHandle />
+          Row text
+        </SortableItem>
+      </Sortable>,
+    );
+    const row = () => container.querySelector("[data-sortable-id]") as HTMLElement;
+    expect(row().className).not.toMatch(/pressToDrag/);
+    rerender(
+      <Sortable items={["a"]}>
+        <SortableItem id="a" label="First">
+          Row text
+        </SortableItem>
+      </Sortable>,
+    );
+    expect(row().className).toMatch(/pressToDrag/);
+  });
+
   it("makes a row with nothing focusable a tab stop", () => {
     const { container } = render(
       <Sortable items={["a"]}>
