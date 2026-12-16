@@ -1,4 +1,5 @@
 @use "../styles/density.scss" as density;
+@use "../styles/tint.scss" as tint;
 
 .container {
   user-select: none;
@@ -156,6 +157,8 @@
 // variant="row": the whole pill is the slider. The fill shows the value, a
 // thin handle marks its edge and grows while the row is hovered or dragged.
 .row {
+  @include tint.scope;
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -178,7 +181,8 @@
   inset-inline-start: var(--slider-fill-from, 0%);
   z-index: -1;
   border-radius: inherit;
-  background-color: var(--neutral-alpha-medium);
+  // Grey, or the colour of a `data-tint` around it (styles/tint.scss).
+  background-color: var(--tint-fill, var(--neutral-alpha-medium));
   pointer-events: none;
   transition: background-color 0.15s ease-out;
 }
@@ -196,7 +200,7 @@
   &:dir(rtl) {
     transform: translate(var(--static-space-12), -50%);
   }
-  background-color: var(--neutral-on-background-weak);
+  background-color: var(--tint-handle, var(--neutral-on-background-weak));
   pointer-events: none;
   transition:
     width 0.12s ease-out,
@@ -212,22 +216,22 @@
 
 @media (hover: hover) {
   .row:not(.disabled):hover .rowFill {
-    background-color: var(--neutral-alpha-strong);
+    background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
   }
 
   .row:not(.disabled):hover .rowHandle {
     width: var(--static-space-4);
-    background-color: var(--neutral-on-background-strong);
+    background-color: var(--tint-text, var(--neutral-on-background-strong));
   }
 }
 
 .row.dragging .rowFill {
-  background-color: var(--neutral-alpha-strong);
+  background-color: var(--tint-fill-strong, var(--neutral-alpha-strong));
 }
 
 .row.dragging .rowHandle {
   width: var(--static-space-4);
-  background-color: var(--neutral-on-background-strong);
+  background-color: var(--tint-text, var(--neutral-on-background-strong));
 }
 
 .row:has(.input:focus-visible) {
@@ -291,4 +295,99 @@
 
 .message {
   padding-inline: var(--static-space-4);
+}
+
+// `tone` tints the fill, as ToggleButton's `tone` tints its selected state.
+// Each tone class sets the palette; the rules are written once.
+.tone-brand {
+  --slider-tone-solid: var(--brand-solid-medium);
+  --slider-tone-fill: var(--brand-alpha-medium);
+  --slider-tone-fill-strong: var(--brand-alpha-strong);
+  --slider-tone-text: var(--brand-on-background-strong);
+  --slider-tone-handle: var(--brand-on-background-medium);
+}
+
+.tone-accent {
+  --slider-tone-solid: var(--accent-solid-medium);
+  --slider-tone-fill: var(--accent-alpha-medium);
+  --slider-tone-fill-strong: var(--accent-alpha-strong);
+  --slider-tone-text: var(--accent-on-background-strong);
+  --slider-tone-handle: var(--accent-on-background-medium);
+}
+
+.tone-neutral {
+  --slider-tone-solid: var(--neutral-solid-medium);
+  --slider-tone-fill: var(--neutral-alpha-medium);
+  --slider-tone-fill-strong: var(--neutral-alpha-strong);
+  --slider-tone-text: var(--neutral-on-background-strong);
+  --slider-tone-handle: var(--neutral-on-background-medium);
+}
+
+.tone-info {
+  --slider-tone-solid: var(--info-solid-medium);
+  --slider-tone-fill: var(--info-alpha-medium);
+  --slider-tone-fill-strong: var(--info-alpha-strong);
+  --slider-tone-text: var(--info-on-background-strong);
+  --slider-tone-handle: var(--info-on-background-medium);
+}
+
+.tone-success {
+  --slider-tone-solid: var(--success-solid-medium);
+  --slider-tone-fill: var(--success-alpha-medium);
+  --slider-tone-fill-strong: var(--success-alpha-strong);
+  --slider-tone-text: var(--success-on-background-strong);
+  --slider-tone-handle: var(--success-on-background-medium);
+}
+
+.tone-warning {
+  --slider-tone-solid: var(--warning-solid-medium);
+  --slider-tone-fill: var(--warning-alpha-medium);
+  --slider-tone-fill-strong: var(--warning-alpha-strong);
+  --slider-tone-text: var(--warning-on-background-strong);
+  --slider-tone-handle: var(--warning-on-background-medium);
+}
+
+.tone-danger {
+  --slider-tone-solid: var(--danger-solid-medium);
+  --slider-tone-fill: var(--danger-alpha-medium);
+  --slider-tone-fill-strong: var(--danger-alpha-strong);
+  --slider-tone-text: var(--danger-on-background-strong);
+  --slider-tone-handle: var(--danger-on-background-medium);
+}
+
+.toned {
+  .fill {
+    background-color: var(--slider-tone-solid);
+  }
+
+  .rowFill {
+    background-color: var(--slider-tone-fill);
+  }
+
+  .rowHandle {
+    background-color: var(--slider-tone-handle);
+  }
+
+  .row.dragging .rowFill {
+    background-color: var(--slider-tone-fill-strong);
+  }
+
+  .row.dragging .rowHandle {
+    background-color: var(--slider-tone-text);
+  }
+
+  @media (hover: hover) {
+    .row:not(.disabled):hover .rowFill {
+      background-color: var(--slider-tone-fill-strong);
+    }
+
+    .row:not(.disabled):hover .rowHandle {
+      background-color: var(--slider-tone-text);
+    }
+  }
+}
+
+// The error state outranks a tone.
+.toned.error .rowFill {
+  background-color: var(--danger-alpha-medium);
 }

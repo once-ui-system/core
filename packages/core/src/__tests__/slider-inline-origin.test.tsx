@@ -72,4 +72,13 @@ describe("Slider variant inline", () => {
     expect(track.contains(label)).toBe(false);
     await expectNoAxeViolations(container);
   });
+
+  it("tints the row's fill with a tone, and leaves it grey without one", () => {
+    const { container, rerender } = render(
+      <Slider variant="row" label="Exposure" tone="brand" value={40} onValueChange={() => {}} />,
+    );
+    expect(container.querySelector("[class*='tone-brand']")).toBeTruthy();
+    rerender(<Slider variant="row" label="Exposure" value={40} onValueChange={() => {}} />);
+    expect(container.querySelector("[class*='tone-']")).toBeNull();
+  });
 });

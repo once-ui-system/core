@@ -87,7 +87,7 @@ describe("MascotPanel", () => {
   it("remembers an uncontrolled design under storageKey", async () => {
     window.localStorage.setItem("mascot", JSON.stringify({ v: 1, eyes: "round" }));
     render(<MascotPanel storageKey="mascot" />, { wrapper });
-    const eyes = screen.getByRole("radiogroup", { name: "Eyes" });
+    const eyes = screen.getByRole("radiogroup", { name: "Shape" });
     expect(within(eyes).getByRole("radio", { name: "Round" }).getAttribute("aria-checked")).toBe(
       "true",
     );
@@ -98,6 +98,54 @@ describe("MascotPanel", () => {
       v: 1,
       eyes: "pill",
     });
+  });
+
+  it("picks a medium, and hides Surface for a medium that paints its own body", () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<MascotPanel value={{ v: 1 }} onValueChange={onValueChange} />, {
+      wrapper,
+    });
+    const media = screen.getByRole("radiogroup", { name: "Medium" });
+    expect(within(media).getByRole("radio", { name: "Vector" }).getAttribute("aria-checked")).toBe(
+      "true",
+    );
+    expect(screen.getByRole("radiogroup", { name: "Surface" })).toBeTruthy();
+    fireEvent.click(within(media).getByRole("radio", { name: "Fur" }));
+    expect(onValueChange).toHaveBeenLastCalledWith({ v: 1, medium: "fur" }, { medium: "fur" });
+    rerender(<MascotPanel value={{ v: 1, medium: "fur" }} onValueChange={onValueChange} />);
+    expect(screen.queryByRole("radiogroup", { name: "Surface" })).toBeNull();
+    rerender(<MascotPanel value={{ v: 1, medium: "clay" }} onValueChange={onValueChange} />);
+    expect(screen.getByRole("radiogroup", { name: "Surface" })).toBeTruthy();
+  });
+
+  it("grows the look from a typed seed, keeping what is worn", () => {
+    const onValueChange = vi.fn();
+    render(<MascotPanel value={{ v: 1, accessory: ["bow"] }} onValueChange={onValueChange} />, {
+      wrapper,
+    });
+    fireEvent.change(screen.getByRole("textbox", { name: "Seed" }), {
+      target: { value: "Fjell" },
+    });
+    const [next] = onValueChange.mock.lastCall ?? [];
+    expect(next.accessory).toEqual(["bow"]);
+    expect(next.color).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Seed" }), {
+      target: { value: "Fjell" },
+    });
+    expect(onValueChange.mock.lastCall?.[0]).toEqual(next);
+  });
+
+  it("offers only the accessories and mediums a product chooses", () => {
+    render(
+      <MascotPanel
+        value={{ v: 1 }}
+        choices={{ accessories: ["bow"], mediums: ["vector", "clay"] }}
+      />,
+      { wrapper },
+    );
+    const media = screen.getByRole("radiogroup", { name: "Medium" });
+    expect(within(media).getAllByRole("radio")).toHaveLength(2);
+    expect(screen.getAllByRole("button", { pressed: false }).filter((b) => b.title).length).toBe(1);
   });
 
   it("tries states and moods on the preview without saving them", () => {

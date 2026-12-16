@@ -1,7 +1,10 @@
 @use "../styles/density.scss" as density;
 @use "../styles/touch.scss" as touch;
+@use "../styles/tint.scss" as tint;
 
 .button {
+    @include tint.scope;
+
     display: flex;
     align-items: center;
     gap: var(--static-space-8);
@@ -33,9 +36,18 @@
         border-color: var(--neutral-alpha-weak);
     }
 
+    // Grey unless a `data-tint` around it names a colour (styles/tint.scss).
     &.selected {
-        background-color: var(--neutral-alpha-medium);
-        border-color: var(--neutral-alpha-weak);
+        background-color: var(--tint-selected, var(--neutral-alpha-medium));
+        border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
+        color: var(--tint-text, var(--neutral-on-background-strong));
+    }
+
+    // Icons take the tint's colour only inside one; a nested neutral leaves
+    // the variable unset, so they inherit the label's grey.
+    [data-tint="brand"] &.selected:not([data-disabled]) svg,
+    [data-tint="accent"] &.selected:not([data-disabled]) svg {
+        color: var(--tint-icon);
     }
 
     // Hovering a selected button deepens its fill, as the tones do. The plain
@@ -43,14 +55,14 @@
     // the idle-hover one and the current item looked deselected.
     @media (hover: hover) and (pointer: fine) {
         &.selected:hover:not([data-disabled]) {
-            background-color: var(--neutral-alpha-strong);
-            border-color: var(--neutral-alpha-weak);
+            background-color: var(--tint-selected-hover, var(--neutral-alpha-strong));
+            border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
         }
     }
 
     &.selected[aria-expanded="true"]:not([data-disabled]) {
-        background-color: var(--neutral-alpha-strong);
-        border-color: var(--neutral-alpha-weak);
+        background-color: var(--tint-selected-hover, var(--neutral-alpha-strong));
+        border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
     }
 
     // Disabled has no fill: a grey fill read like the selected state (also a
@@ -177,7 +189,7 @@
     border-color: var(--static-transparent);
 
     &.selected {
-        background: var(--neutral-alpha-medium);
+        background: var(--tint-selected, var(--neutral-alpha-medium));
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -187,7 +199,7 @@
         }
 
         &.selected:hover:not([data-disabled]) {
-            background: var(--neutral-alpha-strong);
+            background: var(--tint-selected-hover, var(--neutral-alpha-strong));
         }
     }
 
@@ -235,6 +247,11 @@
     --toggle-tone-medium: var(--danger-alpha-medium);
     --toggle-tone-text: var(--danger-on-background-strong);
     --toggle-tone-icon: var(--danger-on-background-weak);
+}
+
+// An explicit `tone="neutral"` keeps the grey inside a `data-tint`.
+.button.untinted.untinted.untinted {
+    @include tint.reset;
 }
 
 .toned.selected:not([data-disabled]) {
