@@ -7,7 +7,7 @@ import { useAgentControl } from "../internal/agentRegistry.js";
 import type { ChangeDetails } from "../internal/changeDetails.js";
 import { RangeSlider, type RangeSliderProps } from "../internal/RangeSlider.js";
 import { useControllableState } from "../internal/useControllableState.js";
-import type { TShirtSizes } from "../types.js";
+import type { Tone, TShirtSizes } from "../types.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { useControlLabel } from "./ControlLabelContext.js";
@@ -49,6 +49,12 @@ interface SliderFieldProps extends LeafProps {
    * with a mouse.
    */
   variant?: "default" | "row" | "inline";
+  /**
+   * Tints the fill, as `ToggleButton`'s `tone` tints its selected state: the
+   * row's pill and handle, or the track's fill. Unset, the row is grey and the
+   * track brand. One thumb only.
+   */
+  tone?: Tone;
 }
 
 /** One thumb on a native range input: the default. */
@@ -437,7 +443,8 @@ const SliderImpl = ({
   error = false,
   ...others
 }: SliderProps & { ref?: React.Ref<HTMLElement> }) => {
-  const props = { ...others, min, max, step, showValue, disabled, error } as SliderProps;
+  const { tone, ...untoned } = others as typeof others & { tone?: Tone };
+  const props = { ...untoned, min, max, step, showValue, disabled, error } as SliderProps;
   const messageId = useId();
   const { size, auto } = useFieldSizing(props.size);
   const invalid = Boolean(props.error || props.errorMessage);
@@ -453,7 +460,11 @@ const SliderImpl = ({
   ) : null;
   const shared = {
     // Left out here and on a Form, the theme's density restyles it in CSS.
-    sizeClassName: auto ? styles.auto : size === "m" ? undefined : styles[size],
+    sizeClassName:
+      classNames(
+        auto ? styles.auto : size === "m" ? undefined : styles[size],
+        tone && [styles.toned, styles[`tone-${tone}`]],
+      ) || undefined,
     footer,
     describedBy: props.errorMessage ? messageId : undefined,
   };

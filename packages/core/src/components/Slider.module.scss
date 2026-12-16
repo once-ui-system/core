@@ -292,3 +292,52 @@
 .message {
   padding-inline: var(--static-space-4);
 }
+
+// `tone` tints the fill, as ToggleButton's `tone` tints its selected state.
+// Each tone class sets the palette; the rules are written once.
+@each $tone in (brand, accent, neutral, info, success, warning, danger) {
+  .tone-#{$tone} {
+    --slider-tone-solid: var(--#{$tone}-solid-medium);
+    --slider-tone-fill: var(--#{$tone}-alpha-medium);
+    --slider-tone-fill-strong: var(--#{$tone}-alpha-strong);
+    --slider-tone-text: var(--#{$tone}-on-background-strong);
+    --slider-tone-handle: var(--#{$tone}-on-background-medium);
+  }
+}
+
+.toned {
+  .fill {
+    background-color: var(--slider-tone-solid);
+  }
+
+  .rowFill {
+    background-color: var(--slider-tone-fill);
+  }
+
+  .rowHandle {
+    background-color: var(--slider-tone-handle);
+  }
+
+  .row.dragging .rowFill {
+    background-color: var(--slider-tone-fill-strong);
+  }
+
+  .row.dragging .rowHandle {
+    background-color: var(--slider-tone-text);
+  }
+
+  @media (hover: hover) {
+    .row:not(.disabled):hover .rowFill {
+      background-color: var(--slider-tone-fill-strong);
+    }
+
+    .row:not(.disabled):hover .rowHandle {
+      background-color: var(--slider-tone-text);
+    }
+  }
+}
+
+// The error state outranks a tone.
+.toned.error .rowFill {
+  background-color: var(--danger-alpha-medium);
+}
