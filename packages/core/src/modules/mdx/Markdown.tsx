@@ -1,0 +1,246 @@
+"use client";
+
+import classNames from "clsx";
+import {
+  type ComponentProps,
+  createElement,
+  type ElementType,
+  memo,
+  type ReactNode,
+  useMemo,
+} from "react";
+import { Column } from "../../components/Column.js";
+import styles from "./Markdown.module.scss";
+import { type MdxComponents, mdxComponents } from "./mdxComponents.js";
+import {
+  type MarkdownBlock,
+  type MarkdownInline,
+  type ParseMarkdownOptions,
+  parseMarkdown,
+} from "./parseMarkdown.js";
+
+export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "children"> {
+  /** The Markdown source. */
+  children?: string;
+  /**
+   * The text is still being written: a half-written end (an open code fence,
+   * a table without its delimiter row, `[label](https://exa`, `**bold`) is
+   * drawn as it will end up instead of as broken syntax, and `caret` shows.
+   */
+  streaming?: boolean;
+  /**
+   * The caret after the last character while `streaming`. Defaults to `true`.
+   * A code block or table being written shows its own progress, so none follows it.
+   */
+  caret?: boolean;
+  /** A single newline inside a paragraph is a line break, as many chat apps read it. */
+  breaks?: ParseMarkdownOptions["breaks"];
+  /**
+   * Replaces what an element renders, keyed by tag (`p`, `a`, `pre`, `h2`…),
+   * over the MDX map's Once UI elements. A tag can map back to plain HTML
+   * (`{ h1: "h3" }`).
+   */
+  components?: Partial<MdxComponents>;
+}
+
+const Caret = () => <span className={styles.caret} aria-hidden="true" data-markdown-caret="" />;
+
+type Render = (tag: string, props: Record<string, unknown>, ...children: ReactNode[]) => ReactNode;
+
+function renderInline(nodes: MarkdownInline[], render: Render): ReactNode[] {
+  return nodes.map((node, index) => {
+    const key = index;
+    switch (node.type) {
+      case "text":
+        return node.value;
+      case "break":
+        return createElement("br", { key });
+      case "code":
+        return render("code", { key }, node.value);
+      case "strong":
+        return createElement("strong", { key }, ...renderInline(node.children, render));
+      case "em":
+        return createElement("em", { key }, ...renderInline(node.children, render));
+      case "del":
+        return createElement("del", { key }, ...renderInline(node.children, render));
+      case "link":
+        return node.href
+          ? render(
+              "a",
+              { key, href: node.href, title: node.title },
+              ...renderInline(node.children, render),
+            )
+          : createElement("span", { key }, ...renderInline(node.children, render));
+      case "image":
+        return render("img", { key, src: node.src, alt: node.alt, title: node.title });
+    }
+    return null;
+  });
+}
+
+function renderBlocks(
+  blocks: MarkdownBlock[],
+  render: Render,
+  caret: boolean,
+  tight = false,
+): ReactNode[] {
+  return blocks.map((block, index) => {
+    const last = caret && index === blocks.length - 1;
+    const end = last ? <Caret key="caret" /> : null;
+    switch (block.type) {
+      case "heading":
+        return render(
+          `h${block.level}`,
+          { key: index },
+          ...renderInline(block.children, render),
+          end,
+        );
+      case "paragraph":
+        return tight ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: a stream only appends, so a block keeps its position
+          <span key={index}>
+            {renderInline(block.children, render)}
+            {end}
+          </span>
+        ) : (
+          render("p", { key: index }, ...renderInline(block.children, render), end)
+        );
+      case "code":
+        return [
+          render(
+            "pre",
+            { key: index, "data-open": block.open || undefined },
+            createElement(
+              "code",
+              { className: block.language ? `language-${block.language}` : undefined },
+              block.value,
+            ),
+          ),
+          // biome-ignore lint/suspicious/noArrayIndexKey: a stream only appends, so a block keeps its position
+        ];
+      case "blockquote":
+        return render("blockquote", { key: index }, ...renderBlocks(block.children, render, last));
+      case "list":
+        return render(
+          block.ordered ? "ol" : "ul",
+          { key: index, start: block.ordered && block.start !== 1 ? block.start : undefined },
+          ...block.items.map((item, itemIndex) =>
+            render(
+              "li",
+              { key: itemIndex, className: block.tight ? styles.tight : undefined },
+              ...renderBlocks(
+                item,
+                render,
+                last && itemIndex === block.items.length - 1,
+                block.tight,
+              ),
+            ),
+          ),
+        );
+      case "table": {
+        const cell = (tag: "th" | "td", content: MarkdownInline[], column: number) =>
+          createElement(
+            tag,
+            {
+              key: column,
+              style: block.align[column] ? { textAlign: block.align[column] } : undefined,
+            },
+            ...renderInline(content, render),
+          );
+        return [
+          render(
+            "table",
+            { key: index },
+            createElement(
+              "thead",
+              { key: "head" },
+              createElement(
+                "tr",
+                null,
+                ...block.header.map((content, c) => cell("th", content, c)),
+              ),
+            ),
+            createElement(
+              "tbody",
+              { key: "body" },
+              ...block.rows.map((row, r) =>
+                createElement("tr", { key: r }, ...row.map((content, c) => cell("td", content, c))),
+              ),
+            ),
+          ),
+          // biome-ignore lint/suspicious/noArrayIndexKey: a stream only appends, so a block keeps its position
+        ];
+      }
+      case "hr":
+        return [render("hr", { key: index }), end];
+    }
+    return null;
+  });
+}
+
+/**
+ * Markdown rendered with Once UI: headings, paragraphs, lists, quotes, code
+ * blocks with copy, GFM tables, links and images, through the same element
+ * map as MDX content. It never renders raw HTML and drops unsafe link targets,
+ * so it is safe for text a model or a person wrote. No parser to install.
+ *
+ * ```tsx
+ * <Markdown>{post.body}</Markdown>
+ * ```
+ */
+export const Markdown = memo(function Markdown({
+  children = "",
+  streaming = false,
+  caret = true,
+  breaks,
+  components,
+  className,
+  ...flex
+}: MarkdownProps) {
+  const blocks = useMemo(
+    () => parseMarkdown(children, { partial: streaming, breaks }),
+    [children, streaming, breaks],
+  );
+  const map = useMemo(
+    () => (components ? { ...mdxComponents, ...components } : mdxComponents),
+    [components],
+  );
+  const render: Render = (tag, props, ...content) =>
+    createElement((map[tag] ?? tag) as ElementType, props, ...content);
+  const showCaret = streaming && caret;
+
+  return (
+    <Column
+      fillWidth
+      className={classNames(styles.markdown, className)}
+      aria-busy={streaming || undefined}
+      {...flex}
+    >
+      {renderBlocks(blocks, render, showCaret)}
+      {showCaret && blocks.length === 0 ? <Caret /> : null}
+    </Column>
+  );
+});
+
+export interface StreamingMarkdownProps extends Omit<MarkdownProps, "streaming"> {
+  /**
+   * Whether more text is still coming. Defaults to `true`; pass
+   * `useTextStream`'s `isStreaming` so the caret goes once the answer is done.
+   */
+  streaming?: boolean;
+}
+
+/**
+ * Markdown that is still being written, such as an AI answer: a half-written
+ * code fence, table, link or emphasis at the end never flashes as broken
+ * syntax, and a caret follows the last character. Pair it with
+ * `useTextStream` for an even reveal.
+ *
+ * ```tsx
+ * const answer = useTextStream();
+ * <StreamingMarkdown streaming={answer.isStreaming}>{answer.text}</StreamingMarkdown>
+ * ```
+ */
+export function StreamingMarkdown({ streaming = true, ...props }: StreamingMarkdownProps) {
+  return <Markdown streaming={streaming} {...props} />;
+}

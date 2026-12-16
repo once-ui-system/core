@@ -5,6 +5,8 @@
 // optional `prismjs` peer. Nothing here imports `next/*`; links and images go
 // through the adapters `@once-ui-system/core/next` installs.
 
+export type { MarkdownProps, StreamingMarkdownProps } from "./Markdown.js";
+export { Markdown, StreamingMarkdown } from "./Markdown.js";
 export type {
   MdxBlockQuoteProps,
   MdxCodeBlockProps,
@@ -38,4 +40,11 @@ export type { MdxHeadingAnchorProps } from "./MdxHeadingAnchor.js";
 export { MdxHeadingAnchor } from "./MdxHeadingAnchor.js";
 export type { MdxComponents } from "./mdxComponents.js";
 export { createMdxComponents, mdxComponents } from "./mdxComponents.js";
+export type {
+  MarkdownAlign,
+  MarkdownBlock,
+  MarkdownInline,
+  ParseMarkdownOptions,
+} from "./parseMarkdown.js";
+export { parseMarkdown, safeHref } from "./parseMarkdown.js";
 export { slugify, textOf } from "./text.js";

@@ -201,6 +201,8 @@
   "OgRoutesProvider": {"purpose":"Points OgCard and useOgData at the app's OG routes, made with createOgFetchRoute and createOgProxyRoute from core/next"},
   "ThemeProvider": {"purpose":"Root provider for theme and style, persisted; read and set with useTheme and useStyle"},
   "ToastProvider": {"purpose":"Root provider for toast notifications: renders the toast stack and gives useToast its addToast"},
+  "Markdown": {"purpose":"Renders a Markdown string (an AI answer, a comment) through the MDX elements; no raw HTML, safe links, no parser to install","importFrom":"@once-ui-system/core/mdx"},
+  "StreamingMarkdown": {"purpose":"Markdown still being written (useTextStream's text): half-written fences, tables, links never flash broken; end caret","importFrom":"@once-ui-system/core/mdx"},
   "MdxBlockQuote": {"purpose":"What `> quote` renders in the MDX map: BlockQuote with body-text lines; wrap it to restyle quotes","importFrom":"@once-ui-system/core/mdx"},
   "MdxCodeBlock": {"purpose":"What a fenced code block renders in the MDX map: CodeBlock with the fence's language and a copy button","importFrom":"@once-ui-system/core/mdx"},
   "MdxHeading": {"purpose":"What `#`–`######` render in the MDX map: a Heading with a slug id and a copy-link anchor; takes as and margins","importFrom":"@once-ui-system/core/mdx"},

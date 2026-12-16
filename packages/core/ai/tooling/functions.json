@@ -733,6 +733,12 @@
    "kind": "hook",
    "signature": "<T extends Record<string, any>>(options: StreamingViewportOptions<T>) => StreamingViewportResult<T>"
   },
+  "useTextStream": {
+   "group": "hooks",
+   "kind": "hook",
+   "signature": "(options?: UseTextStreamOptions) => TextStream",
+   "doc": "Reads streamed text (a `fetch` response, SSE, NDJSON, a `ReadableStream` or any async iterable) and reveals it at an even pace, so an AI answer reads like steady writing instead of arriving in bursts."
+  },
   "useVirtualList": {
    "group": "hooks",
    "kind": "hook",
@@ -819,6 +825,20 @@
    "kind": "value",
    "type": "MdxComponents",
    "doc": "The default map: Markdown elements rendered with Once UI, and the common Once UI components available as tags."
+  },
+  "parseMarkdown": {
+   "group": "mdx",
+   "importFrom": "@once-ui-system/core/mdx",
+   "kind": "function",
+   "signature": "(source: string, options?: ParseMarkdownOptions) => MarkdownBlock[]",
+   "doc": "Parses Markdown into blocks."
+  },
+  "safeHref": {
+   "group": "mdx",
+   "importFrom": "@once-ui-system/core/mdx",
+   "kind": "function",
+   "signature": "(raw: string) => string | null",
+   "doc": "The href Markdown may link to: http(s), mailto, tel, and relative paths or fragments."
   },
   "slugify": {
    "group": "mdx",
@@ -1988,6 +2008,10 @@
    "brand",
    "accent"
   ],
+  "ArrayBufferLike": [
+   "ArrayBuffer",
+   "SharedArrayBuffer"
+  ],
   "ArrayItem": "FormPathValue<T, P> extends ReadonlyArray<infer Item> ? Item : never",
   "ArrowNavigationOptions": {
    "layout": "!NavigationLayout",
@@ -2947,6 +2971,29 @@
    "fitTo": "!(positions: readonly LngLat[], options?: { padding?: number; maxZoom?: number }) => void"
   },
   "MapLibre": "typeof import(\"maplibre-gl\")",
+  "MarkdownAlign": [
+   "null",
+   "center",
+   "right",
+   "left"
+  ],
+  "MarkdownBlock": [
+   "{ type: \"heading\"; level: 1 | 2 | 3 | 4 | 5 | 6; children: MarkdownInline[]; }",
+   "{ type: \"paragraph\"; children: MarkdownInline[]; }",
+   "{ type: \"code\"; language: string; value: string; open: boolean; }",
+   "{ type: \"blockquote\"; children: MarkdownBlock[]; }",
+   "{ type: \"list\"; ordered: boolean; start: number; tight: boolean; items: MarkdownBlock[][]; }",
+   "{ type: \"table\"; align: MarkdownAlign[]; header: MarkdownInline[][]; rows: MarkdownInline[][][]; }",
+   "{ type: \"hr\"; }"
+  ],
+  "MarkdownInline": [
+   "{ type: \"text\"; value: string; }",
+   "{ type: \"del\" | \"em\" | \"strong\"; children: MarkdownInline[]; }",
+   "{ type: \"code\"; value: string; }",
+   "{ type: \"link\"; href: string | null; title?: string | undefined; children: MarkdownInline[]; }",
+   "{ type: \"image\"; src: string; alt: string; title?: string | undefined; }",
+   "{ type: \"break\"; }"
+  ],
   "MascotAccessory": [
    "key",
    "book",
@@ -3460,6 +3507,10 @@
    "logo": "{ upload(file: Blob): Promise<string>; remove?(): Promise<void>; }",
    "leave": "(() => Promise<void>) | undefined",
    "delete": "(() => Promise<void>) | undefined"
+  },
+  "ParseMarkdownOptions": {
+   "partial": "boolean",
+   "breaks": "boolean"
   },
   "Payout": {
    "id": "!string",
@@ -4080,6 +4131,44 @@
    "filled",
    "translucent"
   ],
+  "TextStream": {
+   "text": "!string",
+   "received": "!string",
+   "status": "!TextStreamStatus",
+   "isStreaming": "!boolean",
+   "error": "!Error | null",
+   "start": "!(input: TextStreamInput) => void",
+   "stop": "!() => void",
+   "retry": "!() => void",
+   "append": "!(delta: string) => void",
+   "finish": "!() => void",
+   "reset": "!() => void"
+  },
+  "TextStreamFormat": [
+   "text",
+   "sse",
+   "ndjson"
+  ],
+  "TextStreamInput": [
+   "string",
+   "Response",
+   "ReadableStream<string | Uint8Array<ArrayBufferLike>>",
+   "AsyncIterable<string | Uint8Array<ArrayBufferLike>>",
+   "(signal: AbortSignal) => TextStreamSource | Promise<TextStreamSource>"
+  ],
+  "TextStreamSource": [
+   "string",
+   "Response",
+   "ReadableStream<string | Uint8Array<ArrayBufferLike>>",
+   "AsyncIterable<string | Uint8Array<ArrayBufferLike>>"
+  ],
+  "TextStreamStatus": [
+   "error",
+   "done",
+   "idle",
+   "streaming",
+   "stopped"
+  ],
   "Theme": [
    "dark",
    "light",
@@ -4208,6 +4297,15 @@
   },
   "UseSettingsDialogOptions": {
    "param": "string"
+  },
+  "UseTextStreamOptions": {
+   "format": "TextStreamFormat",
+   "delta": "(event: unknown) => string | null | undefined",
+   "onEvent": "(event: unknown) => void",
+   "pace": "\"smooth\" | \"instant\" | number",
+   "by": "\"word\" | \"char\"",
+   "onDone": "(text: string) => void",
+   "onError": "(error: Error) => void"
   },
   "UseVirtualListOptions": {
    "count": "!number",

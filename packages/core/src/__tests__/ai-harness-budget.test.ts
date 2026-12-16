@@ -78,9 +78,11 @@ const SLICE_MEDIAN = 800;
 // `primaryHover` on HeroSection and CtaSection).
 // +700 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows, Slider `tone`.
 // +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
+// +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
+// renderer for AI answers.
 // +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
 // option labels, repeated in every StylePanel part's slice.
-const SLICE_TOTAL = 352_800;
+const SLICE_TOTAL = 354_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
