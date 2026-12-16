@@ -11,6 +11,19 @@ import {
 } from "react";
 import { Column } from "../../components/Column.js";
 import styles from "./Markdown.module.scss";
+import {
+  MdxBlockQuote,
+  type MdxBlockQuoteProps,
+  MdxHeading,
+  type MdxHeadingProps,
+  type MdxHeadingTag,
+  MdxHr,
+  type MdxHrProps,
+  MdxListItem,
+  type MdxListItemProps,
+  MdxParagraph,
+  type MdxParagraphProps,
+} from "./MdxElements.js";
 import { type MdxComponents, mdxComponents } from "./mdxComponents.js";
 import {
   type MarkdownBlock,
@@ -49,6 +62,28 @@ export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "chil
    */
   size?: ProseSize;
 }
+
+// The text elements at a chat message's size (`size="s"`).
+const chatHeading = (as: MdxHeadingTag) => (props: Omit<MdxHeadingProps, "as">) => (
+  <MdxHeading as={as} size="s" {...props} />
+);
+// Flagged so a quote still sets the paragraphs inside it as its own lines.
+const ChatParagraph = Object.assign(
+  (props: MdxParagraphProps) => <MdxParagraph size="s" {...props} />,
+  { mdxParagraph: true },
+);
+const chatElements: Partial<MdxComponents> = {
+  h1: chatHeading("h1"),
+  h2: chatHeading("h2"),
+  h3: chatHeading("h3"),
+  h4: chatHeading("h4"),
+  h5: chatHeading("h5"),
+  h6: chatHeading("h6"),
+  p: ChatParagraph,
+  li: (props: MdxListItemProps) => <MdxListItem size="s" {...props} />,
+  blockquote: (props: MdxBlockQuoteProps) => <MdxBlockQuote size="s" {...props} />,
+  hr: (props: MdxHrProps) => <MdxHr size="s" {...props} />,
+};
 
 const Caret = () => <span className={styles.caret} aria-hidden="true" data-markdown-caret="" />;
 
@@ -210,16 +245,17 @@ export const Markdown = memo(function Markdown({
     () => parseMarkdown(children, { partial: streaming, breaks }),
     [children, streaming, breaks],
   );
+  const prose = size ?? inherited;
   const map = useMemo(
-    () => (components ? { ...mdxComponents, ...components } : mdxComponents),
-    [components],
+    () => ({ ...mdxComponents, ...(prose === "s" ? chatElements : null), ...components }),
+    [components, prose],
   );
   const render: Render = (tag, props, ...content) =>
     createElement((map[tag] ?? tag) as ElementType, props, ...content);
   const showCaret = streaming && caret;
 
   return (
-    <ProseSizeContext.Provider value={size ?? inherited}>
+    <ProseSizeContext.Provider value={prose}>
       <Column
         fillWidth
         className={classNames(styles.markdown, className)}

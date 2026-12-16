@@ -3,6 +3,7 @@
  "group": "mdx",
  "importFrom": "@once-ui-system/core/mdx",
  "props": {
+  "size": "ProseSize",
   "as": "!MdxHeadingTag",
   "margin": "SpacingToken | number | CSSUnit | \"auto\"",
   "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -54,6 +55,10 @@
    "h4",
    "h5",
    "h6"
+  ],
+  "ProseSize": [
+   "s",
+   "m"
   ],
   "SpacingToken": [
    "s",

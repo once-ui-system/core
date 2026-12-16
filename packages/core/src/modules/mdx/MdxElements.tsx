@@ -28,7 +28,7 @@ import type { SpacingProps } from "../../interfaces.js";
 import { CodeBlock } from "../code/CodeBlock.js";
 import styles from "./MdxElements.module.scss";
 import { MdxHeadingAnchor } from "./MdxHeadingAnchor.js";
-import { useProseSize } from "./proseSize.js";
+import type { ProseSize } from "./proseSize.js";
 import { slugify, textOf } from "./text.js";
 
 /** An HTML tag MDX can render, and so a key the component map can replace. */
@@ -74,8 +74,16 @@ const body = {
 
 export type MdxHeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
+/**
+ * `"s"` sets the element as a chat message's text rather than an article's
+ * (`Markdown` passes it inside a `ChatMessage`). A plain prop, so the
+ * elements stay server components.
+ */
+type MdxSizeProps = { size?: ProseSize };
+
 export type MdxHeadingProps = MdxElementProps<"h1"> &
-  MdxSpacingProps & {
+  MdxSpacingProps &
+  MdxSizeProps & {
     /** The heading level to render. */
     as: MdxHeadingTag;
   };
@@ -105,7 +113,7 @@ const compactHeadingVariant = {
  * `rehype-slug`, say), so `HeadingNav` finds every section.
  */
 export function MdxHeading(props: MdxHeadingProps) {
-  const compact = useProseSize() === "s";
+  const compact = props.size === "s";
   const { spacing, rest } = splitSpacing(
     props,
     compact ? { marginTop: "12", marginBottom: "4" } : { marginTop: "24", marginBottom: "12" },
@@ -164,7 +172,7 @@ function isBlock(node: ReactNode): boolean {
 
 const isBlank = (node: ReactNode) => typeof node === "string" && node.trim() === "";
 
-export type MdxParagraphProps = MdxElementProps<"p"> & MdxSpacingProps;
+export type MdxParagraphProps = MdxElementProps<"p"> & MdxSpacingProps & MdxSizeProps;
 
 /**
  * Body text. A paragraph that is only an image (or another block component)
@@ -172,7 +180,7 @@ export type MdxParagraphProps = MdxElementProps<"p"> & MdxSpacingProps;
  * `<div>`, so the markup is never a `<div>` inside a `<p>`.
  */
 export function MdxParagraph(props: MdxParagraphProps) {
-  const size = useProseSize();
+  const size = props.size ?? "m";
   const { spacing, rest } = splitSpacing(
     props,
     size === "s" ? { marginTop: "4", marginBottom: "8" } : { marginTop: "8", marginBottom: "12" },
@@ -224,20 +232,21 @@ export function MdxInlineCode(props: MdxInlineCodeProps) {
   );
 }
 
-export type MdxBlockQuoteProps = MdxElementProps<"blockquote"> & MdxSpacingProps;
+export type MdxBlockQuoteProps = MdxElementProps<"blockquote"> & MdxSpacingProps & MdxSizeProps;
 
 /**
  * `> A quote` through `BlockQuote`. The quote's paragraphs stay `<p>`s, set in
  * the body text style rather than BlockQuote's heading style.
  */
 export function MdxBlockQuote(props: MdxBlockQuoteProps) {
-  const size = useProseSize();
+  const size = props.size ?? "m";
   const { spacing, rest } = splitSpacing(
     props,
     size === "s" ? { marginTop: "8", marginBottom: "12" } : { marginTop: "16", marginBottom: "24" },
   );
   const lines = Children.map(rest.children, (child) =>
-    isValidElement<MdxParagraphProps>(child) && child.type === MdxParagraph ? (
+    isValidElement<MdxParagraphProps>(child) &&
+    (child.type === MdxParagraph || (child.type as { mdxParagraph?: boolean }).mdxParagraph) ? (
       <Text
         as="p"
         textVariant={body[size].textVariant}
@@ -260,11 +269,11 @@ export function MdxBlockQuote(props: MdxBlockQuoteProps) {
   );
 }
 
-export type MdxHrProps = MdxElementProps<"hr"> & MdxSpacingProps;
+export type MdxHrProps = MdxElementProps<"hr"> & MdxSpacingProps & MdxSizeProps;
 
 /** A thematic break: `---`. */
 export function MdxHr(props: MdxHrProps) {
-  const { spacing, rest } = splitSpacing(props, { marginY: useProseSize() === "s" ? "12" : "32" });
+  const { spacing, rest } = splitSpacing(props, { marginY: props.size === "s" ? "12" : "32" });
   return <Line role="separator" className={rest.className} style={rest.style} {...spacing} />;
 }
 
@@ -291,10 +300,10 @@ export function MdxList(props: MdxListProps) {
   );
 }
 
-export type MdxListItemProps = MdxElementProps<"li"> & MdxSpacingProps;
+export type MdxListItemProps = MdxElementProps<"li"> & MdxSpacingProps & MdxSizeProps;
 
 export function MdxListItem(props: MdxListItemProps) {
-  const size = useProseSize();
+  const size = props.size ?? "m";
   const { spacing, rest } = splitSpacing(
     props,
     size === "s" ? { marginTop: "2", marginBottom: "4" } : { marginTop: "4", marginBottom: "8" },

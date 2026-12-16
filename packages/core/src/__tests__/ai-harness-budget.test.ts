@@ -84,7 +84,7 @@ const SLICE_MEDIAN = 800;
 // option labels, repeated in every StylePanel part's slice.
 // +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
 // NewsletterSignup, NewsletterSetting) and their labels type.
-const SLICE_TOTAL = 357_000;
+const SLICE_TOTAL = 357_200;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

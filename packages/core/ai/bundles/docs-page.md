@@ -147,6 +147,7 @@ Mixins: CommonProps, LeafProps, TextProps.
 - header?: boolean = true
 
 ### MdxHeading (from `@once-ui-system/core/mdx`)
+- size?: ProseSize
 - as: MdxHeadingTag
 - margin, marginLeft, marginRight, marginTop, marginBottom, marginX, marginY?: SpacingToken | number | CSSUnit | "auto"
 
@@ -444,6 +445,7 @@ type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?
 type LogoSource = string | { light: string; dark: string; }
 // type MdxHeadingTag is one of these strings: h1 h2 h3 h4 h5 h6
 // type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100
+type ProseSize = "s" | "m"
 type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
