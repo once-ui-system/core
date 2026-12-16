@@ -189,7 +189,7 @@ Mixins: LeafProps.
 - span?: number
 
 ### Dropdown
-- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected?: boolean
+- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected, sheet?: boolean
 - minWidth, maxWidth, minHeight?: number | CSSUnit
 - placement?: Placement
 - trigger: ReactNode
@@ -244,6 +244,7 @@ Mixins: LeafProps.
 - showClose, closeOnClickaway?: boolean = true
 - closeLabel?: string = Close
 - flush?: boolean = false
+- swipeToClose, handle?: boolean
 - initialFocusRef, returnFocusRef?: RefObject<HTMLElement | null>
 
 ### Column
@@ -375,7 +376,7 @@ Mixins: LeafProps.
 Mixins: LeafProps.
 - size?: TShirtSizes = m
 - icon, wordmark?: LogoSource
-- text, href?: string
+- text, href, alt?: string
 - monogram?: boolean | string
 - symbol?: IconName
 - tone?: Tone
@@ -399,6 +400,7 @@ Mixins: LeafProps.
 - direction?: "row" | "column" = row
 - labels?: ThemeSwitcherLabels
 - semantics?: "toggle" | "radio" = toggle
+- tone?: Tone = neutral
 
 ## Hooks
 
@@ -500,7 +502,7 @@ type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
 // type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
 type ButtonOption = LeafProps & { value: string; description?: ReactNode; label?: ReactNode; children?: ReactNode; horizontal?: "start" | "center" | "end" | "between"; radius?: RadiusSize; href?: string; disabled?: boolean; size?: TShirtSizes; corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"; variant?: "ghost" | "outline" | "subtle"; tone?: Tone; weight?: "default" | "strong"; rounded?: boolean; prefixIcon?: IconName; suffixIcon?: IconName; truncate?: boolean }
-// type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
+// type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
@@ -562,20 +564,20 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Textarea grows with its text by default. To start it taller, pass lines={{ min: 3 }} (add max to cap it, then it scrolls). A number such as lines={3} fixes the height, turns growing off and adds a drag handle; use it only for a fixed box.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
 
 ## Every component
 
 Use what ships before writing your own. Each has a slice at `ai/components/<Name>.md`; read the ones you need in one step. Every bundle already has Column, Row, Grid, Heading, Text, Button, IconButton, Icon, Input, Tag, Avatar, Dialog, Skeleton, VisuallyHidden, Logo, Feedback and ThemeSwitcher. Imports are from `@once-ui-system/core`, except: `(/data)` is `@once-ui-system/core/data` (likewise every `/path`), and `(fx)` and `(blocks)` are the packages `@once-ui-system/fx` and `@once-ui-system/blocks`.
 
-- **Layout**: Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
+- **Layout**: AppShell (blocks), Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
-- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
+- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
-- **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
-- **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, Skeleton, Spinner, Toast
+- **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, HelpMenu (blocks), Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, NotificationBell, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
+- **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, MascotLoader, NotificationPanel, NotificationRow, PullToRefresh, Skeleton, Spinner, Toast
 - **Lists and disclosure**: Accordion, AccordionGroup, List, ListItem, Timeline
 - **Images, media and brand marks**: Avatar, Book (blocks), Carousel, CompareImage (/media), Logo, Media, MediaAudioPlayer (/media), MediaLibrary (/media), MediaPicker (/media), MediaVideoPlayer (/media), OgCard, PhotoViewer, Scrubber (/media)
 - **People**: AvatarGroup, User
@@ -583,14 +585,14 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Chat and assistants**: ActionCard, ChatComposer, ChatMessage, ChatMessageList, ConversationItem, Mascot, MascotPanel (blocks), TypingIndicator, VoiceVisualizer, WorkingIndicator, WorkspacePanel
 - **Maps** (from `/map`): Map, MapArea, MapCircle, MapMarker, MapMarkers, MapPin, MapPopup, MapRoute
 - **Dates** (from `/calendar`): Calendar
-- **Settings**: AccountSettings (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
+- **Settings**: AccountSettings (blocks), AppAppearance (blocks), NewsletterSetting (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
 - **Theme**: StyleScope, ThemeInit
-- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
+- **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LabelsProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx)
 - **Landing page sections** (from `blocks`): AboutSection, ClosingCta, ComparisonSection, ContactSection, CountingStats, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingEffectSlot, LandingPage, LogoCloud, LogosSection, MomentBand, PricingSection, Sections, StageHeader, StatsSection, TeamSection, TestimonialsSection
-- **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
+- **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), LiquidGlass, RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
 - **Decoration**: Arrow, Background, BlobFx (fx), Effect (fx), Line, Mask, MatrixFx (fx), ParticleFx (fx), WeatherFx (fx)
 - **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles
-- **3D scenes** (from `/scene`): Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
+- **3D scenes** (from `/scene`): MapModel, Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
 - **Collaboration**: PeerCursor, PeerCursors, Reaction, Reactions
-- **Other**: FocusTrap, ScrollLock, SkipLink, VisuallyHidden
+- **Other**: AddonList (blocks), AuthFlow (blocks), BalanceCard (blocks), BillingLabelsProvider (blocks), BillingOverview (blocks), BillingProvider (blocks), CheckoutDialog (blocks), ConsentLogos (blocks), CreditsCard (blocks), FocusTrap, InvoiceList (blocks), OAuthConsent (blocks), OAuthConsentNotice (blocks), PayoutAccountCard (blocks), PayoutList (blocks), PlanPicker (blocks), ScrollLock, SkipLink, UpgradeNotice (blocks), VisuallyHidden

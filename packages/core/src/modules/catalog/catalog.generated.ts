@@ -3725,7 +3725,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
       }
     },
     "Table": {
-      "description": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states. Same-shaped records go in one Table, never a Card per row. Right-align numbers.",
+      "description": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states, a list on phones. Same-shaped records go in one Table, never a Card per row. Right-align numbers.",
       "group": "components",
       "props": {
         "type": "object",

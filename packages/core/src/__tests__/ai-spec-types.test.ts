@@ -33,6 +33,7 @@ const NOT_A_TYPE = new Set([
   "FocusEventHandler",
   "FormEvent",
   "FormEventHandler",
+  "FormData",
   "Omit",
   "Partial",
   "Promise",

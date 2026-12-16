@@ -2,7 +2,7 @@
 Shine sweeping across text; speed in ms
 Extends Text.
 Mixins: CommonProps, LeafProps, TextProps.
-- duration?: number = 1000
+- duration?: number = 2000
 - disabled, inverse?: boolean = false
 - baseOpacity?: number = 0.3
 - reducedMotion?: boolean | "auto" = auto

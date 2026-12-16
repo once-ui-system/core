@@ -29,6 +29,7 @@
   "dropdownId": "string",
   "disableTriggerClick": "boolean",
   "alignSelected": "boolean",
+  "sheet": "boolean",
   "onFocusCapture": "React.FocusEventHandler<HTMLDivElement>",
   "onBlurCapture": "React.FocusEventHandler<HTMLDivElement>"
  },

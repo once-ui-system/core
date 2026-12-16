@@ -12,13 +12,14 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - themeSwitch?: boolean = true
 - builtWith?: boolean
 - width?: "s" | "m" | "l" = l
+- layout?: "bands" | "card" = bands
 - labels?: FamilyFooterLabels
 
 ## Types
 
 ```ts
 // type BuiltInIconName: the icon names listed under Types in every bundle
-type FamilyFooterBrand = { name: string; logo?: ReactNode; href?: string; tagline?: ReactNode; action?: { label: string; href: string }; extra?: ReactNode }
+type FamilyFooterBrand = { name: string; logo?: ReactNode; mark?: string | ReactNode; href?: string; tagline?: ReactNode; action?: { label: string; href: string }; extra?: ReactNode }
 type FamilyFooterColumn = { title: string; links: FamilyFooterLink[] }
 // type FamilyFooterLabels: optional strings moreFrom productBy builtWith family navigation legal
 type FamilyFooterLink = { label: string; href: string; tag?: string }

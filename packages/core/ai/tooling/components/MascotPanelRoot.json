@@ -19,7 +19,8 @@
   "storageKey": "string",
   "labels": "MascotPanelLabels",
   "stacked": "boolean = false",
-  "size": "StylePanelSize = m"
+  "size": "StylePanelSize = m",
+  "choices": "MascotPanelChoices"
  },
  "tags": [
   "ai",
@@ -271,16 +272,21 @@
    "angry",
    "confused"
   ],
+  "MascotPanelChoices": {
+   "accessories": "readonly MascotAccessory[]",
+   "mediums": "readonly MascotMedium[]"
+  },
   "MascotPanelHeading": {
    "title": "string",
    "description": "string"
   },
   "MascotPanelLabels": {
    "groups": "Partial<Record<GroupKey, MascotPanelHeading>>",
-   "rows": "Partial< Record< | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
-   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
+   "rows": "Partial< Record< | \"seed\" | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"medium\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
+   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; medium?: Partial<Record<MascotMedium, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
    "actions": "Partial< Record< \"more\" | \"randomize\" | \"reset\" | \"copyJson\" | \"copyJsx\" | \"downloadSvg\" | \"downloadPng\", string > >",
    "preview": "string",
+   "seedPlaceholder": "string",
    "colorSwatch": "(name: string) => string"
   },
   "MascotSides": [

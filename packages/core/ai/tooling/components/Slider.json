@@ -7,6 +7,7 @@
  "props": {
   "range": "boolean",
   "value": "number | [number, number]",
+  "origin": "number",
   "defaultValue": "number | [number, number]",
   "onValueChange": "((value: number, details?: ChangeDetails) => void) | ((value: [number, number], details?: ChangeDetails) => void)",
   "onValueCommit": "(value: number) => void",
@@ -20,7 +21,9 @@
   "error": "boolean = false",
   "errorMessage": "ReactNode",
   "size": "TShirtSizes",
-  "variant": "\"default\" | \"row\"",
+  "variant": "\"default\" | \"row\" | \"inline\"",
+  "tone": "Tone",
+  "haptics": "boolean",
   "minDistance": "number",
   "thumbLabels": "[string, string]"
  },
@@ -76,6 +79,15 @@
    "l",
    "m",
    "xs"
+  ],
+  "Tone": [
+   "neutral",
+   "brand",
+   "accent",
+   "info",
+   "danger",
+   "warning",
+   "success"
   ]
  }
 }

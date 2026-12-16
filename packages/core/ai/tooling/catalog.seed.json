@@ -1187,6 +1187,21 @@
     "tags": ["settings"],
     "pairsWith": ["SettingsLayout"]
   },
+  "NewsletterOptIn": {
+    "purpose": "Unticked newsletter consent checkbox for a sign-up form",
+    "tags": ["form", "settings"],
+    "pairsWith": ["NewsletterSetting"]
+  },
+  "NewsletterSetting": {
+    "purpose": "Account settings newsletter row: Setting with a Switch",
+    "tags": ["settings"],
+    "pairsWith": ["AccountSettings"]
+  },
+  "NewsletterSignup": {
+    "purpose": "Landing newsletter card: email field and Subscribe, with a bot trap",
+    "tags": ["form", "marketing"],
+    "pairsWith": ["NewsletterOptIn"]
+  },
   "SettingsDialog": {
     "purpose": "Personal settings dialog: searchable sections, ?settings=billing deep links via useSettingsDialog, full screen on phones",
     "tags": ["settings", "navigation", "overlay"],

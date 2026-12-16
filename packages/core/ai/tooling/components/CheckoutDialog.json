@@ -1,0 +1,32 @@
+{
+ "name": "CheckoutDialog",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "open": "!boolean",
+  "onClose": "!() => void",
+  "title": "ReactNode",
+  "summary": "ReactNode",
+  "status": "!CheckoutDialogStatus",
+  "error": "ReactNode",
+  "onRetry": "() => void",
+  "completeMessage": "ReactNode",
+  "children": "ReactNode"
+ },
+ "tags": [
+  "billing",
+  "overlay"
+ ],
+ "pairsWith": [
+  "BillingProvider"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "CheckoutDialogStatus": [
+   "error",
+   "loading",
+   "ready",
+   "complete"
+  ]
+ }
+}

@@ -24,7 +24,13 @@
   "loading": "boolean = false",
   "loadingState": "React.ReactNode",
   "aria-label": "string",
-  "size": "\"s\" | \"m\" = m"
+  "size": "\"s\" | \"m\" = m",
+  "checkable": "boolean = false",
+  "checkedIds": "string[]",
+  "defaultCheckedIds": "string[]",
+  "onCheckedIdsChange": "(checkedIds: string[], item: FileTreeItem) => void",
+  "loadChildren": "(folder: FileTreeFolder) => Promise<FileTreeItem[]>",
+  "labels": "FileTreeLabels"
  },
  "tags": [
   "navigation",
@@ -167,12 +173,20 @@
    "name": "!string",
    "type": "!\"folder\"",
    "icon": "IconName",
-   "children": "!FileTreeItem[]"
+   "children": "!FileTreeItem[]",
+   "lazy": "boolean"
   },
   "FileTreeItem": [
    "FileTreeFolder",
    "FileTreeFile"
   ],
+  "FileTreeLabels": {
+   "tree": "string",
+   "empty": "string",
+   "loading": "string",
+   "loadError": "string",
+   "retry": "string"
+  },
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>"
  }
 }

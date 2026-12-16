@@ -1,0 +1,270 @@
+{
+ "name": "AppShell",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "manifest": "!AppManifest",
+  "pathname": "!string",
+  "adapters": "AppShellAdapters",
+  "slots": "Record<string, ReactNode>",
+  "saved": "SidebarCookieState",
+  "labels": "Partial<AppShellLabels>",
+  "children": "!ReactNode"
+ },
+ "tags": [
+  "layout",
+  "navigation",
+  "app"
+ ],
+ "pairsWith": [
+  "AppAppearance",
+  "SettingsDialog"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "AppAppearancePreferences": {
+   "load": "() => Promise<Partial<Record<string, string>>>",
+   "save": "!(key: string, value: string) => void | Promise<void>"
+  },
+  "AppAppearanceSetting": {
+   "default": "!string",
+   "userAdjustable": "boolean",
+   "options": "T[]"
+  },
+  "AppAppearanceSpec": {
+   "theme": "AppAppearanceSetting<AppTheme>",
+   "density": "AppAppearanceSetting<AppDensity>",
+   "scaling": "AppAppearanceSetting<AppScaling>",
+   "border": "AppAppearanceSetting<AppBorder>",
+   "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "accent": "AppAppearanceSetting<string>",
+   "persist": "\"local\" | \"account\""
+  },
+  "AppBorder": [
+   "rounded",
+   "conservative",
+   "playful"
+  ],
+  "AppCapability": [
+   "string",
+   "string[]"
+  ],
+  "AppDensity": [
+   "normal",
+   "compact",
+   "spacious"
+  ],
+  "AppFootItem": [
+   "search",
+   "help",
+   "settings",
+   "feedback",
+   "changelog",
+   "docs",
+   "notifications",
+   "account"
+  ],
+  "AppLabel": {
+   "[key: number]": "string"
+  },
+  "AppManifest": {
+   "$schema": "string",
+   "version": "!typeof appManifestVersion",
+   "app": "!{ name: string; /** An image path for the mark; left out, the name's monogram. */ logo?: string; /** Where the logo and Home go. */ home: string; }",
+   "appearance": "AppAppearanceSpec",
+   "roles": "string[]",
+   "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
+   "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
+   "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
+   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; }",
+   "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
+   "settings": "{ account?: string[]; workspace?: string[]; }",
+   "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
+   "notifications": "{ bell: boolean }",
+   "feedback": "{ provider: \"chirio\"; board: string }",
+   "docs": "string",
+   "slots": "Partial<Record<AppSlotName, string>>"
+  },
+  "AppMobileSize": [
+   "16",
+   "15",
+   "17",
+   "18"
+  ],
+  "AppMoreFootItem": [
+   "search",
+   "help",
+   "settings",
+   "feedback",
+   "changelog",
+   "docs",
+   "notifications",
+   "account",
+   "workspace",
+   "rail"
+  ],
+  "AppNavChild": {
+   "label": "!AppLabel",
+   "id": "!string",
+   "role": "string",
+   "href": "!string",
+   "badge": "string",
+   "match": "string[]",
+   "feature": "string",
+   "can": "AppCapability"
+  },
+  "AppNavItem": {
+   "id": "!string",
+   "label": "!AppLabel",
+   "icon": "!string",
+   "href": "!string",
+   "match": "string[]",
+   "feature": "string",
+   "can": "AppCapability",
+   "role": "string",
+   "badge": "string",
+   "items": "AppNavChild[]"
+  },
+  "AppNavSection": {
+   "id": "!string",
+   "label": "AppLabel",
+   "items": "!AppNavItem[]"
+  },
+  "AppScaling": [
+   "90",
+   "95",
+   "100",
+   "105",
+   "110"
+  ],
+  "AppShellAdapters": {
+   "user": "{ name: string; email?: string; avatar?: string }",
+   "workspaces": "{ items: WorkspaceSwitcherItem[]; current: string; /** Usually a navigation to the same page in the other workspace. */ onChange: (value: string) => void; /** Opens \"New workspace\"; left out, the manifest's `workspaces.create` link. */ onCreate?: () => void; }",
+   "can": "(capability: string) => boolean",
+   "feature": "(key: string) => boolean",
+   "featureIsNew": "(key: string) => boolean",
+   "role": "string",
+   "translate": "(key: string) => string",
+   "badges": "Record<string, number | undefined>",
+   "notifications": "{ unread: number; panel?: ReactNode }",
+   "onFeedback": "(view: \"feedback\" | \"changelog\") => void",
+   "feedbackUnread": "boolean",
+   "onSignOut": "() => void",
+   "commands": "Record<string, KbarItem[]>",
+   "settingsSections": "Record<string, Omit<SettingsDialogSection, \"value\">>",
+   "preferences": "AppAppearancePreferences",
+   "accent": "{ current: string; onChange: (name: string) => void }",
+   "onRefresh": "() => unknown"
+  },
+  "AppShellLabels": {
+   "nav": "!string",
+   "help": "!string",
+   "feedback": "!string",
+   "changelog": "!string",
+   "docs": "!string",
+   "search": "!string",
+   "notifications": "!string",
+   "noNotifications": "!string",
+   "settings": "!string",
+   "account": "!string",
+   "security": "!string",
+   "workspaceSettings": "!string",
+   "plans": "!string",
+   "signOut": "!string",
+   "more": "!string",
+   "newWorkspace": "!string",
+   "appearance": "!string",
+   "theme": "!string",
+   "density": "!string",
+   "scaling": "!string",
+   "mobileSize": "!string",
+   "border": "!string",
+   "accent": "!string",
+   "pages": "!string",
+   "workspaces": "!string",
+   "newTag": "!string",
+   "values": "!Record<string, string>"
+  },
+  "AppSlotName": [
+   "rail.header",
+   "rail.aboveFoot",
+   "workspace.footer",
+   "account.menu",
+   "main.banner",
+   "main.header",
+   "dock"
+  ],
+  "AppTheme": [
+   "dark",
+   "light",
+   "system"
+  ],
+  "AuthConsent": [
+   "checkbox",
+   "notice"
+  ],
+  "AuthLayout": [
+   "centered",
+   "split",
+   "fullBleed"
+  ],
+  "AuthMethod": [
+   "password",
+   "magicLink",
+   "emailCode"
+  ],
+  "AuthSignUpSpec": {
+   "consent": "AuthConsent",
+   "fields": "\"name\"[]"
+  },
+  "AuthSpec": {
+   "signIn": "string",
+   "after": "string",
+   "methods": "AuthMethod[]",
+   "providers": "string[]",
+   "signUp": "false | AuthSignUpSpec",
+   "access": "{ href: string; label?: string }",
+   "legal": "{ terms?: string; privacy?: string }",
+   "layout": "AuthLayout",
+   "twoFactor": "boolean",
+   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+  },
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "KbarItem": {
+   "id": "!string",
+   "name": "!string",
+   "section": "!string",
+   "shortcut": "string[]",
+   "keywords": "string",
+   "href": "string",
+   "perform": "() => void",
+   "icon": "IconName",
+   "description": "ReactNode",
+   "placeholder": "string"
+  },
+  "SettingsDialogSection": {
+   "group": "string",
+   "keywords": "string[]",
+   "badge": "number | ReactNode",
+   "value": "!string",
+   "label": "!ReactNode",
+   "icon": "IconName",
+   "content": "!ReactNode"
+  },
+  "SidebarCookieState": {
+   "width": "number",
+   "collapsed": "boolean"
+  },
+  "WorkspaceSwitcherItem": {
+   "value": "!string",
+   "label": "!string",
+   "description": "ReactNode",
+   "src": "string",
+   "prefix": "ReactNode",
+   "group": "string",
+   "keywords": "string[]",
+   "disabled": "boolean"
+  }
+ }
+}
