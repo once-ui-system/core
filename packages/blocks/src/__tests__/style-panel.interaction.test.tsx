@@ -12,6 +12,7 @@ import {
   StylePanelRoot,
   StylePanelShape,
   StylePanelSurface,
+  StylePanelTint,
 } from "../StylePanel.js";
 import type { StylePanelValue } from "../StylePanelSections.js";
 import { expectNoAxeViolations } from "../test/axe.js";
@@ -186,6 +187,33 @@ describe("StylePanel interaction", () => {
     expect(screen.getByRole("radiogroup", { name: "Shape" })).toBeInTheDocument();
     expect(screen.getByRole("radiogroup", { name: "Surface" })).toBeInTheDocument();
     expect(screen.getByRole("radiogroup", { name: "Marke" })).toBeInTheDocument();
+  });
+
+  it("the Tint row reports a tint and starts on neutral", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    function TintHost() {
+      const [value, setValue] = useState<StylePanelValue>({});
+      return (
+        <StylePanelRoot
+          value={value}
+          onValueChange={(next, changed) => {
+            setValue(next);
+            onChange(next, changed);
+          }}
+        >
+          <StylePanelTint />
+        </StylePanelRoot>
+      );
+    }
+    render(<TintHost />, { wrapper });
+    const group = screen.getByRole("radiogroup", { name: "Tint" });
+    expect(within(group).getByRole("radio", { name: "Neutral" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await user.click(within(group).getByRole("radio", { name: "Brand" }));
+    expect(onChange).toHaveBeenLastCalledWith({ tint: "brand" }, { tint: "brand" });
   });
 
   it("reports a segmented choice", async () => {

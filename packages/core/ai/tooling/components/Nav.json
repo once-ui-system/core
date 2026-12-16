@@ -12,7 +12,7 @@
  "props": {
   "density": "NavDensity",
   "variant": "NavVariant = solid",
-  "tone": "Tone = neutral",
+  "tone": "Tone",
   "rail": "boolean = true",
   "collapsed": "boolean = false",
   "expandOnHover": "boolean = false",

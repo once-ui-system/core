@@ -3,7 +3,7 @@ Brand mark and/or wordmark with light/dark sources and an optional link
 Mixins: LeafProps.
 - size?: TShirtSizes = m
 - icon, wordmark?: LogoSource
-- text, href?: string
+- text, href, alt?: string
 - monogram?: boolean | string
 - symbol?: IconName
 - tone?: Tone

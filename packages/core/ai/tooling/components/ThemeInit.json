@@ -15,17 +15,17 @@
  "mixinsRef": [],
  "types": {
   "BodyLineHeight": [
-   "100",
    "90",
+   "100",
    "110",
    "120"
   ],
   "BodySize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "BorderStyle": [
    "rounded",
@@ -79,6 +79,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -99,11 +100,11 @@
    "surfaceBackground": "ThemeColor"
   },
   "ScalingSize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "SchemeRampWeight": [
    "100",
@@ -183,6 +184,11 @@
   "ThemedSchemeScale": [
    "Partial<Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string>>",
    "SchemeScaleByTheme"
+  ],
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
   ],
   "TransitionStyle": [
    "none",

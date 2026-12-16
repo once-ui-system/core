@@ -215,6 +215,7 @@ const SECTIONS = [
   "Brand",
   "Accent",
   "Neutral",
+  "Tint",
   "Solid",
   "Effect",
   "Surface",

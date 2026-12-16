@@ -508,7 +508,7 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
           error(
             "appearance",
             path,
-            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border, mobileSize or accent.`,
+            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border, mobileSize, tint or accent.`,
           );
           continue;
         }

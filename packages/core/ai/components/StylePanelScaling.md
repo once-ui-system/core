@@ -8,7 +8,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 ## Types
 
 ```ts
-type ScalingSize = "100" | "90" | "110" | "95" | "105"
+type ScalingSize = "90" | "95" | "100" | "105" | "110"
 ```
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

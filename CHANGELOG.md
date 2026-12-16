@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `ThemeProvider` takes `tint` (`"neutral" | "brand" | "accent"`), written to `<html>` as `data-tint`, kept with the other style choices and applied by `ThemeInit` before the first paint. blocks: `StylePanel`'s Color group has a Tint row (`StylePanelTint`, option labels in `labels.options.tint`), and app.json's `appearance.tint` sets an app's tint, which people may change in Settings › Appearance with `userAdjustable` (en and hu labels).
+
 ### Fixed
 
 - `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.

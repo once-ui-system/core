@@ -20,7 +20,7 @@ export interface AppAppearanceProps {
 /**
  * Settings › Appearance from the app's manifest: a control for each setting
  * the app lets people change, and nothing for the ones it locks. Theme goes
- * through ThemeProvider; density, text size (on phones too) and corners through `setStyle`,
+ * through ThemeProvider; density, text size (on phones too), corners and tint through `setStyle`,
  * which writes `data-*` on `<html>` and stores it, so ThemeInit applies it
  * before the next first paint.
  */
@@ -43,6 +43,7 @@ export function AppAppearance({
     scaling: style.scaling,
     border: style.border,
     mobileSize: style.mobileSize,
+    tint: style.tint,
     accent,
   };
 
@@ -66,7 +67,14 @@ export function AppAppearance({
             key={setting.key}
             label={
               labels[
-                setting.key as "theme" | "density" | "scaling" | "mobileSize" | "border" | "accent"
+                setting.key as
+                  | "theme"
+                  | "density"
+                  | "scaling"
+                  | "mobileSize"
+                  | "border"
+                  | "tint"
+                  | "accent"
               ]
             }
             control={

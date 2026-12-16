@@ -150,6 +150,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",

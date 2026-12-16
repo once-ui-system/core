@@ -21,7 +21,7 @@ Mixins: LeafProps.
 
 ```ts
 // type BuiltInIconName: the icon names listed under Types in every bundle
-// type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
+// type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 // type Tone is one of these strings: neutral brand accent info danger warning success

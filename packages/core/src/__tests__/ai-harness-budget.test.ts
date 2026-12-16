@@ -80,7 +80,9 @@ const SLICE_MEDIAN = 800;
 // +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
 // +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
 // renderer for AI answers.
-const SLICE_TOTAL = 353_000;
+// +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
+// option labels, repeated in every StylePanel part's slice.
+const SLICE_TOTAL = 354_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

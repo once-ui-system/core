@@ -1,0 +1,101 @@
+{
+ "name": "AppAppearance",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "appearance": "AppAppearanceSpec",
+  "onChange": "(key: string, value: string) => void",
+  "accent": "string",
+  "onAccentChange": "(name: string) => void",
+  "labels": "Partial<AppShellLabels>"
+ },
+ "tags": [
+  "settings",
+  "theme"
+ ],
+ "pairsWith": [
+  "AppShell",
+  "SettingsDialog"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "AppAppearanceSetting": {
+   "default": "!string",
+   "userAdjustable": "boolean",
+   "options": "T[]"
+  },
+  "AppAppearanceSpec": {
+   "theme": "AppAppearanceSetting<AppTheme>",
+   "density": "AppAppearanceSetting<AppDensity>",
+   "scaling": "AppAppearanceSetting<AppScaling>",
+   "border": "AppAppearanceSetting<AppBorder>",
+   "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
+   "accent": "AppAppearanceSetting<string>",
+   "persist": "\"local\" | \"account\""
+  },
+  "AppBorder": [
+   "rounded",
+   "conservative",
+   "playful"
+  ],
+  "AppDensity": [
+   "normal",
+   "compact",
+   "spacious"
+  ],
+  "AppMobileSize": [
+   "16",
+   "15",
+   "17",
+   "18"
+  ],
+  "AppScaling": [
+   "90",
+   "95",
+   "100",
+   "105",
+   "110"
+  ],
+  "AppShellLabels": {
+   "nav": "!string",
+   "help": "!string",
+   "feedback": "!string",
+   "changelog": "!string",
+   "docs": "!string",
+   "search": "!string",
+   "notifications": "!string",
+   "noNotifications": "!string",
+   "settings": "!string",
+   "account": "!string",
+   "security": "!string",
+   "workspaceSettings": "!string",
+   "plans": "!string",
+   "signOut": "!string",
+   "more": "!string",
+   "newWorkspace": "!string",
+   "appearance": "!string",
+   "theme": "!string",
+   "density": "!string",
+   "scaling": "!string",
+   "mobileSize": "!string",
+   "border": "!string",
+   "tint": "!string",
+   "accent": "!string",
+   "pages": "!string",
+   "workspaces": "!string",
+   "newTag": "!string",
+   "values": "!Record<string, string>"
+  },
+  "AppTheme": [
+   "dark",
+   "light",
+   "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
+  ]
+ }
+}

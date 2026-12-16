@@ -13,6 +13,7 @@
   "primaryHref": "string",
   "secondaryLabel": "string",
   "secondaryHref": "string",
+  "primaryHover": "string",
   "image": "string",
   "imageAlt": "string",
   "visual": "ReactNode"

@@ -35,7 +35,8 @@
    "icon": "!IconName",
    "label": "!string",
    "selected": "boolean",
-   "badge": "number | boolean"
+   "badge": "number | boolean",
+   "group": "string"
   }
  }
 }

@@ -61,6 +61,7 @@ const ENGLISH = {
     "Brand",
     "Accent",
     "Neutral",
+    "Tint",
     "Style",
     "Effect",
     "Text size",
@@ -72,6 +73,9 @@ const ENGLISH = {
     "Transition",
   ],
   tabs: [
+    "Neutral",
+    "Brand",
+    "Accent",
     "Color",
     "Inverse",
     "Contrast",
@@ -149,6 +153,7 @@ const de: StylePanelLabels = {
     brand: "Marke",
     accent: "Akzent",
     neutral: "Grauton",
+    tint: "Auswahlfarbe",
     solid: "Stil",
     effect: "Effekt",
     surface: "Oberfläche",
@@ -163,6 +168,7 @@ const de: StylePanelLabels = {
     solid: { color: "Farbig", inverse: "Invertiert", contrast: "Kontrast" },
     effect: { flat: "Flach", plastic: "Plastisch", glow: "Leuchtend", cartoon: "Comic" },
     surface: { filled: "Gefüllt", translucent: "Durchscheinend" },
+    tint: { neutral: "Grau", brand: "Markenton", accent: "Akzentton" },
     transition: { all: "Alle", micro: "Mikro", macro: "Makro", none: "Keine" },
     dataStyle: { categorical: "Kategorisch", divergent: "Divergierend", sequential: "Sequenziell" },
     density: { compact: "Kompakt", normal: "Standard", spacious: "Geräumig" },
@@ -224,6 +230,9 @@ describe("StylePanel labels", () => {
     }
 
     expect(tabNames()).toEqual([
+      "Grau",
+      "Markenton",
+      "Akzentton",
       "Farbig",
       "Invertiert",
       "Kontrast",
@@ -352,7 +361,7 @@ describe("StylePanel labels", () => {
     expect(screen.getByText("Farben")).toBeInTheDocument();
     expect(screen.getByText("Customize color schemes")).toBeInTheDocument();
     expect(screen.getByText("Marke")).toBeInTheDocument();
-    expect(screen.getByText("Accent")).toBeInTheDocument();
+    expect(screen.getAllByText("Accent").length).toBeGreaterThan(0);
     expect(screen.getByRole("radio", { name: "Invertiert" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Contrast" })).toBeInTheDocument();
     expect(screen.getByRole("radio", { name: "Grauton gray" })).toBeInTheDocument();

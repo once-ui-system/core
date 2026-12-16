@@ -326,7 +326,7 @@ Visit the [ThemeSwitcher](/components/themeSwitcher) or [StylePanel](/components
 The `ThemeProvider` relies on data attributes to set theme and style preferences. Data modes are inherited from the parent and can be applied to any
 semantic HTML element, providing simple, seamless style overrides.
 
-Just add the `data-theme`, `data-neutral`, `data-brand`, `data-accent`, `data-border`, `data-surface`, `data-solid`, `data-solid-style`, `data-transition` or `data-scaling` attributes to any semantic HTML element to override its default style.
+Just add the `data-theme`, `data-neutral`, `data-brand`, `data-accent`, `data-border`, `data-surface`, `data-tint`, `data-solid`, `data-solid-style`, `data-transition` or `data-scaling` attributes to any semantic HTML element to override its default style.
 
 On `Flex`, `Row`, `Column` and `Grid`, the four you reach for most are typed props, checked against the same values as this provider: `theme` writes `data-theme`, `themeBorder` writes `data-border`, `themeSolid` writes `data-solid` and `themeSurface` writes `data-surface`. `border` and `solid` already mean colours on those components, hence the prefix.
 
@@ -421,6 +421,7 @@ and `remove` may return a promise; nothing waits on them.
     ["solidStyle", ["flat", "plastic", "glow", "cartoon"], "flat"],
     ["border", ["rounded", "playful", "conservative", "sharp"], "playful"],
     ["surface", ["filled", "translucent"], "filled"],
+    ["tint", ["neutral", "brand", "accent"], "-", "The colour of selected and filled controls. Left out, they stay grey; a control's own tone wins."],
     ["transition", ["all", "micro", "macro", "none"], "all"],
     ["scaling", ["90", "95", "100", "105", "110"], "100", "Left out, density picks it: 95, 100 or 105."],
     ["density", ["compact", "normal", "spacious"], "normal", "The size of every control given none: s, m or l."],
@@ -469,6 +470,7 @@ Returns all style options plus `setStyle`.
     ["solidStyle", "SolidStyle"],
     ["border", "BorderStyle"],
     ["surface", "SurfaceStyle"],
+    ["tint", "TintStyle"],
     ["transition", "TransitionStyle"],
     ["scaling", "ScalingSize"],
     ["density", "Density"],

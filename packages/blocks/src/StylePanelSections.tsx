@@ -31,6 +31,7 @@ import {
   type Theme,
   ThemeSwitcher,
   type ThemeSwitcherLabels,
+  type TintStyle,
   type TransitionStyle,
   useDataTheme,
   useStyle,
@@ -64,6 +65,11 @@ export interface StylePanelValue {
   solid?: SolidType;
   solidStyle?: SolidStyle;
   surface?: SurfaceStyle;
+  /**
+   * The colour of selected and filled controls (`data-tint`): neutral grey,
+   * brand or accent. Edited by the Tint row in the Color group.
+   */
+  tint?: TintStyle;
   scaling?: ScalingSize;
   /**
    * The controls' default size, `"compact"` / `"normal"` / `"spacious"`.
@@ -93,7 +99,13 @@ export interface StylePanelValue {
 /** Per-section and per-row visibility. Omitted keys default to visible. */
 export interface StylePanelVisibility {
   page?: { section?: boolean; theme?: boolean; shape?: boolean };
-  color?: { section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean };
+  color?: {
+    section?: boolean;
+    brand?: boolean;
+    accent?: boolean;
+    neutral?: boolean;
+    tint?: boolean;
+  };
   solidStyle?: { section?: boolean; solid?: boolean; effect?: boolean };
   bodyText?: { section?: boolean; size?: boolean; lineHeight?: boolean };
   advanced?: {
@@ -192,6 +204,8 @@ export interface StylePanelRowLabels {
   accent?: ReactNode;
   /** Defaults to `"Neutral"`. */
   neutral?: ReactNode;
+  /** Defaults to `"Tint"`. */
+  tint?: ReactNode;
   /** Defaults to `"Style"`. */
   solid?: ReactNode;
   /** Defaults to `"Effect"`. */
@@ -222,6 +236,8 @@ export interface StylePanelOptionLabels {
   effect?: Partial<Record<SolidStyle, ReactNode>>;
   /** Defaults to Filled and Translucent. */
   surface?: Partial<Record<SurfaceStyle, ReactNode>>;
+  /** Defaults to Neutral, Brand and Accent. */
+  tint?: Partial<Record<TintStyle, ReactNode>>;
   /** Defaults to All, Micro, Macro and None. */
   transition?: Partial<Record<TransitionStyle, ReactNode>>;
   /** Defaults to Categorical, Divergent and Sequential. */
@@ -386,6 +402,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     brand: "Brand",
     accent: "Accent",
     neutral: "Neutral",
+    tint: "Tint",
     solid: "Style",
     effect: "Effect",
     surface: "Surface",
@@ -401,6 +418,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     solid: { color: "Color", inverse: "Inverse", contrast: "Contrast" },
     effect: { flat: "Flat", plastic: "Plastic", glow: "Glow", cartoon: "Cartoon" },
     surface: { filled: "Filled", translucent: "Translucent" },
+    tint: { neutral: "Neutral", brand: "Brand", accent: "Accent" },
     transition: { all: "All", micro: "Micro", macro: "Macro", none: "None" },
     dataStyle: { categorical: "Categorical", divergent: "Divergent", sequential: "Sequential" },
     density: { compact: "Compact", normal: "Normal", spacious: "Spacious" },
@@ -440,6 +458,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     brand: "The main colour: buttons, links and highlights.",
     accent: "A second colour for small touches such as badges.",
     neutral: "The tint in the greys of text, borders and backgrounds.",
+    tint: "The colour of selected buttons, the current nav row and slider fills.",
     solid: "What fills a solid button: the colour, its inverse or high contrast.",
     effect: "The finish of solid buttons: flat, plastic, glow or cartoon.",
     surface: "Filled surfaces, or translucent ones that blur what is behind.",
@@ -593,6 +612,7 @@ function useBoundState(): Omit<StylePanelContextValue, "controlled"> {
       solid: styleContext.solid,
       solidStyle: styleContext.solidStyle,
       surface: styleContext.surface,
+      tint: styleContext.tint,
       scaling: styleContext.scaling,
       density: styleContext.density,
       transition: styleContext.transition,
@@ -1506,6 +1526,17 @@ const SurfaceRow = segmentedRow(
   "filled",
 );
 
+// The row's own selected pill takes the tint, so it previews itself.
+// The row's own selected pill takes the tint, so it previews itself.
+const TINTS = ["neutral", "brand", "accent"] as const satisfies readonly TintStyle[];
+
+const TintRow = segmentedRow(
+  "tint",
+  "tint",
+  ({ options: { tint } }) => TINTS.map((value) => ({ label: tint[value], value })),
+  "neutral",
+);
+
 const DensityRow = segmentedRow(
   "density",
   "density",
@@ -1679,6 +1710,7 @@ function ColorGroup({
       {show(rows, "brand") && <BrandRow custom={offers("brand")} />}
       {show(rows, "accent") && <AccentRow custom={offers("accent")} />}
       {show(rows, "neutral") && <NeutralRow custom={offers("neutral")} />}
+      {show(rows, "tint") && <TintRow />}
     </Group>
   );
 }
@@ -2062,6 +2094,7 @@ export {
   StylePanelStackedContext,
   SurfaceRow as StylePanelSurface,
   ThemeRow as StylePanelTheme,
+  TintRow as StylePanelTint,
   TransitionRow as StylePanelTransition,
   useGroupName,
   useStylePanel,

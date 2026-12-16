@@ -59,9 +59,11 @@
   "stickyHeader": "boolean = false",
   "virtualize": "boolean = false",
   "rowHeight": "number = 49",
+  "tableRef": "React.Ref<TableHandle>",
   "striped": "boolean = false",
   "hoverable": "boolean = true",
   "compact": "boolean = false",
+  "phoneLayout": "\"list\" | \"scroll\" = list",
   "labels": "Partial<TableLabels>",
   "aria-label": "string",
   "aria-labelledby": "string"
@@ -202,6 +204,11 @@
    "xs"
   ],
   "ColumnHide": "Partial<Record<BreakpointKey, boolean>>",
+  "ScrollBehavior": [
+   "auto",
+   "instant",
+   "smooth"
+  ],
   "TableAction": {
    "icon": "!string",
    "label": "string",
@@ -222,7 +229,8 @@
    "label": "string",
    "filter": "TableColumnFilter<T>",
    "hide": "ColumnHide",
-   "edit": "TableColumnEdit<T>"
+   "edit": "TableColumnEdit<T>",
+   "phone": "TablePhoneRole"
   },
   "TableColumnEdit": {
    "onCommit": "!(row: T, value: string, index: number) => void",
@@ -242,6 +250,9 @@
   "TableFilters": {
    "[key: string]": "TableFilterValue"
   },
+  "TableHandle": {
+   "scrollToRow": "!( id: string, options?: { align?: VirtualAlign; behavior?: ScrollBehavior }, ) => boolean"
+  },
   "TableLabels": {
    "selectAll": "!string",
    "selectRow": "!string",
@@ -255,12 +266,23 @@
    "clearFilters": "!string",
    "results": "!(count: number) => string",
    "edit": "!string",
+   "sortBy": "!string",
+   "sortNone": "!string",
+   "ascending": "!string",
+   "descending": "!string",
    "previous": "!string",
    "next": "!string",
    "first": "!string",
    "last": "!string",
    "perPage": "!string"
   },
+  "TablePhoneRole": [
+   "meta",
+   "title",
+   "hide",
+   "subtitle",
+   "trailing"
+  ],
   "TableQuery": {
    "page": "!number",
    "perPage": "!number",
@@ -280,6 +302,12 @@
    "danger",
    "warning",
    "success"
+  ],
+  "VirtualAlign": [
+   "center",
+   "end",
+   "auto",
+   "start"
   ]
  }
 }

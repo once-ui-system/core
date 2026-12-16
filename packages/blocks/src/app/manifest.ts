@@ -120,6 +120,7 @@ export const appAppearanceValues = {
   scaling: ["90", "95", "100", "105", "110"],
   border: ["conservative", "rounded", "playful"],
   mobileSize: ["15", "16", "17", "18"],
+  tint: ["neutral", "brand", "accent"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
@@ -127,12 +128,13 @@ export type AppDensity = (typeof appAppearanceValues.density)[number];
 export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
 export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
+export type AppTint = (typeof appAppearanceValues.tint)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
  * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
- * `data-border` and `data-mobile-size`, which ThemeInit applies before the
+ * `data-border`, `data-mobile-size` and `data-tint`, which ThemeInit applies before the
  * first paint.
  */
 export interface AppAppearanceSpec {
@@ -145,6 +147,12 @@ export interface AppAppearanceSpec {
    * in rem follows, touch targets included. Core's default is 16.
    */
   mobileSize?: AppAppearanceSetting<AppMobileSize>;
+  /**
+   * The colour of selected and filled controls (the nav's current row,
+   * selected chips, segmented pills, row sliders): neutral grey, the brand
+   * or the accent. Left out, they stay grey.
+   */
+  tint?: AppAppearanceSetting<AppTint>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
