@@ -446,6 +446,10 @@ export function useTextStream(options: UseTextStreamOptions = {}): TextStream {
     () => () => {
       abortRef.current?.abort();
       if (frameRef.current != null) cancelFrame(frameRef.current);
+      // Strict Mode (and a remount mid-reveal) runs this and then mounts again:
+      // a stale id here would make schedule() think a frame is still coming.
+      frameRef.current = null;
+      lastTimeRef.current = null;
     },
     [],
   );
