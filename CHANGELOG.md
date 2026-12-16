@@ -13,6 +13,19 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-16
+
+Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an
+unread dot, Docs) replaces the separate feedback and changelog icons, `AppShell` keeps Help in the
+rail on wide screens and puts it in the phone's top bar, and `phone.moreFoot` trims what the More
+sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `origin`, an
+`inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
+selected, and avatars in a folded rail sit on the icons' centre line. `Slider` also takes `tone`
+and ticks on touch at its ends and origin, and `data-tint` (or `StyleScope`'s `tint`) colours every
+selected control inside it. In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
+and `choices`, and on phones `AppShell`'s surface runs under the tab bar. `blocks` is 3.7.0 too
+(needs core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
+
 ### Added
 
 - Landing pages get one styled call to action. The agent guide for landing pages (`marketing-hero` bundle, `once-ui landing structures`) now asks for a `hover` on the hero's and the closing CTA's primary button, picked for the world (`pixel` for screens and tools, `pulse` for live work, `shine` for premium goods, `glow` for night and neon, `sweep` for bold editorial, `rise` for warm places), and every other button plain. blocks: a landing plan's `style.ctaHover` puts it on the kit's stages and `ClosingCta` (`once-ui landing check` warns when it is missing), and `HeroSection` and `CtaSection` take `primaryHover`.
