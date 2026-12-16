@@ -6,12 +6,14 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - caret?: boolean = true
 - breaks?: ParseMarkdownOptions["breaks"]
 - components?: Partial<MdxComponents>
+- size?: ProseSize
 
 ## Types
 
 ```ts
 type MdxComponents = { [key: string]?: ElementType }
 type ParseMarkdownOptions = { partial?: boolean; breaks?: boolean }
+type ProseSize = "s" | "m"
 ```
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

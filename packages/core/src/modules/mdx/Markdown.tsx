@@ -18,6 +18,7 @@ import {
   type ParseMarkdownOptions,
   parseMarkdown,
 } from "./parseMarkdown.js";
+import { type ProseSize, ProseSizeContext, useProseSize } from "./proseSize.js";
 
 export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "children"> {
   /** The Markdown source. */
@@ -41,6 +42,12 @@ export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "chil
    * (`{ h1: "h3" }`).
    */
   components?: Partial<MdxComponents>;
+  /**
+   * `"m"`, an article's body text, or `"s"`, a chat message's: body-s in the
+   * surrounding text's colour, its own line height and close spacing. Left
+   * out, it follows the place it sits in (`"s"` inside `ChatMessage`), else `"m"`.
+   */
+  size?: ProseSize;
 }
 
 const Caret = () => <span className={styles.caret} aria-hidden="true" data-markdown-caret="" />;
@@ -194,9 +201,11 @@ export const Markdown = memo(function Markdown({
   caret = true,
   breaks,
   components,
+  size,
   className,
   ...flex
 }: MarkdownProps) {
+  const inherited = useProseSize();
   const blocks = useMemo(
     () => parseMarkdown(children, { partial: streaming, breaks }),
     [children, streaming, breaks],
@@ -210,15 +219,17 @@ export const Markdown = memo(function Markdown({
   const showCaret = streaming && caret;
 
   return (
-    <Column
-      fillWidth
-      className={classNames(styles.markdown, className)}
-      aria-busy={streaming || undefined}
-      {...flex}
-    >
-      {renderBlocks(blocks, render, showCaret)}
-      {showCaret && blocks.length === 0 ? <Caret /> : null}
-    </Column>
+    <ProseSizeContext.Provider value={size ?? inherited}>
+      <Column
+        fillWidth
+        className={classNames(styles.markdown, className)}
+        aria-busy={streaming || undefined}
+        {...flex}
+      >
+        {renderBlocks(blocks, render, showCaret)}
+        {showCaret && blocks.length === 0 ? <Caret /> : null}
+      </Column>
+    </ProseSizeContext.Provider>
   );
 });
 

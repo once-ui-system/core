@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `Markdown` and `StreamingMarkdown` take `size`: `"m"` for an article's body text, `"s"` for a chat message's (body-s in the surrounding text's colour and line height, close spacing, short headings, no heading anchors). Inside a `ChatMessage` they use `"s"` without being told, so an AI reply reads like the messages around it.
 - blocks: newsletter blocks. `NewsletterOptIn` is the unticked consent box for a sign-up form, `NewsletterSignup` an email field and Subscribe as a landing card (or `variant="plain"`), with a bot trap field on by default, run by `onSubscribe(email)` or a form `action`, and `NewsletterSetting` the account settings row (a `Setting` with a `Switch`). English labels by default, `newsletterLabelsHu` in Hungarian. Subscribing stays in the app.
 - `ThemeProvider` takes `tint` (`"neutral" | "brand" | "accent"`), written to `<html>` as `data-tint`, kept with the other style choices and applied by `ThemeInit` before the first paint. blocks: `StylePanel`'s Color group has a Tint row (`StylePanelTint`, option labels in `labels.options.tint`), and app.json's `appearance.tint` sets an app's tint, which people may change in Settings › Appearance with `userAdjustable` (en and hu labels).
 

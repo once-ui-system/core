@@ -47,4 +47,5 @@ export type {
   ParseMarkdownOptions,
 } from "./parseMarkdown.js";
 export { parseMarkdown, safeHref } from "./parseMarkdown.js";
+export type { ProseSize } from "./proseSize.js";
 export { slugify, textOf } from "./text.js";
