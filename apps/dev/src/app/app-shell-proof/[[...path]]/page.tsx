@@ -85,6 +85,7 @@ export default function AppShellProof() {
           badges: { inbox: 3 },
           notifications: { unread: 2 },
           onFeedback: () => {},
+          feedbackUnread: true,
           onSignOut: () => {},
           settingsSections,
           preferences,

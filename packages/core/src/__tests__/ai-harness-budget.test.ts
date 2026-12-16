@@ -72,7 +72,9 @@ const SLICE_MEDIAN = 800;
 // +200 (15 Dec 2026): Table's phone layout (`phone`, `phoneLayout`), which
 // left preview 13 bytes over, and Slider's `origin` and `inline` variant.
 // +300 (15 Dec 2026): app.json `phone.moreFoot` in AppShell's slice.
-const SLICE_TOTAL = 350_000;
+// +600 (15 Dec 2026): blocks HelpMenu's slice (one Help button for app headers)
+// and AppShell's `feedbackUnread` adapter.
+const SLICE_TOTAL = 350_600;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
