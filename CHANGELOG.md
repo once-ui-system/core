@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
+
 ## [3.7.0] - 2026-12-16
 
 Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an
