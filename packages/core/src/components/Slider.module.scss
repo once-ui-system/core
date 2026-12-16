@@ -295,14 +295,60 @@
 
 // `tone` tints the fill, as ToggleButton's `tone` tints its selected state.
 // Each tone class sets the palette; the rules are written once.
-@each $tone in (brand, accent, neutral, info, success, warning, danger) {
-  .tone-#{$tone} {
-    --slider-tone-solid: var(--#{$tone}-solid-medium);
-    --slider-tone-fill: var(--#{$tone}-alpha-medium);
-    --slider-tone-fill-strong: var(--#{$tone}-alpha-strong);
-    --slider-tone-text: var(--#{$tone}-on-background-strong);
-    --slider-tone-handle: var(--#{$tone}-on-background-medium);
-  }
+.tone-brand {
+  --slider-tone-solid: var(--brand-solid-medium);
+  --slider-tone-fill: var(--brand-alpha-medium);
+  --slider-tone-fill-strong: var(--brand-alpha-strong);
+  --slider-tone-text: var(--brand-on-background-strong);
+  --slider-tone-handle: var(--brand-on-background-medium);
+}
+
+.tone-accent {
+  --slider-tone-solid: var(--accent-solid-medium);
+  --slider-tone-fill: var(--accent-alpha-medium);
+  --slider-tone-fill-strong: var(--accent-alpha-strong);
+  --slider-tone-text: var(--accent-on-background-strong);
+  --slider-tone-handle: var(--accent-on-background-medium);
+}
+
+.tone-neutral {
+  --slider-tone-solid: var(--neutral-solid-medium);
+  --slider-tone-fill: var(--neutral-alpha-medium);
+  --slider-tone-fill-strong: var(--neutral-alpha-strong);
+  --slider-tone-text: var(--neutral-on-background-strong);
+  --slider-tone-handle: var(--neutral-on-background-medium);
+}
+
+.tone-info {
+  --slider-tone-solid: var(--info-solid-medium);
+  --slider-tone-fill: var(--info-alpha-medium);
+  --slider-tone-fill-strong: var(--info-alpha-strong);
+  --slider-tone-text: var(--info-on-background-strong);
+  --slider-tone-handle: var(--info-on-background-medium);
+}
+
+.tone-success {
+  --slider-tone-solid: var(--success-solid-medium);
+  --slider-tone-fill: var(--success-alpha-medium);
+  --slider-tone-fill-strong: var(--success-alpha-strong);
+  --slider-tone-text: var(--success-on-background-strong);
+  --slider-tone-handle: var(--success-on-background-medium);
+}
+
+.tone-warning {
+  --slider-tone-solid: var(--warning-solid-medium);
+  --slider-tone-fill: var(--warning-alpha-medium);
+  --slider-tone-fill-strong: var(--warning-alpha-strong);
+  --slider-tone-text: var(--warning-on-background-strong);
+  --slider-tone-handle: var(--warning-on-background-medium);
+}
+
+.tone-danger {
+  --slider-tone-solid: var(--danger-solid-medium);
+  --slider-tone-fill: var(--danger-alpha-medium);
+  --slider-tone-fill-strong: var(--danger-alpha-strong);
+  --slider-tone-text: var(--danger-on-background-strong);
+  --slider-tone-handle: var(--danger-on-background-medium);
 }
 
 .toned {
