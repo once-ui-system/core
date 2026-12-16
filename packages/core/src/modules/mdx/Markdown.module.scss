@@ -1,0 +1,42 @@
+// The caret at the end of a reply that is still being written.
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-inline-start: 0.125em;
+  vertical-align: -0.125em;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+// Paragraphs inside a tight list item sit on the item's own line.
+.tight > :first-child {
+  margin-top: 0;
+}
+
+.tight > :last-child {
+  margin-bottom: 0;
+}
+
+// A reply's first and last block sit flush with the bubble around it.
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
