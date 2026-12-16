@@ -109,6 +109,8 @@ into the person's language.
 - `style`: `floating` (default, a pill) or `docked`.
 - `onScroll`: Scrolling down: `shrink` (default), `hide` or `none`.
 - `pullToRefresh`: Pull down to reload: the `onRefresh` adapter (`router.refresh`), else the page.
+- `moreFoot`: What More repeats under its tiles from the rail (`workspace`, `rail`, `nav.foot` items); everything by default.
+- `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`: `["help"]` by default, `["help", "account"]` for Help then the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
 
 ## Appearance
 

@@ -1,5 +1,5 @@
 import { iconLibrary, LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as appEntry from "../app/index.js";
@@ -295,6 +295,42 @@ describe("AppShell", () => {
     );
     expect(screen.getByText("Phone bar")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Help (What's new)" })).toBeTruthy();
+  });
+
+  it("ends the phone's top bar with Help, then the avatar, with `phone.topBar`", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true, topBar: ["help", "account"] };
+    m.slots = { ...m.slots, "main.header": "PhoneBar" };
+    const { container } = render(
+      wrap(
+        <ToastProvider>
+          <AppShell
+            manifest={m}
+            pathname="/fjell/home"
+            adapters={{ onFeedback: () => {}, user: { name: "Maya Okafor" } }}
+            slots={{ PhoneBar: <span>Phone bar</span> }}
+          >
+            <p>Page</p>
+          </AppShell>
+        </ToastProvider>,
+      ),
+    );
+    const bar = screen.getByText("Phone bar").parentElement?.parentElement as HTMLElement;
+    const buttons = within(bar).getAllByRole("button");
+    expect(buttons.map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual([
+      "Help",
+      "Maya Okafor",
+    ]);
+    // At the top the bar is part of the page; it sticks once the page scrolls.
+    expect(container.querySelector("[data-scrolled]")).toBeNull();
+    Object.defineProperty(window, "scrollY", { value: 40, configurable: true });
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(container.querySelector("[data-scrolled]")).toBeTruthy();
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+    m.phone.topBar = ["help", "avatar" as "account"];
+    expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("phone.topBar[1]");
   });
 
   it("draws the nav sections, the selected entry and the foot from the manifest", () => {
