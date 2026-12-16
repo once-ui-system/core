@@ -175,7 +175,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     roundness: "Roundness",
     aspect: "Width",
     surface: "Surface",
-    eyes: "Eyes",
+    eyes: "Shape",
     eyeSize: "Size",
     eyeSpacing: "Spacing",
     eyeHeight: "Height",
@@ -516,7 +516,10 @@ function WideRow(props: StyleRowProps) {
 /** The flat mascot as designed, for a picker's tiles. */
 const flatLook = (value: MascotDesign) => mascotDesignProps({ ...value, working: undefined });
 
-/** A number on its range, named by the row. */
+/**
+ * A number on its range as a whole-row slider: the name inside the track and
+ * the value as a percentage at its end. A range around zero fills from zero.
+ */
 function Amount({
   value,
   range: [min, max],
@@ -528,18 +531,19 @@ function Amount({
   onChange: (value: number) => void;
   name: string;
 }) {
-  const groupName = useGroupName(name);
   return (
-    <div className={styles.amount}>
-      <Slider
-        min={min}
-        max={max}
-        step={0.01}
-        value={value}
-        onValueChange={(next) => onChange(Math.round(next * 100) / 100)}
-        {...groupName}
-      />
-    </div>
+    <Slider
+      variant="row"
+      label={name}
+      fillWidth
+      min={min}
+      max={max}
+      step={0.01}
+      origin={min < 0 && max > 0 ? 0 : undefined}
+      value={value}
+      formatValue={(amount) => `${Math.round(amount * 100)}%`}
+      onValueChange={(next) => onChange(Math.round(next * 100) / 100)}
+    />
   );
 }
 
@@ -711,7 +715,7 @@ function BodyGroup({
     <Group {...useHeading("body", { title, description })} {...rest}>
       {show(rows, "color") && <ColorRow />}
       {show(rows, "roundness") && (
-        <Row label={labels.rows.roundness}>
+        <Row label={false}>
           <Amount
             name={labels.rows.roundness}
             value={look.roundness}
@@ -721,7 +725,7 @@ function BodyGroup({
         </Row>
       )}
       {show(rows, "aspect") && (
-        <Row label={labels.rows.aspect}>
+        <Row label={false}>
           <Amount
             name={labels.rows.aspect}
             value={look.aspect}
@@ -779,7 +783,7 @@ function EyesGroup({
       ).map(
         ([key, amount]) =>
           show(rows, key) && (
-            <Row key={key} label={labels.rows[key]}>
+            <Row key={key} label={false}>
               <Amount
                 name={labels.rows[key]}
                 value={amount}

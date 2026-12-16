@@ -87,7 +87,7 @@ describe("MascotPanel", () => {
   it("remembers an uncontrolled design under storageKey", async () => {
     window.localStorage.setItem("mascot", JSON.stringify({ v: 1, eyes: "round" }));
     render(<MascotPanel storageKey="mascot" />, { wrapper });
-    const eyes = screen.getByRole("radiogroup", { name: "Eyes" });
+    const eyes = screen.getByRole("radiogroup", { name: "Shape" });
     expect(within(eyes).getByRole("radio", { name: "Round" }).getAttribute("aria-checked")).toBe(
       "true",
     );

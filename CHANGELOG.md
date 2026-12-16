@@ -22,6 +22,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- blocks: `MascotPanel`'s five amounts (Roundness, Width, eye Size, Spacing, Height) are whole-row sliders with the name in the track and the value as a percentage; Height, a range around zero, fills from zero. The eye picker's row is called Shape (it sat under the Eyes heading as "Eyes" again).
 - In a `Sidebar` folded to its icon rail, the `WorkspaceSwitcher` trigger is a nav-row-wide square, and `AppShell`'s account avatar sits in an icon-wide box, so both avatars line up on the rail's centre line with the nav icons (they sat 5px and 2px to the right).
 - A More sheet tile breaks its label between words ("Rental / calendar") instead of hyphenating a word that fits on its own line ("calen-dar"). A word that can't fit still breaks.
 - A disabled `ToggleButton` (and so a disabled `NavItem` or filter toggle) has no grey fill any more, only dim text and a not-allowed cursor. The fill looked like the selected state, which is also grey, so a disabled option read as chosen. Selected keeps its grey fill; a selected option that is also disabled keeps a faint one.
