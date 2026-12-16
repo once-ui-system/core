@@ -148,7 +148,16 @@ const PACKAGES = [
   ["@once-ui-system/fx", FX, []],
   [
     "@once-ui-system/blocks",
-    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING, ...OAUTH, ...APP_SHELL, ...AUTH, ...NEWSLETTER],
+    [
+      ...BLOCKS,
+      ...PAGE_SECTIONS,
+      ...SETTINGS,
+      ...BILLING,
+      ...OAUTH,
+      ...APP_SHELL,
+      ...AUTH,
+      ...NEWSLETTER,
+    ],
     [...SECTIONS, "SettingsLabelsProvider", ...MASCOT_PANEL_PARTS],
   ],
 ] as const;
