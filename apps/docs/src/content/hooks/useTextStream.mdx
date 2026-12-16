@@ -48,10 +48,18 @@ From each event or JSON value the hook takes `delta.text` (Anthropic's stream), 
   codes={[
     {
       code:
-`const answer = useTextStream({
+`type ChatEvent = { type: "text"; delta: string } | { type: "tool"; name: string };
+
+const answer = useTextStream({
   format: "ndjson",
-  delta: (event) => (event.type === "text" ? event.delta : null),
-  onEvent: (event) => event.type === "tool" && showTool(event),
+  delta: (event) => {
+    const e = event as ChatEvent;
+    return e.type === "text" ? e.delta : null;
+  },
+  onEvent: (event) => {
+    const e = event as ChatEvent;
+    if (e.type === "tool") console.log("tool", e.name);
+  },
 });`,
       language: "tsx",
       label: "Custom events",
