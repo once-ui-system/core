@@ -1526,28 +1526,14 @@ const SurfaceRow = segmentedRow(
   "filled",
 );
 
+// The row's own selected pill takes the tint, so it previews itself.
+// The row's own selected pill takes the tint, so it previews itself.
 const TINTS = ["neutral", "brand", "accent"] as const satisfies readonly TintStyle[];
-
-function tintSwatch(scheme: TintStyle, word: ReactNode) {
-  return (
-    <Flex vertical="center" gap="12">
-      <Flex
-        background={`${scheme}-alpha-medium`}
-        border={`${scheme}-alpha-strong`}
-        width="24"
-        height="24"
-        radius="s"
-      />
-      {word}
-    </Flex>
-  );
-}
 
 const TintRow = segmentedRow(
   "tint",
   "tint",
-  ({ options: { tint } }) =>
-    TINTS.map((value) => ({ label: tintSwatch(value, tint[value]), value })),
+  ({ options: { tint } }) => TINTS.map((value) => ({ label: tint[value], value })),
   "neutral",
 );
 

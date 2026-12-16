@@ -10927,7 +10927,7 @@
     "hint": "ReactNode | false"
    }
   },
-  "StylePanelTint": {
+  "StylePanelTheme": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "mixins": [
@@ -10943,7 +10943,7 @@
     "hint": "ReactNode | false"
    }
   },
-  "StylePanelTheme": {
+  "StylePanelTint": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "mixins": [
