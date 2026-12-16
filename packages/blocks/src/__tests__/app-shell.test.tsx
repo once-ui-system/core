@@ -1,4 +1,4 @@
-import { iconLibrary, LayoutProvider, ThemeProvider } from "@once-ui-system/core";
+import { iconLibrary, LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -264,6 +264,28 @@ describe("appearanceStyle", () => {
 });
 
 describe("AppShell", () => {
+  it("puts Help in the phone's top bar, beside the app's own header, and not in More", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true };
+    m.slots = { ...m.slots, "main.header": "PhoneBar" };
+    render(
+      wrap(
+        <ToastProvider>
+          <AppShell
+            manifest={m}
+            pathname="/fjell/home"
+            adapters={{ onFeedback: () => {}, feedbackUnread: true }}
+            slots={{ PhoneBar: <span>Phone bar</span> }}
+          >
+            <p>Page</p>
+          </AppShell>
+        </ToastProvider>,
+      ),
+    );
+    expect(screen.getByText("Phone bar")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Help (What's new)" })).toBeTruthy();
+  });
+
   it("draws the nav sections, the selected entry and the foot from the manifest", () => {
     render(
       wrap(

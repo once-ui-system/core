@@ -44,6 +44,11 @@
     "tags": ["layout", "navigation", "app"],
     "pairsWith": ["AppAppearance", "SettingsDialog"]
   },
+  "HelpMenu": {
+    "purpose": "One Help button for an app header: Send feedback, What's new (unread dot), Docs",
+    "tags": ["navigation", "app"],
+    "pairsWith": ["AppShell", "NotificationBell"]
+  },
   "AuthFlow": {
     "purpose": "Whole sign-in flow (password, link, code, reset, 2FA) from app.json's auth",
     "tags": ["auth", "forms", "app"],

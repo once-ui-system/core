@@ -89,6 +89,7 @@ const fixtures: Record<string, Record<string, unknown>> = {
     pathname: "/fjell/home",
     children: "Home",
   },
+  HelpMenu: { onFeedback: () => {}, onChangelog: () => {}, unread: true },
   AppAppearance: { appearance: Blocks.appExampleManifest.appearance },
   // The landing kit's parts take a section as a plan writes it.
   ClosingCta: { section: { id: "close", type: "cta", props: { title: "Start today" } } },

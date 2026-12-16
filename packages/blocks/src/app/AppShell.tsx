@@ -42,6 +42,7 @@ import {
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
 import styles from "./AppShell.module.scss";
+import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
@@ -75,6 +76,8 @@ export interface AppShellAdapters {
   notifications?: { unread: number; panel?: ReactNode };
   /** Opens the Chirio widget on its feedback form or its changelog. */
   onFeedback?: (view: "feedback" | "changelog") => void;
+  /** There is changelog news this person hasn't opened: a dot on Help and What's new. */
+  feedbackUnread?: boolean;
   onSignOut?: () => void;
   /** The app's own ⌘K entries, for a source the manifest names beyond nav, workspaces and settings. */
   commands?: Record<string, KbarItem[]>;
@@ -155,6 +158,10 @@ function RailIcon({ name, count }: { name: IconName; count?: number }) {
       ) : null}
     </Row>
   );
+}
+
+function UnreadDot() {
+  return <Row width="8" height="8" radius="full" solid="brand-strong" aria-hidden />;
 }
 
 const NO_ADAPTERS: AppShellAdapters = {};
@@ -381,6 +388,7 @@ export function AppShell({
           value="changelog"
           label={labels.changelog}
           prefix={<Icon name="megaphone" size="s" onBackground="neutral-weak" />}
+          suffix={adapters.feedbackUnread ? <UnreadDot /> : undefined}
           onClick={() => adapters.onFeedback?.("changelog")}
         />
       ) : null}
@@ -460,7 +468,14 @@ export function AppShell({
           fillWidth
           openOn="hover"
           placement={placement}
-          trigger={<NavItem icon="help" label={labels.help} />}
+          trigger={
+            <NavItem
+              icon={adapters.feedbackUnread ? undefined : "help"}
+              prefix={adapters.feedbackUnread ? <RailIcon name="help" count={1} /> : undefined}
+              label={labels.help}
+              indicator={adapters.feedbackUnread}
+            />
+          }
         >
           <Column padding="4" gap="2" minWidth="14rem">
             {helpOptions}
@@ -519,11 +534,15 @@ export function AppShell({
             <NavItem
               label={user?.name ?? labels.account}
               prefix={
-                <Avatar
-                  size="xs"
-                  src={user?.avatar}
-                  value={user && !user.avatar ? initials(user.name) : undefined}
-                />
+                // As wide as a nav icon, so the avatar sits on the folded
+                // rail's centre line with the icons above it.
+                <Row width="16" horizontal="center">
+                  <Avatar
+                    size="xs"
+                    src={user?.avatar}
+                    value={user && !user.avatar ? initials(user.name) : undefined}
+                  />
+                </Row>
               }
             />
           }
@@ -580,11 +599,31 @@ export function AppShell({
   // foot (account, help) go under More's tiles.
   // `phone.moreFoot` trims that when the app's own top bar already holds some of it.
   const moreFoot = manifest.phone?.moreFoot ? new Set<string>(manifest.phone.moreFoot) : null;
-  const inMore = (id: string) => !moreFoot || moreFoot.has(id);
+  // Help has its own button in the phone's top bar, so More never repeats it.
+  const inMore = (id: string) => id !== "help" && (!moreFoot || moreFoot.has(id));
+  const mainHeader = slot("main.header");
+  const phoneHelp =
+    help && (adapters.onFeedback || (foot.has("docs") && manifest.docs)) ? (
+      <HelpMenu
+        onFeedback={
+          foot.has("feedback") && adapters.onFeedback
+            ? () => adapters.onFeedback?.("feedback")
+            : undefined
+        }
+        onChangelog={
+          foot.has("changelog") && adapters.onFeedback
+            ? () => adapters.onFeedback?.("changelog")
+            : undefined
+        }
+        unread={adapters.feedbackUnread}
+        docs={foot.has("docs") ? manifest.docs : undefined}
+        labels={labels}
+      />
+    ) : null;
   const phoneFoot = (
     <Column fillWidth gap="8">
       {inMore("workspace") ? header : null}
-      {moreFoot ? footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail")) : footRows}
+      {footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail"))}
     </Column>
   );
 
@@ -638,7 +677,29 @@ export function AppShell({
         {/* The app's own top bar sits above the surface, not on it, so the
             surface keeps its rounded corners under it (a phone's top bar). */}
         <Column flex={1} minWidth={0}>
-          {slot("main.header")}
+          {phoneHelp ? (
+            <Row fillWidth vertical="center">
+              {mainHeader ? (
+                <Column flex={1} minWidth={0}>
+                  {mainHeader}
+                </Column>
+              ) : null}
+              {/* Help is in the rail's foot on wider screens; on a phone it
+                  sits at the end of the top bar. */}
+              <Row
+                hide
+                s={{ hide: false }}
+                flex={mainHeader ? undefined : 1}
+                horizontal="end"
+                paddingX="8"
+                paddingY="4"
+              >
+                {phoneHelp}
+              </Row>
+            </Row>
+          ) : (
+            mainHeader
+          )}
           <Column
             as="main"
             id="main"
