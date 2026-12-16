@@ -14,7 +14,7 @@ export interface CtaSectionProps extends SectionBaseProps {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
-  /** A hover effect on the primary button: `pixel`, `pulse`, `shine`, `glow`, `sweep` or `rise`. */
+  /** The primary button's `hover`. */
   primaryHover?: string;
   /** The `cover` layout's photo; without one it draws the banner. */
   image?: string;

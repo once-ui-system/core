@@ -1254,7 +1254,7 @@ export function ClosingCta({
   resolveHref?: (href: string) => string;
   /** The page is light: the field keeps to the brand's pale tones, never its dark solids. */
   light?: boolean;
-  /** The primary button's hover (`pixel`, `pulse`, `shine`…), as the plan's `style.ctaHover`. */
+  /** The primary button's `hover`. */
   hover?: ButtonHover;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
