@@ -168,6 +168,14 @@ describe("checkLandingPlan", () => {
     );
   });
 
+  it("asks for the CTA hover, and refuses one Button doesn't have", () => {
+    const plan = clone(sceneExamplePlan);
+    delete plan.style?.ctaHover;
+    expect(checkLandingPlan(plan).warnings.map((w) => w.code)).toContain("style-cta-hover");
+    plan.style = { ...plan.style, ctaHover: "wobble" as never };
+    expect(codes(plan)).toContain("style-cta-hover");
+  });
+
   it("formats the result for a terminal", () => {
     expect(formatLandingCheck(checkLandingPlan(sceneExamplePlan))).toMatch(/^Plan passes/m);
     expect(formatLandingCheck(checkLandingPlan({}))).toMatch(/Plan refused/);
@@ -185,6 +193,17 @@ describe("LandingPage", () => {
     );
     expect(screen.getAllByTestId("art").map((node) => node.textContent)).toContain("hut-day");
     expect(container.querySelector('[data-landing-structure="scene"]')).not.toBeNull();
+  });
+
+  it("puts the plan's CTA hover on the hero's primary button only", () => {
+    const { container } = render(wrap(<LandingPage plan={sceneExamplePlan} />));
+    const styled = Array.from(container.querySelectorAll("a, button")).filter((node) =>
+      /hover-pulse/.test(node.className),
+    );
+    expect(styled.length).toBeGreaterThan(0);
+    expect(styled.map((node) => node.textContent)).toContain(
+      String(sceneExamplePlan.sections[0]?.props?.primaryLabel),
+    );
   });
 
   it("draws Editorial's masthead and page labels", () => {

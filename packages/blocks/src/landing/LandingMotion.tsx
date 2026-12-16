@@ -1,4 +1,5 @@
 import {
+  type ButtonHover,
   Column,
   Fade,
   Grid,
@@ -157,6 +158,7 @@ function StageWords({
   size = "display-strong-l",
   plain,
   resolveHref,
+  hover,
 }: {
   section: LandingSectionPlan;
   accents: readonly LandingAccent[];
@@ -165,6 +167,8 @@ function StageWords({
   /** Headline and buttons only: the description is left to the page below. */
   plain?: boolean;
   resolveHref?: (href: string) => string;
+  /** The primary button's hover, from the plan's `style.ctaHover`. */
+  hover?: ButtonHover;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const badge = str(p.badge);
@@ -205,6 +209,7 @@ function StageWords({
       <SectionActions
         center={center}
         size="l"
+        hover={hover}
         primaryLabel={p.primaryLabel}
         primaryHref={p.primaryHref}
         secondaryLabel={p.secondaryLabel}
@@ -278,6 +283,7 @@ export function SceneEffectStage(props: StageProps) {
             center={behind}
             size="display-strong-l"
             resolveHref={props.resolveHref}
+            hover={props.plan.style?.ctaHover}
           />
         </Column>
         {split ? (
@@ -357,6 +363,7 @@ export function CinemaStage(props: StageProps & { contents?: CinemaContentsItem[
               size="display-strong-l"
               plain
               resolveHref={props.resolveHref}
+              hover={props.plan.style?.ctaHover}
             />
           </Column>
         </Column>
@@ -443,6 +450,7 @@ function CinemaTitleCard(props: StageProps & { contents?: CinemaContentsItem[] }
         <SectionActions
           center
           size="l"
+          hover={props.plan.style?.ctaHover}
           primaryLabel={p.primaryLabel}
           primaryHref={p.primaryHref}
           secondaryLabel={p.secondaryLabel}
@@ -474,6 +482,7 @@ export function TourStage(props: StageProps) {
           accents={props.accents}
           size="display-strong-l"
           resolveHref={props.resolveHref}
+          hover={props.plan.style?.ctaHover}
         />
       </Column>
       <Column
@@ -1239,11 +1248,14 @@ export function ClosingCta({
   section,
   resolveHref,
   light,
+  hover,
 }: {
   section: LandingSectionPlan;
   resolveHref?: (href: string) => string;
   /** The page is light: the field keeps to the brand's pale tones, never its dark solids. */
   light?: boolean;
+  /** The primary button's hover (`pixel`, `pulse`, `shine`…), as the plan's `style.ctaHover`. */
+  hover?: ButtonHover;
 }) {
   const p = (section.props ?? {}) as Record<string, unknown>;
   const eyebrow = str(p.eyebrow);
@@ -1320,6 +1332,7 @@ export function ClosingCta({
           <Row className={styles.closingActions}>
             <SectionActions
               size="l"
+              hover={hover}
               primaryLabel={p.primaryLabel}
               primaryHref={p.primaryHref}
               secondaryLabel={p.secondaryLabel}
