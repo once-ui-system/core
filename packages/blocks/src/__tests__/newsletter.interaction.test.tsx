@@ -93,9 +93,12 @@ describe("NewsletterSignup", () => {
   });
 
   it("names the trap, or leaves it out, and takes done from the app", () => {
-    const { container, rerender } = render(<NewsletterSignup honeypot="url" action="/subscribe" />, {
-      wrapper,
-    });
+    const { container, rerender } = render(
+      <NewsletterSignup honeypot="url" action="/subscribe" />,
+      {
+        wrapper,
+      },
+    );
     expect(container.querySelector('input[name="url"]')).toBeTruthy();
     expect(container.querySelector('input[name="email"]')).toBeTruthy();
     rerender(<NewsletterSignup honeypot={false} action="/subscribe" done />);
