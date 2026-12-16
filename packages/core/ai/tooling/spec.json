@@ -3192,6 +3192,17 @@
    "mint",
    "dusk"
   ],
+  "NewsletterLabels": {
+   "consent": "!string",
+   "title": "!string",
+   "description": "!string",
+   "email": "!string",
+   "subscribe": "!string",
+   "thanks": "!string",
+   "failed": "!string",
+   "setting": "!string",
+   "unavailable": "!string"
+  },
   "NotificationEntry": {
    "id": "!string",
    "date": "!string",
@@ -10540,6 +10551,71 @@
     "stacked": "boolean"
    }
   },
+  "NewsletterOptIn": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "extends": [
+    "Checkbox"
+   ],
+   "mixins": [
+    "LeafProps"
+   ],
+   "props": {
+    "size": "TShirtSizes",
+    "errorMessage": "ReactNode",
+    "error": "boolean",
+    "id": "string = newsletter-opt-in",
+    "disabled": "boolean",
+    "description": "React.ReactNode",
+    "iconButtonProps": "IconButtonProps",
+    "auto": "boolean",
+    "checked": "!boolean",
+    "onCheckedChange": "!(checked: boolean) => void",
+    "label": "React.ReactNode",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
+  "NewsletterSetting": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "on": "!boolean | undefined",
+    "onChange": "!(on: boolean) => void",
+    "loading": "boolean",
+    "unavailable": "boolean",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
+  "NewsletterSignup": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "onSubscribe": "(email: string) => void | Promise<void>",
+    "action": "string | ((formData: FormData) => void | Promise<void>)",
+    "pending": "boolean",
+    "done": "boolean",
+    "error": "React.ReactNode",
+    "honeypot": "boolean | string = true",
+    "variant": "\"card\" | \"plain\" = card",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
   "ConsentLogos": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -12952,6 +13028,18 @@
    "kind": "value",
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
+  },
+  "newsletterLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
+  "newsletterLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
   },
   "consentClientAvatar": {
    "group": "blocks",

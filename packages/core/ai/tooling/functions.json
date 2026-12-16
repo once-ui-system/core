@@ -1557,6 +1557,18 @@
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
   },
+  "newsletterLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
+  "newsletterLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
   "consentClientAvatar": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -3286,6 +3298,17 @@
    "mint",
    "dusk"
   ],
+  "NewsletterLabels": {
+   "consent": "!string",
+   "title": "!string",
+   "description": "!string",
+   "email": "!string",
+   "subscribe": "!string",
+   "thanks": "!string",
+   "failed": "!string",
+   "setting": "!string",
+   "unavailable": "!string"
+  },
   "NotificationPanelLabels": {
    "title": "!string",
    "markAllRead": "!string",

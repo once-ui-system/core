@@ -82,7 +82,9 @@ const SLICE_MEDIAN = 800;
 // renderer for AI answers.
 // +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
 // option labels, repeated in every StylePanel part's slice.
-const SLICE_TOTAL = 354_100;
+// +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
+// NewsletterSignup, NewsletterSetting) and their labels type.
+const SLICE_TOTAL = 357_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -113,7 +115,8 @@ describe("ai harness byte budgets", () => {
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
-    expect(over(path.join(AI, "index.md"), 5_250)).toBeNull();
+    // 5,300 (16 Dec 2026): the newsletter blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
