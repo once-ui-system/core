@@ -13,6 +13,19 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-16
+
+Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an
+unread dot, Docs) replaces the separate feedback and changelog icons, `AppShell` keeps Help in the
+rail on wide screens and puts it in the phone's top bar, and `phone.moreFoot` trims what the More
+sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `origin`, an
+`inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
+selected, and avatars in a folded rail sit on the icons' centre line. `Slider` also takes `tone`
+and ticks on touch at its ends and origin, and `data-tint` (or `StyleScope`'s `tint`) colours every
+selected control inside it. In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
+and `choices`, and on phones `AppShell`'s surface runs under the tab bar. `blocks` is 3.7.0 too
+(needs core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
+
 ### Added
 
 - blocks: newsletter blocks. `NewsletterOptIn` is the unticked consent box for a sign-up form, `NewsletterSignup` an email field and Subscribe as a landing card (or `variant="plain"`), with a bot trap field on by default, run by `onSubscribe(email)` or a form `action`, and `NewsletterSetting` the account settings row (a `Setting` with a `Switch`). English labels by default, `newsletterLabelsHu` in Hungarian. Subscribing stays in the app.
