@@ -78,7 +78,9 @@ const SLICE_MEDIAN = 800;
 // `primaryHover` on HeroSection and CtaSection).
 // +700 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows, Slider `tone`.
 // +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
-const SLICE_TOTAL = 351_700;
+// +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
+// option labels, repeated in every StylePanel part's slice.
+const SLICE_TOTAL = 352_800;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

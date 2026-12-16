@@ -1463,6 +1463,12 @@
     "tags": ["settings", "theme"],
     "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
   },
+  "StylePanelTint": {
+    "partOf": "StylePanel",
+    "purpose": "StylePanel row: tint of selected controls (neutral, brand, accent); inside a StylePanelRoot",
+    "tags": ["settings", "theme"],
+    "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
+  },
   "StylePanelTheme": {
     "partOf": "StylePanel",
     "purpose": "StylePanel row: light, dark or system theme; inside a StylePanelRoot",

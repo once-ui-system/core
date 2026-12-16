@@ -17,6 +17,14 @@
  ],
  "mixinsRef": [],
  "types": {
+  "ButtonHover": [
+   "pulse",
+   "glow",
+   "pixel",
+   "sweep",
+   "rise",
+   "shine"
+  ],
   "LandingAccent": [
    "reveal",
    "count",
@@ -119,7 +127,8 @@
    "border": "\"rounded\" | \"playful\" | \"conservative\"",
    "pageBackground": "string",
    "surfaceBackground": "string",
-   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
+   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }",
+   "ctaHover": "ButtonHover"
   },
   "LandingWorld": {
    "place": "!string",

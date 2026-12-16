@@ -4,5 +4,6 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - children: React.ReactNode
 - intensity?: number = 1
 - reducedMotion?: boolean | "auto" = auto
+- light?: boolean = true
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

@@ -70,6 +70,7 @@ export const appManifestSchema = {
         scaling: setting(appAppearanceValues.scaling),
         border: setting(appAppearanceValues.border),
         mobileSize: setting(appAppearanceValues.mobileSize),
+        tint: setting(appAppearanceValues.tint),
         accent: setting(undefined),
         persist: { enum: ["local", "account"] },
       },

@@ -9,6 +9,7 @@ import type {
   AppNavItem,
   AppScaling,
   AppTheme,
+  AppTint,
 } from "./manifest.js";
 
 // The manifest, read for one person on one page: which entries they see,
@@ -232,6 +233,7 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   scaling?: AppScaling;
   border?: AppBorder;
   mobileSize?: AppMobileSize;
+  tint?: AppTint;
 } {
   const style: ReturnType<typeof appearanceStyle> = {};
   if (appearance?.theme) {
@@ -242,12 +244,13 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   if (appearance?.scaling) style.scaling = appearance.scaling.default;
   if (appearance?.border) style.border = appearance.border.default;
   if (appearance?.mobileSize) style.mobileSize = appearance.mobileSize.default;
+  if (appearance?.tint) style.tint = appearance.tint.default;
   return style;
 }
 
 /** The appearance settings people may change, with their choices, in display order. */
 export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) {
-  const order = ["theme", "density", "scaling", "mobileSize", "border", "accent"] as const;
+  const order = ["theme", "density", "scaling", "mobileSize", "border", "tint", "accent"] as const;
   return order.flatMap((key) => {
     const setting = appearance?.[key];
     if (!setting?.userAdjustable) return [];

@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.6.1",
- "generated": "2026-12-07",
+ "generated": "2026-12-16",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -511,6 +511,220 @@
    "ComponentClass<any, any>",
    "FunctionComponent<any>"
   ],
+  "AppAppearancePreferences": {
+   "load": "() => Promise<Partial<Record<string, string>>>",
+   "save": "!(key: string, value: string) => void | Promise<void>"
+  },
+  "AppAppearanceSetting": {
+   "default": "!string",
+   "userAdjustable": "boolean",
+   "options": "T[]"
+  },
+  "AppAppearanceSpec": {
+   "theme": "AppAppearanceSetting<AppTheme>",
+   "density": "AppAppearanceSetting<AppDensity>",
+   "scaling": "AppAppearanceSetting<AppScaling>",
+   "border": "AppAppearanceSetting<AppBorder>",
+   "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
+   "accent": "AppAppearanceSetting<string>",
+   "persist": "\"local\" | \"account\""
+  },
+  "AppBorder": [
+   "rounded",
+   "conservative",
+   "playful"
+  ],
+  "AppCapability": [
+   "string",
+   "string[]"
+  ],
+  "AppCheckOptions": {
+   "icons": "readonly string[]",
+   "routes": "readonly string[]",
+   "slots": "readonly string[]"
+  },
+  "AppCheckResult": {
+   "ok": "!boolean",
+   "errors": "!AppIssue[]",
+   "warnings": "!AppIssue[]"
+  },
+  "AppDensity": [
+   "normal",
+   "compact",
+   "spacious"
+  ],
+  "AppFootItem": [
+   "search",
+   "help",
+   "settings",
+   "feedback",
+   "changelog",
+   "docs",
+   "notifications",
+   "account"
+  ],
+  "AppIssue": {
+   "code": "!string",
+   "path": "!string",
+   "message": "!string"
+  },
+  "AppLabel": {
+   "[key: number]": "string"
+  },
+  "AppManifest": {
+   "$schema": "string",
+   "version": "!typeof appManifestVersion",
+   "app": "!{ name: string; /** An image path for the mark; left out, the name's monogram. */ logo?: string; /** Where the logo and Home go. */ home: string; }",
+   "appearance": "AppAppearanceSpec",
+   "roles": "string[]",
+   "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
+   "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
+   "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
+   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; }",
+   "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
+   "settings": "{ account?: string[]; workspace?: string[]; }",
+   "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
+   "notifications": "{ bell: boolean }",
+   "feedback": "{ provider: \"chirio\"; board: string }",
+   "docs": "string",
+   "slots": "Partial<Record<AppSlotName, string>>"
+  },
+  "AppMobileSize": [
+   "16",
+   "15",
+   "17",
+   "18"
+  ],
+  "AppMoreFootItem": [
+   "search",
+   "help",
+   "settings",
+   "feedback",
+   "changelog",
+   "docs",
+   "notifications",
+   "account",
+   "workspace",
+   "rail"
+  ],
+  "AppNavChild": {
+   "label": "!AppLabel",
+   "id": "!string",
+   "role": "string",
+   "href": "!string",
+   "badge": "string",
+   "match": "string[]",
+   "feature": "string",
+   "can": "AppCapability"
+  },
+  "AppNavContext": {
+   "workspace": "string",
+   "pathname": "!string",
+   "can": "(capability: string) => boolean",
+   "feature": "(key: string) => boolean",
+   "featureIsNew": "(key: string) => boolean",
+   "role": "string",
+   "translate": "(key: string) => string"
+  },
+  "AppNavItem": {
+   "id": "!string",
+   "label": "!AppLabel",
+   "icon": "!string",
+   "href": "!string",
+   "match": "string[]",
+   "feature": "string",
+   "can": "AppCapability",
+   "role": "string",
+   "badge": "string",
+   "items": "AppNavChild[]"
+  },
+  "AppNavSection": {
+   "id": "!string",
+   "label": "AppLabel",
+   "items": "!AppNavItem[]"
+  },
+  "AppScaling": [
+   "90",
+   "95",
+   "100",
+   "105",
+   "110"
+  ],
+  "AppSettingsSectionsOptions": {
+   "account": "AccountAdapter",
+   "organization": "OrganizationAdapter",
+   "labels": "Partial<AppShellLabels>"
+  },
+  "AppShellAdapters": {
+   "user": "{ name: string; email?: string; avatar?: string }",
+   "workspaces": "{ items: WorkspaceSwitcherItem[]; current: string; /** Usually a navigation to the same page in the other workspace. */ onChange: (value: string) => void; /** Opens \"New workspace\"; left out, the manifest's `workspaces.create` link. */ onCreate?: () => void; }",
+   "can": "(capability: string) => boolean",
+   "feature": "(key: string) => boolean",
+   "featureIsNew": "(key: string) => boolean",
+   "role": "string",
+   "translate": "(key: string) => string",
+   "badges": "Record<string, number | undefined>",
+   "notifications": "{ unread: number; panel?: ReactNode }",
+   "onFeedback": "(view: \"feedback\" | \"changelog\") => void",
+   "feedbackUnread": "boolean",
+   "onSignOut": "() => void",
+   "commands": "Record<string, KbarItem[]>",
+   "settingsSections": "Record<string, Omit<SettingsDialogSection, \"value\">>",
+   "preferences": "AppAppearancePreferences",
+   "accent": "{ current: string; onChange: (name: string) => void }",
+   "onRefresh": "() => unknown"
+  },
+  "AppShellLabels": {
+   "nav": "!string",
+   "help": "!string",
+   "feedback": "!string",
+   "changelog": "!string",
+   "docs": "!string",
+   "search": "!string",
+   "notifications": "!string",
+   "noNotifications": "!string",
+   "settings": "!string",
+   "account": "!string",
+   "security": "!string",
+   "workspaceSettings": "!string",
+   "plans": "!string",
+   "signOut": "!string",
+   "more": "!string",
+   "newWorkspace": "!string",
+   "appearance": "!string",
+   "theme": "!string",
+   "density": "!string",
+   "scaling": "!string",
+   "mobileSize": "!string",
+   "border": "!string",
+   "tint": "!string",
+   "accent": "!string",
+   "pages": "!string",
+   "workspaces": "!string",
+   "newTag": "!string",
+   "values": "!Record<string, string>"
+  },
+  "AppSlotName": [
+   "rail.header",
+   "rail.aboveFoot",
+   "workspace.footer",
+   "account.menu",
+   "main.banner",
+   "main.header",
+   "dock"
+  ],
+  "AppTheme": [
+   "dark",
+   "light",
+   "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
+  "ArrayItem": "FormPathValue<T, P> extends ReadonlyArray<infer Item> ? Item : never",
   "ArrowNavigationOptions": {
    "layout": "!NavigationLayout",
    "itemCount": "!number",
@@ -530,6 +744,197 @@
    "MediaStream",
    "AnalyserNode"
   ],
+  "AuthAdapter": {
+   "password": "{ signIn(input: { email: string; password: string } & AuthNext): Promise<AuthResult>; signUp?( input: { email: string; password: string; name?: string } & AuthNext, ): Promise<AuthResult>; /** Emails a link back to the flow's `reset` view. */ requestReset?(input: { email: string }): Promise<void>; /** Sets the new password. `token` is the reset link's, for providers that put one in the URL. */ reset?(input: { password: string; token: string | null } & AuthNext): Promise<AuthResult>; }",
+   "email": "{ send(input: { email: string; name?: string; createUser: boolean } & AuthNext): Promise<void>; /** Signs in with the code from that email. */ verifyCode?(input: { email: string; code: string } & AuthNext): Promise<AuthResult>; }",
+   "providers": "{ signIn(input: { provider: string } & AuthNext): Promise<void>; }",
+   "resendVerification": "((input: { email: string; } & AuthNext) => Promise<void>) | undefined",
+   "twoFactor": "{ verify(input: { code: string; trustDevice: boolean } & AuthNext): Promise<AuthResult>; verifyBackupCode?(input: { code: string } & AuthNext): Promise<AuthResult>; /** Offer \"Trust this device\" (Better Auth has it; Supabase does not). */ trustDevice?: boolean; }",
+   "signOut": "(() => Promise<void>) | undefined"
+  },
+  "AuthConsent": [
+   "checkbox",
+   "notice"
+  ],
+  "AuthErrorCode": [
+   "invalid_credentials",
+   "email_not_verified",
+   "user_exists",
+   "weak_password",
+   "signup_closed",
+   "invalid_code",
+   "expired_link",
+   "rate_limited",
+   "provider_error",
+   "network",
+   "unknown"
+  ],
+  "AuthLabels": {
+   "titles": "!{ signIn: (app: string) => string; signUp: string; forgot: string; reset: string; checkEmail: string; twoFactor: string; }",
+   "methods": "!{ password: string; email: string; code: string }",
+   "email": "!string",
+   "password": "!string",
+   "newPassword": "!string",
+   "name": "!string",
+   "signIn": "!string",
+   "createAccount": "!string",
+   "sendLink": "!string",
+   "sendCode": "!string",
+   "sendReset": "!string",
+   "savePassword": "!string",
+   "forgotLink": "!string",
+   "or": "!string",
+   "continueWith": "!(provider: string) => string",
+   "providers": "!Record<string, string>",
+   "noAccount": "!string",
+   "signUpLink": "!string",
+   "signUpClosed": "!string",
+   "requestAccess": "!string",
+   "askForInvite": "!string",
+   "hasAccount": "!string",
+   "signInLink": "!string",
+   "backToSignIn": "!string",
+   "terms": "!string",
+   "privacy": "!string",
+   "agree": "!string",
+   "agreeNotice": "!string",
+   "and": "!string",
+   "sentLink": "!(email: string) => string",
+   "sentCode": "!(email: string) => string",
+   "sentReset": "!(email: string) => string",
+   "sentConfirm": "!(email: string) => string",
+   "code": "!string",
+   "verifyCode": "!string",
+   "resend": "!string",
+   "resendIn": "!(seconds: number) => string",
+   "otherEmail": "!string",
+   "twoFactorCode": "!string",
+   "useBackupCode": "!string",
+   "useAuthenticator": "!string",
+   "backupCode": "!string",
+   "trustDevice": "!string",
+   "otherAccount": "!string",
+   "verify": "!string",
+   "resendVerification": "!string",
+   "verificationSent": "!string",
+   "passwordSaved": "!string",
+   "emailRequired": "!string",
+   "emailInvalid": "!string",
+   "passwordRequired": "!string",
+   "passwordShort": "!(min: number) => string",
+   "consentRequired": "!string",
+   "resetLinkMissing": "!string",
+   "errors": "!Record<AuthErrorCode, string>"
+  },
+  "AuthLabelsInput": [
+   "titles",
+   "methods",
+   "email",
+   "password",
+   "newPassword",
+   "name",
+   "signIn",
+   "createAccount",
+   "sendLink",
+   "sendCode",
+   "sendReset",
+   "savePassword",
+   "forgotLink",
+   "or",
+   "continueWith",
+   "providers",
+   "noAccount",
+   "signUpLink",
+   "signUpClosed",
+   "requestAccess",
+   "askForInvite",
+   "hasAccount",
+   "signInLink",
+   "backToSignIn",
+   "terms",
+   "privacy",
+   "agree",
+   "agreeNotice",
+   "and",
+   "sentLink",
+   "sentCode",
+   "sentReset",
+   "sentConfirm",
+   "code",
+   "verifyCode",
+   "resend",
+   "resendIn",
+   "otherEmail",
+   "twoFactorCode",
+   "useBackupCode",
+   "useAuthenticator",
+   "backupCode",
+   "trustDevice",
+   "otherAccount",
+   "verify",
+   "resendVerification",
+   "verificationSent",
+   "passwordSaved",
+   "emailRequired",
+   "emailInvalid",
+   "passwordRequired",
+   "passwordShort",
+   "consentRequired",
+   "resetLinkMissing",
+   "errors"
+  ],
+  "AuthLayout": [
+   "centered",
+   "split",
+   "fullBleed"
+  ],
+  "AuthManifest": {
+   "app": "!{ name: string; logo?: string; home: string }",
+   "auth": "AuthSpec"
+  },
+  "AuthMascotPose": {
+   "mood": "!MascotMood",
+   "state": "!MascotState",
+   "lookAt": "!\"pointer\" | \"center\" | { x: number; y: number }"
+  },
+  "AuthMethod": [
+   "password",
+   "magicLink",
+   "emailCode"
+  ],
+  "AuthNext": {
+   "next": "!string"
+  },
+  "AuthResult": [
+   "{ status: \"signedIn\"; }",
+   "{ status: \"verifyEmail\"; email: string; }",
+   "{ status: \"twoFactor\"; }",
+   "{ status: \"passwordChanged\"; }"
+  ],
+  "AuthSignUpSpec": {
+   "consent": "AuthConsent",
+   "fields": "\"name\"[]"
+  },
+  "AuthSpec": {
+   "signIn": "string",
+   "after": "string",
+   "methods": "AuthMethod[]",
+   "providers": "string[]",
+   "signUp": "false | AuthSignUpSpec",
+   "access": "{ href: string; label?: string }",
+   "legal": "{ terms?: string; privacy?: string }",
+   "layout": "AuthLayout",
+   "twoFactor": "boolean",
+   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+  },
+  "AuthView": [
+   "sign-in",
+   "sign-up",
+   "forgot",
+   "reset",
+   "check-email",
+   "two-factor"
+  ],
   "AvatarProps": "Avatar props",
   "AwaitedReactNode": [
    "undefined",
@@ -543,6 +948,11 @@
    "ReactElement<unknown, string | JSXElementConstructor<any>>",
    "Iterable<ReactNode>"
   ],
+  "BaError": [
+   "null",
+   "{ message?: string | undefined; code?: string | undefined; status?: number | undefined; }"
+  ],
+  "BaResult": "Promise<{ data: unknown | null; error: BaError }>",
   "BarWidth": [
    "number",
    "s",
@@ -600,6 +1010,127 @@
    "overlay",
    "transparent"
   ],
+  "BetterAuthClient": {
+   "signIn": "!{ email(input: { email: string; password: string; callbackURL?: string; }): BaResult<{ twoFactorRedirect?: boolean } & Record<string, unknown>>; social?(input: { provider: string; callbackURL?: string; errorCallbackURL?: string }): BaResult; magicLink?(input: { email: string; name?: string; callbackURL?: string; newUserCallbackURL?: string; errorCallbackURL?: string; }): BaResult; emailOtp?(input: { email: string; otp: string; name?: string }): BaResult; }",
+   "signUp": "!{ email(input: { email: string; password: string; name: string; callbackURL?: string; }): BaResult<{ token?: string | null }>; }",
+   "emailOtp": "{ sendVerificationOtp(input: { email: string; type: \"sign-in\" }): BaResult; }",
+   "requestPasswordReset": "((input: { email: string; redirectTo?: string | undefined; }) => BaResult<unknown>) | undefined",
+   "resetPassword": "((input: { newPassword: string; token?: string | undefined; }) => BaResult<unknown>) | undefined",
+   "sendVerificationEmail": "((input: { email: string; callbackURL?: string | undefined; }) => BaResult<unknown>) | undefined",
+   "twoFactor": "{ verifyTotp(input: { code: string; trustDevice?: boolean }): BaResult; verifyBackupCode?(input: { code: string; trustDevice?: boolean }): BaResult; }",
+   "signOut": "!() => BaResult<unknown> | Promise<unknown>"
+  },
+  "BetterAuthOptions": {
+   "origin": "string",
+   "signIn": "string",
+   "callback": "string"
+  },
+  "BillingAdapter": {
+   "getBilling": "!() => Promise<BillingState>",
+   "previewChange": "((items: BillingItem[]) => Promise<ChangePreview>) | undefined",
+   "startCheckout": "((items: BillingItem[]) => Promise<CheckoutStart>) | undefined",
+   "changePlan": "((priceKey: string) => Promise<void | BillingState>) | undefined",
+   "setAddon": "((key: string, on: boolean) => Promise<void | BillingState>) | undefined",
+   "cancel": "(() => Promise<void | BillingState>) | undefined",
+   "resume": "(() => Promise<void | BillingState>) | undefined",
+   "listInvoices": "(() => Promise<Invoice[]>) | undefined",
+   "buyCredits": "((packKey: string) => Promise<CheckoutStart>) | undefined",
+   "openPortal": "(() => Promise<{ url: string; }>) | undefined"
+  },
+  "BillingAddon": {
+   "key": "!string",
+   "name": "!string",
+   "description": "string",
+   "amount": "!number",
+   "currency": "string",
+   "interval": "BillingInterval",
+   "active": "!boolean"
+  },
+  "BillingContextValue": {
+   "adapter": "!BillingAdapter",
+   "billing": "!BillingState | null",
+   "error": "!unknown",
+   "loading": "!boolean",
+   "reload": "!() => Promise<BillingState | null>",
+   "purchase": "!(items: BillingItem[], summary?: PurchaseSummary) => Promise<void>",
+   "confirmChange": "!(request: ConfirmRequest) => void",
+   "run": "!(fn: () => Promise<BillingState | void>, success?: ReactNode) => Promise<boolean>",
+   "busy": "!boolean",
+   "canManage": "!boolean"
+  },
+  "BillingInterval": [
+   "month",
+   "week",
+   "day",
+   "year"
+  ],
+  "BillingItem": [
+   "{ kind: \"plan\"; priceKey: string; }",
+   "{ kind: \"addon\"; key: string; on: boolean; }",
+   "{ kind: \"credits\"; packKey: string; }"
+  ],
+  "BillingLabels": {
+   "common": "!{ close: string; cancel: string; confirm: string; retry: string; failed: string; loading: string; done: string; }",
+   "interval": "!{ toggle: string; month: string; year: string; /** \"/ month\" after a price. */ per: Record<BillingInterval, string>; oneTime: string; }",
+   "plans": "!{ title: string; current: string; choose: string; upgrade: string; downgrade: string; free: string; trial: (days: number) => string; scheduled: (date: string) => string; noManage: string; }",
+   "status": "!Record<SubscriptionStatus, string>",
+   "overview": "!{ title: string; plan: string; renews: string; nextPayment: string; ends: string; trialEnds: string; scheduled: (plan: string, date: string) => string; keepCurrent: string; pastDue: string; pastDueBody: string; updatePayment: string; cancelPlan: string; cancelTitle: string; cancelBody: (date: string) => string; cancelConfirm: string; cancelled: string; resume: string; resumed: string; manage: string; freeBody: string; }",
+   "change": "!{ title: string; dueNow: string; next: (date: string) => string; scheduledAt: (date: string) => string; confirm: string; changed: string; }",
+   "checkout": "!{ title: string; secure: string; complete: string; completeBody: string; noEmbed: string; }",
+   "addons": "!{ title: string; needsPlan: string; on: string; off: string; turnedOn: (name: string) => string; turnedOff: (name: string) => string; }",
+   "credits": "!{ title: string; unit: string; balance: string; refills: (date: string) => string; buy: string; buyOne: string; pack: (credits: string) => string; usage: string; unlimited: string; of: (used: string, limit: string) => string; }",
+   "invoices": "!{ title: string; empty: string; view: string; pdf: string; status: Record<InvoiceStatus, string>; sellerInfo: string; }",
+   "payouts": "!{ accountTitle: string; status: Record<PayoutAccountStatus, string>; setUp: string; continueSetUp: string; needs: string; dueBy: (date: string) => string; dashboard: string; chargesOn: string; payoutsOn: string; balanceTitle: string; available: string; pending: string; pendingInfo: string; listTitle: string; empty: string; arrives: (date: string) => string; arrived: (date: string) => string; instant: string; payoutStatus: Record<PayoutStatus, string>; }",
+   "upgrade": "!{ title: (feature: string) => string; body: string; action: string; }",
+   "formatMoney": "!(amount: number, currency: string) => string",
+   "formatDate": "!(iso: string) => string",
+   "formatNumber": "!(value: number) => string"
+  },
+  "BillingLabelsInput": {
+   "common": "{ close: string; cancel: string; confirm: string; retry: string; failed: string; loading: string; done: string; }",
+   "interval": "{ toggle: string; month: string; year: string; /** \"/ month\" after a price. */ per: Record<BillingInterval, string>; oneTime: string; }",
+   "plans": "{ title: string; current: string; choose: string; upgrade: string; downgrade: string; free: string; trial: (days: number) => string; scheduled: (date: string) => string; noManage: string; }",
+   "status": "Record<SubscriptionStatus, string>",
+   "overview": "{ title: string; plan: string; renews: string; nextPayment: string; ends: string; trialEnds: string; scheduled: (plan: string, date: string) => string; keepCurrent: string; pastDue: string; pastDueBody: string; updatePayment: string; cancelPlan: string; cancelTitle: string; cancelBody: (date: string) => string; cancelConfirm: string; cancelled: string; resume: string; resumed: string; manage: string; freeBody: string; }",
+   "change": "{ title: string; dueNow: string; next: (date: string) => string; scheduledAt: (date: string) => string; confirm: string; changed: string; }",
+   "checkout": "{ title: string; secure: string; complete: string; completeBody: string; noEmbed: string; }",
+   "addons": "{ title: string; needsPlan: string; on: string; off: string; turnedOn: (name: string) => string; turnedOff: (name: string) => string; }",
+   "credits": "{ title: string; unit: string; balance: string; refills: (date: string) => string; buy: string; buyOne: string; pack: (credits: string) => string; usage: string; unlimited: string; of: (used: string, limit: string) => string; }",
+   "invoices": "{ title: string; empty: string; view: string; pdf: string; status: Record<InvoiceStatus, string>; sellerInfo: string; }",
+   "payouts": "{ accountTitle: string; status: Record<PayoutAccountStatus, string>; setUp: string; continueSetUp: string; needs: string; dueBy: (date: string) => string; dashboard: string; chargesOn: string; payoutsOn: string; balanceTitle: string; available: string; pending: string; pendingInfo: string; listTitle: string; empty: string; arrives: (date: string) => string; arrived: (date: string) => string; instant: string; payoutStatus: Record<PayoutStatus, string>; }",
+   "upgrade": "{ title: (feature: string) => string; body: string; action: string; }",
+   "formatMoney": "(amount: number, currency: string) => string",
+   "formatDate": "(iso: string) => string",
+   "formatNumber": "(value: number) => string"
+  },
+  "BillingPlan": {
+   "key": "!string",
+   "name": "!string",
+   "description": "string",
+   "features": "string[]",
+   "prices": "!PlanPrice[]",
+   "free": "boolean",
+   "badge": "string"
+  },
+  "BillingState": {
+   "currency": "!string",
+   "plans": "!BillingPlan[]",
+   "subscription": "!BillingSubscription | null",
+   "addons": "BillingAddon[]",
+   "credits": "CreditBalance | null",
+   "canManage": "boolean"
+  },
+  "BillingSubscription": {
+   "planKey": "!string",
+   "priceKey": "string | null",
+   "status": "!SubscriptionStatus",
+   "amount": "number | null",
+   "interval": "BillingInterval | null",
+   "currentPeriodEnd": "string | null",
+   "cancelAtPeriodEnd": "boolean",
+   "trialEndsAt": "string | null",
+   "scheduledChange": "ScheduledChange | null"
+  },
   "BlendMode": [
    "color",
    "screen",
@@ -627,17 +1158,17 @@
    "xs"
   ],
   "BodyLineHeight": [
-   "100",
    "90",
+   "100",
    "110",
    "120"
   ],
   "BodySize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "BorderStyle": [
    "rounded",
@@ -721,6 +1252,7 @@
    "link",
    "ghost",
    "subtle",
+   "glass",
    "primary",
    "secondary",
    "tertiary"
@@ -855,6 +1387,17 @@
    "cancel": "!() => void",
    "canceled": "!boolean"
   },
+  "ChangePreview": {
+   "currency": "!string",
+   "lines": "!ChangePreviewLine[]",
+   "dueNow": "!number",
+   "next": "{ amount: number; at: string } | null",
+   "scheduledAt": "string | null"
+  },
+  "ChangePreviewLine": {
+   "label": "!string",
+   "amount": "!number"
+  },
   "ChangeSource": [
    "pointer",
    "keyboard",
@@ -926,6 +1469,17 @@
   "ChatTimeFormat": [
    "relative",
    "clock"
+  ],
+  "CheckoutDialogStatus": [
+   "error",
+   "loading",
+   "ready",
+   "complete"
+  ],
+  "CheckoutStart": [
+   "{ clientSecret: string; }",
+   "{ url: string; }",
+   "{ completed: true; }"
   ],
   "ClusterGroup": [
    "{ type: \"item\"; item: T; position: LngLat; }",
@@ -1139,7 +1693,55 @@
    "armed": "!string",
    "holding": "!string"
   },
+  "ConfirmRequest": {
+   "items": "!BillingItem[]",
+   "title": "ReactNode",
+   "body": "ReactNode",
+   "apply": "!() => Promise<BillingState | void>",
+   "success": "ReactNode"
+  },
+  "ConsentAvatar": [
+   "{ src: string; unoptimized?: boolean | undefined; }",
+   "{ value: string; }"
+  ],
+  "ConsentChoice": {
+   "id": "!string",
+   "name": "!string",
+   "description": "ReactNode",
+   "avatar": "ConsentAvatar",
+   "icon": "IconName",
+   "disabled": "boolean"
+  },
+  "ConsentChoiceListProps": "ConsentChoiceList props",
+  "ConsentPermission": {
+   "text": "!string",
+   "icon": "IconName"
+  },
+  "ConsentPermissions": {
+   "title": "!string",
+   "items": "!ConsentPermission[]",
+   "note": "ReactNode"
+  },
   "CountFxProps": "CountFx props",
+  "CreditBalance": {
+   "balance": "!number",
+   "unit": "string",
+   "packs": "CreditPack[]",
+   "usage": "CreditUsage[]",
+   "refillsAt": "string | null"
+  },
+  "CreditPack": {
+   "key": "!string",
+   "credits": "!number",
+   "amount": "!number",
+   "currency": "string",
+   "badge": "string"
+  },
+  "CreditUsage": {
+   "label": "!string",
+   "used": "!number",
+   "limit": "number | null"
+  },
   "CSSUnit": [
    "`${number}px`",
    "`${number}rem`",
@@ -1242,18 +1844,46 @@
    "hours": "string",
    "minutes": "string",
    "am": "string",
-   "pm": "string"
+   "pm": "string",
+   "presets": "string",
+   "presetRanges": "DateRangePresetLabels"
   },
   "DateRange": {
    "startDate": "Date",
    "endDate": "Date"
   },
+  "DateRangePreset": {
+   "label": "!string",
+   "range": "!() => DateRange"
+  },
+  "DateRangePresetLabels": {
+   "today": "string",
+   "last7Days": "string",
+   "last30Days": "string",
+   "thisMonth": "string",
+   "lastMonth": "string"
+  },
   "DemoAccountOptions": {
    "account": "Partial<Account>",
    "latency": "number"
   },
+  "DemoAuthOptions": {
+   "latency": "number",
+   "twoFactor": "boolean",
+   "confirmEmail": "boolean"
+  },
+  "DemoBillingOptions": {
+   "priceKey": "string | null",
+   "state": "Partial<BillingState>",
+   "latency": "number",
+   "checkout": "(items: BillingItem[]) => CheckoutStart"
+  },
   "DemoOrganizationOptions": {
    "organization": "Partial<Organization>",
+   "latency": "number"
+  },
+  "DemoPayoutsOptions": {
+   "account": "Partial<PayoutAccount>",
    "latency": "number"
   },
   "Density": [
@@ -1351,6 +1981,7 @@
   "FamilyFooterBrand": {
    "name": "!string",
    "logo": "ReactNode",
+   "mark": "string | ReactNode",
    "href": "string",
    "tagline": "ReactNode",
    "action": "{ label: string; href: string }",
@@ -1424,12 +2055,20 @@
    "name": "!string",
    "type": "!\"folder\"",
    "icon": "IconName",
-   "children": "!FileTreeItem[]"
+   "children": "!FileTreeItem[]",
+   "lazy": "boolean"
   },
   "FileTreeItem": [
    "FileTreeFolder",
    "FileTreeFile"
   ],
+  "FileTreeLabels": {
+   "tree": "string",
+   "empty": "string",
+   "loading": "string",
+   "loadError": "string",
+   "retry": "string"
+  },
   "FlexBreakpointProps": [
    "center",
    "style",
@@ -1513,14 +2152,61 @@
    "10",
    "11"
   ],
+  "FormArrayHelpers": {
+   "items": "!FormArrayItem[]",
+   "append": "!(item: Item) => void",
+   "prepend": "!(item: Item) => void",
+   "insert": "!(index: number, item: Item) => void",
+   "remove": "!(index: number) => void",
+   "move": "!(from: number, to: number) => void",
+   "replace": "!(items: Item[]) => void"
+  },
+  "FormArrayItem": {
+   "key": "!string",
+   "index": "!number",
+   "path": "!string"
+  },
+  "FormArrayPath": "{ [P in FormPath<T>]: FormPathValue<T, P & string> extends ReadonlyArray<unknown> ? P : never; }[FormPath<T>]",
+  "FormCheckboxProps": {
+   "id": "!string",
+   "name": "!string",
+   "checked": "!boolean",
+   "onCheckedChange": "!(checked: boolean) => void",
+   "onBlur": "!() => void"
+  },
   "FormColumns": [
    "number",
    "Partial<Record<Breakpoint, number>>"
   ],
+  "FormControlProps": {
+   "id": "!string",
+   "name": "!string",
+   "value": "!V",
+   "onValueChange": "!(value: V) => void",
+   "onBlur": "!() => void"
+  },
   "FormErrorItem": {
    "id": "string",
    "message": "!ReactNode"
   },
+  "FormErrors": {
+   "[key: string]": "string"
+  },
+  "FormFieldProps": {
+   "controlId": "!string",
+   "error": "string"
+  },
+  "FormPath": {
+   "[key: number]": "string"
+  },
+  "FormSchema": {
+   "~standard": "!{ validate: (value: unknown) => StandardResult | Promise<StandardResult>; }"
+  },
+  "FormValidateOn": [
+   "blur",
+   "change",
+   "submit"
+  ],
   "GeneratedMetadata": {
    "metadataBase": "!URL",
    "title": "!string",
@@ -1639,6 +2325,12 @@
    "key": "!SeriesKey<DataPoint>",
    "label": "string"
   },
+  "HelpMenuLabels": {
+   "help": "!string",
+   "feedback": "!string",
+   "changelog": "!string",
+   "docs": "!string"
+  },
   "IconButtonProps": "IconButton props",
   "IconComponent": [
    "ComponentClass<SVGProps<SVGSVGElement>, any>",
@@ -1660,6 +2352,24 @@
   "InteractiveCursor": [
    "default",
    "pointer"
+  ],
+  "Invoice": {
+   "id": "!string",
+   "number": "string | null",
+   "date": "!string",
+   "amount": "!number",
+   "currency": "!string",
+   "status": "!InvoiceStatus",
+   "description": "string | null",
+   "url": "string | null",
+   "pdfUrl": "string | null"
+  },
+  "InvoiceStatus": [
+   "open",
+   "draft",
+   "paid",
+   "void",
+   "uncollectible"
   ],
   "KbarFilter": "(items: KbarItem[], query: string) => KbarItem[]",
   "KbarItem": {
@@ -1747,6 +2457,7 @@
    "label-missing",
    "style-seed",
    "style-font",
+   "style-cta-hover",
    "preset-unknown",
    "draft-copy",
    "effect-unknown",
@@ -1907,7 +2618,8 @@
    "border": "\"rounded\" | \"playful\" | \"conservative\"",
    "pageBackground": "string",
    "surfaceBackground": "string",
-   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }"
+   "fonts": "{ heading?: string; body?: string; label?: string; code?: string }",
+   "ctaHover": "ButtonHover"
   },
   "LandingWorld": {
    "place": "!string",
@@ -1947,6 +2659,37 @@
   },
   "LngLat": {
    "[key: number]": "number"
+  },
+  "LocaleLabels": {
+   "alarms": "AnnunciatorLabels",
+   "calendar": "Partial<CalendarLabels>",
+   "canvas": "Partial<CanvasLabels>",
+   "colorInput": "ColorInputLabels",
+   "colorPicker": "ColorPickerLabels",
+   "combobox": "ComboboxLabels",
+   "confirmButton": "Partial<ConfirmButtonLabels>",
+   "datePicker": "DatePickerLabels",
+   "kbar": "KbarLabels",
+   "map": "{ map?: string; zoomIn?: string; zoomOut?: string; unavailable?: string }",
+   "mediaLibrary": "Partial<MediaLibraryLabels>",
+   "mediaPicker": "Partial<MediaPickerLabels>",
+   "otpInput": "OTPInputLabels",
+   "pagination": "Partial<PaginationLabels>",
+   "photoViewer": "PhotoViewerLabels",
+   "richTextEditor": "Partial<RichTextEditorLabels>",
+   "scene": "{ scene?: string; unavailable?: string }",
+   "schematic": "Partial<SchematicLabels>",
+   "scroller": "ScrollerLabels",
+   "select": "SelectLabels",
+   "sidebar": "{ resize?: string; menu?: string }",
+   "sidebarTrigger": "{ collapse?: string; expand?: string; menu?: string }",
+   "sortable": "Partial<SortableLabels>",
+   "table": "Partial<TableLabels>",
+   "tagInput": "TagInputLabels",
+   "themeSwitcher": "ThemeSwitcherLabels",
+   "transformHandles": "Partial<TransformHandlesLabels>",
+   "workspacePanel": "Partial<WorkspacePanelLabels>",
+   "workspaceSwitcher": "WorkspaceSwitcherLabels"
   },
   "LogoLoaderTone": [
    "neutral",
@@ -2166,6 +2909,10 @@
    "angry",
    "confused"
   ],
+  "MascotPanelChoices": {
+   "accessories": "readonly MascotAccessory[]",
+   "mediums": "readonly MascotMedium[]"
+  },
   "MascotPanelContextValue": {
    "value": "!MascotDesign",
    "set": "!(patch: Partial<Omit<MascotDesign, \"v\">>) => void",
@@ -2179,22 +2926,24 @@
   },
   "MascotPanelLabels": {
    "groups": "Partial<Record<GroupKey, MascotPanelHeading>>",
-   "rows": "Partial< Record< | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
-   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
+   "rows": "Partial< Record< | \"seed\" | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"medium\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
+   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; medium?: Partial<Record<MascotMedium, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
    "actions": "Partial< Record< \"more\" | \"randomize\" | \"reset\" | \"copyJson\" | \"copyJsx\" | \"downloadSvg\" | \"downloadPng\", string > >",
    "preview": "string",
+   "seedPlaceholder": "string",
    "colorSwatch": "(name: string) => string"
   },
   "MascotPanelRootProps": "MascotPanelRoot props",
   "MascotPanelVisibility": {
    "preview": "{ section?: boolean; state?: boolean; mood?: boolean; actions?: boolean }",
-   "body": "{ section?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; }",
+   "body": "{ section?: boolean; seed?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; medium?: boolean; }",
    "eyes": "{ section?: boolean; eyes?: boolean; eyeSize?: boolean; eyeSpacing?: boolean; eyeHeight?: boolean; eyeColor?: boolean; }",
    "face": "{ section?: boolean; mouth?: boolean; brows?: boolean; cheeks?: boolean }",
    "accessories": "{ section?: boolean; accessories?: boolean; accessoryColor?: boolean }",
    "working": "{ section?: boolean; working?: boolean; sides?: boolean; face?: boolean }",
    "motion": "{ section?: boolean; personality?: boolean }"
   },
+  "MascotProps": "Mascot props",
   "MascotSeedReading": {
    "look": "!Partial<MascotLook>",
    "accessory": "!MascotAccessory[]",
@@ -2384,6 +3133,10 @@
    "links": "!MenuLink[]"
   },
   "MetaProps": "Meta props",
+  "Money": {
+   "amount": "!number",
+   "currency": "!string"
+  },
   "MotionCapability": {
    "prefersReducedMotion": "!boolean",
    "isLowEnd": "!boolean",
@@ -2411,6 +3164,49 @@
    "rose",
    "mint",
    "dusk"
+  ],
+  "NotificationEntry": {
+   "id": "!string",
+   "date": "!string",
+   "time": "!ReactNode",
+   "title": "!ReactNode",
+   "href": "string",
+   "description": "ReactNode",
+   "tone": "NotificationTone",
+   "icon": "!IconName",
+   "status": "ReactNode",
+   "timeTitle": "string",
+   "unread": "boolean",
+   "actions": "ReactNode",
+   "onOpen": "() => void",
+   "onArchive": "() => void",
+   "onRestore": "() => void"
+  },
+  "NotificationPanelLabels": {
+   "title": "!string",
+   "markAllRead": "!string",
+   "viewAll": "!string",
+   "retry": "!string",
+   "today": "!string",
+   "yesterday": "!string",
+   "thisWeek": "!string",
+   "earlier": "!string",
+   "empty": "!string",
+   "archive": "!string",
+   "restore": "!string",
+   "unread": "!string"
+  },
+  "NotificationRowLabels": {
+   "archive": "!string",
+   "restore": "!string",
+   "unread": "!string"
+  },
+  "NotificationTone": [
+   "neutral",
+   "brand",
+   "danger",
+   "warning",
+   "success"
   ],
   "NumericKeys": "Array<Extract<keyof T, string>>",
   "OgCardProps": "OgCard props",
@@ -2582,6 +3378,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -2664,6 +3461,51 @@
    "diamond",
    "readonly ShapePoint[]"
   ],
+  "Payout": {
+   "id": "!string",
+   "amount": "!number",
+   "currency": "!string",
+   "status": "!PayoutStatus",
+   "arrivalDate": "!string",
+   "method": "\"standard\" | \"instant\"",
+   "destination": "string | null",
+   "failureMessage": "string | null"
+  },
+  "PayoutAccount": {
+   "id": "string | null",
+   "status": "!PayoutAccountStatus",
+   "name": "string | null",
+   "country": "string | null",
+   "defaultCurrency": "string | null",
+   "chargesEnabled": "boolean",
+   "payoutsEnabled": "boolean",
+   "requirements": "string[]",
+   "dueBy": "string | null",
+   "dashboardUrl": "string | null"
+  },
+  "PayoutAccountStatus": [
+   "none",
+   "active",
+   "onboarding",
+   "restricted"
+  ],
+  "PayoutBalance": {
+   "available": "!Money[]",
+   "pending": "!Money[]"
+  },
+  "PayoutsAdapter": {
+   "getAccount": "!() => Promise<PayoutAccount>",
+   "onboardingLink": "(() => Promise<{ url: string; }>) | undefined",
+   "getBalance": "(() => Promise<PayoutBalance>) | undefined",
+   "listPayouts": "(() => Promise<Payout[]>) | undefined"
+  },
+  "PayoutStatus": [
+   "pending",
+   "failed",
+   "canceled",
+   "paid",
+   "in_transit"
+  ],
   "PeerCursorData": {
    "id": "!string",
    "name": "!string",
@@ -2732,6 +3574,14 @@
    "left-end",
    "left-start"
   ],
+  "PlanPrice": {
+   "key": "!string",
+   "amount": "!number",
+   "currency": "string",
+   "interval": "BillingInterval",
+   "usage": "string",
+   "trialDays": "number"
+  },
   "PositionAnchor": [
    "center",
    "top",
@@ -2751,10 +3601,19 @@
    "name": "string",
    "username": "string"
   },
+  "PropertyKey": [
+   "string",
+   "number",
+   "symbol"
+  ],
   "Provider": {
    "id": "!string",
    "label": "!string",
    "icon": "IconName"
+  },
+  "PurchaseSummary": {
+   "title": "ReactNode",
+   "summary": "ReactNode"
   },
   "RadioGroupOption": {
    "value": "!string",
@@ -2814,6 +3673,10 @@
    "width": "!number",
    "height": "!number"
   },
+  "RenderCheckoutProps": {
+   "clientSecret": "!string",
+   "onComplete": "!() => void"
+  },
   "RenderLandingEffect": "(request: LandingEffectRequest) => ReactNode",
   "ResizeHandle": [
    "s",
@@ -2829,6 +3692,44 @@
    "keepRatio": "boolean",
    "fromCenter": "boolean",
    "minSize": "number"
+  },
+  "ResolvedAuthSpec": {
+   "signIn": "!string",
+   "after": "!string",
+   "methods": "!AuthMethod[]",
+   "providers": "!string[]",
+   "signUp": "!false | Required<AuthSignUpSpec>",
+   "access": "{ href: string; label?: string }",
+   "legal": "!{ terms?: string; privacy?: string }",
+   "layout": "!AuthLayout",
+   "twoFactor": "!boolean",
+   "minPasswordLength": "!number"
+  },
+  "ResolvedNav": {
+   "sections": "!ResolvedNavSection[]",
+   "items": "!ResolvedNavItem[]",
+   "selected": "string"
+  },
+  "ResolvedNavChild": {
+   "id": "!string",
+   "label": "!string",
+   "href": "!string",
+   "badge": "string",
+   "selected": "!boolean"
+  },
+  "ResolvedNavItem": {
+   "icon": "!IconName",
+   "items": "ResolvedNavChild[]",
+   "id": "!string",
+   "label": "!string",
+   "href": "!string",
+   "badge": "string",
+   "selected": "!boolean"
+  },
+  "ResolvedNavSection": {
+   "id": "!string",
+   "label": "string",
+   "items": "!ResolvedNavItem[]"
   },
   "ResolvedTheme": [
    "dark",
@@ -2864,12 +3765,17 @@
    "bulletList",
    "orderedList"
   ],
+  "SbError": [
+   "null",
+   "{ message: string; code?: string | undefined; status?: number | undefined; }"
+  ],
+  "SbResult": "Promise<{ data: unknown; error: SbError }>",
   "ScalingSize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "SceneCamera": {
    "position": "Vec3",
@@ -2949,6 +3855,11 @@
    "onClick": "() => void",
    "onPointerEnter": "() => void",
    "onPointerLeave": "() => void"
+  },
+  "ScheduledChange": {
+   "planKey": "!string",
+   "priceKey": "string",
+   "at": "!string"
   },
   "SchematicKind": [
    "box",
@@ -3036,6 +3947,11 @@
    "light": "SchemeScale",
    "dark": "SchemeScale"
   },
+  "ScrollBehavior": [
+   "auto",
+   "instant",
+   "smooth"
+  ],
   "ScrollerAuto": {
    "speed": "Speed",
    "hover": "\"slow\" | \"pause\" | \"none\"",
@@ -3248,6 +4164,10 @@
   "ShapePoint": {
    "[key: number]": "number"
   },
+  "Shown": {
+   "code": "!AuthErrorCode",
+   "retryAfter": "number"
+  },
   "SidebarCollapsible": [
    "false",
    "rail",
@@ -3266,6 +4186,10 @@
    "mobileOpen": "!boolean",
    "setMobileOpen": "!(next: boolean) => void",
    "shortcut": "!string | false"
+  },
+  "SidebarCookieState": {
+   "width": "number",
+   "collapsed": "boolean"
   },
   "SideContent": {
    "src": "!string | React.ReactNode",
@@ -3373,6 +4297,20 @@
    "slow",
    "fast"
   ],
+  "StandardIssue": {
+   "message": "!string",
+   "path": "ReadonlyArray<StandardPathSegment> | undefined"
+  },
+  "StandardPathSegment": [
+   "string",
+   "number",
+   "symbol",
+   "{ key: PropertyKey; }"
+  ],
+  "StandardResult": [
+   "{ value: unknown; issues?: undefined; }",
+   "{ issues: readonly StandardIssue[]; }"
+  ],
   "StaticSpacingToken": [
    "0",
    "1",
@@ -3477,7 +4415,8 @@
    "tabletSize": "DeviceFontSize",
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
-   "cursor": "CursorPresetValue"
+   "cursor": "CursorPresetValue",
+   "tint": "TintStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -3599,6 +4538,7 @@
    "solid": "Partial<Record<SolidType, ReactNode>>",
    "effect": "Partial<Record<SolidStyle, ReactNode>>",
    "surface": "Partial<Record<SurfaceStyle, ReactNode>>",
+   "tint": "Partial<Record<TintStyle, ReactNode>>",
    "transition": "Partial<Record<TransitionStyle, ReactNode>>",
    "dataStyle": "Partial<Record<ChartMode, ReactNode>>",
    "density": "Partial<Record<Density, ReactNode>>",
@@ -3614,6 +4554,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",
@@ -3654,6 +4595,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -3666,7 +4608,7 @@
   },
   "StylePanelVisibility": {
    "page": "{ section?: boolean; theme?: boolean; shape?: boolean }",
-   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean }",
+   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean; tint?: boolean; }",
    "solidStyle": "{ section?: boolean; solid?: boolean; effect?: boolean }",
    "bodyText": "{ section?: boolean; size?: boolean; lineHeight?: boolean }",
    "advanced": "{ section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; }"
@@ -3733,6 +4675,7 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
+   "tint": "TintStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "StyleRowProps": {
@@ -3755,9 +4698,29 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
-   "theme": "\"light\" | \"dark\" | \"invert\" | \"system\""
+   "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
+   "tint": "TintStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
+  "SubscriptionStatus": [
+   "active",
+   "trialing",
+   "past_due",
+   "unpaid",
+   "incomplete",
+   "incomplete_expired",
+   "paused",
+   "canceled"
+  ],
+  "SupabaseAuthClient": {
+   "auth": "!{ signInWithPassword(input: { email: string; password: string }): SbResult; signUp(input: { email: string; password: string; options?: { emailRedirectTo?: string; data?: Record<string, unknown> }; }): SbResult<{ session: unknown | null }>; signInWithOtp(input: { email: string; options?: { emailRedirectTo?: string; shouldCreateUser?: boolean; data?: Record<string, unknown>; }; }): SbResult; verifyOtp(input: { email: string; token: string; type: \"email\" }): SbResult; signInWithOAuth(input: { provider: never; options?: { redirectTo?: string } }): SbResult; resend(input: { type: \"signup\"; email: string; options?: { emailRedirectTo?: string }; }): SbResult; resetPasswordForEmail(email: string, options?: { redirectTo?: string }): SbResult; updateUser(input: { password: string }): SbResult; signOut(): SbResult | Promise<{ error: SbError }>; mfa: { getAuthenticatorAssuranceLevel(): SbResult<{ currentLevel: string | null; nextLevel: string | null; } | null>; listFactors(): SbResult<{ totp?: { id: string }[] } | null>; challengeAndVerify(input: { factorId: string; code: string }): SbResult; }; }"
+  },
+  "SupabaseAuthOptions": {
+   "twoFactor": "boolean",
+   "origin": "string",
+   "signIn": "string",
+   "callback": "string"
+  },
   "SurfaceStyle": [
    "filled",
    "translucent"
@@ -3773,7 +4736,8 @@
    "icon": "!IconName",
    "label": "!string",
    "selected": "boolean",
-   "badge": "number | boolean"
+   "badge": "number | boolean",
+   "group": "string"
   },
   "TableAction": {
    "icon": "!string",
@@ -3795,7 +4759,8 @@
    "label": "string",
    "filter": "TableColumnFilter<T>",
    "hide": "ColumnHide",
-   "edit": "TableColumnEdit<T>"
+   "edit": "TableColumnEdit<T>",
+   "phone": "TablePhoneRole"
   },
   "TableColumnEdit": {
    "onCommit": "!(row: T, value: string, index: number) => void",
@@ -3815,6 +4780,9 @@
    "string",
    "string[]"
   ],
+  "TableHandle": {
+   "scrollToRow": "!( id: string, options?: { align?: VirtualAlign; behavior?: ScrollBehavior }, ) => boolean"
+  },
   "TableLabels": {
    "selectAll": "!string",
    "selectRow": "!string",
@@ -3828,12 +4796,23 @@
    "clearFilters": "!string",
    "results": "!(count: number) => string",
    "edit": "!string",
+   "sortBy": "!string",
+   "sortNone": "!string",
+   "ascending": "!string",
+   "descending": "!string",
    "previous": "!string",
    "next": "!string",
    "first": "!string",
    "last": "!string",
    "perPage": "!string"
   },
+  "TablePhoneRole": [
+   "meta",
+   "title",
+   "hide",
+   "subtitle",
+   "trailing"
+  ],
   "TableQuery": {
    "page": "!number",
    "perPage": "!number",
@@ -4036,6 +5015,11 @@
    "marker": "React.ReactNode",
    "children": "React.ReactNode"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "ToastContextProps": {
    "toasts": "!Toast[]",
    "addToast": "!(toast: Omit<Toast, \"id\"> | LegacyToast) => string",
@@ -4095,6 +5079,42 @@
    "elementSelector": "string",
    "hoverOutline": "string"
   },
+  "UseFormOptions": {
+   "initialValues": "!object",
+   "schema": "FormSchema",
+   "validate": "(values: T) => FormErrors | undefined | null | Promise<FormErrors | undefined | null>",
+   "validateOn": "FormValidateOn",
+   "onSubmit": "(values: T, form: UseFormReturn<T>) => unknown",
+   "focusOnError": "boolean",
+   "idPrefix": "string"
+  },
+  "UseFormReturn": {
+   "values": "!object",
+   "errors": "!FormErrors",
+   "touched": "!Record<string, boolean>",
+   "isDirty": "!boolean",
+   "isValid": "!boolean",
+   "isSubmitting": "!boolean",
+   "isValidating": "!boolean",
+   "submitCount": "!number",
+   "summary": "!FormErrors",
+   "getValue": "!<P extends FormPath<T>>(path: P) => FormPathValue<T, P & string>",
+   "setValue": "!<P extends FormPath<T>>(path: P, value: FormPathValue<T, P & string>) => void",
+   "setValues": "!(values: T | ((current: T) => T)) => void",
+   "error": "!(path: FormPath<T>) => string | undefined",
+   "setError": "!(path: FormPath<T>, message: string | undefined) => void",
+   "setErrors": "!(errors: FormErrors) => void",
+   "setTouched": "!(path: FormPath<T>, touched?: boolean) => void",
+   "isFieldDirty": "!(path: FormPath<T>) => boolean",
+   "validate": "!() => Promise<boolean>",
+   "reset": "!(next?: T) => void",
+   "id": "!(path: FormPath<T>) => string",
+   "field": "!(path: FormPath<T>) => FormFieldProps",
+   "control": "!<P extends FormPath<T>>(path: P) => FormControlProps<FormPathValue<T, P & string>>",
+   "checkbox": "!(path: FormPath<T>) => FormCheckboxProps",
+   "array": "!<P extends FormArrayPath<T> & string>(path: P) => FormArrayHelpers<ArrayItem<T, P>>",
+   "handleSubmit": "!(event?: { preventDefault?: () => void }) => Promise<boolean>"
+  },
   "UseHotkeysOptions": {
    "enabled": "boolean",
    "allowWhileTyping": "boolean",
@@ -4117,6 +5137,16 @@
   "UseSettingsDialogOptions": {
    "param": "string"
   },
+  "UseVirtualListOptions": {
+   "count": "!number",
+   "estimateSize": "number",
+   "overscan": "number",
+   "getKey": "(index: number) => string | number",
+   "scroller": "HTMLElement | Window | null",
+   "keep": "readonly number[]",
+   "scrollPaddingStart": "number",
+   "enabled": "boolean"
+  },
   "UseWorkspaceOptions": {
    "initialTabs": "WorkspaceTabInput<T>[]",
    "maxTabs": "number"
@@ -4130,6 +5160,25 @@
   ],
   "Vec3": {
    "[key: number]": "number"
+  },
+  "VirtualAlign": [
+   "center",
+   "end",
+   "auto",
+   "start"
+  ],
+  "VirtualItem": {
+   "index": "!number",
+   "key": "!string | number",
+   "start": "!number",
+   "size": "!number"
+  },
+  "VirtualList": {
+   "listRef": "!(element: HTMLElement | null) => void",
+   "measureRef": "!(element: Element | null) => void",
+   "items": "!VirtualItem[]",
+   "totalSize": "!number",
+   "scrollToIndex": "!( index: number, options?: { align?: VirtualAlign; behavior?: ScrollBehavior }, ) => void"
   },
   "VoiceState": [
    "idle",
@@ -4476,7 +5525,7 @@
    ],
    "props": {
     "items": "!BreadcrumbItem[]",
-    "separator": "ReactNode = <Icon name=\"chevronRight\" size=\"xs\" />",
+    "separator": "ReactNode = <Icon name=\"chevronRight\" size=\"xs\" className={dirStyles.mirror} />",
     "maxItems": "number",
     "aria-label": "string"
    }
@@ -4724,10 +5773,14 @@
     "timePicker": "boolean",
     "minDate": "Date",
     "maxDate": "Date",
+    "isDateDisabled": "(date: Date) => boolean",
     "locale": "string",
     "labels": "DatePickerLabels",
     "startLabel": "string",
-    "endLabel": "string"
+    "endLabel": "string",
+    "minRange": "number",
+    "maxRange": "number",
+    "presets": "boolean | DateRangePreset[]"
    }
   },
   "DatePicker": {
@@ -4751,6 +5804,7 @@
     "onValueChange": "((date: Date, details?: ChangeDetails) => void) | ((range: DateRange, details?: ChangeDetails) => void)",
     "minDate": "Date",
     "maxDate": "Date",
+    "isDateDisabled": "(date: Date) => boolean",
     "previousMonth": "boolean",
     "nextMonth": "boolean",
     "timePicker": "boolean",
@@ -4761,6 +5815,9 @@
     "open": "boolean",
     "locale": "string",
     "labels": "DatePickerLabels",
+    "minRange": "number",
+    "maxRange": "number",
+    "presets": "boolean | DateRangePreset[]",
     "months": "1 | 2"
    }
   },
@@ -4815,6 +5872,8 @@
     "closeLabel": "string = Close",
     "closeOnClickaway": "boolean = true",
     "flush": "boolean = false",
+    "swipeToClose": "boolean",
+    "handle": "boolean",
     "initialFocusRef": "RefObject<HTMLElement | null>",
     "returnFocusRef": "RefObject<HTMLElement | null>",
     "children": "ReactNode"
@@ -4850,6 +5909,7 @@
     "dropdownId": "string",
     "disableTriggerClick": "boolean",
     "alignSelected": "boolean",
+    "sheet": "boolean",
     "onFocusCapture": "React.FocusEventHandler<HTMLDivElement>",
     "onBlurCapture": "React.FocusEventHandler<HTMLDivElement>"
    }
@@ -4969,7 +6029,13 @@
     "loading": "boolean = false",
     "loadingState": "React.ReactNode",
     "aria-label": "string",
-    "size": "\"s\" | \"m\" = m"
+    "size": "\"s\" | \"m\" = m",
+    "checkable": "boolean = false",
+    "checkedIds": "string[]",
+    "defaultCheckedIds": "string[]",
+    "onCheckedIdsChange": "(checkedIds: string[], item: FileTreeItem) => void",
+    "loadChildren": "(folder: FileTreeFolder) => Promise<FileTreeItem[]>",
+    "labels": "FileTreeLabels"
    }
   },
   "Flex": {
@@ -5011,6 +6077,7 @@
     "size": "FieldSize",
     "as": "\"div\" | \"form\" = div",
     "onSubmit": "(event: React.FormEvent<HTMLFormElement>) => unknown",
+    "noValidate": "boolean",
     "pending": "boolean",
     "className": "string",
     "style": "React.CSSProperties",
@@ -5222,6 +6289,13 @@
     "children": "ReactNode"
    }
   },
+  "LabelsProvider": {
+   "group": "components",
+   "props": {
+    "labels": "!LocaleLabels",
+    "children": "ReactNode"
+   }
+  },
   "Line": {
    "group": "components",
    "mixins": [
@@ -5235,6 +6309,24 @@
    "props": {
     "vert": "boolean",
     "style": "React.CSSProperties"
+   }
+  },
+  "LiquidGlass": {
+   "group": "components",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "as": "React.ElementType",
+    "refraction": "number = 0.6",
+    "blur": "number",
+    "saturation": "number = 1.6",
+    "tint": "number"
    }
   },
   "List": {
@@ -5287,7 +6379,8 @@
     "tone": "Tone",
     "href": "string",
     "showIn": "\"dark\" | \"light\"",
-    "brand": "{ copy?: boolean; url?: string }"
+    "brand": "{ copy?: boolean; url?: string }",
+    "alt": "string"
    }
   },
   "LogoLoader": {
@@ -5382,7 +6475,7 @@
    "props": {
     "density": "NavDensity",
     "variant": "NavVariant = solid",
-    "tone": "Tone = neutral",
+    "tone": "Tone",
     "rail": "boolean = true",
     "collapsed": "boolean = false",
     "expandOnHover": "boolean = false",
@@ -5451,6 +6544,60 @@
     "badge": "number | ReactNode",
     "indicator": "boolean",
     "truncate": "boolean = true"
+   }
+  },
+  "NotificationBell": {
+   "group": "components",
+   "props": {
+    "unreadCount": "number = 0",
+    "children": "!ReactNode",
+    "label": "string = Notifications",
+    "unreadLabel": "(count: number) => string = (count) => `${count} unread`",
+    "placement": "Placement = bottom-end",
+    "width": "`${number}rem` = 22rem",
+    "ring": "number | string",
+    "variant": "\"secondary\" | \"tertiary\" | \"ghost\" = secondary",
+    "open": "boolean",
+    "onOpenChange": "(open: boolean) => void"
+   }
+  },
+  "NotificationPanel": {
+   "group": "components",
+   "props": {
+    "entries": "!NotificationEntry[] | null",
+    "error": "string | null",
+    "onRetry": "() => void",
+    "header": "ReactNode | false",
+    "unreadCount": "number = 0",
+    "onMarkAllRead": "() => void",
+    "footer": "ReactNode",
+    "viewAllHref": "string",
+    "onViewAll": "() => void",
+    "skeletonRows": "number = 3",
+    "maxHeight": "number | `${number}rem`",
+    "grouped": "boolean = true",
+    "empty": "{ icon?: IconName; visual?: ReactNode; title?: ReactNode; }",
+    "labels": "Partial<NotificationPanelLabels>"
+   }
+  },
+  "NotificationRow": {
+   "group": "components",
+   "props": {
+    "icon": "!IconName",
+    "tone": "NotificationTone = neutral",
+    "title": "!ReactNode",
+    "description": "ReactNode",
+    "time": "!ReactNode",
+    "timeTitle": "string",
+    "unread": "boolean = false",
+    "status": "ReactNode",
+    "actions": "ReactNode",
+    "onOpen": "() => void",
+    "href": "string",
+    "onArchive": "() => void",
+    "onRestore": "() => void",
+    "divided": "boolean = false",
+    "labels": "Partial<NotificationRowLabels>"
    }
   },
   "NumberInput": {
@@ -5652,6 +6799,24 @@
     "labelPosition": "\"top\" | \"bottom\" | \"left\" | \"right\" = bottom",
     "barBackground": "StyleProps[\"solid\"] = brand-strong",
     "size": "\"s\" | \"m\" = m"
+   }
+  },
+  "PullToRefresh": {
+   "group": "components",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "onRefresh": "!() => unknown",
+    "threshold": "number = 64",
+    "disabled": "boolean = false",
+    "refreshingLabel": "string = Refreshing",
+    "children": "ReactNode"
    }
   },
   "RadioButton": {
@@ -5956,6 +7121,13 @@
     "className": "string"
    }
   },
+  "SkipLink": {
+   "group": "components",
+   "props": {
+    "href": "string = #main",
+    "label": "React.ReactNode"
+   }
+  },
   "Slider": {
    "group": "components",
    "mixins": [
@@ -5964,6 +7136,7 @@
    "props": {
     "range": "boolean",
     "value": "number | [number, number]",
+    "origin": "number",
     "defaultValue": "number | [number, number]",
     "onValueChange": "((value: number, details?: ChangeDetails) => void) | ((value: [number, number], details?: ChangeDetails) => void)",
     "onValueCommit": "(value: number) => void",
@@ -5977,7 +7150,9 @@
     "error": "boolean = false",
     "errorMessage": "ReactNode",
     "size": "TShirtSizes",
-    "variant": "\"default\" | \"row\"",
+    "variant": "\"default\" | \"row\" | \"inline\"",
+    "tone": "Tone",
+    "haptics": "boolean",
     "minDistance": "number",
     "thumbLabels": "[string, string]"
    }
@@ -6205,6 +7380,9 @@
     "aria-label": "!string",
     "showBelow": "TabBarBreakpoint | false = s",
     "spacer": "boolean = true",
+    "variant": "\"docked\" | \"floating\" = docked",
+    "collapseOnScroll": "\"none\" | \"shrink\" | \"hide\" = hideOnScroll ? \"hide\" : \"none\"",
+    "hideOnScroll": "boolean = false",
     "children": "!ReactNode"
    }
   },
@@ -6315,9 +7493,11 @@
     "stickyHeader": "boolean = false",
     "virtualize": "boolean = false",
     "rowHeight": "number = 49",
+    "tableRef": "React.Ref<TableHandle>",
     "striped": "boolean = false",
     "hoverable": "boolean = true",
     "compact": "boolean = false",
+    "phoneLayout": "\"list\" | \"scroll\" = list",
     "labels": "Partial<TableLabels>",
     "aria-label": "string",
     "aria-labelledby": "string"
@@ -6493,7 +7673,8 @@
     "collapsed": "boolean",
     "direction": "\"row\" | \"column\" = row",
     "labels": "ThemeSwitcherLabels",
-    "semantics": "\"toggle\" | \"radio\" = toggle"
+    "semantics": "\"toggle\" | \"radio\" = toggle",
+    "tone": "Tone = neutral"
    }
   },
   "Timeline": {
@@ -6534,7 +7715,7 @@
     "label": "ReactNode",
     "selected": "boolean = false",
     "variant": "\"ghost\" | \"outline\" | \"subtle\" = ghost",
-    "tone": "Tone = neutral",
+    "tone": "Tone",
     "size": "TShirtSizes",
     "radius": "RadiusSize",
     "corners": "\"none\" | \"top\" | \"right\" | \"bottom\" | \"left\" | \"top-left\" | \"top-right\" | \"bottom-right\" | \"bottom-left\"",
@@ -6593,6 +7774,16 @@
     "style": "React.CSSProperties"
    }
   },
+  "VisuallyHidden": {
+   "group": "components",
+   "props": {
+    "children": "ReactNode",
+    "focusable": "boolean = false",
+    "className": "string",
+    "style": "React.CSSProperties",
+    "as": "ElementType = span"
+   }
+  },
   "WorkspaceSwitcher": {
    "group": "components",
    "props": {
@@ -6608,29 +7799,13 @@
     "onCreate": "() => void",
     "footer": "ReactNode",
     "trigger": "ReactNode",
+    "size": "\"s\" | \"m\" = m",
     "mobileBelow": "\"xs\" | \"s\" | \"m\" | \"l\" | false = s",
     "minWidth": "number | `${number}rem` | `${number}px` = 20rem",
     "open": "boolean",
     "defaultOpen": "boolean = false",
     "onOpenChange": "(open: boolean) => void",
     "labels": "WorkspaceSwitcherLabels"
-   }
-  },
-  "SkipLink": {
-   "group": "components",
-   "props": {
-    "href": "string = #main",
-    "label": "React.ReactNode"
-   }
-  },
-  "VisuallyHidden": {
-   "group": "components",
-   "props": {
-    "children": "ReactNode",
-    "focusable": "boolean = false",
-    "className": "string",
-    "style": "React.CSSProperties",
-    "as": "ElementType = span"
    }
   },
   "Sparkline": {
@@ -6759,6 +7934,22 @@
     "sides": "\"classic\" | \"tints\" | \"mono\" | Partial<Record<\"top\" | \"front\" | \"right\" | \"bottom\" | \"back\" | \"left\", string>>",
     "face": "\"3d\" | \"flat\"",
     "medium": "MascotMedium"
+   }
+  },
+  "MascotLoader": {
+   "group": "modules",
+   "mixins": [
+    "LeafProps"
+   ],
+   "props": {
+    "seed": "string | number = once-ui",
+    "mascot": "Omit<MascotProps, \"seed\" | \"size\" | \"state\" | \"mood\" | \"shadow\" | \"poke\">",
+    "size": "number | string = 128",
+    "done": "boolean = false",
+    "waitAfter": "number = 4000",
+    "status": "ReactNode",
+    "onComplete": "() => void",
+    "aria-label": "string"
    }
   },
   "VoiceVisualizer": {
@@ -7953,6 +9144,22 @@
     "className": "string"
    }
   },
+  "MapModel": {
+   "group": "scene",
+   "importFrom": "@once-ui-system/core/scene",
+   "props": {
+    "position": "!LngLat",
+    "src": "string",
+    "object": "Three.Object3D",
+    "heading": "number",
+    "size": "number",
+    "minPixelSize": "number",
+    "altitude": "number",
+    "color": "SceneColor",
+    "onLoad": "(model: Three.Object3D) => void",
+    "onError": "(error: unknown) => void"
+   }
+  },
   "Scene": {
    "group": "scene",
    "importFrom": "@once-ui-system/core/scene",
@@ -8136,6 +9343,7 @@
     "solidStyle": "SolidStyle",
     "border": "BorderStyle",
     "surface": "SurfaceStyle",
+    "tint": "TintStyle",
     "transition": "TransitionStyle",
     "scaling": "ScalingSize",
     "density": "Density",
@@ -8376,7 +9584,7 @@
    "props": {
     "targetDate": "!Date | string",
     "format": "\"HH:MM:SS\" | \"DD:HH:MM:SS\" | \"MM:SS\" = HH:MM:SS",
-    "effect": "CountFxProps[\"effect\"] = wheel",
+    "effect": "CountFxProps[\"effect\"] = roll",
     "onComplete": "() => void",
     "opacity": "Opacity"
    }
@@ -8395,11 +9603,14 @@
    "props": {
     "value": "!number",
     "duration": "number = 1000",
-    "easing": "\"linear\" | \"ease-out\" | \"ease-in-out\" = ease-out",
+    "easing": "\"linear\" | \"ease-out\" | \"ease-in-out\" | \"out-quart\"",
     "format": "(value: number) => string",
     "separator": "string",
     "decimals": "number",
-    "effect": "\"simple\" | \"wheel\" | \"smooth\" = simple",
+    "effect": "\"simple\" | \"wheel\" | \"smooth\" | \"roll\" = simple",
+    "from": "number",
+    "motionBlur": "number = 1",
+    "direction": "\"up\" | \"down\"",
     "children": "React.ReactNode",
     "opacity": "Opacity"
    }
@@ -8620,7 +9831,7 @@
     "TextProps"
    ],
    "props": {
-    "duration": "number = 1000",
+    "duration": "number = 2000",
     "disabled": "boolean = false",
     "inverse": "boolean = false",
     "baseOpacity": "number = 0.3",
@@ -8643,7 +9854,8 @@
    "props": {
     "children": "!React.ReactNode",
     "intensity": "number = 1",
-    "reducedMotion": "boolean | \"auto\" = auto"
+    "reducedMotion": "boolean | \"auto\" = auto",
+    "light": "boolean = true"
    }
   },
   "TypeFx": {
@@ -8703,7 +9915,8 @@
    "props": {
     "section": "!LandingSectionPlan",
     "resolveHref": "(href: string) => string",
-    "light": "boolean"
+    "light": "boolean",
+    "hover": "ButtonHover"
    }
   },
   "CountingStats": {
@@ -8742,6 +9955,67 @@
     "title": "unknown",
     "description": "unknown",
     "number": "number"
+   }
+  },
+  "AppAppearance": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "appearance": "AppAppearanceSpec",
+    "onChange": "(key: string, value: string) => void",
+    "accent": "string",
+    "onAccentChange": "(name: string) => void",
+    "labels": "Partial<AppShellLabels>"
+   }
+  },
+  "AppShell": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "manifest": "!AppManifest",
+    "pathname": "!string",
+    "adapters": "AppShellAdapters",
+    "slots": "Record<string, ReactNode>",
+    "saved": "SidebarCookieState",
+    "labels": "Partial<AppShellLabels>",
+    "children": "!ReactNode"
+   }
+  },
+  "HelpMenu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "onFeedback": "() => void",
+    "onChangelog": "() => void",
+    "unread": "boolean = false",
+    "docs": "string",
+    "children": "ReactNode",
+    "labels": "Partial<HelpMenuLabels>",
+    "size": "\"s\" | \"m\" = m",
+    "placement": "Placement = bottom-end"
+   }
+  },
+  "AuthFlow": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "manifest": "!AuthManifest",
+    "adapter": "!AuthAdapter",
+    "view": "AuthView",
+    "onViewChange": "(view: AuthView) => void",
+    "next": "string",
+    "onSignedIn": "(next: string) => void",
+    "error": "AuthErrorCode | null",
+    "labels": "AuthLabelsInput",
+    "aside": "ReactNode",
+    "backdrop": "ReactNode",
+    "notice": "ReactNode",
+    "signUpExtra": "ReactNode",
+    "footer": "ReactNode",
+    "providerIcons": "Record<string, IconName>",
+    "mascot": "boolean | ((pose: AuthMascotPose) => ReactNode)",
+    "resendAfter": "number = 60",
+    "codeLength": "number = 6"
    }
   },
   "Banner": {
@@ -8783,6 +10057,112 @@
     "children": "React.ReactNode"
    }
   },
+  "PlanPicker": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "defaultInterval": "BillingInterval",
+    "hide": "string[]"
+   }
+  },
+  "BillingLabelsProvider": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "labels": "BillingLabelsInput",
+    "children": "!ReactNode"
+   }
+  },
+  "BillingProvider": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "adapter": "!BillingAdapter",
+    "labels": "BillingLabelsInput",
+    "renderCheckout": "(props: RenderCheckoutProps) => ReactNode",
+    "onChange": "(billing: BillingState | null) => void",
+    "children": "!ReactNode"
+   }
+  },
+  "AddonList": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "title": "string"
+   }
+  },
+  "BillingOverview": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "plansHref": "string",
+    "onChangePlan": "() => void"
+   }
+  },
+  "CheckoutDialog": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "open": "!boolean",
+    "onClose": "!() => void",
+    "title": "ReactNode",
+    "summary": "ReactNode",
+    "status": "!CheckoutDialogStatus",
+    "error": "ReactNode",
+    "onRetry": "() => void",
+    "completeMessage": "ReactNode",
+    "children": "ReactNode"
+   }
+  },
+  "CreditsCard": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "title": "string"
+   }
+  },
+  "InvoiceList": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "limit": "number",
+    "sellerInfo": "boolean = true"
+   }
+  },
+  "PayoutAccountCard": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "adapter": "!PayoutsAdapter",
+    "onSetUp": "() => void"
+   }
+  },
+  "BalanceCard": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "adapter": "!PayoutsAdapter",
+    "action": "ReactNode"
+   }
+  },
+  "PayoutList": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "adapter": "!PayoutsAdapter",
+    "limit": "number"
+   }
+  },
+  "UpgradeNotice": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "feature": "!string",
+    "href": "string",
+    "onUpgrade": "() => void",
+    "children": "ReactNode"
+   }
+  },
   "FamilyFooter": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -8808,6 +10188,7 @@
     "builtWith": "boolean",
     "decoration": "ReactNode",
     "width": "\"s\" | \"m\" | \"l\" = l",
+    "layout": "\"bands\" | \"card\" = bands",
     "labels": "FamilyFooterLabels"
    }
   },
@@ -8997,7 +10378,8 @@
     "storageKey": "string",
     "labels": "MascotPanelLabels",
     "stacked": "boolean = false",
-    "size": "StylePanelSize = m"
+    "size": "StylePanelSize = m",
+    "choices": "MascotPanelChoices"
    }
   },
   "MascotPanelWorking": {
@@ -9032,6 +10414,7 @@
     "defaultValue": "MascotDesign",
     "storageKey": "string",
     "size": "StylePanelSize",
+    "choices": "MascotPanelChoices",
     "value": "MascotPanelRootProps[\"value\"]",
     "onValueChange": "MascotPanelRootProps[\"onValueChange\"]",
     "labels": "MascotPanelLabels",
@@ -9039,6 +10422,64 @@
     "preview": "\"side\" | \"top\" | \"none\" = side",
     "exports": "ReactNode",
     "stacked": "boolean"
+   }
+  },
+  "ConsentLogos": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "client": "!ConsentAvatar",
+    "product": "!ConsentAvatar",
+    "clientName": "string",
+    "productName": "string"
+   }
+  },
+  "ConsentChoiceList": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "items": "!ConsentChoice[]",
+    "selected": "!string[]",
+    "onSelectedChange": "!(ids: string[]) => void",
+    "multiple": "boolean = true",
+    "title": "string",
+    "selectAllLabel": "string",
+    "disabled": "boolean = false"
+   }
+  },
+  "OAuthConsentNotice": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "title": "!string",
+    "description": "string",
+    "danger": "boolean",
+    "loading": "boolean",
+    "backdrop": "ReactNode"
+   }
+  },
+  "OAuthConsent": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "client": "!ConsentAvatar",
+    "product": "!ConsentAvatar",
+    "clientName": "string",
+    "productName": "string",
+    "title": "!string",
+    "subtitle": "ReactNode",
+    "permissions": "ConsentPermissions",
+    "choices": "ConsentChoiceListProps",
+    "children": "ReactNode",
+    "notes": "string[]",
+    "error": "{ title?: string; description: string } | null",
+    "approveLabel": "!string",
+    "denyLabel": "!string",
+    "pending": "\"approve\" | \"deny\" | null = null",
+    "approveDisabled": "boolean",
+    "onApprove": "!() => void",
+    "onDeny": "!() => void",
+    "backdrop": "ReactNode"
    }
   },
   "ScrollToTop": {
@@ -9486,6 +10927,22 @@
     "hint": "ReactNode | false"
    }
   },
+  "StylePanelTint": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "label": "ReactNode | false",
+    "hint": "ReactNode | false"
+   }
+  },
   "StylePanelTheme": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -9613,6 +11070,7 @@
     "primaryHref": "string",
     "secondaryLabel": "string",
     "secondaryHref": "string",
+    "primaryHover": "string",
     "image": "string",
     "imageAlt": "string"
    }
@@ -9671,6 +11129,7 @@
     "primaryHref": "string",
     "secondaryLabel": "string",
     "secondaryHref": "string",
+    "primaryHover": "string",
     "image": "string",
     "imageAlt": "string",
     "visual": "ReactNode"
@@ -9821,6 +11280,12 @@
   }
  },
  "functions": {
+  "dateRangePresets": {
+   "group": "components",
+   "kind": "function",
+   "signature": "(labels?: DateRangePresetLabels) => DateRangePreset[]",
+   "doc": "The built-in range presets: Today, Last 7 days and Last 30 days (each ending today), This month (the 1st to today) and Last month (all of it)."
+  },
   "useField": {
    "group": "components",
    "kind": "hook",
@@ -9832,6 +11297,16 @@
    "kind": "hook",
    "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 4 more...",
    "doc": "The look the nearest Nav set, or the defaults outside one."
+  },
+  "NOTIFICATION_PANEL_LABELS": {
+   "group": "components",
+   "kind": "value",
+   "type": "NotificationPanelLabels"
+  },
+  "NOTIFICATION_ROW_LABELS": {
+   "group": "components",
+   "kind": "value",
+   "type": "NotificationRowLabels"
   },
   "peerColor": {
    "group": "components",
@@ -10502,6 +11977,11 @@
    "kind": "hook",
    "signature": "(url: string | null, customFetchUrl?: string, customProxyUrl?: string) => { ogImage: string | null; loading: boolean; }"
   },
+  "useForm": {
+   "group": "hooks",
+   "kind": "hook",
+   "signature": "<T extends object>(options: UseFormOptions<T>) => UseFormReturn<T>"
+  },
   "useHeadingLinks": {
    "group": "hooks",
    "kind": "hook",
@@ -10532,6 +12012,12 @@
    "group": "hooks",
    "kind": "hook",
    "signature": "<T extends Record<string, any>>(options: StreamingViewportOptions<T>) => StreamingViewportResult<T>"
+  },
+  "useVirtualList": {
+   "group": "hooks",
+   "kind": "hook",
+   "signature": "(options: UseVirtualListOptions) => VirtualList",
+   "doc": "Renders only the items in view, for lists of thousands."
   },
   "selectNavHref": {
    "group": "utils",
@@ -10743,6 +12229,324 @@
    "kind": "value",
    "type": "{ readonly ops: { readonly description: \"Operations, incident, dispatch and map tools: dark first, compact, a quiet cyan brand on slate so status colours carry the meaning.\"; readonly style: { ...; }; readonly dataStyle: { ...; }; readonly fonts: { ...; }; }; readonly care: { ...; }; readonly creative: { ...; }; rea...",
    "doc": "Finished looks for the kinds of app Once UI is built for."
+  },
+  "useAppAppearanceDefaults": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "hook",
+   "signature": "(appearance?: AppAppearanceSpec, preferences?: AppAppearancePreferences, onAccent?: (name: string) => void) => void",
+   "doc": "Puts the manifest's appearance on the page: a locked setting always takes its default, an adjustable one only until the person has made a choice of their own (kept under `data-<key>`, as core's The..."
+  },
+  "appSettingsSections": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(options: AppSettingsSectionsOptions) => Record<string, Omit<SettingsDialogSection, \"value\">>",
+   "doc": "The settings blocks as AppShell sections, by the names app.json lists them under (`profile`, `security`, `general`): pass the result as the shell's `adapters.settingsSections`, beside any sections ..."
+  },
+  "appHrefMatchesRoute": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(href: string, routes: readonly string[]) => boolean",
+   "doc": "Whether an href lands on one of the routes."
+  },
+  "checkAppManifest": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(input: unknown, options?: AppCheckOptions) => AppCheckResult",
+   "doc": "Checks an `app.json` before `AppShell` draws it: the shape, every id once, icons the app has, hrefs that land on a page, a tab bar of real entries, appearance defaults inside their options."
+  },
+  "formatAppCheck": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(result: AppCheckResult) => string",
+   "doc": "The result as lines a person or a model reads."
+  },
+  "appExampleManifest": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "AppManifest",
+   "doc": "A worked `app.json`: a publishing workspace laid out as Aveiro 2.0's rail is (Home; what a workspace makes; what works across it; the platform for admins), with the help menu, bell and account at t..."
+  },
+  "defaultAppShellLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "AppShellLabels"
+  },
+  "appShellLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "AppShellLabels"
+  },
+  "appManifestVersion": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "1",
+   "doc": "The manifest format's version; a newer major is refused rather than misread."
+  },
+  "appFootItems": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"help\", \"feedback\", \"changelog\", \"docs\", \"search\", \"notifications\", \"settings\", \"account\"]",
+   "doc": "What the rail's foot can hold, in the order given."
+  },
+  "appMoreFootItems": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"workspace\", \"rail\", \"help\", \"feedback\", \"changelog\", \"docs\", \"search\", \"notifications\", \"settings\", \"account\"]"
+  },
+  "appSlotNames": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"rail.header\", \"rail.aboveFoot\", \"workspace.footer\", \"account.menu\", \"main.banner\", \"main.header\", \"dock\"]",
+   "doc": "The regions an app can fill with its own React component."
+  },
+  "appAccountSections": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"profile\", \"security\", \"notifications\", \"appearance\", \"connections\"]",
+   "doc": "Account sections the settings dialog draws itself, or names the app fills."
+  },
+  "appWorkspaceSections": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"general\", \"members\", \"billing\", \"features\"]",
+   "doc": "Workspace sections the settings dialog draws itself, or names the app fills."
+  },
+  "appAppearanceValues": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
+   "doc": "Every value each appearance setting can take."
+  },
+  "appManifestKeys": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
+   "doc": "The shell's own parts in an `app.json`, for tools that list them."
+  },
+  "fillAppHref": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(href: string, workspace?: string) => string",
+   "doc": "`{workspace}` filled in."
+  },
+  "appLabel": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(text: string | undefined, translate?: (key: string) => string) => string",
+   "doc": "A label's words: `t:key` through `translate`, plain words as they are."
+  },
+  "resolveAppNav": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: AppManifest, ctx: AppNavContext) => ResolvedNav",
+   "doc": "The nav for this person on this page: hidden entries dropped, empty sections dropped, hrefs filled in, and the one entry whose href (or `match`) is the longest prefix of the path selected."
+  },
+  "appAuthRedirect": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: AppManifest, request: { pathname: string; signedIn: boolean; onboardingPending?: boolean }) => string | null",
+   "doc": "Where a request should go instead, or `null` to let it through: a signed-out visitor on a protected route to `auth.signIn` (with `next`), a person with onboarding pending to `auth.onboarding`."
+  },
+  "appearanceStyle": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
+   "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
+  },
+  "adjustableAppearance": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "doc": "The appearance settings people may change, with their choices, in display order."
+  },
+  "appManifestSchema": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "{ readonly $schema: \"https://json-schema.org/draft/2020-12/schema\"; readonly $id: \"https://once-ui.com/schema/app.v1.json\"; readonly title: \"Once UI app manifest (app.json)\"; ... 4 more ...; readonly properties: { ...; }; }"
+  },
+  "betterAuthAdapter": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(client: BetterAuthClient, options?: BetterAuthOptions) => AuthAdapter",
+   "doc": "An `AuthAdapter` on a Better Auth client."
+  },
+  "supabaseAuthAdapter": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(supabase: SupabaseAuthClient, options?: SupabaseAuthOptions) => AuthAdapter",
+   "doc": "An `AuthAdapter` on a Supabase browser client."
+  },
+  "createDemoAuthAdapter": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(options?: DemoAuthOptions) => AuthAdapter",
+   "doc": "An adapter that keeps accounts in memory, for docs, tests and an app's demo mode."
+  },
+  "defaultAuthLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "AuthLabels"
+  },
+  "authLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "AuthLabels"
+  },
+  "resolveAuthSpec": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(spec?: AuthSpec, home?: string) => ResolvedAuthSpec",
+   "doc": "Fills in the defaults: what the flow does with keys an app leaves out."
+  },
+  "safeAuthNext": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(value: string | null | undefined, fallback: string) => string",
+   "doc": "A `next` that stays on this site: a path starting with one `/`."
+  },
+  "parseAuthView": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(value: string | null | undefined) => AuthView | null",
+   "doc": "The view in a `?view=` value, or `null` for anything the flow does not have."
+  },
+  "authHref": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(spec?: { signIn?: string }, view?: AuthView, next?: string) => string",
+   "doc": "The link to one view of the flow, for every CTA outside it: a header's Sign up or Get started goes to `authHref(spec, \"sign-up\")` (`/auth?view=sign-up`), never to the bare sign-in page."
+  },
+  "authMethods": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"password\", \"magicLink\", \"emailCode\"]",
+   "doc": "Ways in with an email address."
+  },
+  "authLayouts": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"centered\", \"split\", \"fullBleed\"]",
+   "doc": "How the screen is laid out."
+  },
+  "authViews": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"sign-in\", \"sign-up\", \"forgot\", \"reset\", \"check-email\", \"two-factor\"]",
+   "doc": "The views of the flow, as they appear in `?view=`."
+  },
+  "authErrorCodes": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"invalid_credentials\", \"email_not_verified\", \"user_exists\", \"weak_password\", \"signup_closed\", \"invalid_code\", \"expired_link\", \"rate_limited\", \"provider_error\", \"network\", \"unknown\"]",
+   "doc": "What went wrong, in words the flow can translate."
+  },
+  "formatPlanPrice": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(labels: ReturnType<typeof useBillingLabels>, amount: number, currency: string, interval?: BillingInterval) => string"
+  },
+  "intervalsOf": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(plans: BillingPlan[]) => BillingInterval[]",
+   "doc": "The billing periods any plan has a price for, month first."
+  },
+  "priceFor": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(plan: BillingPlan, interval: BillingInterval) => PlanPrice | undefined",
+   "doc": "The price a plan shows for `interval`: the flat one, else any."
+  },
+  "useBilling": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "hook",
+   "signature": "() => BillingContextValue",
+   "doc": "The billing in context."
+  },
+  "useBillingLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "hook",
+   "signature": "(labels?: BillingLabelsInput) => BillingLabels",
+   "doc": "The labels in context, with a block's own `labels` prop over them."
+  },
+  "createDemoBillingAdapter": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(options?: DemoBillingOptions) => BillingAdapter"
+  },
+  "createDemoPayoutsAdapter": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(options?: DemoPayoutsOptions) => PayoutsAdapter",
+   "doc": "A connected account with a balance and a few payouts, in forints."
+  },
+  "demoBillingPlans": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "BillingPlan[]"
+  },
+  "toMajorUnits": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(amount: number, currency: string) => number",
+   "doc": "A minor-unit amount as the currency's major units: 1900 USD is 19."
+  },
+  "defaultBillingLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "BillingLabels"
+  },
+  "billingLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "BillingLabels"
   },
   "familyFooterLabelsHu": {
    "group": "blocks",
@@ -11012,6 +12816,20 @@
    "kind": "value",
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
+  },
+  "consentClientAvatar": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(client: { name: string; mark?: string | null; logo?: string | null; }) => ConsentAvatar",
+   "doc": "The connecting app's logo: its own mark when the redirect URI proves who it is, else the https logo it registered, else its initial."
+  },
+  "consentReturnHost": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(redirectUri: string | null | undefined) => string | null",
+   "doc": "The host a redirect URI sends the person back to, or a scheme for apps (cursor://)."
   },
   "useStylePanel": {
    "group": "blocks",

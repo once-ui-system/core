@@ -2,7 +2,7 @@
 Trail of links to the current page, with the last marked current and long trails collapsed
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - items: BreadcrumbItem[]
-- separator?: ReactNode = <Icon name="chevronRight" size="xs" />
+- separator?: ReactNode = <Icon name="chevronRight" size="xs" className={dirStyles.mirror} />
 - maxItems?: number
 - aria-label?: string
 

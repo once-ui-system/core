@@ -261,6 +261,17 @@ describe("appearanceStyle", () => {
     });
     expect(appearanceStyle({ theme: { default: "light" } })).toEqual({ theme: "light" });
   });
+
+  it("passes the tint on, and check accepts it", () => {
+    expect(appearanceStyle({ tint: { default: "brand", userAdjustable: true } })).toEqual({
+      tint: "brand",
+    });
+    const m = clone();
+    m.appearance = { ...m.appearance, tint: { default: "accent" } };
+    expect(checkAppManifest(m).errors).toEqual([]);
+    m.appearance = { ...m.appearance, tint: { default: "pink" as "brand" } };
+    expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("appearance.tint.default");
+  });
 });
 
 describe("AppShell", () => {

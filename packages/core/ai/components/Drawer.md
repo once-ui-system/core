@@ -9,6 +9,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - showClose, closeOnClickaway?: boolean = true
 - closeLabel?: string = Close
 - flush?: boolean = false
+- swipeToClose, handle?: boolean
 - initialFocusRef, returnFocusRef?: RefObject<HTMLElement | null>
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

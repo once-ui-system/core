@@ -5,7 +5,8 @@
  "props": {
   "section": "!LandingSectionPlan",
   "resolveHref": "(href: string) => string",
-  "light": "boolean"
+  "light": "boolean",
+  "hover": "ButtonHover"
  },
  "tags": [
   "marketing"
@@ -15,6 +16,14 @@
  ],
  "mixinsRef": [],
  "types": {
+  "ButtonHover": [
+   "pulse",
+   "glow",
+   "pixel",
+   "sweep",
+   "rise",
+   "shine"
+  ],
   "LandingSectionPlan": {
    "id": "string",
    "type": "!LandingSectionType",
