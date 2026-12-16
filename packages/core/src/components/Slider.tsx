@@ -8,6 +8,7 @@ import type { ChangeDetails } from "../internal/changeDetails.js";
 import { RangeSlider, type RangeSliderProps } from "../internal/RangeSlider.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { Tone, TShirtSizes } from "../types.js";
+import { haptic } from "../utils/haptic.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { useControlLabel } from "./ControlLabelContext.js";
@@ -55,6 +56,13 @@ interface SliderFieldProps extends LeafProps {
    * track brand. One thumb only.
    */
   tone?: Tone;
+  /**
+   * On touch screens, a light tick when a drag reaches `min` or `max`, or
+   * lands on or crosses `origin`; never on every step. Goes through
+   * `haptic()`, so reduced motion and `data-haptics="off"` silence it too.
+   * `false` turns it off for this slider. One thumb only.
+   */
+  haptics?: boolean;
 }
 
 /** One thumb on a native range input: the default. */
@@ -162,6 +170,8 @@ const SingleSlider = ({
   variant = "default",
   origin,
   formatValue,
+  haptics = true,
+  onPointerDown,
   sizeClassName,
   footer,
   describedBy,
@@ -216,8 +226,14 @@ const SingleSlider = ({
 
   // The native `onChange` hears the range input's own event, as with any
   // `<input type="range">`; `onValueChange` hears the number.
+  // Touch drags only: a mouse or the arrow keys get no tick.
+  const touching = useRef(false);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCurrent(parseFloat(e.target.value));
+    const next = parseFloat(e.target.value);
+    if (haptics && touching.current && meaningful(current, next, min, max, origin)) {
+      haptic("selection");
+    }
+    setCurrent(next);
     onChange?.(e);
   };
 
@@ -252,6 +268,10 @@ const SingleSlider = ({
       step={step}
       value={current}
       onChange={handleChange}
+      onPointerDown={(e) => {
+        touching.current = e.pointerType === "touch";
+        onPointerDown?.(e);
+      }}
       onPointerUp={handlePointerUp}
       onKeyUp={handleKeyUp}
       onMouseDown={(e) => {
@@ -419,6 +439,17 @@ const SingleSlider = ({
   );
 };
 
+/**
+ * Whether moving from `prev` to `next` is worth a tick: arriving at an end,
+ * or landing on or passing the origin.
+ */
+const meaningful = (prev: number, next: number, min: number, max: number, origin?: number) => {
+  if (next === prev) return false;
+  if (next === min || next === max) return true;
+  if (origin === undefined || origin <= min || origin >= max) return false;
+  return next === origin || Math.sign(prev - origin) * Math.sign(next - origin) < 0;
+};
+
 /** A value as its step reads it: 2.95 with a 0.05 step, 60 with 1, no float dust. */
 const round = (value: number, step: number) => {
   const places = Math.min(4, (String(step).split(".")[1] ?? "").length);
@@ -476,6 +507,7 @@ const SliderImpl = ({
       errorMessage: _message,
       size: _size,
       variant: _variant,
+      haptics: _haptics,
       ...rest
     } = props;
     return (
