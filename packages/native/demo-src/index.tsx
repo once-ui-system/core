@@ -20,7 +20,8 @@ const screen =
   param === "settings" ||
   param === "chat" ||
   param === "inbox" ||
-  param === "workspaces"
+  param === "workspaces" ||
+  param === "inputs"
     ? param
     : "card";
 const root = document.getElementById("root");

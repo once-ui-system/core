@@ -1,0 +1,56 @@
+{
+ "name": "Combobox",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A text field with suggestions, such as a city, a tag or a client's name.",
+ "mixins": [
+  "InputProps"
+ ],
+ "reactNative": [
+  "TextInputProps"
+ ],
+ "props": {
+  "options": "!ComboboxOption[]",
+  "value": "string",
+  "defaultValue": "string = \"\"",
+  "onValueChange": "(value: string) => void",
+  "onOptionSelect": "(option: ComboboxOption) => void",
+  "open": "boolean",
+  "defaultOpen": "boolean = false",
+  "onOpenChange": "(open: boolean) => void",
+  "filter": "((option: ComboboxOption, query: string) => boolean) | false",
+  "loading": "boolean = false",
+  "emptyState": "ReactNode",
+  "maxOptions": "number = 6",
+  "labels": "ComboboxLabels"
+ },
+ "resolvedMixins": {
+  "InputProps": {
+   "style": "ViewStyle",
+   "disabled": "boolean",
+   "prefix": "ReactNode",
+   "label": "string",
+   "size": "TShirtSizes",
+   "error": "boolean",
+   "errorMessage": "ReactNode",
+   "description": "ReactNode",
+   "suffix": "ReactNode",
+   "variant": "\"default\" | \"ghost\"",
+   "corners": "\"none\" | \"top\" | \"right\" | \"bottom\" | \"left\" | \"top-left\" | \"top-right\" | \"bottom-right\" | \"bottom-left\"",
+   "span": "number",
+   "characterCount": "boolean",
+   "inputStyle": "TextStyle",
+   "type": "InputType",
+   "reveal": "boolean",
+   "loading": "boolean",
+   "onValueChange": "(value: string) => void"
+  }
+ },
+ "types": {
+  "ComboboxLabels": "{ loading?: string }",
+  "ComboboxOption": "Omit<OptionProps, \"selected\" | \"onPress\" | \"onClick\" | \"testID\">",
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "InputType": "\"text\" | \"password\" | \"email\" | \"tel\" | \"url\" | \"number\" | \"search\"",
+  "OptionProps": "Option props",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}
