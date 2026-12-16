@@ -8,7 +8,7 @@ import {
   createDemoAccountAdapter,
   resolveAppNav,
 } from "@once-ui-system/blocks";
-import { Column, Grid, Heading, StatTile, Text } from "@once-ui-system/core";
+import { Column, Grid, Heading, IconButton, Row, StatTile, Text } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -65,14 +65,38 @@ export default function AppShellProof() {
     () => appSettingsSections({ account: createDemoAccountAdapter({ latency: 0 }) }),
     [],
   );
+  // ?bar=1: an app's own phone top bar (a title and two icons) with the
+  // shell's Help and avatar at its end, on a page that scrolls the window.
+  const [bar] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bar"),
+  );
+  const shown = useMemo<AppManifest>(
+    () =>
+      bar && manifest.phone
+        ? {
+            ...manifest,
+            phone: { ...manifest.phone, topBar: ["help", "account"] },
+            slots: { ...manifest.slots, "main.header": "PhoneBar" },
+          }
+        : manifest,
+    [bar],
+  );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,
   );
 
   return (
-    <Column position="fixed" top="0" left="0" right="0" bottom="0" zIndex={1} background="page">
+    <Column
+      position={bar ? undefined : "fixed"}
+      top="0"
+      left="0"
+      right="0"
+      bottom="0"
+      zIndex={1}
+      background="page"
+    >
       <AppShell
-        manifest={manifest}
+        manifest={shown}
         pathname={pathname}
         adapters={{
           user: { name: "Maya Okafor", email: "maya@fjell.example" },
@@ -91,6 +115,15 @@ export default function AppShellProof() {
           preferences,
         }}
         slots={{
+          PhoneBar: (
+            <Row hide s={{ hide: false }} minHeight="56" vertical="center" gap="4" paddingLeft="16">
+              <Row flex={1}>
+                <Text textVariant="label-strong-m">Fjell</Text>
+              </Row>
+              <IconButton icon="sparkle" size="m" variant="ghost" tooltip="Assistant" />
+              <IconButton icon="bell" size="m" variant="ghost" tooltip="Notifications" />
+            </Row>
+          ),
           StorageMeter: (
             <Column paddingX="12" paddingY="8">
               <Text textVariant="label-default-xs" onBackground="neutral-weak">
@@ -107,6 +140,12 @@ export default function AppShellProof() {
             <StatTile label="Subscribers" value="3,912" />
             <StatTile label="Posts this week" value="14" />
           </Grid>
+          {bar
+            ? Array.from({ length: 12 }, (_, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: fixed filler rows
+                <StatTile key={i} label={`Row ${i + 1}`} value="—" />
+              ))
+            : null}
           <Column background="page" border radius="l" padding="24" gap="8">
             <Text textVariant="label-strong-m">The page is the app's own</Text>
             <Text onBackground="neutral-weak">
