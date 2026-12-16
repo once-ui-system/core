@@ -20,8 +20,11 @@ unread dot, Docs) replaces the separate feedback and changelog icons, `AppShell`
 rail on wide screens and puts it in the phone's top bar, and `phone.moreFoot` trims what the More
 sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `origin`, an
 `inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
-selected, and avatars in a folded rail sit on the icons' centre line. `blocks` is 3.7.0 too (needs
-core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
+selected, and avatars in a folded rail sit on the icons' centre line. `Slider` also takes `tone`
+and ticks on touch at its ends and origin, and `data-tint` (or `StyleScope`'s `tint`) colours every
+selected control inside it. In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
+and `choices`, and on phones `AppShell`'s surface runs under the tab bar. `blocks` is 3.7.0 too
+(needs core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
 
 ### Added
 
