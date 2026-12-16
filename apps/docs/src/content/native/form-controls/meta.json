@@ -22,6 +22,8 @@
     "submitButton": 18,
     "formErrorSummary": 19,
     "datePicker": 20,
-    "dateInput": 21
+    "dateInput": 21,
+    "combobox": 22,
+    "tagInput": 23
   }
 }

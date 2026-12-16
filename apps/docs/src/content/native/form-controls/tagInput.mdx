@@ -1,0 +1,44 @@
+---
+title: "TagInput"
+summary: "A field that turns what is typed into tags, for React Native."
+updatedAt: "2026-12-16"
+docs: "once-ui/native/form-controls/tagInput.mdx"
+github: "packages/native/src/components/TagInput.tsx"
+navLabel: "TagInput"
+navIcon: "switch"
+status: "unreleased"
+---
+
+`TagInput` turns what is typed into tags: allergens, labels, email addresses. The return key or a comma adds a tag, each tag has a remove button, and backspace in an empty field takes the last one. See the [web TagInput](/form-controls/tagInput).
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { TagInput } from "@once-ui-system/native";
+
+export function Allergens() {
+  const [tags, setTags] = useState(["Gluten", "Milk"]);
+  return <TagInput label="Allergens" value={tags} onValueChange={setTags} />;
+}`,
+    language: "tsx",
+    label: "Tags"
+  }
+]} />
+
+## Differences from the web
+
+- The tags sit in a row under the field rather than inside it.
+- A removal is announced with the platform's screen reader announcement (`labels.removed`).
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value`, `defaultValue` | `string[]` | `[]` | The tags. |
+| `onValueChange` | `(value: string[]) => void` | | After an add or a remove. |
+| `labels` | `{ remove?, removed? }` | English | The remove buttons' names and the announcement. |
+| `...InputProps` | | | As on `Input`. |

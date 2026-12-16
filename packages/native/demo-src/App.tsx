@@ -27,6 +27,7 @@ import { Booking, Calendar } from "./Booking";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
 import { Guests } from "./Guests";
+import { Inputs } from "./Inputs";
 import { Menu } from "./Menu";
 import { Order } from "./Order";
 import { Post } from "./Post";
@@ -160,7 +161,8 @@ export function App({
     | "settings"
     | "chat"
     | "inbox"
-    | "workspaces";
+    | "workspaces"
+    | "inputs";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -185,6 +187,8 @@ export function App({
           <Assistant />
         ) : screen === "post" ? (
           <Post />
+        ) : screen === "inputs" ? (
+          <Inputs />
         ) : screen === "workspaces" ? (
           <Workspaces />
         ) : screen === "chat" || screen === "inbox" ? (
