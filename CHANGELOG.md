@@ -22,7 +22,9 @@ sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `
 `inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
 selected, and avatars in a folded rail sit on the icons' centre line. `Slider` also takes `tone`
 and ticks on touch at its ends and origin, and `data-tint` (or `StyleScope`'s `tint`) colours every
-selected control inside it. In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
+selected control inside it. Streamed AI answers get `useTextStream` (an even, word-by-word
+reveal of fetch, SSE or NDJSON with stop and retry) and `Markdown`/`StreamingMarkdown` in `/mdx`
+(no parser to install, no raw HTML, half-written endings drawn safely). In blocks, `MascotPanel` gets whole-row sliders, Medium and Seed rows
 and `choices`, and on phones `AppShell`'s surface runs under the tab bar. `blocks` is 3.7.0 too
 (needs core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
 
