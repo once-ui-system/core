@@ -1,0 +1,93 @@
+---
+title: "useTextStream"
+summary: "Reads streamed text (fetch, SSE, NDJSON, ReadableStream, async iterables) and reveals it at an even pace, with stop and retry."
+updatedAt: "2026-12-16"
+docs: "once-ui/hooks/useTextStream.mdx"
+github: "hooks/useTextStream.ts"
+navLabel: "useTextStream"
+navIcon: "code"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`useTextStream` reads an answer as it is written and hands back the text to render. Models send text in uneven bursts; the hook reveals it at an even pace that speeds up when text piles up, so it never lags the stream, and it reveals by word so half a word never shows. With reduced motion on, text shows as it arrives.
+
+Render the text with [StreamingMarkdown](/modules/mdx#markdown-strings-and-ai-answers), which draws half-written Markdown safely.
+
+## Basic usage
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`const answer = useTextStream();
+
+// A function, so retry() can call it again. It gets the AbortSignal stop() uses.
+answer.start((signal) => fetch("/api/chat", { method: "POST", body, signal }));
+
+<StreamingMarkdown streaming={answer.isStreaming}>{answer.text}</StreamingMarkdown>
+<Button onClick={answer.stop} disabled={answer.status !== "streaming"}>Stop</Button>
+{answer.status === "error" && <Button onClick={answer.retry}>Retry</Button>}`,
+      language: "tsx",
+      label: "Chat",
+    },
+  ]}
+/>
+
+## Sources and formats
+
+`start` takes a `Response`, a `ReadableStream`, any async iterable of strings or bytes, a whole string, or a function that returns one of them. A `Response` is read by its content type: `text/event-stream` as server-sent events, `application/x-ndjson` as one JSON value per line, anything else as plain text. Set `format` to choose.
+
+From each event or JSON value the hook takes `delta.text` (Anthropic's stream), then `delta`, `text` or `content`, and SSE `data: [DONE]` ends the stream. Pass `delta` to pick the text yourself and `onEvent` to see every event, such as tool calls:
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`const answer = useTextStream({
+  format: "ndjson",
+  delta: (event) => (event.type === "text" ? event.delta : null),
+  onEvent: (event) => event.type === "tool" && showTool(event),
+});`,
+      language: "tsx",
+      label: "Custom events",
+    },
+  ]}
+/>
+
+An app that already parses its own stream feeds the hook with `append(delta)` and `finish()`, and still gets the even reveal.
+
+## API reference
+
+<PropsTable
+  label="Option"
+  content={[
+    ["format", "\"text\" | \"sse\" | \"ndjson\"", "by content type", "How a byte stream is read."],
+    ["delta", "(event: unknown) => string | null | undefined", "-", "Picks the text from one event or JSON value."],
+    ["onEvent", "(event: unknown) => void", "-", "Every parsed event, text or not."],
+    ["pace", "\"smooth\" | \"instant\" | number", "\"smooth\"", "How text is revealed; a number is a minimum in characters per second."],
+    ["by", "\"word\" | \"char\"", "\"word\"", "Reveal whole words or single characters."],
+    ["onDone", "(text: string) => void", "-", "Once the whole text is in and shown."],
+    ["onError", "(error: Error) => void", "-", "When reading fails. stop() is not an error."],
+  ]}
+/>
+
+<PropsTable
+  label="Returns"
+  content={[
+    ["text", "string", "-", "The text revealed so far."],
+    ["received", "string", "-", "Everything received, ahead of text while revealing."],
+    ["status", "\"idle\" | \"streaming\" | \"done\" | \"stopped\" | \"error\"", "-", "Where the stream is."],
+    ["isStreaming", "boolean", "-", "Still arriving or still revealing: keep the caret."],
+    ["error", "Error | null", "-", "Why reading failed."],
+    ["start", "(input) => void", "-", "Reads a source, replacing one in progress."],
+    ["stop", "() => void", "-", "Stops reading; what arrived shows at once."],
+    ["retry", "() => void", "-", "Starts the last source function again."],
+    ["append / finish", "(delta: string) => void / () => void", "-", "Feed text by hand."],
+    ["reset", "() => void", "-", "Back to idle and empty."],
+  ]}
+/>

@@ -149,6 +149,43 @@ For links and images to use `next/link` and `next/image`, import `LayoutProvider
 
 Ids are slugged from the text the same way Studio and this site do it: "Get started & deploy" becomes `get-started-and-deploy`. Two headings with the same text get the same id. To make them unique, add `rehype-slug`, whose ids take precedence.
 
+## Markdown strings and AI answers
+
+`Markdown` renders a Markdown string through the same elements, with no parser to install: headings, paragraphs, lists, quotes, fenced code, GFM tables and strikethrough, links, images and bare URLs. It never renders raw HTML (tags stay text) and keeps only `http`, `https`, `mailto`, `tel` and relative link targets, so it is safe for text a model or a visitor wrote.
+
+`StreamingMarkdown` is the same for text still being written. What is half written at the end is drawn as it will end up: an open code fence is a code block, a table waits until its header and delimiter rows are complete, `[label](https://exa` shows the label until the link closes, `**bold` reads as bold, and a lone `#`, `-` or backtick waits for what follows. A caret follows the last character. Pair it with [useTextStream](/hooks/useTextStream) for an even reveal:
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`"use client";
+
+import { Button, ChatMessage, useTextStream } from "@once-ui-system/core";
+import { StreamingMarkdown } from "@once-ui-system/core/mdx";
+
+export function Answer({ prompt }: { prompt: string }) {
+  const answer = useTextStream();
+  return (
+    <>
+      <Button onClick={() => answer.start((signal) =>
+        fetch("/api/chat", { method: "POST", body: prompt, signal }))}>Ask</Button>
+      <ChatMessage variant="plain" name="Assistant">
+        <StreamingMarkdown streaming={answer.isStreaming}>{answer.text}</StreamingMarkdown>
+      </ChatMessage>
+    </>
+  );
+}`,
+      language: "tsx",
+      label: "Answer.tsx",
+    },
+  ]}
+/>
+
+Both take `components` to replace an element, as `createMdxComponents` does, and `breaks` to read a single newline as a line break.
+
 ## API reference
 
 <PropsTable
@@ -159,5 +196,9 @@ Ids are slugged from the text the same way Studio and this site do it: "Get star
     ["MdxComponents", "type", "-", "Tag keys typed against MDX's props; other keys are components used by name."],
     ["MdxElementProps", "type", "-", "The props MDX passes for an element: MdxElementProps<\"h2\">."],
     ["MdxHeading", "MdxHeadingProps", "-", "A heading with an id and an anchor link. Takes as: \"h1\" to \"h6\"."],
+    ["Markdown", "MarkdownProps", "-", "Renders a Markdown string: children, components, breaks, streaming, caret."],
+    ["StreamingMarkdown", "StreamingMarkdownProps", "-", "Markdown with streaming on by default: safe half-written endings and an end caret."],
+    ["parseMarkdown", "(source: string, options?: { partial?: boolean; breaks?: boolean }) => MarkdownBlock[]", "-", "The parser on its own, for a custom renderer."],
+    ["safeHref", "(url: string) => string | null", "-", "The link check Markdown applies: null for javascript:, data: and other schemes."],
   ]}
 />

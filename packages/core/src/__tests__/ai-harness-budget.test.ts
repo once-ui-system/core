@@ -76,7 +76,9 @@ const SLICE_MEDIAN = 800;
 // and AppShell's `feedbackUnread` adapter.
 // +200 (16 Dec 2026): the landing CTA hover (`hover` on ClosingCta,
 // `primaryHover` on HeroSection and CtaSection).
-const SLICE_TOTAL = 350_800;
+// +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
+// renderer for AI answers.
+const SLICE_TOTAL = 352_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
