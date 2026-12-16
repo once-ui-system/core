@@ -14,6 +14,8 @@ export interface CtaSectionProps extends SectionBaseProps {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  /** The primary button's `hover`. */
+  primaryHover?: string;
   /** The `cover` layout's photo; without one it draws the banner. */
   image?: string;
   imageAlt?: string;
@@ -32,6 +34,7 @@ export function CtaSection(props: CtaSectionProps) {
     secondaryLabel: props.secondaryLabel,
     secondaryHref: props.secondaryHref,
     resolveHref: props.resolveHref,
+    hover: props.primaryHover,
   };
   const heading = { eyebrow: props.eyebrow, title: props.title, description: props.description };
 

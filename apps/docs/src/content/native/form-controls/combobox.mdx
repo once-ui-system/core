@@ -1,0 +1,59 @@
+---
+title: "Combobox"
+summary: "A text field with suggestions, for React Native."
+updatedAt: "2026-12-16"
+docs: "once-ui/native/form-controls/combobox.mdx"
+github: "packages/native/src/components/Combobox.tsx"
+navLabel: "Combobox"
+navIcon: "switch"
+status: "unreleased"
+---
+
+`Combobox` is a text field with suggestions: a city, a dish, a client's name. Unlike `Select`, any text is a value, and a suggestion only fills it in. See the [web Combobox](/form-controls/combobox) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { Combobox } from "@once-ui-system/native";
+
+const DISHES = [
+  { value: "flat-white", label: "Flat white", description: "Coffee" },
+  { value: "focaccia", label: "Focaccia", description: "Bakery" },
+];
+
+export function DishName() {
+  const [name, setName] = useState("");
+  return <Combobox label="Name" options={DISHES} value={name} onValueChange={setName} />;
+}`,
+    language: "tsx",
+    label: "Suggestions"
+  }
+]} />
+
+For server results, pass `filter={false}`, `loading` and the options the server sent for the current text. `emptyState` shows when nothing matches; without it the list closes, since free text is a valid answer.
+
+## Differences from the web
+
+- The suggestions sit in the flow right under the field, above the keyboard, instead of in a floating panel. `maxOptions` (6) keeps the list short.
+- There are no arrow keys: a tap picks. The list opens on focus and closes a moment after blur, so a tap on a suggestion still lands.
+- There is no `placement`, `minWidth` or `maxWidth`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `ComboboxOption[]` | | `{ value, label?, description?, prefix?, suffix?, disabled?, danger? }`. Required. |
+| `value`, `defaultValue` | `string` | `""` | The text. |
+| `onValueChange` | `(value: string) => void` | | Every keystroke and pick. |
+| `onOptionSelect` | `(option) => void` | | A suggestion was picked. |
+| `open`, `defaultOpen`, `onOpenChange` | | | The list. |
+| `filter` | `((option, query) => boolean) \| false` | contains, any case | Which suggestions match. |
+| `loading` | `boolean` | `false` | A spinner row. |
+| `emptyState` | `ReactNode` | | When nothing matches. |
+| `maxOptions` | `number` | `6` | How many show. |
+| `labels` | `{ loading? }` | English | |
+| `...InputProps` | | | As on `Input`. |

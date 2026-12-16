@@ -21,6 +21,8 @@ For a product's own landing page or homepage hero. The template hero (a text-eff
 
 **Carry the world through the page:** its language in the nav, eyebrows, pricing and closing CTA; each section an object of the world (examples as posters, how-it-works as a storyboard, plans as tickets), not a three-card grid; one texture per section. Cast members keep their proportions: vary size, never scaleX/scaleY.
 
+**One styled call to action.** The hero's primary button and the closing CTA's primary button carry a `hover` the world earns, so the page's main action feels made for it: `pixel` (dissolves square by square) for screens, games and tools, `pulse` (rings out) for live work such as bookings and signals, `shine` for premium goods, `glow` for night and neon, `sweep` for bold editorial, `rise` for warm, physical places. `<Button arrowIcon hover="pixel">Start free</Button>`; `hoverTone="accent"` when the fill should differ from the button. Only those two: nav, cards, forms, pricing and secondary buttons stay plain, or nothing stands out.
+
 **Build it with the system.** One `StyleScope` (or the app's config) holds the look: `brandSeed` = the focal colour, `pageBackground`/`surfaceBackground` = the ground, `fonts` with the display face on `heading` and the mono on `code`/`label`, loaded with `next/font`. Re-tune the display tokens inside that scope in one sheet (`--font-size-display-xl: clamp(64px, 12vw, 180px); --line-height-display-xl: 0.8em;`). Layout, type, buttons and lists stay components and props. Custom CSS only for artwork (the cast, the world's props, textures, keyframes): classes named for what they draw (`.emChair`, `.emStrip`) in that one sheet, scoped under the page class, the one place hex is fine. The scene is artwork, outside the one-ambient-layer budget; every other section keeps it.
 
 **Check it like a designer:** screenshot 1440 and 390 wide (the scene still reads on a phone, nothing scrolls sideways); headings really in the display face; a light paper scope really light; the swap test (cover the name: could it be a competitor's?); the category test (does it read as "an AI SaaS landing page"?); the focal colour only on the promise, the primary button and one thing in the scene.
@@ -354,7 +356,7 @@ Mixins: LeafProps.
 Mixins: LeafProps.
 - size?: TShirtSizes = m
 - icon, wordmark?: LogoSource
-- text, href?: string
+- text, href, alt?: string
 - monogram?: boolean | string
 - symbol?: IconName
 - tone?: Tone
@@ -378,6 +380,7 @@ Mixins: LeafProps.
 - direction?: "row" | "column" = row
 - labels?: ThemeSwitcherLabels
 - semantics?: "toggle" | "radio" = toggle
+- tone?: Tone = neutral
 
 ## Hooks
 
@@ -478,7 +481,7 @@ type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 // type BuiltInIconName is one of these names, and only these:
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
 // type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
-// type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
+// type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
@@ -553,7 +556,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
 
 ## Quality bar
@@ -562,6 +565,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - Hero heading `textVariant="display-strong-l"`
 - Eyebrow `textVariant="label-default-s" onBackground="brand-medium"`
 - A direction card and a world before code; the gold example below is the template hero, one option, not the default
+- The hero's and the closing CTA's primary `Button` carry one `hover` picked for the world (`pixel`, `pulse`, `shine`, `glow`, `sweep`, `rise`); every other button plain
 
 ## Recipes
 
@@ -686,7 +690,9 @@ export function MarketingHeroExample() {
           </RevealFx>
           <RevealFx delay={200} translateY="16">
             <Row gap="12" s={{ direction: "column" }}>
-              <Button arrowIcon>View docs</Button>
+              <Button arrowIcon hover="shine">
+                View docs
+              </Button>
               <Button variant="secondary" suffixIcon="arrowUpRight">
                 Discover Pro
               </Button>
