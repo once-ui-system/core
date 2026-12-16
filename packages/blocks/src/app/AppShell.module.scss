@@ -13,3 +13,20 @@
     overflow: visible !important;
   }
 }
+
+// With a tab bar, the surface runs on under it to the bottom of the page
+// instead of ending in a rounded edge with the bar on a strip of backdrop
+// below: the content scrolls under the bar, and the surface's own bottom
+// padding (the bar's height) lets its last row clear it.
+@media (max-width: 768px) {
+  .main.underBar {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-bottom-color: transparent !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .main.underBar.floatingBar {
+    padding-bottom: calc(64px + var(--static-space-12) + env(safe-area-inset-bottom));
+  }
+}
