@@ -22,8 +22,8 @@ interface NavStyle {
   density: NavDensity;
   variant: NavVariant;
   rail: boolean;
-  /** The palette the current row is marked in; NavItems take it unless they set their own. */
-  tone: Tone;
+  /** The palette the current row is marked in; NavItems take it unless they set their own. Unset, the nearest `data-tint`. */
+  tone?: Tone;
   /** Icons only right now: a collapsed Nav that is not expanded over the page. */
   collapsed: boolean;
 }
@@ -91,7 +91,6 @@ const OUTSIDE: NavStyle = {
   density: "normal",
   variant: "solid",
   rail: true,
-  tone: "neutral",
   collapsed: false,
 };
 
@@ -122,9 +121,10 @@ interface NavProps extends React.ComponentProps<typeof Column> {
   variant?: NavVariant;
   /**
    * The palette the current row is marked in, for every NavItem inside.
-   * `neutral` (the default) is the grey fill; `brand` tints the current row
-   * and colours its label and icon in the brand colour, which is how most
-   * apps show the page you are on. A NavItem's own `tone` still wins.
+   * `neutral` is the grey fill; `brand` tints the current row and colours
+   * its label and icon in the brand colour, which is how most apps show the
+   * page you are on. Left out, the nearest `data-tint` decides (grey when
+   * there is none). A NavItem's own `tone` still wins.
    */
   tone?: Tone;
   /** The vertical line down an open NavGroup. Off, the children keep the indent. */
@@ -157,7 +157,7 @@ const Nav = ({
   density: own,
   variant = "solid",
   rail = true,
-  tone = "neutral",
+  tone,
   collapsed = false,
   expandOnHover = false,
   expandedWidth = 256,

@@ -46,6 +46,7 @@ export type LandingIssueCode =
   | "label-missing"
   | "style-seed"
   | "style-font"
+  | "style-cta-hover"
   | "preset-unknown"
   | "draft-copy"
   | "effect-unknown"
@@ -59,6 +60,9 @@ export type LandingIssueCode =
   | "motion-thin"
   | "motion-unused"
   | "slot-thin";
+
+/** The Button hovers a plan may name in `style.ctaHover`. */
+const BUTTON_HOVERS = ["pixel", "pulse", "shine", "glow", "sweep", "rise"] as const;
 
 export interface LandingIssue {
   code: LandingIssueCode;
@@ -404,6 +408,20 @@ export function checkLandingPlan(input: unknown): LandingCheckResult {
       "style-font",
       "style.fonts.heading",
       "Set a heading font that suits the world: every page on the default face starts to look alike.",
+    );
+  // The prominent calls to action carry the page's one button hover.
+  const ctaHover = style?.ctaHover;
+  if (ctaHover === undefined)
+    warn(
+      "style-cta-hover",
+      "style.ctaHover",
+      'Pick a hover for the hero\'s and the closing CTA\'s primary button that suits the world: "pixel" (screens, games, tools), "pulse" (live work), "shine" (premium goods), "glow" (night, neon), "sweep" (bold editorial) or "rise" (warm, physical places). Plain buttons everywhere read as a template; every other button stays plain.',
+    );
+  else if (!(BUTTON_HOVERS as readonly unknown[]).includes(ctaHover))
+    error(
+      "style-cta-hover",
+      "style.ctaHover",
+      `\`ctaHover\` is one of ${BUTTON_HOVERS.map((h) => `"${h}"`).join(", ")}.`,
     );
 
   // The motion: five slots, two canvases at most, each slot as the structure allows.

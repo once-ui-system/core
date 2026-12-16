@@ -90,11 +90,6 @@
 }
 
 /* A slider's room in its row: wide beside a label, the whole row when stacked. */
-.amount {
-    width: min(14rem, 100%);
-    min-width: 8rem;
-}
-
 /* A picker's tiles: one row, a small mascot over each option's name, in a Scroller. */
 .strip {
     width: 100%;

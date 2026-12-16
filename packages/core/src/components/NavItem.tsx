@@ -68,7 +68,9 @@ const NavItem = ({
   // filled. The other two dim the rest and set the current row in strong.
   const emphasis = variant !== "solid";
   // A toned current row takes its label and icon colour from ToggleButton.
-  const toned = tone !== "neutral" && selected;
+  const toned = Boolean(tone) && tone !== "neutral" && selected;
+  // With no tone, the current row's label and icon follow a `data-tint`.
+  const tintable = !tone && emphasis && selected;
   return (
     <ToggleButton
       ref={ref}
@@ -94,16 +96,26 @@ const NavItem = ({
         horizontal={trailing ? "between" : "start"}
         textVariant={`label-${emphasis && selected ? "strong" : "default"}-${sizes.text}`}
         onBackground={
-          emphasis && !toned ? (selected ? "neutral-strong" : "neutral-weak") : undefined
+          emphasis && !toned && !tintable
+            ? selected
+              ? "neutral-strong"
+              : "neutral-weak"
+            : undefined
         }
+        className={tintable ? styles.currentText : undefined}
       >
         <Row gap={sizes.iconGap} vertical="center" className={truncate ? "min-width-0" : undefined}>
           {icon && (
             <Icon
               name={icon}
               onBackground={
-                toned ? undefined : emphasis && selected ? "neutral-strong" : "neutral-weak"
+                toned || tintable
+                  ? undefined
+                  : emphasis && selected
+                    ? "neutral-strong"
+                    : "neutral-weak"
               }
+              className={tintable ? styles.currentIcon : undefined}
               size="xs"
             />
           )}

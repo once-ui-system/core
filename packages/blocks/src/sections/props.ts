@@ -51,3 +51,6 @@ export function action(
   if (!l || !h) return null;
   return { label: l, href: resolveHref ? resolveHref(h) : h };
 }
+
+/** The Button hovers a prominent call to action may carry (`primaryHover`). */
+export const PRIMARY_HOVERS = ["pixel", "pulse", "shine", "glow", "sweep", "rise"] as const;

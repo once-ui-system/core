@@ -19,6 +19,7 @@ import {
 
 export type {
   MascotPanelActionsProps,
+  MascotPanelChoices,
   MascotPanelContextValue,
   MascotPanelHeading,
   MascotPanelLabels,

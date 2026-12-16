@@ -1,7 +1,16 @@
-import { Button, Column, Heading, Icon, type IconName, Row, Text } from "@once-ui-system/core";
+import {
+  Button,
+  type ButtonHover,
+  Column,
+  Heading,
+  Icon,
+  type IconName,
+  Row,
+  Text,
+} from "@once-ui-system/core";
 import type { ComponentProps, ReactNode } from "react";
 import { SECTION_WIDTHS, type SectionWidth } from "./layouts.js";
-import { action, choice, text } from "./props.js";
+import { action, choice, PRIMARY_HOVERS, text } from "./props.js";
 
 // The pieces every page section is built from, so the rhythm (the
 // eyebrow-headline-lead stack, the pair of buttons, the icon tile) is the
@@ -116,6 +125,7 @@ export function SectionActions({
   resolveHref,
   center = false,
   size = "m",
+  hover,
 }: {
   primaryLabel?: unknown;
   primaryHref?: unknown;
@@ -124,14 +134,23 @@ export function SectionActions({
   resolveHref?: (href: string) => string;
   center?: boolean;
   size?: "m" | "l";
+  /**
+   * A hover effect on the primary button only (`pixel`, `pulse`, `shine`…).
+   * For the page's prominent calls to action: the hero and the closing CTA.
+   * Stored content may hold any string; one that is not a hover draws none.
+   */
+  hover?: ButtonHover | (string & {});
 }) {
+  const primaryHover = (PRIMARY_HOVERS as readonly string[]).includes(hover ?? "")
+    ? (hover as ButtonHover)
+    : undefined;
   const primary = action(primaryLabel, primaryHref, resolveHref);
   const secondary = action(secondaryLabel, secondaryHref, resolveHref);
   if (!primary && !secondary) return null;
   return (
     <Row gap="12" wrap horizontal={center ? "center" : "start"}>
       {primary && (
-        <Button href={primary.href} size={size} arrowIcon>
+        <Button href={primary.href} size={size} arrowIcon hover={primaryHover}>
           {primary.label}
         </Button>
       )}

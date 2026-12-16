@@ -732,7 +732,9 @@ function RowLabel({
       gap={hint ? "4" : undefined}
       minWidth={fixed ? labelWidth : "3rem"}
       width={fixed ? labelWidth : undefined}
-      style={fixed ? { flexShrink: 0 } : undefined}
+      // Inline, the label keeps its words on one line ("Eye color") and the
+      // control beside it gives way instead.
+      style={fixed || !stacked ? { flexShrink: 0 } : undefined}
     >
       {fixed ? (
         <span

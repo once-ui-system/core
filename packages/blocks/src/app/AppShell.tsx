@@ -32,6 +32,7 @@ import {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
+import classNames from "clsx";
 import { Fragment, type ReactNode, useMemo, useState } from "react";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
@@ -703,7 +704,13 @@ export function AppShell({
           <Column
             as="main"
             id="main"
-            className={styles.main}
+            className={classNames(
+              styles.main,
+              manifest.phone && styles.underBar,
+              manifest.phone &&
+                (manifest.phone.style ?? "floating") === "floating" &&
+                styles.floatingBar,
+            )}
             flex={1}
             minHeight={0}
             fillWidth
@@ -734,6 +741,7 @@ export function AppShell({
         <TabBar
           aria-label={labels.nav}
           variant={manifest.phone?.style ?? "floating"}
+          spacer={false}
           collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
         >
           {tabs.map((item) => (

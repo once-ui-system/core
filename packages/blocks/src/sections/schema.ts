@@ -17,6 +17,7 @@ import {
   teamLayouts,
   testimonialsLayouts,
 } from "./layouts.js";
+import { PRIMARY_HOVERS } from "./props.js";
 
 // What each page section takes, as plain data: an editor draws its panel from
 // it, a model reads it to fill a section, and a product's own catalog can
@@ -96,6 +97,15 @@ const actionPair: SectionField[] = [
   { key: "secondaryHref", kind: "link", label: "Secondary button link" },
 ];
 
+// The hero's and the closing CTA's primary button may carry a hover effect:
+// the page's one styled button. Every other button stays plain.
+const primaryHover: SectionField = {
+  key: "primaryHover",
+  kind: "choice",
+  label: "Primary button hover",
+  options: PRIMARY_HOVERS,
+};
+
 const image: SectionField[] = [
   { key: "image", kind: "image", label: "Image" },
   { key: "imageAlt", kind: "text", label: "Image description" },
@@ -130,7 +140,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
     description: "The page's opening: headline, lead, two buttons and a picture",
     layouts: heroLayouts,
     layoutGuide: heroLayoutGuide,
-    fields: [layoutField(heroLayouts), ...heading, ...actionPair, ...image, width],
+    fields: [layoutField(heroLayouts), ...heading, ...actionPair, primaryHover, ...image, width],
     sample: {
       eyebrow: "Welcome",
       title: "Say what you do in one line",
@@ -428,6 +438,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
       layoutField(ctaLayouts),
       ...heading,
       ...actionPair,
+      primaryHover,
       ...image.map((field) => ({ ...field, when: { key: "layout", is: ["cover"] } })),
       width,
     ],
