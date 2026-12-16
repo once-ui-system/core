@@ -74,7 +74,8 @@ const SLICE_MEDIAN = 800;
 // +300 (15 Dec 2026): app.json `phone.moreFoot` in AppShell's slice.
 // +600 (15 Dec 2026): blocks HelpMenu's slice (one Help button for app headers)
 // and AppShell's `feedbackUnread` adapter.
-const SLICE_TOTAL = 350_600;
+// +500 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows.
+const SLICE_TOTAL = 351_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
