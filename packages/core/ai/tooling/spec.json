@@ -581,7 +581,7 @@
    "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
-   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; }",
+   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
    "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
@@ -723,6 +723,10 @@
    "neutral",
    "brand",
    "accent"
+  ],
+  "AppTopBarItem": [
+   "help",
+   "account"
   ],
   "ArrayBufferLike": [
    "ArrayBuffer",
@@ -12526,6 +12530,13 @@
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
    "type": "readonly [\"workspace\", \"rail\", \"help\", \"feedback\", \"changelog\", \"docs\", \"search\", \"notifications\", \"settings\", \"account\"]"
+  },
+  "appTopBarItems": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"help\", \"account\"]",
+   "doc": "What the shell draws at the end of the phone's top bar, after the app's `main.header`."
   },
   "appSlotNames": {
    "group": "blocks",

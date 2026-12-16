@@ -1,5 +1,11 @@
 import { authLayouts, authMethods } from "../auth/types.js";
-import { appAppearanceValues, appFootItems, appMoreFootItems, appSlotNames } from "./manifest.js";
+import {
+  appAppearanceValues,
+  appFootItems,
+  appMoreFootItems,
+  appSlotNames,
+  appTopBarItems,
+} from "./manifest.js";
 
 // The manifest as JSON Schema (draft 2020-12), for editors and models that
 // validate `app.json` while writing it. `checkAppManifest` checks what a
@@ -200,6 +206,7 @@ export const appManifestSchema = {
         onScroll: { enum: ["shrink", "hide", "none"] },
         pullToRefresh: { type: "boolean" },
         moreFoot: { type: "array", items: { enum: [...appMoreFootItems] }, uniqueItems: true },
+        topBar: { type: "array", items: { enum: [...appTopBarItems] }, uniqueItems: true },
       },
     },
     commands: {

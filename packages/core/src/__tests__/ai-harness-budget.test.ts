@@ -47,7 +47,8 @@ const BUNDLES: Record<string, number> = {
 // type, and DatePicker's presets and FileTree's labels land in it with 3.5.
 // 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
 // ascending, descending) in TableLabels.
-const SLICE_MAX = 7_000;
+// 7,200 (16 Dec 2026): app.json `phone.topBar` in AppShell's slice.
+const SLICE_MAX = 7_200;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -84,7 +85,9 @@ const SLICE_MEDIAN = 800;
 // option labels, repeated in every StylePanel part's slice.
 // +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
 // NewsletterSignup, NewsletterSetting) and their labels type.
-const SLICE_TOTAL = 357_200;
+// +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
+// +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
+const SLICE_TOTAL = 357_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
