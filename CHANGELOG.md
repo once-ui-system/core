@@ -26,6 +26,7 @@ item (see `ROADMAP.md`, Week 4).
 - In a `Sidebar` folded to its icon rail, the `WorkspaceSwitcher` trigger is a nav-row-wide square, and `AppShell`'s account avatar sits in an icon-wide box, so both avatars line up on the rail's centre line with the nav icons (they sat 5px and 2px to the right).
 - A More sheet tile breaks its label between words ("Rental / calendar") instead of hyphenating a word that fits on its own line ("calen-dar"). A word that can't fit still breaks.
 - A disabled `ToggleButton` (and so a disabled `NavItem` or filter toggle) has no grey fill any more, only dim text and a not-allowed cursor. The fill looked like the selected state, which is also grey, so a disabled option read as chosen. Selected keeps its grey fill; a selected option that is also disabled keeps a faint one.
+- blocks: on a phone with a tab bar, `AppShell`'s surface runs on under the bar to the bottom of the page instead of ending in a rounded edge with the bar on a strip of backdrop below it. Content scrolls under the bar; the surface's bottom padding lets the last row clear it.
 
 ## [3.6.1] - 2026-12-15
 
