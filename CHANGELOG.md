@@ -13,6 +13,16 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-16
+
+Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an
+unread dot, Docs) replaces the separate feedback and changelog icons, `AppShell` keeps Help in the
+rail on wide screens and puts it in the phone's top bar, and `phone.moreFoot` trims what the More
+sheet repeats. `Table` gets a phone layout (rows as list items), `Slider` gets `origin`, an
+`inline` variant and a 24px `xs` row for editor panels, a disabled `ToggleButton` no longer looks
+selected, and avatars in a folded rail sit on the icons' centre line. `blocks` is 3.7.0 too (needs
+core 3.7.0); `foundations`, `fx` and the CLI are unchanged.
+
 ### Added
 
 - blocks: `HelpMenu`, one Help button for an app's header in place of a row of unlabelled icons (a lightbulb for feedback, a megaphone for the changelog). Its menu names each row: Send feedback, What's new, Docs, plus any `Option`s you pass. `unread` puts a dot on the button and on What's new. `onFeedback` and `onChangelog` open the app's own widget. `AppShell` takes `adapters.feedbackUnread` for the same dot on the rail's Help and its What's new row. On phones `AppShell` puts this Help button at the end of the top bar (beside the app's `main.header`, or alone), and the More sheet no longer repeats Help; wider screens keep Help in the rail's foot.
