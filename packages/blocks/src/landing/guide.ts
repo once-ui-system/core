@@ -18,6 +18,7 @@ export function landingGuide(only?: LandingStructureId): string {
     "- `world.object`: the hero's picture, one object from that place drawn large (the wall with tonight's problem, the bay seen from above). Not a screen of the product: that reads literal.",
     "- `world.form`: what the whole page is set like (a topo of the hall, a desk on graph paper, two receipts and a departures board).",
     "- a structure for the rhythm, the effects, and each section with what it is for.",
+    "- `style.ctaHover`: the one button hover the world earns, on the hero's and the closing CTA's primary button only (`<Button hover=\"pixel\">`): `pixel` for screens, games and tools, `pulse` for live work, `shine` for premium goods, `glow` for night and neon, `sweep` for bold editorial, `rise` for warm, physical places. Nav, cards, forms and secondary buttons stay plain.",
     "",
     "Run `once-ui landing check`. Then build the page yourself from core primitives (`Column`, `Row`, `Grid`, `Heading`, `Text`, `StyleScope`, artwork in SVG), section by section, each taking its shape from `world.form`. Most sections of a finished page are `custom`. Use the kit's parts where they fit: `StageHeader`, `CountingStats`, `LineWave`, `ClosingCta`, `MomentBand`, `LandingEffectSlot`. `<LandingPage plan={plan} />` only draws the plan as a placeholder; stock sections in its frame read as a template.",
     "",

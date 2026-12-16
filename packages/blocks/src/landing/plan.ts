@@ -1,3 +1,4 @@
+import type { ButtonHover } from "@once-ui-system/core";
 import type { SectionType } from "../sections/schema.js";
 
 // A landing plan is the brief an agent writes before it writes any copy or
@@ -61,6 +62,15 @@ export interface LandingStyle {
   surfaceBackground?: string;
   /** Fonts per role, as a CSS `font-family` value or a `var(--…)` from next/font. */
   fonts?: { heading?: string; body?: string; label?: string; code?: string };
+  /**
+   * The hover on the page's prominent calls to action (the hero's and the
+   * closing CTA's primary button), picked for the world: `pixel` for screens,
+   * games and tools (it dissolves square by square), `pulse` for live work
+   * (bookings, signals, real time), `shine` for premium and polished goods,
+   * `glow` for night and neon, `sweep` for bold editorial, `rise` for warm,
+   * physical places. Every other button stays plain.
+   */
+  ctaHover?: ButtonHover;
 }
 
 /** A section the app draws itself: a product's own block, keyed by name. */

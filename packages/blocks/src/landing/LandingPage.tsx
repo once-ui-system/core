@@ -420,6 +420,7 @@ export function LandingPage(props: LandingPageProps) {
           section={section}
           resolveHref={props.resolveHref}
           light={plan?.style?.theme === "light"}
+          hover={plan?.style?.ctaHover}
         />
       );
     if (section.type === "stats" && accents.includes("count"))
