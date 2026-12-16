@@ -4,7 +4,7 @@ Extends CountFx, Text.
 Mixins: CommonProps, LeafProps, TextProps.
 - targetDate: Date | string
 - format?: "HH:MM:SS" | "DD:HH:MM:SS" | "MM:SS" = HH:MM:SS
-- effect?: CountFxProps["effect"] = wheel
+- effect?: CountFxProps["effect"] = roll
 - onComplete?: () => void
 - opacity?: Opacity
 
@@ -13,11 +13,13 @@ Extends Text.
 Mixins: CommonProps, LeafProps, TextProps.
 - value: number
 - duration?: number = 1000
-- easing?: "linear" | "ease-out" | "ease-in-out" = ease-out
+- easing?: "linear" | "ease-out" | "ease-in-out" | "out-quart"
 - format?: (value: number) => string
 - separator?: string
-- decimals?: number
-- effect?: "simple" | "wheel" | "smooth" = simple
+- decimals, from?: number
+- effect?: "simple" | "wheel" | "smooth" | "roll" = simple
+- motionBlur?: number = 1
+- direction?: "up" | "down"
 - children?: React.ReactNode
 - opacity?: Opacity
 

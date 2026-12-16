@@ -21,6 +21,8 @@
   "closeLabel": "string = Close",
   "closeOnClickaway": "boolean = true",
   "flush": "boolean = false",
+  "swipeToClose": "boolean",
+  "handle": "boolean",
   "initialFocusRef": "RefObject<HTMLElement | null>",
   "returnFocusRef": "RefObject<HTMLElement | null>",
   "children": "ReactNode"

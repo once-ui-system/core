@@ -8,6 +8,7 @@ Landing part: full-bleed effect band under one line
 ## Types
 
 ```ts
+// type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
 type LandingAccent = "reveal" | "count" | "letter" | "tilt"
 type LandingEffectRequest = { name: string; props: Record<string, unknown>; slot: "stage" | "moment" }
 type LandingMomentPlan = { line: string; note?: string; after?: string; effect: string; props?: Record<string, unknown>; fallback?: { effect: string; props?: Record<string, unknown> } }
@@ -20,7 +21,7 @@ type LandingSectionPlan = { id?: string; type: LandingSectionType; name?: string
 type LandingShowMotion = "track" | "still" | "bento" | "pinned"
 type LandingStagePlan = { side?: "right" | "left" | "behind"; effect: string; props?: Record<string, unknown>; fallback?: { effect: string; props?: Record<string, unknown> } }
 type LandingStructureId = "document" | "scene" | "editorial" | "cinema" | "tour"
-type LandingStyle = { theme?: "light" | "dark"; brandSeed?: string; accentSeed?: string; neutralSeed?: string; border?: "rounded" | "playful" | "conservative"; pageBackground?: string; surfaceBackground?: string; fonts?: { heading?: string; body?: string; label?: string; code?: string } }
+type LandingStyle = { theme?: "light" | "dark"; brandSeed?: string; accentSeed?: string; neutralSeed?: string; border?: "rounded" | "playful" | "conservative"; pageBackground?: string; surfaceBackground?: string; fonts?: { heading?: string; body?: string; label?: string; code?: string }; ctaHover?: ButtonHover }
 type LandingWorld = { place: string; vibe?: string; vocabulary?: string[]; object?: string; form?: string }
 type RenderLandingEffect = (request: LandingEffectRequest) => ReactNode
 ```

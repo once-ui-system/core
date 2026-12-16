@@ -14,7 +14,8 @@
   "tone": "Tone",
   "href": "string",
   "showIn": "\"dark\" | \"light\"",
-  "brand": "{ copy?: boolean; url?: string }"
+  "brand": "{ copy?: boolean; url?: string }",
+  "alt": "string"
  },
  "tags": [
   "media",

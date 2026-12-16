@@ -17,7 +17,7 @@ type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
-type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system" }
+type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: "brand" | "accent" | "neutral" }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>
 type SurfaceStyle = "filled" | "translucent"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }

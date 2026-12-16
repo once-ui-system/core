@@ -146,7 +146,7 @@
  "types": {
   "MascotPanelVisibility": {
    "preview": "{ section?: boolean; state?: boolean; mood?: boolean; actions?: boolean }",
-   "body": "{ section?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; }",
+   "body": "{ section?: boolean; seed?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; medium?: boolean; }",
    "eyes": "{ section?: boolean; eyes?: boolean; eyeSize?: boolean; eyeSpacing?: boolean; eyeHeight?: boolean; eyeColor?: boolean; }",
    "face": "{ section?: boolean; mouth?: boolean; brows?: boolean; cheeks?: boolean }",
    "accessories": "{ section?: boolean; accessories?: boolean; accessoryColor?: boolean }",

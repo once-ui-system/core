@@ -30,3 +30,12 @@
     padding-bottom: calc(64px + var(--static-space-12) + env(safe-area-inset-bottom));
   }
 }
+
+// The phone top bar's account button: a bare button around the avatar.
+.accountButton {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}

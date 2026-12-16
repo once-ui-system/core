@@ -3,7 +3,7 @@ Sidebar navigation that sets density, variant and rail once for every NavItem, N
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - density?: NavDensity
 - variant?: NavVariant = solid
-- tone?: Tone = neutral
+- tone?: Tone
 - rail?: boolean = true
 - collapsed, expandOnHover?: boolean = false
 - expandedWidth?: number | SpacingToken = 256

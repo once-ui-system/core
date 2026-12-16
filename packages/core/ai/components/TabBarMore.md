@@ -16,5 +16,5 @@ Last TabBar item (More): a bottom sheet of tiles for the other places, plus a fo
 ```ts
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
-type TabBarMorePlace = { href: string; icon: IconName; label: string; selected?: boolean; badge?: number | boolean }
+type TabBarMorePlace = { href: string; icon: IconName; label: string; selected?: boolean; badge?: number | boolean; group?: string }
 ```

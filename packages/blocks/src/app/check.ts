@@ -6,6 +6,7 @@ import {
   appManifestVersion,
   appMoreFootItems,
   appSlotNames,
+  appTopBarItems,
 } from "./manifest.js";
 
 export interface AppIssue {
@@ -475,6 +476,18 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
                 "type",
                 `phone.moreFoot[${i}]`,
                 `"${String(id)}" is not one of ${appMoreFootItems.join(", ")}.`,
+              );
+          });
+      }
+      if (m.phone.topBar !== undefined) {
+        if (!Array.isArray(m.phone.topBar)) error("type", "phone.topBar", "topBar is a list.");
+        else
+          m.phone.topBar.forEach((id: unknown, i: number) => {
+            if (!(appTopBarItems as readonly unknown[]).includes(id))
+              error(
+                "type",
+                `phone.topBar[${i}]`,
+                `"${String(id)}" is not one of ${appTopBarItems.join(", ")}.`,
               );
           });
       }

@@ -24,15 +24,15 @@ Root provider for theme and style, persisted; read and set with useTheme and use
 ## Types
 
 ```ts
-type BodyLineHeight = "100" | "90" | "110" | "120"
-type BodySize = "100" | "90" | "110" | "95" | "105"
+type BodyLineHeight = "90" | "100" | "110" | "120"
+type BodySize = "90" | "95" | "100" | "105" | "110"
 type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 type CursorPresetValue = "rounded" | "dot" | "system" | "soft"
 type Density = "normal" | "compact" | "spacious"
 // type DeviceFontSize is one of these strings: 16 13 14 15 17 18
 type InteractiveCursor = "default" | "pointer"
 // type NeutralColor is one of these strings: slate sand gray rose mint dusk
-type ScalingSize = "100" | "90" | "110" | "95" | "105"
+type ScalingSize = "90" | "95" | "100" | "105" | "110"
 // type SchemeRampWeight is one of these strings: 100 1200 200 300 400 500 600 700 800 900 1000 1100
 type SchemeScale = Partial< Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string> >
 type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
