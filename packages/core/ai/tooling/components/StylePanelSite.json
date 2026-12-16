@@ -403,6 +403,7 @@
    "solid": "Partial<Record<SolidType, ReactNode>>",
    "effect": "Partial<Record<SolidStyle, ReactNode>>",
    "surface": "Partial<Record<SurfaceStyle, ReactNode>>",
+   "tint": "Partial<Record<TintStyle, ReactNode>>",
    "transition": "Partial<Record<TransitionStyle, ReactNode>>",
    "dataStyle": "Partial<Record<ChartMode, ReactNode>>",
    "density": "Partial<Record<Density, ReactNode>>",
@@ -417,6 +418,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",
@@ -457,6 +459,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -485,6 +488,11 @@
    "dark": "string",
    "light": "string"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "TransitionStyle": [
    "none",
    "all",

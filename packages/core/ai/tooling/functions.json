@@ -733,6 +733,12 @@
    "kind": "hook",
    "signature": "<T extends Record<string, any>>(options: StreamingViewportOptions<T>) => StreamingViewportResult<T>"
   },
+  "useTextStream": {
+   "group": "hooks",
+   "kind": "hook",
+   "signature": "(options?: UseTextStreamOptions) => TextStream",
+   "doc": "Reads streamed text (a `fetch` response, SSE, NDJSON, a `ReadableStream` or any async iterable) and reveals it at an even pace, so an AI answer reads like steady writing instead of arriving in bursts."
+  },
   "useVirtualList": {
    "group": "hooks",
    "kind": "hook",
@@ -819,6 +825,20 @@
    "kind": "value",
    "type": "MdxComponents",
    "doc": "The default map: Markdown elements rendered with Once UI, and the common Once UI components available as tags."
+  },
+  "parseMarkdown": {
+   "group": "mdx",
+   "importFrom": "@once-ui-system/core/mdx",
+   "kind": "function",
+   "signature": "(source: string, options?: ParseMarkdownOptions) => MarkdownBlock[]",
+   "doc": "Parses Markdown into blocks."
+  },
+  "safeHref": {
+   "group": "mdx",
+   "importFrom": "@once-ui-system/core/mdx",
+   "kind": "function",
+   "signature": "(raw: string) => string | null",
+   "doc": "The href Markdown may link to: http(s), mailto, tel, and relative paths or fragments."
   },
   "slugify": {
    "group": "mdx",
@@ -1049,7 +1069,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; }",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
    "doc": "Every value each appearance setting can take."
   },
   "appManifestKeys": {
@@ -1091,14 +1111,14 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; }",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
    "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
   },
   "adjustableAppearance": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
   },
   "appManifestSchema": {
@@ -1821,6 +1841,7 @@
    "scaling": "AppAppearanceSetting<AppScaling>",
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -1973,6 +1994,7 @@
    "scaling": "!string",
    "mobileSize": "!string",
    "border": "!string",
+   "tint": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -1992,6 +2014,15 @@
    "dark",
    "light",
    "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
+  "ArrayBufferLike": [
+   "ArrayBuffer",
+   "SharedArrayBuffer"
   ],
   "ArrayItem": "FormPathValue<T, P> extends ReadonlyArray<infer Item> ? Item : never",
   "ArrowNavigationOptions": {
@@ -2952,6 +2983,29 @@
    "fitTo": "!(positions: readonly LngLat[], options?: { padding?: number; maxZoom?: number }) => void"
   },
   "MapLibre": "typeof import(\"maplibre-gl\")",
+  "MarkdownAlign": [
+   "null",
+   "center",
+   "right",
+   "left"
+  ],
+  "MarkdownBlock": [
+   "{ type: \"heading\"; level: 1 | 2 | 3 | 4 | 5 | 6; children: MarkdownInline[]; }",
+   "{ type: \"paragraph\"; children: MarkdownInline[]; }",
+   "{ type: \"code\"; language: string; value: string; open: boolean; }",
+   "{ type: \"blockquote\"; children: MarkdownBlock[]; }",
+   "{ type: \"list\"; ordered: boolean; start: number; tight: boolean; items: MarkdownBlock[][]; }",
+   "{ type: \"table\"; align: MarkdownAlign[]; header: MarkdownInline[][]; rows: MarkdownInline[][][]; }",
+   "{ type: \"hr\"; }"
+  ],
+  "MarkdownInline": [
+   "{ type: \"text\"; value: string; }",
+   "{ type: \"del\" | \"em\" | \"strong\"; children: MarkdownInline[]; }",
+   "{ type: \"code\"; value: string; }",
+   "{ type: \"link\"; href: string | null; title?: string | undefined; children: MarkdownInline[]; }",
+   "{ type: \"image\"; src: string; alt: string; title?: string | undefined; }",
+   "{ type: \"break\"; }"
+  ],
   "MascotAccessory": [
    "key",
    "book",
@@ -3438,6 +3492,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -3475,6 +3530,10 @@
    "logo": "{ upload(file: Blob): Promise<string>; remove?(): Promise<void>; }",
    "leave": "(() => Promise<void>) | undefined",
    "delete": "(() => Promise<void>) | undefined"
+  },
+  "ParseMarkdownOptions": {
+   "partial": "boolean",
+   "breaks": "boolean"
   },
   "Payout": {
    "id": "!string",
@@ -4021,7 +4080,8 @@
    "tabletSize": "DeviceFontSize",
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
-   "cursor": "CursorPresetValue"
+   "cursor": "CursorPresetValue",
+   "tint": "TintStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -4038,6 +4098,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -4067,6 +4128,7 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
+   "tint": "TintStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "SubscriptionStatus": [
@@ -4091,6 +4153,44 @@
   "SurfaceStyle": [
    "filled",
    "translucent"
+  ],
+  "TextStream": {
+   "text": "!string",
+   "received": "!string",
+   "status": "!TextStreamStatus",
+   "isStreaming": "!boolean",
+   "error": "!Error | null",
+   "start": "!(input: TextStreamInput) => void",
+   "stop": "!() => void",
+   "retry": "!() => void",
+   "append": "!(delta: string) => void",
+   "finish": "!() => void",
+   "reset": "!() => void"
+  },
+  "TextStreamFormat": [
+   "text",
+   "sse",
+   "ndjson"
+  ],
+  "TextStreamInput": [
+   "string",
+   "Response",
+   "ReadableStream<string | Uint8Array<ArrayBufferLike>>",
+   "AsyncIterable<string | Uint8Array<ArrayBufferLike>>",
+   "(signal: AbortSignal) => TextStreamSource | Promise<TextStreamSource>"
+  ],
+  "TextStreamSource": [
+   "string",
+   "Response",
+   "ReadableStream<string | Uint8Array<ArrayBufferLike>>",
+   "AsyncIterable<string | Uint8Array<ArrayBufferLike>>"
+  ],
+  "TextStreamStatus": [
+   "error",
+   "done",
+   "idle",
+   "streaming",
+   "stopped"
   ],
   "Theme": [
    "dark",
@@ -4126,6 +4226,11 @@
    "continuesBefore": "!boolean",
    "continuesAfter": "!boolean"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "ToastContextProps": {
    "toasts": "!Toast[]",
    "addToast": "!(toast: Omit<Toast, \"id\"> | LegacyToast) => string",
@@ -4215,6 +4320,15 @@
   },
   "UseSettingsDialogOptions": {
    "param": "string"
+  },
+  "UseTextStreamOptions": {
+   "format": "TextStreamFormat",
+   "delta": "(event: unknown) => string | null | undefined",
+   "onEvent": "(event: unknown) => void",
+   "pace": "\"smooth\" | \"instant\" | number",
+   "by": "\"word\" | \"char\"",
+   "onDone": "(text: string) => void",
+   "onError": "(error: Error) => void"
   },
   "UseVirtualListOptions": {
    "count": "!number",

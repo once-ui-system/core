@@ -78,9 +78,13 @@ const SLICE_MEDIAN = 800;
 // `primaryHover` on HeroSection and CtaSection).
 // +700 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows, Slider `tone`.
 // +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
-// +2_700 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
+// +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
+// renderer for AI answers.
+// +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
+// option labels, repeated in every StylePanel part's slice.
+// +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
 // NewsletterSignup, NewsletterSetting) and their labels type.
-const SLICE_TOTAL = 354_400;
+const SLICE_TOTAL = 357_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -111,7 +115,8 @@ describe("ai harness byte budgets", () => {
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
-    expect(over(path.join(AI, "index.md"), 5_250)).toBeNull();
+    // 5,300 (16 Dec 2026): the newsletter blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

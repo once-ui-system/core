@@ -37,6 +37,7 @@
    "scaling": "AppAppearanceSetting<AppScaling>",
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -179,6 +180,7 @@
    "scaling": "!string",
    "mobileSize": "!string",
    "border": "!string",
+   "tint": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -198,6 +200,11 @@
    "dark",
    "light",
    "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
   ],
   "AuthConsent": [
    "checkbox",

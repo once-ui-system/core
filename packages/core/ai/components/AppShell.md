@@ -13,7 +13,7 @@ Whole app shell (rail, nav, foot, tab bar, ⌘K, settings) drawn from app.json
 ```ts
 type AppAppearancePreferences = { load?: () => Promise<Partial<Record<string, string>>>; save: (key: string, value: string) => void | Promise<void> }
 type AppAppearanceSetting = { default: string; userAdjustable?: boolean; options?: T[] }
-type AppAppearanceSpec = { theme?: AppAppearanceSetting<AppTheme>; density?: AppAppearanceSetting<AppDensity>; scaling?: AppAppearanceSetting<AppScaling>; border?: AppAppearanceSetting<AppBorder>; mobileSize?: AppAppearanceSetting<AppMobileSize>; accent?: AppAppearanceSetting<string>; persist?: "local" | "account" }
+type AppAppearanceSpec = { theme?: AppAppearanceSetting<AppTheme>; density?: AppAppearanceSetting<AppDensity>; scaling?: AppAppearanceSetting<AppScaling>; border?: AppAppearanceSetting<AppBorder>; mobileSize?: AppAppearanceSetting<AppMobileSize>; tint?: AppAppearanceSetting<AppTint>; accent?: AppAppearanceSetting<string>; persist?: "local" | "account" }
 type AppBorder = "rounded" | "conservative" | "playful"
 type AppCapability = string | string[]
 type AppDensity = "normal" | "compact" | "spacious"
@@ -27,9 +27,10 @@ type AppNavItem = { id: string; label: AppLabel; icon: string; href: string; mat
 type AppNavSection = { id: string; label?: AppLabel; items: AppNavItem[] }
 type AppScaling = "90" | "95" | "100" | "105" | "110"
 type AppShellAdapters = { user?: { name: string; email?: string; avatar?: string }; workspaces?: { items: WorkspaceSwitcherItem[]; current: string; /** Usually a navigation to the same page in the other workspace. */ onChange: (value: string) => void; /** Opens "New workspace"; left out, the manifest's `workspaces.create` link. */ onCreate?: () => void; }; can?: (capability: string) => boolean; feature?: (key: string) => boolean; featureIsNew?: (key: string) => boolean; role?: string; translate?: (key: string) => string; badges?: Record<string, number | undefined>; notifications?: { unread: number; panel?: ReactNode }; onFeedback?: (view: "feedback" | "changelog") => void; feedbackUnread?: boolean; onSignOut?: () => void; commands?: Record<string, KbarItem[]>; settingsSections?: Record<string, Omit<SettingsDialogSection, "value">>; preferences?: AppAppearancePreferences; accent?: { current: string; onChange: (name: string) => void }; onRefresh?: () => unknown }
-type AppShellLabels = { nav: string; help: string; feedback: string; changelog: string; docs: string; search: string; notifications: string; noNotifications: string; settings: string; account: string; security: string; workspaceSettings: string; plans: string; signOut: string; more: string; newWorkspace: string; appearance: string; theme: string; density: string; scaling: string; mobileSize: string; border: string; accent: string; pages: string; workspaces: string; newTag: string; values: Record<string, string> }
+type AppShellLabels = { nav: string; help: string; feedback: string; changelog: string; docs: string; search: string; notifications: string; noNotifications: string; settings: string; account: string; security: string; workspaceSettings: string; plans: string; signOut: string; more: string; newWorkspace: string; appearance: string; theme: string; density: string; scaling: string; mobileSize: string; border: string; tint: string; accent: string; pages: string; workspaces: string; newTag: string; values: Record<string, string> }
 type AppSlotName = "rail.header" | "rail.aboveFoot" | "workspace.footer" | "account.menu" | "main.banner" | "main.header" | "dock"
 type AppTheme = "dark" | "light" | "system"
+type AppTint = "neutral" | "brand" | "accent"
 type AuthConsent = "checkbox" | "notice"
 type AuthLayout = "centered" | "split" | "fullBleed"
 type AuthMethod = "password" | "magicLink" | "emailCode"

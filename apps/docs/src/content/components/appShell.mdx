@@ -125,9 +125,13 @@ narrows the choices.
 | `scaling` | `90`, `95`, `100`, `105`, `110` |
 | `border` | `conservative`, `rounded`, `playful` |
 | `mobileSize` | `15`, `16`, `17`, `18` |
+| `tint` | `neutral`, `brand`, `accent` |
 | `accent` | A name from the app's list |
 
 `mobileSize` is the root size in px on phones, which every rem follows.
+`tint` colours selected and filled controls (the nav's current row, selected
+chips, segmented pills, row sliders) with the brand or accent; `neutral`, or
+leaving it out, keeps them grey.
 `accent` is a name from the app's own short list, mapped to a seed through the
 `accent` adapter, never a free colour.
 

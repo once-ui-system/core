@@ -305,6 +305,8 @@
    "use": "MDX content through Once UI: mdxComponents for next-mdx-remote or @next/mdx, createMdxComponents(overrides) to replace elements or register tags, and the Mdx* elements to wrap",
    "peer": "prismjs",
    "exports": [
+    "Markdown",
+    "StreamingMarkdown",
     "MdxBlockQuote",
     "MdxCodeBlock",
     "MdxHeading",
@@ -319,10 +321,16 @@
     "MdxHeadingAnchor",
     "createMdxComponents",
     "mdxComponents",
+    "parseMarkdown",
+    "safeHref",
     "slugify",
     "textOf"
    ],
    "types": [
+    "MarkdownAlign",
+    "MarkdownBlock",
+    "MarkdownInline",
+    "MarkdownProps",
     "MdxBlockQuoteProps",
     "MdxCodeBlockProps",
     "MdxComponents",
@@ -338,7 +346,9 @@
     "MdxParagraphProps",
     "MdxSpacingProps",
     "MdxTableProps",
-    "MdxTag"
+    "MdxTag",
+    "ParseMarkdownOptions",
+    "StreamingMarkdownProps"
    ]
   },
   "@once-ui-system/core/next": {
@@ -505,6 +515,7 @@
     "StylePanelSolidStyle",
     "StylePanelSurface",
     "StylePanelTheme",
+    "StylePanelTint",
     "StylePanelTransition",
     "StylePanel",
     "AboutSection",
@@ -676,6 +687,7 @@
     "AppShellProps",
     "AppSlotName",
     "AppTheme",
+    "AppTint",
     "AuthAdapter",
     "AuthAdapterRoutes",
     "AuthConsent",

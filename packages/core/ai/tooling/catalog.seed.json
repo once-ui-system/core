@@ -808,6 +808,11 @@
     "tags": ["decoration", "effect", "marketing"],
     "pairsWith": ["Background", "Column", "Effect"]
   },
+  "Markdown": {
+    "purpose": "Renders a Markdown string (an AI answer, a comment) through the MDX elements; no raw HTML, safe links, no parser to install",
+    "tags": ["mdx", "content", "ai"],
+    "pairsWith": ["StreamingMarkdown", "ChatMessage"]
+  },
   "MdxBlockQuote": {
     "purpose": "What `> quote` renders in the MDX map: BlockQuote with body-text lines; wrap it to restyle quotes",
     "tags": ["mdx", "content"],
@@ -1478,6 +1483,12 @@
     "tags": ["settings", "theme"],
     "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
   },
+  "StylePanelTint": {
+    "partOf": "StylePanel",
+    "purpose": "StylePanel row: tint of selected controls (neutral, brand, accent); inside a StylePanelRoot",
+    "tags": ["settings", "theme"],
+    "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
+  },
   "StylePanelTheme": {
     "partOf": "StylePanel",
     "purpose": "StylePanel row: light, dark or system theme; inside a StylePanelRoot",
@@ -1509,6 +1520,11 @@
     "purpose": "Small colour chip marking a chart series",
     "tags": ["data", "chart"],
     "pairsWith": ["Legend", "DataTooltip"]
+  },
+  "StreamingMarkdown": {
+    "purpose": "Markdown still being written (useTextStream's text): half-written fences, tables, links never flash broken; end caret",
+    "tags": ["mdx", "ai", "chat"],
+    "pairsWith": ["ChatMessage", "Markdown"]
   },
   "Switch": {
     "purpose": "On/off toggle with label, description and loading state",
