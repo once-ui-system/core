@@ -132,7 +132,12 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
   const consider = (id: string, hrefs: string[], parent?: string) => {
     for (const h of hrefs) {
       const length = matchLength(ctx.pathname, fill(h));
-      if (length >= 0 && (!best || length > best.length || (parent !== undefined && best.id === parent && length === best.length)))
+      if (
+        length >= 0 &&
+        (!best ||
+          length > best.length ||
+          (parent !== undefined && best.id === parent && length === best.length))
+      )
         best = { id, length };
     }
   };
