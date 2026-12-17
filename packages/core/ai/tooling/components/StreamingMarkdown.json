@@ -13,6 +13,7 @@
  "props": {
   "streaming": "boolean = true",
   "children": "string",
+  "size": "ProseSize",
   "caret": "boolean",
   "breaks": "ParseMarkdownOptions[\"breaks\"]",
   "components": "Partial<MdxComponents>"
@@ -151,6 +152,10 @@
   "ParseMarkdownOptions": {
    "partial": "boolean",
    "breaks": "boolean"
-  }
+  },
+  "ProseSize": [
+   "s",
+   "m"
+  ]
  }
 }

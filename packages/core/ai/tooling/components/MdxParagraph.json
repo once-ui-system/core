@@ -3,6 +3,7 @@
  "group": "mdx",
  "importFrom": "@once-ui-system/core/mdx",
  "props": {
+  "size": "ProseSize",
   "margin": "SpacingToken | number | CSSUnit | \"auto\"",
   "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
   "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -44,6 +45,10 @@
    "`max(${string})`",
    "`clamp(${string})`",
    "`var(${string})`"
+  ],
+  "ProseSize": [
+   "s",
+   "m"
   ],
   "SpacingToken": [
    "s",

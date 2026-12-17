@@ -3652,6 +3652,10 @@
    "number",
    "symbol"
   ],
+  "ProseSize": [
+   "s",
+   "m"
+  ],
   "Provider": {
    "id": "!string",
    "label": "!string",
@@ -9486,7 +9490,8 @@
     "streaming": "boolean = false",
     "caret": "boolean = true",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
-    "components": "Partial<MdxComponents>"
+    "components": "Partial<MdxComponents>",
+    "size": "ProseSize"
    }
   },
   "StreamingMarkdown": {
@@ -9503,6 +9508,7 @@
    "props": {
     "streaming": "boolean = true",
     "children": "string",
+    "size": "ProseSize",
     "caret": "boolean",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
     "components": "Partial<MdxComponents>"
@@ -9512,6 +9518,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9538,6 +9545,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "as": "!MdxHeadingTag",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9552,6 +9560,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9609,6 +9618,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9622,6 +9632,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",

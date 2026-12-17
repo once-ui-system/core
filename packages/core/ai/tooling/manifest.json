@@ -348,6 +348,7 @@
     "MdxTableProps",
     "MdxTag",
     "ParseMarkdownOptions",
+    "ProseSize",
     "StreamingMarkdownProps"
    ]
   },

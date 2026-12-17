@@ -86,7 +86,8 @@ const SLICE_MEDIAN = 800;
 // +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
 // NewsletterSignup, NewsletterSetting) and their labels type.
 // +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
-const SLICE_TOTAL = 357_300;
+// +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
+const SLICE_TOTAL = 357_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
