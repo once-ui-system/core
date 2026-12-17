@@ -23,6 +23,7 @@ item (see `ROADMAP.md`, Week 4).
 ### Fixed
 
 - blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.
+- `Sidebar` folded to its icon rail: a `Logo` with a mark shows the mark alone (the name stays for screen readers), so the wordmark no longer peeks past the rail's edge; a `NavGroup`'s menu trigger keeps to the rail's column, so its selected pill is the icon's width instead of being cut at the edge; and a `NavSection` heading leaves its space with no divider line, as the labels set sections apart when open.
 - `NotificationBell` opens its panel as a panel, not as a listbox. Dropdown wrapped the `NotificationPanel` in `role="listbox"` with no option inside (axe `aria-required-children`, critical) and the bell announced a listbox; the bell now says it opens a dialog and Tab moves through the rows, as before.
 - In a `Sortable` list with `handle`, a row's own text is selectable again. Only the grip blocks selection now; without `handle` the whole row still does, since a press and hold picks it up.
 - `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
