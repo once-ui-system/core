@@ -103,6 +103,7 @@ const Footer = () => {
             <Logo
               size="s"
               href="/"
+              alt="Once UI docs home"
               icon={{ light: "/trademarks/icon-light.svg", dark: "/trademarks/icon-dark.svg" }}
             />
           </Row>

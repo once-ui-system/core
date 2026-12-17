@@ -124,4 +124,20 @@ describe("NotificationBell", () => {
     await new Promise((resolve) => setTimeout(resolve, 120));
     expect(screen.getByText("Plan renewed")).toBeInTheDocument();
   });
+
+  it("opens a panel, not a listbox with no options", async () => {
+    render(
+      <NotificationBell unreadCount={1}>
+        <NotificationPanel entries={entries} unreadCount={1} onMarkAllRead={() => {}} />
+      </NotificationBell>,
+      { wrapper: wrap },
+    );
+    const bell = screen.getByRole("button", { name: "Notifications, 1 unread" });
+    expect(bell).toHaveAttribute("aria-haspopup", "dialog");
+    await userEvent.click(bell);
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(screen.getByText("Plan renewed")).toBeInTheDocument();
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await expectNoAxeViolations(document.body);
+  });
 });
