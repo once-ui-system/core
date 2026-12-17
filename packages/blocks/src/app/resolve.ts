@@ -127,10 +127,13 @@ function matchLength(pathname: string, href: string): number {
 export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): ResolvedNav {
   const fill = (href: string) => fillAppHref(href, ctx.workspace);
   let best: { id: string; length: number } | undefined;
-  const consider = (id: string, hrefs: string[]) => {
+  // A child wins a tie with its group (a group whose href is also its first child's, like
+  // Learn and Today on /school), so the row the person opened lights up, not only the group.
+  const consider = (id: string, hrefs: string[], parent?: string) => {
     for (const h of hrefs) {
       const length = matchLength(ctx.pathname, fill(h));
-      if (length >= 0 && (!best || length > best.length)) best = { id, length };
+      if (length >= 0 && (!best || length > best.length || (parent !== undefined && best.id === parent && length === best.length)))
+        best = { id, length };
     }
   };
 
@@ -145,7 +148,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
       if (item.items && item.items.length > 0 && shownChildren?.length === 0) continue;
       consider(item.id, [item.href, ...(item.match ?? [])]);
       const children = shownChildren?.map((child) => {
-        consider(child.id, [child.href, ...(child.match ?? [])]);
+        consider(child.id, [child.href, ...(child.match ?? [])], item.id);
         return {
           id: child.id,
           label: appLabel(child.label, ctx.translate),
