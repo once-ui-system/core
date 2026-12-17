@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
+import { useEffect } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { useTextStream } from "../hooks/useTextStream";
 
@@ -133,5 +134,20 @@ describe("useTextStream", () => {
     act(() => result.current.reset());
     expect(result.current.text).toBe("");
     expect(result.current.status).toBe("idle");
+  });
+
+  it("keeps revealing after Strict Mode remounts it mid-reveal", async () => {
+    // Strict Mode mounts, unmounts and mounts again: the frame the first
+    // append asked for is cancelled, and the next append must ask again.
+    const { result } = renderHook(
+      () => {
+        const stream = useTextStream();
+        const { append } = stream;
+        useEffect(() => append("Hello there"), [append]);
+        return stream;
+      },
+      { reactStrictMode: true },
+    );
+    await waitFor(() => expect(result.current.text).toContain("Hello there"));
   });
 });

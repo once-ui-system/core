@@ -1,0 +1,46 @@
+{
+ "name": "HelpMenu",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "onFeedback": "() => void",
+  "onChangelog": "() => void",
+  "unread": "boolean = false",
+  "docs": "string",
+  "children": "ReactNode",
+  "labels": "Partial<HelpMenuLabels>",
+  "size": "\"s\" | \"m\" = m",
+  "placement": "Placement = bottom-end"
+ },
+ "tags": [
+  "navigation",
+  "app"
+ ],
+ "pairsWith": [
+  "AppShell",
+  "NotificationBell"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "HelpMenuLabels": {
+   "help": "!string",
+   "feedback": "!string",
+   "changelog": "!string",
+   "docs": "!string"
+  },
+  "Placement": [
+   "top",
+   "right",
+   "bottom",
+   "left",
+   "top-end",
+   "top-start",
+   "right-end",
+   "right-start",
+   "bottom-end",
+   "bottom-start",
+   "left-end",
+   "left-start"
+  ]
+ }
+}

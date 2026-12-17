@@ -11,7 +11,7 @@ Mixins: LeafProps.
 - label, children?: ReactNode
 - selected, rounded, disabled?: boolean = false
 - variant?: "ghost" | "outline" | "subtle" = ghost
-- tone?: Tone = neutral
+- tone?: Tone
 - size?: TShirtSizes
 - radius?: RadiusSize
 - corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"

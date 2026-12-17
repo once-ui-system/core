@@ -4,7 +4,7 @@ import type { RuntimeCatalog } from "./types.js";
 
 export const RUNTIME_CATALOG: RuntimeCatalog = {
   "name": "once-ui",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "$defs": {
     "ColorValue": {
       "type": "string",
@@ -3725,7 +3725,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
       }
     },
     "Table": {
-      "description": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states. Same-shaped records go in one Table, never a Card per row. Right-align numbers.",
+      "description": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states, a list on phones. Same-shaped records go in one Table, never a Card per row. Right-align numbers.",
       "group": "components",
       "props": {
         "type": "object",

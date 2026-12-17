@@ -13,6 +13,17 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.7.1] - 2026-12-17
+
+### Added
+
+- blocks: `phone.topBar` in app.json says what `AppShell` puts at the end of the phone's top bar: `["help", "account"]` adds the person's avatar after Help, last for balance, opening the account menu. Help and the avatar now sit 4px apart like the header's own icons, and the top bar sticks only once the page has scrolled, so iOS Safari's blur under the status bar no longer shows at the top of a page.
+
+### Fixed
+
+- In a `Sortable` list with `handle`, a row's own text is selectable again. Only the grip blocks selection now; without `handle` the whole row still does, since a press and hold picks it up.
+- `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
+
 ## [3.7.0] - 2026-12-16
 
 Minor. Apps get one labelled Help menu: blocks `HelpMenu` (Send feedback, What's new with an

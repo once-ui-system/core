@@ -176,6 +176,7 @@ const APP_SHELL = [
   "appSettingsSections",
   "appShellLabelsHu",
   "appSlotNames",
+  "appTopBarItems",
   "appWorkspaceSections",
   "appearanceStyle",
   "checkAppManifest",

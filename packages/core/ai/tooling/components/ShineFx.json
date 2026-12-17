@@ -11,7 +11,7 @@
   "TextProps"
  ],
  "props": {
-  "duration": "number = 1000",
+  "duration": "number = 2000",
   "disabled": "boolean = false",
   "inverse": "boolean = false",
   "baseOpacity": "number = 0.3",

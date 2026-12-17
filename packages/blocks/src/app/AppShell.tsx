@@ -33,7 +33,7 @@ import {
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
 import classNames from "clsx";
-import { Fragment, type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
@@ -184,6 +184,19 @@ const initials = (name: string) =>
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+/** Whether the window has scrolled from the top (phones scroll the page). */
+function usePageScrolled(watch: boolean) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!watch) return;
+    const read = () => setScrolled(window.scrollY > 0);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, [watch]);
+  return scrolled;
+}
 
 /**
  * The whole signed-in frame from an `app.json`: core's Sidebar as an icon rail
@@ -621,6 +634,43 @@ export function AppShell({
         labels={labels}
       />
     ) : null;
+  const topBar = new Set<string>(manifest.phone?.topBar ?? ["help"]);
+  const phoneAccount =
+    manifest.phone && topBar.has("account") && foot.has("account") ? (
+      <Dropdown
+        placement="bottom-end"
+        trigger={
+          // A 40px round button like the icons beside it, named for the person.
+          <Row
+            as="button"
+            type="button"
+            className={styles.accountButton}
+            aria-label={user?.name ?? labels.account}
+            width="40"
+            height="40"
+            radius="full"
+            horizontal="center"
+            vertical="center"
+          >
+            <Avatar
+              size="s"
+              src={user?.avatar}
+              value={user && !user.avatar ? initials(user.name) : undefined}
+            />
+          </Row>
+        }
+      >
+        {accountMenu}
+      </Dropdown>
+    ) : null;
+  const phoneEnd =
+    (topBar.has("help") && phoneHelp) || phoneAccount ? (
+      <>
+        {topBar.has("help") ? phoneHelp : null}
+        {phoneAccount}
+      </>
+    ) : null;
+  const scrolled = usePageScrolled(!!(manifest.phone && phoneEnd));
   const phoneFoot = (
     <Column fillWidth gap="8">
       {inMore("workspace") ? header : null}
@@ -678,24 +728,38 @@ export function AppShell({
         {/* The app's own top bar sits above the surface, not on it, so the
             surface keeps its rounded corners under it (a phone's top bar). */}
         <Column flex={1} minWidth={0}>
-          {phoneHelp ? (
-            <Row fillWidth vertical="center">
+          {phoneEnd ? (
+            <Row
+              fillWidth
+              vertical="center"
+              background="page"
+              // Sticky only once the page has scrolled: at the top it is part
+              // of the page, so iOS Safari draws no blur under the status bar
+              // until there is content to blur.
+              position={scrolled ? "sticky" : undefined}
+              top={scrolled ? "0" : undefined}
+              zIndex={scrolled ? 5 : undefined}
+              data-scrolled={scrolled ? "" : undefined}
+            >
               {mainHeader ? (
                 <Column flex={1} minWidth={0}>
                   {mainHeader}
                 </Column>
               ) : null}
-              {/* Help is in the rail's foot on wider screens; on a phone it
-                  sits at the end of the top bar. */}
+              {/* Help (and the account with `phone.topBar`) are in the rail's
+                  foot on wider screens; on a phone they end the top bar, 4px
+                  apart like the header's own icons, the avatar last. */}
               <Row
                 hide
                 s={{ hide: false }}
                 flex={mainHeader ? undefined : 1}
                 horizontal="end"
-                paddingX="8"
+                vertical="center"
+                gap="4"
+                paddingRight="12"
                 paddingY="4"
               >
-                {phoneHelp}
+                {phoneEnd}
               </Row>
             </Row>
           ) : (

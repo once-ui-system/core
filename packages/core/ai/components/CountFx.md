@@ -4,11 +4,13 @@ Extends Text.
 Mixins: CommonProps, LeafProps, TextProps.
 - value: number
 - duration?: number = 1000
-- easing?: "linear" | "ease-out" | "ease-in-out" = ease-out
+- easing?: "linear" | "ease-out" | "ease-in-out" | "out-quart"
 - format?: (value: number) => string
 - separator?: string
-- decimals?: number
-- effect?: "simple" | "wheel" | "smooth" = simple
+- decimals, from?: number
+- effect?: "simple" | "wheel" | "smooth" | "roll" = simple
+- motionBlur?: number = 1
+- direction?: "up" | "down"
 - children?: React.ReactNode
 - opacity?: Opacity
 

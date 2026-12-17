@@ -18,14 +18,14 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 ## Types
 
 ```ts
-type BodyLineHeight = "100" | "90" | "110" | "120"
-type BodySize = "100" | "90" | "110" | "95" | "105"
+type BodyLineHeight = "90" | "100" | "110" | "120"
+type BodySize = "90" | "95" | "100" | "105" | "110"
 type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChartMode = "categorical" | "divergent" | "sequential"
 type Density = "normal" | "compact" | "spacious"
 // type NeutralColor is one of these strings: slate sand gray rose mint dusk
-type ScalingSize = "100" | "90" | "110" | "95" | "105"
+type ScalingSize = "90" | "95" | "100" | "105" | "110"
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 // type ScrollerLabels: optional strings previous next
 type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"

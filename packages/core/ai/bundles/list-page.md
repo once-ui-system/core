@@ -193,7 +193,7 @@ Mixins: LeafProps.
 - span?: number
 
 ### Dropdown
-- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected?: boolean
+- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected, sheet?: boolean
 - minWidth, maxWidth, minHeight?: number | CSSUnit
 - placement?: Placement
 - trigger: ReactNode
@@ -241,7 +241,9 @@ Mixins: LeafProps.
 - perPageOptions?: number[]
 - onPerPageChange?: (perPage: number) => void
 - rowHeight?: number = 49
+- tableRef?: React.Ref<TableHandle>
 - hoverable?: boolean = true
+- phoneLayout?: "list" | "scroll" = list
 - labels?: Partial<TableLabels>
 
 ### Tag
@@ -392,7 +394,7 @@ Mixins: LeafProps.
 Mixins: LeafProps.
 - size?: TShirtSizes = m
 - icon, wordmark?: LogoSource
-- text, href?: string
+- text, href, alt?: string
 - monogram?: boolean | string
 - symbol?: IconName
 - tone?: Tone
@@ -416,6 +418,7 @@ Mixins: LeafProps.
 - direction?: "row" | "column" = row
 - labels?: ThemeSwitcherLabels
 - semantics?: "toggle" | "radio" = toggle
+- tone?: Tone = neutral
 
 ## Hooks
 
@@ -518,7 +521,7 @@ type BreakpointKey = "s" | "xl" | "l" | "m" | "xs"
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
 // type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
 type ButtonOption = LeafProps & { value: string; description?: ReactNode; label?: ReactNode; children?: ReactNode; horizontal?: "start" | "center" | "end" | "between"; radius?: RadiusSize; href?: string; disabled?: boolean; size?: TShirtSizes; corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"; variant?: "ghost" | "outline" | "subtle"; tone?: Tone; weight?: "default" | "strong"; rounded?: boolean; prefixIcon?: IconName; suffixIcon?: IconName; truncate?: boolean }
-// type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
+// type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
@@ -555,6 +558,7 @@ type OptionProps = Option props
 type Placement = "top" | "right" | "bottom" | "left" | `${"top" | "right" | "bottom" | "left"}-${"end" | "start"}`
 type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
+type ScrollBehavior = "auto" | "instant" | "smooth"
 // type SelectLabels: optional strings search clear
 type SelectOptionType = Omit<OptionProps, "selected">
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
@@ -565,12 +569,14 @@ type SolidType = "color" | "contrast" | "inverse"
 type SurfaceStyle = "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 type TableAction = { icon: string; label?: string; tooltip?: string; variant?: "primary" | "secondary" | "tertiary" | "ghost"; tone?: Tone; onClick: (row: unknown, index: number) => void; disabled?: (row: unknown, index: number) => boolean }
-type TableColumn = { key: string; header: ReactNode; cell?: (row: T, index: number) => ReactNode; sortable?: boolean; sort?: (a: T, b: T) => number; align?: "left" | "center" | "right"; width?: string; label?: string; filter?: TableColumnFilter<T>; hide?: ColumnHide; edit?: TableColumnEdit<T> }
+type TableColumn = { key: string; header: ReactNode; cell?: (row: T, index: number) => ReactNode; sortable?: boolean; sort?: (a: T, b: T) => number; align?: "left" | "center" | "right"; width?: string; label?: string; filter?: TableColumnFilter<T>; hide?: ColumnHide; edit?: TableColumnEdit<T>; phone?: TablePhoneRole }
 type TableColumnEdit = { onCommit: (row: T, value: string, index: number) => void; value?: (row: T) => string; type?: "text" | "number"; disabled?: (row: T, index: number) => boolean }
 type TableColumnFilter = { options: { value: string; label: ReactNode }[]; multiple?: boolean; match?: (row: T, value: TableFilterValue) => boolean }
 type TableFilterValue = string | string[]
 type TableFilters = { [key: string]?: TableFilterValue }
-type TableLabels = { selectAll: string; selectRow: string; pagination: string; search: string; actions: string; filterAll: string; columns: string; noResults: string; noResultsHint: string; clearFilters: string; results: (count: number) => string; edit: string; previous: string; next: string; first: string; last: string; perPage: string }
+type TableHandle = { scrollToRow: ( id: string, options?: { align?: VirtualAlign; behavior?: ScrollBehavior }, ) => boolean }
+type TableLabels = { selectAll: string; selectRow: string; pagination: string; search: string; actions: string; filterAll: string; columns: string; noResults: string; noResultsHint: string; clearFilters: string; results: (count: number) => string; edit: string; sortBy: string; sortNone: string; ascending: string; descending: string; previous: string; next: string; first: string; last: string; perPage: string }
+type TablePhoneRole = "meta" | "title" | "hide" | "subtitle" | "trailing"
 type TableQuery = { page: number; perPage: number; sort: TableSort | null; search: string; filters: TableFilters }
 type TableSort = { key: string; direction: "asc" | "desc" }
 type TextBreakpointHide = { hide?: boolean }
@@ -582,6 +588,7 @@ type Theme = "dark" | "light" | "system"
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
 type UserSelect = "text" | "auto" | "none" | "all"
+type VirtualAlign = "center" | "end" | "auto" | "start"
 ```
 
 ## Gotchas
@@ -598,15 +605,15 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - No designed logo yet: <Logo text="Acme" monogram /> sets the name in type beside a favicon-style mark (a bare shape, black or white with the theme). Never draw an icon or wordmark SVG yourself; a hand-made mark looks worse than the monogram. When the owner's SVGs exist, pass them as icon (it replaces the monogram) and wordmark (an image source, not text).
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
 
 ## Quality bar
 
-- Title and one primary Button in a Row that stacks at s; per-record actions belong in the Table's actions, not the header
+- Title and one primary Button in a Row that stacks at s, no description line under the title; per-record actions belong in the Table's actions, not the header
 - A component cell (name with email, a status Tag) carries its text as children — Table searches and sorts by the text inside each cell
 - The name cell: the name as neutral-strong text (a SmartLink in a cell is neutral, not brand), the email under it as weak small text
-- At s the Table keeps name and status: hide the secondary columns (email, joined) with `hide: { s: true }`, never the status
+- Below s the Table is a list: give columns a `phone` role (`title`, a status `trailing`, `meta`) and use `hide` only for what a phone never needs, never for status or a count
 - Search, filters and the count in one Row with `wrap`; each Select gets a minWidth so its value never clips
 - The record's page: two columns (sectioned facts left; a side Column with status, owner and dates) that stack at m; its Avatar size l at most
 - Tag with a tone, a prefixIcon and a text label, never colour alone

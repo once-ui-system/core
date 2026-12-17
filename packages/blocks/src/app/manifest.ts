@@ -79,6 +79,9 @@ export type AppFootItem = (typeof appFootItems)[number];
 // top bar (`main.header`) lists only what that bar lacks, e.g. ["help", "account"].
 export const appMoreFootItems = ["workspace", "rail", ...appFootItems] as const;
 export type AppMoreFootItem = (typeof appMoreFootItems)[number];
+/** What the shell draws at the end of the phone's top bar, after the app's `main.header`. */
+export const appTopBarItems = ["help", "account"] as const;
+export type AppTopBarItem = (typeof appTopBarItems)[number];
 
 /** The regions an app can fill with its own React component. */
 export const appSlotNames = [
@@ -208,6 +211,13 @@ export interface AppManifest {
     pullToRefresh?: boolean;
     /** The rail parts More repeats; all by default. */
     moreFoot?: AppMoreFootItem[];
+    /**
+     * What the shell puts at the end of the phone's top bar, after the app's
+     * `main.header`, always Help then the account: `["help"]` by default. With
+     * `"account"` the person's avatar opens the account menu there, so the
+     * app's own header leaves it out.
+     */
+    topBar?: AppTopBarItem[];
   };
   commands?: {
     /** `"mod+k"` by default. */
