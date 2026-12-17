@@ -103,11 +103,14 @@ const NavGroup = ({
   if (collapsed) {
     return (
       <Row ref={rootRef} fillWidth data-sortable-open="" {...row}>
+        {/* fillWidth keeps the trigger to the rail's column, so its pill is
+            the icon's and not the hidden label's width cut at the rail's edge;
+            minWidth still opens the menu at full labels. */}
         <Dropdown
           sheet={false}
           placement="right-start"
+          fillWidth
           minWidth={192}
-          style={{ width: "100%" }}
           trigger={
             <NavItem
               icon={icon}
