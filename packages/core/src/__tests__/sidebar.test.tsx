@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Nav } from "../components/Nav";
+import { Logo } from "../components/Logo";
+import { Nav, NavSection } from "../components/Nav";
 import { NavGroup } from "../components/NavGroup";
 import { NavItem } from "../components/NavItem";
 import {
@@ -14,6 +15,7 @@ import {
   useSidebar,
 } from "../components/Sidebar";
 import { LayoutProvider } from "../contexts/LayoutProvider";
+import { ToastProvider } from "../contexts/ToastProvider";
 import { expectNoAxeViolations } from "../test/axe";
 import { changeDetails } from "../test/changeDetails";
 import {
@@ -332,5 +334,51 @@ describe("useSidebar", () => {
     };
     vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<Probe />)).toThrow(/SidebarProvider/);
+  });
+});
+
+describe("Sidebar folded to its rail", () => {
+  const railed = () => (
+    <ToastProvider>
+      <SidebarProvider defaultCollapsed>
+        <Sidebar aria-label="Workspace">
+          <SidebarHeader>
+            <Logo text="Fjell" monogram href="/" />
+          </SidebarHeader>
+          <SidebarContent>
+            <Nav density="compact" aria-label="Product">
+              <NavSection label="Create">
+                <NavItem icon="home" label="Dashboard" href="/" selected />
+              </NavSection>
+              <NavSection label="Manage">
+                <NavGroup icon="people" label="People">
+                  <NavItem label="Users" href="/users" />
+                </NavGroup>
+              </NavSection>
+            </Nav>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>
+    </ToastProvider>
+  );
+
+  it("shows the logo's mark alone, keeping its name for screen readers", () => {
+    render(railed(), { wrapper: wrap });
+    const link = screen.getByRole("link", { name: "Fjell" });
+    expect(link.querySelector("[data-monogram]")).not.toBeNull();
+    expect(link.querySelector(".font-heading.neutral-on-background-strong")).toBeNull();
+  });
+
+  it("keeps a group's menu trigger to the rail's column", () => {
+    render(railed(), { wrapper: wrap });
+    const trigger = nav().querySelector(".dropdown-trigger");
+    expect(trigger?.className).toContain("fill-width");
+    expect(trigger?.className).not.toContain("fit-width");
+  });
+
+  it("sets sections apart by space, with no divider line", () => {
+    render(railed(), { wrapper: wrap });
+    expect(nav().getAttribute("data-collapsed")).toBe("collapsed");
+    expect(nav().querySelector(".neutral-background-alpha-medium")).toBeNull();
   });
 });

@@ -10,7 +10,6 @@ import type { SpacingToken, Tone } from "../types.js";
 import type { Density } from "../utils/density.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
-import { Line } from "./Line.js";
 import styles from "./Nav.module.scss";
 import { Row } from "./Row.js";
 
@@ -260,23 +259,9 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
             {label}
             {action}
           </Row>
-          {/* Folded to icons, the heading's space keeps its height (so the
-              rows don't jump when the rail opens) and shows a short line
-              under the icon column instead, so it reads as a break between
-              groups rather than a missing row. */}
-          {collapsed && (
-            <Row
-              position="absolute"
-              left={inset}
-              top="0"
-              bottom="0"
-              paddingTop="12"
-              vertical="center"
-              aria-hidden="true"
-            >
-              <Line background="neutral-alpha-medium" style={{ width: "var(--static-space-16)" }} />
-            </Row>
-          )}
+          {/* Folded to icons, the heading keeps its height but shows
+              nothing: space sets the groups apart, as the labels do open,
+              and the rows don't jump when the rail opens. */}
         </Row>
       )}
       {children}
