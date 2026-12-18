@@ -7,12 +7,15 @@ import {
   AppAppearance,
   type AppManifest,
   AppShell,
+  AppSplash,
   appAuthRedirect,
+  appEntryRoute,
   appExampleManifest,
   appearanceStyle,
   appHrefMatchesRoute,
   appManifestSchema,
   checkAppManifest,
+  appEntry as entryOf,
   formatAppCheck,
   resolveAppNav,
   useAppAppearanceDefaults,
@@ -137,6 +140,76 @@ describe("checkAppManifest", () => {
     expect(Object.keys(appManifestSchema.properties).sort()).toEqual(
       ["$schema", "version", ...appEntry.appManifestKeys].sort(),
     );
+  });
+});
+
+describe("appEntryRoute", () => {
+  const m = appExampleManifest;
+  it("gives people with a session the start page at /, and visitors the landing page", () => {
+    expect(appEntryRoute(m, { pathname: "/", signedIn: true })).toEqual({
+      action: "rewrite",
+      to: "/start",
+    });
+    expect(appEntryRoute(m, { pathname: "/", signedIn: false })).toBeNull();
+  });
+
+  it("sends visitors from the landing alias to / for good, uncached, and lets members read it", () => {
+    expect(appEntryRoute(m, { pathname: "/home", signedIn: false })).toEqual({
+      action: "redirect",
+      to: "/",
+      status: 308,
+      headers: { "cache-control": "no-store" },
+    });
+    expect(appEntryRoute(m, { pathname: "/home/", signedIn: true })).toBeNull();
+    expect(appEntryRoute(m, { pathname: "/sites", signedIn: true })).toBeNull();
+  });
+
+  it("keeps / the landing page for everyone with signedIn: landing", () => {
+    const own = clone();
+    own.entry = { signedIn: "landing" };
+    expect(appEntryRoute(own, { pathname: "/", signedIn: true })).toBeNull();
+    expect(entryOf(own)).toMatchObject({
+      landing: "/home",
+      start: "/start",
+      splash: "mascot",
+      minSplash: 1200,
+    });
+  });
+
+  it("checks entry", () => {
+    const own = clone();
+    own.entry = { landing: "/", splash: "confetti" as unknown as "mascot", minSplash: 9000 };
+    expect(codes(own)).toEqual(expect.arrayContaining(["entry"]));
+    expect(checkAppManifest(own).errors.filter((e) => e.code === "entry")).toHaveLength(3);
+  });
+});
+
+describe("AppSplash", () => {
+  it("draws nothing and completes at once with splash: false", async () => {
+    const own = clone();
+    own.entry = { splash: false };
+    const done = vi.fn();
+    const { container } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} />),
+    );
+    await waitFor(() => expect(done).toHaveBeenCalledOnce());
+    expect(container.querySelector("[aria-busy]")).toBeNull();
+  });
+
+  it("holds the spinner for its least time and until ready", async () => {
+    vi.useFakeTimers();
+    const own = clone();
+    own.entry = { splash: "spinner", minSplash: 500 };
+    const done = vi.fn();
+    const { rerender } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready={false} />),
+    );
+    await vi.advanceTimersByTimeAsync(600);
+    expect(done).not.toHaveBeenCalled();
+    rerender(wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready />));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done).toHaveBeenCalledOnce();
+    vi.useRealTimers();
   });
 });
 

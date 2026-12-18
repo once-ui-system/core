@@ -168,17 +168,40 @@ export interface AppAppearanceSpec {
   persist?: "local" | "account";
 }
 
+/** What a loading app shows: the app's mascot hopping, its logo drawing in, a spinner, or nothing. */
+export type AppSplashKind = "mascot" | "logo" | "spinner";
+
+export interface AppEntrySpec {
+  /**
+   * Who gets the app at `/`. `app` (the default): someone with a session
+   * cookie gets the start page at the same URL, everyone else (crawlers
+   * included) the landing page. `landing`: `/` is always the landing page.
+   */
+  signedIn?: "app" | "landing";
+  /** Where people with a session read the landing page; visitors get a permanent redirect to `/`. `"/home"` by default. */
+  landing?: string;
+  /** The page `/` becomes for people with a session: it checks the session for real and plays the splash. `"/start"` by default. */
+  start?: string;
+  /** `mascot` by default (the app's mascot, seeded by its name); `false` goes straight to the app. */
+  splash?: AppSplashKind | false;
+  /** The least the splash shows, in ms, so it reads as an intro and not a flash. 1200 by default. */
+  minSplash?: number;
+}
+
+/** Who the app is: its name, mark and home. */
+export interface AppIdentity {
+  name: string;
+  /** An image path for the mark; left out, the name's monogram. */
+  logo?: string;
+  /** Where the logo and Home go. */
+  home: string;
+}
+
 export interface AppManifest {
   /** `https://once-ui.com/schema/app.v1.json`, so editors validate the file. */
   $schema?: string;
   version: typeof appManifestVersion;
-  app: {
-    name: string;
-    /** An image path for the mark; left out, the name's monogram. */
-    logo?: string;
-    /** Where the logo and Home go. */
-    home: string;
-  };
+  app: AppIdentity;
   appearance?: AppAppearanceSpec;
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
@@ -200,6 +223,12 @@ export interface AppManifest {
     /** Where pending onboarding goes. */
     onboarding?: string;
   };
+  /**
+   * What `/` is: the landing page for visitors, the app for people with a
+   * session. `appEntryRoute` decides it in the app's proxy; `AppSplash` plays
+   * on the start page while the app loads.
+   */
+  entry?: AppEntrySpec;
   nav: {
     /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
@@ -258,6 +287,7 @@ export const appManifestKeys = [
   "roles",
   "workspaces",
   "auth",
+  "entry",
   "nav",
   "phone",
   "commands",

@@ -90,6 +90,18 @@ export const appManifestSchema = {
         create: { oneOf: [href, { const: false }] },
       },
     },
+    entry: {
+      type: "object",
+      additionalProperties: false,
+      description: "What `/` is: the landing page for visitors, the app for people with a session.",
+      properties: {
+        signedIn: { enum: ["app", "landing"] },
+        landing: href,
+        start: href,
+        splash: { enum: ["mascot", "logo", "spinner", false] },
+        minSplash: { type: "integer", minimum: 0, maximum: 5000 },
+      },
+    },
     auth: {
       type: "object",
       required: ["signIn", "protect"],
