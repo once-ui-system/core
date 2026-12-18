@@ -1,0 +1,89 @@
+---
+title: "PhotoViewer"
+summary: "Photos full screen on black: swipe between them, swipe down to close, double-tap to zoom."
+updatedAt: "2026-12-18"
+docs: "once-ui/native/components/photoViewer.mdx"
+github: "packages/native/src/components/PhotoViewer.tsx"
+navLabel: "PhotoViewer"
+navIcon: "components"
+---
+
+`PhotoViewer` opens photos full screen on a black stage. People swipe sideways between them, swipe down to close, and double-tap to zoom in and drag around. It shows while it is mounted, so render it when a photo is tapped and unmount it in `onClose`. Props mirror the [web PhotoViewer](/components/photoViewer).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { Grid, Media, PhotoViewer } from "@once-ui-system/native";
+
+const PHOTOS = [
+  { src: "https://example.com/van.jpg", alt: "The van at dusk", title: "Nomad", caption: "Sleeps 2" },
+  { src: "https://example.com/bed.jpg", alt: "The bed made up" },
+  { src: "https://example.com/kitchen.jpg", alt: "The kitchen" },
+];
+
+export function VanPhotos() {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <>
+      <Grid columns={2} gap="8">
+        {PHOTOS.map((photo, i) => (
+          <Media key={photo.src} src={photo.src} alt={photo.alt} aspectRatio="4 / 3" radius="m" onPress={() => setOpen(i)} />
+        ))}
+      </Grid>
+      {open !== null && (
+        <PhotoViewer items={PHOTOS} defaultIndex={open} onClose={() => setOpen(null)} />
+      )}
+    </>
+  );
+}`,
+    language: "tsx",
+    label: "PhotoViewer"
+  }
+]} />
+
+## Translated words
+
+`labels` replaces the viewer's own words: the close, previous and next buttons, the counter read to screen readers, and the error and retry text when a photo does not load.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<PhotoViewer
+  items={photos}
+  onClose={close}
+  labels={{
+    close: "Bezárás",
+    previous: "Előző fotó",
+    next: "Következő fotó",
+    counter: (current, total) => \`\${current}. fotó / \${total}\`,
+  }}
+/>`,
+    language: "tsx",
+    label: "Labels"
+  }
+]} />
+
+## Accessibility
+
+The viewer is a modal: screen readers stay inside it, and the back gesture closes it. Each photo is read by its `alt`, and moving to another photo announces the counter. Magic tap (two-finger double-tap on iOS) zooms.
+
+## Differences from the web
+
+- No origin animation, `scrollToOrigin` or `deepLink`: an app has no page to fly back into and no search parameters. The props are accepted so the same JSX works.
+- Zoom is double-tap to 2.5× and drag, on iOS and Android alike. Pinch is not wired yet.
+- The stage is black in both themes, as on the web.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ src: string; alt: string; title?: string; caption?: string; width?: number; height?: number }[]` | | The photos, in order. |
+| `onClose` | `(index: number) => void` | | Called with the photo it closed on. Unmount the viewer here. |
+| `index` | `number` | | The photo on screen, controlled. |
+| `defaultIndex` | `number` | `0` | The first photo of an uncontrolled viewer. |
+| `onIndexChange` | `(index: number) => void` | | Called with the photo it moves to. |
+| `labels` | `PhotoViewerLabels` | | The viewer's own words. |
+| `testID` | `string` | | Test id of the viewer. |
