@@ -22,12 +22,35 @@ export type AppLabel = string;
 export type AppCapability = string | string[];
 
 /** One row of the nav. */
+/** The hues a launcher icon takes, core's palette names. */
+export const appHues = [
+  "blue",
+  "indigo",
+  "violet",
+  "magenta",
+  "pink",
+  "red",
+  "orange",
+  "yellow",
+  "moss",
+  "green",
+  "emerald",
+  "aqua",
+  "cyan",
+] as const;
+export type AppHue = (typeof appHues)[number];
+
 export interface AppNavItem {
   /** Stays when entries move; the phone tab bar and `commands` name it. */
   id: string;
   label: AppLabel;
   /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
   icon: string;
+  /**
+   * The icon's colour on the phone's launcher (`phone.moreLook: "launcher"`):
+   * a hue such as `yellow` or `blue`. Left out, the rows take turns.
+   */
+  hue?: AppHue;
   /** The page. `{workspace}` is filled in with the current workspace. */
   href: string;
   /** More path prefixes that select this row (`"/{workspace}/audience"`). */
@@ -240,6 +263,12 @@ export interface AppManifest {
   phone?: {
     tabBar: string[];
     more?: boolean;
+    /**
+     * How More opens: `sheet` (default), a bottom sheet of small tiles, or
+     * `launcher`, a page of big tiles with coloured icons and a search field
+     * over the bar.
+     */
+    moreLook?: "sheet" | "launcher";
     /** `floating` (default, a pill) or `docked`. */
     style?: "floating" | "docked";
     /** Scrolling down: `shrink` (default), `hide` or `none`. */

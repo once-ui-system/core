@@ -74,6 +74,16 @@ describe("checkAppManifest", () => {
     expect(codes(m)).toEqual(["type"]);
   });
 
+  it("takes the launcher look and a hue per item, and refuses unknown ones", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreLook: "launcher" };
+    m.nav.sections[1].items[0].hue = "orange";
+    expect(codes(m)).toEqual([]);
+    m.phone.moreLook = "grid" as never;
+    m.nav.sections[1].items[0].hue = "beige" as never;
+    expect(codes(m).length).toBeGreaterThanOrEqual(2);
+  });
+
   it("refuses more than four tabs", () => {
     const m = clone();
     m.phone = { tabBar: ["home", "sites", "social", "agents", "inbox"] };

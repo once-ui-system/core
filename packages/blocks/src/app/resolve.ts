@@ -4,6 +4,7 @@ import type {
   AppBorder,
   AppDensity,
   AppEntrySpec,
+  AppHue,
   AppManifest,
   AppMobileSize,
   AppNavChild,
@@ -44,6 +45,8 @@ export interface ResolvedNavChild {
 }
 
 export interface ResolvedNavItem extends ResolvedNavChild {
+  /** The launcher icon's hue, when the manifest names one. */
+  hue?: AppHue;
   /** The manifest's icon name; `once-ui app check` warns when it isn't registered. */
   icon: IconName;
   items?: ResolvedNavChild[];
@@ -167,6 +170,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
         id: item.id,
         label: appLabel(item.label, ctx.translate),
         icon: item.icon as IconName,
+        ...(item.hue ? { hue: item.hue } : {}),
         href: fill(item.href),
         badge: badgeOf(item, ctx),
         selected: false,

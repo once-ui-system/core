@@ -180,6 +180,7 @@ const APP_SHELL = [
   "appExampleManifest",
   "appFootItems",
   "appHrefMatchesRoute",
+  "appHues",
   "appLabel",
   "appManifestKeys",
   "appManifestSchema",
