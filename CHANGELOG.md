@@ -35,6 +35,7 @@ item (see `ROADMAP.md`, Week 4).
 - `NotificationBell` opens its panel as a panel, not as a listbox. Dropdown wrapped the `NotificationPanel` in `role="listbox"` with no option inside (axe `aria-required-children`, critical) and the bell announced a listbox; the bell now says it opens a dialog and Tab moves through the rows, as before.
 - In a `Sortable` list with `handle`, a row's own text is selectable again. Only the grip blocks selection now; without `handle` the whole row still does, since a press and hold picks it up.
 - `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
+- `Dropdown` (and the context menu) keep a `StyleScope`'s look in the panel they portal to the page body: its theme, border, brand and custom scheme, as `Drawer` and `HeaderMenu` already did. A dropdown in a dark, rounded scope on a light, playful page drew a light panel with the page's corners.
 
 ## [3.7.0] - 2026-12-16
 
