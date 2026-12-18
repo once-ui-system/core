@@ -1474,3 +1474,40 @@ describe("a11y.name in what the bundles ship", () => {
     }
   });
 });
+
+describe("nested bordered boxes", () => {
+  const page = (body: string) => `export function P() {\n  return (\n${body}\n  );\n}\n`;
+
+  it("flags a bordered box inside another, once", () => {
+    const found = rules(
+      page(`<Column border padding="24">
+  <Card padding="16"><Row border>x</Row></Card>
+  <Card padding="16">y</Card>
+</Column>`),
+    );
+    expect(found.filter((r) => r === "layout.nestedBorders")).toHaveLength(1);
+  });
+
+  it("leaves one surface split by spacing alone", () => {
+    expect(
+      rules(
+        page(`<Column border padding="24" gap="16">
+  <Column background="neutral-alpha-weak" padding="16">a</Column>
+  <Card border={false}>b</Card>
+  <Card border="transparent">c</Card>
+</Column>`),
+      ),
+    ).not.toContain("layout.nestedBorders");
+  });
+
+  it("ignores icon tiles and floating layers", () => {
+    expect(
+      rules(
+        page(`<Column border padding="24">
+  <Row width="40" height="40" border>i</Row>
+  <Column position="absolute" border>pop</Column>
+</Column>`),
+      ),
+    ).not.toContain("layout.nestedBorders");
+  });
+});
