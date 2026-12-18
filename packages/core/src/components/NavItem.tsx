@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import type { IconName } from "../icons.js";
+import classNames from "../utils/cx.js";
 import { Icon } from "./Icon.js";
 import { useNavStyle } from "./Nav.js";
 import styles from "./Nav.module.scss";

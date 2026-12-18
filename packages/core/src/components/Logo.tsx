@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useContext, useEffect } from "react";
 import { useAdapters } from "../contexts/AdapterProvider.js";
@@ -9,6 +8,7 @@ import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import type { SpacingToken, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";

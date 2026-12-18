@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React, { useState } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { useFieldSize } from "./FormContext.js";

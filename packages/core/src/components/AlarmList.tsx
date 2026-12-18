@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -12,6 +11,7 @@ import {
 } from "../hooks/useAlarms.js";
 import { alarmTime, defaultAlarmLabels } from "../internal/alarmText.js";
 import { useLabels } from "../internal/localeLabels.js";
+import classNames from "../utils/cx.js";
 import styles from "./Alarm.module.scss";
 import { AlarmMark } from "./AlarmMark.js";
 import type { AnnunciatorLabels } from "./Annunciator.js";

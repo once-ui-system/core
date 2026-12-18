@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import classNames from "../utils/cx.js";
 import styles from "./LogoLoader.module.scss";
 
 /** The tones the logo takes: the brand or accent hue, the strongest neutral text, or the surrounding text color. */

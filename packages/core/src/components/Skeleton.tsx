@@ -1,6 +1,6 @@
-import classNames from "clsx";
 import React from "react";
 import type { CSSUnit, SpacingToken, StaticSpacingToken } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import styles from "./Skeleton.module.scss";
 

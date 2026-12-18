@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { ElementType } from "../../components/ElementType.js";
 import { Icon } from "../../components/Icon.js";
 import type { IconName } from "../../icons.js";
+import classNames from "../../utils/cx.js";
 import styles from "./MapPin.module.scss";
 import { toneVars } from "./tokenColor.js";
 import type { MapTone } from "./types.js";

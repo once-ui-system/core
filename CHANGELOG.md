@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core's only dependency is `@floating-ui/react-dom`. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+
 ### Added
 
 - `TabBarMore` takes `look="launcher"`: on a phone, More opens a full page of big two-column tiles (the place's name top left, its icon bottom left in a solid colour, `hue` per place or a palette in turn) with a search pill above the tab bar that filters them. `searchLabel` names the pill. The sheet stays the default. blocks: app.json `phone.moreLook: "launcher"` turns it on, and a nav item's `hue` picks its tile colour from core's schemes.

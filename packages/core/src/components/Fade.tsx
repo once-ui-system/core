@@ -1,6 +1,6 @@
-import classNames from "clsx";
 import React, { ReactNode } from "react";
 import { ColorScheme, ColorWeight, CSSUnit, SpacingToken } from "../types.js";
+import classNames from "../utils/cx.js";
 import { cssLength } from "../utils/layoutClasses.js";
 import styles from "./Fade.module.scss";
 import { Flex } from "./Flex.js";

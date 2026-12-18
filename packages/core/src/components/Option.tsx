@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React, { KeyboardEvent, useContext, useEffect, useRef, useState } from "react";
 import type { Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { ElementType } from "./ElementType.js";
 import styles from "./Option.module.scss";

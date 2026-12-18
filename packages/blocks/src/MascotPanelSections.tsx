@@ -31,7 +31,6 @@ import {
   Text,
   ToggleButton,
 } from "@once-ui-system/core";
-import classNames from "clsx";
 import {
   createContext,
   type KeyboardEvent,
@@ -44,6 +43,7 @@ import {
   useRef,
   useState,
 } from "react";
+import classNames from "./internal/cx.js";
 import { mergeLabels } from "./internal/labels.js";
 import {
   designJson,

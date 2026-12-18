@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Dropdown } from "../../components/Dropdown.js";
@@ -9,6 +8,7 @@ import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { useReducedMotion } from "../../hooks/useReducedMotion.js";
 import { readingKey } from "../../internal/direction.js";
+import classNames from "../../utils/cx.js";
 import { Reaction, ReactionGlyph } from "./Reaction.js";
 import { BURST_ANGLES, type ReactionOption, reactionLabel } from "./reactionMotion.js";
 import styles from "./Social.module.scss";
