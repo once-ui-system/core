@@ -250,6 +250,7 @@ export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
                 wordmark={{ light: "/trademarks/type-light.svg", dark: "/trademarks/type-dark.svg" }}
                 size="s"
                 href="/"
+                alt="Once UI docs home"
               />
               {/* On a phone the theme switcher and the CTA need the room. */}
               <Row s={{ hide: true }}>

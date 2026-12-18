@@ -32,8 +32,8 @@ import {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import classNames from "clsx";
 import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
+import classNames from "../internal/cx.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
@@ -821,12 +821,15 @@ export function AppShell({
           {manifest.phone.more ? (
             <TabBarMore
               label={labels.more}
+              look={manifest.phone.moreLook ?? "sheet"}
+              searchLabel={labels.search}
               places={rest.map((item) => ({
                 href: item.href,
                 icon: item.icon,
                 label: item.label,
                 selected: item.selected,
                 group: sectionOf.get(item.id),
+                hue: item.hue,
               }))}
               footer={phoneFoot}
             />

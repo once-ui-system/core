@@ -1,0 +1,26 @@
+{
+ "name": "Carousel",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "Slides that page with a swipe, with bars or thumbnails under them.",
+ "mixins": [],
+ "props": {
+  "items": "!CarouselItem[]",
+  "mode": "\"fade\" | \"snap\"",
+  "controls": "boolean | \"contained\" = false",
+  "indicator": "\"line\" | \"thumbnail\" | false = \"line\"",
+  "aspectRatio": "string = \"16 / 9\"",
+  "stretch": "boolean = false",
+  "thumbnail": "CarouselThumbnail",
+  "defaultIndex": "number = 0",
+  "onIndexChange": "(index: number) => void",
+  "play": "{ auto?: boolean; interval?: number }",
+  "radius": "\"none\" | \"s\" | \"m\" | \"l\" | \"xl\" = \"l\"",
+  "style": "ViewStyle",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "CarouselItem": "{ slide: string | ReactNode; alt?: string }",
+  "CarouselThumbnail": "{ height?: number }"
+ }
+}

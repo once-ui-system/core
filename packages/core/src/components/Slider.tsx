@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type { FlexLayoutProps, LeafProps } from "../interfaces.js";
 import { useAgentControl } from "../internal/agentRegistry.js";
@@ -8,6 +7,7 @@ import type { ChangeDetails } from "../internal/changeDetails.js";
 import { RangeSlider, type RangeSliderProps } from "../internal/RangeSlider.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { haptic } from "../utils/haptic.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";

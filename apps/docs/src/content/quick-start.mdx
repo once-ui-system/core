@@ -59,13 +59,11 @@ Upgrading an app from 1.8? Follow [Upgrading to 3.0](/migrating): a codemod does
 
 ## Dependencies
 
-Installed with Once UI Core, nothing to do:
+Installed with Once UI Core, nothing to do. It is the only package core installs: class names and the charts' date formats are written in core itself.
 
 | Package | Version | Purpose |
 | --- | --- | --- |
 | `@floating-ui/react-dom` | `^2.1.9` | Positioning for dropdowns, tooltips and popovers |
-| `clsx` | `^2.1.1` | Conditional class names |
-| `date-fns` | `^4.4.0` | Date formats in charts (`date.format`) |
 
 Your app provides these. Components ship their styles as precompiled CSS modules, which Next.js, Vite and other bundlers handle with no setup, so your app needs no `sass` (3.0 dropped it as a peer):
 

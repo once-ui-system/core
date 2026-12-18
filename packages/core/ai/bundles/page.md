@@ -574,7 +574,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Layout**: AppShell (blocks), Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
-- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
+- **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
 - **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, HelpMenu (blocks), Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, NotificationBell, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
 - **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, MascotLoader, NotificationPanel, NotificationRow, PullToRefresh, Skeleton, Spinner, Toast
@@ -585,7 +585,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Chat and assistants**: ActionCard, ChatComposer, ChatMessage, ChatMessageList, ConversationItem, Mascot, MascotPanel (blocks), TypingIndicator, VoiceVisualizer, WorkingIndicator, WorkspacePanel
 - **Maps** (from `/map`): Map, MapArea, MapCircle, MapMarker, MapMarkers, MapPin, MapPopup, MapRoute
 - **Dates** (from `/calendar`): Calendar
-- **Settings**: AccountSettings (blocks), AppAppearance (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
+- **Settings**: AccountSettings (blocks), AppAppearance (blocks), NewsletterSetting (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)
 - **Theme**: StyleScope, ThemeInit
 - **Providers**: AdapterProvider, DataThemeProvider, IconProvider, LabelsProvider, LayoutProvider (/next), Meta, NextAdapterProvider (/next), OgRoutesProvider, Schema, ThemeProvider, ToastProvider
 - **Docs and MDX**: CodeBlock (/code), Markdown (/mdx), MdxBlockQuote (/mdx), MdxCodeBlock (/mdx), MdxHeading (/mdx), MdxHeadingAnchor (/mdx), MdxHr (/mdx), MdxImage (/mdx), MdxInlineCode (/mdx), MdxLink (/mdx), MdxList (/mdx), MdxListItem (/mdx), MdxParagraph (/mdx), MdxTable (/mdx), StreamingMarkdown (/mdx)

@@ -34,17 +34,18 @@ type StylePanelLabelWidth = undefined | number | "s" | "xl" | "l" | "m" | "xs" |
 type StylePanelLabels = { groups?: StylePanelGroupLabels; rows?: StylePanelRowLabels; options?: StylePanelOptionLabels; names?: StylePanelNameLabels; swatches?: StylePanelSwatchLabels; themeSwitcher?: ThemeSwitcherLabels; scroller?: ScrollerLabels; custom?: StylePanelCustomLabels; hints?: StylePanelRowLabels; tiles?: StylePanelTileLabels; fonts?: StylePanelFontLabels }
 type StylePanelNameLabels = { shapes?: Partial<Record<BorderStyle, string>>; schemes?: Partial<Record<Schemes, string>>; neutrals?: Partial<Record<NeutralColor, string>> }
 type StylePanelNeutralCustomLabels = { swatch?: string; picker?: string; description?: (seed: string) => ReactNode }
-type StylePanelOptionLabels = { solid?: Partial<Record<SolidType, ReactNode>>; effect?: Partial<Record<SolidStyle, ReactNode>>; surface?: Partial<Record<SurfaceStyle, ReactNode>>; transition?: Partial<Record<TransitionStyle, ReactNode>>; dataStyle?: Partial<Record<ChartMode, ReactNode>>; density?: Partial<Record<Density, ReactNode>>; scaling?: (value: ScalingSize) => ReactNode; scalingNames?: Partial<Record<ScalingSize, ReactNode>>; bodySize?: (value: BodySize) => ReactNode; bodyLineHeight?: (value: BodyLineHeight) => ReactNode }
+type StylePanelOptionLabels = { solid?: Partial<Record<SolidType, ReactNode>>; effect?: Partial<Record<SolidStyle, ReactNode>>; surface?: Partial<Record<SurfaceStyle, ReactNode>>; tint?: Partial<Record<TintStyle, ReactNode>>; transition?: Partial<Record<TransitionStyle, ReactNode>>; dataStyle?: Partial<Record<ChartMode, ReactNode>>; density?: Partial<Record<Density, ReactNode>>; scaling?: (value: ScalingSize) => ReactNode; scalingNames?: Partial<Record<ScalingSize, ReactNode>>; bodySize?: (value: BodySize) => ReactNode; bodyLineHeight?: (value: BodyLineHeight) => ReactNode }
 type StylePanelRootProps = StylePanelRoot props
-type StylePanelRowLabels = { theme?: ReactNode; shape?: ReactNode; brand?: ReactNode; accent?: ReactNode; neutral?: ReactNode; solid?: ReactNode; effect?: ReactNode; surface?: ReactNode; density?: ReactNode; scaling?: ReactNode; transition?: ReactNode; dataStyle?: ReactNode; bodySize?: ReactNode; bodyLineHeight?: ReactNode; fonts?: ReactNode }
+type StylePanelRowLabels = { theme?: ReactNode; shape?: ReactNode; brand?: ReactNode; accent?: ReactNode; neutral?: ReactNode; tint?: ReactNode; solid?: ReactNode; effect?: ReactNode; surface?: ReactNode; density?: ReactNode; scaling?: ReactNode; transition?: ReactNode; dataStyle?: ReactNode; bodySize?: ReactNode; bodyLineHeight?: ReactNode; fonts?: ReactNode }
 type StylePanelSchemeRow = "brand" | "accent"
 type StylePanelSize = "s" | "m"
 type StylePanelSwatchLabels = { shape?: (name: string) => string; scheme?: (name: string, row: StylePanelSchemeRow) => string; neutral?: (name: string) => string }
 type StylePanelSwatchLayout = "wrap" | "scroll"
 // type StylePanelTileLabels: optional strings sample
-type StylePanelVisibility = { page?: { section?: boolean; theme?: boolean; shape?: boolean }; color?: { section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean }; solidStyle?: { section?: boolean; solid?: boolean; effect?: boolean }; bodyText?: { section?: boolean; size?: boolean; lineHeight?: boolean }; advanced?: { section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; } }
+type StylePanelVisibility = { page?: { section?: boolean; theme?: boolean; shape?: boolean }; color?: { section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean; tint?: boolean; }; solidStyle?: { section?: boolean; solid?: boolean; effect?: boolean }; bodyText?: { section?: boolean; size?: boolean; lineHeight?: boolean }; advanced?: { section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; } }
 type SurfaceStyle = "filled" | "translucent"
 // type ThemeSwitcherLabels: optional strings system dark light
+type TintStyle = "neutral" | "brand" | "accent"
 type TransitionStyle = "none" | "all" | "micro" | "macro"
 ```
 

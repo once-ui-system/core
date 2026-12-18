@@ -48,7 +48,10 @@ const BUNDLES: Record<string, number> = {
 // 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
 // ascending, descending) in TableLabels.
 // 7,200 (16 Dec 2026): app.json `phone.topBar` in AppShell's slice.
-const SLICE_MAX = 7_200;
+// 7,300 (18 Dec 2026): app.json `entry` (signed-in redirect, splash) in AppShell's slice.
+// 7,700 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
+// AppShell's slice (the phone launcher).
+const SLICE_MAX = 7_700;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -81,8 +84,17 @@ const SLICE_MEDIAN = 800;
 // +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
 // +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
 // renderer for AI answers.
+// +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
+// option labels, repeated in every StylePanel part's slice.
+// +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
+// NewsletterSignup, NewsletterSetting) and their labels type.
 // +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
-const SLICE_TOTAL = 353_300;
+// +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
+// +1_000 (18 Dec 2026): app.json `entry` and AppSplash's slice (it takes
+// `app` and `entry`, not the whole manifest, to stay small).
+// +600 (18 Dec 2026): TabBarMore `look` and `searchLabel`, and app.json
+// `phone.moreLook` and the nav item `hue` (the phone launcher).
+const SLICE_TOTAL = 359_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -113,7 +125,8 @@ describe("ai harness byte budgets", () => {
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
-    expect(over(path.join(AI, "index.md"), 5_250)).toBeNull();
+    // 5,300 (16 Dec 2026): the newsletter blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

@@ -13,6 +13,27 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core's only dependency is `@floating-ui/react-dom`. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+
+### Added
+
+- **app.json `entry`** (blocks): what `/` is. `appEntryRoute(manifest, { pathname, signedIn })` is the app proxy's one call: someone with a session cookie gets the start page at `/` (a rewrite, so the landing page stays prerendered for everyone else), and a visitor who asks for the landing alias (`/home`) gets an uncached 308 to `/`, so crawlers index one URL. `<AppSplash app entry onComplete ready>` plays on the start page by `entry.splash`: the app's `MascotLoader`, its logo drawing in (`LogoLoader`), a spinner, or nothing, for at least `entry.minSplash` (1,200 ms). Replaces the hand-built `/start` and `/home` in Sigilio, Tavilio and Mochio.
+- `TabBarMore` takes `look="launcher"`: on a phone, More opens a full page of big two-column tiles (the place's name top left, its icon bottom left in a solid colour, `hue` per place or a palette in turn) with a search pill above the tab bar that filters them. `searchLabel` names the pill. The sheet stays the default. blocks: app.json `phone.moreLook: "launcher"` turns it on, and a nav item's `hue` picks its tile colour from core's schemes.
+- `Markdown` and `StreamingMarkdown` take `size`: `"m"` for an article's body text, `"s"` for a chat message's (body-s in the surrounding text's colour and line height, close spacing, short headings, no heading anchors). Inside a `ChatMessage` they use `"s"` without being told, so an AI reply reads like the messages around it.
+- blocks: newsletter blocks. `NewsletterOptIn` is the unticked consent box for a sign-up form, `NewsletterSignup` an email field and Subscribe as a landing card (or `variant="plain"`), with a bot trap field on by default, run by `onSubscribe(email)` or a form `action`, and `NewsletterSetting` the account settings row (a `Setting` with a `Switch`). English labels by default, `newsletterLabelsHu` in Hungarian. Subscribing stays in the app.
+- `ThemeProvider` takes `tint` (`"neutral" | "brand" | "accent"`), written to `<html>` as `data-tint`, kept with the other style choices and applied by `ThemeInit` before the first paint. blocks: `StylePanel`'s Color group has a Tint row (`StylePanelTint`, option labels in `labels.options.tint`), and app.json's `appearance.tint` sets an app's tint, which people may change in Settings › Appearance with `userAdjustable` (en and hu labels).
+
+### Fixed
+
+- Light mode's shadows are softer. Each level keeps a faint hairline edge and puts its depth in a wide, light ambient blur instead of a dark contact shadow, so a `Dialog`, a dropdown or a `HoverCard` no longer sits on a hard grey band. Dark mode keeps its shadows, and a section with its own `data-theme` takes that theme's ladder.
+- `Media` `enlarge` draws the enlarged picture in a layer on `<body>`. It used to zoom the picture where it sat, so a scroll pane, an `overflow: hidden` card or a transformed parent clipped it while the backdrop covered the screen (a chat on iPhone). The picture still zooms from its place, keeps its spot in the page, takes focus while open and gives it back on close.
+- blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.
+- `Sidebar` folded to its icon rail: a `Logo` with a mark shows the mark alone (the name stays for screen readers), so the wordmark no longer peeks past the rail's edge; a `NavGroup`'s menu trigger keeps to the rail's column, so its selected pill is the icon's width instead of being cut at the edge; and a `NavSection` heading leaves its space with no divider line, as the labels set sections apart when open.
+- `NotificationBell` opens its panel as a panel, not as a listbox. Dropdown wrapped the `NotificationPanel` in `role="listbox"` with no option inside (axe `aria-required-children`, critical) and the bell announced a listbox; the bell now says it opens a dialog and Tab moves through the rows, as before.
+- `Dropdown` (and the context menu) keep a `StyleScope`'s look in the panel they portal to the page body: its theme, border, brand and custom scheme, as `Drawer` and `HeaderMenu` already did. A dropdown in a dark, rounded scope on a light, playful page drew a light panel with the page's corners.
+
 ## [3.7.1] - 2026-12-17
 
 ### Added

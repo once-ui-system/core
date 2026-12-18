@@ -333,6 +333,7 @@
    "solid": "Partial<Record<SolidType, ReactNode>>",
    "effect": "Partial<Record<SolidStyle, ReactNode>>",
    "surface": "Partial<Record<SurfaceStyle, ReactNode>>",
+   "tint": "Partial<Record<TintStyle, ReactNode>>",
    "transition": "Partial<Record<TransitionStyle, ReactNode>>",
    "dataStyle": "Partial<Record<ChartMode, ReactNode>>",
    "density": "Partial<Record<Density, ReactNode>>",
@@ -348,6 +349,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",
@@ -381,7 +383,7 @@
   },
   "StylePanelVisibility": {
    "page": "{ section?: boolean; theme?: boolean; shape?: boolean }",
-   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean }",
+   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean; tint?: boolean; }",
    "solidStyle": "{ section?: boolean; solid?: boolean; effect?: boolean }",
    "bodyText": "{ section?: boolean; size?: boolean; lineHeight?: boolean }",
    "advanced": "{ section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; }"
@@ -395,6 +397,11 @@
    "dark": "string",
    "light": "string"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "TransitionStyle": [
    "none",
    "all",

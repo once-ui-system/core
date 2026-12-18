@@ -15,13 +15,13 @@ function storedChoice(key: string): string | null {
 
 /** Where appearance choices live when app.json says `persist: "account"`. */
 export interface AppAppearancePreferences {
-  /** The person's saved choices, by key (theme, density, scaling, border, mobileSize, accent). */
+  /** The person's saved choices, by key (theme, density, scaling, border, mobileSize, tint, accent). */
   load?: () => Promise<Partial<Record<string, string>>>;
   /** Keeps one choice on the person's account. */
   save: (key: string, value: string) => void | Promise<void>;
 }
 
-const STYLE_KEYS = ["density", "scaling", "border", "mobileSize"] as const;
+const STYLE_KEYS = ["density", "scaling", "border", "mobileSize", "tint"] as const;
 
 /** The key a choice is stored under: `data-mobile-size` for `mobileSize`. */
 const storageKey = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);

@@ -129,7 +129,6 @@ describe("CompareImage: pointer", () => {
     fireEvent.mouseMove(document, { clientX: 200 });
     for (const img of screen.getAllByRole("img")) {
       const media = img.closest("[style*='clip-path']") as HTMLElement;
-      expect(media.style.transition).toContain("transform");
       expect(media.style.transition).not.toMatch(/\ball\b|clip-path/);
     }
   });

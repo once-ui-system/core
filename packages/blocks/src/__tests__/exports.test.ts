@@ -75,6 +75,15 @@ const SETTINGS = [
   "useSettingsLabels",
 ];
 
+/** The newsletter blocks (`newsletter/`): sign-up opt-in, landing signup, settings row. */
+const NEWSLETTER = [
+  "NewsletterOptIn",
+  "NewsletterSetting",
+  "NewsletterSignup",
+  "newsletterLabels",
+  "newsletterLabelsHu",
+];
+
 /** The billing blocks (`billing/`): plans, checkout frame, overview, add-ons, credits, invoices, payouts. */
 const BILLING = [
   "AddonList",
@@ -160,14 +169,18 @@ const LANDING_KIT = [
 const APP_SHELL = [
   "AppAppearance",
   "AppShell",
+  "AppSplash",
   "HelpMenu",
   "adjustableAppearance",
   "appAccountSections",
   "appAppearanceValues",
   "appAuthRedirect",
+  "appEntry",
+  "appEntryRoute",
   "appExampleManifest",
   "appFootItems",
   "appHrefMatchesRoute",
+  "appHues",
   "appLabel",
   "appManifestKeys",
   "appManifestSchema",
@@ -216,6 +229,7 @@ const SECTIONS = [
   "Brand",
   "Accent",
   "Neutral",
+  "Tint",
   "Solid",
   "Effect",
   "Surface",
@@ -266,6 +280,7 @@ describe("@once-ui-system/blocks", () => {
         ...MASCOT_PANEL,
         ...PAGE_SECTIONS,
         ...SETTINGS,
+        ...NEWSLETTER,
         ...BILLING,
         ...OAUTH,
         ...LANDING_KIT,
@@ -281,6 +296,7 @@ describe("@once-ui-system/blocks", () => {
     ...SECTIONS,
     ...PAGE_SECTIONS,
     ...SETTINGS,
+    ...NEWSLETTER,
     ...BILLING,
     ...OAUTH,
     ...MASCOT_PANEL,

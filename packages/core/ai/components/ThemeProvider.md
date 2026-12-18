@@ -7,6 +7,7 @@ Root provider for theme and style, persisted; read and set with useTheme and use
 - solidStyle?: SolidStyle
 - border?: BorderStyle
 - surface?: SurfaceStyle
+- tint?: TintStyle
 - transition?: TransitionStyle
 - scaling?: ScalingSize
 - density?: Density
@@ -45,5 +46,6 @@ type SurfaceStyle = "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }
 type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string>> | SchemeScaleByTheme
+type TintStyle = "neutral" | "brand" | "accent"
 type TransitionStyle = "none" | "all" | "micro" | "macro"
 ```

@@ -36,6 +36,20 @@ function underBase(manifest: AppManifest): AppManifest {
 
 const manifest = underBase(appExampleManifest);
 
+// ?logo=1 also gives Analytics two pages under it: a row with children, which
+// the folded rail shows as a menu.
+function withChildren(source: AppManifest): AppManifest {
+  const copy: AppManifest = JSON.parse(JSON.stringify(source));
+  for (const section of copy.nav.sections)
+    for (const item of section.items)
+      if (item.id === "analytics")
+        item.items = [
+          { id: "traffic", label: "Traffic", href: `${item.href}/traffic` },
+          { id: "revenue", label: "Revenue", href: `${item.href}/revenue` },
+        ];
+  return copy;
+}
+
 const workspaces = [
   { value: "fjell", label: "Fjell", description: "Owner" },
   { value: "halden", label: "Halden & Co", description: "Editor" },
@@ -70,16 +84,29 @@ export default function AppShellProof() {
   const [bar] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bar"),
   );
+  // ?logo=1: no workspaces, so the rail's header is the app's Logo.
+  const [logo] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("logo"),
+  );
+  // ?launcher=1: More opens the launcher page instead of the sheet.
+  const [launcher] = useState(
+    () =>
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
+  );
   const shown = useMemo<AppManifest>(
     () =>
-      bar && manifest.phone
-        ? {
-            ...manifest,
-            phone: { ...manifest.phone, topBar: ["help", "account"] },
-            slots: { ...manifest.slots, "main.header": "PhoneBar" },
-          }
-        : manifest,
-    [bar],
+      launcher && manifest.phone
+        ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
+        : logo
+        ? withChildren(manifest)
+        : bar && manifest.phone
+          ? {
+              ...manifest,
+              phone: { ...manifest.phone, topBar: ["help", "account"] },
+              slots: { ...manifest.slots, "main.header": "PhoneBar" },
+            }
+          : manifest,
+    [bar, logo, launcher],
   );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,
@@ -100,11 +127,13 @@ export default function AppShellProof() {
         pathname={pathname}
         adapters={{
           user: { name: "Maya Okafor", email: "maya@fjell.example" },
-          workspaces: {
-            items: workspaces,
-            current,
-            onChange: (value) => router.push(pathname.replace(`/${current}`, `/${value}`)),
-          },
+          workspaces: logo
+            ? undefined
+            : {
+                items: workspaces,
+                current,
+                onChange: (value) => router.push(pathname.replace(`/${current}`, `/${value}`)),
+              },
           role,
           badges: { inbox: 3 },
           notifications: { unread: 2 },

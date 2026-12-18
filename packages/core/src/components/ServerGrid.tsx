@@ -1,10 +1,10 @@
-import classNames from "clsx";
 import type { CSSProperties, ElementType, HTMLAttributes, Ref } from "react";
 import type { GridBreakpointProps, GridLayoutProps, GridProps } from "../interfaces.js";
 import { warnRemMaxWidth } from "../internal/remHabit.js";
 import type { ColorScheme, ColorWeight } from "../types.js";
 import { alphaColorStyle } from "../utils/colorAlpha.js";
 import { cursorProps } from "../utils/cursor.js";
+import classNames from "../utils/cx.js";
 import {
   BELOW_HEADER,
   elementReset,

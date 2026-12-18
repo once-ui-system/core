@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -11,8 +11,11 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** The overlay is the only fixed-position sibling Media renders while enlarged. */
-const overlay = (container: HTMLElement) =>
-  container.querySelector<HTMLElement>(".position-fixed.cursor-interactive");
+// The enlarged view and its backdrop are drawn on <body>, outside the media's
+// own parents, so a scroll pane can't clip them.
+const overlay = (_container?: HTMLElement) =>
+  document.querySelector<HTMLElement>("[data-media-backdrop]");
+const enlarged = () => document.querySelector<HTMLElement>("[data-media-enlarged]");
 
 /**
  * Media picks the element from the URL (image, <video>, the custom player,
@@ -97,36 +100,41 @@ describe("Media", () => {
     expect(container.querySelector("iframe")).toHaveAttribute("title", "YouTube video");
   });
 
-  it("enlarges on click and closes on a second click", async () => {
+  it("enlarges on click and closes from the enlarged image", async () => {
     const user = userEvent.setup();
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      DOMRect.fromRect({ x: 20, y: 600, width: 200, height: 100 }),
+    );
     const { container } = render(<Media src="/photo.jpg" alt="Lake" enlarge />, { wrapper });
     const box = container.querySelector(".cursor-zoom-in") as HTMLElement;
     expect(box).not.toBeNull();
     await user.click(screen.getByRole("img", { name: "Lake" }));
-    expect(overlay(container)).not.toBeNull();
-    expect(box.className).toContain("cursor-zoom-out");
-    expect(box.style.zIndex).toBe("10");
-    await user.click(screen.getByRole("img", { name: "Lake" }));
-    expect(overlay(container)).toBeNull();
-    expect(box.className).toContain("cursor-zoom-in");
+    expect(overlay()).not.toBeNull();
+    expect(box).toHaveAttribute("aria-expanded", "true");
+    await waitFor(() => expect(enlarged()?.style.transform).toMatch(/scale\((?!1\))/));
+    await user.click(screen.getByRole("button", { name: "Close enlarged image" }));
+    await waitFor(() => expect(overlay()).toBeNull());
+    expect(enlarged()).toBeNull();
+    expect(box).toHaveAttribute("aria-expanded", "false");
+    vi.restoreAllMocks();
   });
 
   it("closes the enlarged image from the overlay, Escape and the wheel", async () => {
     const user = userEvent.setup();
-    const { container } = render(<Media src="/photo.jpg" alt="Lake" enlarge />, { wrapper });
-    const img = screen.getByRole("img", { name: "Lake" });
+    render(<Media src="/photo.jpg" alt="Lake" enlarge />, { wrapper });
+    const box = screen.getByRole("button", { name: "Enlarge image: Lake" });
 
-    await user.click(img);
-    await user.click(overlay(container) as HTMLElement);
-    expect(overlay(container)).toBeNull();
+    await user.click(box);
+    await user.click(overlay() as HTMLElement);
+    await waitFor(() => expect(overlay()).toBeNull());
 
-    await user.click(img);
+    await user.click(box);
     await user.keyboard("{Escape}");
-    expect(overlay(container)).toBeNull();
+    await waitFor(() => expect(overlay()).toBeNull());
 
-    await user.click(img);
+    await user.click(box);
     fireEvent.wheel(window);
-    expect(overlay(container)).toBeNull();
+    await waitFor(() => expect(overlay()).toBeNull());
   });
 
   it("leaves the outline to focus-ring when it enlarges, so Tab shows a ring", async () => {

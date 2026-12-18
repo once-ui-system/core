@@ -1,15 +1,18 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { IconName } from "../icons.js";
+import type { Schemes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";
 import { ElementType } from "./ElementType.js";
 import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
+import { Input } from "./Input.js";
 import { Row } from "./Row.js";
 import { useSidebar } from "./Sidebar.js";
 import styles from "./TabBar.module.scss";
@@ -351,7 +354,21 @@ interface TabBarMorePlace {
    * keep the order their first place has; places without a group come first, unheaded.
    */
   group?: string;
+  /** The icon's colour in the `launcher` look. Left out, the places take turns through a set of hues. */
+  hue?: Schemes;
 }
+
+/** The hues launcher tiles take turns through when a place names none. */
+const LAUNCHER_HUES: Schemes[] = [
+  "yellow",
+  "blue",
+  "cyan",
+  "violet",
+  "green",
+  "orange",
+  "pink",
+  "aqua",
+];
 
 interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "icon" | "label"> {
   /** The places that did not fit in the bar, as a grid of tiles. */
@@ -367,8 +384,16 @@ interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "ic
    * whatever the Sidebar keeps at its foot.
    */
   footer?: ReactNode;
-  /** Tiles per row. Default 3. */
+  /** Tiles per row. Default 3; 2 in the `launcher` look. */
   columns?: 2 | 3 | 4;
+  /**
+   * `sheet` (default): a bottom sheet of small tiles. `launcher`: a page of
+   * big tiles above the bar, each with its name top left and a coloured icon
+   * bottom left, and a search field over the bar that filters them.
+   */
+  look?: "sheet" | "launcher";
+  /** The launcher's search field placeholder. Default "Search". */
+  searchLabel?: string;
   /** Open it from outside, with `onOpenChange`. Left out, the item keeps its own state. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -386,7 +411,9 @@ function TabBarMore({
   icon = "moreHorizontal",
   title,
   footer,
-  columns = 3,
+  columns: columnsProp,
+  look = "sheet",
+  searchLabel = "Search",
   open: openProp,
   onOpenChange,
   selected,
@@ -394,7 +421,13 @@ function TabBarMore({
   ...item
 }: TabBarMoreProps) {
   const label = labelProp ?? "More";
+  const columns = columnsProp ?? (look === "launcher" ? 2 : 3);
   const [ownOpen, setOwnOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  // The launcher goes beside the bar, in the bar's own parent: the bar's
+  // backdrop filter would hold a fixed child inside it, and a portal to the
+  // body could land under the bar's stacking context.
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const open = openProp ?? ownOpen;
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setOwnOpen(next);
@@ -402,7 +435,27 @@ function TabBarMore({
   };
   const inside = places.some((place) => place.selected);
   const groups: { name?: string; places: TabBarMorePlace[] }[] = [];
-  for (const place of places) {
+  const needle = query.trim().toLowerCase();
+  const shown = needle
+    ? places.filter((place) => place.label.toLowerCase().includes(needle))
+    : places;
+  const hueOf = (place: TabBarMorePlace) =>
+    place.hue ?? LAUNCHER_HUES[places.indexOf(place) % LAUNCHER_HUES.length];
+
+  // The launcher closes on Escape, like the sheet, and starts each visit unfiltered.
+  useEffect(() => {
+    if (!open || look !== "launcher") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
+
+  for (const place of look === "launcher" ? shown : places) {
     const found = groups.find((g) => g.name === place.group);
     if (found) found.places.push(place);
     else if (place.group === undefined) groups.unshift({ places: [place] });
@@ -412,6 +465,9 @@ function TabBarMore({
 
   return (
     <>
+      {look === "launcher" && (
+        <span hidden ref={(node) => setHost(node?.parentElement?.parentElement ?? null)} />
+      )}
       <TabBarItem
         icon={icon}
         label={label}
@@ -422,78 +478,163 @@ function TabBarMore({
         onClick={() => setOpen(!open)}
         {...item}
       />
-      <Drawer
-        open={open}
-        onClose={() => setOpen(false)}
-        side="bottom"
-        title={title ?? label}
-        footer={footer}
-      >
-        <Column fillWidth gap="20">
-          {groups.map((group) => (
-            <Column key={group.name ?? ""} fillWidth gap="8">
-              {group.name && (
-                <Row paddingX="4">
-                  <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
-                    {group.name}
-                  </Text>
-                </Row>
-              )}
-              <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
-                {group.places.map((place) => {
-                  const count = typeof place.badge === "number" ? place.badge : 0;
-                  return (
-                    <Row as="li" key={place.href} className={styles.place}>
-                      <ElementType
-                        href={place.href}
-                        onClick={() => setOpen(false)}
-                        className="display-flex fill-width radius-l focus-ring text-decoration-none"
-                        aria-current={place.selected ? "page" : undefined}
-                      >
-                        <Column
-                          fillWidth
-                          center
-                          gap="8"
-                          paddingX="8"
-                          paddingY="16"
-                          radius="l"
-                          background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
-                          border={place.selected ? "brand-alpha-medium" : "transparent"}
-                        >
-                          <span className={styles.icon}>
-                            <Icon
-                              name={place.icon}
-                              size="s"
-                              onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                            />
-                            {place.badge === true && (
-                              <span className={styles.dot} aria-hidden="true" />
-                            )}
-                            {count > 0 && (
-                              <span className={styles.count} aria-hidden="true">
-                                {count > 9 ? "9+" : count}
-                              </span>
-                            )}
-                          </span>
-                          <Text
-                            textVariant="label-default-s"
-                            align="center"
-                            onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                            className={styles.placeLabel}
-                          >
-                            {place.label}
-                          </Text>
-                          {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
-                        </Column>
-                      </ElementType>
+      {look === "launcher" ? (
+        open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className={styles.launcher}
+            role="dialog"
+            aria-modal="true"
+            aria-label={typeof title === "string" ? title : label}
+          >
+            <Column fillWidth gap="20" className={styles.launcherBody}>
+              {groups.map((group) => (
+                <Column key={group.name ?? ""} fillWidth gap="12">
+                  {group.name && (
+                    <Row paddingX="4">
+                      <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
+                        {group.name}
+                      </Text>
                     </Row>
-                  );
-                })}
-              </Grid>
+                  )}
+                  <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="16" fillWidth>
+                    {group.places.map((place) => {
+                      const count = typeof place.badge === "number" ? place.badge : 0;
+                      return (
+                        <Row as="li" key={place.href} className={styles.place}>
+                          <ElementType
+                            href={place.href}
+                            onClick={() => setOpen(false)}
+                            className={classNames(
+                              styles.launcherTile,
+                              "display-flex fill-width focus-ring text-decoration-none",
+                            )}
+                            aria-current={place.selected ? "page" : undefined}
+                            data-selected={place.selected || undefined}
+                          >
+                            <Text
+                              textVariant="heading-default-s"
+                              onBackground="neutral-strong"
+                              className={styles.placeLabel}
+                            >
+                              {place.label}
+                            </Text>
+                            <span
+                              className={styles.launcherIcon}
+                              style={
+                                {
+                                  "--launcher-hue": `var(--scheme-${hueOf(place)}-600)`,
+                                } as React.CSSProperties
+                              }
+                            >
+                              <Icon name={place.icon} size="l" variant="solid" />
+                              {place.badge === true && (
+                                <span className={styles.dot} aria-hidden="true" />
+                              )}
+                              {count > 0 && (
+                                <span className={styles.count} aria-hidden="true">
+                                  {count > 9 ? "9+" : count}
+                                </span>
+                              )}
+                            </span>
+                            {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                          </ElementType>
+                        </Row>
+                      );
+                    })}
+                  </Grid>
+                </Column>
+              ))}
+              {!needle && footer}
             </Column>
-          ))}
-        </Column>
-      </Drawer>
+            <div className={styles.launcherSearch}>
+              <Input
+                id="tab-bar-more-search"
+                placeholder={searchLabel}
+                aria-label={searchLabel}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                prefix={<Icon name="search" size="s" onBackground="neutral-weak" />}
+              />
+            </div>
+          </div>,
+          host ?? document.body,
+        )
+      ) : (
+        <Drawer
+          open={open}
+          onClose={() => setOpen(false)}
+          side="bottom"
+          title={title ?? label}
+          footer={footer}
+        >
+          <Column fillWidth gap="20">
+            {groups.map((group) => (
+              <Column key={group.name ?? ""} fillWidth gap="8">
+                {group.name && (
+                  <Row paddingX="4">
+                    <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
+                      {group.name}
+                    </Text>
+                  </Row>
+                )}
+                <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
+                  {group.places.map((place) => {
+                    const count = typeof place.badge === "number" ? place.badge : 0;
+                    return (
+                      <Row as="li" key={place.href} className={styles.place}>
+                        <ElementType
+                          href={place.href}
+                          onClick={() => setOpen(false)}
+                          className="display-flex fill-width radius-l focus-ring text-decoration-none"
+                          aria-current={place.selected ? "page" : undefined}
+                        >
+                          <Column
+                            fillWidth
+                            center
+                            gap="8"
+                            paddingX="8"
+                            paddingY="16"
+                            radius="l"
+                            background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
+                            border={place.selected ? "brand-alpha-medium" : "transparent"}
+                          >
+                            <span className={styles.icon}>
+                              <Icon
+                                name={place.icon}
+                                size="s"
+                                onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                              />
+                              {place.badge === true && (
+                                <span className={styles.dot} aria-hidden="true" />
+                              )}
+                              {count > 0 && (
+                                <span className={styles.count} aria-hidden="true">
+                                  {count > 9 ? "9+" : count}
+                                </span>
+                              )}
+                            </span>
+                            <Text
+                              textVariant="label-default-s"
+                              align="center"
+                              onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                              className={styles.placeLabel}
+                            >
+                              {place.label}
+                            </Text>
+                            {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                          </Column>
+                        </ElementType>
+                      </Row>
+                    );
+                  })}
+                </Grid>
+              </Column>
+            ))}
+          </Column>
+        </Drawer>
+      )}
     </>
   );
 }

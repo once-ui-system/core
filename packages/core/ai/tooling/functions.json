@@ -1076,7 +1076,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; }",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
    "doc": "Every value each appearance setting can take."
   },
   "appManifestKeys": {
@@ -1118,14 +1118,14 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; }",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
    "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
   },
   "adjustableAppearance": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
   },
   "appManifestSchema": {
@@ -1564,6 +1564,18 @@
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
   },
+  "newsletterLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
+  "newsletterLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
   "consentClientAvatar": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -1836,6 +1848,7 @@
    "scaling": "AppAppearanceSetting<AppScaling>",
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -1988,6 +2001,7 @@
    "scaling": "!string",
    "mobileSize": "!string",
    "border": "!string",
+   "tint": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -2007,6 +2021,11 @@
    "dark",
    "light",
    "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
   ],
   "AppTopBarItem": [
    "help",
@@ -3290,6 +3309,17 @@
    "mint",
    "dusk"
   ],
+  "NewsletterLabels": {
+   "consent": "!string",
+   "title": "!string",
+   "description": "!string",
+   "email": "!string",
+   "subscribe": "!string",
+   "thanks": "!string",
+   "failed": "!string",
+   "setting": "!string",
+   "unavailable": "!string"
+  },
   "NotificationPanelLabels": {
    "title": "!string",
    "markAllRead": "!string",
@@ -3473,6 +3503,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -4060,7 +4091,8 @@
    "tabletSize": "DeviceFontSize",
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
-   "cursor": "CursorPresetValue"
+   "cursor": "CursorPresetValue",
+   "tint": "TintStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -4077,6 +4109,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -4106,6 +4139,7 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
+   "tint": "TintStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "SubscriptionStatus": [
@@ -4203,6 +4237,11 @@
    "continuesBefore": "!boolean",
    "continuesAfter": "!boolean"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "ToastContextProps": {
    "toasts": "!Toast[]",
    "addToast": "!(toast: Omit<Toast, \"id\"> | LegacyToast) => string",

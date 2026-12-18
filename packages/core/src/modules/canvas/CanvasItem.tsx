@@ -1,7 +1,7 @@
 "use client";
 
-import classNames from "clsx";
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import classNames from "../../utils/cx.js";
 import styles from "./Canvas.module.css";
 
 export interface CanvasItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {

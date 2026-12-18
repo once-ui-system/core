@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./MediaAudioPlayer.module.scss";

@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import {
   type ComponentProps,
   createElement,
@@ -10,7 +9,21 @@ import {
   useMemo,
 } from "react";
 import { Column } from "../../components/Column.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Markdown.module.scss";
+import {
+  MdxBlockQuote,
+  type MdxBlockQuoteProps,
+  MdxHeading,
+  type MdxHeadingProps,
+  type MdxHeadingTag,
+  MdxHr,
+  type MdxHrProps,
+  MdxListItem,
+  type MdxListItemProps,
+  MdxParagraph,
+  type MdxParagraphProps,
+} from "./MdxElements.js";
 import { type MdxComponents, mdxComponents } from "./mdxComponents.js";
 import {
   type MarkdownBlock,
@@ -18,6 +31,7 @@ import {
   type ParseMarkdownOptions,
   parseMarkdown,
 } from "./parseMarkdown.js";
+import { type ProseSize, ProseSizeContext, useProseSize } from "./proseSize.js";
 
 export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "children"> {
   /** The Markdown source. */
@@ -41,7 +55,35 @@ export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "chil
    * (`{ h1: "h3" }`).
    */
   components?: Partial<MdxComponents>;
+  /**
+   * `"m"`, an article's body text, or `"s"`, a chat message's: body-s in the
+   * surrounding text's colour, its own line height and close spacing. Left
+   * out, it follows the place it sits in (`"s"` inside `ChatMessage`), else `"m"`.
+   */
+  size?: ProseSize;
 }
+
+// The text elements at a chat message's size (`size="s"`).
+const chatHeading = (as: MdxHeadingTag) => (props: Omit<MdxHeadingProps, "as">) => (
+  <MdxHeading as={as} size="s" {...props} />
+);
+// Flagged so a quote still sets the paragraphs inside it as its own lines.
+const ChatParagraph = Object.assign(
+  (props: MdxParagraphProps) => <MdxParagraph size="s" {...props} />,
+  { mdxParagraph: true },
+);
+const chatElements: Partial<MdxComponents> = {
+  h1: chatHeading("h1"),
+  h2: chatHeading("h2"),
+  h3: chatHeading("h3"),
+  h4: chatHeading("h4"),
+  h5: chatHeading("h5"),
+  h6: chatHeading("h6"),
+  p: ChatParagraph,
+  li: (props: MdxListItemProps) => <MdxListItem size="s" {...props} />,
+  blockquote: (props: MdxBlockQuoteProps) => <MdxBlockQuote size="s" {...props} />,
+  hr: (props: MdxHrProps) => <MdxHr size="s" {...props} />,
+};
 
 const Caret = () => <span className={styles.caret} aria-hidden="true" data-markdown-caret="" />;
 
@@ -194,31 +236,36 @@ export const Markdown = memo(function Markdown({
   caret = true,
   breaks,
   components,
+  size,
   className,
   ...flex
 }: MarkdownProps) {
+  const inherited = useProseSize();
   const blocks = useMemo(
     () => parseMarkdown(children, { partial: streaming, breaks }),
     [children, streaming, breaks],
   );
+  const prose = size ?? inherited;
   const map = useMemo(
-    () => (components ? { ...mdxComponents, ...components } : mdxComponents),
-    [components],
+    () => ({ ...mdxComponents, ...(prose === "s" ? chatElements : null), ...components }),
+    [components, prose],
   );
   const render: Render = (tag, props, ...content) =>
     createElement((map[tag] ?? tag) as ElementType, props, ...content);
   const showCaret = streaming && caret;
 
   return (
-    <Column
-      fillWidth
-      className={classNames(styles.markdown, className)}
-      aria-busy={streaming || undefined}
-      {...flex}
-    >
-      {renderBlocks(blocks, render, showCaret)}
-      {showCaret && blocks.length === 0 ? <Caret /> : null}
-    </Column>
+    <ProseSizeContext.Provider value={prose}>
+      <Column
+        fillWidth
+        className={classNames(styles.markdown, className)}
+        aria-busy={streaming || undefined}
+        {...flex}
+      >
+        {renderBlocks(blocks, render, showCaret)}
+        {showCaret && blocks.length === 0 ? <Caret /> : null}
+      </Column>
+    </ProseSizeContext.Provider>
   );
 });
 

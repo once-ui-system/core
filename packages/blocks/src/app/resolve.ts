@@ -3,12 +3,15 @@ import type {
   AppAppearanceSpec,
   AppBorder,
   AppDensity,
+  AppEntrySpec,
+  AppHue,
   AppManifest,
   AppMobileSize,
   AppNavChild,
   AppNavItem,
   AppScaling,
   AppTheme,
+  AppTint,
 } from "./manifest.js";
 
 // The manifest, read for one person on one page: which entries they see,
@@ -42,6 +45,8 @@ export interface ResolvedNavChild {
 }
 
 export interface ResolvedNavItem extends ResolvedNavChild {
+  /** The launcher icon's hue, when the manifest names one. */
+  hue?: AppHue;
   /** The manifest's icon name; `once-ui app check` warns when it isn't registered. */
   icon: IconName;
   items?: ResolvedNavChild[];
@@ -126,10 +131,18 @@ function matchLength(pathname: string, href: string): number {
 export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): ResolvedNav {
   const fill = (href: string) => fillAppHref(href, ctx.workspace);
   let best: { id: string; length: number } | undefined;
-  const consider = (id: string, hrefs: string[]) => {
+  // A child wins a tie with its group (a group whose href is also its first child's, like
+  // Learn and Today on /school), so the row the person opened lights up, not only the group.
+  const consider = (id: string, hrefs: string[], parent?: string) => {
     for (const h of hrefs) {
       const length = matchLength(ctx.pathname, fill(h));
-      if (length >= 0 && (!best || length > best.length)) best = { id, length };
+      if (
+        length >= 0 &&
+        (!best ||
+          length > best.length ||
+          (parent !== undefined && best.id === parent && length === best.length))
+      )
+        best = { id, length };
     }
   };
 
@@ -144,7 +157,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
       if (item.items && item.items.length > 0 && shownChildren?.length === 0) continue;
       consider(item.id, [item.href, ...(item.match ?? [])]);
       const children = shownChildren?.map((child) => {
-        consider(child.id, [child.href, ...(child.match ?? [])]);
+        consider(child.id, [child.href, ...(child.match ?? [])], item.id);
         return {
           id: child.id,
           label: appLabel(child.label, ctx.translate),
@@ -157,6 +170,7 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
         id: item.id,
         label: appLabel(item.label, ctx.translate),
         icon: item.icon as IconName,
+        ...(item.hue ? { hue: item.hue } : {}),
         href: fill(item.href),
         badge: badgeOf(item, ctx),
         selected: false,
@@ -232,6 +246,7 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   scaling?: AppScaling;
   border?: AppBorder;
   mobileSize?: AppMobileSize;
+  tint?: AppTint;
 } {
   const style: ReturnType<typeof appearanceStyle> = {};
   if (appearance?.theme) {
@@ -242,12 +257,13 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   if (appearance?.scaling) style.scaling = appearance.scaling.default;
   if (appearance?.border) style.border = appearance.border.default;
   if (appearance?.mobileSize) style.mobileSize = appearance.mobileSize.default;
+  if (appearance?.tint) style.tint = appearance.tint.default;
   return style;
 }
 
 /** The appearance settings people may change, with their choices, in display order. */
 export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) {
-  const order = ["theme", "density", "scaling", "mobileSize", "border", "accent"] as const;
+  const order = ["theme", "density", "scaling", "mobileSize", "border", "tint", "accent"] as const;
   return order.flatMap((key) => {
     const setting = appearance?.[key];
     if (!setting?.userAdjustable) return [];
@@ -255,4 +271,51 @@ export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) 
       { key, default: setting.default as string, options: setting.options as string[] | undefined },
     ];
   });
+}
+
+/** app.json's `entry` with its defaults filled in. */
+export function appEntry(manifest: Pick<AppManifest, "entry">): Required<AppEntrySpec> {
+  const entry = manifest.entry ?? {};
+  return {
+    signedIn: entry.signedIn ?? "app",
+    landing: entry.landing ?? "/home",
+    start: entry.start ?? "/start",
+    splash: entry.splash ?? "mascot",
+    minSplash: entry.minSplash ?? 1200,
+  };
+}
+
+/** What the proxy does with a request for `/` or the landing alias. */
+export type AppEntryRoute =
+  /** Render this page at the requested URL; the address bar keeps `/`. */
+  | { action: "rewrite"; to: string }
+  /**
+   * Send the visitor here for good (308), so the landing page has one
+   * indexable URL, `/`. Send it with `headers`: uncached, so a browser that
+   * signs in later is not stuck with it.
+   */
+  | { action: "redirect"; to: string; status: 308; headers: Record<string, string> };
+
+/**
+ * `/` for the app's proxy: someone with a session cookie gets the start page
+ * at the same URL (a rewrite, so `/` stays the address and the landing page
+ * stays prerendered for everyone else); a visitor without one who asks for
+ * the landing alias (`/home`) is sent to `/` for good, so crawlers index one
+ * URL. `null` lets the request through. Pass the path without its language
+ * prefix, and add the prefix back to `to`.
+ *
+ * The cookie is only a hint: the start page checks the session for real and
+ * shows the landing page when there is none.
+ */
+export function appEntryRoute(
+  manifest: AppManifest,
+  { pathname, signedIn }: { pathname: string; signedIn: boolean },
+): AppEntryRoute | null {
+  const entry = appEntry(manifest);
+  const path = pathname.replace(/\/$/, "") || "/";
+  if (path === "/" && signedIn && entry.signedIn === "app")
+    return { action: "rewrite", to: entry.start };
+  if (path === entry.landing && (!signedIn || entry.signedIn === "landing"))
+    return { action: "redirect", to: "/", status: 308, headers: { "cache-control": "no-store" } };
+  return null;
 }

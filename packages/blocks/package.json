@@ -65,9 +65,6 @@
     "prepack": "pnpm build",
     "lint:gate": "node ../core/scripts/lint-gate.mjs --root ."
   },
-  "dependencies": {
-    "clsx": "^2.1.1"
-  },
   "peerDependencies": {
     "@once-ui-system/core": "^3.7.0",
     "@once-ui-system/fx": "^3.4.0",

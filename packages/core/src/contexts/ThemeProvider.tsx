@@ -29,6 +29,11 @@ export type SolidStyle = "flat" | "plastic" | "glow" | "cartoon";
 /** Every corner style tokens.css ships a `[data-border]` mapping for. */
 export type BorderStyle = "rounded" | "playful" | "conservative" | "sharp";
 export type SurfaceStyle = "filled" | "translucent";
+/**
+ * The colour selected and filled controls take: `data-tint`. `"neutral"` is
+ * the grey every control has without one.
+ */
+export type TintStyle = "neutral" | "brand" | "accent";
 export type TransitionStyle = "all" | "micro" | "macro" | "none";
 export type ScalingSize = "90" | "95" | "100" | "105" | "110";
 export type BodySize = "90" | "95" | "100" | "105" | "110";
@@ -123,6 +128,13 @@ export interface OnceUIStyleConfig {
   solidStyle?: SolidStyle;
   border?: BorderStyle;
   surface?: SurfaceStyle;
+  /**
+   * The colour of selected and filled controls (ToggleButton's selected
+   * state, the nav's current row, SegmentedControl's pill, the row Slider):
+   * `data-tint`. Unset, they keep their grey; a control's own `tone` wins,
+   * and a StyleScope can set another tint for its subtree.
+   */
+  tint?: TintStyle;
   transition?: TransitionStyle;
   /**
    * Everything sized in rem, and every number on a size, spacing or offset
@@ -225,6 +237,7 @@ interface StyleOptions {
   mobileSize?: DeviceFontSize;
   cursorInteractive?: InteractiveCursor;
   cursor?: CursorPresetValue;
+  tint?: TintStyle;
 }
 
 type ThemeProviderState = {
@@ -298,6 +311,7 @@ function getStoredStyleValues(store: StylePersistenceAdapter | null) {
       "mobile-size",
       "cursor-interactive",
       "cursor",
+      "tint",
     ];
 
     for (const kebabKey of styleKeys) {
@@ -357,6 +371,7 @@ export function ThemeProvider({
   mobileSize,
   cursorInteractive,
   cursor,
+  tint,
   brandSeed,
   accentSeed,
   neutralSeed,
@@ -483,6 +498,7 @@ export function ThemeProvider({
   if (mobileSize) directProps.mobileSize = mobileSize;
   if (cursorInteractive) directProps.cursorInteractive = cursorInteractive;
   if (cursor) directProps.cursor = cursor;
+  if (tint) directProps.tint = tint;
 
   // A seed's scheme, written as the `--scheme-<name>-*` properties that
   // `data-<name>="custom"` reads. ThemeInit puts the same values in a server-

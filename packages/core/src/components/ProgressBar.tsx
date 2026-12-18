@@ -1,8 +1,8 @@
-import classNames from "clsx";
 import React from "react";
 import type { LeafPropsOf } from "../interfaces.js";
 import { StyleProps } from "../interfaces.js";
 import { CountUp } from "../internal/CountUp.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { Row } from "./Row.js";

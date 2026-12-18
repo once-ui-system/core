@@ -79,6 +79,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -183,6 +184,11 @@
   "ThemedSchemeScale": [
    "Partial<Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string>>",
    "SchemeScaleByTheme"
+  ],
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
   ],
   "TransitionStyle": [
    "none",

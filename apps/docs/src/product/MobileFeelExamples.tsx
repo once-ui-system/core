@@ -3,7 +3,6 @@
 import {
   Button,
   Column,
-  Heading,
   IconButton,
   LiquidGlass,
   Media,
@@ -138,9 +137,7 @@ export function NotificationCenterExample() {
       radius="l"
       background="surface"
     >
-      <Heading as="h3" variant="heading-strong-s">
-        Fjell
-      </Heading>
+      <Text textVariant="heading-strong-s">Fjell</Text>
       <Row gap="8" vertical="center">
         <IconButton
           icon="refresh"

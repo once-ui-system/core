@@ -1,7 +1,6 @@
 "use client";
 
 import { autoUpdate, flip, offset, shift, size, useFloating } from "@floating-ui/react-dom";
-import classNames from "clsx";
 import React, {
   type KeyboardEvent,
   type ReactNode,
@@ -25,6 +24,7 @@ import {
   useTypeahead,
 } from "../internal/menuTree.js";
 import type { CSSUnit } from "../types.js";
+import classNames from "../utils/cx.js";
 import { cssLength, withTokenLengths } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
 import dropdownStyles from "./Dropdown.module.scss";

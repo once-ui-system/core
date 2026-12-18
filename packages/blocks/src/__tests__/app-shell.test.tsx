@@ -7,12 +7,15 @@ import {
   AppAppearance,
   type AppManifest,
   AppShell,
+  AppSplash,
   appAuthRedirect,
+  appEntryRoute,
   appExampleManifest,
   appearanceStyle,
   appHrefMatchesRoute,
   appManifestSchema,
   checkAppManifest,
+  appEntry as entryOf,
   formatAppCheck,
   resolveAppNav,
   useAppAppearanceDefaults,
@@ -69,6 +72,16 @@ describe("checkAppManifest", () => {
     expect(codes(m)).toEqual([]);
     m.phone.moreFoot = ["help", "ghost" as never];
     expect(codes(m)).toEqual(["type"]);
+  });
+
+  it("takes the launcher look and a hue per item, and refuses unknown ones", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreLook: "launcher" };
+    m.nav.sections[1].items[0].hue = "orange";
+    expect(codes(m)).toEqual([]);
+    m.phone.moreLook = "grid" as never;
+    m.nav.sections[1].items[0].hue = "beige" as never;
+    expect(codes(m).length).toBeGreaterThanOrEqual(2);
   });
 
   it("refuses more than four tabs", () => {
@@ -140,6 +153,76 @@ describe("checkAppManifest", () => {
   });
 });
 
+describe("appEntryRoute", () => {
+  const m = appExampleManifest;
+  it("gives people with a session the start page at /, and visitors the landing page", () => {
+    expect(appEntryRoute(m, { pathname: "/", signedIn: true })).toEqual({
+      action: "rewrite",
+      to: "/start",
+    });
+    expect(appEntryRoute(m, { pathname: "/", signedIn: false })).toBeNull();
+  });
+
+  it("sends visitors from the landing alias to / for good, uncached, and lets members read it", () => {
+    expect(appEntryRoute(m, { pathname: "/home", signedIn: false })).toEqual({
+      action: "redirect",
+      to: "/",
+      status: 308,
+      headers: { "cache-control": "no-store" },
+    });
+    expect(appEntryRoute(m, { pathname: "/home/", signedIn: true })).toBeNull();
+    expect(appEntryRoute(m, { pathname: "/sites", signedIn: true })).toBeNull();
+  });
+
+  it("keeps / the landing page for everyone with signedIn: landing", () => {
+    const own = clone();
+    own.entry = { signedIn: "landing" };
+    expect(appEntryRoute(own, { pathname: "/", signedIn: true })).toBeNull();
+    expect(entryOf(own)).toMatchObject({
+      landing: "/home",
+      start: "/start",
+      splash: "mascot",
+      minSplash: 1200,
+    });
+  });
+
+  it("checks entry", () => {
+    const own = clone();
+    own.entry = { landing: "/", splash: "confetti" as unknown as "mascot", minSplash: 9000 };
+    expect(codes(own)).toEqual(expect.arrayContaining(["entry"]));
+    expect(checkAppManifest(own).errors.filter((e) => e.code === "entry")).toHaveLength(3);
+  });
+});
+
+describe("AppSplash", () => {
+  it("draws nothing and completes at once with splash: false", async () => {
+    const own = clone();
+    own.entry = { splash: false };
+    const done = vi.fn();
+    const { container } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} />),
+    );
+    await waitFor(() => expect(done).toHaveBeenCalledOnce());
+    expect(container.querySelector("[aria-busy]")).toBeNull();
+  });
+
+  it("holds the spinner for its least time and until ready", async () => {
+    vi.useFakeTimers();
+    const own = clone();
+    own.entry = { splash: "spinner", minSplash: 500 };
+    const done = vi.fn();
+    const { rerender } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready={false} />),
+    );
+    await vi.advanceTimersByTimeAsync(600);
+    expect(done).not.toHaveBeenCalled();
+    rerender(wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready />));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done).toHaveBeenCalledOnce();
+    vi.useRealTimers();
+  });
+});
+
 describe("resolveAppNav", () => {
   it("shows a `!key` entry only while that feature is off, and marks New features", () => {
     const m = clone();
@@ -175,6 +258,26 @@ describe("resolveAppNav", () => {
     });
     expect(nav.selected).toBe("newsletters");
     expect(nav.items.find((i) => i.id === "sites")?.href).toBe("/fjell/sites");
+  });
+
+  it("lets a child that shares its group's href win the tie", () => {
+    const m = clone();
+    const [section] = m.nav.sections.filter((s) => s.id !== "top");
+    section.items.push({
+      id: "learn",
+      label: "Learn",
+      icon: "book",
+      href: "/learn",
+      items: [
+        { id: "today", label: "Today", href: "/learn" },
+        { id: "practice", label: "Practice", href: "/learn/practice" },
+      ],
+    });
+    const nav = resolveAppNav(m, { pathname: "/learn", workspace: "fjell" });
+    expect(nav.selected).toBe("today");
+    const learn = nav.items.find((i) => i.id === "learn");
+    expect(learn?.selected).toBe(true);
+    expect(learn?.items?.find((c) => c.id === "today")?.selected).toBe(true);
   });
 
   it("drops entries behind a feature, a capability or a role, and empty sections", () => {
@@ -260,6 +363,17 @@ describe("appearanceStyle", () => {
       border: "rounded",
     });
     expect(appearanceStyle({ theme: { default: "light" } })).toEqual({ theme: "light" });
+  });
+
+  it("passes the tint on, and check accepts it", () => {
+    expect(appearanceStyle({ tint: { default: "brand", userAdjustable: true } })).toEqual({
+      tint: "brand",
+    });
+    const m = clone();
+    m.appearance = { ...m.appearance, tint: { default: "accent" } };
+    expect(checkAppManifest(m).errors).toEqual([]);
+    m.appearance = { ...m.appearance, tint: { default: "pink" as "brand" } };
+    expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("appearance.tint.default");
   });
 });
 

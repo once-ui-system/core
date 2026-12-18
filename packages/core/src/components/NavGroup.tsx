@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
 import type { IconName } from "../icons.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { Accordion } from "./Accordion.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";
@@ -103,11 +103,14 @@ const NavGroup = ({
   if (collapsed) {
     return (
       <Row ref={rootRef} fillWidth data-sortable-open="" {...row}>
+        {/* fillWidth keeps the trigger to the rail's column, so its pill is
+            the icon's and not the hidden label's width cut at the rail's edge;
+            minWidth still opens the menu at full labels. */}
         <Dropdown
           sheet={false}
           placement="right-start"
+          fillWidth
           minWidth={192}
-          style={{ width: "100%" }}
           trigger={
             <NavItem
               icon={icon}

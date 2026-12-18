@@ -51,6 +51,11 @@ export function NotificationBell({
   return (
     <Dropdown
       placement={placement}
+      // The panel holds rows, buttons and a link, not options: without this
+      // Dropdown wraps it in a listbox with no option inside (axe
+      // aria-required-children) and the bell announces a listbox. Off, the
+      // bell says it opens a dialog and Tab moves through the panel.
+      handleArrowNavigation={false}
       open={open}
       onOpenChange={onOpenChange}
       trigger={

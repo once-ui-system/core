@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, { useId, useRef } from "react";
 import type { LeafProps } from "../interfaces.js";
 import { useAgentControl } from "../internal/agentRegistry.js";
@@ -13,6 +12,7 @@ import {
 import { useFieldsetDisabled } from "../internal/fieldsetDisabled.js";
 import { splitAria, useHiddenInput } from "../internal/hiddenInput.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { useControlLabel } from "./ControlLabelContext.js";
 import { Flex } from "./Flex.js";

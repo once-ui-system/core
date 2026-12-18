@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { OnceUIStyleConfig } from "../contexts/ThemeProvider.js";
+import type { OnceUIStyleConfig, TintStyle } from "../contexts/ThemeProvider.js";
 import { cssColor } from "../internal/cssColor.js";
 import {
   type CustomScheme,
@@ -49,7 +49,7 @@ export type StyleScopeConfig = Pick<
    * Slider), set as `data-tint`. Unset, the page's; a control's own `tone`
    * still wins.
    */
-  tint?: "brand" | "accent" | "neutral";
+  tint?: TintStyle;
 };
 
 export interface StyleScopeProps extends Omit<React.ComponentProps<typeof Flex>, "style"> {

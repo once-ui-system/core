@@ -1,0 +1,89 @@
+---
+title: "Newsletter blocks"
+summary: "A consent box for sign-up, a landing signup card with a bot trap, and the account settings switch."
+updatedAt: "2026-12-16"
+docs: "once-ui/components/newsletterBlocks.mdx"
+github: "blocks/src/newsletter"
+navLabel: "Newsletter blocks"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+Three pieces every app with a newsletter repeats. They come from
+`@once-ui-system/blocks` and only ask: subscribing, storing consent and
+confirming the address stay in the app, on whatever list it uses.
+
+## NewsletterOptIn
+
+The box on a sign-up form, unticked. The app decides what a tick does (a
+cookie the dashboard reads once the address is confirmed, or a field the
+sign-up posts).
+
+```tsx
+import { NewsletterOptIn } from "@once-ui-system/blocks";
+
+const [optIn, setOptIn] = useState(false);
+
+<NewsletterOptIn checked={optIn} onCheckedChange={setOptIn} />
+```
+
+## NewsletterSignup
+
+An email field and Subscribe, as a card for a landing page (`variant="plain"`
+for the field alone). It stacks the button under the field on phones.
+
+With `onSubscribe`, the block keeps its own state: it shows `labels.thanks`
+once the promise resolves, and the message of an `Error` it throws under the
+field.
+
+```tsx
+<NewsletterSignup
+  onSubscribe={async (email) => {
+    const response = await fetch("/api/newsletter", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    if (!response.ok) throw new Error("Couldn't subscribe. Try again in a moment.");
+  }}
+/>
+```
+
+With a server action, pass it as `action` and hand the state back. The form
+posts `email`, and the trap field.
+
+```tsx
+const [state, action, pending] = useActionState(subscribe, {});
+
+<NewsletterSignup action={action} pending={pending} done={state.done} error={state.error} />
+```
+
+`honeypot` is on by default: a field named `website` that people never see
+and bots fill in. With `onSubscribe` a filled trap looks like success and
+calls nothing; with `action` the server checks it. A string renames it,
+`false` leaves it out.
+
+## NewsletterSetting
+
+The account settings row: a `Setting` with a `Switch`, the consent sentence as
+its description. `on` is `undefined` while it loads; saving, and putting the
+switch back if that fails, is the app's.
+
+```tsx
+<NewsletterSetting on={subscribed} onChange={save} loading={saving} />
+```
+
+`unavailable` turns the switch off and says the newsletter isn't set up yet.
+
+## Labels
+
+Every string is in `labels`; pass part of it and the rest keeps the English.
+`newsletterLabelsHu` is the Hungarian set. `consent` is the same sentence on
+the opt-in box and the settings row, so an app that stores it as the record
+of consent keeps one copy.
+
+```tsx
+import { NewsletterSignup, newsletterLabelsHu } from "@once-ui-system/blocks";
+
+<NewsletterSignup labels={newsletterLabelsHu} onSubscribe={subscribe} />
+```

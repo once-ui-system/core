@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, { ReactNode, RefObject, useEffect, useRef, useState } from "react";
 import ReactDOM from "react-dom";
 import { Button } from "../../components/Button.js";
@@ -17,6 +16,7 @@ import type { IconName } from "../../icons.js";
 import { copyText } from "../../internal/copyText.js";
 import { useScrollableTabStop } from "../../internal/scrollableTabStop.js";
 import { CSSUnit, SpacingToken } from "../../types.js";
+import classNames from "../../utils/cx.js";
 import { cssLength, withTokenLengths } from "../../utils/layoutClasses.js";
 import { escapeHtml } from "../../utils/safe-html.js";
 import styles from "./CodeBlock.module.scss";

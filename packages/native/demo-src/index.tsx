@@ -21,7 +21,10 @@ const screen =
   param === "chat" ||
   param === "inbox" ||
   param === "workspaces" ||
-  param === "inputs"
+  param === "inputs" ||
+  param === "photos" ||
+  param === "photo-viewer" ||
+  param === "gallery"
     ? param
     : "card";
 const root = document.getElementById("root");

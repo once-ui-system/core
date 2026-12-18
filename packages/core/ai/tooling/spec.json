@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.7.1",
- "generated": "2026-12-17",
+ "generated": "2026-12-16",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -526,6 +526,7 @@
    "scaling": "AppAppearanceSetting<AppScaling>",
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
+   "tint": "AppAppearanceSetting<AppTint>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -697,6 +698,7 @@
    "scaling": "!string",
    "mobileSize": "!string",
    "border": "!string",
+   "tint": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -716,6 +718,11 @@
    "dark",
    "light",
    "system"
+  ],
+  "AppTint": [
+   "neutral",
+   "brand",
+   "accent"
   ],
   "AppTopBarItem": [
    "help",
@@ -3189,6 +3196,17 @@
    "mint",
    "dusk"
   ],
+  "NewsletterLabels": {
+   "consent": "!string",
+   "title": "!string",
+   "description": "!string",
+   "email": "!string",
+   "subscribe": "!string",
+   "thanks": "!string",
+   "failed": "!string",
+   "setting": "!string",
+   "unavailable": "!string"
+  },
   "NotificationEntry": {
    "id": "!string",
    "date": "!string",
@@ -3402,6 +3420,7 @@
    "solidStyle": "SolidStyle",
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -3632,6 +3651,10 @@
    "string",
    "number",
    "symbol"
+  ],
+  "ProseSize": [
+   "s",
+   "m"
   ],
   "Provider": {
    "id": "!string",
@@ -4442,7 +4465,8 @@
    "tabletSize": "DeviceFontSize",
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
-   "cursor": "CursorPresetValue"
+   "cursor": "CursorPresetValue",
+   "tint": "TintStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -4564,6 +4588,7 @@
    "solid": "Partial<Record<SolidType, ReactNode>>",
    "effect": "Partial<Record<SolidStyle, ReactNode>>",
    "surface": "Partial<Record<SurfaceStyle, ReactNode>>",
+   "tint": "Partial<Record<TintStyle, ReactNode>>",
    "transition": "Partial<Record<TransitionStyle, ReactNode>>",
    "dataStyle": "Partial<Record<ChartMode, ReactNode>>",
    "density": "Partial<Record<Density, ReactNode>>",
@@ -4579,6 +4604,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",
@@ -4619,6 +4645,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -4631,7 +4658,7 @@
   },
   "StylePanelVisibility": {
    "page": "{ section?: boolean; theme?: boolean; shape?: boolean }",
-   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean }",
+   "color": "{ section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean; tint?: boolean; }",
    "solidStyle": "{ section?: boolean; solid?: boolean; effect?: boolean }",
    "bodyText": "{ section?: boolean; size?: boolean; lineHeight?: boolean }",
    "advanced": "{ section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; }"
@@ -4698,6 +4725,7 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
+   "tint": "TintStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "StyleRowProps": {
@@ -4721,7 +4749,7 @@
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
-   "tint": "\"brand\" | \"accent\" | \"neutral\""
+   "tint": "TintStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "SubscriptionStatus": [
@@ -5075,6 +5103,11 @@
    "marker": "React.ReactNode",
    "children": "React.ReactNode"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "ToastContextProps": {
    "toasts": "!Toast[]",
    "addToast": "!(toast: Omit<Toast, \"id\"> | LegacyToast) => string",
@@ -9407,6 +9440,7 @@
     "solidStyle": "SolidStyle",
     "border": "BorderStyle",
     "surface": "SurfaceStyle",
+    "tint": "TintStyle",
     "transition": "TransitionStyle",
     "scaling": "ScalingSize",
     "density": "Density",
@@ -9456,7 +9490,8 @@
     "streaming": "boolean = false",
     "caret": "boolean = true",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
-    "components": "Partial<MdxComponents>"
+    "components": "Partial<MdxComponents>",
+    "size": "ProseSize"
    }
   },
   "StreamingMarkdown": {
@@ -9473,6 +9508,7 @@
    "props": {
     "streaming": "boolean = true",
     "children": "string",
+    "size": "ProseSize",
     "caret": "boolean",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
     "components": "Partial<MdxComponents>"
@@ -9482,6 +9518,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9508,6 +9545,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "as": "!MdxHeadingTag",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9522,6 +9560,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9579,6 +9618,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -9592,6 +9632,7 @@
    "group": "mdx",
    "importFrom": "@once-ui-system/core/mdx",
    "props": {
+    "size": "ProseSize",
     "margin": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginLeft": "SpacingToken | number | CSSUnit | \"auto\"",
     "marginRight": "SpacingToken | number | CSSUnit | \"auto\"",
@@ -10525,6 +10566,71 @@
     "stacked": "boolean"
    }
   },
+  "NewsletterOptIn": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "extends": [
+    "Checkbox"
+   ],
+   "mixins": [
+    "LeafProps"
+   ],
+   "props": {
+    "size": "TShirtSizes",
+    "errorMessage": "ReactNode",
+    "error": "boolean",
+    "id": "string = newsletter-opt-in",
+    "disabled": "boolean",
+    "description": "React.ReactNode",
+    "iconButtonProps": "IconButtonProps",
+    "auto": "boolean",
+    "checked": "!boolean",
+    "onCheckedChange": "!(checked: boolean) => void",
+    "label": "React.ReactNode",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
+  "NewsletterSetting": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "on": "!boolean | undefined",
+    "onChange": "!(on: boolean) => void",
+    "loading": "boolean",
+    "unavailable": "boolean",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
+  "NewsletterSignup": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "onSubscribe": "(email: string) => void | Promise<void>",
+    "action": "string | ((formData: FormData) => void | Promise<void>)",
+    "pending": "boolean",
+    "done": "boolean",
+    "error": "React.ReactNode",
+    "honeypot": "boolean | string = true",
+    "variant": "\"card\" | \"plain\" = card",
+    "labels": "Partial<NewsletterLabels>"
+   }
+  },
   "ConsentLogos": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -11029,6 +11135,22 @@
    }
   },
   "StylePanelTheme": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "label": "ReactNode | false",
+    "hint": "ReactNode | false"
+   }
+  },
+  "StylePanelTint": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "mixins": [
@@ -12441,7 +12563,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; }",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
    "doc": "Every value each appearance setting can take."
   },
   "appManifestKeys": {
@@ -12483,14 +12605,14 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; }",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
    "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
   },
   "adjustableAppearance": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
   },
   "appManifestSchema": {
@@ -12928,6 +13050,18 @@
    "kind": "value",
    "type": "() => Complete<MascotPanelLabels>",
    "doc": "Use the panel's labels in a custom row."
+  },
+  "newsletterLabels": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
+  },
+  "newsletterLabelsHu": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "NewsletterLabels"
   },
   "consentClientAvatar": {
    "group": "blocks",

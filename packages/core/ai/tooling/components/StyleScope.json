@@ -218,7 +218,7 @@
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
-   "tint": "\"brand\" | \"accent\" | \"neutral\""
+   "tint": "TintStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "SurfaceStyle": [
@@ -232,6 +232,11 @@
   "ThemedSchemeScale": [
    "Partial<Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string>>",
    "SchemeScaleByTheme"
+  ],
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
   ]
  }
 }

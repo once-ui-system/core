@@ -153,6 +153,8 @@ Ids are slugged from the text the same way Studio and this site do it: "Get star
 
 `Markdown` renders a Markdown string through the same elements, with no parser to install: headings, paragraphs, lists, quotes, fenced code, GFM tables and strikethrough, links, images and bare URLs. It never renders raw HTML (tags stay text) and keeps only `http`, `https`, `mailto`, `tel` and relative link targets, so it is safe for text a model or a visitor wrote. Fenced code goes through `CodeBlock`, so install `prismjs` next to it (`npm install prismjs`); without it the page fails to build with "Can't resolve 'prismjs'".
 
+In a chat, text should read like the messages around it. Inside a `ChatMessage`, `Markdown` uses the message's own size: body-s, the bubble's colour and line height, close spacing and short headings. Elsewhere, pass `size="s"` for the same, or `size="m"` to keep an article's look in a message.
+
 `StreamingMarkdown` is the same for text still being written. What is half written at the end is drawn as it will end up: an open code fence is a code block, a table waits until its header and delimiter rows are complete, `[label](https://exa` shows the label until the link closes, `**bold` reads as bold, and a lone `#`, `-` or backtick waits for what follows. A caret follows the last character. Pair it with [useTextStream](/hooks/useTextStream) for an even reveal:
 
 <CodeBlock

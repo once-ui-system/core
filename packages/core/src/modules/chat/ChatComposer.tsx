@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Column } from "../../components/Column.js";
@@ -10,6 +9,7 @@ import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { Textarea } from "../../components/Textarea.js";
 import type { IconName } from "../../icons.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Chat.module.scss";
 
 export interface ChatComposerMessage {

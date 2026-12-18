@@ -1,6 +1,6 @@
 {
  "version": "3.7.1",
- "generated": "2026-12-17",
+ "generated": "2026-12-16",
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
  "components": {
   "ScrollLock": {"purpose":"Freezes page scroll while enabled, keeping one referenced region scrollable"},
@@ -260,6 +260,9 @@
   "LogoCloud": {"purpose":"Grid of partner or customer logos with optional rotation — always set columns","importFrom":"@once-ui-system/blocks"},
   "LandingPage": {"purpose":"Placeholder from a landing.plan.json; build the real page by hand","importFrom":"@once-ui-system/blocks"},
   "MascotPanel": {"purpose":"Character designer for Mascot, editing a stored MascotDesign; or compose MascotPanelRoot and its parts","importFrom":"@once-ui-system/blocks"},
+  "NewsletterOptIn": {"purpose":"Unticked newsletter consent checkbox for a sign-up form","importFrom":"@once-ui-system/blocks"},
+  "NewsletterSetting": {"purpose":"Account settings newsletter row: Setting with a Switch","importFrom":"@once-ui-system/blocks"},
+  "NewsletterSignup": {"purpose":"Landing newsletter card: email field and Subscribe, with a bot trap","importFrom":"@once-ui-system/blocks"},
   "ConsentLogos": {"purpose":"Two logos joined: which app connects to which","importFrom":"@once-ui-system/blocks"},
   "ConsentChoiceList": {"purpose":"Checkbox cards picking the places an OAuth grant covers","importFrom":"@once-ui-system/blocks"},
   "OAuthConsentNotice": {"purpose":"Consent screen's loading, expired and empty states","importFrom":"@once-ui-system/blocks"},

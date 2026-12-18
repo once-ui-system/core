@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { LeafPropsOf } from "../interfaces.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import iconStyles from "./Icon.module.scss";
 import styles from "./NavIcon.module.scss";

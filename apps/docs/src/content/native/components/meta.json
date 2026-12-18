@@ -60,6 +60,8 @@
     "confirmButton": 56,
     "logo": 57,
     "chat": 58,
-    "workspaceSwitcher": 59
+    "workspaceSwitcher": 59,
+    "carousel": 60,
+    "photoViewer": 61
   }
 }

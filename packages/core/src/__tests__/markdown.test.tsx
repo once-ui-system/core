@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { ToastProvider } from "../contexts/ToastProvider";
+import { ChatMessage } from "../modules/chat/ChatMessage";
 import { Markdown, parseMarkdown, StreamingMarkdown, safeHref } from "../modules/mdx/index";
 
 const Providers = ({ children }: { children: ReactNode }) => (
@@ -198,6 +199,53 @@ describe("parseMarkdown while streaming", () => {
     for (let end = 0; end <= answer.length; end++) {
       expect(() => partial(answer.slice(0, end))).not.toThrow();
     }
+  });
+});
+
+describe("Markdown sizes", () => {
+  const source = "## Plan\n\nA paragraph.\n\n- one\n- two\n";
+  const classes = (el: Element | null) => el?.className ?? "";
+
+  it("sets an article's body text by default", () => {
+    const { container } = render(
+      <Providers>
+        <Markdown>{source}</Markdown>
+      </Providers>,
+    );
+    const p = container.querySelector("p");
+    expect(classes(p)).toContain("font-body font-default font-m");
+    expect((p as HTMLElement).style.lineHeight).toBe("175%");
+  });
+
+  it("reads like the bubble's own text inside a ChatMessage, or with size s", () => {
+    for (const ui of [
+      <ChatMessage key="chat" from="other">
+        <Markdown>{source}</Markdown>
+      </ChatMessage>,
+      <Markdown key="prop" size="s">
+        {source}
+      </Markdown>,
+    ]) {
+      const { container, unmount } = render(<Providers>{ui}</Providers>);
+      const p = container.querySelector("p");
+      expect(classes(p)).toContain("font-body font-default font-s");
+      expect(classes(p)).toContain("neutral-on-background-strong");
+      expect((p as HTMLElement).style.lineHeight).toBe("");
+      expect(classes(container.querySelector("li"))).toContain("font-body font-default font-s");
+      expect(classes(container.querySelector("h2"))).toContain("font-heading font-strong font-s");
+      unmount();
+    }
+  });
+
+  it("lets size m win inside a ChatMessage", () => {
+    const { container } = render(
+      <Providers>
+        <ChatMessage from="other">
+          <Markdown size="m">{source}</Markdown>
+        </ChatMessage>
+      </Providers>,
+    );
+    expect(classes(container.querySelector("p"))).toContain("font-body font-default font-m");
   });
 });
 

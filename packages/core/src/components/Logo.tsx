@@ -1,13 +1,14 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { useAdapters } from "../contexts/AdapterProvider.js";
 import { useToast } from "../contexts/ToastProvider.js";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
+import { SidebarRailContext } from "../internal/sidebarRail.js";
 import type { SpacingToken, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";
@@ -15,6 +16,7 @@ import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
 import { Line } from "./Line.js";
 import { Option } from "./Option.js";
+import { VisuallyHidden } from "./VisuallyHidden.js";
 
 const sizeMap: Record<string, SpacingToken> = {
   xs: "20",
@@ -152,6 +154,11 @@ const Logo = ({
   const letters = typeof mark === "string" ? mark.trim() : "";
   const symbolMark = icon ? undefined : symbol;
   const hasMark = mark === true || letters !== "" || Boolean(symbolMark);
+  // In a Sidebar folded to its icon rail, a logo with a mark shows the mark
+  // alone: the wordmark would slide under the rail's edge and peek out. The
+  // name stays for screen readers.
+  const railed = useContext(SidebarRailContext)?.iconsOnly ?? false;
+  const markOnly = railed && (Boolean(icon) || hasMark);
 
   useEffect(() => {
     if (!icon && !wordmark && !text && !hasMark) {
@@ -311,8 +318,8 @@ const Logo = ({
     <>
       {renderSource(icon)}
       {renderMonogram()}
-      {renderSource(wordmark)}
-      {renderText()}
+      {markOnly ? null : renderSource(wordmark)}
+      {markOnly ? text && <VisuallyHidden>{text}</VisuallyHidden> : renderText()}
     </>
   );
 

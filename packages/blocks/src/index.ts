@@ -3,6 +3,7 @@
 
 export * from "./app/AppAppearance.js";
 export * from "./app/AppShell.js";
+export * from "./app/AppSplash.js";
 export * from "./app/appSettingsSections.js";
 export * from "./app/HelpMenu.js";
 export * from "./app/index.js";
@@ -26,6 +27,7 @@ export {
 } from "./landing/LandingMotion.js";
 export * from "./landing/LandingPage.js";
 export * from "./MascotPanel.js";
+export * from "./newsletter/index.js";
 export * from "./oauth/index.js";
 export * from "./ScrollToTop.js";
 export * from "./StyleOverlay.js";

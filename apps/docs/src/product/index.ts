@@ -41,6 +41,7 @@ export * from "./ModalExamples";
 export * from "./NavIconExample";
 export * from "./NavItemExamples";
 export * from "./PageList";
+export * from "./ComponentGallery";
 export * from "./PaginationExamples";
 export * from "./PeerCursorExample";
 export * from "./PhotoViewerExamples";

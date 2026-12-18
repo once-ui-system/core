@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createElement, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -67,11 +67,13 @@ describe("MDX elements interaction", () => {
     const { container } = render(<MdxImage src="/flow.png" alt="Request flow" />, {
       wrapper: Providers,
     });
-    const overlay = () => container.querySelector(".position-fixed");
+    // The enlarged view is drawn on <body>, outside the article.
+    const overlay = () => document.querySelector("[data-media-backdrop]");
     await user.click(screen.getByRole("img", { name: "Request flow" }));
     expect(overlay()).not.toBeNull();
+    expect(container.contains(overlay())).toBe(false);
     await user.keyboard("{Escape}");
-    expect(overlay()).toBeNull();
+    await waitFor(() => expect(overlay()).toBeNull());
   });
 
   it("renders nothing for an image without a source", () => {

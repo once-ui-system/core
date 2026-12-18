@@ -1,6 +1,6 @@
 {
  "version": "3.7.1",
- "generated": "2026-12-17",
+ "generated": "2026-12-16",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -348,6 +348,7 @@
     "MdxTableProps",
     "MdxTag",
     "ParseMarkdownOptions",
+    "ProseSize",
     "StreamingMarkdownProps"
    ]
   },
@@ -482,6 +483,9 @@
     "MascotPanelRoot",
     "MascotPanelWorking",
     "MascotPanel",
+    "NewsletterOptIn",
+    "NewsletterSetting",
+    "NewsletterSignup",
     "ConsentLogos",
     "ConsentChoiceList",
     "OAuthConsentNotice",
@@ -512,6 +516,7 @@
     "StylePanelSolidStyle",
     "StylePanelSurface",
     "StylePanelTheme",
+    "StylePanelTint",
     "StylePanelTransition",
     "StylePanel",
     "AboutSection",
@@ -621,6 +626,8 @@
     "randomMascotDesign",
     "useMascotPanel",
     "useMascotPanelLabels",
+    "newsletterLabels",
+    "newsletterLabelsHu",
     "consentClientAvatar",
     "consentReturnHost",
     "useStylePanel",
@@ -682,6 +689,7 @@
     "AppShellProps",
     "AppSlotName",
     "AppTheme",
+    "AppTint",
     "AppTopBarItem",
     "AuthAdapter",
     "AuthAdapterRoutes",
@@ -795,6 +803,10 @@
     "MascotPanelRootProps",
     "MascotPanelVisibility",
     "Money",
+    "NewsletterLabels",
+    "NewsletterOptInProps",
+    "NewsletterSettingProps",
+    "NewsletterSignupProps",
     "OAuthConsentNoticeProps",
     "OAuthConsentProps",
     "OrgRole",

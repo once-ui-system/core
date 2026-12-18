@@ -2,6 +2,7 @@ import { authLayouts, authMethods } from "../auth/types.js";
 import {
   appAppearanceValues,
   appFootItems,
+  appHues,
   appMoreFootItems,
   appSlotNames,
   appTopBarItems,
@@ -76,6 +77,7 @@ export const appManifestSchema = {
         scaling: setting(appAppearanceValues.scaling),
         border: setting(appAppearanceValues.border),
         mobileSize: setting(appAppearanceValues.mobileSize),
+        tint: setting(appAppearanceValues.tint),
         accent: setting(undefined),
         persist: { enum: ["local", "account"] },
       },
@@ -87,6 +89,18 @@ export const appManifestSchema = {
       properties: {
         route: { type: "string", pattern: "\\{workspace\\}" },
         create: { oneOf: [href, { const: false }] },
+      },
+    },
+    entry: {
+      type: "object",
+      additionalProperties: false,
+      description: "What `/` is: the landing page for visitors, the app for people with a session.",
+      properties: {
+        signedIn: { enum: ["app", "landing"] },
+        landing: href,
+        start: href,
+        splash: { enum: ["mascot", "logo", "spinner", false] },
+        minSplash: { type: "integer", minimum: 0, maximum: 5000 },
       },
     },
     auth: {
@@ -173,6 +187,10 @@ export const appManifestSchema = {
                     id: { type: "string" },
                     label,
                     icon: { type: "string", description: "A core IconName." },
+                    hue: {
+                      enum: [...appHues],
+                      description: "The icon's colour on the phone launcher.",
+                    },
                     href,
                     ...gate,
                     items: {
@@ -201,6 +219,7 @@ export const appManifestSchema = {
       properties: {
         tabBar: { type: "array", items: { type: "string" }, maxItems: 4 },
         more: { type: "boolean" },
+        moreLook: { enum: ["sheet", "launcher"] },
         style: { enum: ["floating", "docked"] },
         onScroll: { enum: ["shrink", "hide", "none"] },
         pullToRefresh: { type: "boolean" },

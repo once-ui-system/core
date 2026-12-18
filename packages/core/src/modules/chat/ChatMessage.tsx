@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import { Avatar, type AvatarProps } from "../../components/Avatar.js";
@@ -9,6 +8,8 @@ import { Column } from "../../components/Column.js";
 import { Icon } from "../../components/Icon.js";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
+import classNames from "../../utils/cx.js";
+import { ProseSizeContext } from "../mdx/proseSize.js";
 import styles from "./Chat.module.scss";
 import { type ChatTime, type ChatTimeFormat, renderChatTime } from "./chatTime.js";
 
@@ -193,7 +194,8 @@ const ChatMessage = ({
             onBackground="neutral-strong"
             className={styles.bubble}
           >
-            {children}
+            {/* Markdown in a message reads like the message's own text. */}
+            <ProseSizeContext.Provider value="s">{children}</ProseSizeContext.Provider>
           </Column>
         )}
         {attachments}
