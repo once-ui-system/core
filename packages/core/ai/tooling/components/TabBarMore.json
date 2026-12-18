@@ -9,7 +9,9 @@
   "icon": "IconName = moreHorizontal",
   "title": "ReactNode",
   "footer": "ReactNode",
-  "columns": "2 | 3 | 4 = 3",
+  "columns": "2 | 3 | 4",
+  "look": "\"sheet\" | \"launcher\" = sheet",
+  "searchLabel": "string = Search",
   "open": "boolean",
   "onOpenChange": "(open: boolean) => void",
   "style": "React.CSSProperties",
@@ -30,13 +32,29 @@
  "types": {
   "BuiltInIconName": "keyof typeof iconData",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "Schemes": [
+   "blue",
+   "indigo",
+   "violet",
+   "magenta",
+   "pink",
+   "red",
+   "orange",
+   "yellow",
+   "moss",
+   "green",
+   "emerald",
+   "aqua",
+   "cyan"
+  ],
   "TabBarMorePlace": {
    "href": "!string",
    "icon": "!IconName",
    "label": "!string",
    "selected": "boolean",
    "badge": "number | boolean",
-   "group": "string"
+   "group": "string",
+   "hue": "Schemes"
   }
  }
 }

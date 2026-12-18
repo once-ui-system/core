@@ -9,6 +9,7 @@ import {
   Kbar,
   type KbarItem,
   Logo,
+  mascotStateArt,
   Nav,
   NavGroup,
   NavItem,
@@ -23,6 +24,8 @@ import {
   SidebarHeader,
   SidebarProvider,
   SidebarTrigger,
+  type StateArt,
+  StateArtProvider,
   TabBar,
   TabBarItem,
   TabBarMore,
@@ -105,6 +108,8 @@ export interface AppShellProps {
   /** The rail's width and fold from its cookie, read on the server for the first paint. */
   saved?: SidebarCookieState;
   labels?: Partial<AppShellLabels>;
+  /** What `EmptyState`s inside show per kind: the app's mascot by default, your own, or `false` for icons. */
+  stateArt?: StateArt | false;
   children: ReactNode;
 }
 
@@ -212,6 +217,7 @@ export function AppShell({
   slots: slotsProp,
   saved,
   labels: labelsProp,
+  stateArt: stateArtProp,
   children,
 }: AppShellProps) {
   const adapters = adaptersProp ?? NO_ADAPTERS;
@@ -221,6 +227,12 @@ export function AppShell({
   const workspace = adapters.workspaces?.current;
   const icons = manifest.nav.rail === "icons";
   const persist = `${slug(manifest.app.name)}-rail`;
+  const appSeed = slug(manifest.app.name);
+  const stateArt = useMemo(
+    () =>
+      stateArtProp === false ? null : (stateArtProp ?? mascotStateArt({ seed: appSeed })),
+    [stateArtProp, appSeed],
+  );
   const settings = useSettingsDialog();
   const [searchOpen, setSearchOpen] = useState(false);
   useAppAppearanceDefaults(manifest.appearance, adapters.preferences, adapters.accent?.onChange);
@@ -679,6 +691,7 @@ export function AppShell({
   );
 
   return (
+    <StateArtProvider art={stateArt}>
     <SidebarProvider
       persist={persist}
       defaultWidth={saved?.width ?? 240}
@@ -845,5 +858,6 @@ export function AppShell({
         <SettingsDialog {...settings.dialogProps} sections={sections} title={labels.settings} />
       ) : null}
     </SidebarProvider>
+    </StateArtProvider>
   );
 }

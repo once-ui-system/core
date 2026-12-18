@@ -707,7 +707,7 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 - Column surface recipe — not Card
 - CountFx or display-strong-s with viewport latch
 - Inside an app: the layout shell below — core's Sidebar (never a hand-built one), the content panel scrolls with overflowY="auto" inside a height="100dvh" row, and below s the Sidebar is a drawer opened by a SidebarTrigger
-- Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind="error" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind="error" or "notFound", size="l".
 - A main chart keeps its default axis and tooltip (never axis="none", never a Sparkline as the main chart); a comparison period is a second series named in the legend
 
 ## Recipes

@@ -34,7 +34,9 @@ const BUNDLES: Record<string, number> = {
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
   editor: 46_300,
-  "list-page": 44_600,
+  // 45,000 (18 Dec 2026): EmptyState joins the list page, and the shared states
+  // rule names EmptyState kinds for errors and the 404 page.
+  "list-page": 45_000,
   "map-app": 43_200,
   "marketing-hero": 45_300,
   page: 39_600,
@@ -51,7 +53,8 @@ const BUNDLES: Record<string, number> = {
 // 7,300 (18 Dec 2026): app.json `entry` (signed-in redirect, splash) in AppShell's slice.
 // 7,700 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
 // AppShell's slice (the phone launcher).
-const SLICE_MAX = 7_700;
+// 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
+const SLICE_MAX = 7_900;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -94,7 +97,9 @@ const SLICE_MEDIAN = 800;
 // `app` and `entry`, not the whole manifest, to stay small).
 // +600 (18 Dec 2026): TabBarMore `look` and `searchLabel`, and app.json
 // `phone.moreLook` and the nav item `hue` (the phone launcher).
-const SLICE_TOTAL = 359_100;
+// +700 (18 Dec 2026): StateArtProvider's slice, EmptyState `kind` and
+// AppShell `stateArt` (the app mascot in empty, error and 404 states).
+const SLICE_TOTAL = 359_800;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

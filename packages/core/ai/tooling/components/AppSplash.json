@@ -1,0 +1,40 @@
+{
+ "name": "AppSplash",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "app": "!AppIdentity",
+  "entry": "AppEntrySpec",
+  "onComplete": "!() => void",
+  "ready": "boolean = true",
+  "status": "ReactNode"
+ },
+ "tags": [
+  "feedback",
+  "app"
+ ],
+ "pairsWith": [
+  "AppShell",
+  "MascotLoader"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "AppEntrySpec": {
+   "signedIn": "\"app\" | \"landing\"",
+   "landing": "string",
+   "start": "string",
+   "splash": "AppSplashKind | false",
+   "minSplash": "number"
+  },
+  "AppIdentity": {
+   "name": "!string",
+   "logo": "string",
+   "home": "!string"
+  },
+  "AppSplashKind": [
+   "mascot",
+   "logo",
+   "spinner"
+  ]
+ }
+}

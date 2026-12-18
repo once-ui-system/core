@@ -13,6 +13,7 @@ export type { MascotEffect, MascotLook, MascotMood, MascotProps, MascotState } f
 export { Mascot, mascotLook } from "./Mascot.js";
 export type { MascotLoaderPhase, MascotLoaderProps } from "./MascotLoader.js";
 export { MascotLoader } from "./MascotLoader.js";
+export { mascotStateArt } from "./mascotStateArt.js";
 export type {
   MascotIdentity,
   MascotIdentityLayer,
