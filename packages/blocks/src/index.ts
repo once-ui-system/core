@@ -3,6 +3,7 @@
 
 export * from "./app/AppAppearance.js";
 export * from "./app/AppShell.js";
+export * from "./app/AppSplash.js";
 export * from "./app/appSettingsSections.js";
 export * from "./app/HelpMenu.js";
 export * from "./app/index.js";

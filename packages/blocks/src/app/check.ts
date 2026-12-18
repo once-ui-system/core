@@ -48,6 +48,7 @@ const KNOWN_KEYS = new Set([
   "roles",
   "workspaces",
   "auth",
+  "entry",
   "nav",
   "phone",
   "commands",
@@ -294,6 +295,39 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         error("missing", "auth.protect", "List the routes that need a session.");
       if (m.auth.onboarding !== undefined) href(m.auth.onboarding, "auth.onboarding");
       checkAuthFlow(m.auth, href, error, warn);
+    }
+  }
+
+  // entry
+  if (m.entry !== undefined) {
+    if (!isObject(m.entry)) error("type", "entry", "entry is an object.");
+    else {
+      const e = m.entry;
+      if (e.signedIn !== undefined && e.signedIn !== "app" && e.signedIn !== "landing")
+        error("entry", "entry.signedIn", 'signedIn is "app" or "landing".');
+      if (e.landing !== undefined) href(e.landing, "entry.landing");
+      if (e.start !== undefined) href(e.start, "entry.start");
+      for (const key of ["landing", "start"] as const) {
+        if (e[key] === "/")
+          error("entry", `entry.${key}`, `${key} can't be "/": that is the URL it stands in for.`);
+      }
+      if (
+        e.splash !== undefined &&
+        e.splash !== false &&
+        !["mascot", "logo", "spinner"].includes(e.splash as string)
+      )
+        error("entry", "entry.splash", 'splash is "mascot", "logo", "spinner" or false.');
+      if (e.splash === "logo" && !(isObject(m.app) && m.app.logo))
+        warn(
+          "entry",
+          "entry.splash",
+          "A logo splash needs app.logo (an SVG); without it the spinner plays.",
+        );
+      if (
+        e.minSplash !== undefined &&
+        (typeof e.minSplash !== "number" || e.minSplash < 0 || e.minSplash > 5000)
+      )
+        error("entry", "entry.minSplash", "minSplash is 0 to 5000 ms.");
     }
   }
 
