@@ -658,4 +658,6 @@ export const onceBasicCatalog = new Catalog(
   BASIC_FUNCTIONS,
 );
 
+export type { A2uiAction, A2uiAnswerProps } from "./a2uiAnswer.js";
+export { A2uiAnswer, a2uiReply } from "./a2uiAnswer.js";
 export type { CatalogIssue };

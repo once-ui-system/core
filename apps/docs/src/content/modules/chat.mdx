@@ -2,7 +2,7 @@
 title: "Chat"
 export: "ChatMessage"
 summary: "Building blocks for chat interfaces: message bubbles, a message list that follows the conversation, a composer with send and attach, a typing indicator and inbox rows."
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-18"
 docs: "once-ui/modules/chat.mdx"
 github: "modules/chat/ChatMessage.tsx"
 navLabel: "Chat"
@@ -11,7 +11,7 @@ navTag: "New"
 navTagVariant: "cyan"
 ---
 
-Five components cover the parts every chat has: `ChatMessage`, `ChatMessageList`, `ChatComposer`, `TypingIndicator` and `ConversationItem`. They work for conversations between people and for an assistant that streams its replies.
+`ChatScreen` puts a whole chat together. Under it, five components cover the parts every chat has: `ChatMessage`, `ChatMessageList`, `ChatComposer`, `TypingIndicator` and `ConversationItem`. They work for conversations between people and for an assistant that streams its replies.
 
 <CodeBlock
   marginTop="16"
@@ -50,6 +50,105 @@ Five components cover the parts every chat has: `ChatMessage`, `ChatMessageList`
       label: "Conversation"
     }
   ]}
+/>
+
+## ChatScreen
+
+A whole chat that fills its pane. The messages scroll and open at the newest one, the composer stays at the foot and clears the phone's home indicator, and the messages and composer share a centred reading column. A side panel sits beside the chat on a wide screen and turns into a bottom sheet on a phone; `useChatScreen()` opens it from a button anywhere inside. `empty` takes the list's place while there is nothing to read: a greeting, loading, an error.
+
+Give it a parent with a height. Inside blocks' `AppShell` nothing else is needed: the shell sees the screen and hands it the pane's height, on phones too, so the page stops scrolling and the composer can't scroll away.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`function Progress() {
+  const { setAsideOpen } = useChatScreen();
+  return <Button size="s" variant="secondary" label="Progress" onClick={() => setAsideOpen(true)} />;
+}
+
+<ChatScreen
+  header={<Progress />}
+  aside={<ProgressPanel />}
+  asideTitle="Your progress"
+  empty={messages.length === 0 ? <Welcome /> : undefined}
+  footnote="Answers can be wrong."
+  composer={<ChatComposer onSend={send} loading={working} />}
+>
+  {messages.map((m) =>
+    m.from === "self" ? (
+      <ChatMessage key={m.id} from="self">{m.text}</ChatMessage>
+    ) : (
+      <ChatMessage key={m.id} variant="answer" name="Sol" avatarProps={{ value: "S" }}>
+        <StreamingMarkdown source={m.text} />
+      </ChatMessage>
+    ),
+  )}
+  {working && <WorkingIndicator size="s" />}
+</ChatScreen>`,
+      language: "tsx",
+      label: "ChatScreen",
+    },
+  ]}
+/>
+
+### Answers, reactions and rich answers
+
+- `variant="answer"` is an assistant's reply: no bubble, the full width of the column, the avatar small beside the name, so a table or code block has room on a phone.
+- `reactions` on a `ChatMessage` is opt-in: an add button with the message's actions, then chips under it once someone reacts. The message draws them; save the change in `onReact` and pass the counts back.
+- Rich answers in A2UI v1.0 are opt-in too: `A2uiAnswer` from `@once-ui-system/core/catalog/a2ui` draws the interface a model composed with Once UI components, and a button's action comes back through `onReply` as the person's next message. Load it with `next/dynamic` and `ssr: false`, so a chat without rich answers ships none of the renderer.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`const A2uiAnswer = dynamic(
+  () => import("@once-ui-system/core/catalog/a2ui").then((m) => m.A2uiAnswer),
+  { ssr: false },
+);
+
+<ChatMessage
+  variant="answer"
+  name="Sol"
+  reactions={{ counts: m.reactions, value: m.mine, onReact: (emoji, on) => react(m.id, emoji, on) }}
+  attachments={
+    m.interface && (
+      <A2uiAnswer
+        surfaceId={m.id}
+        components={m.interface.components}
+        data={m.interface.data}
+        onReply={isLatest ? (text) => send({ text, files: [] }) : null}
+      />
+    )
+  }
+>
+  {m.text}
+</ChatMessage>`,
+      language: "tsx",
+      label: "Answer",
+    },
+  ]}
+/>
+
+<PropsTable
+  component="ChatScreen"
+  describe={{
+    composer: "The input at the foot, usually a ChatComposer. It never scrolls away.",
+    header: "A row above the messages: the title, a model picker, the side panel's button.",
+    footnote: "A quiet line under the composer.",
+    empty: "Shown in place of the messages: a greeting, loading, an error.",
+    contentMaxWidth: "The width the messages and composer share, as a CSS length.",
+    listProps: "Props for the ChatMessageList inside.",
+    aside: "A side panel beside the chat, or a bottom sheet on a narrow screen.",
+    asideTitle: "The panel's title, and the sheet's heading.",
+    asideWidth: "The panel's width beside the chat.",
+    asideCollapseBelow: "At or below this breakpoint the panel is a bottom sheet.",
+    asideOpen: "Whether the panel shows. Leave it out to let the screen keep it.",
+  }}
 />
 
 ## ChatMessage
@@ -178,11 +277,12 @@ The same wording is exported as `formatRelativeTime(date, { style, locale })` fo
     retryLabel: "The retry button's label.",
     grouped: "A follow-up from the same author.",
     stack: "Its place in a stack of quick messages from one author. `ChatMessageList` sets it with `stack`.",
-    variant: "A tinted bubble, or a flat row.",
+    variant: "A tinted bubble, a flat row, or an assistant's full-width answer.",
     attachments: "Content under the bubble.",
     footer: "A row under the attachments, such as reactions.",
     actions: "Controls shown on hover or focus.",
     actionsPlacement: "Beside the message, or in a row under it.",
+    reactions: "Emoji reactions, opt-in: counts, the viewer's own and onReact.",
   }}
 />
 
@@ -190,7 +290,7 @@ The same wording is exported as `formatRelativeTime(date, { style, locale })` fo
 
 The scrolling column a conversation lives in. It starts at the newest message and follows new ones, including content that grows on its own like a streamed reply, while the reader is at the bottom. Once they scroll up to read history it stays where they are, and a round arrow button floats over the bottom of the list to take them back down, with a dot when something new arrived meanwhile (`jumpToLatest`, on with `stickToBottom`; `jumpLabel` words it). `onReachStart` fires when they reach the top, to load older messages. The list is a `log` live region, so screen readers announce new messages.
 
-Give it a parent with a fixed or flexible height; it fills the space and scrolls inside it.
+Give it a parent with a fixed or flexible height; it fills the space and scrolls inside it. It also follows sizes that settle late, such as an image or a drawing that loads after the message, and when older messages load above the reader it keeps what they were reading in place.
 
 `stack` draws a quick run of messages from one author as one block: the bubbles close up and round less where they meet, the name and avatar show once, and the time and delivery state show under the last message. Messages stack when they sit next to each other with the same `from`, `name` and `variant`, sent within `stackWithin` minutes (5 by default) of each other. There is nothing to compute per message; the conversation at the top of this page uses it.
 
@@ -204,6 +304,7 @@ Give it a parent with a fixed or flexible height; it fills the space and scrolls
     stackWithin: "The longest gap, in minutes, between two messages that still stack.",
     jumpToLatest: "A button back to the newest message while the reader is scrolled up.",
     jumpLabel: "The jump button's accessible name and tooltip.",
+    contentMaxWidth: "Centre the messages in a column this wide; the scrollbar stays at the edge.",
   }}
 />
 

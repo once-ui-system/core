@@ -87,7 +87,9 @@ const SLICE_MEDIAN = 800;
 // NewsletterSignup, NewsletterSetting) and their labels type.
 // +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
 // +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
-const SLICE_TOTAL = 357_500;
+// +1_100 (18 Dec 2026): ChatScreen's slice, ChatMessage `reactions` and the
+// `answer` variant, ChatMessageList `contentMaxWidth`.
+const SLICE_TOTAL = 358_600;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

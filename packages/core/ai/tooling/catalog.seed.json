@@ -206,6 +206,11 @@
     "tags": ["chat"],
     "pairsWith": ["ChatMessage", "ChatComposer", "TypingIndicator"]
   },
+  "ChatScreen": {
+    "purpose": "A whole chat filling its pane: list opens at the newest, composer pinned, centred column, side panel a sheet on phones",
+    "tags": ["chat", "layout"],
+    "pairsWith": ["ChatMessage", "ChatComposer", "WorkingIndicator"]
+  },
   "Checkbox": {
     "purpose": "Checkbox with label and description, including an indeterminate state",
     "tags": ["form", "settings"],
