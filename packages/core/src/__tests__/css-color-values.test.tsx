@@ -36,8 +36,8 @@ describe("colour props", () => {
     expect(cssColor("red", "data-")).toBe("var(--data-red)");
     // A chart's brand is the theme's brand at the palette's step; a tone and
     // weight is still that role's text colour.
-    expect(cssColor("brand", "data-")).toBe("var(--function-brand-400)");
-    expect(cssColor("accent", "data-")).toBe("var(--function-accent-400)");
+    expect(cssColor("brand", "data-")).toBe("var(--data-brand, var(--function-brand-400))");
+    expect(cssColor("accent", "data-")).toBe("var(--data-accent, var(--function-accent-400))");
     expect(cssColor("brand-strong", "data-")).toBe("var(--brand-on-background-strong)");
   });
 

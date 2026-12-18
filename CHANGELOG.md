@@ -27,6 +27,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- Charts keep a series in the theme's own hue readable. `color: "brand"` or `"accent"` now reads `--data-brand` / `--data-accent`: on a dark page a step too dark to see (a navy brand on a navy surface) is lightened to about 3:1 against the surface, and on a light page a step too pale (a yellow brand) is darkened. Brands that already read keep their colour; browsers without relative colours keep the plain step. A `StyleScope` with its own seed draws its own hue.
 - Light mode's shadows are softer. Each level keeps a faint hairline edge and puts its depth in a wide, light ambient blur instead of a dark contact shadow, so a `Dialog`, a dropdown or a `HoverCard` no longer sits on a hard grey band. Dark mode keeps its shadows, and a section with its own `data-theme` takes that theme's ladder.
 - `Media` `enlarge` draws the enlarged picture in a layer on `<body>`. It used to zoom the picture where it sat, so a scroll pane, an `overflow: hidden` card or a transformed parent clipped it while the backdrop covered the screen (a chat on iPhone). The picture still zooms from its place, keeps its spot in the page, takes focus while open and gives it back on close.
 - blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.
