@@ -8,7 +8,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
 - **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, HelpMenu (blocks), Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, NotificationBell, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
-- **Loading, empty and alerts**: EmptyState, Feedback, LogoLoader, LogoSpinner, MascotLoader, NotificationPanel, NotificationRow, PullToRefresh, Skeleton, Spinner, Toast
+- **Loading, empty and alerts**: AppSplash (blocks), EmptyState, Feedback, LogoLoader, LogoSpinner, MascotLoader, NotificationPanel, NotificationRow, PullToRefresh, Skeleton, Spinner, Toast
 - **Lists and disclosure**: Accordion, AccordionGroup, List, ListItem, Timeline
 - **Images, media and brand marks**: Avatar, Book (blocks), Carousel, CompareImage (/media), Logo, Media, MediaAudioPlayer (/media), MediaLibrary (/media), MediaPicker (/media), MediaVideoPlayer (/media), OgCard, PhotoViewer, Scrubber (/media)
 - **People**: AvatarGroup, User
