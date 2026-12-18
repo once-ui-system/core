@@ -177,6 +177,26 @@ describe("resolveAppNav", () => {
     expect(nav.items.find((i) => i.id === "sites")?.href).toBe("/fjell/sites");
   });
 
+  it("lets a child that shares its group's href win the tie", () => {
+    const m = clone();
+    const [section] = m.nav.sections.filter((s) => s.id !== "top");
+    section.items.push({
+      id: "learn",
+      label: "Learn",
+      icon: "book",
+      href: "/learn",
+      items: [
+        { id: "today", label: "Today", href: "/learn" },
+        { id: "practice", label: "Practice", href: "/learn/practice" },
+      ],
+    });
+    const nav = resolveAppNav(m, { pathname: "/learn", workspace: "fjell" });
+    expect(nav.selected).toBe("today");
+    const learn = nav.items.find((i) => i.id === "learn");
+    expect(learn?.selected).toBe(true);
+    expect(learn?.items?.find((c) => c.id === "today")?.selected).toBe(true);
+  });
+
   it("drops entries behind a feature, a capability or a role, and empty sections", () => {
     const nav = resolveAppNav(appExampleManifest, {
       pathname: "/fjell/home",
