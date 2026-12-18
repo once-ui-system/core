@@ -31,6 +31,7 @@ import { Guests } from "./Guests";
 import { Inputs } from "./Inputs";
 import { Menu } from "./Menu";
 import { Order } from "./Order";
+import { Photos } from "./Photos";
 import { Post } from "./Post";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
@@ -164,6 +165,8 @@ export function App({
     | "inbox"
     | "workspaces"
     | "inputs"
+    | "photos"
+    | "photo-viewer"
     | "gallery";
 }) {
   return (
@@ -191,6 +194,8 @@ export function App({
           <Post />
         ) : screen === "gallery" ? (
           <Gallery />
+        ) : screen === "photos" || screen === "photo-viewer" ? (
+          <Photos open={screen === "photo-viewer"} />
         ) : screen === "inputs" ? (
           <Inputs />
         ) : screen === "workspaces" ? (

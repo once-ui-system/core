@@ -185,6 +185,12 @@ export { NumberInput, type NumberInputProps } from "./components/NumberInput";
 export { OTPInput, type OTPInputProps } from "./components/OTPInput";
 export { Pagination, type PaginationLabels, type PaginationProps } from "./components/Pagination";
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput";
+export {
+  PhotoViewer,
+  type PhotoViewerItem,
+  type PhotoViewerLabels,
+  type PhotoViewerProps,
+} from "./components/PhotoViewer";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar";
 export {
   RadioButton,

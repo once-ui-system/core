@@ -22,6 +22,8 @@ const screen =
   param === "inbox" ||
   param === "workspaces" ||
   param === "inputs" ||
+  param === "photos" ||
+  param === "photo-viewer" ||
   param === "gallery"
     ? param
     : "card";

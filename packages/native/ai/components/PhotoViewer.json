@@ -1,0 +1,24 @@
+{
+ "name": "PhotoViewer",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "Photos full screen on black.",
+ "mixins": [],
+ "props": {
+  "items": "!PhotoViewerItem[]",
+  "index": "number",
+  "defaultIndex": "number = 0",
+  "onIndexChange": "(index: number) => void",
+  "onClose": "!(index: number) => void",
+  "labels": "PhotoViewerLabels",
+  "getOrigin": "unknown",
+  "scrollToOrigin": "boolean",
+  "deepLink": "string",
+  "unoptimized": "boolean",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "PhotoViewerItem": "{ src: string; alt: string; title?: string; caption?: string; width?: number; height?: number }",
+  "PhotoViewerLabels": "{ dialog?: string; close?: string; previous?: string; next?: string; counter?: (current: number, total: number) => string; error?: string; retry?: string }"
+ }
+}
