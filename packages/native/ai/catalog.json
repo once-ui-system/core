@@ -13,6 +13,7 @@
   "Breadcrumbs": {"purpose":"Where the current screen sits, as a trail of links that wraps onto more lines when it is longer than the screen is wide."},
   "Button": {"purpose":"Action button with variants, sizes, prefix/suffix icons and a loading state; onPress runs it"},
   "Card": {"purpose":"Pressable surface (onPress), with every Flex prop; a static panel is a Column with background, border and radius instead"},
+  "Carousel": {"purpose":"Slides that page with a swipe, with bars or thumbnails under them."},
   "ChatComposer": {"purpose":"The input bar under a conversation, a field that grows with the draft, the picked files, and send."},
   "ChatMessage": {"purpose":"One message in a conversation, with its bubble, author, time and delivery state."},
   "ChatMessageList": {"purpose":"The scrolling column a conversation lives in."},

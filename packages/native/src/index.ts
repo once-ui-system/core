@@ -16,6 +16,12 @@ export {
 } from "./components/Button";
 export { Card, type CardProps } from "./components/Card";
 export {
+  Carousel,
+  type CarouselItem,
+  type CarouselProps,
+  type CarouselThumbnail,
+} from "./components/Carousel";
+export {
   ChatComposer,
   type ChatComposerAttachment,
   type ChatComposerMessage,

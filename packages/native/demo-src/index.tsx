@@ -23,7 +23,8 @@ const screen =
   param === "workspaces" ||
   param === "inputs" ||
   param === "photos" ||
-  param === "photo-viewer"
+  param === "photo-viewer" ||
+  param === "gallery"
     ? param
     : "card";
 const root = document.getElementById("root");
