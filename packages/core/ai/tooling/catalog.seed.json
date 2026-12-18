@@ -54,6 +54,11 @@
     "tags": ["auth", "forms", "app"],
     "pairsWith": ["AppShell", "SettingsDialog"]
   },
+  "AppSplash": {
+    "purpose": "Opening splash from app.json's entry: mascot, logo or spinner",
+    "tags": ["feedback", "app"],
+    "pairsWith": ["AppShell", "MascotLoader"]
+  },
   "AlarmList": {
     "purpose": "Alarms in working order with priority, state in words and Acknowledge",
     "tags": ["data", "feedback"],

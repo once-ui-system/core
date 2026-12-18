@@ -31,6 +31,7 @@ export const appExampleManifest: AppManifest = {
     legal: { terms: "/terms-of-use", privacy: "/privacy-policy" },
     layout: "centered",
   },
+  entry: { splash: "mascot" },
   nav: {
     rail: "icons",
     sections: [
