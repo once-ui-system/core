@@ -1,0 +1,93 @@
+---
+title: "Carousel"
+summary: "Swipeable slides with line or thumbnail indicators, arrows and autoplay."
+updatedAt: "2026-12-17"
+docs: "once-ui/native/components/carousel.mdx"
+github: "packages/native/src/components/Carousel.tsx"
+navLabel: "Carousel"
+navIcon: "components"
+---
+
+`Carousel` shows one slide at a time in a box with a set aspect ratio. People swipe between slides, which snap into place. A string slide is drawn with [Media](/native/components/media); any other node is shown as it is. Props mirror the [web Carousel](/components/carousel).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Carousel } from "@once-ui-system/native";
+
+export function VanPhotos() {
+  return (
+    <Carousel
+      items={[
+        { slide: "https://example.com/van-front.jpg", alt: "The van at dusk" },
+        { slide: "https://example.com/van-bed.jpg", alt: "The bed made up" },
+        { slide: "https://example.com/van-kitchen.jpg", alt: "The kitchen" },
+      ]}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Carousel"
+  }
+]} />
+
+## Thumbnails and arrows
+
+`indicator="thumbnail"` puts a row of small slides under the carousel; tap one to go to it. `controls` adds previous and next buttons over the slides, which wrap around at either end.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Carousel } from "@once-ui-system/native";
+
+export function Gallery({ photos }: { photos: { src: string; alt: string }[] }) {
+  return (
+    <Carousel
+      items={photos.map((p) => ({ slide: p.src, alt: p.alt }))}
+      indicator="thumbnail"
+      thumbnail={{ height: 56 }}
+      controls
+      aspectRatio="4 / 3"
+      defaultIndex={1}
+      onIndexChange={(index) => console.log(index)}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Thumbnails and arrows"
+  }
+]} />
+
+## Autoplay
+
+`play={{ auto: true, interval: 4000 }}` moves to the next slide every four seconds. It stops for good once the person drags, and stays off when the device asks for reduced motion.
+
+## Accessibility
+
+The carousel is an adjustable element: screen reader users swipe up or down on it to change slides, and the new position ("2 / 3") is announced. Each line bar and thumbnail is a button with its slide number and a selected state.
+
+## Differences from the web
+
+- Paging uses a horizontal `ScrollView` with `pagingEnabled`, so swipes follow the platform's own snapping. `mode` is accepted for parity and ignored.
+- `controls` defaults to `false`: on a phone swiping is the main gesture.
+- Slides render once the carousel knows its width (after the first layout).
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ slide: string \| ReactNode; alt?: string }[]` | | The slides. A string is an image URL. |
+| `indicator` | `"line" \| "thumbnail" \| false` | `"line"` | What shows under the slides. |
+| `controls` | `boolean` | `false` | Previous and next buttons over the slides. |
+| `aspectRatio` | `string` | `"16 / 9"` | Ratio of the slide box. |
+| `stretch` | `boolean` | `false` | Fills the parent's height instead of using `aspectRatio`. |
+| `radius` | `RadiusSize` | `"l"` | Corner radius of the slide box. |
+| `thumbnail` | `{ height?: number }` | `{ height: 56 }` | Size of the thumbnail row. |
+| `defaultIndex` | `number` | `0` | The slide shown first. |
+| `onIndexChange` | `(index: number) => void` | | Called when the slide changes. |
+| `play` | `{ auto?: boolean; interval?: number }` | | Autoplay, interval in milliseconds (default 3000). |
+| `mode` | `string` | | Accepted for parity with the web, ignored. |
+| `style` | `StyleProp<ViewStyle>` | | Style of the outer column. |
+| `testID` | `string` | | Test id of the outer column. |
