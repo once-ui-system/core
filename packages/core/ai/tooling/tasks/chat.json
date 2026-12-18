@@ -3,6 +3,7 @@
   "title": "Chat UI",
   "description": "An assistant or team chat: conversation list, thread with a typing or working state, composer with send and attach, the assistant's Mascot, every loading, empty and error state",
   "components": [
+    "ChatScreen",
     "ChatMessageList",
     "ChatMessage",
     "ChatComposer",
