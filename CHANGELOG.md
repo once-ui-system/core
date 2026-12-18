@@ -22,7 +22,6 @@ item (see `ROADMAP.md`, Week 4).
 - **app.json `entry`** (blocks): what `/` is. `appEntryRoute(manifest, { pathname, signedIn })` is the app proxy's one call: someone with a session cookie gets the start page at `/` (a rewrite, so the landing page stays prerendered for everyone else), and a visitor who asks for the landing alias (`/home`) gets an uncached 308 to `/`, so crawlers index one URL. `<AppSplash app entry onComplete ready>` plays on the start page by `entry.splash`: the app's `MascotLoader`, its logo drawing in (`LogoLoader`), a spinner, or nothing, for at least `entry.minSplash` (1,200 ms). Replaces the hand-built `/start` and `/home` in Sigilio, Tavilio and Mochio.
 - `TabBarMore` takes `look="launcher"`: on a phone, More opens a full page of big two-column tiles (the place's name top left, its icon bottom left in a solid colour, `hue` per place or a palette in turn) with a search pill above the tab bar that filters them. `searchLabel` names the pill. The sheet stays the default. blocks: app.json `phone.moreLook: "launcher"` turns it on, and a nav item's `hue` picks its tile colour from core's schemes.
 - `Markdown` and `StreamingMarkdown` take `size`: `"m"` for an article's body text, `"s"` for a chat message's (body-s in the surrounding text's colour and line height, close spacing, short headings, no heading anchors). Inside a `ChatMessage` they use `"s"` without being told, so an AI reply reads like the messages around it.
-- blocks: `phone.topBar` in app.json says what `AppShell` puts at the end of the phone's top bar: `["help", "account"]` adds the person's avatar after Help, last for balance, opening the account menu. Help and the avatar now sit 4px apart like the header's own icons, and the top bar sticks only once the page has scrolled, so iOS Safari's blur under the status bar no longer shows at the top of a page.
 - blocks: newsletter blocks. `NewsletterOptIn` is the unticked consent box for a sign-up form, `NewsletterSignup` an email field and Subscribe as a landing card (or `variant="plain"`), with a bot trap field on by default, run by `onSubscribe(email)` or a form `action`, and `NewsletterSetting` the account settings row (a `Setting` with a `Switch`). English labels by default, `newsletterLabelsHu` in Hungarian. Subscribing stays in the app.
 - `ThemeProvider` takes `tint` (`"neutral" | "brand" | "accent"`), written to `<html>` as `data-tint`, kept with the other style choices and applied by `ThemeInit` before the first paint. blocks: `StylePanel`'s Color group has a Tint row (`StylePanelTint`, option labels in `labels.options.tint`), and app.json's `appearance.tint` sets an app's tint, which people may change in Settings › Appearance with `userAdjustable` (en and hu labels).
 
@@ -33,9 +32,18 @@ item (see `ROADMAP.md`, Week 4).
 - blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.
 - `Sidebar` folded to its icon rail: a `Logo` with a mark shows the mark alone (the name stays for screen readers), so the wordmark no longer peeks past the rail's edge; a `NavGroup`'s menu trigger keeps to the rail's column, so its selected pill is the icon's width instead of being cut at the edge; and a `NavSection` heading leaves its space with no divider line, as the labels set sections apart when open.
 - `NotificationBell` opens its panel as a panel, not as a listbox. Dropdown wrapped the `NotificationPanel` in `role="listbox"` with no option inside (axe `aria-required-children`, critical) and the bell announced a listbox; the bell now says it opens a dialog and Tab moves through the rows, as before.
+- `Dropdown` (and the context menu) keep a `StyleScope`'s look in the panel they portal to the page body: its theme, border, brand and custom scheme, as `Drawer` and `HeaderMenu` already did. A dropdown in a dark, rounded scope on a light, playful page drew a light panel with the page's corners.
+
+## [3.7.1] - 2026-12-17
+
+### Added
+
+- blocks: `phone.topBar` in app.json says what `AppShell` puts at the end of the phone's top bar: `["help", "account"]` adds the person's avatar after Help, last for balance, opening the account menu. Help and the avatar now sit 4px apart like the header's own icons, and the top bar sticks only once the page has scrolled, so iOS Safari's blur under the status bar no longer shows at the top of a page.
+
+### Fixed
+
 - In a `Sortable` list with `handle`, a row's own text is selectable again. Only the grip blocks selection now; without `handle` the whole row still does, since a press and hold picks it up.
 - `useTextStream` keeps revealing text after a remount mid-reveal, as React Strict Mode does in development. Text fed with `append()` stayed empty there, because the hook still thought a cancelled frame was coming.
-- `Dropdown` (and the context menu) keep a `StyleScope`'s look in the panel they portal to the page body: its theme, border, brand and custom scheme, as `Drawer` and `HeaderMenu` already did. A dropdown in a dark, rounded scope on a light, playful page drew a light panel with the page's corners.
 
 ## [3.7.0] - 2026-12-16
 
