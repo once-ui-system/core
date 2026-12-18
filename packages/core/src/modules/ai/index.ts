@@ -13,7 +13,6 @@ export type { MascotEffect, MascotLook, MascotMood, MascotProps, MascotState } f
 export { Mascot, mascotLook } from "./Mascot.js";
 export type { MascotLoaderPhase, MascotLoaderProps } from "./MascotLoader.js";
 export { MascotLoader } from "./MascotLoader.js";
-export { mascotStateArt } from "./mascotStateArt.js";
 export type {
   MascotIdentity,
   MascotIdentityLayer,
@@ -35,6 +34,7 @@ export {
   MASCOT_SKIN_SOURCE,
   useMascotSkin,
 } from "./mascotSkin.js";
+export { mascotStateArt } from "./mascotStateArt.js";
 export type { MascotSvgOptions } from "./mascotSvg.js";
 export { mascotDataUrl, mascotSvg } from "./mascotSvg.js";
 export type { MascotSeedReading } from "./mascotWords.js";

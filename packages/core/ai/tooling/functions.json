@@ -111,12 +111,6 @@
    "signature": "(seed: string | number, options?: { canonical?: boolean }) => MascotLook",
    "doc": "A whole look from a seed: a user id, a product name, any string or number."
   },
-  "mascotStateArt": {
-   "group": "modules",
-   "kind": "function",
-   "signature": "(look?: Omit<MascotProps, \"mood\" | \"state\" | \"size\">) => StateArt",
-   "doc": "A `StateArt` that draws the app's mascot with a mood per kind: happy when a list is empty, sad on an error, confused on a missing page, asleep offline, sceptical without access."
-  },
   "MASCOT_IDENTITIES": {
    "group": "modules",
    "kind": "value",
@@ -174,6 +168,12 @@
    "kind": "hook",
    "signature": "(username: string | undefined, source?: string) => { skin: MascotSkin | null; ready: boolean; }",
    "doc": "A username's skin for a component: `ready` turns true when it arrived, or failed, or took longer than a moment, so the mascot never stays hidden."
+  },
+  "mascotStateArt": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(look?: Omit<MascotProps, \"mood\" | \"state\" | \"size\">) => StateArt",
+   "doc": "A `StateArt` that draws the app's mascot with a mood per kind: happy when a list is empty, sad on an error, confused on a missing page, asleep offline, sceptical without access."
   },
   "mascotDataUrl": {
    "group": "modules",
@@ -798,6 +798,12 @@
    "signature": "() => Readonly<OgRoutes>",
    "doc": "The Open Graph routes in effect: the nearest `OgRoutesProvider`'s, or the defaults."
   },
+  "useStateArt": {
+   "group": "contexts",
+   "kind": "hook",
+   "signature": "() => StateArt | null",
+   "doc": "The nearest `StateArtProvider`'s picture function, or `null`."
+  },
   "useTheme": {
    "group": "contexts",
    "kind": "hook",
@@ -817,12 +823,6 @@
    "group": "contexts",
    "kind": "hook",
    "signature": "() => ToastContextProps"
-  },
-  "useStateArt": {
-   "group": "contexts",
-   "kind": "hook",
-   "signature": "() => StateArt | null",
-   "doc": "The nearest `StateArtProvider`'s picture function, or `null`."
   },
   "createMdxComponents": {
    "group": "mdx",

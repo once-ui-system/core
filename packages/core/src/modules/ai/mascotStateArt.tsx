@@ -20,9 +20,7 @@ const SIZE: Record<StateArtSize, MascotProps["size"]> = { s: "3.5rem", m: "5.5re
  *
  *     <StateArtProvider art={mascotStateArt({ seed: "sigilio" })}>
  */
-export function mascotStateArt(
-  look: Omit<MascotProps, "mood" | "state" | "size"> = {},
-): StateArt {
+export function mascotStateArt(look: Omit<MascotProps, "mood" | "state" | "size"> = {}): StateArt {
   return (kind, size) => {
     const pose = POSE[kind];
     return (
