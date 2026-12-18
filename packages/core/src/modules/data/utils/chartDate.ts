@@ -1,4 +1,4 @@
-import { format, parseISO } from "date-fns";
+import { format, parseISO } from "./dates.js";
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 

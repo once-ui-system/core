@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { type BreakpointKey, useLayout } from "../contexts/LayoutProvider.js";
 import { isRtl, readingKey } from "../internal/direction.js";
 import { useScrollableTabStop } from "../internal/scrollableTabStop.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
 import { SegmentedControl } from "./SegmentedControl.js";

@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { useAdapters } from "../contexts/AdapterProvider.js";
 import type { CSSUnit } from "../types.js";
+import classNames from "../utils/cx.js";
 import { cssLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";

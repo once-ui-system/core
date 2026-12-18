@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import React, { CSSProperties, useCallback, useEffect, useRef } from "react";
 import { useInViewport } from "../hooks/useInViewport.js";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import type { CSSUnit } from "../types.js";
+import classNames from "../utils/cx.js";
 import { cssLength as length } from "../utils/layoutClasses.js";
 import { Flex } from "./Flex.js";
 import styles from "./Mask.module.scss";

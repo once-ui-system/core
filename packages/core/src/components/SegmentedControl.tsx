@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAgentControl } from "../internal/agentRegistry.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import { readingKey } from "../internal/direction.js";
 import { revealInStrip } from "../internal/revealInStrip.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import { Scroller } from "./Scroller.js";
 import styles from "./SegmentedControl.module.scss";

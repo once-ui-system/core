@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Column } from "../../components/Column.js";
@@ -10,6 +9,7 @@ import { Icon } from "../../components/Icon.js";
 import { OptionRoleContext } from "../../components/OptionRoleContext.js";
 import { Text } from "../../components/Text.js";
 import dirStyles from "../../internal/Direction.module.scss";
+import classNames from "../../utils/cx.js";
 import type { MenuGroup, MenuLink } from "./MegaMenu.js";
 import styles from "./MegaMenuDrill.module.scss";
 

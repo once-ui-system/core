@@ -1,7 +1,7 @@
-import classNames from "clsx";
 import type React from "react";
 import type { ElementType, ReactNode } from "react";
 import type { PolymorphicComponent, PolymorphicProps } from "../interfaces.js";
+import classNames from "../utils/cx.js";
 import styles from "./VisuallyHidden.module.scss";
 
 /**

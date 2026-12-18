@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   createContext,
@@ -21,6 +20,7 @@ import { useLabels } from "../internal/localeLabels.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { useHoverExpand } from "../internal/useHoverExpand.js";
+import classNames from "../utils/cx.js";
 import { serializeSidebarCookie, sidebarCookieName } from "../utils/sidebarCookie.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";

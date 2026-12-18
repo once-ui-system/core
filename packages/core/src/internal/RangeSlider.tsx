@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Column } from "../components/Column.js";
 import { Row } from "../components/Row.js";
 import { Text } from "../components/Text.js";
+import classNames from "../utils/cx.js";
 import { type ChangeDetails, reportChange } from "./changeDetails.js";
 import { isRtl } from "./direction.js";
 import styles from "./RangeSlider.module.scss";

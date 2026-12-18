@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { Button, type ButtonProps } from "./Button.js";
 import styles from "./ConfirmButton.module.scss";
 import { VisuallyHidden } from "./VisuallyHidden.js";

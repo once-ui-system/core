@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Flex } from "../../components/Flex.js";
 import type { LeafPropsOf } from "../../interfaces.js";
 import type { CSSUnit } from "../../types.js";
+import classNames from "../../utils/cx.js";
 import { tokenLength } from "../../utils/layoutClasses.js";
 import { accessoryLayers, isMascotAccessory, type MascotAccessory } from "./accessories.js";
 import { type AudioLevelSource, createAudioMeter } from "./audioLevel.js";

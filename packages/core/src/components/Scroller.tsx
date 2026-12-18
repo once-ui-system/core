@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, { useEffect, useRef, useState } from "react";
 import dirStyles from "../internal/Direction.module.scss";
 import { isRtl } from "../internal/direction.js";
@@ -9,6 +8,7 @@ import { Marquee } from "../internal/Marquee.js";
 import { prefersReducedMotionNow } from "../internal/reducedMotion.js";
 import { ScrollTrack, type ScrollTrackControlPlacement } from "../internal/ScrollTrack.js";
 import type { RadiusSize, Speed } from "../types.js";
+import classNames from "../utils/cx.js";
 import type { Column } from "./Column.js";
 import { BaseColor, Fade } from "./Fade.js";
 import { Flex } from "./Flex.js";

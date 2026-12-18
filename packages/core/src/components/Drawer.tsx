@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, type RefObject, useCallback, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { useOverlay } from "../internal/useOverlay.js";
 import { useSwipeToClose } from "../internal/useSwipeToClose.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import styles from "./Drawer.module.scss";
 import { Flex } from "./Flex.js";

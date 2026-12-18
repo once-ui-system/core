@@ -1,12 +1,12 @@
 "use client";
 
 import { Flex, type Speed, useReducedMotion } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./GradientFx.module.scss";
 import { canvasColor, watchTheme } from "./internal/canvasStage.js";
 import { cssColor } from "./internal/cssColor.js";
+import classNames from "./internal/cx.js";
 import { prefersReducedMotionNow } from "./internal/reducedMotion.js";
 import { createShaderStage, rgbOf, supportsWebGL } from "./internal/shaderStage.js";
 import { speedFactor } from "./internal/speed.js";

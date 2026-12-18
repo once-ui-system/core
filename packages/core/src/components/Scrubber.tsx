@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SpacingToken, Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import type { Flex } from "./Flex.js";
 import { Row } from "./Row.js";

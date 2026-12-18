@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -9,6 +8,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useLabels } from "../../internal/localeLabels.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Canvas.module.css";
 import { useCanvas } from "./CanvasContext.js";
 import {
