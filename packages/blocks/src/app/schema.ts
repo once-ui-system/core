@@ -2,6 +2,7 @@ import { authLayouts, authMethods } from "../auth/types.js";
 import {
   appAppearanceValues,
   appFootItems,
+  appHues,
   appMoreFootItems,
   appSlotNames,
   appTopBarItems,
@@ -174,6 +175,10 @@ export const appManifestSchema = {
                     id: { type: "string" },
                     label,
                     icon: { type: "string", description: "A core IconName." },
+                    hue: {
+                      enum: [...appHues],
+                      description: "The icon's colour on the phone launcher.",
+                    },
                     href,
                     ...gate,
                     items: {
@@ -202,6 +207,7 @@ export const appManifestSchema = {
       properties: {
         tabBar: { type: "array", items: { type: "string" }, maxItems: 4 },
         more: { type: "boolean" },
+        moreLook: { enum: ["sheet", "launcher"] },
         style: { enum: ["floating", "docked"] },
         onScroll: { enum: ["shrink", "hide", "none"] },
         pullToRefresh: { type: "boolean" },

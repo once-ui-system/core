@@ -821,12 +821,15 @@ export function AppShell({
           {manifest.phone.more ? (
             <TabBarMore
               label={labels.more}
+              look={manifest.phone.moreLook ?? "sheet"}
+              searchLabel={labels.search}
               places={rest.map((item) => ({
                 href: item.href,
                 icon: item.icon,
                 label: item.label,
                 selected: item.selected,
                 group: sectionOf.get(item.id),
+                hue: item.hue,
               }))}
               footer={phoneFoot}
             />

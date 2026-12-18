@@ -48,7 +48,9 @@ const BUNDLES: Record<string, number> = {
 // 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
 // ascending, descending) in TableLabels.
 // 7,200 (16 Dec 2026): app.json `phone.topBar` in AppShell's slice.
-const SLICE_MAX = 7_200;
+// 7,500 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
+// AppShell's slice (the phone launcher).
+const SLICE_MAX = 7_500;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -87,7 +89,9 @@ const SLICE_MEDIAN = 800;
 // NewsletterSignup, NewsletterSetting) and their labels type.
 // +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
 // +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
-const SLICE_TOTAL = 357_500;
+// +600 (18 Dec 2026): TabBarMore `look` and `searchLabel`, and app.json
+// `phone.moreLook` and the nav item `hue` (the phone launcher).
+const SLICE_TOTAL = 358_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
