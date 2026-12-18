@@ -1,9 +1,10 @@
 import { type ColorScheme, Row } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import styles from "./Banner.module.scss";
 import { BannerClose } from "./BannerClose.js";
+import classNames from "./internal/cx.js";
+import { safeHref } from "./internal/safeHref.js";
 
 interface BannerProps extends React.ComponentProps<typeof Row> {
   /** `solid` is a flat brand strip; `mesh` is a soft, blurred gradient wash
@@ -83,7 +84,7 @@ const Banner = ({
       {link ? (
         <span className={styles.content}>
           {children}{" "}
-          <a className={styles.link} href={link.href}>
+          <a className={styles.link} href={safeHref(link.href)}>
             {link.label}
           </a>
         </span>

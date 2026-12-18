@@ -8,6 +8,7 @@ import {
   AuthError,
   AuthFlow,
   type AuthManifest,
+  authHref,
   authLabelsHu,
   betterAuthAdapter,
   checkAppManifest,
@@ -171,6 +172,43 @@ describe("AuthFlow", () => {
     );
     expect(screen.getByRole("heading", { name: "Sign in to Halden" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Sign up" })).toBeNull();
+    // A sign-up link on a closed flow says so, and still names a way in.
+    expect(screen.getAllByText(/Sign-up is by invitation for now\./).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Ask your team for an invitation\./).length).toBeGreaterThan(0);
+  });
+
+  it("points to the access page while sign-up is closed", () => {
+    render(
+      <AuthFlow
+        manifest={manifest({ signUp: false, access: { href: "/request-access" } })}
+        adapter={createDemoAuthAdapter({ latency: 0 })}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Request access" })).toHaveAttribute(
+      "href",
+      "/request-access",
+    );
+  });
+
+  it("opens sign-up from ?signup and ?view=signup", async () => {
+    for (const search of ["?signup", "?view=signup"]) {
+      window.history.replaceState(null, "", `/auth${search}`);
+      const { unmount } = render(
+        <AuthFlow manifest={manifest()} adapter={createDemoAuthAdapter({ latency: 0 })} />,
+      );
+      expect(
+        await screen.findByRole("heading", { name: "Create your account" }),
+      ).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("builds CTA links to a view", () => {
+    expect(authHref({}, "sign-up")).toBe("/auth?view=sign-up");
+    expect(authHref({ signIn: "/login" }, "sign-up", "/app")).toBe(
+      "/login?view=sign-up&next=%2Fapp",
+    );
+    expect(authHref({ signIn: "/login" })).toBe("/login");
   });
 
   it("sends a link with a code, and signs in with the code", async () => {
@@ -282,6 +320,21 @@ describe("auth spec", () => {
     expect(paths).toContain("auth.methods[1]");
     expect(paths).toContain("auth.layout");
     expect(paths).toContain("auth.legal.terms");
+  });
+
+  it("warns when sign-up is closed with no way in", () => {
+    const base = {
+      version: 1,
+      app: { name: "X", home: "/" },
+      nav: { rail: "full", sections: [{ id: "a", items: [] }] },
+    };
+    const closed = checkAppManifest({ ...base, auth: { signIn: "/auth", signUp: false } }, {});
+    expect(closed.warnings.map((w) => w.path)).toContain("auth.access");
+    const open = checkAppManifest(
+      { ...base, auth: { signIn: "/auth", signUp: false, access: { href: "/waitlist" } } },
+      {},
+    );
+    expect(open.warnings.map((w) => w.path)).not.toContain("auth.access");
   });
 });
 

@@ -236,6 +236,10 @@ export const fr: LocaleLabels = {
     clearFilters: "Effacer les filtres",
     results: (count) => (count === 1 ? "1 résultat" : `${count} résultats`),
     edit: "Modifier",
+    sortBy: "Trier par",
+    sortNone: "Ordre par défaut",
+    ascending: "croissant",
+    descending: "décroissant",
   },
   tagInput: {
     remove: (tag) => `Retirer l’étiquette ${tag}`,

@@ -93,6 +93,7 @@ export default function RootLayout() {
 ### ThemeProvider
 Root provider: core's style options with core's defaults (theme, brand, neutral, solid, border, scaling…), plus fonts and the screen's safe-area insets
 - theme?: Theme = "system" — `"system"` follows the device's appearance.
+- onThemeChange?: (theme: Theme) => void — Called with the theme a person picks, so the app can store it (in AsyncStorage, say) and pass it back as `theme` on the next launch: a phone has no `localStorage` for the provider to keep it in, as the web's does.
 - defaultTheme?: Theme = "dark" — The theme `"system"` falls back to when the device reports no appearance.
 - transition?: "all" | "micro" | "macro" — Web only: taken so a web app's `once-ui.config` style spreads in unchanged, and otherwise ignored.
 - brand?: Schemes | "custom" — `"custom"` reads `brandSeed` or `brandScale`, as `data-brand="custom"` does on the web.
@@ -233,6 +234,7 @@ Also takes React Native's ViewProps.
 - `useNavStyle`: `(): { inNav: boolean; sizes: { readonly height: "32"; readonly x: "8"; readonly gap: "2"; readonly iconGap: "8"; readonly text: "s"; readonly section: "xs"; readonly inset: "12"; } | { readonly height: "40"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; } | { readonly height: "48"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; }; density: NavDensity; variant: NavVariant; rail: boolean; tabs: boolean; }`
 - `useToast`: `(): ToastContextValue`
 - `useTheme`: `(): OnceTheme`
+- `useThemeChoice`: `(): ThemeChoice`
 
 ## Mixins
 

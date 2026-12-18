@@ -14,6 +14,7 @@ import {
   NavItem,
   NavSection,
   Option,
+  PullToRefresh,
   Row,
   Sidebar,
   SidebarContent,
@@ -25,12 +26,14 @@ import {
   TabBar,
   TabBarItem,
   TabBarMore,
+  TabBarSidebarTrigger,
   Text,
   useNavStyle,
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import { Fragment, type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
+import classNames from "../internal/cx.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
@@ -39,6 +42,8 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
+import styles from "./AppShell.module.scss";
+import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
@@ -72,6 +77,8 @@ export interface AppShellAdapters {
   notifications?: { unread: number; panel?: ReactNode };
   /** Opens the Chirio widget on its feedback form or its changelog. */
   onFeedback?: (view: "feedback" | "changelog") => void;
+  /** There is changelog news this person hasn't opened: a dot on Help and What's new. */
+  feedbackUnread?: boolean;
   onSignOut?: () => void;
   /** The app's own ⌘K entries, for a source the manifest names beyond nav, workspaces and settings. */
   commands?: Record<string, KbarItem[]>;
@@ -84,6 +91,8 @@ export interface AppShellAdapters {
   /** Loads and keeps appearance choices on the person's account (`appearance.persist: "account"`). */
   preferences?: AppAppearancePreferences;
   accent?: { current: string; onChange: (name: string) => void };
+  /** `phone.pullToRefresh`'s reload (`router.refresh`); left out, the page reloads. */
+  onRefresh?: () => unknown;
 }
 
 export interface AppShellProps {
@@ -152,6 +161,10 @@ function RailIcon({ name, count }: { name: IconName; count?: number }) {
   );
 }
 
+function UnreadDot() {
+  return <Row width="8" height="8" radius="full" solid="brand-strong" aria-hidden />;
+}
+
 const NO_ADAPTERS: AppShellAdapters = {};
 const NO_SLOTS: Record<string, ReactNode> = {};
 
@@ -171,6 +184,19 @@ const initials = (name: string) =>
     .join("")
     .slice(0, 2)
     .toUpperCase();
+
+/** Whether the window has scrolled from the top (phones scroll the page). */
+function usePageScrolled(watch: boolean) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!watch) return;
+    const read = () => setScrolled(window.scrollY > 0);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, [watch]);
+  return scrolled;
+}
 
 /**
  * The whole signed-in frame from an `app.json`: core's Sidebar as an icon rail
@@ -250,7 +276,7 @@ export function AppShell({
           group,
           icon: "brush",
           label: labels.appearance,
-          keywords: [labels.theme, labels.density, labels.scaling],
+          keywords: [labels.theme, labels.density, labels.scaling, labels.mobileSize],
           content: (
             <AppAppearance
               appearance={manifest.appearance}
@@ -376,6 +402,7 @@ export function AppShell({
           value="changelog"
           label={labels.changelog}
           prefix={<Icon name="megaphone" size="s" onBackground="neutral-weak" />}
+          suffix={adapters.feedbackUnread ? <UnreadDot /> : undefined}
           onClick={() => adapters.onFeedback?.("changelog")}
         />
       ) : null}
@@ -446,45 +473,53 @@ export function AppShell({
 
   const unread = adapters.notifications?.unread ?? 0;
   const aboveFoot = slot("rail.aboveFoot");
-  const footRows = (
+  // The rail's foot; the More sheet passes what it repeats (`phone.moreFoot`).
+  const footRowsOf = (show: (id: AppFootItem) => boolean, withAbove: boolean) => (
     <Nav density="compact" gap="4" aria-label={labels.more}>
-      {aboveFoot ? <OpenRailOnly>{aboveFoot}</OpenRailOnly> : null}
-      {help ? (
+      {withAbove && aboveFoot ? <OpenRailOnly>{aboveFoot}</OpenRailOnly> : null}
+      {help && show("help") ? (
         <Dropdown
           fillWidth
           openOn="hover"
           placement={placement}
-          trigger={<NavItem icon="help" label={labels.help} />}
+          trigger={
+            <NavItem
+              icon={adapters.feedbackUnread ? undefined : "help"}
+              prefix={adapters.feedbackUnread ? <RailIcon name="help" count={1} /> : undefined}
+              label={labels.help}
+              indicator={adapters.feedbackUnread}
+            />
+          }
         >
           <Column padding="4" gap="2" minWidth="14rem">
             {helpOptions}
           </Column>
         </Dropdown>
-      ) : (
+      ) : help ? null : (
         <>
-          {foot.has("feedback") && adapters.onFeedback ? (
+          {show("feedback") && adapters.onFeedback ? (
             <NavItem
               icon="lightbulb"
               label={labels.feedback}
               onClick={() => adapters.onFeedback?.("feedback")}
             />
           ) : null}
-          {foot.has("changelog") && adapters.onFeedback ? (
+          {show("changelog") && adapters.onFeedback ? (
             <NavItem
               icon="megaphone"
               label={labels.changelog}
               onClick={() => adapters.onFeedback?.("changelog")}
             />
           ) : null}
-          {foot.has("docs") && manifest.docs ? (
+          {show("docs") && manifest.docs ? (
             <NavItem icon="book" label={labels.docs} href={manifest.docs} />
           ) : null}
-          {foot.has("search") ? (
+          {show("search") ? (
             <NavItem icon="search" label={labels.search} onClick={() => setSearchOpen(true)} />
           ) : null}
         </>
       )}
-      {foot.has("notifications") && manifest.notifications?.bell !== false ? (
+      {show("notifications") && manifest.notifications?.bell !== false ? (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -501,10 +536,10 @@ export function AppShell({
           )}
         </Dropdown>
       ) : null}
-      {foot.has("settings") && sections.length > 0 ? (
+      {show("settings") && sections.length > 0 ? (
         <NavItem icon="settings" label={labels.settings} onClick={() => settings.openSettings()} />
       ) : null}
-      {foot.has("account") ? (
+      {show("account") ? (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -513,11 +548,15 @@ export function AppShell({
             <NavItem
               label={user?.name ?? labels.account}
               prefix={
-                <Avatar
-                  size="xs"
-                  src={user?.avatar}
-                  value={user ? initials(user.name) : undefined}
-                />
+                // As wide as a nav icon, so the avatar sits on the folded
+                // rail's centre line with the icons above it.
+                <Row width="16" horizontal="center">
+                  <Avatar
+                    size="xs"
+                    src={user?.avatar}
+                    value={user && !user.avatar ? initials(user.name) : undefined}
+                  />
+                </Row>
               }
             />
           }
@@ -527,6 +566,7 @@ export function AppShell({
       ) : null}
     </Nav>
   );
+  const footRows = footRowsOf((id) => foot.has(id), true);
 
   const header = adapters.workspaces ? (
     <WorkspaceSwitcher
@@ -563,6 +603,80 @@ export function AppShell({
     .map((id) => nav.items.find((item) => item.id === id))
     .filter((item): item is ResolvedNavItem => !!item);
   const rest = nav.items.filter((item) => !tabIds.includes(item.id));
+  // On the More sheet, each place sits under its Sidebar section's label.
+  const sectionOf = new Map(
+    nav.sections.flatMap((section) =>
+      section.items.map((item) => [item.id, section.label] as const),
+    ),
+  );
+  // The Sidebar is a sheet on phones that nothing else opens, so its header (workspace) and
+  // foot (account, help) go under More's tiles.
+  // `phone.moreFoot` trims that when the app's own top bar already holds some of it.
+  const moreFoot = manifest.phone?.moreFoot ? new Set<string>(manifest.phone.moreFoot) : null;
+  // Help has its own button in the phone's top bar, so More never repeats it.
+  const inMore = (id: string) => id !== "help" && (!moreFoot || moreFoot.has(id));
+  const mainHeader = slot("main.header");
+  const phoneHelp =
+    help && (adapters.onFeedback || (foot.has("docs") && manifest.docs)) ? (
+      <HelpMenu
+        onFeedback={
+          foot.has("feedback") && adapters.onFeedback
+            ? () => adapters.onFeedback?.("feedback")
+            : undefined
+        }
+        onChangelog={
+          foot.has("changelog") && adapters.onFeedback
+            ? () => adapters.onFeedback?.("changelog")
+            : undefined
+        }
+        unread={adapters.feedbackUnread}
+        docs={foot.has("docs") ? manifest.docs : undefined}
+        labels={labels}
+      />
+    ) : null;
+  const topBar = new Set<string>(manifest.phone?.topBar ?? ["help"]);
+  const phoneAccount =
+    manifest.phone && topBar.has("account") && foot.has("account") ? (
+      <Dropdown
+        placement="bottom-end"
+        trigger={
+          // A 40px round button like the icons beside it, named for the person.
+          <Row
+            as="button"
+            type="button"
+            className={styles.accountButton}
+            aria-label={user?.name ?? labels.account}
+            width="40"
+            height="40"
+            radius="full"
+            horizontal="center"
+            vertical="center"
+          >
+            <Avatar
+              size="s"
+              src={user?.avatar}
+              value={user && !user.avatar ? initials(user.name) : undefined}
+            />
+          </Row>
+        }
+      >
+        {accountMenu}
+      </Dropdown>
+    ) : null;
+  const phoneEnd =
+    (topBar.has("help") && phoneHelp) || phoneAccount ? (
+      <>
+        {topBar.has("help") ? phoneHelp : null}
+        {phoneAccount}
+      </>
+    ) : null;
+  const scrolled = usePageScrolled(!!(manifest.phone && phoneEnd));
+  const phoneFoot = (
+    <Column fillWidth gap="8">
+      {inMore("workspace") ? header : null}
+      {footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail"))}
+    </Column>
+  );
 
   return (
     <SidebarProvider
@@ -570,7 +684,14 @@ export function AppShell({
       defaultWidth={saved?.width ?? 240}
       defaultCollapsed={saved?.collapsed ?? icons}
     >
-      <Row fillWidth height="100dvh" padding="8" gap="8" s={{ padding: "0", gap: "0" }}>
+      <Row
+        className={styles.frame}
+        fillWidth
+        height="100dvh"
+        padding="8"
+        gap="8"
+        s={{ padding: "0", gap: "0" }}
+      >
         <Sidebar
           aria-label={t(manifest.app.name)}
           collapsible={icons ? "rail" : undefined}
@@ -604,27 +725,89 @@ export function AppShell({
             <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
           </SidebarFooter>
         </Sidebar>
-        <Column
-          as="main"
-          id="main"
-          flex={1}
-          minWidth={0}
-          overflowY="auto"
-          background="surface"
-          border
-          radius="l"
-          s={{ radius: undefined }}
-        >
-          {slot("main.banner")}
-          {slot("main.header")}
-          <Column fillWidth flex={1}>
-            {children}
+        {/* The app's own top bar sits above the surface, not on it, so the
+            surface keeps its rounded corners under it (a phone's top bar). */}
+        <Column flex={1} minWidth={0}>
+          {phoneEnd ? (
+            <Row
+              fillWidth
+              vertical="center"
+              background="page"
+              // Sticky only once the page has scrolled: at the top it is part
+              // of the page, so iOS Safari draws no blur under the status bar
+              // until there is content to blur.
+              position={scrolled ? "sticky" : undefined}
+              top={scrolled ? "0" : undefined}
+              zIndex={scrolled ? 5 : undefined}
+              data-scrolled={scrolled ? "" : undefined}
+            >
+              {mainHeader ? (
+                <Column flex={1} minWidth={0}>
+                  {mainHeader}
+                </Column>
+              ) : null}
+              {/* Help (and the account with `phone.topBar`) are in the rail's
+                  foot on wider screens; on a phone they end the top bar, 4px
+                  apart like the header's own icons, the avatar last. */}
+              <Row
+                hide
+                s={{ hide: false }}
+                flex={mainHeader ? undefined : 1}
+                horizontal="end"
+                vertical="center"
+                gap="4"
+                paddingRight="12"
+                paddingY="4"
+              >
+                {phoneEnd}
+              </Row>
+            </Row>
+          ) : (
+            mainHeader
+          )}
+          <Column
+            as="main"
+            id="main"
+            className={classNames(
+              styles.main,
+              manifest.phone && styles.underBar,
+              manifest.phone &&
+                (manifest.phone.style ?? "floating") === "floating" &&
+                styles.floatingBar,
+            )}
+            flex={1}
+            minHeight={0}
+            fillWidth
+            overflowY="auto"
+            background="surface"
+            border
+            radius="l"
+          >
+            {slot("main.banner")}
+            {manifest.phone?.pullToRefresh ? (
+              <PullToRefresh
+                fillWidth
+                flex={1}
+                onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+              >
+                {children}
+              </PullToRefresh>
+            ) : (
+              <Column fillWidth flex={1}>
+                {children}
+              </Column>
+            )}
           </Column>
         </Column>
         {slot("dock")}
       </Row>
       {manifest.phone ? (
-        <TabBar aria-label={labels.nav}>
+        <TabBar
+          aria-label={labels.nav}
+          variant={manifest.phone?.style ?? "floating"}
+          spacer={false}
+          collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
+        >
           {tabs.map((item) => (
             <TabBarItem
               key={item.id}
@@ -635,17 +818,24 @@ export function AppShell({
               badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
             />
           ))}
-          {manifest.phone.more && rest.length > 0 ? (
+          {manifest.phone.more ? (
             <TabBarMore
               label={labels.more}
+              look={manifest.phone.moreLook ?? "sheet"}
+              searchLabel={labels.search}
               places={rest.map((item) => ({
                 href: item.href,
                 icon: item.icon,
                 label: item.label,
                 selected: item.selected,
+                group: sectionOf.get(item.id),
+                hue: item.hue,
               }))}
+              footer={phoneFoot}
             />
-          ) : null}
+          ) : (
+            <TabBarSidebarTrigger label={labels.more} />
+          )}
         </TabBar>
       ) : null}
       {commands.length > 0 ? (

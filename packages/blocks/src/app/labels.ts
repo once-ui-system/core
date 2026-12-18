@@ -20,7 +20,9 @@ export interface AppShellLabels {
   theme: string;
   density: string;
   scaling: string;
+  mobileSize: string;
   border: string;
+  tint: string;
   accent: string;
   pages: string;
   workspaces: string;
@@ -49,7 +51,9 @@ export const defaultAppShellLabels: AppShellLabels = {
   theme: "Theme",
   density: "Density",
   scaling: "Text size",
+  mobileSize: "Text size on phones",
   border: "Corners",
+  tint: "Highlight",
   accent: "Accent",
   pages: "Pages",
   workspaces: "Workspaces",
@@ -66,9 +70,16 @@ export const defaultAppShellLabels: AppShellLabels = {
     "100": "Default",
     "105": "Large",
     "110": "Larger",
+    "15": "S",
+    "16": "M",
+    "17": "L",
+    "18": "XL",
     conservative: "Square",
     rounded: "Rounded",
     playful: "Round",
+    neutral: "Neutral",
+    brand: "Brand",
+    accent: "Accent",
   },
 };
 
@@ -93,7 +104,9 @@ export const appShellLabelsHu: AppShellLabels = {
   theme: "Téma",
   density: "Sűrűség",
   scaling: "Szövegméret",
+  mobileSize: "Szövegméret telefonon",
   border: "Sarkok",
+  tint: "Kijelölés színe",
   accent: "Kiemelőszín",
   pages: "Oldalak",
   workspaces: "Munkaterületek",
@@ -110,8 +123,15 @@ export const appShellLabelsHu: AppShellLabels = {
     "100": "Alap",
     "105": "Nagy",
     "110": "Nagyobb",
+    "15": "S",
+    "16": "M",
+    "17": "L",
+    "18": "XL",
     conservative: "Szögletes",
     rounded: "Lekerekített",
     playful: "Kerek",
+    neutral: "Semleges",
+    brand: "Márkaszín",
+    accent: "Kiemelőszín",
   },
 };

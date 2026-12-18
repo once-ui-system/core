@@ -183,8 +183,22 @@ describe("Nav", () => {
     );
     const alpha = labelRow("Alpha");
     const beta = labelRow("Beta");
-    expect(alpha.className).toMatch(/neutral-on-background-strong font-label font-strong/);
+    // The current row's strong grey comes from currentText, which a data-tint recolours.
+    expect(alpha.className).toMatch(/font-label font-strong/);
+    expect(alpha.className).toMatch(/currentText/);
     expect(beta.className).toMatch(/neutral-on-background-weak font-label font-default/);
+  });
+
+  it("keeps the utility colour when the nav names its tone", () => {
+    render(
+      <Nav variant="subtle" tone="neutral">
+        <NavItem href="/a" label="Alpha" selected />
+      </Nav>,
+      { wrapper: wrap },
+    );
+    expect(labelRow("Alpha").className).toMatch(
+      /neutral-on-background-strong font-label font-strong/,
+    );
   });
 
   it("keeps the current row marked for assistive tech when minimal drops the fill", () => {

@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import React, { type ReactNode, useId } from "react";
 import type { IconName } from "../icons.js";
 import type { Placement } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { HoverCard } from "./HoverCard.js";
 import { Icon } from "./Icon.js";

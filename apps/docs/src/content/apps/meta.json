@@ -1,0 +1,16 @@
+{
+  "title": "App building blocks",
+  "order": 2.5,
+  "pages": {
+    "overview": 1,
+    "appShell": 2,
+    "authFlow": 3,
+    "sidebar": 4,
+    "tabBar": 5,
+    "workspaceSwitcher": 6,
+    "settingsBlocks": 7,
+    "notificationCenter": 8,
+    "billingBlocks": 9,
+    "oauthConsent": 10
+  }
+}

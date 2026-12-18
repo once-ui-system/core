@@ -1,11 +1,9 @@
-import classNames from "clsx";
 import type {
   ComponentPropsWithoutRef,
   ComponentPropsWithRef,
   ElementType,
   ReactNode,
 } from "react";
-
 import type {
   CommonProps,
   DisplayProps,
@@ -14,6 +12,7 @@ import type {
   TextProps,
 } from "../interfaces.js";
 import type { ColorScheme, ColorWeight, TextVariant } from "../types.js";
+import classNames from "../utils/cx.js";
 import { textClasses, withWeight } from "../utils/layoutClasses.js";
 import { leafLayout } from "../utils/leafLayout.js";
 

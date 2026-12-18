@@ -54,6 +54,14 @@
     "statTile": 50,
     "emptyState": 51,
     "tabBar": 52,
-    "setting": 53
+    "setting": 53,
+    "themeSwitcher": 54,
+    "smartLink": 55,
+    "confirmButton": 56,
+    "logo": 57,
+    "chat": 58,
+    "workspaceSwitcher": 59,
+    "carousel": 60,
+    "photoViewer": 61
   }
 }

@@ -1,0 +1,72 @@
+---
+title: "LiquidGlass"
+summary: "A surface of liquid glass over live content: a floating navbar, a toolbar, a card over a photo."
+updatedAt: "2026-12-14"
+docs: "once-ui/components/liquidGlass.mdx"
+github: "components/LiquidGlass.tsx"
+navLabel: "LiquidGlass"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+`LiquidGlass` blurs, saturates and lights what is behind it, with a bright rim.
+In Chromium the rim also bends the backdrop, as the edge of a lens does, from a
+displacement map drawn for the element's own size and radius. Safari and
+Firefox show the same glass without the bend. It is a `Flex`, so it takes every
+layout prop; give it a `radius` (a pill is `radius="full"`) and put it over
+something worth seeing through. For a button, use `Button variant="glass"`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="0"
+  preview={<LiquidGlassExample />}
+  codes={[
+    {
+      code:
+`import { Button, LiquidGlass, Text } from "@once-ui-system/core";
+
+export function GlassNav() {
+  return (
+    <>
+      <LiquidGlass as="nav" radius="full" paddingX="16" paddingY="8" gap="16" vertical="center">
+        <Text variant="label-strong-m">Fjell</Text>
+        <Text variant="label-default-s">Trips</Text>
+        <Text variant="label-default-s">Gear</Text>
+      </LiquidGlass>
+      <Button variant="glass" size="l" prefixIcon="sparkle">Plan a trip</Button>
+    </>
+  );
+}`,
+      language: "tsx",
+      label: "Glass"
+    }
+  ]}
+/>
+
+## Tuning
+
+`refraction` (0 to 1, default 0.6) is how strongly the rim bends. `blur` is the
+backdrop blur in px (1.5 where it bends, 12 elsewhere), `saturation` how vivid
+the colours behind it are (default 1.6), and `tint` how much of the page colour
+mixes into the glass (0 to 100; 22 on dark, 30 on light).
+
+Glass only reads over something with detail: a photo, a map, a video, an
+effect. Over a flat page it is a plain translucent panel, so use a `Card` there.
+
+## API reference
+
+<PropsTable
+  component="LiquidGlass"
+  describe={{
+    as: "The element it renders: nav for a navbar, header, or div (default).",
+    refraction: "How strongly the rim bends what is behind it, 0 to 1. Default 0.6. Only Chromium paints the bend.",
+    blur: "Blur of what shows through, in px. Default 1.5 where it bends, 12 elsewhere.",
+    saturation: "Colour saturation of what shows through. Default 1.6.",
+    tint: "How much of the page colour tints the glass, 0 to 100. Default 22 (30 on light).",
+  }}
+  content={[
+    ["...FlexProps"]
+  ]}
+/>

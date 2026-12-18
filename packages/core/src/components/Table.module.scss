@@ -314,3 +314,159 @@
     }
   }
 }
+
+// Virtual rows measure themselves: the hook keeps the view still when a row
+// above it changes height, so the browser's own scroll anchoring stays out.
+.virtualBody {
+  overflow-anchor: none;
+}
+
+// `phoneLayout="list"` below s: each row is a list item. The title and the
+// trailing cells (and the actions) share the first line, a subtitle takes a
+// line of its own, meta cells follow joined with " · ". Selection keeps its
+// checkbox at the row's start, and the header row keeps only select-all.
+@include breakpoints.s {
+  .table.phoneList {
+    display: block;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    tbody tr {
+      display: block;
+    }
+
+    tbody tr td {
+      display: block;
+    }
+
+    tbody tr.row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: var(--static-space-8);
+      row-gap: var(--static-space-2);
+      padding: var(--static-space-12) var(--static-space-16);
+      border-bottom: 1px solid var(--neutral-border-weak);
+
+      // Breaks the line after the title, trailing cells and actions.
+      &::before {
+        content: "";
+        order: 3;
+        flex-basis: 100%;
+        height: 0;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      td {
+        padding: 0;
+        border: none;
+        min-width: 0;
+      }
+    }
+
+    &.compact tbody tr.row {
+      padding: var(--static-space-8) var(--static-space-12);
+    }
+
+    .phoneTitle {
+      order: 1;
+      flex: 1 1 0;
+      font-weight: var(--font-weight-body-strong);
+      color: var(--neutral-on-background-strong);
+    }
+
+    .phoneTrailing {
+      order: 2;
+      flex: none;
+      text-align: end;
+    }
+
+    .tdActions {
+      order: 2;
+      flex: none;
+      position: static;
+      width: auto !important;
+      min-width: 0 !important;
+      background: none;
+    }
+
+    .phoneSubtitle {
+      order: 4;
+      flex-basis: 100%;
+      color: var(--neutral-on-background-medium);
+    }
+
+    .phoneMeta {
+      order: 5;
+      flex: 0 1 auto;
+      font-size: var(--font-size-body-s);
+      color: var(--neutral-on-background-weak);
+    }
+
+    .phoneMeta ~ .phoneMeta::before {
+      content: "·";
+      margin-inline-end: var(--static-space-8);
+    }
+
+    .phoneHide {
+      display: none;
+    }
+
+    // Skeleton rows: give the shrink-to-fit cells a width to fill.
+    .skeletonRow .phoneMeta,
+    .skeletonRow .phoneTrailing {
+      flex-basis: 20%;
+    }
+
+    .spacer td,
+    .empty,
+    .loading {
+      display: block;
+    }
+  }
+
+  // The checkbox column becomes a gutter: the row's lines start after it.
+  .table.phoneList.phoneSelectable {
+    thead {
+      display: block;
+    }
+
+    thead tr {
+      display: flex;
+      padding: var(--static-space-8) var(--static-space-16);
+      border-bottom: 1px solid var(--neutral-border-medium);
+    }
+
+    thead tr th {
+      display: none;
+    }
+
+    thead tr th.selectCell {
+      display: block;
+      padding: 0;
+      border: none;
+    }
+
+    tbody tr.row {
+      padding-inline-start: var(--static-space-48);
+    }
+
+    tbody tr.row td.selectCell {
+      position: absolute;
+      inset-inline-start: var(--static-space-16);
+      top: var(--static-space-12);
+      width: auto;
+      overflow: visible;
+    }
+  }
+}

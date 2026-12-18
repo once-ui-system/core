@@ -1,0 +1,39 @@
+{
+ "name": "ConsentChoiceList",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "items": "!ConsentChoice[]",
+  "selected": "!string[]",
+  "onSelectedChange": "!(ids: string[]) => void",
+  "multiple": "boolean = true",
+  "title": "string",
+  "selectAllLabel": "string",
+  "disabled": "boolean = false"
+ },
+ "tags": [
+  "form",
+  "auth",
+  "selection"
+ ],
+ "pairsWith": [
+  "OAuthConsent"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "ConsentAvatar": [
+   "{ src: string; unoptimized?: boolean | undefined; }",
+   "{ value: string; }"
+  ],
+  "ConsentChoice": {
+   "id": "!string",
+   "name": "!string",
+   "description": "ReactNode",
+   "avatar": "ConsentAvatar",
+   "icon": "IconName",
+   "disabled": "boolean"
+  },
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>"
+ }
+}

@@ -92,7 +92,9 @@ export function MarketingHeroExample() {
           </RevealFx>
           <RevealFx delay={200} translateY="16">
             <Row gap="12" s={{ direction: "column" }}>
-              <Button arrowIcon>View docs</Button>
+              <Button arrowIcon hover="shine">
+                View docs
+              </Button>
               <Button variant="secondary" suffixIcon="arrowUpRight">
                 Discover Pro
               </Button>

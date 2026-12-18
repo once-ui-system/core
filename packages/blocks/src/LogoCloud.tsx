@@ -1,10 +1,10 @@
 "use client";
 
 import { Flex, Grid, Logo, useReducedMotion } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import type { ComponentProps } from "react";
 import { useEffect, useState } from "react";
+import classNames from "./internal/cx.js";
 import { prefersReducedMotionNow } from "./internal/reducedMotion.js";
 import styles from "./LogoCloud.module.scss";
 

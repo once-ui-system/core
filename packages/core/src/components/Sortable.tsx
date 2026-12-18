@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   createContext,
@@ -26,6 +25,7 @@ import {
   type SortableList,
   type SortablePosition,
 } from "../internal/sortable.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { IconButton, type IconButtonProps } from "./IconButton.js";
@@ -289,7 +289,7 @@ const SortableItem = ({
         data-sortable-disabled={disabled ? "" : undefined}
         tabIndex={ownFocus && !handle && !disabled ? 0 : undefined}
         aria-describedby={ownFocus && !handle && !disabled ? instructionsId : undefined}
-        className={classNames(styles.item, className)}
+        className={classNames(styles.item, !handle && styles.pressToDrag, className)}
         onPointerDown={(event) => {
           onPointerDown?.(event);
           if (!disabled) pointerDown(event.nativeEvent, event.currentTarget);

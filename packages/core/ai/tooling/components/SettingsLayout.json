@@ -20,6 +20,19 @@
  ],
  "mixinsRef": [],
  "types": {
+  "AuthErrorCode": [
+   "invalid_credentials",
+   "email_not_verified",
+   "user_exists",
+   "weak_password",
+   "signup_closed",
+   "invalid_code",
+   "expired_link",
+   "rate_limited",
+   "provider_error",
+   "network",
+   "unknown"
+  ],
   "BuiltInIconName": "keyof typeof iconData",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
   "SettingsLabelsInput": {
@@ -41,6 +54,10 @@
    "label": "!ReactNode",
    "icon": "IconName",
    "content": "!ReactNode"
+  },
+  "Shown": {
+   "code": "!AuthErrorCode",
+   "retryAfter": "number"
   }
  }
 }

@@ -140,6 +140,55 @@ describe("TabBarMore", () => {
     );
     expect(screen.getByRole("button", { name: /Menu/ }).getAttribute("data-selected")).toBe("true");
   });
+
+  it("groups places under headings, ungrouped places first", () => {
+    render(
+      <TabBar aria-label="Product" showBelow={false} spacer={false}>
+        <TabBarMore
+          places={[
+            { href: "/clients", icon: "person", label: "Clients", group: "Work" },
+            { href: "/help", icon: "help", label: "Help" },
+            { href: "/settings", icon: "settings", label: "Settings", group: "Admin" },
+            { href: "/projects", icon: "grid", label: "Projects", group: "Work" },
+          ]}
+        />
+      </TabBar>,
+      { wrapper },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /More/ }));
+    const dialog = screen.getByRole("dialog");
+    const headings = Array.from(dialog.querySelectorAll("h3")).map((h) => h.textContent);
+    expect(headings).toEqual(["Work", "Admin"]);
+    const lists = Array.from(dialog.querySelectorAll("ul")).map((ul) =>
+      Array.from(ul.querySelectorAll("a")).map((a) => a.getAttribute("href")),
+    );
+    expect(lists).toEqual([["/help"], ["/clients", "/projects"], ["/settings"]]);
+  });
+
+  it("draws the launcher look as big tiles and filters them by search", () => {
+    render(
+      <TabBar aria-label="Product" showBelow={false} spacer={false}>
+        <TabBarMore
+          look="launcher"
+          searchLabel="Find"
+          places={[...places, { href: "/sites", icon: "grid", label: "Sites", hue: "orange" }]}
+          footer={<span>Account</span>}
+        />
+      </TabBar>,
+      { wrapper },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /More/ }));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog.querySelectorAll("a")).toHaveLength(3);
+    expect(dialog.innerHTML).toContain("--scheme-orange-600");
+    fireEvent.change(screen.getByPlaceholderText("Find"), { target: { value: "set" } });
+    expect(Array.from(dialog.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual([
+      "/settings",
+    ]);
+    expect(dialog.textContent).not.toContain("Account");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });
 
 describe("StatTile size s and StatTiles", () => {

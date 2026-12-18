@@ -1,10 +1,10 @@
 "use client";
 
 import { Flex, type Speed } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useState } from "react";
 import styles from "./GlitchFx.module.scss";
+import classNames from "./internal/cx.js";
 import { speedFactor } from "./internal/speed.js";
 
 interface GlitchFxProps extends React.ComponentProps<typeof Flex> {
@@ -71,7 +71,7 @@ const GlitchFx = ({
       ref={ref}
       inline
       zIndex={0}
-      className={classNames(isGlitching && styles.active)}
+      className={classNames(styles.glitchFx, isGlitching && styles.active)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{ ["--glitch-duration" as string]: cycle, ...style }}

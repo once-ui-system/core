@@ -11,6 +11,8 @@
     "useStreamingViewport": 7,
     "useInViewport": 8,
     "useReducedMotion": 9,
-    "useHotkeys": 10
+    "useHotkeys": 10,
+    "useVirtualList": 11,
+    "useTextStream": 12
   }
 }

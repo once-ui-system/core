@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { createContext, type ReactNode, useContext } from "react";
 import { useStyle } from "../contexts/ThemeProvider.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useHoverExpand } from "../internal/useHoverExpand.js";
 import type { SpacingToken, Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import type { Density } from "../utils/density.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
@@ -21,8 +21,8 @@ interface NavStyle {
   density: NavDensity;
   variant: NavVariant;
   rail: boolean;
-  /** The palette the current row is marked in; NavItems take it unless they set their own. */
-  tone: Tone;
+  /** The palette the current row is marked in; NavItems take it unless they set their own. Unset, the nearest `data-tint`. */
+  tone?: Tone;
   /** Icons only right now: a collapsed Nav that is not expanded over the page. */
   collapsed: boolean;
 }
@@ -90,7 +90,6 @@ const OUTSIDE: NavStyle = {
   density: "normal",
   variant: "solid",
   rail: true,
-  tone: "neutral",
   collapsed: false,
 };
 
@@ -121,9 +120,10 @@ interface NavProps extends React.ComponentProps<typeof Column> {
   variant?: NavVariant;
   /**
    * The palette the current row is marked in, for every NavItem inside.
-   * `neutral` (the default) is the grey fill; `brand` tints the current row
-   * and colours its label and icon in the brand colour, which is how most
-   * apps show the page you are on. A NavItem's own `tone` still wins.
+   * `neutral` is the grey fill; `brand` tints the current row and colours
+   * its label and icon in the brand colour, which is how most apps show the
+   * page you are on. Left out, the nearest `data-tint` decides (grey when
+   * there is none). A NavItem's own `tone` still wins.
    */
   tone?: Tone;
   /** The vertical line down an open NavGroup. Off, the children keep the indent. */
@@ -156,7 +156,7 @@ const Nav = ({
   density: own,
   variant = "solid",
   rail = true,
-  tone = "neutral",
+  tone,
   collapsed = false,
   expandOnHover = false,
   expandedWidth = 256,
@@ -230,26 +230,38 @@ interface NavSectionProps extends Omit<React.ComponentProps<typeof Column>, "tit
  */
 const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps) => {
   const { sizes, collapsed } = useNavStyle();
+  const inset = sizes.toggle === "m" ? "12" : "16";
   return (
     <Column ref={ref} fillWidth gap={sizes.gap} {...column}>
       {(label || action) && (
         <Row
           fillWidth
+          position="relative"
           vertical="center"
           horizontal="between"
           gap="8"
           minHeight="24"
-          paddingLeft={sizes.toggle === "m" ? "12" : "16"}
+          paddingLeft={inset}
           paddingRight="4"
           paddingTop="16"
           paddingBottom="4"
           textVariant={`label-strong-${sizes.section}`}
           onBackground="neutral-medium"
-          opacity={collapsed ? 0 : 100}
-          transition="micro-medium"
         >
-          {label}
-          {action}
+          <Row
+            fillWidth
+            vertical="center"
+            horizontal="between"
+            gap="8"
+            opacity={collapsed ? 0 : 100}
+            transition="micro-medium"
+          >
+            {label}
+            {action}
+          </Row>
+          {/* Folded to icons, the heading keeps its height but shows
+              nothing: space sets the groups apart, as the labels do open,
+              and the rows don't jump when the rail opens. */}
         </Row>
       )}
       {children}

@@ -22,12 +22,35 @@ export type AppLabel = string;
 export type AppCapability = string | string[];
 
 /** One row of the nav. */
+/** The hues a launcher icon takes, core's palette names. */
+export const appHues = [
+  "blue",
+  "indigo",
+  "violet",
+  "magenta",
+  "pink",
+  "red",
+  "orange",
+  "yellow",
+  "moss",
+  "green",
+  "emerald",
+  "aqua",
+  "cyan",
+] as const;
+export type AppHue = (typeof appHues)[number];
+
 export interface AppNavItem {
   /** Stays when entries move; the phone tab bar and `commands` name it. */
   id: string;
   label: AppLabel;
   /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
   icon: string;
+  /**
+   * The icon's colour on the phone's launcher (`phone.moreLook: "launcher"`):
+   * a hue such as `yellow` or `blue`. Left out, the rows take turns.
+   */
+  hue?: AppHue;
   /** The page. `{workspace}` is filled in with the current workspace. */
   href: string;
   /** More path prefixes that select this row (`"/{workspace}/audience"`). */
@@ -74,6 +97,15 @@ export const appFootItems = [
 ] as const;
 export type AppFootItem = (typeof appFootItems)[number];
 
+// What the phone's More sheet can repeat under its tiles: the rail's foot items, its
+// `workspace` header and its `rail.aboveFoot` slot (`rail`). An app with its own phone
+// top bar (`main.header`) lists only what that bar lacks, e.g. ["help", "account"].
+export const appMoreFootItems = ["workspace", "rail", ...appFootItems] as const;
+export type AppMoreFootItem = (typeof appMoreFootItems)[number];
+/** What the shell draws at the end of the phone's top bar, after the app's `main.header`. */
+export const appTopBarItems = ["help", "account"] as const;
+export type AppTopBarItem = (typeof appTopBarItems)[number];
+
 /** The regions an app can fill with its own React component. */
 export const appSlotNames = [
   "rail.header",
@@ -113,24 +145,40 @@ export const appAppearanceValues = {
   density: ["compact", "normal", "spacious"],
   scaling: ["90", "95", "100", "105", "110"],
   border: ["conservative", "rounded", "playful"],
+  mobileSize: ["15", "16", "17", "18"],
+  tint: ["neutral", "brand", "accent"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
 export type AppDensity = (typeof appAppearanceValues.density)[number];
 export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
+export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
+export type AppTint = (typeof appAppearanceValues.tint)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
- * written to `<html>` as `data-theme`, `data-density`, `data-scaling` and
- * `data-border`, which ThemeInit applies before the first paint.
+ * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
+ * `data-border`, `data-mobile-size` and `data-tint`, which ThemeInit applies before the
+ * first paint.
  */
 export interface AppAppearanceSpec {
   theme?: AppAppearanceSetting<AppTheme>;
   density?: AppAppearanceSetting<AppDensity>;
   scaling?: AppAppearanceSetting<AppScaling>;
   border?: AppAppearanceSetting<AppBorder>;
+  /**
+   * The root font size on phones (768px and below), in px: everything sized
+   * in rem follows, touch targets included. Core's default is 16.
+   */
+  mobileSize?: AppAppearanceSetting<AppMobileSize>;
+  /**
+   * The colour of selected and filled controls (the nav's current row,
+   * selected chips, segmented pills, row sliders): neutral grey, the brand
+   * or the accent. Left out, they stay grey.
+   */
+  tint?: AppAppearanceSetting<AppTint>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
@@ -143,26 +191,45 @@ export interface AppAppearanceSpec {
   persist?: "local" | "account";
 }
 
+/** What a loading app shows: the app's mascot hopping, its logo drawing in, a spinner, or nothing. */
+export type AppSplashKind = "mascot" | "logo" | "spinner";
+
+export interface AppEntrySpec {
+  /**
+   * Who gets the app at `/`. `app` (the default): someone with a session
+   * cookie gets the start page at the same URL, everyone else (crawlers
+   * included) the landing page. `landing`: `/` is always the landing page.
+   */
+  signedIn?: "app" | "landing";
+  /** Where people with a session read the landing page; visitors get a permanent redirect to `/`. `"/home"` by default. */
+  landing?: string;
+  /** The page `/` becomes for people with a session: it checks the session for real and plays the splash. `"/start"` by default. */
+  start?: string;
+  /** `mascot` by default (the app's mascot, seeded by its name); `false` goes straight to the app. */
+  splash?: AppSplashKind | false;
+  /** The least the splash shows, in ms, so it reads as an intro and not a flash. 1200 by default. */
+  minSplash?: number;
+}
+
+/** Who the app is: its name, mark and home. */
+export interface AppIdentity {
+  name: string;
+  /** An image path for the mark; left out, the name's monogram. */
+  logo?: string;
+  /** Where the logo and Home go. */
+  home: string;
+}
+
 export interface AppManifest {
   /** `https://once-ui.com/schema/app.v1.json`, so editors validate the file. */
   $schema?: string;
   version: typeof appManifestVersion;
-  app: {
-    name: string;
-    /** An image path for the mark; left out, the name's monogram. */
-    logo?: string;
-    /** Where the logo and Home go. */
-    home: string;
-  };
+  app: AppIdentity;
   appearance?: AppAppearanceSpec;
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
   workspaces?: {
-    /**
-     * The path segment the switcher swaps: `"/{workspace}"`. Left out, the
-     * workspace is not in the URL (a cookie picks it) and hrefs hold no
-     * `{workspace}`.
-     */
+    /** The segment the switcher swaps (`"/{workspace}"`); left out, a cookie picks it. */
     route?: string;
     /** Where people make a new one; left out or false, no New row. */
     create?: string | false;
@@ -174,24 +241,54 @@ export interface AppManifest {
   auth?: AuthSpec & {
     /** Where a signed-out visitor goes. */
     signIn: string;
-    /** Route patterns that need a session (`/{workspace}/**`, `/account/**`). */
+    /** Routes that need a session (`/{workspace}/**`). */
     protect: string[];
-    /** Where people go while onboarding is pending. */
+    /** Where pending onboarding goes. */
     onboarding?: string;
   };
+  /**
+   * What `/` is: the landing page for visitors, the app for people with a
+   * session. `appEntryRoute` decides it in the app's proxy; `AppSplash` plays
+   * on the start page while the app loads.
+   */
+  entry?: AppEntrySpec;
   nav: {
-    /** `icons`: a rail of icons that opens with labels on hover (Aveiro 2.0). `full`: open rows. */
+    /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };
   /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
-  phone?: { tabBar: string[]; more?: boolean };
+  phone?: {
+    tabBar: string[];
+    more?: boolean;
+    /**
+     * How More opens: `sheet` (default), a bottom sheet of small tiles, or
+     * `launcher`, a page of big tiles with coloured icons and a search field
+     * over the bar.
+     */
+    moreLook?: "sheet" | "launcher";
+    /** `floating` (default, a pill) or `docked`. */
+    style?: "floating" | "docked";
+    /** Scrolling down: `shrink` (default), `hide` or `none`. */
+    onScroll?: "shrink" | "hide" | "none";
+    /** Pull down to reload: `onRefresh`, else the page. */
+    pullToRefresh?: boolean;
+    /** The rail parts More repeats; all by default. */
+    moreFoot?: AppMoreFootItem[];
+    /**
+     * What the shell puts at the end of the phone's top bar, after the app's
+     * `main.header`, always Help then the account: `["help"]` by default. With
+     * `"account"` the person's avatar opens the account menu there, so the
+     * app's own header leaves it out.
+     */
+    topBar?: AppTopBarItem[];
+  };
   commands?: {
     /** `"mod+k"` by default. */
     shortcut?: string;
-    /** `nav`, `workspaces`, `settings`, or a name the app's `search` adapter answers. */
+    /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */
     sources: string[];
   };
   settings?: {
@@ -199,9 +296,9 @@ export interface AppManifest {
     workspace?: string[];
   };
   billing?: {
-    /** The plans page; the account menu and the trial banner link to it. */
+    /** The plans page (account menu, trial banner). */
     plans: string;
-    /** A banner over the page while the workspace is on a trial or past due. */
+    /** A banner while on a trial or past due. */
     banner?: "trial" | false;
   };
   notifications?: { bell: boolean };
@@ -219,6 +316,7 @@ export const appManifestKeys = [
   "roles",
   "workspaces",
   "auth",
+  "entry",
   "nav",
   "phone",
   "commands",

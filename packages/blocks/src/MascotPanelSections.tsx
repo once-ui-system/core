@@ -8,13 +8,16 @@ import {
   Icon,
   IconButton,
   type IconName,
+  Input,
   Line,
   MASCOT_ACCESSORIES,
   MASCOT_DESIGN_DEFAULTS,
   MASCOT_DESIGN_RANGES,
+  MASCOT_MEDIUMS,
   Mascot,
   type MascotAccessory,
   type MascotDesign,
+  type MascotMedium,
   type MascotMood,
   type MascotProps,
   type MascotState,
@@ -28,7 +31,6 @@ import {
   Text,
   ToggleButton,
 } from "@once-ui-system/core";
-import classNames from "clsx";
 import {
   createContext,
   type KeyboardEvent,
@@ -36,10 +38,12 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
 } from "react";
+import classNames from "./internal/cx.js";
 import { mergeLabels } from "./internal/labels.js";
 import {
   designJson,
@@ -80,10 +84,12 @@ export interface MascotPanelLabels {
   groups?: Partial<Record<GroupKey, MascotPanelHeading>>;
   rows?: Partial<
     Record<
+      | "seed"
       | "color"
       | "roundness"
       | "aspect"
       | "surface"
+      | "medium"
       | "eyes"
       | "eyeSize"
       | "eyeSpacing"
@@ -106,6 +112,7 @@ export interface MascotPanelLabels {
   options?: {
     colors?: Partial<Record<Scheme | "custom", string>>;
     surface?: Partial<Record<NonNullable<MascotDesign["surface"]>, string>>;
+    medium?: Partial<Record<MascotMedium, string>>;
     eyes?: Partial<Record<EyeShape, string>>;
     mouth?: Partial<Record<NonNullable<MascotDesign["mouth"]>, string>>;
     personality?: Partial<Record<NonNullable<MascotDesign["personality"]>, string>>;
@@ -124,6 +131,8 @@ export interface MascotPanelLabels {
   >;
   /** What screen readers hear for the preview. */
   preview?: string;
+  /** The Seed row's placeholder. */
+  seedPlaceholder?: string;
   /** The colour swatches' names: `(name) => string`. */
   colorSwatch?: (name: string) => string;
 }
@@ -171,11 +180,13 @@ const DEFAULT_LABELS: ResolvedLabels = {
     motion: { title: "Motion", description: "" },
   },
   rows: {
+    seed: "Seed",
     color: "Color",
     roundness: "Roundness",
     aspect: "Width",
     surface: "Surface",
-    eyes: "Eyes",
+    medium: "Medium",
+    eyes: "Shape",
     eyeSize: "Size",
     eyeSpacing: "Spacing",
     eyeHeight: "Height",
@@ -195,6 +206,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
   options: {
     colors: named(["brand", "accent", "neutral", "custom"] as const),
     surface: named(["glossy", "matte", "flat", "glass"] as const),
+    medium: named(MASCOT_MEDIUMS, { lowpoly: "Low poly" }),
     eyes: named(["tile", "pill", "round", "wide", "dot"] as const),
     mouth: named(["none", "smile", "dot", "line"] as const),
     personality: named(["calm", "default", "bouncy"] as const),
@@ -218,6 +230,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     downloadPng: "Download PNG",
   },
   preview: "Mascot preview",
+  seedPlaceholder: "A name or a word",
   colorSwatch: (name) => `Body color: ${name}`,
 };
 
@@ -240,6 +253,14 @@ export interface MascotPanelContextValue {
 
 const MascotPanelContext = createContext<MascotPanelContextValue | null>(null);
 
+/** Which options the panel offers: a product's own set of accessories or mediums. */
+export interface MascotPanelChoices {
+  accessories?: readonly MascotAccessory[];
+  mediums?: readonly MascotMedium[];
+}
+
+const MascotPanelChoicesContext = createContext<MascotPanelChoices>({});
+
 /** The panel's state, for a custom row inside a MascotPanelRoot. */
 export function useMascotPanel(): MascotPanelContextValue {
   const context = useContext(MascotPanelContext);
@@ -250,6 +271,8 @@ export function useMascotPanel(): MascotPanelContextValue {
   }
   return context;
 }
+
+const NO_CHOICES: MascotPanelChoices = {};
 
 /** The design with defaults filled in, for showing the controls. */
 const shown = (value: MascotDesign) => ({ ...MASCOT_DESIGN_DEFAULTS, ...value });
@@ -280,6 +303,11 @@ export interface MascotPanelRootProps
   stacked?: boolean;
   /** How much room rows, groups and picker tiles take: `m` (default), or `s` for a denser panel. */
   size?: StylePanelSize;
+  /**
+   * Offer only these accessories or mediums, in this order (a product's own
+   * wardrobe, or the mediums a plan includes). Unset, every one.
+   */
+  choices?: MascotPanelChoices;
 }
 
 const Root = function Root({
@@ -291,6 +319,7 @@ const Root = function Root({
   labels,
   stacked = false,
   size = "m",
+  choices,
   className,
   children,
   ...rest
@@ -346,21 +375,23 @@ const Root = function Root({
 
   return (
     <MascotPanelContext.Provider value={context}>
-      <MascotPanelLabelsContext.Provider value={resolvedLabels}>
-        <StylePanelStackedContext.Provider value={stacked}>
-          <StylePanelSizeContext.Provider value={size}>
-            <Column
-              fillWidth
-              gap={size === "s" ? "8" : "16"}
-              ref={ref}
-              className={classNames(size === "s" && styles.small, className)}
-              {...rest}
-            >
-              {children}
-            </Column>
-          </StylePanelSizeContext.Provider>
-        </StylePanelStackedContext.Provider>
-      </MascotPanelLabelsContext.Provider>
+      <MascotPanelChoicesContext.Provider value={choices ?? NO_CHOICES}>
+        <MascotPanelLabelsContext.Provider value={resolvedLabels}>
+          <StylePanelStackedContext.Provider value={stacked}>
+            <StylePanelSizeContext.Provider value={size}>
+              <Column
+                fillWidth
+                gap={size === "s" ? "8" : "16"}
+                ref={ref}
+                className={classNames(size === "s" && styles.small, className)}
+                {...rest}
+              >
+                {children}
+              </Column>
+            </StylePanelSizeContext.Provider>
+          </StylePanelStackedContext.Provider>
+        </MascotPanelLabelsContext.Provider>
+      </MascotPanelChoicesContext.Provider>
     </MascotPanelContext.Provider>
   );
 };
@@ -513,10 +544,16 @@ function WideRow(props: StyleRowProps) {
   );
 }
 
+/** Mediums that paint the body themselves, so the Surface row has nothing to change. */
+const PAINTED_MEDIUMS: ReadonlySet<MascotMedium> = new Set(["fur", "lowpoly", "toon"]);
+
 /** The flat mascot as designed, for a picker's tiles. */
 const flatLook = (value: MascotDesign) => mascotDesignProps({ ...value, working: undefined });
 
-/** A number on its range, named by the row. */
+/**
+ * A number on its range as a whole-row slider: the name inside the track and
+ * the value as a percentage at its end. A range around zero fills from zero.
+ */
 function Amount({
   value,
   range: [min, max],
@@ -528,18 +565,19 @@ function Amount({
   onChange: (value: number) => void;
   name: string;
 }) {
-  const groupName = useGroupName(name);
   return (
-    <div className={styles.amount}>
-      <Slider
-        min={min}
-        max={max}
-        step={0.01}
-        value={value}
-        onValueChange={(next) => onChange(Math.round(next * 100) / 100)}
-        {...groupName}
-      />
-    </div>
+    <Slider
+      variant="row"
+      label={name}
+      fillWidth
+      min={min}
+      max={max}
+      step={0.01}
+      origin={min < 0 && max > 0 ? 0 : undefined}
+      value={value}
+      formatValue={(amount) => `${Math.round(amount * 100)}%`}
+      onValueChange={(next) => onChange(Math.round(next * 100) / 100)}
+    />
   );
 }
 
@@ -671,10 +709,12 @@ export interface MascotPanelVisibility {
   preview?: { section?: boolean; state?: boolean; mood?: boolean; actions?: boolean };
   body?: {
     section?: boolean;
+    seed?: boolean;
     color?: boolean;
     roundness?: boolean;
     aspect?: boolean;
     surface?: boolean;
+    medium?: boolean;
   };
   eyes?: {
     section?: boolean;
@@ -698,6 +738,33 @@ function useHeading(group: GroupKey, { title, description }: StyleGroupProps) {
   };
 }
 
+/**
+ * A word (a name, a product) the look grows from: the same word always gives
+ * the same mascot, and words like "fox" or "night" steer it. Accessories,
+ * medium and how it works stay as they are.
+ */
+function SeedRow() {
+  const { value, replace } = useMascotPanel();
+  const labels = useLabels();
+  const [seed, setSeed] = useState("");
+  return (
+    <Row label={labels.rows.seed}>
+      <Input
+        id={useId()}
+        size="xxs"
+        aria-label={labels.rows.seed}
+        placeholder={labels.seedPlaceholder}
+        value={seed}
+        onChange={(event) => {
+          const next = event.target.value;
+          setSeed(next);
+          if (next.trim()) replace(parseMascotDesign({ ...value, ...mascotLook(next.trim()) }));
+        }}
+      />
+    </Row>
+  );
+}
+
 function BodyGroup({
   title,
   description,
@@ -705,13 +772,15 @@ function BodyGroup({
   ...rest
 }: StyleGroupProps & { rows?: MascotPanelVisibility["body"] }) {
   const { value, set } = useMascotPanel();
+  const { mediums } = useContext(MascotPanelChoicesContext);
   const labels = useLabels();
   const look = shown(value);
   return (
     <Group {...useHeading("body", { title, description })} {...rest}>
+      {show(rows, "seed") && <SeedRow />}
       {show(rows, "color") && <ColorRow />}
       {show(rows, "roundness") && (
-        <Row label={labels.rows.roundness}>
+        <Row label={false}>
           <Amount
             name={labels.rows.roundness}
             value={look.roundness}
@@ -721,7 +790,7 @@ function BodyGroup({
         </Row>
       )}
       {show(rows, "aspect") && (
-        <Row label={labels.rows.aspect}>
+        <Row label={false}>
           <Amount
             name={labels.rows.aspect}
             value={look.aspect}
@@ -730,7 +799,20 @@ function BodyGroup({
           />
         </Row>
       )}
-      {show(rows, "surface") && (
+      {show(rows, "medium") && (
+        <WideRow label={labels.rows.medium}>
+          <Picker
+            name={labels.rows.medium}
+            options={mediums ?? MASCOT_MEDIUMS}
+            names={labels.options.medium}
+            value={look.medium ?? "vector"}
+            onChange={(medium) => set({ medium: medium === "vector" ? undefined : medium })}
+            look={(medium) => ({ ...flatLook(value), medium })}
+          />
+        </WideRow>
+      )}
+      {/* Fur, low poly and toon draw their own body, which no surface changes. */}
+      {show(rows, "surface") && !PAINTED_MEDIUMS.has(look.medium ?? "vector") && (
         <WideRow label={labels.rows.surface}>
           <Picker
             name={labels.rows.surface}
@@ -779,7 +861,7 @@ function EyesGroup({
       ).map(
         ([key, amount]) =>
           show(rows, key) && (
-            <Row key={key} label={labels.rows[key]}>
+            <Row key={key} label={false}>
               <Amount
                 name={labels.rows[key]}
                 value={amount}
@@ -851,6 +933,7 @@ function FaceGroup({
 /** Each accessory as a tile with a small mascot wearing it; several can be on. */
 function AccessoryTiles() {
   const { value, set } = useMascotPanel();
+  const { accessories } = useContext(MascotPanelChoicesContext);
   const labels = useLabels();
   const worn = value.accessory ?? [];
   const tileMascot = useContext(StylePanelSizeContext) === "s" ? 32 : 40;
@@ -859,7 +942,7 @@ function AccessoryTiles() {
   return (
     <Strip>
       <Flex gap="4" role="group" {...groupName} className={classNames(styles.picks, styles.tiles)}>
-        {MASCOT_ACCESSORIES.map((name) => {
+        {(accessories ?? MASCOT_ACCESSORIES).map((name) => {
           const on = worn.includes(name);
           return (
             <ToggleButton

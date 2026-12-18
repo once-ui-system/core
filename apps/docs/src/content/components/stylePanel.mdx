@@ -36,6 +36,8 @@ Every row of options, swatches and segments alike, is a radio group named by the
 
 Change brand, accent, and neutral palettes. These affect buttons, links, surfaces, and other themed elements.
 
+The Tint row picks the colour of selected and filled controls (the nav's current row, selected chips, segmented pills, row sliders): neutral grey, the brand or the accent. It writes `data-tint`.
+
 ## Solid style and effects
 
 Adjust the finish of solid controls: flat, plastic, glow or cartoon (a hard ink outline and an offset shadow that a pressed button pushes onto).
@@ -58,6 +60,7 @@ Applies the following `data-*` attributes to the `<html>` element:
 - `data-scaling`
 - `data-density` (the Density row: compact, normal or spacious controls; a new density brings its scaling along until a scaling is chosen)
 - `data-surface`
+- `data-tint`
 - `data-body-size`
 - `data-body-line-height`
 
@@ -78,7 +81,7 @@ pieces inside `StylePanelRoot`:
 
 Each part is its own named export from `@once-ui-system/blocks`, named
 `StylePanel` plus the part (`StylePanelRoot`, `StylePanelGroup`, `StylePanelRow`).
-Rows: `Theme`, `Shape`, `Brand`, `Accent`, `Neutral`, `Solid`, `Effect`,
+Rows: `Theme`, `Shape`, `Brand`, `Accent`, `Neutral`, `Tint`, `Solid`, `Effect`,
 `Surface`, `Density`, `Scaling`, `Transition`, `DataStyle`, `BodySize`, `BodyLineHeight`.
 Groups: `Page`, `Color`, `SolidStyle`, `BodyText`, `Advanced`.
 
@@ -361,7 +364,7 @@ export function SiteStylePanel({ saved, save }: {
 | Key | Covers |
 | --- | --- |
 | `groups` | Each group's `title` and `description`, keyed like `visibility`: `page`, `color`, `solidStyle`, `bodyText`, `advanced`. |
-| `rows` | Each row's label, keyed by its part name: `theme`, `shape`, `brand`, `accent`, `neutral`, `solid`, `effect`, `surface`, `density`, `scaling`, `transition`, `dataStyle`, `bodySize`, `bodyLineHeight`. |
+| `rows` | Each row's label, keyed by its part name: `theme`, `shape`, `brand`, `accent`, `neutral`, `tint`, `solid`, `effect`, `surface`, `density`, `scaling`, `transition`, `dataStyle`, `bodySize`, `bodyLineHeight`. |
 | `options` | The segmented options, by row and value (`solid.inverse`, `transition.micro`, `dataStyle.sequential`, `density.compact`), and a formatter for each numeric row: `scaling`, `bodySize`, `bodyLineHeight`. |
 | `names` | Display names for `shapes`, `schemes` and `neutrals`. They default to the key (`"blue"`), and the swatches' names are built from them. |
 | `swatches` | The swatches' accessible names, as functions of that display name: `shape`, `scheme` (which also gets the row, `"brand"` or `"accent"`) and `neutral`. The defaults read `Corner style: sharp`, `Brand colour: blue` and `Neutral colour: gray`. |

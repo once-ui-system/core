@@ -1,5 +1,5 @@
-import { iconLibrary, LayoutProvider, ThemeProvider } from "@once-ui-system/core";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { iconLibrary, LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as appEntry from "../app/index.js";
@@ -7,12 +7,15 @@ import {
   AppAppearance,
   type AppManifest,
   AppShell,
+  AppSplash,
   appAuthRedirect,
+  appEntryRoute,
   appExampleManifest,
   appearanceStyle,
   appHrefMatchesRoute,
   appManifestSchema,
   checkAppManifest,
+  appEntry as entryOf,
   formatAppCheck,
   resolveAppNav,
   useAppAppearanceDefaults,
@@ -54,6 +57,31 @@ describe("checkAppManifest", () => {
       expect.arrayContaining(["duplicate-id", "tab-bar"]),
     );
     expect(result.warnings.map((w) => w.code)).toContain("unknown-icon");
+  });
+
+  it("refuses a phone text size core has no step for, and a pullToRefresh that is not a boolean", () => {
+    const m = clone();
+    m.appearance = { ...m.appearance, mobileSize: { default: "20" as "16" } };
+    m.phone = { tabBar: ["home"], pullToRefresh: "yes" as unknown as boolean };
+    expect(codes(m)).toEqual(expect.arrayContaining(["appearance", "type"]));
+  });
+
+  it("takes a phone.moreFoot of rail parts and refuses an unknown one", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreFoot: ["help", "account"] };
+    expect(codes(m)).toEqual([]);
+    m.phone.moreFoot = ["help", "ghost" as never];
+    expect(codes(m)).toEqual(["type"]);
+  });
+
+  it("takes the launcher look and a hue per item, and refuses unknown ones", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreLook: "launcher" };
+    m.nav.sections[1].items[0].hue = "orange";
+    expect(codes(m)).toEqual([]);
+    m.phone.moreLook = "grid" as never;
+    m.nav.sections[1].items[0].hue = "beige" as never;
+    expect(codes(m).length).toBeGreaterThanOrEqual(2);
   });
 
   it("refuses more than four tabs", () => {
@@ -125,6 +153,76 @@ describe("checkAppManifest", () => {
   });
 });
 
+describe("appEntryRoute", () => {
+  const m = appExampleManifest;
+  it("gives people with a session the start page at /, and visitors the landing page", () => {
+    expect(appEntryRoute(m, { pathname: "/", signedIn: true })).toEqual({
+      action: "rewrite",
+      to: "/start",
+    });
+    expect(appEntryRoute(m, { pathname: "/", signedIn: false })).toBeNull();
+  });
+
+  it("sends visitors from the landing alias to / for good, uncached, and lets members read it", () => {
+    expect(appEntryRoute(m, { pathname: "/home", signedIn: false })).toEqual({
+      action: "redirect",
+      to: "/",
+      status: 308,
+      headers: { "cache-control": "no-store" },
+    });
+    expect(appEntryRoute(m, { pathname: "/home/", signedIn: true })).toBeNull();
+    expect(appEntryRoute(m, { pathname: "/sites", signedIn: true })).toBeNull();
+  });
+
+  it("keeps / the landing page for everyone with signedIn: landing", () => {
+    const own = clone();
+    own.entry = { signedIn: "landing" };
+    expect(appEntryRoute(own, { pathname: "/", signedIn: true })).toBeNull();
+    expect(entryOf(own)).toMatchObject({
+      landing: "/home",
+      start: "/start",
+      splash: "mascot",
+      minSplash: 1200,
+    });
+  });
+
+  it("checks entry", () => {
+    const own = clone();
+    own.entry = { landing: "/", splash: "confetti" as unknown as "mascot", minSplash: 9000 };
+    expect(codes(own)).toEqual(expect.arrayContaining(["entry"]));
+    expect(checkAppManifest(own).errors.filter((e) => e.code === "entry")).toHaveLength(3);
+  });
+});
+
+describe("AppSplash", () => {
+  it("draws nothing and completes at once with splash: false", async () => {
+    const own = clone();
+    own.entry = { splash: false };
+    const done = vi.fn();
+    const { container } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} />),
+    );
+    await waitFor(() => expect(done).toHaveBeenCalledOnce());
+    expect(container.querySelector("[aria-busy]")).toBeNull();
+  });
+
+  it("holds the spinner for its least time and until ready", async () => {
+    vi.useFakeTimers();
+    const own = clone();
+    own.entry = { splash: "spinner", minSplash: 500 };
+    const done = vi.fn();
+    const { rerender } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready={false} />),
+    );
+    await vi.advanceTimersByTimeAsync(600);
+    expect(done).not.toHaveBeenCalled();
+    rerender(wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready />));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done).toHaveBeenCalledOnce();
+    vi.useRealTimers();
+  });
+});
+
 describe("resolveAppNav", () => {
   it("shows a `!key` entry only while that feature is off, and marks New features", () => {
     const m = clone();
@@ -162,6 +260,26 @@ describe("resolveAppNav", () => {
     expect(nav.items.find((i) => i.id === "sites")?.href).toBe("/fjell/sites");
   });
 
+  it("lets a child that shares its group's href win the tie", () => {
+    const m = clone();
+    const [section] = m.nav.sections.filter((s) => s.id !== "top");
+    section.items.push({
+      id: "learn",
+      label: "Learn",
+      icon: "book",
+      href: "/learn",
+      items: [
+        { id: "today", label: "Today", href: "/learn" },
+        { id: "practice", label: "Practice", href: "/learn/practice" },
+      ],
+    });
+    const nav = resolveAppNav(m, { pathname: "/learn", workspace: "fjell" });
+    expect(nav.selected).toBe("today");
+    const learn = nav.items.find((i) => i.id === "learn");
+    expect(learn?.selected).toBe(true);
+    expect(learn?.items?.find((c) => c.id === "today")?.selected).toBe(true);
+  });
+
   it("drops entries behind a feature, a capability or a role, and empty sections", () => {
     const nav = resolveAppNav(appExampleManifest, {
       pathname: "/fjell/home",
@@ -176,6 +294,28 @@ describe("resolveAppNav", () => {
     expect(ids).not.toContain("admin");
     expect(nav.sections.map((s) => s.id)).not.toContain("platform");
     expect(nav.selected).toBe("home");
+  });
+
+  it("drops a group whose children are all hidden, and never selects it", () => {
+    const m = clone();
+    const [section] = m.nav.sections.filter((s) => s.id !== "top");
+    section.items.push({
+      id: "sales",
+      label: "Sales",
+      icon: "cart",
+      href: "/{workspace}/sales",
+      items: [
+        { id: "payments", label: "Payments", href: "/{workspace}/sales/payments", can: "payments" },
+        { id: "shop", label: "Shop", href: "/{workspace}/sales/shop", can: "shop" },
+      ],
+    });
+    const nav = (can: (key: string) => boolean) =>
+      resolveAppNav(m, { pathname: "/fjell/sales", workspace: "fjell", can });
+    const none = nav((key) => key !== "payments" && key !== "shop");
+    expect(none.items.map((i) => i.id)).not.toContain("sales");
+    expect(none.selected).not.toBe("sales");
+    const some = nav((key) => key !== "shop");
+    expect(some.items.find((i) => i.id === "sales")?.items?.map((c) => c.id)).toEqual(["payments"]);
   });
 
   it("shows the admin entry from its role up", () => {
@@ -219,13 +359,83 @@ describe("appearanceStyle", () => {
       defaultTheme: "dark",
       density: "compact",
       scaling: "100",
+      mobileSize: "16",
       border: "rounded",
     });
     expect(appearanceStyle({ theme: { default: "light" } })).toEqual({ theme: "light" });
   });
+
+  it("passes the tint on, and check accepts it", () => {
+    expect(appearanceStyle({ tint: { default: "brand", userAdjustable: true } })).toEqual({
+      tint: "brand",
+    });
+    const m = clone();
+    m.appearance = { ...m.appearance, tint: { default: "accent" } };
+    expect(checkAppManifest(m).errors).toEqual([]);
+    m.appearance = { ...m.appearance, tint: { default: "pink" as "brand" } };
+    expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("appearance.tint.default");
+  });
 });
 
 describe("AppShell", () => {
+  it("puts Help in the phone's top bar, beside the app's own header, and not in More", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true };
+    m.slots = { ...m.slots, "main.header": "PhoneBar" };
+    render(
+      wrap(
+        <ToastProvider>
+          <AppShell
+            manifest={m}
+            pathname="/fjell/home"
+            adapters={{ onFeedback: () => {}, feedbackUnread: true }}
+            slots={{ PhoneBar: <span>Phone bar</span> }}
+          >
+            <p>Page</p>
+          </AppShell>
+        </ToastProvider>,
+      ),
+    );
+    expect(screen.getByText("Phone bar")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Help (What's new)" })).toBeTruthy();
+  });
+
+  it("ends the phone's top bar with Help, then the avatar, with `phone.topBar`", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true, topBar: ["help", "account"] };
+    m.slots = { ...m.slots, "main.header": "PhoneBar" };
+    const { container } = render(
+      wrap(
+        <ToastProvider>
+          <AppShell
+            manifest={m}
+            pathname="/fjell/home"
+            adapters={{ onFeedback: () => {}, user: { name: "Maya Okafor" } }}
+            slots={{ PhoneBar: <span>Phone bar</span> }}
+          >
+            <p>Page</p>
+          </AppShell>
+        </ToastProvider>,
+      ),
+    );
+    const bar = screen.getByText("Phone bar").parentElement?.parentElement as HTMLElement;
+    const buttons = within(bar).getAllByRole("button");
+    expect(buttons.map((b) => b.getAttribute("aria-label") ?? b.textContent)).toEqual([
+      "Help",
+      "Maya Okafor",
+    ]);
+    // At the top the bar is part of the page; it sticks once the page scrolls.
+    expect(container.querySelector("[data-scrolled]")).toBeNull();
+    Object.defineProperty(window, "scrollY", { value: 40, configurable: true });
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(container.querySelector("[data-scrolled]")).toBeTruthy();
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+    m.phone.topBar = ["help", "avatar" as "account"];
+    expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("phone.topBar[1]");
+  });
+
   it("draws the nav sections, the selected entry and the foot from the manifest", () => {
     render(
       wrap(
@@ -282,14 +492,18 @@ describe("AppAppearance", () => {
       "Small",
       "Default",
       "Large",
+      "M",
+      "L",
+      "XL",
     ]);
+    expect(screen.getByText("Text size on phones")).toBeTruthy();
   });
 });
 
 describe("useAppAppearanceDefaults", () => {
   afterEach(() => {
     localStorage.clear();
-    for (const key of ["density", "scaling", "border", "theme"])
+    for (const key of ["density", "scaling", "border", "theme", "mobile-size"])
       document.documentElement.removeAttribute(`data-${key}`);
   });
 
@@ -306,6 +520,13 @@ describe("useAppAppearanceDefaults", () => {
     render(wrap(<Probe />));
     await waitFor(() =>
       expect(document.documentElement.getAttribute("data-density")).toBe("compact"),
+    );
+  });
+
+  it("puts the app's phone text size on the page as data-mobile-size", async () => {
+    render(wrap(<Probe />));
+    await waitFor(() =>
+      expect(document.documentElement.getAttribute("data-mobile-size")).toBe("16"),
     );
   });
 

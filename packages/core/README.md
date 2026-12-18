@@ -50,13 +50,13 @@ This package includes an agent-first harness under `ai/` for generating Once UI 
 **One-time setup in your app** (writes project `AGENTS.md`, `CLAUDE.md` and a Cursor rule):
 
 ```bash
-npx once-ui-init-agent
+npx -p @once-ui-system/core once-ui-init-agent
 ```
 
 **Validate generated code:**
 
 ```bash
-npx once-ui-validate-ai-code src/app/page.tsx
+npx -p @once-ui-system/core once-ui-validate-ai-code src/app/page.tsx
 ```
 
 Full guide: [docs.once-ui.com/once-ui/ai-coding](https://docs.once-ui.com/once-ui/ai-coding)

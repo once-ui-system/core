@@ -106,6 +106,7 @@ const SECTIONS = [
   "Brand",
   "Accent",
   "Neutral",
+  "Tint",
   "Solid",
   "Effect",
   "Surface",
@@ -139,14 +140,25 @@ const MASCOT_PANEL_PARTS = [
   "Motion",
 ].map((part) => `MascotPanel${part}`);
 /** The app shell drawn from app.json, and its Appearance section. */
-const APP_SHELL = ["AppAppearance", "AppShell"];
+const APP_SHELL = ["AppAppearance", "AppShell", "AppSplash", "HelpMenu"];
 /** The sign-in flow drawn from app.json's auth. */
 const AUTH = ["AuthFlow"];
+/** The newsletter blocks: sign-up opt-in, landing signup card, settings row. */
+const NEWSLETTER = ["NewsletterOptIn", "NewsletterSetting", "NewsletterSignup"];
 const PACKAGES = [
   ["@once-ui-system/fx", FX, []],
   [
     "@once-ui-system/blocks",
-    [...BLOCKS, ...PAGE_SECTIONS, ...SETTINGS, ...BILLING, ...OAUTH, ...APP_SHELL, ...AUTH],
+    [
+      ...BLOCKS,
+      ...PAGE_SECTIONS,
+      ...SETTINGS,
+      ...BILLING,
+      ...OAUTH,
+      ...APP_SHELL,
+      ...AUTH,
+      ...NEWSLETTER,
+    ],
     [...SECTIONS, "SettingsLabelsProvider", ...MASCOT_PANEL_PARTS],
   ],
 ] as const;

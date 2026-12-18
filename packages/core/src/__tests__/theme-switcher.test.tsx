@@ -45,6 +45,14 @@ describe("ThemeSwitcher", () => {
     expect(pressed()).toEqual(["System theme"]);
   });
 
+  it("draws its buttons in the neutral palette unless given a tone", () => {
+    const { unmount } = render(<ThemeSwitcher />, { wrapper });
+    expect(option("System theme").className).toMatch(/tone-neutral/);
+    unmount();
+    render(<ThemeSwitcher tone="brand" />, { wrapper });
+    expect(option("System theme").className).toMatch(/tone-brand/);
+  });
+
   it("marks a stored preference as active", () => {
     localStorage.setItem("data-theme", "dark");
     render(<ThemeSwitcher />, { wrapper });

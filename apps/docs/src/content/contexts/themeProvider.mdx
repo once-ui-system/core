@@ -326,7 +326,7 @@ Visit the [ThemeSwitcher](/components/themeSwitcher) or [StylePanel](/components
 The `ThemeProvider` relies on data attributes to set theme and style preferences. Data modes are inherited from the parent and can be applied to any
 semantic HTML element, providing simple, seamless style overrides.
 
-Just add the `data-theme`, `data-neutral`, `data-brand`, `data-accent`, `data-border`, `data-surface`, `data-solid`, `data-solid-style`, `data-transition` or `data-scaling` attributes to any semantic HTML element to override its default style.
+Just add the `data-theme`, `data-neutral`, `data-brand`, `data-accent`, `data-border`, `data-surface`, `data-tint`, `data-solid`, `data-solid-style`, `data-transition` or `data-scaling` attributes to any semantic HTML element to override its default style.
 
 On `Flex`, `Row`, `Column` and `Grid`, the four you reach for most are typed props, checked against the same values as this provider: `theme` writes `data-theme`, `themeBorder` writes `data-border`, `themeSolid` writes `data-solid` and `themeSurface` writes `data-surface`. `border` and `solid` already mean colours on those components, hence the prefix.
 
@@ -367,7 +367,7 @@ the fields built on it follow it once their `s` size lands.
 
 ## Root font size and cursor
 
-`desktopSize`, `tabletSize` and `mobileSize` set the root font size, in px, for each width range, which is what every `rem` in the system resolves to. `cursorInteractive` sets the cursor over buttons, links and other interactive elements. They have no defaults of their own: left unset, nothing is written to `<html>` and the stylesheet's values apply (16px, 16px, 15px and `pointer`).
+`desktopSize`, `tabletSize` and `mobileSize` set the root font size, in px, for each width range, which is what every `rem` in the system resolves to. `cursorInteractive` sets the cursor over buttons, links and other interactive elements. They have no defaults of their own: left unset, nothing is written to `<html>` and the stylesheet's values apply (16px, 16px, 16px and `pointer`).
 
 ```tsx
 <ThemeProvider desktopSize="17" mobileSize="14" cursorInteractive="default">
@@ -421,6 +421,7 @@ and `remove` may return a promise; nothing waits on them.
     ["solidStyle", ["flat", "plastic", "glow", "cartoon"], "flat"],
     ["border", ["rounded", "playful", "conservative", "sharp"], "playful"],
     ["surface", ["filled", "translucent"], "filled"],
+    ["tint", ["neutral", "brand", "accent"], "-", "The colour of selected and filled controls. Left out, they stay grey; a control's own tone wins."],
     ["transition", ["all", "micro", "macro", "none"], "all"],
     ["scaling", ["90", "95", "100", "105", "110"], "100", "Left out, density picks it: 95, 100 or 105."],
     ["density", ["compact", "normal", "spacious"], "normal", "The size of every control given none: s, m or l."],
@@ -428,7 +429,7 @@ and `remove` may return a promise; nothing waits on them.
     ["bodyLineHeight", ["90", "100", "110", "120"], "100"],
     ["desktopSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px above 1024px. Unset, the stylesheet's 16px applies."],
     ["tabletSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px from 769px to 1024px. Unset, the stylesheet's 16px applies."],
-    ["mobileSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px at 768px and below. Unset, the stylesheet's 15px applies."],
+    ["mobileSize", ["13", "14", "15", "16", "17", "18"], "-", "Root font size in px at 768px and below. Unset, the stylesheet's 16px applies."],
     ["cursorInteractive", ["pointer", "default"], "-", "The cursor over interactive elements. Unset, the stylesheet's pointer applies."],
     ["cursor", ["soft", "rounded", "dot", "system"], "-", "A cursor preset for the whole app. Unset, the browser's own cursors."],
     ["brandSeed", "string", "-", "A colour to generate the brand scheme from. Implies brand=\"custom\" when brand is not set."],
@@ -469,6 +470,7 @@ Returns all style options plus `setStyle`.
     ["solidStyle", "SolidStyle"],
     ["border", "BorderStyle"],
     ["surface", "SurfaceStyle"],
+    ["tint", "TintStyle"],
     ["transition", "TransitionStyle"],
     ["scaling", "ScalingSize"],
     ["density", "Density"],

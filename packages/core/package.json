@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.5.0",
+  "version": "3.7.0",
   "publishConfig": {
     "access": "public"
   },
@@ -265,6 +265,10 @@
       "types": "./dist/components/Line.d.ts",
       "default": "./dist/components/Line.js"
     },
+    "./components/LiquidGlass": {
+      "types": "./dist/components/LiquidGlass.d.ts",
+      "default": "./dist/components/LiquidGlass.js"
+    },
     "./components/List": {
       "types": "./dist/components/List.d.ts",
       "default": "./dist/components/List.js"
@@ -309,6 +313,18 @@
       "types": "./dist/components/NavItem.d.ts",
       "default": "./dist/components/NavItem.js"
     },
+    "./components/NotificationBell": {
+      "types": "./dist/components/NotificationBell.d.ts",
+      "default": "./dist/components/NotificationBell.js"
+    },
+    "./components/NotificationPanel": {
+      "types": "./dist/components/NotificationPanel.d.ts",
+      "default": "./dist/components/NotificationPanel.js"
+    },
+    "./components/NotificationRow": {
+      "types": "./dist/components/NotificationRow.d.ts",
+      "default": "./dist/components/NotificationRow.js"
+    },
     "./components/NumberInput": {
       "types": "./dist/components/NumberInput.d.ts",
       "default": "./dist/components/NumberInput.js"
@@ -344,6 +360,10 @@
     "./components/ProgressBar": {
       "types": "./dist/components/ProgressBar.d.ts",
       "default": "./dist/components/ProgressBar.js"
+    },
+    "./components/PullToRefresh": {
+      "types": "./dist/components/PullToRefresh.d.ts",
+      "default": "./dist/components/PullToRefresh.js"
     },
     "./components/RadioButton": {
       "types": "./dist/components/RadioButton.d.ts",
@@ -384,6 +404,10 @@
     "./components/Skeleton": {
       "types": "./dist/components/Skeleton.d.ts",
       "default": "./dist/components/Skeleton.js"
+    },
+    "./components/SkipLink": {
+      "types": "./dist/components/SkipLink.d.ts",
+      "default": "./dist/components/SkipLink.js"
     },
     "./components/Slider": {
       "types": "./dist/components/Slider.d.ts",
@@ -485,17 +509,13 @@
       "types": "./dist/components/User.d.ts",
       "default": "./dist/components/User.js"
     },
-    "./components/WorkspaceSwitcher": {
-      "types": "./dist/components/WorkspaceSwitcher.d.ts",
-      "default": "./dist/components/WorkspaceSwitcher.js"
-    },
-    "./components/SkipLink": {
-      "types": "./dist/components/SkipLink.d.ts",
-      "default": "./dist/components/SkipLink.js"
-    },
     "./components/VisuallyHidden": {
       "types": "./dist/components/VisuallyHidden.d.ts",
       "default": "./dist/components/VisuallyHidden.js"
+    },
+    "./components/WorkspaceSwitcher": {
+      "types": "./dist/components/WorkspaceSwitcher.d.ts",
+      "default": "./dist/components/WorkspaceSwitcher.js"
     },
     "./css/styles.css": "./dist/css/styles.css",
     "./css/tokens.css": "./dist/css/tokens.css",
@@ -652,9 +672,7 @@
     "generate-runtime-catalog": "node scripts/generate-runtime-catalog.cjs"
   },
   "dependencies": {
-    "@floating-ui/react-dom": "^2.1.9",
-    "clsx": "^2.1.1",
-    "date-fns": "^4.4.0"
+    "@floating-ui/react-dom": "^2.1.9"
   },
   "peerDependencies": {
     "@tiptap/extensions": "^3.0.0",
@@ -721,32 +739,34 @@
   "devDependencies": {
     "@a2ui/react": "0.17.0",
     "@a2ui/web_core": "0.17.0",
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@biomejs/biome": "2.5.6",
     "@json-render/core": "0.23.2",
     "@json-render/react": "0.23.2",
     "@once-ui-system/foundations": "workspace:*",
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
-    "@tiptap/core": "^3.35.1",
-    "@tiptap/extensions": "^3.35.1",
-    "@tiptap/pm": "^3.35.1",
-    "@tiptap/react": "^3.35.1",
-    "@tiptap/starter-kit": "^3.35.1",
-    "@types/node": "26.6.11",
+    "@testing-library/user-event": "^14.6.15",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@types/three": "0.186.0",
     "@vitest/ui": "^4.1.12",
     "axe-core": "^4.14.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "esbuild": "0.28.2",
     "jsdom": "^30.0.0",
-    "maplibre-gl": "^6.21.0",
+    "maplibre-gl": "^6.22.0",
     "publint": "^0.3.25",
     "react-icons": "^5.7.0",
-    "rimraf": "^6.1.4",
-    "sass": "^1.108.2",
+    "rimraf": "^6.1.5",
+    "sass": "^1.109.0",
     "three": "0.186.1",
     "typescript": "6.0.3",
     "vite": "^7.3.7",

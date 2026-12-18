@@ -1,11 +1,32 @@
-.tiltFx {
-    transition: transform 0.3s ease-out;
-}
+// TiltFx: the spring writes the transform every frame, so there is no CSS
+// transition on it. The light is a soft highlight that follows the pointer
+// across the face, drawn from the static white token.
 
 @media (hover: hover) {
-    .tiltFx {
-        perspective: 1000px;
-        transform-style: preserve-3d;
-        will-change: transform;
-    }
+  .tiltFx {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--tilt-fx-light, 0);
+  background: radial-gradient(
+    circle at var(--tilt-fx-x, 50%) var(--tilt-fx-y, 50%),
+    color-mix(in srgb, var(--static-white) 22%, transparent) 0%,
+    color-mix(in srgb, var(--static-white) 6%, transparent) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: plus-lighter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light {
+    display: none;
+  }
 }

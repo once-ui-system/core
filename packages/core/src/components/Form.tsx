@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React from "react";
 import type { FieldSize, GridSize, SpacingToken } from "../types.js";
+import classNames from "../utils/cx.js";
 import styles from "./Form.module.scss";
 import { FormFieldContext, FormStatusContext } from "./FormContext.js";
 import { Grid } from "./Grid.js";

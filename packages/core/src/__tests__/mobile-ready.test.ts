@@ -158,7 +158,7 @@ describe("mobile-ready core", () => {
     for (const side of ["top", "right", "bottom", "left"]) {
       expect(foundationsTokens).toContain(`--safe-area-${side}: env(safe-area-inset-${side}, 0px)`);
     }
-    expect(foundationsTokens).toContain("--touch-target: 2.75rem");
+    expect(foundationsTokens).toContain("--touch-target: max(2.75rem, 44px)");
   });
 
   it("gives small controls a 44px tap area on a coarse pointer", () => {
@@ -200,6 +200,26 @@ describe("mobile-ready core", () => {
           /height: var\(--touch-target/.test(r.body),
       ),
     ).toBe(true);
+  });
+
+  it("shrinks compact controls a little while pressed, on touch and with motion allowed", () => {
+    const pressed: Array<[string, string]> = [
+      ["components/Button.module.scss", ".button"],
+      ["components/ToggleButton.module.scss", ".button"],
+      ["components/Tag.module.scss", ".tag.clickable"],
+      ["components/Tag.module.scss", ".toggle"],
+    ];
+    const missing = pressed.filter(([file, selector]) => {
+      const css = compiled.get(join(SRC, file)) ?? "";
+      return !rules(css).some(
+        (r) =>
+          r.at.some((a) => /\(pointer:\s*coarse\)/.test(a)) &&
+          r.at.some((a) => /prefers-reduced-motion:\s*no-preference/.test(a)) &&
+          r.selector.startsWith(`${selector}:active`) &&
+          /scale: 0\.97/.test(r.body),
+      );
+    });
+    expect(missing).toEqual([]);
   });
 
   it("checks every module it reads", () => {

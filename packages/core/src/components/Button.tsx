@@ -1,14 +1,14 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { accessibleName, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
 import { defaultButtonTone } from "../internal/buttonTone.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
 import type { Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { Arrow } from "./Arrow.js";
 import styles from "./Button.module.scss";
@@ -19,8 +19,17 @@ import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
 import { Spinner } from "./Spinner.js";
 
+const GlassFilter = lazy(() => import("../internal/liquidGlass.js"));
+
 /** A button's appearance. 2.x's `quaternary` is `ghost`. */
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "ghost" | "link" | "subtle";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "tertiary"
+  | "ghost"
+  | "link"
+  | "subtle"
+  | "glass";
 
 /**
  * A hover effect, CSS only. `pixel` fills in square by square in a scattered
@@ -255,6 +264,12 @@ const Button = ({
       style={{ ...layout.style, ...style }}
       {...props}
     >
+      {variant === "glass" && (
+        // The bend at the rim (Chromium), loaded only by glass buttons.
+        <Suspense fallback={null}>
+          <GlassFilter target={ownRef} refraction={0.5} blur={1} saturation={1.6} />
+        </Suspense>
+      )}
       {hover === "pixel" && <PixelFill size={pixelSize} />}
       {(hover === "sweep" || hover === "rise" || hover === "shine") && (
         <span className={styles.hoverFx} aria-hidden="true" />

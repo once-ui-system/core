@@ -126,6 +126,18 @@ Also takes React Native's ViewProps.
 - control?: undefined — The header control, usually the switch or select that gates the body.
 - open?: undefined — Show the nested body.
 
+### ThemeSwitcher
+System, dark and light as three round icon buttons.
+Mixins: FlexProps, SpacingProps.
+Also takes React Native's ViewProps.
+- value?: Theme — The theme to show as active, when the host owns the state.
+- onValueChange?: (theme: Theme) => void — Called with the chosen theme.
+- collapsed?: boolean — Taken so web code ports unchanged.
+- direction?: "row" | "column" — Taken with `collapsed`, and ignored for the same reason.
+- labels?: ThemeSwitcherLabels — The options' accessible names, for a translated interface.
+- semantics?: "toggle" | "radio" = "toggle" — `"toggle"` (the default): three buttons, the active one selected.
+- tone?: Tone = "neutral" — The palette of the active option.
+
 ### Avatar
 An image, or initials on a neutral circle.
 - size?: TShirtSizes | number | Length = "m" — A t-shirt size, a number of points (px, as in core 3.0: `40`), or a `"40px"` / `"2.5rem"` string.
@@ -307,6 +319,7 @@ Also takes React Native's ViewProps.
 - `useNavStyle`: `(): { inNav: boolean; sizes: { readonly height: "32"; readonly x: "8"; readonly gap: "2"; readonly iconGap: "8"; readonly text: "s"; readonly section: "xs"; readonly inset: "12"; } | { readonly height: "40"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; } | { readonly height: "48"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; }; density: NavDensity; variant: NavVariant; rail: boolean; tabs: boolean; }`
 - `useToast`: `(): ToastContextValue`
 - `useTheme`: `(): OnceTheme`
+- `useThemeChoice`: `(): ThemeChoice`
 
 ## Mixins
 
@@ -400,6 +413,8 @@ type TextSize = TShirtSizes
 type TextType = "body" | "heading" | "display" | "label" | "code"
 type TextVariant = `${TextType}-${TextWeight}-${TextSize}`
 type TextWeight = "default" | "normal" | "medium" | "strong"
+type Theme = "dark" | "light" | "system"
+type ThemeSwitcherLabels = { system?: string; dark?: string; light?: string }
 type Tone = ColorScheme
 type TShirtSizes = CondensedTShirtSizes | "xs" | "xl"
 type ZIndex = -1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
@@ -450,6 +465,7 @@ import {
   Setting,
   Switch,
   Text,
+  ThemeSwitcher,
   useToast,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
@@ -511,6 +527,9 @@ export function SettingsScreen() {
           </Section>
 
           <Section title="Preferences">
+            <Setting variant="pill" label="Appearance">
+              <ThemeSwitcher />
+            </Setting>
             <Setting variant="pill" label="Language">
               <Select
                 value={language}

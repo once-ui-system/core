@@ -1,20 +1,14 @@
 "use client";
 
-import classNames from "clsx";
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import type React from "react";
+import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import dirStyles from "../internal/Direction.module.scss";
 import { mergeLabels } from "../internal/labels.js";
 import { useLabels } from "../internal/localeLabels.js";
-import { CondensedTShirtSizes } from "../types.js";
+import type { CondensedTShirtSizes } from "../types.js";
 import { getCalendarNames } from "../utils/calendarLocale.js";
+import classNames from "../utils/cx.js";
 import {
   clearLastOpenedDropdown,
   getLastOpenedDropdown,
@@ -870,18 +864,21 @@ const Calendar = ({
           aria-selected={isSelected}
           width={cellSize}
           height={cellSize}
-          background={isInRange(currentDate) ? "neutral-alpha-weak" : undefined}
-          borderTop={isInRange(currentDate) ? "neutral-alpha-weak" : "transparent"}
-          borderBottom={isInRange(currentDate) ? "neutral-alpha-weak" : "transparent"}
+          // The range is tinted in the brand, so it reads as picked and never
+          // as the grey band of days that can't be picked.
+          background={isInRange(currentDate) ? "brand-alpha-weak" : undefined}
+          borderTop="transparent"
+          borderBottom="transparent"
           leftRadius={isFirstInRange ? "m" : undefined}
           rightRadius={isLastInRange ? "m" : undefined}
-          className={band.className}
+          className={classNames(band.className, isInRange(currentDate) && styles.range)}
           style={band.style}
         >
           <Button
             fillWidth
             weight={isSelected ? "strong" : "default"}
             variant={isSelected ? "primary" : isHovered ? "secondary" : "tertiary"}
+            tone={!isSelected && isInRange(currentDate) ? "brand" : undefined}
             tabIndex={day === tabStopDay ? 0 : -1}
             size={size}
             data-value={currentDate.toISOString()}
@@ -1041,6 +1038,7 @@ const Calendar = ({
             <Column fillWidth horizontal="center" gap="8">
               <Row gap="4" horizontal="center">
                 <Dropdown
+                  sheet={false}
                   nested={nested}
                   placement="bottom-start"
                   open={isMonthOpen}
@@ -1115,6 +1113,7 @@ const Calendar = ({
                 </Dropdown>
 
                 <Dropdown
+                  sheet={false}
                   nested={nested}
                   open={isYearOpen}
                   dropdownId="year-dropdown"

@@ -1213,7 +1213,7 @@
         "safe-area-right": "env(safe-area-inset-right, 0px)",
         "safe-area-bottom": "env(safe-area-inset-bottom, 0px)",
         "safe-area-left": "env(safe-area-inset-left, 0px)",
-        "touch-target": "2.75rem"
+        "touch-target": "max(2.75rem, 44px)"
       }
     },
     {
@@ -1547,126 +1547,6 @@
     {
       "when": {},
       "tokens": {
-        "shadow-xs": [
-          {
-            "x": 0,
-            "y": 0,
-            "blur": 1,
-            "spread": 0,
-            "color": "#0000001f"
-          },
-          {
-            "x": 0,
-            "y": 1,
-            "blur": 2,
-            "spread": 0,
-            "color": "#00000014"
-          },
-          {
-            "x": 0,
-            "y": 2,
-            "blur": 4,
-            "spread": 0,
-            "color": "#00000014"
-          }
-        ],
-        "shadow-s": [
-          {
-            "x": 0,
-            "y": 0,
-            "blur": 2,
-            "spread": 0,
-            "color": "#0000001f"
-          },
-          {
-            "x": 0,
-            "y": 1,
-            "blur": 4,
-            "spread": 0,
-            "color": "#00000014"
-          },
-          {
-            "x": 0,
-            "y": 4,
-            "blur": 8,
-            "spread": 0,
-            "color": "#00000014"
-          }
-        ],
-        "shadow-m": [
-          {
-            "x": 0,
-            "y": 0,
-            "blur": 2,
-            "spread": 0,
-            "color": "#0000001f"
-          },
-          {
-            "x": 0,
-            "y": 2,
-            "blur": 4,
-            "spread": 0,
-            "color": "#00000014"
-          },
-          {
-            "x": 0,
-            "y": 8,
-            "blur": 8,
-            "spread": 0,
-            "color": "#00000014"
-          }
-        ],
-        "shadow-l": [
-          {
-            "x": 0,
-            "y": 2,
-            "blur": 4,
-            "spread": 0,
-            "color": "#0000001f"
-          },
-          {
-            "x": 0,
-            "y": 8,
-            "blur": 12,
-            "spread": 0,
-            "color": "#00000014"
-          },
-          {
-            "x": 0,
-            "y": 8,
-            "blur": 16,
-            "spread": 0,
-            "color": "#00000014"
-          }
-        ],
-        "shadow-xl": [
-          {
-            "x": 0,
-            "y": 4,
-            "blur": 4,
-            "spread": 0,
-            "color": "#0000001f"
-          },
-          {
-            "x": 0,
-            "y": 8,
-            "blur": 12,
-            "spread": 0,
-            "color": "#00000014"
-          },
-          {
-            "x": 0,
-            "y": 24,
-            "blur": 24,
-            "spread": 0,
-            "color": "#00000014"
-          }
-        ]
-      }
-    },
-    {
-      "when": {},
-      "tokens": {
         "font-weight-thin": 100,
         "font-weight-extraLight": 200,
         "font-weight-light": 300,
@@ -1778,7 +1658,7 @@
         "line-height-label-multiplier": 1,
         "font-scaling-desktop": "16px",
         "font-scaling-tablet": "16px",
-        "font-scaling-mobile": "15px",
+        "font-scaling-mobile": "16px",
         "cursor-interactive": "pointer",
         "solid-inset-distance": 0,
         "solid-inset-size": 0,
@@ -2692,6 +2572,370 @@
         "brand-on-solid-strong": "{static-black}",
         "brand-on-solid-medium": "{function-neutral-100}",
         "brand-on-solid-weak": "{function-brand-200}"
+      }
+    },
+    {
+      "when": {},
+      "tokens": {
+        "shadow-xs": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 2,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-s": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 8,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-m": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 8,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-l": [
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 16,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-xl": [
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 4,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 24,
+            "blur": 24,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "theme": "dark"
+      },
+      "tokens": {
+        "shadow-xs": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 2,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-s": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 8,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-m": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 8,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-l": [
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 16,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ],
+        "shadow-xl": [
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 4,
+            "spread": 0,
+            "color": "#0000001f"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 12,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 24,
+            "blur": 24,
+            "spread": 0,
+            "color": "#00000014"
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "theme": "light"
+      },
+      "tokens": {
+        "shadow-xs": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000000a"
+          }
+        ],
+        "shadow-s": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 2,
+            "spread": 0,
+            "color": "#0000000a"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 8,
+            "spread": 0,
+            "color": "#0000000a"
+          }
+        ],
+        "shadow-m": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#0000000a"
+          },
+          {
+            "x": 0,
+            "y": 8,
+            "blur": 16,
+            "spread": 0,
+            "color": "#0000000d"
+          }
+        ],
+        "shadow-l": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#00000008"
+          },
+          {
+            "x": 0,
+            "y": 12,
+            "blur": 24,
+            "spread": 0,
+            "color": "#0000000f"
+          }
+        ],
+        "shadow-xl": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 1,
+            "spread": 0,
+            "color": "#00000014"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 8,
+            "spread": 0,
+            "color": "#00000008"
+          },
+          {
+            "x": 0,
+            "y": 16,
+            "blur": 32,
+            "spread": 0,
+            "color": "#0000000f"
+          },
+          {
+            "x": 0,
+            "y": 32,
+            "blur": 64,
+            "spread": 0,
+            "color": "#0000000f"
+          }
+        ]
       }
     },
     {

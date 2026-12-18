@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   type ReactNode,
@@ -16,6 +15,7 @@ import { DEFAULT_BREAKPOINTS } from "../contexts/LayoutProvider.js";
 import { getFocusableElements } from "../internal/focusable.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import styles from "./HeaderMenu.module.scss";
 import { NavIcon } from "./NavIcon.js";

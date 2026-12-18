@@ -176,7 +176,7 @@ Mixins: LeafProps.
 - label, children?: ReactNode
 - selected, rounded, disabled?: boolean = false
 - variant?: "ghost" | "outline" | "subtle" = ghost
-- tone?: Tone = neutral
+- tone?: Tone
 - size?: TShirtSizes
 - radius?: RadiusSize
 - corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"
@@ -197,7 +197,7 @@ Mixins: LeafProps.
 - size?: FieldSize
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
-- pending?: boolean
+- noValidate, pending?: boolean
 - className?: string
 - style?: React.CSSProperties
 - children?: React.ReactNode
@@ -233,7 +233,7 @@ Mixins: LeafProps.
 - fillWidth?: boolean = true
 
 ### Dropdown
-- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected?: boolean
+- fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected, sheet?: boolean
 - minWidth, maxWidth, minHeight?: number | CSSUnit
 - placement?: Placement
 - trigger: ReactNode
@@ -278,8 +278,9 @@ Mixins: LeafProps.
 
 ### Slider
 Mixins: LeafProps.
-- range?: boolean
+- range, haptics?: boolean
 - value, defaultValue?: number | [number, number]
+- origin, minDistance?: number
 - onValueChange?: ((value: number, details?: ChangeDetails) => void) | ((value: [number, number], details?: ChangeDetails) => void)
 - onValueCommit?: (value: number) => void
 - formatValue?: (value: number) => string
@@ -290,8 +291,8 @@ Mixins: LeafProps.
 - showValue, disabled, error?: boolean = false
 - errorMessage?: ReactNode
 - size?: TShirtSizes
-- variant?: "default" | "row"
-- minDistance?: number
+- variant?: "default" | "row" | "inline"
+- tone?: Tone
 - thumbLabels?: [string, string]
 
 ### NumberInput
@@ -372,7 +373,9 @@ Mixins: LeafProps.
 - perPageOptions?: number[]
 - onPerPageChange?: (perPage: number) => void
 - rowHeight?: number = 49
+- tableRef?: React.Ref<TableHandle>
 - hoverable?: boolean = true
+- phoneLayout?: "list" | "scroll" = list
 - labels?: Partial<TableLabels>
 
 ### NavItem
@@ -473,7 +476,7 @@ Avoid: Passing the same text as label and children — the children are dropped
 Mixins: LeafProps.
 - size?: TShirtSizes = m
 - icon, wordmark?: LogoSource
-- text, href?: string
+- text, href, alt?: string
 - monogram?: boolean | string
 - symbol?: IconName
 - tone?: Tone
@@ -497,6 +500,7 @@ Mixins: LeafProps.
 - direction?: "row" | "column" = row
 - labels?: ThemeSwitcherLabels
 - semantics?: "toggle" | "radio" = toggle
+- tone?: Tone = neutral
 
 ## Hooks
 
@@ -599,7 +603,7 @@ type BreakpointKey = "s" | "xl" | "l" | "m" | "xs"
 // type BuiltInIconName is one of these names, and only these:
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
 // type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
-// type ButtonVariant is one of these strings: link ghost subtle primary secondary tertiary
+// type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
 type ChangeSource = "pointer" | "keyboard" | "agent" | "programmatic"
@@ -629,6 +633,7 @@ type OptionProps = Option props
 type Placement = "top" | "right" | "bottom" | "left" | `${"top" | "right" | "bottom" | "left"}-${"end" | "start"}`
 type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
+type ScrollBehavior = "auto" | "instant" | "smooth"
 // type SelectLabels: optional strings search clear
 type SelectOptionType = Omit<OptionProps, "selected">
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
@@ -639,12 +644,14 @@ type SolidType = "color" | "contrast" | "inverse"
 type SurfaceStyle = "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 type TableAction = { icon: string; label?: string; tooltip?: string; variant?: "primary" | "secondary" | "tertiary" | "ghost"; tone?: Tone; onClick: (row: unknown, index: number) => void; disabled?: (row: unknown, index: number) => boolean }
-type TableColumn = { key: string; header: ReactNode; cell?: (row: T, index: number) => ReactNode; sortable?: boolean; sort?: (a: T, b: T) => number; align?: "left" | "center" | "right"; width?: string; label?: string; filter?: TableColumnFilter<T>; hide?: ColumnHide; edit?: TableColumnEdit<T> }
+type TableColumn = { key: string; header: ReactNode; cell?: (row: T, index: number) => ReactNode; sortable?: boolean; sort?: (a: T, b: T) => number; align?: "left" | "center" | "right"; width?: string; label?: string; filter?: TableColumnFilter<T>; hide?: ColumnHide; edit?: TableColumnEdit<T>; phone?: TablePhoneRole }
 type TableColumnEdit = { onCommit: (row: T, value: string, index: number) => void; value?: (row: T) => string; type?: "text" | "number"; disabled?: (row: T, index: number) => boolean }
 type TableColumnFilter = { options: { value: string; label: ReactNode }[]; multiple?: boolean; match?: (row: T, value: TableFilterValue) => boolean }
 type TableFilterValue = string | string[]
 type TableFilters = { [key: string]?: TableFilterValue }
-type TableLabels = { selectAll: string; selectRow: string; pagination: string; search: string; actions: string; filterAll: string; columns: string; noResults: string; noResultsHint: string; clearFilters: string; results: (count: number) => string; edit: string; previous: string; next: string; first: string; last: string; perPage: string }
+type TableHandle = { scrollToRow: ( id: string, options?: { align?: VirtualAlign; behavior?: ScrollBehavior }, ) => boolean }
+type TableLabels = { selectAll: string; selectRow: string; pagination: string; search: string; actions: string; filterAll: string; columns: string; noResults: string; noResultsHint: string; clearFilters: string; results: (count: number) => string; edit: string; sortBy: string; sortNone: string; ascending: string; descending: string; previous: string; next: string; first: string; last: string; perPage: string }
+type TablePhoneRole = "meta" | "title" | "hide" | "subtitle" | "trailing"
 type TableQuery = { page: number; perPage: number; sort: TableSort | null; search: string; filters: TableFilters }
 type TableSort = { key: string; direction: "asc" | "desc" }
 type TextBreakpointHide = { hide?: boolean }
@@ -656,13 +663,14 @@ type Theme = "dark" | "light" | "system"
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
 type UserSelect = "text" | "auto" | "none" | "all"
+type VirtualAlign = "center" | "end" | "auto" | "start"
 ```
 
 ## Gotchas
 
 - A form value is a Select with label, value and onValueChange: it closes on pick (a multiple Select stays open while picking) and draws its own chevron (a suffix you pass replaces it); never rebuild it from Dropdown and Options. A toolbar sort, filter or action picker is not a form value: use a Dropdown with Options behind a secondary Button with suffixIcon="chevronDown" that names the current choice.
 - NumberInput follows its value prop after mount (an undo, a reset, a change made elsewhere) without rewriting what the user is typing. Pass value and onValueChange; never remount it with a key to push a new value in.
-- Show a field's error after it is blurred or the form is submitted, never on open: keep a touched flag per field and pass errorMessage={touched.email ? errors.email : undefined}. A form or Dialog that opens with red required-field errors reads as broken.
+- Show a field's error after blur or submit, never on open. useForm does it: <Field {...form.field("email")}><Input {...form.control("email")} /></Field>, <Form as="form" noValidate onSubmit={form.handleSubmit}>, <FormErrorSummary errors={form.summary} />.
 - An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
@@ -686,7 +694,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - border="danger-alpha-medium" on danger actions only
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
-- Every control has a name: label, or aria-label repeating the Setting row's label (npx once-ui-validate-ai-code reports a11y.name). Then createAgent() from @once-ui-system/core/agent lists each setting by name and one act call can change them all. data-agent-confirm on destructive buttons, data-agent-secret on API keys and tokens
+- Every control has a name: label, or aria-label repeating the Setting row's label (npx -p @once-ui-system/core once-ui-validate-ai-code reports a11y.name). Then createAgent() from @once-ui-system/core/agent lists each setting by name and one act call can change them all. data-agent-confirm on destructive buttons, data-agent-secret on API keys and tokens
 
 ## Gold example
 

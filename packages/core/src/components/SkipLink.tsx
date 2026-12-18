@@ -1,5 +1,5 @@
-import classNames from "clsx";
 import type React from "react";
+import classNames from "../utils/cx.js";
 import styles from "./SkipLink.module.scss";
 import { VisuallyHidden } from "./VisuallyHidden.js";
 

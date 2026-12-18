@@ -24,10 +24,10 @@
    "size": "TShirtSizes",
    "variant": "\"ghost\" | \"outline\" | \"subtle\"",
    "weight": "\"default\" | \"strong\"",
-   "truncate": "boolean",
    "rounded": "boolean",
    "prefixIcon": "IconSlot",
-   "suffixIcon": "IconSlot"
+   "suffixIcon": "IconSlot",
+   "truncate": "boolean"
   }
  },
  "types": {

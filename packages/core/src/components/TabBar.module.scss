@@ -17,10 +17,109 @@
     border-top: 1px solid var(--neutral-alpha-medium);
 }
 
+// The sliding tile behind the selected item (see useSlidingPill). It moves
+// and resizes, and never fades: opacity changes at once.
+.pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: var(--radius-l);
+    background: var(--neutral-alpha-medium);
+    transition:
+        transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        width 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+        height 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.bar.floating .pill {
+    border-radius: var(--radius-full);
+}
+
+// With the pill placed, items draw no tile of their own and their background
+// changes at once (as SegmentedControl's options do), so the pill is the one
+// thing that moves; only the ink eases. Positioned so they paint over it.
+.bar[data-pill] .item {
+    position: relative;
+    transition:
+        color var(--transition-duration-micro-medium) var(--transition-eased),
+        transform var(--transition-duration-micro-short) var(--transition-eased);
+
+    &[data-selected] {
+        background: transparent;
+    }
+}
+
 .spacer {
     display: none;
     flex: none;
     height: calc(64px + env(safe-area-inset-bottom));
+}
+
+// Floating: a translucent pill a step in from the edges and the home
+// indicator, the page showing through it.
+.bar.floating {
+    --tab-bar-inset: var(--static-space-12);
+    left: max(var(--tab-bar-inset), env(safe-area-inset-left));
+    right: max(var(--tab-bar-inset), env(safe-area-inset-right));
+    bottom: max(var(--tab-bar-inset), env(safe-area-inset-bottom));
+    padding: var(--static-space-4);
+    border: 1px solid var(--neutral-alpha-medium);
+    border-radius: var(--radius-full);
+    background: color-mix(in oklch, var(--page-background) 72%, transparent);
+    backdrop-filter: blur(1rem) saturate(1.4);
+    -webkit-backdrop-filter: blur(1rem) saturate(1.4);
+    box-shadow: var(--shadow-l);
+
+    .item {
+        border-radius: var(--radius-full);
+    }
+}
+
+.spacer.floating {
+    height: calc(64px + var(--static-space-12) + env(safe-area-inset-bottom));
+}
+
+// collapseOnScroll: slides down out of view (hide), or draws a floating bar
+// smaller near the bottom edge (shrink), while the page scrolls down.
+.bar {
+    transition:
+        transform var(--transition-duration-macro-medium) var(--transition-eased),
+        scale var(--transition-duration-macro-medium) var(--transition-eased),
+        translate var(--transition-duration-macro-medium) var(--transition-eased);
+    transform-origin: 50% 100%;
+
+    &.floating[data-shrunk] {
+        scale: 0.86;
+        translate: 0 calc(var(--tab-bar-inset) * 0.5);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    &[data-hidden] {
+        transform: translateY(calc(100% + var(--static-space-12) + env(safe-area-inset-bottom)));
+    }
+}
+
+// A press answers at once, as a native control does: the item sinks a little.
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+    .item {
+        transition:
+            background-color var(--transition-duration-micro-medium) var(--transition-eased),
+            color var(--transition-duration-micro-medium) var(--transition-eased),
+            transform var(--transition-duration-micro-short) var(--transition-eased);
+
+        &:active {
+            transform: scale(0.97);
+        }
+    }
 }
 
 .always {
@@ -174,4 +273,110 @@
     line-height: 16px;
     font-weight: 600;
     text-align: center;
+}
+
+/* A More sheet tile. Grid tracks are 1fr, whose minimum is the content's, so
+   one long word ("Funkciókapcsolók") would hold its column wide and push the
+   last one out of the sheet. The tile may shrink, and its label breaks:
+   between words first ("Rental / calendar", not "calen-dar"), inside a
+   word only when it can't fit at all. */
+.place {
+  min-width: 0;
+}
+
+.placeLabel {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+
+/* TabBarMore's `launcher` look: a page of big tiles over the app, under the
+   bar (which stays on top, its More item selected), with a search field
+   floating just above the bar. */
+.launcher {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  overflow-y: auto;
+  background: var(--page-background);
+  padding: max(var(--static-space-24), env(safe-area-inset-top)) var(--static-space-16)
+    calc(64px + 56px + var(--static-space-48) + env(safe-area-inset-bottom));
+  animation: launcher-in 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  // Tiles fade out under the search pill and the bar instead of showing through.
+  &::after {
+    content: "";
+    position: fixed;
+    inset: auto 0 0;
+    height: calc(64px + 56px + var(--static-space-48) + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, transparent, var(--page-background) 35%);
+    pointer-events: none;
+  }
+}
+
+@keyframes launcher-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.launcherBody {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.launcherTile {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--static-space-24);
+  min-height: 8.5rem;
+  padding: var(--static-space-20);
+  border-radius: var(--radius-xl);
+  background: var(--surface-background);
+  box-shadow: inset 0 0 0 1px var(--neutral-alpha-weak);
+  transition: transform var(--transition-duration-micro-short) var(--transition-eased);
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &[data-selected] {
+    background: var(--brand-alpha-weak);
+    box-shadow: inset 0 0 0 1px var(--brand-alpha-medium);
+  }
+}
+
+.launcherIcon {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  color: var(--launcher-hue);
+}
+
+.launcherSearch {
+  position: fixed;
+  left: max(var(--static-space-12), env(safe-area-inset-left));
+  right: max(var(--static-space-12), env(safe-area-inset-right));
+  bottom: calc(64px + var(--static-space-24) + env(safe-area-inset-bottom));
+  z-index: 8;
+  max-width: 40rem;
+  margin: 0 auto;
+  border-radius: var(--radius-full);
+  background: var(--page-background);
+
+  & > * {
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-l);
+  }
+}
+
+.launcherIcon .dot,
+.launcherIcon .count {
+  top: -4px;
+  inset-inline-start: 22px;
 }

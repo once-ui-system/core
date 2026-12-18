@@ -24,14 +24,19 @@ import {
 } from "../src";
 import { Assistant } from "./Assistant";
 import { Booking, Calendar } from "./Booking";
+import { Chat } from "./Chat";
 import { Code } from "./Code";
+import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
+import { Inputs } from "./Inputs";
 import { Menu } from "./Menu";
 import { Order } from "./Order";
+import { Photos } from "./Photos";
 import { Post } from "./Post";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
+import { Workspaces } from "./Workspaces";
 
 /** A loyalty-card screen built only from the preview components. */
 function Screen() {
@@ -155,7 +160,14 @@ export function App({
     | "table"
     | "assistant"
     | "post"
-    | "settings";
+    | "settings"
+    | "chat"
+    | "inbox"
+    | "workspaces"
+    | "inputs"
+    | "photos"
+    | "photo-viewer"
+    | "gallery";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -180,6 +192,16 @@ export function App({
           <Assistant />
         ) : screen === "post" ? (
           <Post />
+        ) : screen === "gallery" ? (
+          <Gallery />
+        ) : screen === "photos" || screen === "photo-viewer" ? (
+          <Photos open={screen === "photo-viewer"} />
+        ) : screen === "inputs" ? (
+          <Inputs />
+        ) : screen === "workspaces" ? (
+          <Workspaces />
+        ) : screen === "chat" || screen === "inbox" ? (
+          <Chat inbox={screen === "inbox"} />
         ) : screen === "settings" ? (
           <Settings />
         ) : (

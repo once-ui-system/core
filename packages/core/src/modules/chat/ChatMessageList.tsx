@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   Children,
@@ -18,6 +17,7 @@ import {
 import { Column } from "../../components/Column.js";
 import { IconButton } from "../../components/IconButton.js";
 import { Row } from "../../components/Row.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Chat.module.scss";
 import { ChatMessage, type ChatMessageProps } from "./ChatMessage.js";
 

@@ -32,11 +32,11 @@ describe("theme", () => {
   it("uses the phone breakpoint and root size on narrow screens", () => {
     const phone = createTheme(dark, 390);
     const desktop = createTheme(dark, 1440);
-    expect(phone.rem).toBe(15);
+    expect(phone.rem).toBe(16);
     expect(desktop.rem).toBe(16);
     // responsive-space-m is static-space-24 on desktop, static-space-12 on phones.
     expect(desktop.space("m")).toBe(24);
-    expect(phone.space("m")).toBe(12 * (15 / 16));
+    expect(phone.space("m")).toBe(12);
     expect(createTheme({ ...dark, mobileSize: "17" }, 390).rem).toBe(17);
   });
 
@@ -69,5 +69,22 @@ describe("theme", () => {
     const s = createTheme(dark, 1440).shadow("m");
     expect(s.boxShadow).toMatch(/^0px 0px 2px 0px #0000001f, /);
     expect(s.elevation).toBeGreaterThan(0);
+  });
+});
+
+describe("custom scales keep their alpha", () => {
+  it("turns rgba() and oklch() alpha steps into 8-digit hex, not opaque", async () => {
+    const { customSchemeTokens, toHex } = await import("../src/theme/colorScheme");
+    expect(toHex("rgba(144,134,123,0.15)")).toMatch(/^#[0-9a-f]{6}26$/);
+    expect(toHex("rgb(144 134 123 / 30%)")).toMatch(/^#[0-9a-f]{6}4d$/);
+    expect(toHex("oklch(0.6 0.02 70 / 0.5)")).toMatch(/^#[0-9a-f]{6}80$/);
+    expect(toHex("rgb(144,134,123)")).toMatch(/^#[0-9a-f]{6}$/);
+    const tokens = customSchemeTokens(
+      {},
+      { neutral: { 600: "rgb(144,134,123)", "600-15": "rgba(144,134,123,0.15)" } },
+    );
+    expect(tokens["scheme-neutral-600-15"]).toMatch(/26$/);
+    // The steps left out are still made from 600.
+    expect(tokens["scheme-neutral-600-30"]).toMatch(/4d$/);
   });
 });

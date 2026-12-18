@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import React, { useEffect, useRef } from "react";
 import { DisplayProps } from "../interfaces.js";
 import { cssColor } from "../internal/cssColor.js";
 import { ColorValue, CSSUnit, SpacingToken } from "../types.js";
+import classNames from "../utils/cx.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import styles from "./Background.module.scss";
 import { Flex } from "./Flex.js";

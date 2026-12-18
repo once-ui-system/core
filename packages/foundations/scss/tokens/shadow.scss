@@ -1,7 +1,25 @@
-:root {
+/* Elevation. Each level is layered: a hairline that draws the edge, a short
+   contact shadow under it, and one or two wide, faint ambient shadows. In
+   dark mode a surface sits on a near-black page, so the shadows stay strong
+   enough to read. In light mode the same values look harsh (a dark band
+   under a Dialog), so the light ladder keeps the contact shadow faint and
+   puts the depth in the ambient blur. Each data-theme element sets its own
+   values, so a light section on a dark page (or the other way round) takes
+   the nearest theme's ladder: the dark values are the default and come back
+   on a dark section inside a light one. */
+:root,
+[data-theme="light"] [data-theme="dark"] {
     --shadow-xs: 0px 0px 1px rgba(0, 0, 0, 0.12), 0px 1px 2px  rgba(0, 0, 0, 0.08),  0px 2px 4px   rgba(0, 0, 0, 0.08);
     --shadow-s:  0px 0px 2px rgba(0, 0, 0, 0.12), 0px 1px 4px  rgba(0, 0, 0, 0.08),  0px 4px 8px   rgba(0, 0, 0, 0.08);
     --shadow-m:  0px 0px 2px rgba(0, 0, 0, 0.12), 0px 2px 4px  rgba(0, 0, 0, 0.08),  0px 8px 8px   rgba(0, 0, 0, 0.08);
     --shadow-l:  0px 2px 4px rgba(0, 0, 0, 0.12), 0px 8px 12px rgba(0, 0, 0, 0.08),  0px 8px 16px  rgba(0, 0, 0, 0.08);
     --shadow-xl: 0px 4px 4px rgba(0, 0, 0, 0.12), 0px 8px 12px rgba(0, 0, 0, 0.08),  0px 24px 24px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] {
+    --shadow-xs: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px  rgba(0, 0, 0, 0.04);
+    --shadow-s:  0px 0px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px  rgba(0, 0, 0, 0.04), 0px 4px 8px   rgba(0, 0, 0, 0.04);
+    --shadow-m:  0px 0px 1px rgba(0, 0, 0, 0.08), 0px 2px 4px  rgba(0, 0, 0, 0.04), 0px 8px 16px  rgba(0, 0, 0, 0.05);
+    --shadow-l:  0px 0px 1px rgba(0, 0, 0, 0.08), 0px 2px 4px  rgba(0, 0, 0, 0.03), 0px 12px 24px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 4px 8px  rgba(0, 0, 0, 0.03), 0px 16px 32px rgba(0, 0, 0, 0.06), 0px 32px 64px rgba(0, 0, 0, 0.06);
 }

@@ -5,6 +5,7 @@
  "mixins": [],
  "props": {
   "theme": "Theme = \"system\"",
+  "onThemeChange": "(theme: Theme) => void",
   "defaultTheme": "Theme = \"dark\"",
   "transition": "\"all\" | \"micro\" | \"macro\"",
   "brand": "Schemes | \"custom\"",

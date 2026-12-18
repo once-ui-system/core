@@ -44,7 +44,7 @@ Values:
 | Colour | `"#2d69fa"`, `"#0000001f"` | sRGB hex, converted from the OKLCH source; 8 digits when translucent. |
 | Reference | `"{function-brand-300}"` | Another token. |
 | Translucent reference | `"{function-neutral-400}/0.15"` | Another colour token at that opacity (multiplied with its own alpha). From `color-mix(in srgb, var(--x) 15%, transparent)`. |
-| Length | `"0.75rem"`, `"1px"` | rem follows the root font size: 16px, 15px on phones (`font-scaling-mobile`). |
+| Length | `"0.75rem"`, `"1px"` | rem follows the root font size: 16px, on phones too by default (`font-scaling-mobile`). |
 | Number | `500`, `1.1` | Font weights, multipliers. |
 | Shadow | `[{ "x": 0, "y": 1, "blur": 2, "spread": 0, "color": "#00000014" }]` | One entry per layer. |
 | Other | `"ease-in-out"`, `"blur(1rem)"` | Kept as CSS text. |

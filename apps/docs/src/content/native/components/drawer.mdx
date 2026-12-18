@@ -73,6 +73,30 @@ codes={[
   }
 ]} />
 
+## Swipe from the edge
+
+With `swipeFromEdge`, a `left` or `right` drawer opens with a swipe from that screen edge, as side drawers do on iOS and Android: a finger that starts within `edgeWidth` points of the edge (20 by default) drags the panel in, and on release it settles open or shut by how fast and how far it went. Dragging the open panel back towards its edge closes it. The drawer asks through `onOpenChange`, so set `open` from it, and place the drawer at the screen's root: the edge it listens on is its parent's.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Drawer, Text } from "@once-ui-system/native";
+import { useState } from "react";
+
+export function Menu() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Drawer side="left" swipeFromEdge open={open} onOpenChange={setOpen} title="Menu">
+      <Text>Places</Text>
+    </Drawer>
+  );
+}`,
+    language: "tsx",
+    label: "Edge swipe"
+  }
+]} />
+
 ## Flush
 
 `flush` drops the header and the padding, so the content reaches the edges, for media or a list. The close button floats in the corner; `showClose={false}` hides it.
@@ -88,7 +112,11 @@ codes={[
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `open` | `boolean` | | Shows the drawer. Required. |
-| `onClose` | `() => void` | | Called by the close button, the back button and a tap on the backdrop. Required. |
+| `onClose` | `() => void` | | Called by the close button, the back button, a tap on the backdrop and a swipe closed. |
+| `onOpenChange` | `(open: boolean) => void` | | `true` when a swipe opens it, `false` wherever `onClose` is called. |
+| `swipeFromEdge` | `boolean` | `false` | A `left` or `right` drawer opens with a swipe from its screen edge. |
+| `edgeWidth` | `number` | `20` | How far in from the edge a swipe may start, in points. |
+| `swipeToClose` | `boolean` | `swipeFromEdge` | Dragging the open panel towards its edge closes it. |
 | `side` | `"left" \| "right" \| "top" \| "bottom"` | `"right"` | The edge it slides in from. |
 | `size` | `"s" \| "m" \| "l" \| "full"` | `"m"` | Width (left, right) or most height (top, bottom). |
 | `title` | `ReactNode` | | The heading. |

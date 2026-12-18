@@ -3,8 +3,11 @@ import {
   type AppManifest,
   appAppearanceValues,
   appFootItems,
+  appHues,
   appManifestVersion,
+  appMoreFootItems,
   appSlotNames,
+  appTopBarItems,
 } from "./manifest.js";
 
 export interface AppIssue {
@@ -45,6 +48,7 @@ const KNOWN_KEYS = new Set([
   "roles",
   "workspaces",
   "auth",
+  "entry",
   "nav",
   "phone",
   "commands",
@@ -60,6 +64,7 @@ const ITEM_KEYS = new Set([
   "id",
   "label",
   "icon",
+  "hue",
   "href",
   "match",
   "feature",
@@ -77,6 +82,7 @@ const AUTH_KEYS = new Set([
   "methods",
   "providers",
   "signUp",
+  "access",
   "legal",
   "layout",
   "twoFactor",
@@ -127,6 +133,16 @@ function checkAuthFlow(
       list(auth.signUp.fields, "auth.signUp.fields", ["name"]);
     }
   }
+  if (auth.access !== undefined) {
+    if (!isObject(auth.access)) error("type", "auth.access", "access is { href, label }.");
+    else href(auth.access.href, "auth.access.href");
+  }
+  if (auth.signUp === false && auth.access === undefined)
+    warn(
+      "missing",
+      "auth.access",
+      "Sign-up is closed: give access.href (a request form or waitlist) so people without an invitation have a way in.",
+    );
   if (auth.legal !== undefined) {
     if (!isObject(auth.legal)) error("type", "auth.legal", "legal is { terms, privacy }.");
     else {
@@ -282,6 +298,39 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
     }
   }
 
+  // entry
+  if (m.entry !== undefined) {
+    if (!isObject(m.entry)) error("type", "entry", "entry is an object.");
+    else {
+      const e = m.entry;
+      if (e.signedIn !== undefined && e.signedIn !== "app" && e.signedIn !== "landing")
+        error("entry", "entry.signedIn", 'signedIn is "app" or "landing".');
+      if (e.landing !== undefined) href(e.landing, "entry.landing");
+      if (e.start !== undefined) href(e.start, "entry.start");
+      for (const key of ["landing", "start"] as const) {
+        if (e[key] === "/")
+          error("entry", `entry.${key}`, `${key} can't be "/": that is the URL it stands in for.`);
+      }
+      if (
+        e.splash !== undefined &&
+        e.splash !== false &&
+        !["mascot", "logo", "spinner"].includes(e.splash as string)
+      )
+        error("entry", "entry.splash", 'splash is "mascot", "logo", "spinner" or false.');
+      if (e.splash === "logo" && !(isObject(m.app) && m.app.logo))
+        warn(
+          "entry",
+          "entry.splash",
+          "A logo splash needs app.logo (an SVG); without it the spinner plays.",
+        );
+      if (
+        e.minSplash !== undefined &&
+        (typeof e.minSplash !== "number" || e.minSplash < 0 || e.minSplash > 5000)
+      )
+        error("entry", "entry.minSplash", "minSplash is 0 to 5000 ms.");
+    }
+  }
+
   // nav
   const ids = new Map<string, string>();
   const topIds = new Set<string>();
@@ -353,6 +402,8 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
           claim(item.id, `${ip}.id`);
           if (typeof item.id === "string") topIds.add(item.id);
           label(item.label, `${ip}.label`);
+          if (item.hue !== undefined && !(appHues as readonly unknown[]).includes(item.hue))
+            error("type", `${ip}.hue`, `hue is one of ${appHues.join(", ")}.`);
           if (typeof item.icon !== "string" || !item.icon) {
             error(
               "missing",
@@ -444,6 +495,46 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         if (typeof id !== "string" || !topIds.has(id))
           error("tab-bar", `phone.tabBar[${i}]`, `"${String(id)}" is not a top-level nav id.`);
       });
+      if (
+        m.phone.moreLook !== undefined &&
+        m.phone.moreLook !== "sheet" &&
+        m.phone.moreLook !== "launcher"
+      )
+        error("type", "phone.moreLook", 'moreLook is "sheet" or "launcher".');
+      if (m.phone.style !== undefined && m.phone.style !== "floating" && m.phone.style !== "docked")
+        error("type", "phone.style", 'style is "floating" or "docked".');
+      if (
+        m.phone.onScroll !== undefined &&
+        !["shrink", "hide", "none"].includes(m.phone.onScroll as string)
+      )
+        error("type", "phone.onScroll", 'onScroll is "shrink", "hide" or "none".');
+      if (m.phone.pullToRefresh !== undefined && typeof m.phone.pullToRefresh !== "boolean")
+        error("type", "phone.pullToRefresh", "pullToRefresh is true or false.");
+      if (m.phone.moreFoot !== undefined) {
+        if (!Array.isArray(m.phone.moreFoot))
+          error("type", "phone.moreFoot", "moreFoot is a list.");
+        else
+          m.phone.moreFoot.forEach((id: unknown, i: number) => {
+            if (!(appMoreFootItems as readonly unknown[]).includes(id))
+              error(
+                "type",
+                `phone.moreFoot[${i}]`,
+                `"${String(id)}" is not one of ${appMoreFootItems.join(", ")}.`,
+              );
+          });
+      }
+      if (m.phone.topBar !== undefined) {
+        if (!Array.isArray(m.phone.topBar)) error("type", "phone.topBar", "topBar is a list.");
+        else
+          m.phone.topBar.forEach((id: unknown, i: number) => {
+            if (!(appTopBarItems as readonly unknown[]).includes(id))
+              error(
+                "type",
+                `phone.topBar[${i}]`,
+                `"${String(id)}" is not one of ${appTopBarItems.join(", ")}.`,
+              );
+          });
+      }
     }
   }
 
@@ -474,7 +565,7 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
           error(
             "appearance",
             path,
-            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border or accent.`,
+            `"${key}" is not a setting people can be offered. Use theme, density, scaling, border, mobileSize, tint or accent.`,
           );
           continue;
         }

@@ -209,11 +209,27 @@ describe("MediaLibrary", () => {
     const adapter = seeded();
     render(<MediaLibrary adapter={adapter} />, { wrapper: wrap });
     await screen.findByRole("treeitem", { name: "Brand" });
-    await user.click(screen.getByRole("button", { name: "New folder" }));
+    // The sidebar's button; the phone folder row (hidden by CSS above phones) has its own.
+    await user.click(screen.getAllByRole("button", { name: "New folder" })[0]);
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText("Folder name"), "Launch");
     await user.click(within(dialog).getByRole("button", { name: "Create" }));
     await screen.findByRole("treeitem", { name: "Launch" });
+  });
+
+  it("lists folders as a row of toggles for phones", async () => {
+    const user = userEvent.setup();
+    const adapter = seeded();
+    render(<MediaLibrary adapter={adapter} />, { wrapper: wrap });
+    await screen.findByRole("treeitem", { name: "Brand" });
+    const row = screen.getByRole("group", { name: "Folders" });
+    const all = within(row).getByRole("button", { name: "All media" });
+    expect(all.getAttribute("aria-pressed")).toBe("true");
+    await user.click(within(row).getByRole("button", { name: "Brand" }));
+    expect(within(row).getByRole("button", { name: "Brand" }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+    expect(all.getAttribute("aria-pressed")).toBe("false");
   });
 
   it("shows a retry when listing fails", async () => {

@@ -19,6 +19,7 @@ export const sceneExamplePlan: LandingPlan = {
   structure: "scene",
   preset: { world: "nature", purpose: "product", rendering: "realistic" },
   style: {
+    ctaHover: "pulse",
     theme: "dark",
     brandSeed: "#3d8bfd",
     accentSeed: "#f2a541",
@@ -164,6 +165,7 @@ export const editorialExamplePlan: LandingPlan = {
   preset: { world: "paper", purpose: "documentation", rendering: "typographic" },
   motion: { accents: ["letter", "reveal", "count"] },
   style: {
+    ctaHover: "rise",
     theme: "light",
     brandSeed: "#c2410c",
     fonts: { heading: "Georgia, 'Times New Roman', serif" },
@@ -299,6 +301,7 @@ export const documentExamplePlan: LandingPlan = {
     accents: ["reveal"],
   },
   style: {
+    ctaHover: "sweep",
     theme: "light",
     brandSeed: "#1f5c4a",
     fonts: { heading: "Georgia, 'Times New Roman', serif" },
@@ -451,6 +454,7 @@ export const cinemaExamplePlan: LandingPlan = {
   structure: "cinema",
   preset: { world: "stage", purpose: "launch", rendering: "realistic" },
   style: {
+    ctaHover: "glow",
     theme: "dark",
     brandSeed: "#f59e0b",
     accentSeed: "#f8fafc",
@@ -596,6 +600,7 @@ export const tourExamplePlan: LandingPlan = {
   structure: "tour",
   preset: { world: "paper", purpose: "app", rendering: "cartoon" },
   style: {
+    ctaHover: "sweep",
     theme: "light",
     brandSeed: "#2f4a3a",
     accentSeed: "#b23a2e",
@@ -730,6 +735,7 @@ export const landingFreeExamplePlans: Record<"crux" | "corso" | "lumo", LandingP
     },
     structure: "scene",
     style: {
+      ctaHover: "glow",
       theme: "dark",
       brandSeed: "#9dff3a",
       accentSeed: "#ff4fd8",
@@ -798,6 +804,7 @@ export const landingFreeExamplePlans: Record<"crux" | "corso" | "lumo", LandingP
     },
     structure: "tour",
     style: {
+      ctaHover: "shine",
       theme: "light",
       brandSeed: "#1f2a44",
       accentSeed: "#a8875a",
@@ -858,6 +865,7 @@ export const landingFreeExamplePlans: Record<"crux" | "corso" | "lumo", LandingP
     },
     structure: "scene",
     style: {
+      ctaHover: "pixel",
       theme: "light",
       brandSeed: "#5b4cf5",
       accentSeed: "#b6f23a",

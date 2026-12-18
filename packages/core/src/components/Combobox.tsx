@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useId, useRef, useState } from "react";
 import type { ChangeDetails } from "../internal/changeDetails.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { Placement } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";
 import {
@@ -224,6 +224,7 @@ const Combobox = ({
     // The field is the control: no `role="button"` around it, focus stays in it.
     <DropdownComboboxContext.Provider value={true}>
       <Dropdown
+        sheet={false}
         fillWidth={fillWidth}
         minWidth={minWidth}
         minHeight={minHeight}

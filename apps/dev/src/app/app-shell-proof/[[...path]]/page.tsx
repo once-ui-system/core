@@ -8,7 +8,7 @@ import {
   createDemoAccountAdapter,
   resolveAppNav,
 } from "@once-ui-system/blocks";
-import { Column, Grid, Heading, StatTile, Text } from "@once-ui-system/core";
+import { Column, Grid, Heading, IconButton, Row, StatTile, Text } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -35,6 +35,20 @@ function underBase(manifest: AppManifest): AppManifest {
 }
 
 const manifest = underBase(appExampleManifest);
+
+// ?logo=1 also gives Analytics two pages under it: a row with children, which
+// the folded rail shows as a menu.
+function withChildren(source: AppManifest): AppManifest {
+  const copy: AppManifest = JSON.parse(JSON.stringify(source));
+  for (const section of copy.nav.sections)
+    for (const item of section.items)
+      if (item.id === "analytics")
+        item.items = [
+          { id: "traffic", label: "Traffic", href: `${item.href}/traffic` },
+          { id: "revenue", label: "Revenue", href: `${item.href}/revenue` },
+        ];
+  return copy;
+}
 
 const workspaces = [
   { value: "fjell", label: "Fjell", description: "Owner" },
@@ -65,31 +79,80 @@ export default function AppShellProof() {
     () => appSettingsSections({ account: createDemoAccountAdapter({ latency: 0 }) }),
     [],
   );
+  // ?bar=1: an app's own phone top bar (a title and two icons) with the
+  // shell's Help and avatar at its end, on a page that scrolls the window.
+  const [bar] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bar"),
+  );
+  // ?logo=1: no workspaces, so the rail's header is the app's Logo.
+  const [logo] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("logo"),
+  );
+  // ?launcher=1: More opens the launcher page instead of the sheet.
+  const [launcher] = useState(
+    () =>
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
+  );
+  const shown = useMemo<AppManifest>(
+    () =>
+      launcher && manifest.phone
+        ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
+        : logo
+        ? withChildren(manifest)
+        : bar && manifest.phone
+          ? {
+              ...manifest,
+              phone: { ...manifest.phone, topBar: ["help", "account"] },
+              slots: { ...manifest.slots, "main.header": "PhoneBar" },
+            }
+          : manifest,
+    [bar, logo, launcher],
+  );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,
   );
 
   return (
-    <Column position="fixed" top="0" left="0" right="0" bottom="0" zIndex={1} background="page">
+    <Column
+      position={bar ? undefined : "fixed"}
+      top="0"
+      left="0"
+      right="0"
+      bottom="0"
+      zIndex={1}
+      background="page"
+    >
       <AppShell
-        manifest={manifest}
+        manifest={shown}
         pathname={pathname}
         adapters={{
           user: { name: "Maya Okafor", email: "maya@fjell.example" },
-          workspaces: {
-            items: workspaces,
-            current,
-            onChange: (value) => router.push(pathname.replace(`/${current}`, `/${value}`)),
-          },
+          workspaces: logo
+            ? undefined
+            : {
+                items: workspaces,
+                current,
+                onChange: (value) => router.push(pathname.replace(`/${current}`, `/${value}`)),
+              },
           role,
           badges: { inbox: 3 },
           notifications: { unread: 2 },
           onFeedback: () => {},
+          feedbackUnread: true,
           onSignOut: () => {},
           settingsSections,
           preferences,
         }}
         slots={{
+          PhoneBar: (
+            <Row hide s={{ hide: false }} minHeight="56" vertical="center" gap="4" paddingLeft="16">
+              <Row flex={1}>
+                <Text textVariant="label-strong-m">Fjell</Text>
+              </Row>
+              <IconButton icon="sparkle" size="m" variant="ghost" tooltip="Assistant" />
+              <IconButton icon="bell" size="m" variant="ghost" tooltip="Notifications" />
+            </Row>
+          ),
           StorageMeter: (
             <Column paddingX="12" paddingY="8">
               <Text textVariant="label-default-xs" onBackground="neutral-weak">
@@ -106,6 +169,12 @@ export default function AppShellProof() {
             <StatTile label="Subscribers" value="3,912" />
             <StatTile label="Posts this week" value="14" />
           </Grid>
+          {bar
+            ? Array.from({ length: 12 }, (_, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: fixed filler rows
+                <StatTile key={i} label={`Row ${i + 1}`} value="—" />
+              ))
+            : null}
           <Column background="page" border radius="l" padding="24" gap="8">
             <Text textVariant="label-strong-m">The page is the app's own</Text>
             <Text onBackground="neutral-weak">

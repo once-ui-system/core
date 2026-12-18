@@ -15,9 +15,45 @@ export {
   type ButtonVariant,
 } from "./components/Button";
 export { Card, type CardProps } from "./components/Card";
+export {
+  Carousel,
+  type CarouselItem,
+  type CarouselProps,
+  type CarouselThumbnail,
+} from "./components/Carousel";
+export {
+  ChatComposer,
+  type ChatComposerAttachment,
+  type ChatComposerMessage,
+  type ChatComposerProps,
+} from "./components/ChatComposer";
+export {
+  ChatMessage,
+  type ChatMessageProps,
+  type ChatMessageStatus,
+} from "./components/ChatMessage";
+export {
+  ChatMessageList,
+  type ChatMessageListProps,
+} from "./components/ChatMessageList";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
+export {
+  Combobox,
+  type ComboboxLabels,
+  type ComboboxOption,
+  type ComboboxProps,
+} from "./components/Combobox";
+export {
+  ConfirmButton,
+  type ConfirmButtonLabels,
+  type ConfirmButtonProps,
+} from "./components/ConfirmButton";
 export { ContextMenu, type ContextMenuProps } from "./components/ContextMenu";
+export {
+  ConversationItem,
+  type ConversationItemProps,
+} from "./components/ConversationItem";
 export { BarChart, type BarChartProps } from "./components/charts/BarChart";
 export type {
   BarWidth,
@@ -32,6 +68,12 @@ export type {
   SeriesConfig,
 } from "./components/charts/interfaces";
 export { LineChart, type LineChartProps } from "./components/charts/LineChart";
+export {
+  type ChatTime,
+  type ChatTimeFormat,
+  formatChatTime,
+  formatRelativeChatTime,
+} from "./components/chatTime";
 export {
   DateInput,
   type DateInputProps,
@@ -102,6 +144,7 @@ export {
 export { Kbd, type KbdProps } from "./components/Kbd";
 export { Line, type LineProps } from "./components/Line";
 export { List, ListItem, type ListItemProps, type ListProps } from "./components/List";
+export { Logo, type LogoProps, type LogoSource, monogramShape } from "./components/Logo";
 export {
   LogoSpinner,
   type LogoSpinnerProps,
@@ -142,6 +185,12 @@ export { NumberInput, type NumberInputProps } from "./components/NumberInput";
 export { OTPInput, type OTPInputProps } from "./components/OTPInput";
 export { Pagination, type PaginationLabels, type PaginationProps } from "./components/Pagination";
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput";
+export {
+  PhotoViewer,
+  type PhotoViewerItem,
+  type PhotoViewerLabels,
+  type PhotoViewerProps,
+} from "./components/PhotoViewer";
 export { ProgressBar, type ProgressBarProps } from "./components/ProgressBar";
 export {
   RadioButton,
@@ -180,6 +229,7 @@ export { Option, type OptionProps, Select, type SelectProps } from "./components
 export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
+export { SmartLink, type SmartLinkProps } from "./components/SmartLink";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
 export {
   StatTile,
@@ -219,7 +269,13 @@ export {
   type TabsProps,
 } from "./components/Tabs";
 export { Tag, type TagProps } from "./components/Tag";
+export { TagInput, type TagInputLabels, type TagInputProps } from "./components/TagInput";
 export { Heading, type HeadingProps, Text, type TextProps } from "./components/Text";
+export {
+  ThemeSwitcher,
+  type ThemeSwitcherLabels,
+  type ThemeSwitcherProps,
+} from "./components/ThemeSwitcher";
 export { Timeline, type TimelineItem, type TimelineProps } from "./components/Timeline";
 export {
   Toast,
@@ -230,9 +286,17 @@ export {
 } from "./components/Toast";
 export { ToggleButton, type ToggleButtonProps } from "./components/ToggleButton";
 export { Tooltip, type TooltipProps } from "./components/Tooltip";
+export { TypingIndicator, type TypingIndicatorProps } from "./components/TypingIndicator";
 export { touchSlop } from "./components/touch";
 export { User, type UserProps } from "./components/User";
 export { WorkingIndicator, type WorkingIndicatorProps } from "./components/WorkingIndicator";
+export {
+  WorkspaceSwitcher,
+  type WorkspaceSwitcherGroup,
+  type WorkspaceSwitcherItem,
+  type WorkspaceSwitcherLabels,
+  type WorkspaceSwitcherProps,
+} from "./components/WorkspaceSwitcher";
 export { workingVerbs } from "./components/workingVerbs";
 export type { IconNode } from "./icons/types";
 export {
@@ -251,7 +315,13 @@ export {
   type TokenValue,
   tokens,
 } from "./theme/resolve";
-export { ThemeProvider, type ThemeProviderProps, useTheme } from "./theme/ThemeProvider";
+export {
+  type ThemeChoice,
+  ThemeProvider,
+  type ThemeProviderProps,
+  useTheme,
+  useThemeChoice,
+} from "./theme/ThemeProvider";
 export {
   type Breakpoints,
   createTheme,

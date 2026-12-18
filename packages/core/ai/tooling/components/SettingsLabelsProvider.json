@@ -16,6 +16,19 @@
  ],
  "mixinsRef": [],
  "types": {
+  "AuthErrorCode": [
+   "invalid_credentials",
+   "email_not_verified",
+   "user_exists",
+   "weak_password",
+   "signup_closed",
+   "invalid_code",
+   "expired_link",
+   "rate_limited",
+   "provider_error",
+   "network",
+   "unknown"
+  ],
   "SettingsLabelsInput": {
    "common": "{ edit: string; add: string; save: string; cancel: string; close: string; next: string; back: string; notSet: string; saved: string; failed: string; copy: string; copied: string; currentPassword: string; /** Shown instead of the password field when the account has none. */ recentSignInNote: string; nav: string; }",
    "sections": "{ profile: string; security: string; organization: string; }",
@@ -29,6 +42,10 @@
    "danger": "{ title: string; deleteAccount: string; deleteAccountDescription: string; deleteAccountTitle: string; deleteAccountBody: string; deleteAccountConfirm: string; }",
    "organization": "{ title: string; description: string; readOnly: string; logo: string; logoDescription: string; name: string; nameDescription: string; address: string; addressDescription: string; leave: string; leaveDescription: string; leaveTitle: string; leaveBody: string; delete: string; deleteDescription: string; deleteTitle: string; deleteBody: string; typeToConfirm: (slug: string) => string; }",
    "formatDate": "(iso: string) => string"
+  },
+  "Shown": {
+   "code": "!AuthErrorCode",
+   "retryAfter": "number"
   }
  }
 }

@@ -1,6 +1,14 @@
+// Expo-out: the content arrives quickly and eases into place, instead of
+// ease-in-out's slow start that reads as lag.
+.revealFx,
+.hiddenNoMask,
+.revealedNoMask {
+  --reveal-fx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .revealFx {
     mask-size: 400% 100%;
-    transition: all ease-in-out;
+    transition: all var(--reveal-fx-ease);
     mask-image: linear-gradient(to right, black 0%, black 25%, transparent 50%);
   
     &.hidden {
@@ -15,13 +23,26 @@
 }
 
 .hiddenNoMask {
-  transition: all ease-in-out;
+  transition: all var(--reveal-fx-ease);
   filter: blur(0.5rem);
   opacity: 0;
 }
 
 .revealedNoMask {
-  transition: all ease-in-out;
+  transition: all var(--reveal-fx-ease);
   filter: blur(0);
   opacity: 1;
+}
+
+// Under reduced motion the content is simply there: no blur, wipe or travel.
+@media (prefers-reduced-motion: reduce) {
+  .revealFx,
+  .hiddenNoMask,
+  .revealedNoMask {
+    transition: none;
+    transform: none !important;
+    filter: none;
+    mask-image: none;
+    opacity: 1;
+  }
 }

@@ -17,8 +17,10 @@ import { StylePanel } from "@once-ui-system/blocks";
 ## Family footer
 
 `FamilyFooter` is the footer a family of products shares: the brand's own band
-and link columns, then "More from Dopler" (one tile per live sibling, from
-`familyProducts`) and the "A product by Dopler" bar. Pass `current` so the
+and link columns, then "More from Dopler" (closed until opened, then one row
+with a tile per live sibling, each with its flat mascot, from `familyProducts`)
+and the "A product by Dopler" bar. `layout="card"` puts the family row first and
+everything else in one bordered card. Pass `current` so the
 product leaves itself out and each sibling link carries `ref=<current>-footer`.
 
 ```tsx

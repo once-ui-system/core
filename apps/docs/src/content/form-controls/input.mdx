@@ -362,8 +362,8 @@ const [status, setStatus] = useState("all");
 
 iOS Safari zooms the page when a focused control computes below 16px, and it
 does not reliably zoom back out — the page is left scrolled somewhere else.
-Once UI's mobile base is 15px, which put three of the five sizes under that
-threshold, `size="m"` among them.
+The smaller sizes compute under that threshold, and so does `size="m"` when
+an app sets a smaller phone root (`mobileSize="15"` or less).
 
 On touch pointers only, the value is therefore clamped:
 

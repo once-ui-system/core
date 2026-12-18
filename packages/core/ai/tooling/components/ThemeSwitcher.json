@@ -15,7 +15,8 @@
   "collapsed": "boolean",
   "direction": "\"row\" | \"column\" = row",
   "labels": "ThemeSwitcherLabels",
-  "semantics": "\"toggle\" | \"radio\" = toggle"
+  "semantics": "\"toggle\" | \"radio\" = toggle",
+  "tone": "Tone = neutral"
  },
  "tags": [
   "navigation",
@@ -154,6 +155,15 @@
    "system": "string",
    "dark": "string",
    "light": "string"
-  }
+  },
+  "Tone": [
+   "neutral",
+   "brand",
+   "accent",
+   "info",
+   "danger",
+   "warning",
+   "success"
+  ]
  }
 }

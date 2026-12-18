@@ -1,8 +1,7 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import type { LeafProps } from "../interfaces.js";
 import { useAgentControl } from "../internal/agentRegistry.js";
 import type { ChangeDetails } from "../internal/changeDetails.js";
@@ -12,8 +11,9 @@ import {
   useControlChrome,
 } from "../internal/controlChrome.js";
 import { useFieldsetDisabled } from "../internal/fieldsetDisabled.js";
-import { splitAria, useHiddenInput } from "../internal/hiddenInput.js";
+import { splitAria, useHiddenInput, useWrappingLabel } from "../internal/hiddenInput.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
@@ -75,8 +75,7 @@ const Checkbox = ({
     defaultValue: defaultChecked,
     onChange: onCheckedChange,
   });
-  const { setRef, activate, relay } = useHiddenInput(ref);
-  const controlRef = useRef<HTMLDivElement>(null);
+  const { setRef, activate, activateFromClick, relay } = useHiddenInput(ref);
   useAgentControl({
     kind: "checkbox",
     element: () => controlRef.current,
@@ -94,6 +93,10 @@ const Checkbox = ({
   const labelId = useId();
   const descriptionId = useId();
   const hasLabel = Boolean(label);
+  // Named by a <label> wrapped around it when it has no name of its own.
+  const { controlRef, labelId: wrappingLabelId } = useWrappingLabel<HTMLDivElement>(
+    hasLabel || Boolean(aria["aria-label"] || aria["aria-labelledby"]),
+  );
 
   // Every change goes through the native input, so its `onChange` hears
   // the same event a plain checkbox would send.
@@ -157,7 +160,9 @@ const Checkbox = ({
         {...aria}
         // Named by the label text alone (not the description or help
         // button beside it); `aria-label` only when there is no label.
-        aria-labelledby={hasLabel ? labelId : undefined}
+        aria-labelledby={
+          hasLabel ? labelId : ((aria["aria-labelledby"] as string | undefined) ?? wrappingLabelId)
+        }
         aria-label={hasLabel ? undefined : (aria["aria-label"] as string | undefined)}
         aria-describedby={describedBy(
           hasLabel && description
@@ -167,7 +172,7 @@ const Checkbox = ({
         )}
         aria-invalid={chrome.invalid || undefined}
         aria-disabled={disabled}
-        onClick={disabled ? undefined : activate}
+        onClick={disabled ? undefined : activateFromClick}
         onKeyDown={handleKeyDown}
         onFocus={relay(onFocus)}
         onBlur={relay(onBlur)}

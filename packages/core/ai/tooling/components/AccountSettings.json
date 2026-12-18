@@ -43,6 +43,19 @@
    "sessions": "{ /** Leave out when the provider cannot list sessions (Supabase): only * \"sign out everywhere else\" is shown. */ list?(): Promise<Session[]>; revoke?(id: string): Promise<void>; revokeOthers(): Promise<void>; }",
    "deleteAccount": "((proof: Reauth) => Promise<void>) | undefined"
   },
+  "AuthErrorCode": [
+   "invalid_credentials",
+   "email_not_verified",
+   "user_exists",
+   "weak_password",
+   "signup_closed",
+   "invalid_code",
+   "expired_link",
+   "rate_limited",
+   "provider_error",
+   "network",
+   "unknown"
+  ],
   "BuiltInIconName": "keyof typeof iconData",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
   "Identity": {
@@ -99,6 +112,10 @@
    "danger": "{ title: string; deleteAccount: string; deleteAccountDescription: string; deleteAccountTitle: string; deleteAccountBody: string; deleteAccountConfirm: string; }",
    "organization": "{ title: string; description: string; readOnly: string; logo: string; logoDescription: string; name: string; nameDescription: string; address: string; addressDescription: string; leave: string; leaveDescription: string; leaveTitle: string; leaveBody: string; delete: string; deleteDescription: string; deleteTitle: string; deleteBody: string; typeToConfirm: (slug: string) => string; }",
    "formatDate": "(iso: string) => string"
+  },
+  "Shown": {
+   "code": "!AuthErrorCode",
+   "retryAfter": "number"
   },
   "SortableAnnouncement": {
    "item": "!string",

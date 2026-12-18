@@ -68,6 +68,7 @@ export {
   StylePanelSolidStyle,
   StylePanelSurface,
   StylePanelTheme,
+  StylePanelTint,
   StylePanelTransition,
   useStylePanel,
 } from "./StylePanelSections.js";

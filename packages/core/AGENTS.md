@@ -22,7 +22,7 @@ Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`
 | `ai/bundles/page.md` | Any other page, and the index of every component | Textarea, Switch, SegmentedControl, Select, Checkbox, Card, ProgressBar, Drawer | |
 <!-- tasks:end -->
 
-No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter in `ai/starters/app/` (frame, theme, providers): its `README.md` says how to copy it. Validate with `npx once-ui-validate-ai-code <file.tsx>`.
+No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter in `ai/starters/app/` (frame, theme, providers): its `README.md` says how to copy it. Validate with `npx -p @once-ui-system/core once-ui-validate-ai-code <file.tsx>`.
 
 ## Build it to ship, even when the brief doesn't ask
 
@@ -31,4 +31,4 @@ No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter i
 - **Every state.** Loading (Skeleton), empty, error (Feedback with Retry), filled. Writes are optimistic and roll back with a danger toast.
 - **Designed, not stock.** One idea carries the screen; the brand is identity (Logo, Mascot colour, Nav tone), not a fill on every button. A product's landing page starts from its world: `ai/bundles/marketing-hero.md`.
 
-Phone apps: `@once-ui-system/native` has its own harness (`node_modules/@once-ui-system/native/AGENTS.md`). `npx once-ui-init-agent` points an app's AGENTS.md, CLAUDE.md and Cursor rules here.
+Phone apps: `@once-ui-system/native` has its own harness (`node_modules/@once-ui-system/native/AGENTS.md`). `npx -p @once-ui-system/core once-ui-init-agent` points an app's AGENTS.md, CLAUDE.md and Cursor rules here.

@@ -1,7 +1,7 @@
 "use client";
 
-import classNames from "clsx";
 import React, { CSSProperties, useCallback, useEffect, useRef, useState } from "react";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./MediaVideoPlayer.module.scss";

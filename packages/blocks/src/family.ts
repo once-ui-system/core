@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { createElement } from "react";
+import { DoplerMark } from "./dopler-mark.js";
+import { familyMarks } from "./family-marks.js";
 
 /**
  * One product of a family of products, as the family row of `FamilyFooter`
@@ -39,54 +42,63 @@ export interface FamilyParent {
 export const familyParent: FamilyParent = {
   name: "Dopler",
   href: "https://dopler.app",
+  mark: createElement(DoplerMark),
   legalHref: "https://dopler.app/legal",
 };
 
 /**
  * Every Dopler product, in the order the row shows them. A new product added
- * here reaches every app's footer on its next blocks bump. Apps give the
- * marks themselves (`products={familyProducts.map(…)}`), so this list carries
- * no artwork.
+ * here reaches every app's footer on its next blocks bump. Each carries its
+ * flat mascot as its mark (`family-marks.ts`); an app can still swap marks
+ * with `products={familyProducts.map(…)}`.
  */
 export const familyProducts: FamilyProduct[] = [
   {
     id: "once-ui",
+    mark: familyMarks["once-ui"],
     name: "Once UI",
     line: "The design system agents follow",
     href: "https://once-ui.com",
   },
   {
     id: "stack",
+    mark: familyMarks["stack"],
     name: "Stack",
     line: "Your whole app, composed in one go",
     href: "https://once-ui.com/stack",
   },
   {
     id: "chirio",
+    mark: familyMarks["chirio"],
     name: "Chirio",
     line: "Understand your users, agents do the chores",
     href: "https://chirio.dev",
   },
   {
     id: "aveiro",
+    mark: familyMarks["aveiro"],
     name: "Aveiro",
     line: "Your presence, run by agents",
     href: "https://www.aveiro.app",
   },
   {
     id: "frametic",
+    mark: familyMarks["frametic"],
     name: "Frametic",
     line: "Product videos, directed by an agent",
     href: "https://frametic.app",
+    live: false,
   },
   {
     id: "tavilio",
+    mark: familyMarks["tavilio"],
     name: "Tavilio",
     line: "Websites and bookings for venues",
     href: "https://tavilio.app",
   },
   {
     id: "sigilio",
+    mark: familyMarks["sigilio"],
     name: "Sigilio",
     line: "Clients, contracts and payments in one place",
     href: "https://sigilio.app",

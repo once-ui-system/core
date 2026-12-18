@@ -90,8 +90,10 @@
 
     /* The smallest area a tap lands on with a coarse pointer (a finger): 44px,
        as Apple's guidelines and WCAG 2.5.5 ask. Smaller controls keep their
-       drawn size and take taps from an invisible area this big around them. */
-    --touch-target: 2.75rem;
+       drawn size and take taps from an invisible area this big around them.
+       It grows with a larger root font size, and never drops below 44px
+       when the root is set smaller (`data-mobile-size="13"`). */
+    --touch-target: max(2.75rem, 44px);
 }
 
 @include breakpoints.m {

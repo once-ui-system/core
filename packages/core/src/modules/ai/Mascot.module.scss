@@ -341,20 +341,27 @@
   }
 }
 
-/* Thinking: a rising trail of thought, one bead at a time, so the state reads at a glance. */
+/* Thinking: a trail of thought that rises from the head one bead at a time. Each bead buds
+   near the head, swells into place with a little spring, floats while the next one follows,
+   then drifts up and dissolves, smallest first, so the trail keeps moving away from the face. */
 .thought {
-  fill: color-mix(in srgb, var(--mascot-color) 70%, transparent);
+  fill: color-mix(in srgb, var(--mascot-color) 72%, transparent);
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: mascot-thought-sway calc(3.6s * var(--tempo)) ease-in-out infinite;
 
   circle {
+    opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    animation: mascot-thought calc(1.5s * var(--tempo)) ease-in-out infinite;
+    animation: mascot-thought calc(2.4s * var(--tempo)) cubic-bezier(0.45, 0, 0.25, 1) infinite
+      backwards;
   }
   circle:nth-child(2) {
-    animation-delay: calc(0.2s * var(--tempo));
+    animation-delay: calc(0.3s * var(--tempo));
   }
   circle:nth-child(3) {
-    animation-delay: calc(0.4s * var(--tempo));
+    animation-delay: calc(0.6s * var(--tempo));
   }
 }
 
@@ -558,6 +565,40 @@
   }
   .body {
     rotate: -4deg;
+  }
+}
+
+/* MascotLoader's hop, hop, spin (`data-loader-motion="spin"`, timed with the loader's own hop on
+   one 3.6 s loop): the face slides round the head and hides on the back as if the head were a
+   ball turning, the head narrows a little side-on, the face squashes as it crouches and lands,
+   what it wears lifts off at the top of each jump and lands a beat late (what sits in front of
+   the face turns with it), and the eyes shut on
+   every landing. */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot[data-loader-motion="spin"] {
+    .float {
+      animation: mascot-loader-head 3.6s linear infinite;
+    }
+    .face {
+      transform-box: view-box;
+      transform-origin: 100px 100px;
+      transition: none;
+      animation: mascot-loader-face 3.6s linear infinite;
+    }
+    .accessory {
+      transition: none;
+      animation: mascot-loader-worn 3.6s linear infinite;
+    }
+    /* What sits in front of the face (a beak, something held) turns with it. */
+    .accessory.front {
+      transform-origin: 100px 100px;
+      animation-name: mascot-loader-face;
+    }
+    .lid,
+    .right .lid {
+      animation: mascot-loader-lids 3.6s linear infinite;
+      animation-delay: 0s;
+    }
   }
 }
 
@@ -796,14 +837,37 @@
 }
 
 @keyframes mascot-thought {
+  0% {
+    opacity: 0;
+    transform: translate(-3px, 5px) scale(0.35);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.12);
+  }
+  26% {
+    transform: translate(0, -0.5px) scale(0.96);
+  }
+  34% {
+    transform: translate(0, -1px) scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: translate(1px, -3px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -9px) scale(0.7);
+  }
+}
+
+@keyframes mascot-thought-sway {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(0.8);
+    transform: rotate(0deg);
   }
-  40% {
-    opacity: 1;
-    transform: scale(1);
+  50% {
+    transform: rotate(-4deg);
   }
 }
 
@@ -950,8 +1014,454 @@
   }
 }
 
+@keyframes mascot-loader-face {
+  0% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  2.5% {
+    transform: translate(0, 3px) scale(1.06, 0.88);
+    opacity: 1;
+  }
+  5% {
+    transform: translate(0, -1px) scale(0.97, 1.04);
+    opacity: 1;
+  }
+  20.5% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, 5px) scale(1.1, 0.8);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  27.5% {
+    transform: translate(0, 3px) scale(1.06, 0.88);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(0, -1px) scale(0.97, 1.04);
+    opacity: 1;
+  }
+  45.5% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  47% {
+    transform: translate(0, 5px) scale(1.1, 0.8);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  54% {
+    transform: translate(0, 5px) scale(1.12, 0.8);
+    opacity: 1;
+  }
+  58.5% {
+    transform: translate(0, -3px) scale(0.94, 1.08);
+    opacity: 1;
+  }
+  59.5% {
+    transform: translate(1.0px, 0) scale(1.000, 1);
+    opacity: 1;
+  }
+  60.5% {
+    transform: translate(3.9px, 0) scale(0.998, 1);
+    opacity: 1;
+  }
+  61.5% {
+    transform: translate(8.7px, 0) scale(0.988, 1);
+    opacity: 1;
+  }
+  62.5% {
+    transform: translate(14.9px, 0) scale(0.964, 1);
+    opacity: 1;
+  }
+  63.5% {
+    transform: translate(22.4px, 0) scale(0.916, 1);
+    opacity: 1;
+  }
+  64.5% {
+    transform: translate(30.7px, 0) scale(0.837, 1);
+    opacity: 1;
+  }
+  65.5% {
+    transform: translate(39.0px, 0) scale(0.718, 1);
+    opacity: 1;
+  }
+  66.5% {
+    transform: translate(46.6px, 0) scale(0.556, 1);
+    opacity: 1;
+  }
+  67.5% {
+    transform: translate(52.4px, 0) scale(0.352, 1);
+    opacity: 1;
+  }
+  68.5% {
+    transform: translate(55.6px, 0) scale(0.113, 1);
+    opacity: 0;
+  }
+  69.5% {
+    transform: translate(55.4px, 0) scale(0.146, 1);
+    opacity: 0;
+  }
+  70.5% {
+    transform: translate(51.2px, 0) scale(0.405, 1);
+    opacity: 0;
+  }
+  71.5% {
+    transform: translate(42.9px, 0) scale(0.642, 1);
+    opacity: 0;
+  }
+  72.5% {
+    transform: translate(31.0px, 0) scale(0.833, 1);
+    opacity: 0;
+  }
+  73.5% {
+    transform: translate(16.2px, 0) scale(0.957, 1);
+    opacity: 0;
+  }
+  74.5% {
+    transform: translate(0.0px, 0) scale(1.000, 1);
+    opacity: 0;
+  }
+  75.5% {
+    transform: translate(-16.2px, 0) scale(0.957, 1);
+    opacity: 0;
+  }
+  76.5% {
+    transform: translate(-31.0px, 0) scale(0.833, 1);
+    opacity: 0;
+  }
+  77.5% {
+    transform: translate(-42.9px, 0) scale(0.642, 1);
+    opacity: 0;
+  }
+  78.5% {
+    transform: translate(-51.2px, 0) scale(0.405, 1);
+    opacity: 0;
+  }
+  79.5% {
+    transform: translate(-55.4px, 0) scale(0.146, 1);
+    opacity: 0;
+  }
+  80.5% {
+    transform: translate(-55.6px, 0) scale(0.113, 1);
+    opacity: 0;
+  }
+  81.5% {
+    transform: translate(-52.4px, 0) scale(0.352, 1);
+    opacity: 1;
+  }
+  82.5% {
+    transform: translate(-46.6px, 0) scale(0.556, 1);
+    opacity: 1;
+  }
+  83.5% {
+    transform: translate(-39.0px, 0) scale(0.718, 1);
+    opacity: 1;
+  }
+  84.5% {
+    transform: translate(-30.7px, 0) scale(0.837, 1);
+    opacity: 1;
+  }
+  85.5% {
+    transform: translate(-22.4px, 0) scale(0.916, 1);
+    opacity: 1;
+  }
+  86.5% {
+    transform: translate(-14.9px, 0) scale(0.964, 1);
+    opacity: 1;
+  }
+  87.5% {
+    transform: translate(-8.7px, 0) scale(0.988, 1);
+    opacity: 1;
+  }
+  88.5% {
+    transform: translate(-3.9px, 0) scale(0.998, 1);
+    opacity: 1;
+  }
+  89.5% {
+    transform: translate(-1.0px, 0) scale(1.000, 1);
+    opacity: 1;
+  }
+  90.5% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  91% {
+    transform: translate(0, -2px) scale(0.96, 1.06);
+    opacity: 1;
+  }
+  92.5% {
+    transform: translate(0, 7px) scale(1.16, 0.74);
+    opacity: 1;
+  }
+  95.5% {
+    transform: translate(0, -2px) scale(0.98, 1.03);
+    opacity: 1;
+  }
+  98% {
+    transform: translate(0, 2px) scale(1.04, 0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0px) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes mascot-loader-head {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+  58.5% {
+    transform: scaleX(1);
+  }
+  59.5% {
+    transform: scaleX(0.999);
+  }
+  60.5% {
+    transform: scaleX(0.994);
+  }
+  61.5% {
+    transform: scaleX(0.988);
+  }
+  62.5% {
+    transform: scaleX(0.979);
+  }
+  63.5% {
+    transform: scaleX(0.968);
+  }
+  64.5% {
+    transform: scaleX(0.956);
+  }
+  65.5% {
+    transform: scaleX(0.944);
+  }
+  66.5% {
+    transform: scaleX(0.933);
+  }
+  67.5% {
+    transform: scaleX(0.925);
+  }
+  68.5% {
+    transform: scaleX(0.921);
+  }
+  69.5% {
+    transform: scaleX(0.921);
+  }
+  70.5% {
+    transform: scaleX(0.927);
+  }
+  71.5% {
+    transform: scaleX(0.939);
+  }
+  72.5% {
+    transform: scaleX(0.956);
+  }
+  73.5% {
+    transform: scaleX(0.977);
+  }
+  74.5% {
+    transform: scaleX(1.000);
+  }
+  75.5% {
+    transform: scaleX(0.977);
+  }
+  76.5% {
+    transform: scaleX(0.956);
+  }
+  77.5% {
+    transform: scaleX(0.939);
+  }
+  78.5% {
+    transform: scaleX(0.927);
+  }
+  79.5% {
+    transform: scaleX(0.921);
+  }
+  80.5% {
+    transform: scaleX(0.921);
+  }
+  81.5% {
+    transform: scaleX(0.925);
+  }
+  82.5% {
+    transform: scaleX(0.933);
+  }
+  83.5% {
+    transform: scaleX(0.944);
+  }
+  84.5% {
+    transform: scaleX(0.956);
+  }
+  85.5% {
+    transform: scaleX(0.968);
+  }
+  86.5% {
+    transform: scaleX(0.979);
+  }
+  87.5% {
+    transform: scaleX(0.988);
+  }
+  88.5% {
+    transform: scaleX(0.994);
+  }
+  89.5% {
+    transform: scaleX(0.999);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes mascot-loader-worn {
+  0% {
+    transform: translateY(0px);
+  }
+  2.5% {
+    transform: translateY(1px);
+  }
+  5% {
+    transform: translateY(2px);
+    animation-timing-function: ease-out;
+  }
+  12.5% {
+    transform: translateY(-10px);
+    animation-timing-function: ease-in;
+  }
+  20.5% {
+    transform: translateY(-9px);
+    animation-timing-function: ease-in;
+  }
+  22.75% {
+    transform: translateY(3px);
+    animation-timing-function: ease-out;
+  }
+  24% {
+    transform: translateY(-1px);
+  }
+  25% {
+    transform: translateY(0px);
+  }
+  27.5% {
+    transform: translateY(1px);
+  }
+  30% {
+    transform: translateY(2px);
+    animation-timing-function: ease-out;
+  }
+  37.5% {
+    transform: translateY(-10px);
+    animation-timing-function: ease-in;
+  }
+  45.5% {
+    transform: translateY(-9px);
+    animation-timing-function: ease-in;
+  }
+  47.75% {
+    transform: translateY(3px);
+    animation-timing-function: ease-out;
+  }
+  49% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  54% {
+    transform: translateY(1px);
+  }
+  58% {
+    transform: translateY(3px);
+    animation-timing-function: ease-out;
+  }
+  74.5% {
+    transform: translateY(-21px);
+    animation-timing-function: ease-in;
+  }
+  91% {
+    transform: translateY(-15px);
+    animation-timing-function: ease-in;
+  }
+  94% {
+    transform: translateY(4px);
+    animation-timing-function: ease-out;
+  }
+  97% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes mascot-loader-lids {
+  0% {
+    transform: scaleY(1);
+  }
+  19.5% {
+    transform: scaleY(1);
+  }
+  20.5% {
+    transform: scaleY(0.08);
+  }
+  23% {
+    transform: scaleY(0.08);
+  }
+  24.5% {
+    transform: scaleY(1);
+  }
+  44.5% {
+    transform: scaleY(1);
+  }
+  45.5% {
+    transform: scaleY(0.08);
+  }
+  48% {
+    transform: scaleY(0.08);
+  }
+  49.5% {
+    transform: scaleY(1);
+  }
+  90.5% {
+    transform: scaleY(1);
+  }
+  91.5% {
+    transform: scaleY(0.08);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+  96.5% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .layerMotion {
     animation: none;
+  }
+}
+
+/* Without motion the trail stands still, all three beads shown. */
+@media (prefers-reduced-motion: reduce) {
+  .thought,
+  .thought circle {
+    animation: none;
+    opacity: 1;
   }
 }

@@ -56,16 +56,26 @@
 
 .current.current {
     @include in-theme(light) {
-        background: var(--neutral-background-weak);
-        border-color: var(--neutral-alpha-weak);
+        background: var(--tint-selected, var(--neutral-background-weak));
+        border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
 
         @media (hover: hover) and (pointer: fine) {
             &:hover:not([data-disabled]) {
-                background: var(--neutral-background-weak);
-                border-color: var(--neutral-alpha-medium);
+                background: var(--tint-selected-hover, var(--neutral-background-weak));
+                border-color: var(--tint-selected-border, var(--neutral-alpha-medium));
             }
         }
     }
+}
+
+// The current row's label and icon when no `tone` is set: strong grey, or
+// the colour of a `data-tint` around the nav (styles/tint.scss).
+.currentText {
+    color: var(--tint-text, var(--neutral-on-background-strong));
+}
+
+.currentIcon {
+    color: var(--tint-icon, var(--neutral-on-background-strong));
 }
 
 // A normal or spacious row: the `l` button's 16px side padding narrowed to

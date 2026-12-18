@@ -1,0 +1,41 @@
+// On a phone the page itself scrolls, not the main pane. Otherwise the frame
+// (100dvh) plus the tab bar's spacer makes the page a little taller than the
+// screen, so it scrolls too and shows a second scrollbar. A page scroll also
+// lets the browser's bars collapse, and the tab bar hides on scroll, which
+// reads `window.scrollY`.
+@media (max-width: 768px) {
+  .frame {
+    height: auto !important;
+    min-height: 100dvh;
+  }
+
+  .main {
+    overflow: visible !important;
+  }
+}
+
+// With a tab bar, the surface runs on under it to the bottom of the page
+// instead of ending in a rounded edge with the bar on a strip of backdrop
+// below: the content scrolls under the bar, and the surface's own bottom
+// padding (the bar's height) lets its last row clear it.
+@media (max-width: 768px) {
+  .main.underBar {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-bottom-color: transparent !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .main.underBar.floatingBar {
+    padding-bottom: calc(64px + var(--static-space-12) + env(safe-area-inset-bottom));
+  }
+}
+
+// The phone top bar's account button: a bare button around the avatar.
+.accountButton {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}

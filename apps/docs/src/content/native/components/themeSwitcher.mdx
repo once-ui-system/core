@@ -1,0 +1,62 @@
+---
+title: "ThemeSwitcher"
+summary: "System, dark and light as three round buttons, for React Native."
+updatedAt: "2026-12-12"
+docs: "once-ui/native/components/themeSwitcher.mdx"
+github: "packages/native/src/components/ThemeSwitcher.tsx"
+navLabel: "ThemeSwitcher"
+navIcon: "components"
+status: "unreleased"
+---
+
+`ThemeSwitcher` shows system, dark and light as three round icon buttons and sets the theme on the nearest `ThemeProvider`. See the [web ThemeSwitcher](/components/themeSwitcher) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Setting, ThemeSwitcher } from "@once-ui-system/native";
+
+export function Appearance() {
+  return (
+    <Setting variant="pill" label="Appearance">
+      <ThemeSwitcher />
+    </Setting>
+  );
+}`,
+    language: "tsx",
+    label: "ThemeSwitcher"
+  }
+]} />
+
+## Keeping the choice
+
+The web keeps the theme in `localStorage`. A phone has none, so `ThemeProvider` tells the app with `onThemeChange`: store the theme (in AsyncStorage, say) and pass it back as `theme` on the next launch. `useThemeChoice()` reads the theme picked and sets it from your own control.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<ThemeProvider {...style} theme={saved ?? "system"} onThemeChange={(t) => AsyncStorage.setItem("theme", t)}>`,
+    language: "tsx",
+    label: "Stored theme"
+  }
+]} />
+
+## Differences from the web
+
+- `collapsed` and `direction` are taken and ignored: a phone cannot hover, so all three options show, as core does on a device without hover.
+- `useThemeChoice()` stands in for core's `useTheme().setTheme`; native `useTheme()` returns the resolved theme.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `Theme` | | The active theme, when the host owns the state. |
+| `onValueChange` | `(theme: Theme) => void` | | Called with the chosen theme. |
+| `labels` | `{ system?, dark?, light? }` | English | The options' accessible names. |
+| `semantics` | `"toggle" \| "radio"` | `"toggle"` | Buttons, or a radio group for a settings form. |
+| `tone` | `Tone` | `"neutral"` | The palette of the active option. |
+| `...FlexProps` | `FlexProps` | | As on `Flex`. |

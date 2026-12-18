@@ -33,6 +33,7 @@ const NOT_A_TYPE = new Set([
   "FocusEventHandler",
   "FormEvent",
   "FormEventHandler",
+  "FormData",
   "Omit",
   "Partial",
   "Promise",
@@ -78,6 +79,10 @@ const NOT_A_TYPE = new Set([
   "Message",
   "Messages",
   "Preview",
+  // PullToRefresh's default `refreshingLabel`
+  "Refreshing",
+  // NotificationBell's default `label`
+  "Notifications",
   "Remove",
   "Retry",
   "Send",

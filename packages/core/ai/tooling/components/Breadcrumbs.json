@@ -11,7 +11,7 @@
  ],
  "props": {
   "items": "!BreadcrumbItem[]",
-  "separator": "ReactNode = <Icon name=\"chevronRight\" size=\"xs\" />",
+  "separator": "ReactNode = <Icon name=\"chevronRight\" size=\"xs\" className={dirStyles.mirror} />",
   "maxItems": "number",
   "aria-label": "string"
  },

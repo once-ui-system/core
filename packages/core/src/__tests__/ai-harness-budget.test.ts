@@ -45,7 +45,13 @@ const BUNDLES: Record<string, number> = {
 
 // 6,900 (9 Dec 2026): LabelsProvider's slice names every component's labels
 // type, and DatePicker's presets and FileTree's labels land in it with 3.5.
-const SLICE_MAX = 6_900;
+// 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
+// ascending, descending) in TableLabels.
+// 7,200 (16 Dec 2026): app.json `phone.topBar` in AppShell's slice.
+// 7,300 (18 Dec 2026): app.json `entry` (signed-in redirect, splash) in AppShell's slice.
+// 7,700 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
+// AppShell's slice (the phone launcher).
+const SLICE_MAX = 7_700;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -61,7 +67,34 @@ const SLICE_MEDIAN = 800;
 // stay out of AppShell's slice (appSettingsSections takes them).
 // +5,000 (10 Dec 2026): AuthFlow, and app.json's auth section (AuthSpec) in
 // AppShell's slice. The adapters' provider client shapes are not in a slice.
-const SLICE_TOTAL = 344_500;
+// +500 (11 Dec 2026): CountFx's roll props (`from`, `motionBlur`, `direction`,
+// `out-quart`), listed in CountFx's and CountdownFx's slices, and TiltFx `light`.
+// +600 (12 Dec 2026): MascotLoader, the mascot splash every Dopler app loads with.
+// +900 (13 Dec 2026): LiquidGlass, and Button's `glass` variant.
+// +3,000 (13 Dec 2026): the notification center (NotificationBell,
+// NotificationPanel, NotificationRow) and Dropdown's `sheet`.
+// +200 (15 Dec 2026): Table's phone layout (`phone`, `phoneLayout`), which
+// left preview 13 bytes over, and Slider's `origin` and `inline` variant.
+// +300 (15 Dec 2026): app.json `phone.moreFoot` in AppShell's slice.
+// +600 (15 Dec 2026): blocks HelpMenu's slice (one Help button for app headers)
+// and AppShell's `feedbackUnread` adapter.
+// +200 (16 Dec 2026): the landing CTA hover (`hover` on ClosingCta,
+// `primaryHover` on HeroSection and CtaSection).
+// +700 (16 Dec 2026): MascotPanel's `choices` prop and Medium/Seed rows, Slider `tone`.
+// +200 (16 Dec 2026): Slider `haptics`, StyleScope `tint`.
+// +1,300 (16 Dec 2026): Markdown and StreamingMarkdown, the zero-dependency
+// renderer for AI answers.
+// +1_100 (16 Dec 2026): ThemeProvider `tint`, StylePanel's Tint row and its
+// option labels, repeated in every StylePanel part's slice.
+// +2_900 (16 Dec 2026): the newsletter blocks' three slices (NewsletterOptIn,
+// NewsletterSignup, NewsletterSetting) and their labels type.
+// +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
+// +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
+// +1_000 (18 Dec 2026): app.json `entry` and AppSplash's slice (it takes
+// `app` and `entry`, not the whole manifest, to stay small).
+// +600 (18 Dec 2026): TabBarMore `look` and `searchLabel`, and app.json
+// `phone.moreLook` and the nav item `hue` (the phone launcher).
+const SLICE_TOTAL = 359_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -90,7 +123,10 @@ describe("ai harness byte budgets", () => {
     // 4,850 (7 Dec 2026): the billing blocks' names.
     // 4,950 (9 Dec 2026): useForm and LabelsProvider (3.5's app-depth gaps).
     // 5,050 (9 Dec 2026): the OAuth consent blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_050)).toBeNull();
+    // 5,100 (12 Dec 2026): PullToRefresh.
+    // 5,250 (13 Dec 2026): the notification center's names.
+    // 5,300 (16 Dec 2026): the newsletter blocks' names.
+    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

@@ -24,6 +24,7 @@
   "builtWith": "boolean",
   "decoration": "ReactNode",
   "width": "\"s\" | \"m\" | \"l\" = l",
+  "layout": "\"bands\" | \"card\" = bands",
   "labels": "FamilyFooterLabels"
  },
  "tags": [
@@ -158,6 +159,7 @@
   "FamilyFooterBrand": {
    "name": "!string",
    "logo": "ReactNode",
+   "mark": "string | ReactNode",
    "href": "string",
    "tagline": "ReactNode",
    "action": "{ label: string; href: string }",

@@ -1,0 +1,41 @@
+{
+ "name": "NotificationBell",
+ "group": "components",
+ "props": {
+  "unreadCount": "number = 0",
+  "children": "!ReactNode",
+  "label": "string = Notifications",
+  "unreadLabel": "(count: number) => string = (count) => `${count} unread`",
+  "placement": "Placement = bottom-end",
+  "width": "`${number}rem` = 22rem",
+  "ring": "number | string",
+  "variant": "\"secondary\" | \"tertiary\" | \"ghost\" = secondary",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void"
+ },
+ "tags": [
+  "navigation",
+  "feedback"
+ ],
+ "pairsWith": [
+  "NotificationPanel",
+  "Dropdown"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "Placement": [
+   "top",
+   "right",
+   "bottom",
+   "left",
+   "top-end",
+   "top-start",
+   "right-end",
+   "right-start",
+   "bottom-end",
+   "bottom-start",
+   "left-end",
+   "left-start"
+  ]
+ }
+}

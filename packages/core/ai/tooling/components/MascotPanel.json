@@ -14,6 +14,7 @@
   "defaultValue": "MascotDesign",
   "storageKey": "string",
   "size": "StylePanelSize",
+  "choices": "MascotPanelChoices",
   "value": "MascotPanelRootProps[\"value\"]",
   "onValueChange": "MascotPanelRootProps[\"onValueChange\"]",
   "labels": "MascotPanelLabels",
@@ -272,22 +273,27 @@
    "angry",
    "confused"
   ],
+  "MascotPanelChoices": {
+   "accessories": "readonly MascotAccessory[]",
+   "mediums": "readonly MascotMedium[]"
+  },
   "MascotPanelHeading": {
    "title": "string",
    "description": "string"
   },
   "MascotPanelLabels": {
    "groups": "Partial<Record<GroupKey, MascotPanelHeading>>",
-   "rows": "Partial< Record< | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
-   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
+   "rows": "Partial< Record< | \"seed\" | \"color\" | \"roundness\" | \"aspect\" | \"surface\" | \"medium\" | \"eyes\" | \"eyeSize\" | \"eyeSpacing\" | \"eyeHeight\" | \"eyeColor\" | \"mouth\" | \"brows\" | \"cheeks\" | \"accessories\" | \"accessoryColor\" | \"working\" | \"sides\" | \"face\" | \"personality\" | \"state\" | \"mood\", string > >",
+   "options": "{ colors?: Partial<Record<Scheme | \"custom\", string>>; surface?: Partial<Record<NonNullable<MascotDesign[\"surface\"]>, string>>; medium?: Partial<Record<MascotMedium, string>>; eyes?: Partial<Record<EyeShape, string>>; mouth?: Partial<Record<NonNullable<MascotDesign[\"mouth\"]>, string>>; personality?: Partial<Record<NonNullable<MascotDesign[\"personality\"]>, string>>; working?: Partial<Record<\"none\" | \"cube\" | \"d20\", string>>; sides?: Partial<Record<\"classic\" | \"tints\" | \"mono\", string>>; face?: Partial<Record<\"3d\" | \"flat\", string>>; state?: Partial<Record<MascotState, string>>; mood?: Partial<Record<MascotMood, string>>; accessories?: Partial<Record<MascotAccessory, string>>; }",
    "actions": "Partial< Record< \"more\" | \"randomize\" | \"reset\" | \"copyJson\" | \"copyJsx\" | \"downloadSvg\" | \"downloadPng\", string > >",
    "preview": "string",
+   "seedPlaceholder": "string",
    "colorSwatch": "(name: string) => string"
   },
   "MascotPanelRootProps": "MascotPanelRoot props",
   "MascotPanelVisibility": {
    "preview": "{ section?: boolean; state?: boolean; mood?: boolean; actions?: boolean }",
-   "body": "{ section?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; }",
+   "body": "{ section?: boolean; seed?: boolean; color?: boolean; roundness?: boolean; aspect?: boolean; surface?: boolean; medium?: boolean; }",
    "eyes": "{ section?: boolean; eyes?: boolean; eyeSize?: boolean; eyeSpacing?: boolean; eyeHeight?: boolean; eyeColor?: boolean; }",
    "face": "{ section?: boolean; mouth?: boolean; brows?: boolean; cheeks?: boolean }",
    "accessories": "{ section?: boolean; accessories?: boolean; accessoryColor?: boolean }",

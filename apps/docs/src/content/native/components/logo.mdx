@@ -1,0 +1,62 @@
+---
+title: "Logo"
+summary: "The brand's icon and wordmark, or a built-in mark, for React Native."
+updatedAt: "2026-12-13"
+docs: "once-ui/native/components/logo.mdx"
+github: "packages/native/src/components/Logo.tsx"
+navLabel: "Logo"
+navIcon: "components"
+status: "unreleased"
+---
+
+`Logo` shows the brand's icon and wordmark images, or, for a brand with no files yet, a text wordmark with a built-in mark. See the [web Logo](/components/logo) for the browser version.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, Logo } from "@once-ui-system/native";
+import { router } from "expo-router";
+
+export function Brand() {
+  return (
+    <Column gap="16">
+      <Logo
+        icon={{ light: require("../assets/icon-light.png"), dark: require("../assets/icon-dark.png") }}
+        alt="Acme"
+        onPress={() => router.push("/")}
+      />
+      <Logo text="Pawly" symbol="heart" tone="brand" />
+      <Logo text="Fjell" monogram />
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Logo"
+  }
+]} />
+
+## Differences from the web
+
+- Sources are `require()`d assets or URLs; a `{ light, dark }` pair follows the theme.
+- `href` opens with `Linking`; pass `onPress` for a router.
+- There is no `brand` copy menu.
+- `monogram={true}` draws the same shape for a name as the web does.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `TShirtSizes` | `"m"` | The logo's height. |
+| `icon` | `LogoSource` | | The brand's mark. |
+| `wordmark` | `LogoSource` | | The wordmark image. |
+| `text` | `string` | | A text wordmark in the heading font. |
+| `monogram` | `boolean \| string` | | A built-in shape, or these characters. `icon` wins. |
+| `symbol` | `IconName` | | An icon as the mark. `icon` wins. |
+| `tone` | `Tone` | | Draws the mark on an app-icon tile. |
+| `href` | `string` | | Opened with `Linking`. |
+| `onPress` | `(event) => void` | | Makes the logo pressable. |
+| `showIn` | `"dark" \| "light"` | | Shows it in one theme only. |
+| `alt` | `string` | `"Trademark"` | The name when there is no `text`; `""` for decoration. |

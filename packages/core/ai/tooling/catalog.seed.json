@@ -44,10 +44,20 @@
     "tags": ["layout", "navigation", "app"],
     "pairsWith": ["AppAppearance", "SettingsDialog"]
   },
+  "HelpMenu": {
+    "purpose": "One Help button for an app header: Send feedback, What's new (unread dot), Docs",
+    "tags": ["navigation", "app"],
+    "pairsWith": ["AppShell", "NotificationBell"]
+  },
   "AuthFlow": {
     "purpose": "Whole sign-in flow (password, link, code, reset, 2FA) from app.json's auth",
     "tags": ["auth", "forms", "app"],
     "pairsWith": ["AppShell", "SettingsDialog"]
+  },
+  "AppSplash": {
+    "purpose": "Opening splash from app.json's entry: mascot, logo or spinner",
+    "tags": ["feedback", "app"],
+    "pairsWith": ["AppShell", "MascotLoader"]
   },
   "AlarmList": {
     "purpose": "Alarms in working order with priority, state in words and Acknowledge",
@@ -599,6 +609,11 @@
     "tags": ["decoration", "layout"],
     "pairsWith": ["Column", "Row"]
   },
+  "LiquidGlass": {
+    "purpose": "Glass surface for a floating navbar or toolbar over content",
+    "tags": ["effect"],
+    "pairsWith": ["Button", "Nav"]
+  },
   "LinearGauge": {
     "purpose": "Horizontal tick gauge for a value against a range — progress, health, capacity",
     "tags": ["data", "chart", "dashboard"],
@@ -653,6 +668,11 @@
     "purpose": "Site section: client or press logos",
     "tags": ["marketing"],
     "pairsWith": ["Sections"]
+  },
+  "MascotLoader": {
+    "purpose": "App splash: the product's mascot hops while loading",
+    "tags": ["feedback", "ai"],
+    "pairsWith": ["Mascot"]
   },
   "Mascot": {
     "purpose": "Animated assistant character: one-color shape with eyes; states, moods, pulses with audio",
@@ -793,6 +813,11 @@
     "tags": ["decoration", "effect", "marketing"],
     "pairsWith": ["Background", "Column", "Effect"]
   },
+  "Markdown": {
+    "purpose": "Renders a Markdown string (an AI answer, a comment) through the MDX elements; no raw HTML, safe links, no parser to install",
+    "tags": ["mdx", "content", "ai"],
+    "pairsWith": ["StreamingMarkdown", "ChatMessage"]
+  },
   "MdxBlockQuote": {
     "purpose": "What `> quote` renders in the MDX map: BlockQuote with body-text lines; wrap it to restyle quotes",
     "tags": ["mdx", "content"],
@@ -928,6 +953,21 @@
     "purpose": "Installs the next/link and next/image adapters alone, for an app that composes its own LayoutProvider",
     "tags": ["provider", "next"],
     "pairsWith": ["LayoutProvider"]
+  },
+  "NotificationBell": {
+    "purpose": "A header's bell with an unread dot that opens a NotificationPanel beside it, or as a swipe-down bottom sheet on a phone",
+    "tags": ["navigation", "feedback"],
+    "pairsWith": ["NotificationPanel", "Dropdown"]
+  },
+  "NotificationPanel": {
+    "purpose": "Notifications grouped by day with a header (count, Mark all as read), View all, and loading, empty and error states",
+    "tags": ["feedback", "data"],
+    "pairsWith": ["NotificationRow", "NotificationBell", "Drawer"]
+  },
+  "NotificationRow": {
+    "purpose": "One notification: tinted icon, title, time, unread dot, open, archive and in-place actions",
+    "tags": ["feedback", "data"],
+    "pairsWith": ["NotificationPanel", "Tag", "Button"]
   },
   "NumberInput": {
     "purpose": "Numeric field with increment/decrement controls, bounded by min, max and step",
@@ -1081,6 +1121,11 @@
     "tags": ["seo"],
     "pairsWith": ["Meta"]
   },
+  "PullToRefresh": {
+    "purpose": "Pull a phone screen down from the top to reload its data; spinner holds until onRefresh settles",
+    "tags": ["feedback", "layout"],
+    "pairsWith": ["Column", "Spinner", "Table"]
+  },
   "Scroller": {
     "purpose": "Scrolling row with arrows and fades; track props make a carousel track, auto a marquee (2.x AutoScroll)",
     "tags": ["layout"],
@@ -1151,6 +1196,21 @@
     "purpose": "One labels object for the settings blocks below it (settingsLabelsHu: Hungarian)",
     "tags": ["settings"],
     "pairsWith": ["SettingsLayout"]
+  },
+  "NewsletterOptIn": {
+    "purpose": "Unticked newsletter consent checkbox for a sign-up form",
+    "tags": ["form", "settings"],
+    "pairsWith": ["NewsletterSetting"]
+  },
+  "NewsletterSetting": {
+    "purpose": "Account settings newsletter row: Setting with a Switch",
+    "tags": ["settings"],
+    "pairsWith": ["AccountSettings"]
+  },
+  "NewsletterSignup": {
+    "purpose": "Landing newsletter card: email field and Subscribe, with a bot trap",
+    "tags": ["form", "marketing"],
+    "pairsWith": ["NewsletterOptIn"]
   },
   "SettingsDialog": {
     "purpose": "Personal settings dialog: searchable sections, ?settings=billing deep links via useSettingsDialog, full screen on phones",
@@ -1428,6 +1488,12 @@
     "tags": ["settings", "theme"],
     "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
   },
+  "StylePanelTint": {
+    "partOf": "StylePanel",
+    "purpose": "StylePanel row: tint of selected controls (neutral, brand, accent); inside a StylePanelRoot",
+    "tags": ["settings", "theme"],
+    "pairsWith": ["StylePanelRoot", "StylePanelGroup"]
+  },
   "StylePanelTheme": {
     "partOf": "StylePanel",
     "purpose": "StylePanel row: light, dark or system theme; inside a StylePanelRoot",
@@ -1459,6 +1525,11 @@
     "purpose": "Small colour chip marking a chart series",
     "tags": ["data", "chart"],
     "pairsWith": ["Legend", "DataTooltip"]
+  },
+  "StreamingMarkdown": {
+    "purpose": "Markdown still being written (useTextStream's text): half-written fences, tables, links never flash broken; end caret",
+    "tags": ["mdx", "ai", "chat"],
+    "pairsWith": ["ChatMessage", "Markdown"]
   },
   "Switch": {
     "purpose": "On/off toggle with label, description and loading state",
@@ -1494,7 +1565,7 @@
     "pairsWith": ["TabBar", "TabBarItem"]
   },
   "Table": {
-    "purpose": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states",
+    "purpose": "Table from column definitions: sorting, search, selection, pagination, row actions, empty and loading states, a list on phones",
     "tags": ["data", "dashboard"],
     "pairsWith": ["Pagination", "Tag", "Button"]
   },

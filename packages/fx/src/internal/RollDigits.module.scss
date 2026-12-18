@@ -1,0 +1,64 @@
+// CountFx `effect="roll"`: one wheel per digit, like an odometer. The wheels
+// are moved frame by frame from script (transform, width, blur); this sheet
+// only holds what never changes.
+
+.roll {
+  // One step of the wheel. Taller than the glyph, so the digit above and the
+  // one below sit outside the window at rest and only show while rolling.
+  --count-fx-pitch: 1.25em;
+
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.column {
+  position: relative;
+  display: inline-block;
+  height: var(--count-fx-pitch);
+  // The window is taller than a line; take the extra back so the number
+  // keeps the line height of the text around it.
+  margin-block: calc((1em - var(--count-fx-pitch)) / 2);
+  overflow: hidden;
+  // Digits fade in and out at the window's edges instead of being cut.
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  vertical-align: middle;
+}
+
+.sizer {
+  display: block;
+  line-height: var(--count-fx-pitch);
+  visibility: hidden;
+}
+
+.strip {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.cell {
+  display: block;
+  height: var(--count-fx-pitch);
+  line-height: var(--count-fx-pitch);
+  text-align: center;
+}
+
+.text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: pre;
+  vertical-align: middle;
+}
+
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

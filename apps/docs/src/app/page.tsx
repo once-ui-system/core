@@ -6,6 +6,7 @@ import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@once-ui-system/core/next";
 import { PromptLibrary } from "@/product/PromptLibrary";
 import { baseURL, meta, schema, layout } from "@/resources";
 import { PromoCard } from "@/components/PromoCard";
+import { ComponentGallery } from "@/product/ComponentGallery";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
@@ -188,8 +189,25 @@ export default function Home() {
             </Card>
           </Grid>
             <Row fillWidth horizontal="center" paddingTop="8">
-              <Button data-border="rounded" weight="default" variant="secondary" size="s" href="/basics/components" suffixIcon="chevronRight">
+              <Button data-border="rounded" weight="default" variant="secondary" size="s" href="/components/overview" suffixIcon="chevronRight">
                 Browse all components
+              </Button>
+            </Row>
+          </Column>
+
+          {/* The whole frame of a signed-in app, which a component list buries */}
+          <Column maxWidth="56rem" gap="16" fillWidth>
+            <Column gap="4">
+              <Heading as="h2" textVariant="display-default-xs">Build a whole app</Heading>
+              <Text onBackground="neutral-weak" textVariant="body-default-s">
+                The frame every signed-in product needs, as finished flows: describe the app in one
+                app.json and AppShell draws the rail, tab bar, ⌘K and settings around your pages.
+              </Text>
+            </Column>
+            <ComponentGallery groups={["app"]} />
+            <Row fillWidth horizontal="center">
+              <Button data-border="rounded" weight="default" variant="secondary" size="s" href="/apps/overview" suffixIcon="chevronRight">
+                App building blocks
               </Button>
             </Row>
           </Column>

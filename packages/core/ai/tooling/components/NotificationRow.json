@@ -1,0 +1,47 @@
+{
+ "name": "NotificationRow",
+ "group": "components",
+ "props": {
+  "icon": "!IconName",
+  "tone": "NotificationTone = neutral",
+  "title": "!ReactNode",
+  "description": "ReactNode",
+  "time": "!ReactNode",
+  "timeTitle": "string",
+  "unread": "boolean = false",
+  "status": "ReactNode",
+  "actions": "ReactNode",
+  "onOpen": "() => void",
+  "href": "string",
+  "onArchive": "() => void",
+  "onRestore": "() => void",
+  "divided": "boolean = false",
+  "labels": "Partial<NotificationRowLabels>"
+ },
+ "tags": [
+  "feedback",
+  "data"
+ ],
+ "pairsWith": [
+  "NotificationPanel",
+  "Tag",
+  "Button"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "NotificationRowLabels": {
+   "archive": "!string",
+   "restore": "!string",
+   "unread": "!string"
+  },
+  "NotificationTone": [
+   "neutral",
+   "brand",
+   "danger",
+   "warning",
+   "success"
+  ]
+ }
+}

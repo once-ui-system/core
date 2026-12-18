@@ -151,17 +151,17 @@
  },
  "types": {
   "BodyLineHeight": [
-   "100",
    "90",
+   "100",
    "110",
    "120"
   ],
   "BodySize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "BorderStyle": [
    "rounded",
@@ -188,11 +188,11 @@
    "dusk"
   ],
   "ScalingSize": [
-   "100",
    "90",
-   "110",
    "95",
-   "105"
+   "100",
+   "105",
+   "110"
   ],
   "Schemes": [
    "blue",
@@ -327,6 +327,7 @@
    "solid": "Partial<Record<SolidType, ReactNode>>",
    "effect": "Partial<Record<SolidStyle, ReactNode>>",
    "surface": "Partial<Record<SurfaceStyle, ReactNode>>",
+   "tint": "Partial<Record<TintStyle, ReactNode>>",
    "transition": "Partial<Record<TransitionStyle, ReactNode>>",
    "dataStyle": "Partial<Record<ChartMode, ReactNode>>",
    "density": "Partial<Record<Density, ReactNode>>",
@@ -341,6 +342,7 @@
    "brand": "ReactNode",
    "accent": "ReactNode",
    "neutral": "ReactNode",
+   "tint": "ReactNode",
    "solid": "ReactNode",
    "effect": "ReactNode",
    "surface": "ReactNode",
@@ -381,6 +383,7 @@
    "solid": "SolidType",
    "solidStyle": "SolidStyle",
    "surface": "SurfaceStyle",
+   "tint": "TintStyle",
    "scaling": "ScalingSize",
    "density": "Density",
    "transition": "TransitionStyle",
@@ -405,6 +408,11 @@
    "dark": "string",
    "light": "string"
   },
+  "TintStyle": [
+   "neutral",
+   "brand",
+   "accent"
+  ],
   "TransitionStyle": [
    "none",
    "all",

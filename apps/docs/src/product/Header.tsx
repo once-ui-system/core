@@ -23,12 +23,13 @@ import {
   platformOfPath,
 } from "@/resources/platforms";
 import { FeedbackButtons } from "./FeedbackButtons";
+import { AccountMenu } from "./AccountMenu";
 import { Sidebar, NavigationItem } from "./Sidebar";
-import { feedbackBoardUrl } from "@/resources/feedback";
+import { account, feedbackBoardUrl } from "@/resources/feedback";
 import { flattenSlugs } from "./DocsContextSwitcher";
 import { basePath } from "@/resources/versions";
 
-export function Header() {
+export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
   const [sidebarVisible, setSidebarVisible] = useState(false);
   const [isMac, setIsMac] = useState(false);
   const pathname = usePathname();
@@ -249,6 +250,7 @@ export function Header() {
                 wordmark={{ light: "/trademarks/type-light.svg", dark: "/trademarks/type-dark.svg" }}
                 size="s"
                 href="/"
+                alt="Once UI docs home"
               />
               {/* On a phone the theme switcher and the CTA need the room. */}
               <Row s={{ hide: true }}>
@@ -309,6 +311,7 @@ export function Header() {
                   close: "Close",
                 }}
               />
+              <AccountMenu sessionUrl={sessionUrl} site={account.site} />
             </Row>
             <ThemeSwitcher style={{ scale: 0.85 }} />
             <Line vert height="20" marginRight="8" s={{ hide: true }} />

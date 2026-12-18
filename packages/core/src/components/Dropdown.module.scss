@@ -18,3 +18,79 @@
      left-anchored panel slide sideways as it scaled open. */
   animation: fadeIn var(--transition-duration-micro-medium) var(--transition-eased);
 }
+/* A phone's bottom sheet (`sheet`, the default on a touch screen at or below
+   s), drawn as Drawer's bottom sheet: a step in from the edges and clear of
+   the home indicator, rising from the bottom, the panel inside drawn flat on
+   it. The !important rules beat the position, width and height Floating UI
+   writes inline for the anchored panel. */
+@keyframes sheetIn {
+  from {
+      transform: translateY(calc(100% + var(--static-space-8)));
+  }
+  to {
+      transform: translateY(0);
+  }
+}
+
+.sheet {
+  --sheet-inset: var(--static-space-8);
+  position: fixed !important;
+  top: auto !important;
+  left: max(var(--sheet-inset), env(safe-area-inset-left)) !important;
+  right: max(var(--sheet-inset), env(safe-area-inset-right));
+  bottom: max(var(--sheet-inset), env(safe-area-inset-bottom));
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: 85dvh !important;
+  flex-direction: column;
+  padding-top: var(--static-space-20);
+  background: var(--neutral-background-weak);
+  border: 1px solid var(--neutral-border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  animation: sheetIn 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  overscroll-behavior: contain;
+
+  > :not(.handle) {
+      width: 100% !important;
+      min-width: 0 !important;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      animation: none;
+  }
+}
+
+.handle {
+  position: absolute;
+  top: var(--static-space-8);
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: var(--radius-full);
+  background: var(--neutral-alpha-strong);
+}
+
+@keyframes scrimIn {
+  from {
+      opacity: 0;
+  }
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: var(--backdrop);
+  animation: scrimIn 0.32s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+      animation: none;
+  }
+}

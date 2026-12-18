@@ -3,8 +3,9 @@ import type { AppManifest } from "./manifest.js";
 /**
  * A worked `app.json`: a publishing workspace laid out as Aveiro 2.0's rail
  * is (Home; what a workspace makes; what works across it; the platform for
- * admins), with the help menu, bell and account at the foot, four tabs on a
- * phone, and theme, density and text size left to the person.
+ * admins), with the help menu, bell and account at the foot, four tabs in a
+ * floating bar on a phone with pull to refresh, and theme, density and text
+ * size (on phones too) left to the person.
  */
 export const appExampleManifest: AppManifest = {
   $schema: "https://once-ui.com/schema/app.v1.json",
@@ -14,6 +15,7 @@ export const appExampleManifest: AppManifest = {
     theme: { default: "dark", userAdjustable: true },
     density: { default: "compact", userAdjustable: true },
     scaling: { default: "100", userAdjustable: true, options: ["95", "100", "105"] },
+    mobileSize: { default: "16", userAdjustable: true, options: ["16", "17", "18"] },
     border: { default: "rounded" },
     persist: "account",
   },
@@ -29,6 +31,7 @@ export const appExampleManifest: AppManifest = {
     legal: { terms: "/terms-of-use", privacy: "/privacy-policy" },
     layout: "centered",
   },
+  entry: { splash: "mascot" },
   nav: {
     rail: "icons",
     sections: [
@@ -88,7 +91,13 @@ export const appExampleManifest: AppManifest = {
     ],
     foot: ["help", "feedback", "changelog", "docs", "search", "notifications", "account"],
   },
-  phone: { tabBar: ["home", "sites", "social", "inbox"], more: true },
+  phone: {
+    tabBar: ["home", "sites", "social", "inbox"],
+    more: true,
+    style: "floating",
+    onScroll: "shrink",
+    pullToRefresh: true,
+  },
   commands: { shortcut: "mod+k", sources: ["nav", "workspaces", "settings"] },
   settings: {
     account: ["profile", "security", "appearance"],

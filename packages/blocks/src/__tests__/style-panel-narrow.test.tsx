@@ -45,7 +45,8 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** The flex line that holds a row's label: the row itself, or a custom row's inner line. */
-const lineOf = (label: string) => screen.getByText(label).parentElement as HTMLElement;
+/** The first match: a row's label comes before any option of the same word (Tint's Brand). */
+const lineOf = (label: string) => screen.getAllByText(label)[0].parentElement as HTMLElement;
 
 describe("StylePanel stacked", () => {
   it("puts each row's label above its control", () => {

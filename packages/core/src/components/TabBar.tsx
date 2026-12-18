@@ -1,14 +1,18 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { IconName } from "../icons.js";
+import type { Schemes } from "../types.js";
+import classNames from "../utils/cx.js";
+import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";
 import { ElementType } from "./ElementType.js";
 import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
+import { Input } from "./Input.js";
 import { Row } from "./Row.js";
 import { useSidebar } from "./Sidebar.js";
 import styles from "./TabBar.module.scss";
@@ -33,6 +37,24 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
    * `var(--tab-bar-height)` yourself when the TabBar sits outside it.
    */
   spacer?: boolean;
+  /**
+   * `docked` (default): edge to edge along the bottom, behind a hairline.
+   * `floating`: a rounded, translucent pill a step in from the edges, the
+   * page showing through it, as Instagram's and iOS 26's bars do.
+   */
+  variant?: "docked" | "floating";
+  /**
+   * What the bar does while the page scrolls down, giving a phone's screen to
+   * the content; the first scroll up brings it back.
+   * `shrink`: a floating bar draws itself smaller and stays in reach, as
+   * Instagram's does; a tap on it brings it back to full size. Suits long
+   * screens people read or browse (feeds, chat, lists, docs), not forms or
+   * screens with a sticky action near the bar. A docked bar hides instead.
+   * `hide`: slides out of view. Default `none`.
+   */
+  collapseOnScroll?: "none" | "shrink" | "hide";
+  /** Same as `collapseOnScroll="hide"`. */
+  hideOnScroll?: boolean;
   /** Two to five TabBarItems; a TabBarSidebarTrigger as the last one. */
   children: ReactNode;
 }
@@ -50,12 +72,39 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
  * its full share of the bar, icon and label centred, so the tap target and the
  * highlight are the same shape.
  */
-function TabBar({ showBelow = "s", spacer = true, className, children, ...nav }: TabBarProps) {
+function TabBar({
+  showBelow = "s",
+  spacer = true,
+  variant = "docked",
+  hideOnScroll = false,
+  collapseOnScroll = hideOnScroll ? "hide" : "none",
+  className,
+  children,
+  ...nav
+}: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
+  const collapse =
+    collapseOnScroll === "shrink" && variant !== "floating" ? "hide" : collapseOnScroll;
+  const [collapsed, expand] = useCollapseOnScroll(collapse !== "none");
+  const navRef = useRef<HTMLElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
+  const pillReady = useSlidingPill(navRef, pillRef);
   return (
     <>
-      {spacer && <div className={classNames(styles.spacer, shown)} aria-hidden="true" />}
-      <nav className={classNames(styles.bar, shown, className)} {...nav}>
+      {spacer && (
+        <div className={classNames(styles.spacer, styles[variant], shown)} aria-hidden="true" />
+      )}
+      <nav
+        className={classNames(styles.bar, styles[variant], shown, className)}
+        data-hidden={(collapsed && collapse === "hide") || undefined}
+        data-shrunk={(collapsed && collapse === "shrink") || undefined}
+        // A press on a shrunk bar brings it back; the tap still goes through.
+        onPointerDown={collapsed && collapse === "shrink" ? expand : undefined}
+        data-pill={pillReady || undefined}
+        {...nav}
+        ref={navRef}
+      >
+        <span ref={pillRef} className={styles.pill} aria-hidden="true" />
         {children}
       </nav>
     </>
@@ -63,6 +112,129 @@ function TabBar({ showBelow = "s", spacer = true, className, children, ...nav }:
 }
 
 TabBar.displayName = "TabBar";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * One tile behind the items that slides to the selected one, as
+ * SegmentedControl's pill does: it only moves, and the items themselves show
+ * no tile and change no colour over time, so nothing fades while it travels.
+ * Until it is placed (and on the server) the selected item keeps its own tile.
+ */
+function useSlidingPill(
+  navRef: React.RefObject<HTMLElement | null>,
+  pillRef: React.RefObject<HTMLSpanElement | null>,
+) {
+  const [ready, setReady] = useState(false);
+  const shown = useRef(false);
+
+  // After every render, since selection is each item's own prop.
+  useIsomorphicLayoutEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    const selected = nav.querySelector<HTMLElement>("[data-selected]");
+    if (!selected) {
+      pill.style.opacity = "0";
+      shown.current = false;
+      return;
+    }
+    // Appearing (first paint, or after no item was selected), it starts in
+    // place instead of sliding in from wherever it was last.
+    const jump = !shown.current;
+    if (jump) pill.style.transition = "none";
+    pill.style.width = `${selected.offsetWidth}px`;
+    pill.style.height = `${selected.offsetHeight}px`;
+    pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+    pill.style.opacity = "1";
+    if (jump) {
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    }
+    shown.current = true;
+    if (!ready) setReady(true);
+  });
+
+  // The bar resizing (rotation, a label changing) moves the item under the
+  // pill: follow it there without the slide.
+  useEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill || typeof ResizeObserver === "undefined") return;
+    let first = true;
+    const observer = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
+      const selected = nav.querySelector<HTMLElement>("[data-selected]");
+      if (!selected) return;
+      pill.style.transition = "none";
+      pill.style.width = `${selected.offsetWidth}px`;
+      pill.style.height = `${selected.offsetHeight}px`;
+      pill.style.transform = `translate(${selected.offsetLeft}px, ${selected.offsetTop}px)`;
+      void pill.offsetWidth;
+      pill.style.removeProperty("transition");
+    });
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [navRef, pillRef]);
+
+  return ready;
+}
+
+/** Travel before a scroll counts as a direction, so a jitter does not flicker the bar. */
+const SCROLL_SLOP = 8;
+
+/**
+ * How far a scroll event's box is scrolled, when it is the page's own scroll:
+ * the window, or a box at least half the screen tall (an app shell's `main`
+ * scrolls in its own box). Small inner scrollers return null.
+ */
+function pageScrollTop(target: EventTarget | null): number | null {
+  if (!(target instanceof HTMLElement) || target === document.documentElement)
+    return window.scrollY;
+  return target.clientHeight >= window.innerHeight / 2 ? target.scrollTop : null;
+}
+
+/** True while the page has scrolled down since it last scrolled up; and a way to undo it. */
+function useCollapseOnScroll(enabled: boolean): [boolean, () => void] {
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  const source = useRef<EventTarget | null>(null);
+  useEffect(() => {
+    if (!enabled) {
+      setHidden(false);
+      return;
+    }
+    last.current = window.scrollY;
+    source.current = null;
+    const onScroll = (event: Event) => {
+      const y = pageScrollTop(event.target);
+      if (y === null) return;
+      // Another box took over the scrolling: start measuring from it. The
+      // window and the document are one page scroll.
+      const box = event.target;
+      const target =
+        box instanceof HTMLElement && box !== document.documentElement ? box : document;
+      if (source.current === null) source.current = document;
+      if (target !== source.current) {
+        source.current = target;
+        last.current = y;
+        return;
+      }
+      const delta = y - last.current;
+      if (Math.abs(delta) < SCROLL_SLOP) return;
+      // Near the top it always shows; past it, down hides and up shows.
+      setHidden(delta > 0 && y > 64);
+      last.current = y;
+    };
+    // Capture, so a scrolling box's events arrive too (they do not bubble).
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", onScroll, { capture: true });
+  }, [enabled]);
+  return [hidden, () => setHidden(false)];
+}
 
 interface TabBarItemProps {
   /** Where it goes. Rendered through the app's Link adapter, like NavItem. */
@@ -99,6 +271,11 @@ function TabBarItem({
   ...aria
 }: TabBarItemProps) {
   const count = typeof badge === "number" ? badge : 0;
+  // A light tick when the place changes, as a native tab bar gives.
+  const press = (event: React.MouseEvent<HTMLElement>) => {
+    if (!selected) haptic("selection");
+    onClick?.(event);
+  };
   const content = (
     <>
       <span className={styles.icon}>
@@ -117,7 +294,7 @@ function TabBarItem({
   return (
     <ElementType
       href={href}
-      onClick={onClick}
+      onClick={press}
       type={href ? undefined : "button"}
       className={classNames(styles.item, className)}
       style={style}
@@ -172,7 +349,26 @@ interface TabBarMorePlace {
   selected?: boolean;
   /** As on TabBarItem: a count, or `true` for a dot. */
   badge?: number | boolean;
+  /**
+   * A heading to group places under, such as the Sidebar section they come from. Groups
+   * keep the order their first place has; places without a group come first, unheaded.
+   */
+  group?: string;
+  /** The icon's colour in the `launcher` look. Left out, the places take turns through a set of hues. */
+  hue?: Schemes;
 }
+
+/** The hues launcher tiles take turns through when a place names none. */
+const LAUNCHER_HUES: Schemes[] = [
+  "yellow",
+  "blue",
+  "cyan",
+  "violet",
+  "green",
+  "orange",
+  "pink",
+  "aqua",
+];
 
 interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "icon" | "label"> {
   /** The places that did not fit in the bar, as a grid of tiles. */
@@ -188,8 +384,16 @@ interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "ic
    * whatever the Sidebar keeps at its foot.
    */
   footer?: ReactNode;
-  /** Tiles per row. Default 3. */
+  /** Tiles per row. Default 3; 2 in the `launcher` look. */
   columns?: 2 | 3 | 4;
+  /**
+   * `sheet` (default): a bottom sheet of small tiles. `launcher`: a page of
+   * big tiles above the bar, each with its name top left and a coloured icon
+   * bottom left, and a search field over the bar that filters them.
+   */
+  look?: "sheet" | "launcher";
+  /** The launcher's search field placeholder. Default "Search". */
+  searchLabel?: string;
   /** Open it from outside, with `onOpenChange`. Left out, the item keeps its own state. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -207,7 +411,9 @@ function TabBarMore({
   icon = "moreHorizontal",
   title,
   footer,
-  columns = 3,
+  columns: columnsProp,
+  look = "sheet",
+  searchLabel = "Search",
   open: openProp,
   onOpenChange,
   selected,
@@ -215,17 +421,53 @@ function TabBarMore({
   ...item
 }: TabBarMoreProps) {
   const label = labelProp ?? "More";
+  const columns = columnsProp ?? (look === "launcher" ? 2 : 3);
   const [ownOpen, setOwnOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  // The launcher goes beside the bar, in the bar's own parent: the bar's
+  // backdrop filter would hold a fixed child inside it, and a portal to the
+  // body could land under the bar's stacking context.
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const open = openProp ?? ownOpen;
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setOwnOpen(next);
     onOpenChange?.(next);
   };
   const inside = places.some((place) => place.selected);
+  const groups: { name?: string; places: TabBarMorePlace[] }[] = [];
+  const needle = query.trim().toLowerCase();
+  const shown = needle
+    ? places.filter((place) => place.label.toLowerCase().includes(needle))
+    : places;
+  const hueOf = (place: TabBarMorePlace) =>
+    place.hue ?? LAUNCHER_HUES[places.indexOf(place) % LAUNCHER_HUES.length];
+
+  // The launcher closes on Escape, like the sheet, and starts each visit unfiltered.
+  useEffect(() => {
+    if (!open || look !== "launcher") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  useEffect(() => {
+    if (!open) setQuery("");
+  }, [open]);
+
+  for (const place of look === "launcher" ? shown : places) {
+    const found = groups.find((g) => g.name === place.group);
+    if (found) found.places.push(place);
+    else if (place.group === undefined) groups.unshift({ places: [place] });
+    else groups.push({ name: place.group, places: [place] });
+  }
   const unread = badge ?? (places.some((place) => place.badge) ? true : undefined);
 
   return (
     <>
+      {look === "launcher" && (
+        <span hidden ref={(node) => setHost(node?.parentElement?.parentElement ?? null)} />
+      )}
       <TabBarItem
         icon={icon}
         label={label}
@@ -236,62 +478,163 @@ function TabBarMore({
         onClick={() => setOpen(!open)}
         {...item}
       />
-      <Drawer
-        open={open}
-        onClose={() => setOpen(false)}
-        side="bottom"
-        title={title ?? label}
-        footer={footer}
-      >
-        <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
-          {places.map((place) => {
-            const count = typeof place.badge === "number" ? place.badge : 0;
-            return (
-              <Row as="li" key={place.href}>
-                <ElementType
-                  href={place.href}
-                  onClick={() => setOpen(false)}
-                  className="display-flex fill-width radius-l focus-ring text-decoration-none"
-                  aria-current={place.selected ? "page" : undefined}
-                >
-                  <Column
-                    fillWidth
-                    center
-                    gap="8"
-                    paddingX="8"
-                    paddingY="16"
-                    radius="l"
-                    background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
-                    border={place.selected ? "brand-alpha-medium" : "transparent"}
-                  >
-                    <span className={styles.icon}>
-                      <Icon
-                        name={place.icon}
-                        size="s"
-                        onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                      />
-                      {place.badge === true && <span className={styles.dot} aria-hidden="true" />}
-                      {count > 0 && (
-                        <span className={styles.count} aria-hidden="true">
-                          {count > 9 ? "9+" : count}
-                        </span>
-                      )}
-                    </span>
-                    <Text
-                      textVariant="label-default-s"
-                      align="center"
-                      onBackground={place.selected ? "brand-strong" : "neutral-strong"}
-                    >
-                      {place.label}
+      {look === "launcher" ? (
+        open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className={styles.launcher}
+            role="dialog"
+            aria-modal="true"
+            aria-label={typeof title === "string" ? title : label}
+          >
+            <Column fillWidth gap="20" className={styles.launcherBody}>
+              {groups.map((group) => (
+                <Column key={group.name ?? ""} fillWidth gap="12">
+                  {group.name && (
+                    <Row paddingX="4">
+                      <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
+                        {group.name}
+                      </Text>
+                    </Row>
+                  )}
+                  <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="16" fillWidth>
+                    {group.places.map((place) => {
+                      const count = typeof place.badge === "number" ? place.badge : 0;
+                      return (
+                        <Row as="li" key={place.href} className={styles.place}>
+                          <ElementType
+                            href={place.href}
+                            onClick={() => setOpen(false)}
+                            className={classNames(
+                              styles.launcherTile,
+                              "display-flex fill-width focus-ring text-decoration-none",
+                            )}
+                            aria-current={place.selected ? "page" : undefined}
+                            data-selected={place.selected || undefined}
+                          >
+                            <Text
+                              textVariant="heading-default-s"
+                              onBackground="neutral-strong"
+                              className={styles.placeLabel}
+                            >
+                              {place.label}
+                            </Text>
+                            <span
+                              className={styles.launcherIcon}
+                              style={
+                                {
+                                  "--launcher-hue": `var(--scheme-${hueOf(place)}-600)`,
+                                } as React.CSSProperties
+                              }
+                            >
+                              <Icon name={place.icon} size="l" variant="solid" />
+                              {place.badge === true && (
+                                <span className={styles.dot} aria-hidden="true" />
+                              )}
+                              {count > 0 && (
+                                <span className={styles.count} aria-hidden="true">
+                                  {count > 9 ? "9+" : count}
+                                </span>
+                              )}
+                            </span>
+                            {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                          </ElementType>
+                        </Row>
+                      );
+                    })}
+                  </Grid>
+                </Column>
+              ))}
+              {!needle && footer}
+            </Column>
+            <div className={styles.launcherSearch}>
+              <Input
+                id="tab-bar-more-search"
+                placeholder={searchLabel}
+                aria-label={searchLabel}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                prefix={<Icon name="search" size="s" onBackground="neutral-weak" />}
+              />
+            </div>
+          </div>,
+          host ?? document.body,
+        )
+      ) : (
+        <Drawer
+          open={open}
+          onClose={() => setOpen(false)}
+          side="bottom"
+          title={title ?? label}
+          footer={footer}
+        >
+          <Column fillWidth gap="20">
+            {groups.map((group) => (
+              <Column key={group.name ?? ""} fillWidth gap="8">
+                {group.name && (
+                  <Row paddingX="4">
+                    <Text as="h3" textVariant="label-strong-s" onBackground="neutral-weak">
+                      {group.name}
                     </Text>
-                    {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
-                  </Column>
-                </ElementType>
-              </Row>
-            );
-          })}
-        </Grid>
-      </Drawer>
+                  </Row>
+                )}
+                <Grid as="ul" columns={String(columns) as "2" | "3" | "4"} gap="8" fillWidth>
+                  {group.places.map((place) => {
+                    const count = typeof place.badge === "number" ? place.badge : 0;
+                    return (
+                      <Row as="li" key={place.href} className={styles.place}>
+                        <ElementType
+                          href={place.href}
+                          onClick={() => setOpen(false)}
+                          className="display-flex fill-width radius-l focus-ring text-decoration-none"
+                          aria-current={place.selected ? "page" : undefined}
+                        >
+                          <Column
+                            fillWidth
+                            center
+                            gap="8"
+                            paddingX="8"
+                            paddingY="16"
+                            radius="l"
+                            background={place.selected ? "brand-alpha-weak" : "neutral-alpha-weak"}
+                            border={place.selected ? "brand-alpha-medium" : "transparent"}
+                          >
+                            <span className={styles.icon}>
+                              <Icon
+                                name={place.icon}
+                                size="s"
+                                onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                              />
+                              {place.badge === true && (
+                                <span className={styles.dot} aria-hidden="true" />
+                              )}
+                              {count > 0 && (
+                                <span className={styles.count} aria-hidden="true">
+                                  {count > 9 ? "9+" : count}
+                                </span>
+                              )}
+                            </span>
+                            <Text
+                              textVariant="label-default-s"
+                              align="center"
+                              onBackground={place.selected ? "brand-strong" : "neutral-strong"}
+                              className={styles.placeLabel}
+                            >
+                              {place.label}
+                            </Text>
+                            {count > 0 && <VisuallyHidden>, {count} unread</VisuallyHidden>}
+                          </Column>
+                        </ElementType>
+                      </Row>
+                    );
+                  })}
+                </Grid>
+              </Column>
+            ))}
+          </Column>
+        </Drawer>
+      )}
     </>
   );
 }

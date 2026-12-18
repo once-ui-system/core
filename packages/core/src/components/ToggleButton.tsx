@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
 import type { RadiusSize, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { useControlRadius } from "./ControlLabelContext.js";
 import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerContext.js";
@@ -20,9 +20,10 @@ interface ToggleButtonCommonProps extends LeafProps {
   selected?: boolean;
   variant?: "ghost" | "outline" | "subtle";
   /**
-   * The palette the selected state draws in, as on Button. `neutral` (the
-   * default) is the grey fill; any other tone tints the fill and colours the
-   * label and icons, the way a sidebar marks the page you are on.
+   * The palette the selected state draws in, as on Button. `neutral` is the
+   * grey fill; any other tone tints the fill and colours the label and icons,
+   * the way a sidebar marks the page you are on. Left out, it follows the
+   * nearest `data-tint` (brand, accent or neutral), grey when there is none.
    */
   tone?: Tone;
   /**
@@ -72,7 +73,7 @@ const ToggleButton = ({
   label,
   selected = false,
   variant = "ghost",
-  tone = "neutral",
+  tone,
   size: sizeProp,
   radius,
   corners,
@@ -132,7 +133,7 @@ const ToggleButton = ({
         auto && styles.auto,
         auto && radius === undefined && styles.autoRadius,
         selected && styles.selected,
-        tone !== "neutral" && [styles.toned, styles[`tone-${tone}`]],
+        tone === "neutral" ? styles.untinted : tone && [styles.toned, styles[`tone-${tone}`]],
         corners === "none" || radius === "none"
           ? "radius-none"
           : corners

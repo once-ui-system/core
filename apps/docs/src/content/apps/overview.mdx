@@ -1,0 +1,30 @@
+---
+title: "App building blocks"
+summary: "The whole frame of a signed-in product as ready flows: AppShell from one app.json, AuthFlow, Sidebar, TabBar, workspaces, settings, notifications, billing and MCP consent."
+updatedAt: "2026-12-18"
+docs: "once-ui/apps/overview.mdx"
+navLabel: "Overview"
+navIcon: "components"
+---
+
+Every signed-in product needs the same frame around its own pages: a rail
+with workspaces and nav, sign-in screens, a tab bar on phones, settings,
+notifications and billing. Once UI ships each of them as a finished flow, so
+an app writes its pages and passes its data, and the frame is done.
+
+The fastest way in is [AppShell](/apps/appShell): describe the app in one
+`app.json` (nav, workspaces, auth, appearance) and it draws the rail, the tab
+bar, ⌘K and the settings dialog, with [AuthFlow](/apps/authFlow) for the way in.
+Every piece also works on its own, when you want the sidebar but your own
+header.
+
+<ComponentGallery groups={["app"]} />
+
+## Whole surfaces
+
+When a page is a product of its own (a chat, a canvas, a map, a calendar),
+these modules give you the surface, not just its controls.
+
+<ComponentGallery groups={["modules"]} />
+
+See the [Components overview](/components/overview) for everything else.

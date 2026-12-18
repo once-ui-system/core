@@ -24,6 +24,7 @@ import { Row } from "../../components/Row.js";
 import { Skeleton } from "../../components/Skeleton.js";
 import { Spinner } from "../../components/Spinner.js";
 import { Text } from "../../components/Text.js";
+import { ToggleButton } from "../../components/ToggleButton.js";
 import { ToastContext } from "../../contexts/ToastContext.js";
 import type { IconName } from "../../icons.js";
 import { useLabels } from "../../internal/localeLabels.js";
@@ -856,7 +857,7 @@ const MediaLibrary = ({
       fillWidth
       columns={columns}
       m={{ columns: Math.max(2, columns - 1) as 2 | 3 | 4 | 5 }}
-      s={{ columns: 2 }}
+      s={{ columns: 3, gap: "8" }}
       gap="12"
     >
       {uploads.map((upload) => (
@@ -923,7 +924,7 @@ const MediaLibrary = ({
       fillWidth
       columns={columns}
       m={{ columns: Math.max(2, columns - 1) as 2 | 3 | 4 | 5 }}
-      s={{ columns: 2 }}
+      s={{ columns: 3, gap: "8" }}
       gap="12"
       aria-busy
     >
@@ -1104,7 +1105,7 @@ const MediaLibrary = ({
           maxWidth="14rem"
           gap="8"
           overflowY="auto"
-          s={{ maxWidth: "100%", maxHeight: "11rem" }}
+          s={{ hide: true }}
           {...sidebarDragProps}
         >
           {/* As tall as the grid's header (search and Upload), so the two
@@ -1147,6 +1148,54 @@ const MediaLibrary = ({
         </Column>
       )}
       <Column fill gap="12" minWidth={0} {...gridDropProps}>
+        {hasFolders && (
+          // On phones the folder tree becomes one scrolling row of folders,
+          // so the tiles keep the screen.
+          <Row
+            hide
+            s={{ hide: false }}
+            fillWidth
+            gap="4"
+            paddingY="4"
+            vertical="center"
+            overflowX="auto"
+            role="group"
+            aria-label={labels.folders}
+          >
+            {[
+              { id: null as string | null, name: labels.allMedia, icon: "layers" as IconName },
+              ...flatFolders.map(({ folder }) => ({
+                id: folder.id as string | null,
+                name: folder.name,
+                icon: "folder" as IconName,
+              })),
+            ].map((entry) => (
+              <ToggleButton
+                key={entry.id ?? ALL_MEDIA}
+                size="s"
+                variant="outline"
+                rounded
+                prefixIcon={entry.icon}
+                label={entry.name}
+                selected={folderId === entry.id}
+                onClick={() => openFolder(entry.id)}
+              />
+            ))}
+            {canWrite && adapter.createFolder && (
+              <IconButton
+                icon="plus"
+                size="s"
+                variant="ghost"
+                tooltip={labels.newFolder}
+                aria-label={labels.newFolder}
+                onClick={() => {
+                  setDialogName("");
+                  setDialog({ type: "createFolder", parentId: folderId });
+                }}
+              />
+            )}
+          </Row>
+        )}
         <Row fillWidth vertical="center" gap="8" wrap>
           <Row vertical="center" gap="4" flex={1} minWidth="10rem">
             <Text textVariant="heading-strong-s" truncate>
@@ -1154,7 +1203,14 @@ const MediaLibrary = ({
             </Text>
             {folderMenu}
           </Row>
-          <Row gap="8" vertical="center" flex={1} minWidth="18rem" horizontal="end">
+          <Row
+            gap="8"
+            vertical="center"
+            flex={1}
+            minWidth="18rem"
+            horizontal="end"
+            s={{ minWidth: "100%" }}
+          >
             <Input
               id={searchId}
               // The Upload button's height (a default Button is 40px).
@@ -1166,12 +1222,27 @@ const MediaLibrary = ({
               prefix={<Icon name="search" size="xs" onBackground="neutral-weak" />}
             />
             {canUpload && (
-              <Button
-                prefixIcon="upload"
-                label={labels.upload}
-                onClick={openPicker}
-                loading={uploads.length > 0}
-              />
+              <>
+                <Row s={{ hide: true }}>
+                  <Button
+                    prefixIcon="upload"
+                    label={labels.upload}
+                    onClick={openPicker}
+                    loading={uploads.length > 0}
+                  />
+                </Row>
+                {/* On phones the search takes the row; Upload is its icon. */}
+                <Row hide s={{ hide: false }}>
+                  <IconButton
+                    icon="upload"
+                    size="l"
+                    variant="primary"
+                    tooltip={labels.upload}
+                    aria-label={labels.upload}
+                    onClick={openPicker}
+                  />
+                </Row>
+              </>
             )}
           </Row>
         </Row>

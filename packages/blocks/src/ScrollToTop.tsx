@@ -1,8 +1,8 @@
 "use client";
 
 import { Flex, InsideControl } from "@once-ui-system/core";
-import classNames from "clsx";
 import { useEffect, useState } from "react";
+import classNames from "./internal/cx.js";
 import styles from "./ScrollToTop.module.scss";
 
 interface ScrollToTopProps extends React.ComponentProps<typeof Flex> {

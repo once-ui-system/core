@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import {
   type CSSProperties,
   type ReactNode,
@@ -19,6 +18,7 @@ import { IconButton } from "../../components/IconButton.js";
 import { Row } from "../../components/Row.js";
 import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Canvas.module.css";
 import {
   type CanvasApi,

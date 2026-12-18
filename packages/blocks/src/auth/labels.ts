@@ -33,6 +33,12 @@ export interface AuthLabels {
   providers: Record<string, string>;
   noAccount: string;
   signUpLink: string;
+  /** Shown when a sign-up link reaches a flow whose sign-up is closed. */
+  signUpClosed: string;
+  /** The link to `auth.access` while sign-up is closed. */
+  requestAccess: string;
+  /** While sign-up is closed and the app gave no `access` page. */
+  askForInvite: string;
   hasAccount: string;
   signInLink: string;
   backToSignIn: string;
@@ -95,6 +101,9 @@ export const defaultAuthLabels: AuthLabels = {
   providers: { github: "GitHub", gitlab: "GitLab", linkedin: "LinkedIn" },
   noAccount: "No account yet?",
   signUpLink: "Sign up",
+  signUpClosed: "Sign-up is by invitation for now.",
+  requestAccess: "Request access",
+  askForInvite: "Ask your team for an invitation.",
   hasAccount: "Already have an account?",
   signInLink: "Sign in",
   backToSignIn: "Back to sign in",
@@ -169,6 +178,9 @@ export const authLabelsHu: AuthLabels = {
   providers: { github: "GitHub", gitlab: "GitLab", linkedin: "LinkedIn" },
   noAccount: "Még nincs fiókod?",
   signUpLink: "Regisztráció",
+  signUpClosed: "A regisztráció most csak meghívóval lehetséges.",
+  requestAccess: "Hozzáférés kérése",
+  askForInvite: "Kérj meghívót a csapatodtól.",
   hasAccount: "Van már fiókod?",
   signInLink: "Belépés",
   backToSignIn: "Vissza a belépéshez",

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { OnceUIStyleConfig } from "../contexts/ThemeProvider.js";
+import type { OnceUIStyleConfig, TintStyle } from "../contexts/ThemeProvider.js";
 import { cssColor } from "../internal/cssColor.js";
 import {
   type CustomScheme,
@@ -43,6 +43,13 @@ export type StyleScopeConfig = Pick<
    * one); unset, it follows the page.
    */
   theme?: "light" | "dark" | "invert" | "system";
+  /**
+   * The colour selected and filled controls take inside (ToggleButton's
+   * selected state, the nav's current row, SegmentedControl's pill, the row
+   * Slider), set as `data-tint`. Unset, the page's; a control's own `tone`
+   * still wins.
+   */
+  tint?: TintStyle;
 };
 
 export interface StyleScopeProps extends Omit<React.ComponentProps<typeof Flex>, "style"> {
@@ -88,6 +95,7 @@ const ATTRIBUTES = [
   "solidStyle",
   "border",
   "surface",
+  "tint",
 ] as const;
 
 const toKebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);

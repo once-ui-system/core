@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { LogoSpinner } from "../../components/LogoSpinner.js";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { VisuallyHidden } from "../../components/VisuallyHidden.js";
 import type { LeafPropsOf } from "../../interfaces.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Ai.module.scss";
 import { workingVerbs } from "./workingVerbs.js";
 

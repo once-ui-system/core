@@ -2,13 +2,17 @@ import { useState } from "react";
 import { ScrollView } from "react-native";
 import {
   Column,
+  ConfirmButton,
   Heading,
+  Logo,
   SegmentedControl,
   Select,
   Setting,
   Slider,
+  SmartLink,
   Switch,
   Text,
+  ThemeSwitcher,
   useTheme,
 } from "../src";
 
@@ -20,11 +24,15 @@ export function Settings() {
   return (
     <ScrollView style={{ backgroundColor: theme.color("page-background") }}>
       <Column padding="20" gap="24" safeArea={["top"]}>
+        <Logo text="Morning Coffee" symbol="coffee" tone="brand" size="s" />
         <Heading textVariant="heading-strong-xl">Settings</Heading>
         <Column gap="8">
           <Text textVariant="label-default-s" onBackground="neutral-weak" paddingX="12">
             Notifications
           </Text>
+          <Setting variant="pill" label="Appearance">
+            <ThemeSwitcher />
+          </Setting>
           <Setting variant="pill" label="Push notifications" info="When a booking comes in">
             <Switch checked={push} onCheckedChange={setPush} />
           </Setting>
@@ -78,6 +86,10 @@ export function Settings() {
             ]}
           />
         </Column>
+        <ConfirmButton label="Delete venue" prefixIcon="trash" fillWidth onConfirm={() => {}} />
+        <SmartLink href="https://once-ui.com/native" suffixIcon="arrowUpRight">
+          Read the docs
+        </SmartLink>
       </Column>
     </ScrollView>
   );

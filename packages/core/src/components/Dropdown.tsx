@@ -28,6 +28,8 @@ import {
   useTypeahead,
 } from "../internal/menuTree.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
+import { useIsPhone } from "../internal/usePhoneSheet.js";
+import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import type { CSSUnit, Placement } from "../types.js";
 import {
   clearLastOpenedDropdown,
@@ -115,6 +117,14 @@ export interface DropdownProps {
    * a viewport edge. Select's `position="aligned"` sets it.
    */
   alignSelected?: boolean;
+  /**
+   * On a phone (a touch screen at or below the `s` breakpoint) open as a
+   * bottom sheet: full width along the bottom edge behind a dim backdrop,
+   * with a grab bar, swiped down (or the backdrop tapped) to close. Default
+   * true; nested submenus and `alignSelected` panels always stay anchored.
+   * Controls that open from a field (Select, Combobox, DateInput) pass false.
+   */
+  sheet?: boolean;
   /** Capture-phase focus on the whole control, trigger and dropdown alike —
    *  the only place a consumer can see focus enter and leave the widget,
    *  since it moves between the two during a normal interaction. */
@@ -196,6 +206,7 @@ const DropdownMenu = ({
   disableTriggerClick = false,
   alignSelected: alignToSelected = false,
   hover = false,
+  sheet = true,
   openDelay = 100,
   closeDelay = 300,
 }: (Omit<DropdownProps, "openOn" | "children" | "disabled" | "contents"> & {
@@ -229,6 +240,8 @@ const DropdownMenu = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const wantsSheet = sheet && !nested && !alignToSelected;
+  const asSheet = useIsPhone(wantsSheet) && wantsSheet;
   /** The portal's outermost element — FocusTrap's container. `dropdownRef`
    *  sits two levels below it (FocusTrap > ArrowNavigation > panel), and
    *  both of those levels are focusable and get focused by this component
@@ -373,6 +386,17 @@ const DropdownMenu = ({
     },
     [onOpenChange, isControlled, nested],
   );
+
+  // A phone's sheet follows the finger down and closes past a third of its
+  // height or on a flick, as Drawer's bottom sheet does.
+  useSwipeToClose({
+    ref: dropdownRef,
+    edge: "bottom",
+    enabled: asSheet && isOpen,
+    onClose: () => handleOpenChange(false),
+    closedTransform: "translateY(100%)",
+    exitMs: 240,
+  });
 
   // State to track if we're in a browser environment for portal rendering
   const [isBrowser, setIsBrowser] = useState(false);
@@ -1231,51 +1255,205 @@ const DropdownMenu = ({
             dropdown &&
             isBrowser &&
             createPortal(
-              <FocusTrap
-                containerRef={portalRef}
-                // Not `isOpen`: the panel is `visibility: hidden` until Floating
-                // UI has measured it, and a hidden element cannot take focus, so
-                // autofocusing before then silently lands nowhere.
-                active={isOpen && isPositioned}
-                onEscape={() => handleOpenChange(false)}
-                // A combobox keeps focus in its field; the trap only holds Tab
-                // inside the panel once the combobox has put focus there (a
-                // searchable Select's query field).
-                autoFocus={!isCombobox && !hoverOpened}
-                restoreFocus={!isCombobox && !hoverOpened}
-              >
-                {handleArrowNavigation && !isCombobox ? (
-                  <ArrowNavigation
-                    layout={navigationLayout}
-                    itemCount={optionsCount}
-                    columns={typeof columns === "string" ? parseInt(columns, 10) || 8 : columns}
-                    onSelect={handleOptionSelect}
-                    onFocusChange={handleFocusChange}
-                    wrap
-                    // A leading field keeps focus; the list is one ArrowDown away.
-                    autoFocus={isPositioned && opensOn === "options" && !hoverOpened}
-                    initialFocusedIndex={focusedIndex}
-                    itemSelector={ITEM_SELECTOR}
-                    role={navigationLayout === "grid" ? "grid" : isMenu ? "menu" : "listbox"}
-                    // Named after the trigger: see `triggerId`.
-                    disabled={getLastOpenedDropdown() !== dropdownId.current}
-                  >
+              <>
+                {asSheet && (
+                  // Dims the page behind a phone's sheet; a tap on it closes the sheet.
+                  <div
+                    className={styles.scrim}
+                    aria-hidden="true"
+                    onClick={() => handleOpenChange(false)}
+                  />
+                )}
+                <FocusTrap
+                  containerRef={portalRef}
+                  // Not `isOpen`: the panel is `visibility: hidden` until Floating
+                  // UI has measured it, and a hidden element cannot take focus, so
+                  // autofocusing before then silently lands nowhere.
+                  active={isOpen && isPositioned}
+                  onEscape={() => handleOpenChange(false)}
+                  // A combobox keeps focus in its field; the trap only holds Tab
+                  // inside the panel once the combobox has put focus there (a
+                  // searchable Select's query field).
+                  autoFocus={!isCombobox && !hoverOpened}
+                  restoreFocus={!isCombobox && !hoverOpened}
+                >
+                  {handleArrowNavigation && !isCombobox ? (
+                    <ArrowNavigation
+                      layout={navigationLayout}
+                      itemCount={optionsCount}
+                      columns={typeof columns === "string" ? parseInt(columns, 10) || 8 : columns}
+                      onSelect={handleOptionSelect}
+                      onFocusChange={handleFocusChange}
+                      wrap
+                      // A leading field keeps focus; the list is one ArrowDown away.
+                      autoFocus={isPositioned && opensOn === "options" && !hoverOpened}
+                      initialFocusedIndex={focusedIndex}
+                      itemSelector={ITEM_SELECTOR}
+                      role={navigationLayout === "grid" ? "grid" : isMenu ? "menu" : "listbox"}
+                      // Named after the trigger: see `triggerId`.
+                      disabled={getLastOpenedDropdown() !== dropdownId.current}
+                    >
+                      <Flex
+                        {...scope}
+                        zIndex={9}
+                        className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
+                        minWidth={minWidth}
+                        ref={dropdownRef}
+                        style={{
+                          position: strategy,
+                          top: y ?? 0,
+                          left: x ?? 0,
+                          // Floating UI reports 0,0 until it has measured, so the
+                          // panel would otherwise paint once at the edge of the
+                          // positioning context before jumping to the trigger.
+                          // Hidden rather than unmounted: it has to be in the DOM
+                          // to be measured at all.
+                          visibility: isPositioned || asSheet ? "visible" : "hidden",
+                          transformOrigin,
+                        }}
+                        data-role="dropdown-portal"
+                        data-is-dropdown="true"
+                        data-dropdown-id={dropdownId.current}
+                        data-is-active={getLastOpenedDropdown() === dropdownId.current}
+                        data-menu-tree={dropdownId.current}
+                        data-sheet={asSheet || undefined}
+                        onPointerMove={onRootPointerMove}
+                        onKeyDown={(e) => {
+                          // If handleArrowNavigation is false, let all keyboard events pass through
+                          if (!handleArrowNavigation) {
+                            return;
+                          }
+
+                          // Let FocusTrap handle Tab key
+                          // Let ArrowNavigation handle arrow keys
+                          if (
+                            e.key !== "Tab" &&
+                            e.key !== "ArrowUp" &&
+                            e.key !== "ArrowDown" &&
+                            e.key !== "ArrowLeft" &&
+                            e.key !== "ArrowRight"
+                          ) {
+                            handleKeyDown(e);
+                          }
+                        }}
+                        onMouseDown={(e) => {
+                          // Allow interactive elements (inputs, buttons, etc.) to work normally
+                          const target = e.target as HTMLElement;
+                          const isInteractive = target.closest(
+                            'input, textarea, select, button, [role="button"], a',
+                          );
+                          if (!isInteractive) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onPointerDown={(e) => {
+                          // Allow interactive elements (inputs, buttons, etc.) to work normally
+                          const target = e.target as HTMLElement;
+                          const isInteractive = target.closest(
+                            'input, textarea, select, button, [role="button"], a',
+                          );
+                          if (!isInteractive) {
+                            e.preventDefault();
+                          }
+                        }}
+                        onTouchStart={(e) => {
+                          // Allow interactive elements (inputs, buttons, etc.) to work normally
+                          const target = e.target as HTMLElement;
+                          const isInteractive = target.closest(
+                            'input, textarea, select, button, [role="button"], a',
+                          );
+                          if (!isInteractive) {
+                            e.preventDefault();
+                          }
+                        }}
+                      >
+                        {asSheet && <span className={styles.handle} aria-hidden="true" />}
+                        <DropdownPanel
+                          // The size() middleware sets the portal's width; the
+                          // visible panel must fill it or it sits detached at the
+                          // portal's left edge on "-end" placements.
+                          fillWidth
+                          minWidth={minWidth}
+                          radius="l"
+                          padding="0"
+                          // ArrowNavigation above is the listbox; Dropdown's own
+                          // listbox role here nested a listbox in a listbox.
+                          // "none": a plain box, like any other in between.
+                          role="none"
+                          selectedOption={selectedOption}
+                          onSelect={(value) => {
+                            onSelect?.(value);
+                            if (closeAfterClick) {
+                              handleOpenChange(false);
+                              setFocusedIndex(-1);
+                            }
+                          }}
+                        >
+                          <RootTypeahead containerRef={dropdownRef} />
+                          {React.Children.map(dropdown, (child) => {
+                            if (React.isValidElement(child)) {
+                              // Only add onClick handler to elements that have data-value or are interactive
+                              const childElement = child as React.ReactElement<any>;
+                              // A `value` prop alone does not make a child an
+                              // option: Option is matched by type. Reading any
+                              // `value` as one caught a DatePicker (its `value`
+                              // is the date), replaced its own click handler
+                              // with "pick and close", and so every click in the
+                              // time panel that was not a day (the hour and
+                              // minute chevrons, AM/PM, back to calendar)
+                              // closed the dropdown.
+                              const hasDataValue =
+                                childElement.props["data-value"] ||
+                                childElement.type === Option ||
+                                childElement.type === "button" ||
+                                childElement.props.role === "option";
+
+                              if (hasDataValue) {
+                                // An Option, or anything carrying `data-value`,
+                                // puts that value on the element it renders, and
+                                // the click reaches Dropdown's own onSelect above,
+                                // which reports it and closes. Reporting it here
+                                // too called onSelect twice per pick, and
+                                // replacing the child's onClick dropped the
+                                // caller's handler.
+                                const rendersValue =
+                                  childElement.type === Option ||
+                                  childElement.props["data-value"] !== undefined;
+                                // Cast the child element to any to avoid TypeScript errors with unknown props
+                                return React.cloneElement(childElement, {
+                                  onClick: (val: string) => {
+                                    childElement.props.onClick?.(val);
+                                    if (rendersValue) return;
+                                    onSelect?.(val);
+                                    if (closeAfterClick) {
+                                      handleOpenChange(false);
+                                      setFocusedIndex(-1);
+                                    }
+                                  },
+                                });
+                              }
+                              // Return the child unchanged if it doesn't need an onClick handler
+                              return child;
+                            }
+                            return child;
+                          })}
+                        </DropdownPanel>
+                      </Flex>
+                    </ArrowNavigation>
+                  ) : (
                     <Flex
                       {...scope}
                       zIndex={9}
-                      className={`${styles.fadeIn} dropdown-portal`}
+                      className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
                       minWidth={minWidth}
                       ref={dropdownRef}
                       style={{
                         position: strategy,
                         top: y ?? 0,
                         left: x ?? 0,
-                        // Floating UI reports 0,0 until it has measured, so the
-                        // panel would otherwise paint once at the edge of the
-                        // positioning context before jumping to the trigger.
-                        // Hidden rather than unmounted: it has to be in the DOM
-                        // to be measured at all.
-                        visibility: isPositioned ? "visible" : "hidden",
+                        // See the portal above: hidden until Floating UI has
+                        // measured, so it cannot paint at 0,0 first.
+                        visibility: isPositioned || asSheet ? "visible" : "hidden",
                         transformOrigin,
                       }}
                       data-role="dropdown-portal"
@@ -1283,22 +1461,17 @@ const DropdownMenu = ({
                       data-dropdown-id={dropdownId.current}
                       data-is-active={getLastOpenedDropdown() === dropdownId.current}
                       data-menu-tree={dropdownId.current}
+                      data-sheet={asSheet || undefined}
                       onPointerMove={onRootPointerMove}
                       onKeyDown={(e) => {
-                        // If handleArrowNavigation is false, let all keyboard events pass through
-                        if (!handleArrowNavigation) {
+                        // If handleArrowNavigation is false, let all keyboard events pass through.
+                        // So does a combobox's panel: the combobox handles its keys.
+                        if (!handleArrowNavigation || isCombobox) {
                           return;
                         }
 
                         // Let FocusTrap handle Tab key
-                        // Let ArrowNavigation handle arrow keys
-                        if (
-                          e.key !== "Tab" &&
-                          e.key !== "ArrowUp" &&
-                          e.key !== "ArrowDown" &&
-                          e.key !== "ArrowLeft" &&
-                          e.key !== "ArrowRight"
-                        ) {
+                        if (e.key !== "Tab") {
                           handleKeyDown(e);
                         }
                       }}
@@ -1333,17 +1506,16 @@ const DropdownMenu = ({
                         }
                       }}
                     >
+                      {asSheet && <span className={styles.handle} aria-hidden="true" />}
                       <DropdownPanel
-                        // The size() middleware sets the portal's width; the
-                        // visible panel must fill it or it sits detached at the
-                        // portal's left edge on "-end" placements.
                         fillWidth
                         minWidth={minWidth}
                         radius="l"
                         padding="0"
-                        // ArrowNavigation above is the listbox; Dropdown's own
-                        // listbox role here nested a listbox in a listbox.
-                        // "none": a plain box, like any other in between.
+                        // Not a listbox, as Dropdown is on its own: this panel
+                        // holds whatever the caller put in it (a date grid, an
+                        // emoji picker), and a combobox brings its own listbox,
+                        // which this one would wrap.
                         role="none"
                         selectedOption={selectedOption}
                         onSelect={(value) => {
@@ -1354,146 +1526,12 @@ const DropdownMenu = ({
                           }
                         }}
                       >
-                        <RootTypeahead containerRef={dropdownRef} />
-                        {React.Children.map(dropdown, (child) => {
-                          if (React.isValidElement(child)) {
-                            // Only add onClick handler to elements that have data-value or are interactive
-                            const childElement = child as React.ReactElement<any>;
-                            // A `value` prop alone does not make a child an
-                            // option: Option is matched by type. Reading any
-                            // `value` as one caught a DatePicker (its `value`
-                            // is the date), replaced its own click handler
-                            // with "pick and close", and so every click in the
-                            // time panel that was not a day (the hour and
-                            // minute chevrons, AM/PM, back to calendar)
-                            // closed the dropdown.
-                            const hasDataValue =
-                              childElement.props["data-value"] ||
-                              childElement.type === Option ||
-                              childElement.type === "button" ||
-                              childElement.props.role === "option";
-
-                            if (hasDataValue) {
-                              // An Option, or anything carrying `data-value`,
-                              // puts that value on the element it renders, and
-                              // the click reaches Dropdown's own onSelect above,
-                              // which reports it and closes. Reporting it here
-                              // too called onSelect twice per pick, and
-                              // replacing the child's onClick dropped the
-                              // caller's handler.
-                              const rendersValue =
-                                childElement.type === Option ||
-                                childElement.props["data-value"] !== undefined;
-                              // Cast the child element to any to avoid TypeScript errors with unknown props
-                              return React.cloneElement(childElement, {
-                                onClick: (val: string) => {
-                                  childElement.props.onClick?.(val);
-                                  if (rendersValue) return;
-                                  onSelect?.(val);
-                                  if (closeAfterClick) {
-                                    handleOpenChange(false);
-                                    setFocusedIndex(-1);
-                                  }
-                                },
-                              });
-                            }
-                            // Return the child unchanged if it doesn't need an onClick handler
-                            return child;
-                          }
-                          return child;
-                        })}
+                        {dropdown}
                       </DropdownPanel>
                     </Flex>
-                  </ArrowNavigation>
-                ) : (
-                  <Flex
-                    {...scope}
-                    zIndex={9}
-                    className={`${styles.fadeIn} dropdown-portal`}
-                    minWidth={minWidth}
-                    ref={dropdownRef}
-                    style={{
-                      position: strategy,
-                      top: y ?? 0,
-                      left: x ?? 0,
-                      // See the portal above: hidden until Floating UI has
-                      // measured, so it cannot paint at 0,0 first.
-                      visibility: isPositioned ? "visible" : "hidden",
-                      transformOrigin,
-                    }}
-                    data-role="dropdown-portal"
-                    data-is-dropdown="true"
-                    data-dropdown-id={dropdownId.current}
-                    data-is-active={getLastOpenedDropdown() === dropdownId.current}
-                    data-menu-tree={dropdownId.current}
-                    onPointerMove={onRootPointerMove}
-                    onKeyDown={(e) => {
-                      // If handleArrowNavigation is false, let all keyboard events pass through.
-                      // So does a combobox's panel: the combobox handles its keys.
-                      if (!handleArrowNavigation || isCombobox) {
-                        return;
-                      }
-
-                      // Let FocusTrap handle Tab key
-                      if (e.key !== "Tab") {
-                        handleKeyDown(e);
-                      }
-                    }}
-                    onMouseDown={(e) => {
-                      // Allow interactive elements (inputs, buttons, etc.) to work normally
-                      const target = e.target as HTMLElement;
-                      const isInteractive = target.closest(
-                        'input, textarea, select, button, [role="button"], a',
-                      );
-                      if (!isInteractive) {
-                        e.preventDefault();
-                      }
-                    }}
-                    onPointerDown={(e) => {
-                      // Allow interactive elements (inputs, buttons, etc.) to work normally
-                      const target = e.target as HTMLElement;
-                      const isInteractive = target.closest(
-                        'input, textarea, select, button, [role="button"], a',
-                      );
-                      if (!isInteractive) {
-                        e.preventDefault();
-                      }
-                    }}
-                    onTouchStart={(e) => {
-                      // Allow interactive elements (inputs, buttons, etc.) to work normally
-                      const target = e.target as HTMLElement;
-                      const isInteractive = target.closest(
-                        'input, textarea, select, button, [role="button"], a',
-                      );
-                      if (!isInteractive) {
-                        e.preventDefault();
-                      }
-                    }}
-                  >
-                    <DropdownPanel
-                      fillWidth
-                      minWidth={minWidth}
-                      radius="l"
-                      padding="0"
-                      // Not a listbox, as Dropdown is on its own: this panel
-                      // holds whatever the caller put in it (a date grid, an
-                      // emoji picker), and a combobox brings its own listbox,
-                      // which this one would wrap.
-                      role="none"
-                      selectedOption={selectedOption}
-                      onSelect={(value) => {
-                        onSelect?.(value);
-                        if (closeAfterClick) {
-                          handleOpenChange(false);
-                          setFocusedIndex(-1);
-                        }
-                      }}
-                    >
-                      {dropdown}
-                    </DropdownPanel>
-                  </Flex>
-                )}
-              </FocusTrap>,
+                  )}
+                </FocusTrap>
+              </>,
               document.body,
             )}
         </Column>
