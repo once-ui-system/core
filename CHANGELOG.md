@@ -22,6 +22,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Media` `enlarge` draws the enlarged picture in a layer on `<body>`. It used to zoom the picture where it sat, so a scroll pane, an `overflow: hidden` card or a transformed parent clipped it while the backdrop covered the screen (a chat on iPhone). The picture still zooms from its place, keeps its spot in the page, takes focus while open and gives it back on close.
 - blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.
 - `Sidebar` folded to its icon rail: a `Logo` with a mark shows the mark alone (the name stays for screen readers), so the wordmark no longer peeks past the rail's edge; a `NavGroup`'s menu trigger keeps to the rail's column, so its selected pill is the icon's width instead of being cut at the edge; and a `NavSection` heading leaves its space with no divider line, as the labels set sections apart when open.
 - `NotificationBell` opens its panel as a panel, not as a listbox. Dropdown wrapped the `NotificationPanel` in `role="listbox"` with no option inside (axe `aria-required-children`, critical) and the bell announced a listbox; the bell now says it opens a dialog and Tab moves through the rows, as before.
