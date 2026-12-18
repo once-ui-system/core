@@ -27,6 +27,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- blocks `AppShell` on phones: with no `main.header`, the top bar shows the app's logo and name, as the rail does. With `phone.more: false` there is no More tab (before, it opened the rail as a drawer). Core `TabBar`'s floating bar is 92% opaque instead of 72%, so page text scrolling under it no longer reads through.
 - Light mode's shadows are softer. Each level keeps a faint hairline edge and puts its depth in a wide, light ambient blur instead of a dark contact shadow, so a `Dialog`, a dropdown or a `HoverCard` no longer sits on a hard grey band. Dark mode keeps its shadows, and a section with its own `data-theme` takes that theme's ladder.
 - `Media` `enlarge` draws the enlarged picture in a layer on `<body>`. It used to zoom the picture where it sat, so a scroll pane, an `overflow: hidden` card or a transformed parent clipped it while the backdrop covered the screen (a chat on iPhone). The picture still zooms from its place, keeps its spot in the page, takes focus while open and gives it back on close.
 - blocks: `AppShell` lights up the row you opened when a group and its child share a link (Learn and Today on `/school`). The child now wins the tie, and the group still lights up through it.

@@ -1031,6 +1031,13 @@
    "type": "1",
    "doc": "The manifest format's version; a newer major is refused rather than misread."
   },
+  "appHues": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"blue\", \"indigo\", \"violet\", \"magenta\", \"pink\", \"red\", \"orange\", \"yellow\", \"moss\", \"green\", \"emerald\", \"aqua\", \"cyan\"]",
+   "doc": "The hues a launcher icon takes, core's palette names."
+  },
   "appFootItems": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -1083,7 +1090,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
+   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"entry\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
    "doc": "The shell's own parts in an `app.json`, for tools that list them."
   },
   "fillAppHref": {
@@ -1127,6 +1134,20 @@
    "kind": "function",
    "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
+  },
+  "appEntry": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: Pick<AppManifest, \"entry\">) => Required<AppEntrySpec>",
+   "doc": "app.json's `entry` with its defaults filled in."
+  },
+  "appEntryRoute": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: AppManifest, options: { pathname: string; signedIn: boolean }) => AppEntryRoute | null",
+   "doc": "`/` for the app's proxy: someone with a session cookie gets the start page at the same URL (a rewrite, so `/` stays the address and the landing page stays prerendered for everyone else); a visitor ..."
   },
   "appManifestSchema": {
    "group": "blocks",
@@ -1876,6 +1897,17 @@
    "compact",
    "spacious"
   ],
+  "AppEntryRoute": [
+   "{ action: \"rewrite\"; to: string; }",
+   "{ action: \"redirect\"; to: string; status: 308; headers: Record<string, string>; }"
+  ],
+  "AppEntrySpec": {
+   "signedIn": "\"app\" | \"landing\"",
+   "landing": "string",
+   "start": "string",
+   "splash": "AppSplashKind | false",
+   "minSplash": "number"
+  },
   "AppFootItem": [
    "search",
    "help",
@@ -1886,6 +1918,26 @@
    "notifications",
    "account"
   ],
+  "AppHue": [
+   "blue",
+   "indigo",
+   "violet",
+   "magenta",
+   "pink",
+   "red",
+   "orange",
+   "yellow",
+   "moss",
+   "green",
+   "emerald",
+   "aqua",
+   "cyan"
+  ],
+  "AppIdentity": {
+   "name": "!string",
+   "logo": "string",
+   "home": "!string"
+  },
   "AppIssue": {
    "code": "!string",
    "path": "!string",
@@ -1897,13 +1949,14 @@
   "AppManifest": {
    "$schema": "string",
    "version": "!typeof appManifestVersion",
-   "app": "!{ name: string; /** An image path for the mark; left out, the name's monogram. */ logo?: string; /** Where the logo and Home go. */ home: string; }",
+   "app": "!AppIdentity",
    "appearance": "AppAppearanceSpec",
    "roles": "string[]",
    "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
+   "entry": "AppEntrySpec",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
-   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
+   "phone": "{ tabBar: string[]; /** More: `true` a sheet, unset the rail, `false` none. */ more?: boolean; /** * How More opens: `sheet` (default), a bottom sheet of small tiles, or * `launcher`, a page of big tiles with coloured icons and a search field * over the bar. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
    "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
@@ -1936,6 +1989,7 @@
    "role": "string",
    "href": "!string",
    "badge": "string",
+   "hue": "AppHue",
    "match": "string[]",
    "feature": "string",
    "can": "AppCapability"
@@ -1953,6 +2007,7 @@
    "id": "!string",
    "label": "!AppLabel",
    "icon": "!string",
+   "hue": "AppHue",
    "href": "!string",
    "match": "string[]",
    "feature": "string",
@@ -2016,6 +2071,11 @@
    "main.banner",
    "main.header",
    "dock"
+  ],
+  "AppSplashKind": [
+   "mascot",
+   "logo",
+   "spinner"
   ],
   "AppTheme": [
    "dark",
@@ -3711,6 +3771,7 @@
    "selected": "!boolean"
   },
   "ResolvedNavItem": {
+   "hue": "AppHue",
    "icon": "!IconName",
    "items": "ResolvedNavChild[]",
    "id": "!string",
