@@ -82,7 +82,7 @@ Give it a parent with a height. Inside blocks' `AppShell` nothing else is needed
       <ChatMessage key={m.id} from="self">{m.text}</ChatMessage>
     ) : (
       <ChatMessage key={m.id} variant="answer" name="Sol" avatarProps={{ value: "S" }}>
-        <StreamingMarkdown source={m.text} />
+        <StreamingMarkdown streaming={m.streaming}>{m.text}</StreamingMarkdown>
       </ChatMessage>
     ),
   )}
