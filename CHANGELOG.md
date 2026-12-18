@@ -20,6 +20,10 @@ item (see `ROADMAP.md`, Week 4).
 - blocks: newsletter blocks. `NewsletterOptIn` is the unticked consent box for a sign-up form, `NewsletterSignup` an email field and Subscribe as a landing card (or `variant="plain"`), with a bot trap field on by default, run by `onSubscribe(email)` or a form `action`, and `NewsletterSetting` the account settings row (a `Setting` with a `Switch`). English labels by default, `newsletterLabelsHu` in Hungarian. Subscribing stays in the app.
 - `ThemeProvider` takes `tint` (`"neutral" | "brand" | "accent"`), written to `<html>` as `data-tint`, kept with the other style choices and applied by `ThemeInit` before the first paint. blocks: `StylePanel`'s Color group has a Tint row (`StylePanelTint`, option labels in `labels.options.tint`), and app.json's `appearance.tint` sets an app's tint, which people may change in Settings › Appearance with `userAdjustable` (en and hu labels).
 
+### Changed
+
+- Dropdown, Submenu and `Animation` place their panels with core's own positioning engine (`src/internal/floating.ts`, a port of Floating UI's `computePosition`, `offset`, `flip`, `shift`, `size` and `autoUpdate`, MIT notice kept), so core no longer depends on `@floating-ui/react-dom`. Placements are the same: 17,280 of 17,280 checks against Floating UI match in Chromium (`pnpm check:floating`), and screenshots of selects, submenus and tooltips at the screen's edges are identical on desktop and phone.
+
 ### Fixed
 
 - `Media` `enlarge` draws the enlarged picture in a layer on `<body>`. It used to zoom the picture where it sat, so a scroll pane, an `overflow: hidden` card or a transformed parent clipped it while the backdrop covered the screen (a chat on iPhone). The picture still zooms from its place, keeps its spot in the page, takes focus while open and gives it back on close.
