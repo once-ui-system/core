@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { createContext, type ReactNode, useContext } from "react";
 import { useStyle } from "../contexts/ThemeProvider.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useHoverExpand } from "../internal/useHoverExpand.js";
 import type { SpacingToken, Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import type { Density } from "../utils/density.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";

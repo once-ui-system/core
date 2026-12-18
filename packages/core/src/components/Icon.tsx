@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, { lazy, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import { useIcons } from "../contexts/IconProvider.js";
 import { type IconMotionTrigger, iconMotions } from "../icons/motion.js";
@@ -8,6 +7,7 @@ import type { IconComponent, IconName } from "../icons.js";
 import type { LeafPropsOf } from "../interfaces.js";
 import { splitAlpha, withAlpha } from "../internal/alpha.js";
 import type { ColorAlpha, ColorScheme, Colors, ColorWeight, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import styles from "./Icon.module.scss";
 

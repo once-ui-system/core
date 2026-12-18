@@ -32,8 +32,8 @@ import {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import classNames from "clsx";
 import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
+import classNames from "../internal/cx.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";

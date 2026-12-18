@@ -1,5 +1,5 @@
-import classNames from "clsx";
 import React from "react";
+import classNames from "../utils/cx.js";
 import styles from "./List.module.scss";
 import { Text } from "./Text.js";
 

@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { Schemes } from "../types.js";
+import classNames from "../utils/cx.js";
 import styles from "./Card.module.scss";
 import { ElementType } from "./ElementType.js";
 import { Flex } from "./Flex.js";

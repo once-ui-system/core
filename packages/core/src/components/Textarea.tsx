@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, {
   ReactNode,
   TextareaHTMLAttributes,
@@ -14,6 +13,7 @@ import type { LeafProps } from "../interfaces.js";
 import { typeInto, useAgentControl } from "../internal/agentRegistry.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import type { FieldSize } from "../types.js";
+import classNames from "../utils/cx.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { useFieldInvalid, useFieldSize, useWarnFieldOwnedProps } from "./FormContext.js";

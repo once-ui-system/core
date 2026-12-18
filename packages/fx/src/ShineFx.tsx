@@ -1,8 +1,8 @@
 "use client";
 
 import { Text, useReducedMotion } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
+import classNames from "./internal/cx.js";
 import styles from "./ShineFx.module.scss";
 
 export interface ShineFxProps extends Omit<React.ComponentProps<typeof Text>, "ref"> {

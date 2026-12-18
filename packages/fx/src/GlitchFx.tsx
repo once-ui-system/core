@@ -1,10 +1,10 @@
 "use client";
 
 import { Flex, type Speed } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useState } from "react";
 import styles from "./GlitchFx.module.scss";
+import classNames from "./internal/cx.js";
 import { speedFactor } from "./internal/speed.js";
 
 interface GlitchFxProps extends React.ComponentProps<typeof Flex> {

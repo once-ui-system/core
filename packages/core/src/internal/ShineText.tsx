@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import React from "react";
 import { Text } from "../components/Text.js";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
+import classNames from "../utils/cx.js";
 import styles from "./ShineText.module.scss";
 
 /**

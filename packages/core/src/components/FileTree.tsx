@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import styles from "./FileTree.module.scss";
 import { Flex } from "./Flex.js";

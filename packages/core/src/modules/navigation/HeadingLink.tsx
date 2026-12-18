@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { Heading } from "../../components/Heading.js";
 import { Row } from "../../components/Row.js";
+import classNames from "../../utils/cx.js";
 import { textOf } from "../mdx/text.js";
 import { HeadingAnchor, useCopySectionLink } from "./HeadingAnchor.js";
 import styles from "./HeadingLink.module.scss";

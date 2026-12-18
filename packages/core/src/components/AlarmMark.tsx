@@ -1,7 +1,7 @@
-import classNames from "clsx";
 import type React from "react";
 import type { AlarmPriority } from "../hooks/useAlarms.js";
 import { defaultAlarmLabels } from "../internal/alarmText.js";
+import classNames from "../utils/cx.js";
 import styles from "./Alarm.module.scss";
 
 const shapes: Record<AlarmPriority, React.ReactNode> = {

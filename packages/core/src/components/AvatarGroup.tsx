@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React from "react";
 import { TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Avatar, AvatarProps } from "./Avatar.js";
 import styles from "./AvatarGroup.module.scss";
 import { Flex } from "./Flex.js";

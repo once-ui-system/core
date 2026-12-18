@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React, { type ReactNode, useId } from "react";
 import { FieldsetDisabledContext, useFieldsetDisabled } from "../internal/fieldsetDisabled.js";
+import classNames from "../utils/cx.js";
 import styles from "./Fieldset.module.scss";
 import { Form, type FormProps } from "./Form.js";
 import { Text } from "./Text.js";

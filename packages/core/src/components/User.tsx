@@ -1,7 +1,7 @@
-import classNames from "clsx";
 import type React from "react";
 import { UserTrigger } from "../internal/UserTrigger.js";
 import type { Placement } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Avatar, type AvatarProps } from "./Avatar.js";
 import { Column } from "./Column.js";
 import { Dropdown, type DropdownProps } from "./Dropdown.js";

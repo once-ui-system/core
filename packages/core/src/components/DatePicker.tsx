@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
@@ -9,6 +8,7 @@ import { mergeLabels } from "../internal/labels.js";
 import { useLabels } from "../internal/localeLabels.js";
 import type { CondensedTShirtSizes } from "../types.js";
 import { getCalendarNames } from "../utils/calendarLocale.js";
+import classNames from "../utils/cx.js";
 import {
   clearLastOpenedDropdown,
   getLastOpenedDropdown,

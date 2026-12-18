@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { CSSProperties } from "react";
 import { useOwnRef } from "../internal/agentRegistry.js";
 import { GlassFilter } from "../internal/liquidGlass.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import styles from "./LiquidGlass.module.scss";
 

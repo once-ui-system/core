@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core's only dependency is `@floating-ui/react-dom`. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+
 ### Added
 
 - `Markdown` and `StreamingMarkdown` take `size`: `"m"` for an article's body text, `"s"` for a chat message's (body-s in the surrounding text's colour and line height, close spacing, short headings, no heading anchors). Inside a `ChatMessage` they use `"s"` without being told, so an AI reply reads like the messages around it.

@@ -1,6 +1,5 @@
 "use client";
 
-import { isWithinInterval } from "date-fns";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Column } from "../../components/Column.js";
 import type { DateRange } from "../../components/DatePicker.js";
@@ -22,6 +21,7 @@ import type {
 } from "./interfaces.js";
 import { toChartDate } from "./utils/chartDate.js";
 import { chartFormatters, chartSeries, valueAxisWidth } from "./utils/chartSeries.js";
+import { isWithinInterval } from "./utils/dates.js";
 
 export interface LineChartProps<T extends object = DataPoint>
   extends ChartProps<T>,

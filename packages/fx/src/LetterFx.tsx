@@ -1,9 +1,9 @@
 "use client";
 
 import { type Speed, useReducedMotion, VisuallyHidden } from "@once-ui-system/core";
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import classNames from "./internal/cx.js";
 import { prefersReducedMotionNow } from "./internal/reducedMotion.js";
 import { speedFactor } from "./internal/speed.js";
 import styles from "./LetterFx.module.scss";
@@ -40,7 +40,9 @@ function fitCharset(text: string, charset: ArrayLike<string>, element: Element |
   if (!sized.length) return fallback();
   return text.split("").map((letter) => {
     const target = width(letter);
-    const near = sized.filter((s) => Math.abs(s.width - target) <= target * 0.18).map((s) => s.char);
+    const near = sized
+      .filter((s) => Math.abs(s.width - target) <= target * 0.18)
+      .map((s) => s.char);
     if (near.length) return near;
     // Nothing close: the two nearest in width.
     return [...sized]

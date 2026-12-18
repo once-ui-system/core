@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
 import type { RadiusSize, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { useControlRadius } from "./ControlLabelContext.js";
 import { dropdownTriggerProps, useDropdownTrigger } from "./DropdownTriggerContext.js";

@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import classNames from "../utils/cx.js";
 import { haptic } from "../utils/haptic.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";

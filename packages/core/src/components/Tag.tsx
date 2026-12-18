@@ -1,9 +1,9 @@
-import classNames from "clsx";
 import type React from "react";
 import { type MouseEventHandler, type ReactNode, useId } from "react";
 import type { IconName } from "../icons.js";
 import { InteractiveTag } from "../internal/InteractiveTag.js";
 import type { TextVariant, Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Arrow } from "./Arrow.js";
 import type { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
