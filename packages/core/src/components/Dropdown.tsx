@@ -1,6 +1,5 @@
 "use client";
 
-import { autoUpdate, flip, offset, shift, size, useFloating } from "@floating-ui/react-dom";
 import React, {
   type FocusEvent,
   type KeyboardEvent,
@@ -20,6 +19,7 @@ import type { NavigationLayout } from "../hooks/useArrowNavigation.js";
 import { type AlignSelectedData, alignSelected, unlessAligned } from "../internal/alignSelected.js";
 import { ContextMenuImpl } from "../internal/ContextMenuImpl.js";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
+import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
 import {
   MenuLevelContext,
   type MenuRoot,
@@ -27,6 +27,7 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "../internal/menuTree.js";
+import { useFloating } from "../internal/useFloating.js";
 import { useIsPhone } from "../internal/usePhoneSheet.js";
 import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import type { CSSUnit, Placement } from "../types.js";
