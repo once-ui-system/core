@@ -229,8 +229,7 @@ export function AppShell({
   const persist = `${slug(manifest.app.name)}-rail`;
   const appSeed = slug(manifest.app.name);
   const stateArt = useMemo(
-    () =>
-      stateArtProp === false ? null : (stateArtProp ?? mascotStateArt({ seed: appSeed })),
+    () => (stateArtProp === false ? null : (stateArtProp ?? mascotStateArt({ seed: appSeed }))),
     [stateArtProp, appSeed],
   );
   const settings = useSettingsDialog();
@@ -692,172 +691,172 @@ export function AppShell({
 
   return (
     <StateArtProvider art={stateArt}>
-    <SidebarProvider
-      persist={persist}
-      defaultWidth={saved?.width ?? 240}
-      defaultCollapsed={saved?.collapsed ?? icons}
-    >
-      <Row
-        className={styles.frame}
-        fillWidth
-        height="100dvh"
-        padding="8"
-        gap="8"
-        s={{ padding: "0", gap: "0" }}
+      <SidebarProvider
+        persist={persist}
+        defaultWidth={saved?.width ?? 240}
+        defaultCollapsed={saved?.collapsed ?? icons}
       >
-        <Sidebar
-          aria-label={t(manifest.app.name)}
-          collapsible={icons ? "rail" : undefined}
-          expandOnHover={icons}
-          minWidth={icons ? RAIL_OPEN_MIN : undefined}
-          mobileSide={manifest.phone ? "bottom" : "left"}
+        <Row
+          className={styles.frame}
+          fillWidth
+          height="100dvh"
+          padding="8"
+          gap="8"
+          s={{ padding: "0", gap: "0" }}
         >
-          <SidebarHeader>
-            <Row fillWidth minWidth={icons ? RAIL_OPEN_MIN : undefined} gap="4" vertical="center">
-              <Column flex={1} minWidth={0}>
-                {header}
-              </Column>
-              <SidebarTrigger icon="sidebar" />
-            </Row>
-            {slot("rail.header")}
-          </SidebarHeader>
-          <SidebarContent>
-            <Nav density="compact" gap="4" tone="brand" aria-label={labels.nav}>
-              {nav.sections.map((section) =>
-                section.label ? (
-                  <NavSection key={section.id} label={section.label}>
-                    {section.items.map(navRow)}
-                  </NavSection>
-                ) : (
-                  <Fragment key={section.id}>{section.items.map(navRow)}</Fragment>
-                ),
-              )}
-            </Nav>
-          </SidebarContent>
-          <SidebarFooter>
-            <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
-          </SidebarFooter>
-        </Sidebar>
-        {/* The app's own top bar sits above the surface, not on it, so the
-            surface keeps its rounded corners under it (a phone's top bar). */}
-        <Column flex={1} minWidth={0}>
-          {phoneEnd ? (
-            <Row
-              fillWidth
-              vertical="center"
-              background="page"
-              // Sticky only once the page has scrolled: at the top it is part
-              // of the page, so iOS Safari draws no blur under the status bar
-              // until there is content to blur.
-              position={scrolled ? "sticky" : undefined}
-              top={scrolled ? "0" : undefined}
-              zIndex={scrolled ? 5 : undefined}
-              data-scrolled={scrolled ? "" : undefined}
-            >
-              {mainHeader ? (
+          <Sidebar
+            aria-label={t(manifest.app.name)}
+            collapsible={icons ? "rail" : undefined}
+            expandOnHover={icons}
+            minWidth={icons ? RAIL_OPEN_MIN : undefined}
+            mobileSide={manifest.phone ? "bottom" : "left"}
+          >
+            <SidebarHeader>
+              <Row fillWidth minWidth={icons ? RAIL_OPEN_MIN : undefined} gap="4" vertical="center">
                 <Column flex={1} minWidth={0}>
-                  {mainHeader}
+                  {header}
                 </Column>
-              ) : null}
-              {/* Help (and the account with `phone.topBar`) are in the rail's
+                <SidebarTrigger icon="sidebar" />
+              </Row>
+              {slot("rail.header")}
+            </SidebarHeader>
+            <SidebarContent>
+              <Nav density="compact" gap="4" tone="brand" aria-label={labels.nav}>
+                {nav.sections.map((section) =>
+                  section.label ? (
+                    <NavSection key={section.id} label={section.label}>
+                      {section.items.map(navRow)}
+                    </NavSection>
+                  ) : (
+                    <Fragment key={section.id}>{section.items.map(navRow)}</Fragment>
+                  ),
+                )}
+              </Nav>
+            </SidebarContent>
+            <SidebarFooter>
+              <HoldOpenForMenus>{footRows}</HoldOpenForMenus>
+            </SidebarFooter>
+          </Sidebar>
+          {/* The app's own top bar sits above the surface, not on it, so the
+            surface keeps its rounded corners under it (a phone's top bar). */}
+          <Column flex={1} minWidth={0}>
+            {phoneEnd ? (
+              <Row
+                fillWidth
+                vertical="center"
+                background="page"
+                // Sticky only once the page has scrolled: at the top it is part
+                // of the page, so iOS Safari draws no blur under the status bar
+                // until there is content to blur.
+                position={scrolled ? "sticky" : undefined}
+                top={scrolled ? "0" : undefined}
+                zIndex={scrolled ? 5 : undefined}
+                data-scrolled={scrolled ? "" : undefined}
+              >
+                {mainHeader ? (
+                  <Column flex={1} minWidth={0}>
+                    {mainHeader}
+                  </Column>
+                ) : null}
+                {/* Help (and the account with `phone.topBar`) are in the rail's
                   foot on wider screens; on a phone they end the top bar, 4px
                   apart like the header's own icons, the avatar last. */}
-              <Row
-                hide
-                s={{ hide: false }}
-                flex={mainHeader ? undefined : 1}
-                horizontal="end"
-                vertical="center"
-                gap="4"
-                paddingRight="12"
-                paddingY="4"
-              >
-                {phoneEnd}
+                <Row
+                  hide
+                  s={{ hide: false }}
+                  flex={mainHeader ? undefined : 1}
+                  horizontal="end"
+                  vertical="center"
+                  gap="4"
+                  paddingRight="12"
+                  paddingY="4"
+                >
+                  {phoneEnd}
+                </Row>
               </Row>
-            </Row>
-          ) : (
-            mainHeader
-          )}
-          <Column
-            as="main"
-            id="main"
-            className={classNames(
-              styles.main,
-              manifest.phone && styles.underBar,
-              manifest.phone &&
-                (manifest.phone.style ?? "floating") === "floating" &&
-                styles.floatingBar,
-            )}
-            flex={1}
-            minHeight={0}
-            fillWidth
-            overflowY="auto"
-            background="surface"
-            border
-            radius="l"
-          >
-            {slot("main.banner")}
-            {manifest.phone?.pullToRefresh ? (
-              <PullToRefresh
-                fillWidth
-                flex={1}
-                onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
-              >
-                {children}
-              </PullToRefresh>
             ) : (
-              <Column fillWidth flex={1}>
-                {children}
-              </Column>
+              mainHeader
             )}
+            <Column
+              as="main"
+              id="main"
+              className={classNames(
+                styles.main,
+                manifest.phone && styles.underBar,
+                manifest.phone &&
+                  (manifest.phone.style ?? "floating") === "floating" &&
+                  styles.floatingBar,
+              )}
+              flex={1}
+              minHeight={0}
+              fillWidth
+              overflowY="auto"
+              background="surface"
+              border
+              radius="l"
+            >
+              {slot("main.banner")}
+              {manifest.phone?.pullToRefresh ? (
+                <PullToRefresh
+                  fillWidth
+                  flex={1}
+                  onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+                >
+                  {children}
+                </PullToRefresh>
+              ) : (
+                <Column fillWidth flex={1}>
+                  {children}
+                </Column>
+              )}
+            </Column>
           </Column>
-        </Column>
-        {slot("dock")}
-      </Row>
-      {manifest.phone ? (
-        <TabBar
-          aria-label={labels.nav}
-          variant={manifest.phone?.style ?? "floating"}
-          spacer={false}
-          collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
-        >
-          {tabs.map((item) => (
-            <TabBarItem
-              key={item.id}
-              icon={item.icon}
-              label={item.label}
-              href={item.href}
-              selected={item.selected}
-              badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
-            />
-          ))}
-          {manifest.phone.more ? (
-            <TabBarMore
-              label={labels.more}
-              look={manifest.phone.moreLook ?? "sheet"}
-              searchLabel={labels.search}
-              places={rest.map((item) => ({
-                href: item.href,
-                icon: item.icon,
-                label: item.label,
-                selected: item.selected,
-                group: sectionOf.get(item.id),
-                hue: item.hue,
-              }))}
-              footer={phoneFoot}
-            />
-          ) : (
-            <TabBarSidebarTrigger label={labels.more} />
-          )}
-        </TabBar>
-      ) : null}
-      {commands.length > 0 ? (
-        <Kbar items={commands} open={searchOpen} onOpenChange={setSearchOpen} />
-      ) : null}
-      {sections.length > 0 ? (
-        <SettingsDialog {...settings.dialogProps} sections={sections} title={labels.settings} />
-      ) : null}
-    </SidebarProvider>
+          {slot("dock")}
+        </Row>
+        {manifest.phone ? (
+          <TabBar
+            aria-label={labels.nav}
+            variant={manifest.phone?.style ?? "floating"}
+            spacer={false}
+            collapseOnScroll={manifest.phone?.onScroll ?? "shrink"}
+          >
+            {tabs.map((item) => (
+              <TabBarItem
+                key={item.id}
+                icon={item.icon}
+                label={item.label}
+                href={item.href}
+                selected={item.selected}
+                badge={adapters.badges?.[item.badge ?? ""] ?? undefined}
+              />
+            ))}
+            {manifest.phone.more ? (
+              <TabBarMore
+                label={labels.more}
+                look={manifest.phone.moreLook ?? "sheet"}
+                searchLabel={labels.search}
+                places={rest.map((item) => ({
+                  href: item.href,
+                  icon: item.icon,
+                  label: item.label,
+                  selected: item.selected,
+                  group: sectionOf.get(item.id),
+                  hue: item.hue,
+                }))}
+                footer={phoneFoot}
+              />
+            ) : (
+              <TabBarSidebarTrigger label={labels.more} />
+            )}
+          </TabBar>
+        ) : null}
+        {commands.length > 0 ? (
+          <Kbar items={commands} open={searchOpen} onOpenChange={setSearchOpen} />
+        ) : null}
+        {sections.length > 0 ? (
+          <SettingsDialog {...settings.dialogProps} sections={sections} title={labels.settings} />
+        ) : null}
+      </SidebarProvider>
     </StateArtProvider>
   );
 }
