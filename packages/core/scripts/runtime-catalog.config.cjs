@@ -571,9 +571,9 @@ const components = {
     },
   },
   StatTile: {
-    props: ["label", "value", "icon", "hint", "delta", "href", "loading", "size"],
+    props: ["label", "value", "icon", "hint", "delta", "tone", "href", "loading", "size"],
     propTypes: { label: { type: "string" }, value: { type: "string" }, hint: { type: "string" } },
-    hint: "One key number with its change. Put several in StatTiles.",
+    hint: "One key number with its change. Put several in StatTiles; give the one that needs attention a tone (danger for overdue).",
     example: {
       props: {
         label: "Revenue",

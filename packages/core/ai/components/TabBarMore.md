@@ -4,7 +4,9 @@ Last TabBar item (More): a bottom sheet of tiles for the other places, plus a fo
 - label, className?: string
 - icon?: IconName = moreHorizontal
 - title, footer?: ReactNode
-- columns?: 2 | 3 | 4 = 3
+- columns?: 2 | 3 | 4
+- look?: "sheet" | "launcher" = sheet
+- searchLabel?: string = Search
 - open, aria-expanded, selected?: boolean
 - onOpenChange?: (open: boolean) => void
 - style?: React.CSSProperties
@@ -16,5 +18,6 @@ Last TabBar item (More): a bottom sheet of tiles for the other places, plus a fo
 ```ts
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
-type TabBarMorePlace = { href: string; icon: IconName; label: string; selected?: boolean; badge?: number | boolean; group?: string }
+// type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
+type TabBarMorePlace = { href: string; icon: IconName; label: string; selected?: boolean; badge?: number | boolean; group?: string; hue?: Schemes }
 ```

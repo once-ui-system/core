@@ -187,13 +187,22 @@ Mixins: CommonProps, LeafProps, TextProps.
 - children?: React.ReactNode
 - opacity?: Opacity
 
-### StatusIndicator
-Mixins: LeafProps.
-- size?: TShirtSizes = m
-- scheme?: StatusIndicatorScheme = blue
-- pulse?: boolean = false
-- tone?: Tone
-- pulseSize?: string | number
+### StatTile
+- label, value: ReactNode
+- icon?: IconName
+- hint, chart?: ReactNode
+- delta?: StatTileDelta
+- tone?: "danger" | "warning" | "success" | "brand"
+- href?: string
+- loading?: boolean = false
+- size?: "s" | "m" = m
+
+### StatTiles
+Extends Grid.
+Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.
+- columns?: 1 | 2 | 3 | 4 | 5 | 6
+- children: ReactNode
+- gap?: SpacingToken | number | CSSUnit | "-1" = 12
 
 ### Table
 - columns: TableColumn<T>[]
@@ -656,6 +665,7 @@ type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SidebarCollapsible = false | "rail" | "offcanvas"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
+type StatTileDelta = { label: string; direction?: "up" | "down"; tone?: "success" | "danger" | "warning" | "neutral" }
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
 type SurfaceStyle = "filled" | "translucent"
@@ -688,7 +698,6 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 
 - The x axis is xKey, else the first non-series key of data[0]: pass xKey when rows carry an id. A missing value is a gap. Series color: a data hue ("blue"), "brand" (not "brand-strong", white in dark) or CSS; a pie slice takes color from its row.
 - x/y are percent positions of the container (50/50 = center).
-- StatusIndicator takes scheme="green" | "red" | "orange" | "sand" etc., a fixed palette hue, or tone="success" | "danger" | "brand" etc., a theme role that follows the theme; not color, its 2.x name, and not variant. Avatar's statusIndicator is { scheme } or { tone }.
 - An icon in a tinted, outlined or filled square or circle is <Icon box tone="brand" /> (box="outline"|"solid"|"gradient", shape="circle"; size sets the box, 24 to 64px), never a Row with padding, radius and background around an Icon.
 - Never cast an icon name with `as IconName`: the cast compiles a name the registry does not have, and it renders nothing. Use a name from iconNames; in data, type the field as IconName ({ icon: IconName }[]) or write the literal `as const`, so the type check still runs.
 - Field heights run a step above Button's: Input size xs is 40px, s 48px, m 56px (the default). A field beside a size="s" Button (32px), as in a toolbar or filter row, takes size="xxs", which is 32px too; Form size="xxs" sets it for every field inside. An xxs field has no floating label: label shows as the placeholder, so keep label for the accessible name.
@@ -704,8 +713,7 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 
 ## Quality bar
 
-- Column surface recipe — not Card
-- CountFx or display-strong-s with viewport latch
+- Key figures are StatTile inside StatTiles (two to four), never hand-built panels. Give the figure that needs attention a tone (danger for overdue, warning for at risk) and leave the rest plain, so one tile stands out instead of four looking the same; each tile links (href) to the screen it sums up and carries a hint line of context.
 - Inside an app: the layout shell below — core's Sidebar (never a hand-built one), the content panel scrolls with overflowY="auto" inside a height="100dvh" row, and below s the Sidebar is a drawer opened by a SidebarTrigger
 - Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
 - A main chart keeps its default axis and tooltip (never axis="none", never a Sparkline as the main chart); a comparison period is a second series named in the legend
@@ -804,18 +812,50 @@ import {
   Icon,
   Row,
   SegmentedControl,
-  StatusIndicator,
+  StatTile,
+  StatTiles,
   Table,
   Tag,
   Text,
   useInViewport,
 } from "@once-ui-system/core";
-import { CountFx, RevealFx } from "@once-ui-system/fx";
+import { CountFx } from "@once-ui-system/fx";
 import { useEffect, useRef, useState } from "react";
 
-const stats = [
-  { label: "Revenue", value: 128400, prefix: "$", change: "+12.4%", up: true },
-  { label: "Active users", value: 2847, change: "+8.1%", up: true }, /* …2 more like these */,
+const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+const count = (n: number) => Math.round(n).toLocaleString("en-US");
+
+const stats: {
+  label: string;
+  value: number;
+  format: (n: number) => string;
+  change: string;
+  direction: "up" | "down";
+  good: boolean;
+  hint: string;
+  href: string;
+  tone?: "danger" | "warning";
+}[] = [
+  {
+    label: "Revenue",
+    value: 128400,
+    format: money,
+    change: "+12.4%",
+    direction: "up",
+    good: true,
+    hint: "vs last 7 days",
+    href: "/revenue",
+  },
+  {
+    label: "Active users",
+    value: 2847,
+    format: count,
+    change: "+8.1%",
+    direction: "up",
+    good: true,
+    hint: "signed in this week",
+    href: "/users",
+  }, /* …2 more like these */,
 ];
 
 const activity = {
@@ -884,36 +924,32 @@ export function DashboardExample() {
           />
         </Row>
 
-        <Grid ref={statsRef} columns="4" gap="16" m={{ columns: 2 }} s={{ columns: 1 }}>
-          {stats.map((stat, index) => (
-            <RevealFx key={stat.label} fill revealed={seen} translateY="8" delay={index * 100}>
-              <Column background="surface" border radius="l" padding="24" gap="16">
-                <Row fillWidth horizontal="between" vertical="center">
-                  <Text textVariant="label-default-s" onBackground="neutral-weak">
-                    {stat.label}
-                  </Text>
-                  <StatusIndicator scheme={stat.up ? "green" : "orange"} />
-                </Row>
-                <Row vertical="end" gap="4">
-                  {stat.prefix && <Text textVariant="display-strong-xs">{stat.prefix}</Text>}
-                  <CountFx
-                    textVariant="display-strong-xs"
-                    value={seen ? stat.value : 0}
-                    duration={1200}
-                    separator=","
-                  />
-                  {stat.suffix && <Text textVariant="display-strong-xs">{stat.suffix}</Text>}
-                </Row>
-                <Text
-                  textVariant="label-default-s"
-                  onBackground={stat.up ? "success-medium" : "warning-medium"}
-                >
-                  {stat.change}
-                </Text>
-              </Column>
-            </RevealFx>
+        {/* Key figures: StatTiles of StatTile. The one that needs attention
+            takes a tone; the rest stay plain, so it stands out. */}
+        <StatTiles ref={statsRef}>
+          {stats.map((stat) => (
+            <StatTile
+              key={stat.label}
+              label={stat.label}
+              href={stat.href}
+              tone={stat.tone}
+              hint={stat.hint}
+              delta={{
+                label: stat.change,
+                direction: stat.direction,
+                tone: stat.good ? "success" : "danger",
+              }}
+              value={
+                <CountFx
+                  textVariant="display-strong-xs"
+                  value={seen ? stat.value : 0}
+                  format={stat.format}
+                  duration={1200}
+                />
+              }
+            />
           ))}
-        </Grid>
+        </StatTiles>
 
         <Grid columns="2" gap="24" s={{ columns: 1 }}>
           <Column background="surface" border radius="l" padding="24" gap="16" minHeight="32rem">
