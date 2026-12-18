@@ -1903,7 +1903,9 @@ function nestedBorderIssues(source) {
   const bordered = elements.map((el) => {
     if (!BOXES.has(el.name)) return false;
     const value = propValue(el.attrs, "border");
-    const off = value != null && /^\{?\s*(false|null|undefined)\s*\}?$|^["'`]transparent["'`]$/.test(value.trim());
+    const off =
+      value != null &&
+      /^\{?\s*(false|null|undefined)\s*\}?$|^["'`]transparent["'`]$/.test(value.trim());
     if (off) return false;
     // A fixed-size tile (an icon chip) is a mark, not a box; a floating layer
     // (a popover, a map card) sits over the page, not inside its panel.
