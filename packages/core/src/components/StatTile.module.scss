@@ -1,0 +1,60 @@
+// StatTile's tone. Soft (the default, and wherever `data-emphasis` is not
+// "solid"): a solid line down the left edge in the tone's colour, the figure
+// in that colour, the tile itself plain, so several flagged tiles in a strip
+// stay calm. Under `data-emphasis="solid"`, only `danger` fills in its solid
+// colour with on-solid text; the other tones keep the line, so a dashboard
+// with three warnings does not light up.
+.tile {
+    position: relative;
+    isolation: isolate;
+}
+
+.tile[data-tone]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--static-space-12);
+    bottom: var(--static-space-12);
+    width: 3px;
+    border-radius: 0 var(--radius-full) var(--radius-full) 0;
+    background: var(--stat-tone-line);
+    pointer-events: none;
+}
+
+.tile[data-tone="danger"] {
+    --stat-tone-line: var(--danger-solid-strong);
+}
+
+.tile[data-tone="warning"] {
+    --stat-tone-line: var(--warning-solid-strong);
+}
+
+.tile[data-tone="success"] {
+    --stat-tone-line: var(--success-solid-strong);
+}
+
+.tile[data-tone="brand"] {
+    --stat-tone-line: var(--brand-solid-strong);
+}
+
+// Not inside a soft scope within the solid page.
+[data-emphasis="solid"] .tile[data-tone="danger"]:not([data-emphasis="solid"] [data-emphasis="soft"] *) {
+    background-color: var(--danger-solid-strong);
+    border-color: var(--danger-solid-strong);
+
+    &::before {
+        content: none;
+    }
+
+    // Label, figure, hint, delta and icon all read on the fill.
+    &,
+    & * {
+        color: var(--danger-on-solid-strong);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: var(--danger-solid-medium);
+        }
+    }
+}

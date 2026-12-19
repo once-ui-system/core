@@ -4,12 +4,14 @@ import type React from "react";
 import { Children, type ReactNode } from "react";
 import type { IconName } from "../icons.js";
 import type { GridSize } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Card } from "./Card.js";
 import { Column } from "./Column.js";
 import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
 import { Row } from "./Row.js";
 import { Skeleton } from "./Skeleton.js";
+import styles from "./StatTile.module.scss";
 import { Text } from "./Text.js";
 
 /** The change since the last period: "+12%", "−3 since Monday". */
@@ -41,9 +43,11 @@ interface StatTileProps extends Omit<React.ComponentProps<typeof Column>, "child
   /**
    * Flags the figure that needs attention: `danger` for overdue or failing,
    * `warning` for at risk, `success` for a goal met, `brand` for the one
-   * figure the page is about. Colours the value and the tile's edge and gives
-   * the tile a faint tint, so one tile in a strip stands out instead of four
-   * looking the same. Leave it out on the rest.
+   * figure the page is about. Draws a line in the tone's colour down the
+   * tile's left edge and colours the figure, so one tile in a strip stands
+   * out instead of four looking the same. Under `data-emphasis="solid"` a
+   * `danger` tile fills solid; the other tones keep the line, so several
+   * flags never turn the page into a Christmas tree. Leave it out on the rest.
    */
   tone?: "danger" | "warning" | "success" | "brand";
   /** Makes the whole tile a link to the screen it sums up. */
@@ -74,6 +78,7 @@ const StatTile = ({
   href,
   loading = false,
   size = "m",
+  className,
   ...rest
 }: StatTileProps) => {
   const deltaTone = delta?.tone ?? "neutral";
@@ -83,7 +88,6 @@ const StatTile = ({
     padding: small ? "12" : "20",
     radius: small ? "m" : "l",
   } as const;
-  const edge = tone ? (`${tone}-alpha-strong` as const) : ("neutral-alpha-medium" as const);
   const body = (
     <>
       <Row fillWidth horizontal="between" vertical="center" gap="8">
@@ -148,9 +152,9 @@ const StatTile = ({
         fillWidth
         direction="column"
         {...frame}
-        border={edge}
-        background={tone ? `${tone}-alpha-weak` : undefined}
+        border="neutral-alpha-medium"
         data-tone={tone}
+        className={classNames(styles.tile, className)}
         {...(rest as Omit<React.ComponentProps<typeof Card>, "children">)}
       >
         {body}
@@ -162,9 +166,10 @@ const StatTile = ({
     <Column
       fillWidth
       {...frame}
-      border={edge}
-      background={tone ? `${tone}-alpha-weak` : "surface"}
+      border="neutral-alpha-medium"
+      background="surface"
       data-tone={tone}
+      className={classNames(styles.tile, className)}
       {...rest}
     >
       {body}

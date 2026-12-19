@@ -2,7 +2,7 @@
 
 import {
   createContext,
-  ReactNode,
+  type ReactNode,
   startTransition,
   useCallback,
   useContext,
@@ -10,7 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { ChartMode, ChartVariant } from "../modules/data/interfaces.js";
+import type { ChartMode, ChartVariant } from "../modules/data/interfaces.js";
 import type { CSSUnit } from "../types.js";
 
 export interface ChartOptions {

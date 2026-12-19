@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useDataTheme } from "../../contexts/DataThemeProvider.js";
-import { ChartVariant } from "./interfaces.js";
+import type { ChartVariant } from "./interfaces.js";
 
 interface GradientStop {
   offset: string;
