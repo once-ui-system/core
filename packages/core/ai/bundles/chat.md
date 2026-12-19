@@ -622,7 +622,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 ## Quality bar
 
 - An assistant has a face: Mascot in the header (state follows the work: thinking while it answers) and large in the empty state; the brand mark is Logo, never a drawn SVG
-- Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind="error" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind="error" or "notFound", size="l".
 - A sent message shows status sending, then sent; a failed one shows status failed with onRetry; attachments go through ChatComposer attach
 - An empty thread is a welcome: the Mascot, one question, and two to four suggestion Tags that send themselves
 

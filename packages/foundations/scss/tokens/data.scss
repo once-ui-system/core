@@ -105,3 +105,51 @@
   --data-gray:     var(--scheme-gray-400);
   --data-contrast: var(--static-black);
 }
+/* Chart series in the theme's own hues (a series `color: "brand"` or
+   "accent"). A step too close to the theme's surfaces is lightened (dark)
+   or darkened (light) to about 3:1 against them, so a navy brand still
+   draws visible bars on a dark page (18 Dec bench). Other brands keep
+   their step, and browsers without relative colours keep the plain step.
+   Declared on every nested data-brand / data-accent, as theme.scss does,
+   so a StyleScope with its own seed draws its own hue. */
+[data-theme="dark"],
+[data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] [data-theme="dark"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] [data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]) {
+  --data-brand:  var(--function-brand-400);
+  --data-accent: var(--function-accent-400);
+}
+
+[data-theme="light"],
+[data-theme="light"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] [data-theme="light"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] [data-theme="light"] :is([data-brand], [data-accent], [data-neutral]) {
+  --data-brand:  var(--function-brand-400);
+  --data-accent: var(--function-accent-400);
+}
+
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"],
+[data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] [data-theme="dark"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] [data-theme="dark"] :is([data-brand], [data-accent], [data-neutral]) {
+    --data-brand:  oklch(from var(--function-brand-400) clamp(0.56, l, 1) c h);
+    --data-accent: oklch(from var(--function-accent-400) clamp(0.56, l, 1) c h);
+  }
+
+  [data-theme="light"],
+[data-theme="light"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="dark"] [data-theme="light"] :is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] [data-theme="light"]:is([data-brand], [data-accent], [data-neutral]),
+[data-theme="light"] [data-theme="dark"] [data-theme="light"] :is([data-brand], [data-accent], [data-neutral]) {
+    --data-brand:  oklch(from var(--function-brand-400) clamp(0, l, 0.66) c h);
+    --data-accent: oklch(from var(--function-accent-400) clamp(0, l, 0.66) c h);
+  }
+}

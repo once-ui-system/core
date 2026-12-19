@@ -1,4 +1,4 @@
-import { authLayouts, authMethods } from "../auth/types.js";
+import { authFieldStyles, authLayouts, authMethods } from "../auth/types.js";
 import {
   type AppManifest,
   appAppearanceValues,
@@ -85,6 +85,7 @@ const AUTH_KEYS = new Set([
   "access",
   "legal",
   "layout",
+  "fields",
   "twoFactor",
   "password",
 ]);
@@ -122,6 +123,8 @@ function checkAuthFlow(
   list(auth.providers, "auth.providers");
   if (auth.layout !== undefined && !authLayouts.includes(auth.layout as never))
     error("value", "auth.layout", `layout is one of ${authLayouts.join(", ")}.`);
+  if (auth.fields !== undefined && !authFieldStyles.includes(auth.fields as never))
+    error("value", "auth.fields", `fields is one of ${authFieldStyles.join(", ")}.`);
   if (auth.twoFactor !== undefined && typeof auth.twoFactor !== "boolean")
     error("type", "auth.twoFactor", "twoFactor is true or false.");
   if (auth.signUp !== undefined && auth.signUp !== false) {

@@ -271,6 +271,7 @@ export interface AppManifest {
   /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
   phone?: {
     tabBar: string[];
+    /** More: `true` a sheet, unset the rail, `false` none. */
     more?: boolean;
     /**
      * How More opens: `sheet` (default), a bottom sheet of small tiles, or

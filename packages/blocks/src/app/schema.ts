@@ -1,4 +1,4 @@
-import { authLayouts, authMethods } from "../auth/types.js";
+import { authFieldStyles, authLayouts, authMethods } from "../auth/types.js";
 import {
   appAppearanceValues,
   appFootItems,
@@ -153,6 +153,7 @@ export const appManifestSchema = {
           properties: { terms: href, privacy: href },
         },
         layout: { enum: [...authLayouts] },
+        fields: { enum: [...authFieldStyles] },
         twoFactor: { type: "boolean" },
         password: {
           type: "object",
