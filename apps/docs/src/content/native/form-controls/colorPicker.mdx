@@ -1,0 +1,68 @@
+---
+title: "ColorPicker"
+summary: "Saturation area, hue and opacity tracks, a hex, RGB or OKLCH field and swatches, for React Native."
+updatedAt: "2026-12-19"
+docs: "once-ui/native/form-controls/colorPicker.mdx"
+github: "packages/native/src/components/ColorPicker.tsx"
+navLabel: "ColorPicker"
+navIcon: "switch"
+status: "unreleased"
+---
+
+`ColorPicker` picks a colour with the finger: a saturation and brightness area, a hue track and, with `supportAlpha`, an opacity track. A field reads and writes hex, RGB or OKLCH, and a row of swatches offers the theme's brand, accent and neutral colours and your own. Props and value formats match the [web ColorPicker](/form-controls/colorPicker).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { ColorPicker } from "@once-ui-system/native";
+
+export function BrandColour() {
+  const [color, setColor] = useState("#2f6f5e");
+  return (
+    <ColorPicker
+      value={color}
+      onValueChange={setColor}
+      onValueCommit={(value) => save(value)}
+      supportAlpha
+      swatches={["#2f6f5e", "#e2b04a", "#c2563a"]}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "ColorPicker"
+  }
+]} />
+
+## Values and formats
+
+`value` takes hex, `rgb()`/`rgba()` or `oklch()`. The picker writes its value in `format`, which defaults to the format of `value`. Without `format` the segmented control switches it, and `onFormatChange` reports the choice. `onValueChange` fires on every change while dragging; `onValueCommit` once the finger lifts, a swatch is tapped or a typed value is submitted.
+
+## Accessibility
+
+The area and each track are adjustable elements: screen reader users swipe up or down to step the saturation, the hue (10° a step) or the opacity, and hear the new value. Swatches are buttons named after their colour.
+
+## Differences from the web
+
+- No eyedropper: a phone has no screen picker. `eyeDropper` and its label are accepted and ignored.
+- One text field for the whole value instead of separate red, green and blue fields.
+- The tracks follow the finger and keep it while it moves outside them, so the screen does not scroll mid-drag.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | | The colour, controlled. |
+| `defaultValue` | `string` | `"#808080"` | The starting colour when the picker keeps its own. |
+| `onValueChange` | `(value: string) => void` | | Every change, while dragging too. |
+| `onValueCommit` | `(value: string) => void` | | Once a change is done. |
+| `supportAlpha` | `boolean` | `false` | Shows the opacity track and keeps alpha in the value. |
+| `format` | `"hex" \| "rgb" \| "oklch"` | | The format the value is written in. |
+| `onFormatChange` | `(format) => void` | | Called when the format is switched. |
+| `swatches` | `string[]` | | Colours offered after the theme's own. |
+| `themeSwatches` | `boolean` | `true` | Offer brand, accent and neutral as swatches. |
+| `disabled` | `boolean` | `false` | Dims the picker and ignores touches. |
+| `labels` | `ColorPickerLabels` | | The picker's words, for a translated interface. |
+| `style` | `ViewStyle` | | Style of the outer column. |
+| `testID` | `string` | | Test id of the outer column. |
