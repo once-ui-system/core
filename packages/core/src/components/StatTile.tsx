@@ -46,7 +46,7 @@ interface StatTileProps extends Omit<React.ComponentProps<typeof Column>, "child
    * figure the page is about. Draws a line in the tone's colour down the
    * tile's left edge and colours the figure, so one tile in a strip stands
    * out instead of four looking the same. Under `data-emphasis="solid"` a
-   * `danger` tile fills solid; the other tones keep the line, so several
+   * `danger` tile adds a faint wash of red, never a solid fill; the others keep the line, so several
    * flags never turn the page into a Christmas tree. Leave it out on the rest.
    */
   tone?: "danger" | "warning" | "success" | "brand";
