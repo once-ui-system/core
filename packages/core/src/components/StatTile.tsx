@@ -38,6 +38,14 @@ interface StatTileProps extends Omit<React.ComponentProps<typeof Column>, "child
   delta?: StatTileDelta;
   /** A small chart under the value, such as a `Sparkline`. */
   chart?: ReactNode;
+  /**
+   * Flags the figure that needs attention: `danger` for overdue or failing,
+   * `warning` for at risk, `success` for a goal met, `brand` for the one
+   * figure the page is about. Colours the value and the tile's edge and gives
+   * the tile a faint tint, so one tile in a strip stands out instead of four
+   * looking the same. Leave it out on the rest.
+   */
+  tone?: "danger" | "warning" | "success" | "brand";
   /** Makes the whole tile a link to the screen it sums up. */
   href?: string;
   /** Draws a placeholder for the value while it loads. */
@@ -62,6 +70,7 @@ const StatTile = ({
   hint,
   delta,
   chart,
+  tone,
   href,
   loading = false,
   size = "m",
@@ -74,6 +83,7 @@ const StatTile = ({
     padding: small ? "12" : "20",
     radius: small ? "m" : "l",
   } as const;
+  const edge = tone ? (`${tone}-alpha-strong` as const) : ("neutral-alpha-medium" as const);
   const body = (
     <>
       <Row fillWidth horizontal="between" vertical="center" gap="8">
@@ -83,7 +93,9 @@ const StatTile = ({
         >
           {label}
         </Text>
-        {icon && <Icon name={icon} size="xs" onBackground="neutral-weak" />}
+        {icon && (
+          <Icon name={icon} size="xs" onBackground={tone ? `${tone}-medium` : "neutral-weak"} />
+        )}
       </Row>
       <Column gap="4" fillWidth>
         <Row gap="8" vertical="end" wrap>
@@ -97,6 +109,7 @@ const StatTile = ({
           ) : (
             <Text
               textVariant={small ? "heading-strong-l" : "display-strong-xs"}
+              onBackground={tone ? `${tone}-medium` : undefined}
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {value}
@@ -135,7 +148,9 @@ const StatTile = ({
         fillWidth
         direction="column"
         {...frame}
-        border="neutral-alpha-medium"
+        border={edge}
+        background={tone ? `${tone}-alpha-weak` : undefined}
+        data-tone={tone}
         {...(rest as Omit<React.ComponentProps<typeof Card>, "children">)}
       >
         {body}
@@ -144,7 +159,14 @@ const StatTile = ({
   }
 
   return (
-    <Column fillWidth {...frame} border="neutral-alpha-medium" background="surface" {...rest}>
+    <Column
+      fillWidth
+      {...frame}
+      border={edge}
+      background={tone ? `${tone}-alpha-weak` : "surface"}
+      data-tone={tone}
+      {...rest}
+    >
       {body}
     </Column>
   );

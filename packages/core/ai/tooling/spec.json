@@ -7425,6 +7425,7 @@
     "hint": "ReactNode",
     "delta": "StatTileDelta",
     "chart": "ReactNode",
+    "tone": "\"danger\" | \"warning\" | \"success\" | \"brand\"",
     "href": "string",
     "loading": "boolean = false",
     "size": "\"s\" | \"m\" = m"

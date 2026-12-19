@@ -10,7 +10,7 @@ Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`
 | `ai/bundles/marketing-hero.md` | Marketing hero | Background, RevealFx, LetterFx, LogoCloud, Line, StyleScope | SegmentedControl, AccordionGroup, Drawer |
 | `ai/bundles/pricing.md` | Pricing page | Background, MatrixFx, BlobFx, RevealFx, CountFx, SegmentedControl, Table, AccordionGroup | StyleScope, LogoCloud, Drawer |
 | `ai/bundles/settings.md` | Settings page | Tabs, TabList, Tab, TabPanel, Form, Select, Setting, Tooltip, Switch, Slider, NumberInput, Checkbox, MediaUpload, Table, NavItem | SegmentedControl, Textarea |
-| `ai/bundles/dashboard.md` | Analytics dashboard | Background, CountFx, StatusIndicator, Table, SegmentedControl, LineChart, BarChart, ChartHeader, RevealFx, Line, Sidebar, SidebarTrigger, NavItem | Select, Drawer |
+| `ai/bundles/dashboard.md` | Analytics dashboard | Background, CountFx, StatTile, StatTiles, Table, SegmentedControl, LineChart, BarChart, ChartHeader, RevealFx, Line, Sidebar, SidebarTrigger, NavItem | Select, Drawer |
 | `ai/bundles/chat.md` | Chat UI | ChatMessageList, ChatMessage, ChatComposer, TypingIndicator, ConversationItem, SplitView, EmojiPicker, Fade, Kbd, User, Line, Mascot, WorkingIndicator | CodeBlock, Drawer, SegmentedControl, Setting, Switch |
 | `ai/bundles/auth.md` | Auth flow | OTPInput, Media, SmartLink, Line | Checkbox |
 | `ai/bundles/roadmap.md` | Product roadmap | Card, StatusIndicator, User, Scroller | Select, Drawer |
