@@ -1885,8 +1885,56 @@ function validate(source, spec, iconNames, options = {}) {
 
   for (const issue of shippedComponentIssues(source)) add(issue.rule, issue.message);
   for (const issue of stateIssues(source)) add(issue.rule, issue.message);
+  for (const issue of nestedBorderIssues(source)) add(issue.rule, issue.message);
 
   return issues;
+}
+
+/**
+ * A bordered box inside another bordered box. Blind raters read a card in a
+ * panel in a card as a template (the 18 Dec 2026 full-app bench: "bordered
+ * card inside bordered panel, three deep"); the strong builds draw one surface
+ * and split it with Line or spacing. Card draws a border unless told not to;
+ * Column, Row and Grid only with `border`. Reported once per file.
+ */
+const BOXES = new Set(["Card", "Column", "Row", "Grid", "Flex"]);
+function nestedBorderIssues(source) {
+  const elements = jsxElements(source);
+  const bordered = elements.map((el) => {
+    if (!BOXES.has(el.name)) return false;
+    const value = propValue(el.attrs, "border");
+    const off =
+      value != null &&
+      /^\{?\s*(false|null|undefined)\s*\}?$|^["'`]transparent["'`]$/.test(value.trim());
+    if (off) return false;
+    // A fixed-size tile (an icon chip) is a mark, not a box; a floating layer
+    // (a popover, a map card) sits over the page, not inside its panel.
+    if (hasProp(el.attrs, "width") && hasProp(el.attrs, "height")) return false;
+    if (/position=["'](absolute|fixed)["']/.test(ownProps(el.attrs))) return false;
+    return el.name === "Card" || hasProp(el.attrs, "border");
+  });
+  const depth = (i) => {
+    let d = 0;
+    for (let k = i; k >= 0; k = elements[k].parent) if (bordered[k]) d++;
+    return d;
+  };
+  let deepest = 0;
+  let where = "";
+  elements.forEach((el, i) => {
+    if (!bordered[i]) return;
+    const d = depth(i);
+    if (d > deepest) {
+      deepest = d;
+      where = el.name;
+    }
+  });
+  if (deepest < 2) return [];
+  return [
+    {
+      rule: "layout.nestedBorders",
+      message: `A bordered ${where} sits inside ${deepest - 1 === 1 ? "another bordered box" : `${deepest - 1} bordered boxes`}: keep one surface (the outer panel) and split it with Line, spacing or a heading; drop the inner border, or give the inner one background only`,
+    },
+  ];
 }
 
 /**
