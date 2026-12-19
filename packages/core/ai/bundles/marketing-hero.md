@@ -19,7 +19,7 @@ For a product's own landing page or homepage hero. The template hero (a text-eff
 
 **The first screen is a scene of the work:** believable content (questions and answers, file names, times, prices, statuses) with mono metadata under each item. The headline is a split poster: the plain half in the text colour, the promise in the focal colour, up to 10–12vw, tight leading. Under it, one plain sentence of what the product does and for whom, and a small price or free-plan line.
 
-**Carry the world through the page:** its language in the nav, eyebrows, pricing and closing CTA; each section an object of the world (examples as posters, how-it-works as a storyboard, plans as tickets), not a three-card grid; one texture per section. Cast members keep their proportions: vary size, never scaleX/scaleY.
+**Carry the world through the page:** its language in the nav, eyebrows, pricing and closing CTA; each section an object of the world (examples as posters, how-it-works as a storyboard, plans as tickets), not a three-card grid; one texture per section. Cast members keep their proportions: vary size, never scaleX/scaleY. Artwork in solid focal and accent fills, not pale outlines. On phones small tiles sit two to a row (`s={{ columns: 2 }}`).
 
 **One styled call to action.** The hero's primary button and the closing CTA's primary button carry a `hover` the world earns, so the page's main action feels made for it: `pixel` (dissolves square by square) for screens, games and tools, `pulse` (rings out) for live work such as bookings and signals, `shine` for premium goods, `glow` for night and neon, `sweep` for bold editorial, `rise` for warm, physical places. `<Button arrowIcon hover="pixel">Start free</Button>`; `hoverTone="accent"` when the fill should differ from the button. Only those two: nav, cards, forms, pricing and secondary buttons stay plain, or nothing stands out.
 
@@ -492,6 +492,7 @@ type ColorWeight = "strong" | "medium" | "weak"
 type Colors = Exclude<ColorValue, string & {}>
 type CursorPresetValue = "rounded" | "dot" | "system" | "soft"
 type DotsProps = { display?: boolean; opacity?: DisplayProps["opacity"]; color?: ColorValue; size?: SpacingToken }
+type EmphasisStyle = "solid" | "soft"
 // type FieldSize is one of these strings: s xl l m xs xxs
 // type FlexBreakpointProps: an object of these Flex props, all optional (padding* is padding, paddingX, paddingTop and the rest):
 // center style direction horizontal vertical wrap flex textVariant background solid border* radius shadow padding* margin* gap top right bottom left width height maxWidth minWidth minHeight maxHeight fit* fill* aspectRatio onBackground onSolid align hide pointerEvents position overflow* scrollbar transition opacity zIndex
@@ -523,7 +524,7 @@ type SolidType = "color" | "contrast" | "inverse"
 type Speed = number | "medium" | "slow" | "fast"
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
-type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle }
+type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>
 type SurfaceStyle = "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"

@@ -225,6 +225,7 @@ const LineBarChart = ({
               { key: barSeries.key, label: barLabel, color: finalBarColor, kind: "bar" },
             ]}
             variant={variant as ChartVariant}
+            followEmphasis={!variantProp}
             axis={axis}
             grid={grid}
             legend={legend}

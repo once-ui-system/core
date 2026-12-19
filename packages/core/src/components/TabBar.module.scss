@@ -1,3 +1,6 @@
+@use "../styles/tint.scss" as tint;
+@use "../styles/glass.scss" as glass;
+
 // The phone's bottom navigation (TabBar). Hidden above its breakpoint, where
 // a Sidebar is the navigation; the edges match the `s={{ hide: true }}`
 // classes and Sidebar's `mobileBelow` (max-width, inclusive).
@@ -26,7 +29,9 @@
     opacity: 0;
     pointer-events: none;
     border-radius: var(--radius-l);
-    background: var(--neutral-alpha-medium);
+    // Grey, or a `data-tint` / `data-emphasis` around it (styles/tint.scss).
+    @include tint.scope;
+    background: var(--tint-selected, var(--neutral-alpha-medium));
     transition:
         transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
         width 0.32s cubic-bezier(0.32, 0.72, 0, 1),
@@ -61,21 +66,21 @@
     height: calc(64px + env(safe-area-inset-bottom));
 }
 
-// Floating: a translucent pill a step in from the edges and the home
-// indicator, the page showing through it.
+// Floating: a glass pill a step in from the edges and the home indicator.
+// Mostly page colour, so labels stay readable over a chart or a list; the
+// rim and sheen say it floats. Plain and opaque where people ask for less
+// transparency (glass.surface).
 .bar.floating {
     --tab-bar-inset: var(--static-space-12);
     left: max(var(--tab-bar-inset), env(safe-area-inset-left));
     right: max(var(--tab-bar-inset), env(safe-area-inset-right));
     bottom: max(var(--tab-bar-inset), env(safe-area-inset-bottom));
     padding: var(--static-space-4);
-    border: 1px solid var(--neutral-alpha-medium);
+    --glass-tint-mix: 82%;
+    --glass-blur: 1.25rem;
+    --glass-saturation: 1.4;
+    @include glass.surface;
     border-radius: var(--radius-full);
-    // Opaque enough that page text scrolling under it never reads through.
-    background: color-mix(in oklch, var(--page-background) 92%, transparent);
-    backdrop-filter: blur(1rem) saturate(1.4);
-    -webkit-backdrop-filter: blur(1rem) saturate(1.4);
-    box-shadow: var(--shadow-l);
 
     .item {
         border-radius: var(--radius-full);
@@ -201,9 +206,11 @@
         background: var(--neutral-alpha-weak);
     }
 
+    @include tint.scope;
+
     &[data-selected] {
-        color: var(--neutral-on-background-strong);
-        background: var(--neutral-alpha-medium);
+        color: var(--tint-text, var(--neutral-on-background-strong));
+        background: var(--tint-selected, var(--neutral-alpha-medium));
 
         .label {
             font-weight: var(--font-weight-label-strong);
@@ -218,7 +225,7 @@
     }
 
     &[data-selected]:not(.button) {
-        color: var(--neutral-on-background-strong);
+        color: var(--tint-text, var(--neutral-on-background-strong));
     }
 
     @media (hover: hover) {
@@ -227,7 +234,7 @@
         }
 
         &[data-selected]:not(.button):hover {
-            color: var(--neutral-on-background-strong);
+            color: var(--tint-text, var(--neutral-on-background-strong));
         }
     }
 }

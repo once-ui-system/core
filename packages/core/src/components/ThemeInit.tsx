@@ -165,9 +165,9 @@ export const ThemeInit = ({ config, dataStyle }: ThemeInitProps) => {
 
               root.setAttribute('data-theme', resolveTheme(finalTheme));
 
-              // Apply overrides AFTER theme. Tint has no default, so a tint
-              // chosen on the page (stored) applies when the config sets none.
-              Object.keys(config).concat(config.tint ? [] : ['tint']).forEach(key => {
+              // Apply overrides AFTER theme. Tint and emphasis have no default, so
+              // one chosen on the page (stored) applies when the config sets none.
+              Object.keys(config).concat(config.tint ? [] : ['tint'], config.emphasis ? [] : ['emphasis']).forEach(key => {
                 // The saved theme can be "system", resolved above.
                 if (key === 'theme') return;
                 const value = localStorage.getItem('data-' + key);

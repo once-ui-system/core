@@ -31,6 +31,7 @@
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
    "tint": "AppAppearanceSetting<AppTint>",
+   "emphasis": "AppAppearanceSetting<AppEmphasis>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -43,6 +44,10 @@
    "normal",
    "compact",
    "spacious"
+  ],
+  "AppEmphasis": [
+   "solid",
+   "soft"
   ],
   "AppMobileSize": [
    "16",
@@ -81,6 +86,7 @@
    "mobileSize": "!string",
    "border": "!string",
    "tint": "!string",
+   "emphasis": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",

@@ -147,6 +147,7 @@ export const appAppearanceValues = {
   border: ["conservative", "rounded", "playful"],
   mobileSize: ["15", "16", "17", "18"],
   tint: ["neutral", "brand", "accent"],
+  emphasis: ["soft", "solid"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
@@ -155,12 +156,13 @@ export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
 export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
 export type AppTint = (typeof appAppearanceValues.tint)[number];
+export type AppEmphasis = (typeof appAppearanceValues.emphasis)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
  * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
- * `data-border`, `data-mobile-size` and `data-tint`, which ThemeInit applies before the
+ * `data-border`, `data-mobile-size`, `data-tint` and `data-emphasis`, which ThemeInit applies before the
  * first paint.
  */
 export interface AppAppearanceSpec {
@@ -179,6 +181,8 @@ export interface AppAppearanceSpec {
    * or the accent. Left out, they stay grey.
    */
   tint?: AppAppearanceSetting<AppTint>;
+  /** How they carry it: `soft` (default) a faint tile, `solid` filled; bars fill solid too. */
+  emphasis?: AppAppearanceSetting<AppEmphasis>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
