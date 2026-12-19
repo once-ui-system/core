@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.7.1",
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -4407,6 +4407,19 @@
    "{ value: unknown; issues?: undefined; }",
    "{ issues: readonly StandardIssue[]; }"
   ],
+  "StateArt": "(kind: StateKind, size: StateArtSize) => ReactNode",
+  "StateArtSize": [
+   "s",
+   "l",
+   "m"
+  ],
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
+  ],
   "StaticSpacingToken": [
    "0",
    "1",
@@ -6071,6 +6084,7 @@
    "props": {
     "visual": "ReactNode",
     "icon": "IconName",
+    "kind": "StateKind = empty",
     "title": "!ReactNode",
     "description": "ReactNode",
     "action": "ReactNode",
@@ -9477,6 +9491,13 @@
     "children": "!ReactNode"
    }
   },
+  "StateArtProvider": {
+   "group": "contexts",
+   "props": {
+    "art": "!StateArt | null",
+    "children": "!ReactNode"
+   }
+  },
   "ThemeProvider": {
    "group": "contexts",
    "props": {
@@ -10169,6 +10190,7 @@
     "slots": "Record<string, ReactNode>",
     "saved": "SidebarCookieState",
     "labels": "Partial<AppShellLabels>",
+    "stateArt": "StateArt | false",
     "children": "!ReactNode"
    }
   },
@@ -11716,6 +11738,12 @@
    "signature": "(username: string | undefined, source?: string) => { skin: MascotSkin | null; ready: boolean; }",
    "doc": "A username's skin for a component: `ready` turns true when it arrived, or failed, or took longer than a moment, so the mascot never stays hidden."
   },
+  "mascotStateArt": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(look?: Omit<MascotProps, \"mood\" | \"state\" | \"size\">) => StateArt",
+   "doc": "A `StateArt` that draws the app's mascot with a mood per kind: happy when a list is empty, sad on an error, confused on a missing page, asleep offline, sceptical without access."
+  },
   "mascotDataUrl": {
    "group": "modules",
    "kind": "function",
@@ -12338,6 +12366,12 @@
    "kind": "hook",
    "signature": "() => Readonly<OgRoutes>",
    "doc": "The Open Graph routes in effect: the nearest `OgRoutesProvider`'s, or the defaults."
+  },
+  "useStateArt": {
+   "group": "contexts",
+   "kind": "hook",
+   "signature": "() => StateArt | null",
+   "doc": "The nearest `StateArtProvider`'s picture function, or `null`."
   },
   "useTheme": {
    "group": "contexts",

@@ -169,6 +169,12 @@
    "signature": "(username: string | undefined, source?: string) => { skin: MascotSkin | null; ready: boolean; }",
    "doc": "A username's skin for a component: `ready` turns true when it arrived, or failed, or took longer than a moment, so the mascot never stays hidden."
   },
+  "mascotStateArt": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(look?: Omit<MascotProps, \"mood\" | \"state\" | \"size\">) => StateArt",
+   "doc": "A `StateArt` that draws the app's mascot with a mood per kind: happy when a list is empty, sad on an error, confused on a missing page, asleep offline, sceptical without access."
+  },
   "mascotDataUrl": {
    "group": "modules",
    "kind": "function",
@@ -791,6 +797,12 @@
    "kind": "hook",
    "signature": "() => Readonly<OgRoutes>",
    "doc": "The Open Graph routes in effect: the nearest `OgRoutesProvider`'s, or the defaults."
+  },
+  "useStateArt": {
+   "group": "contexts",
+   "kind": "hook",
+   "signature": "() => StateArt | null",
+   "doc": "The nearest `StateArtProvider`'s picture function, or `null`."
   },
   "useTheme": {
    "group": "contexts",
@@ -3244,6 +3256,7 @@
    "seedPlaceholder": "string",
    "colorSwatch": "(name: string) => string"
   },
+  "MascotProps": "Mascot props",
   "MascotSeedReading": {
    "look": "!Partial<MascotLook>",
    "accessory": "!MascotAccessory[]",
@@ -4113,6 +4126,19 @@
   "StandardResult": [
    "{ value: unknown; issues?: undefined; }",
    "{ issues: readonly StandardIssue[]; }"
+  ],
+  "StateArt": "(kind: StateKind, size: StateArtSize) => ReactNode",
+  "StateArtSize": [
+   "s",
+   "l",
+   "m"
+  ],
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
   ],
   "StreamingOptions": {
    "initialData": "!T[]",

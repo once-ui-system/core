@@ -6,6 +6,7 @@ Whole app shell (rail, nav, foot, tab bar, ⌘K, settings) drawn from app.json
 - slots?: Record<string, ReactNode>
 - saved?: SidebarCookieState
 - labels?: Partial<AppShellLabels>
+- stateArt?: StateArt | false
 - children: ReactNode
 
 ## Types
@@ -47,5 +48,8 @@ type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
 type SettingsDialogSection = { group?: string; keywords?: string[]; badge?: number | ReactNode; value: string; label: ReactNode; icon?: IconName; content: ReactNode }
 type SidebarCookieState = { width?: number; collapsed?: boolean }
+type StateArt = (kind: StateKind, size: StateArtSize) => ReactNode
+type StateArtSize = "s" | "l" | "m"
+type StateKind = "error" | "empty" | "notFound" | "offline" | "denied"
 type WorkspaceSwitcherItem = { value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }
 ```

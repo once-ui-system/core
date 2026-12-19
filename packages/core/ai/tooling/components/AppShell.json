@@ -9,6 +9,7 @@
   "slots": "Record<string, ReactNode>",
   "saved": "SidebarCookieState",
   "labels": "Partial<AppShellLabels>",
+  "stateArt": "StateArt | false",
   "children": "!ReactNode"
  },
  "tags": [
@@ -307,6 +308,19 @@
    "width": "number",
    "collapsed": "boolean"
   },
+  "StateArt": "(kind: StateKind, size: StateArtSize) => ReactNode",
+  "StateArtSize": [
+   "s",
+   "l",
+   "m"
+  ],
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
+  ],
   "WorkspaceSwitcherItem": {
    "value": "!string",
    "label": "!string",
