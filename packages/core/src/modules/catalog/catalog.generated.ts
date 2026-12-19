@@ -3840,7 +3840,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
       }
     },
     "StatTile": {
-      "description": "Key number with its change. One key number with its change. Put several in StatTiles.",
+      "description": "Key number with its change. One key number with its change. Put several in StatTiles; give the one that needs attention a tone (danger for overdue).",
       "group": "components",
       "props": {
         "type": "object",
@@ -3883,6 +3883,15 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
             "additionalProperties": false,
             "required": [
               "label"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "danger",
+              "warning",
+              "success",
+              "brand"
             ]
           },
           "href": {

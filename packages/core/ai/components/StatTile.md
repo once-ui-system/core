@@ -5,6 +5,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - icon?: IconName
 - hint, chart?: ReactNode
 - delta?: StatTileDelta
+- tone?: "danger" | "warning" | "success" | "brand"
 - href?: string
 - loading?: boolean = false
 - size?: "s" | "m" = m
