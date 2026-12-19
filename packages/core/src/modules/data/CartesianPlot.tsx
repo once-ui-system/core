@@ -161,8 +161,8 @@ export interface CartesianPlotProps {
   series: PlotSeries[];
   variant: ChartVariant;
   /**
-   * The variant is core's default, not one the chart or `dataStyle` chose:
-   * bars then fill solid inside `data-emphasis="solid"`.
+   * The chart has no `variant` of its own (it follows `dataStyle`): bars
+   * then fill solid inside `data-emphasis="solid"`.
    */
   followEmphasis?: boolean;
   axis: NonNullable<ChartProps["axis"]>;

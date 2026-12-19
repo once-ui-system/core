@@ -145,8 +145,8 @@ export interface OnceUIStyleConfig {
    * How selected and filled controls carry the tint: a faint tile (`soft`,
    * the default) or filled solid with on-solid text (`solid`): the
    * SegmentedControl pill, the selected ToggleButton, the nav's current row,
-   * the TabBar's current item. Under `solid`, charts with no `variant` of
-   * their own draw their bars solid. `data-emphasis`.
+   * the TabBar's current item. Under `solid`, bar charts with no `variant`
+   * prop of their own draw their bars solid. `data-emphasis`.
    */
   emphasis?: EmphasisStyle;
   transition?: TransitionStyle;

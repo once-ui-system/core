@@ -2,7 +2,7 @@
 
 import {
   createContext,
-  type ReactNode,
+  ReactNode,
   startTransition,
   useCallback,
   useContext,
@@ -10,7 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import type { ChartMode, ChartVariant } from "../modules/data/interfaces.js";
+import { ChartMode, ChartVariant } from "../modules/data/interfaces.js";
 import type { CSSUnit } from "../types.js";
 
 export interface ChartOptions {
@@ -36,11 +36,6 @@ export interface ChartOptions {
 export type OnceUIDataStyleConfig = Partial<ChartOptions>;
 
 interface DataThemeState extends ChartOptions {
-  /**
-   * True while `variant` is core's default (no `dataStyle.variant`, none set
-   * since): bars then follow `data-emphasis`, solid under `"solid"`.
-   */
-  variantIsDefault: boolean;
   setChartOptions: (options: Partial<ChartOptions>) => void;
 }
 
@@ -64,7 +59,6 @@ const defaultChartOptions: ChartOptions = {
 
 const DataThemeContext = createContext<DataThemeState>({
   ...defaultChartOptions,
-  variantIsDefault: true,
   setChartOptions: () => null,
 });
 
@@ -108,7 +102,6 @@ export function DataThemeProvider({
     ...(tick ? { tick } : {}),
   });
 
-  const [variantIsDefault, setVariantIsDefault] = useState(!variant);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -159,8 +152,6 @@ export function DataThemeProvider({
           ...newOptions,
         };
 
-        if (newOptions.variant) setVariantIsDefault(false);
-
         if (newOptions.mode && mounted && typeof window !== "undefined") {
           applyDataVizAttribute(newOptions.mode, true);
         }
@@ -176,10 +167,9 @@ export function DataThemeProvider({
   const value: DataThemeState = useMemo(
     () => ({
       ...chartOptions,
-      variantIsDefault,
       setChartOptions: handleSetChartOptions,
     }),
-    [chartOptions, variantIsDefault, handleSetChartOptions],
+    [chartOptions, handleSetChartOptions],
   );
 
   return <DataThemeContext.Provider value={value}>{children}</DataThemeContext.Provider>;

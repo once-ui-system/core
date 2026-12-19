@@ -76,7 +76,7 @@ const LineBarChart = ({
 }: LineBarChartProps) => {
   // `data` takes interface-typed rows too; each row is read by key all the same.
   const data = rows as readonly DataPoint[];
-  const { variant: themeVariant, variantIsDefault, mode, height } = useDataTheme();
+  const { variant: themeVariant, mode, height } = useDataTheme();
   const variant = variantProp || themeVariant;
   const legend = {
     display: legendProp.display !== undefined ? legendProp.display : true,
@@ -225,7 +225,7 @@ const LineBarChart = ({
               { key: barSeries.key, label: barLabel, color: finalBarColor, kind: "bar" },
             ]}
             variant={variant as ChartVariant}
-            followEmphasis={!variantProp && variantIsDefault}
+            followEmphasis={!variantProp}
             axis={axis}
             grid={grid}
             legend={legend}

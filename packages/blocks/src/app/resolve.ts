@@ -3,6 +3,7 @@ import type {
   AppAppearanceSpec,
   AppBorder,
   AppDensity,
+  AppEmphasis,
   AppEntrySpec,
   AppHue,
   AppManifest,
@@ -12,7 +13,6 @@ import type {
   AppScaling,
   AppTheme,
   AppTint,
-  AppEmphasis,
 } from "./manifest.js";
 
 // The manifest, read for one person on one page: which entries they see,
@@ -266,7 +266,16 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
 
 /** The appearance settings people may change, with their choices, in display order. */
 export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) {
-  const order = ["theme", "density", "scaling", "mobileSize", "border", "tint", "emphasis", "accent"] as const;
+  const order = [
+    "theme",
+    "density",
+    "scaling",
+    "mobileSize",
+    "border",
+    "tint",
+    "emphasis",
+    "accent",
+  ] as const;
   return order.flatMap((key) => {
     const setting = appearance?.[key];
     if (!setting?.userAdjustable) return [];

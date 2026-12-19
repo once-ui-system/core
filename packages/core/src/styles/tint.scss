@@ -39,6 +39,19 @@
   --tint-handle: var(--#{$scheme}-solid-strong);
 }
 
+// Solid with no tint: ink, the page's strongest text colour as the fill and
+// the page colour on it, in both themes.
+@mixin ink-palette {
+  --tint-selected: var(--neutral-on-background-strong);
+  --tint-selected-hover: var(--neutral-on-background-medium);
+  --tint-selected-border: var(--static-transparent);
+  --tint-fill: var(--neutral-on-background-medium);
+  --tint-fill-strong: var(--neutral-on-background-strong);
+  --tint-text: var(--page-background);
+  --tint-icon: var(--page-background);
+  --tint-handle: var(--neutral-on-background-strong);
+}
+
 // Back to each component's own grey: `initial` makes var() take its fallback.
 @mixin reset {
   --tint-selected: initial;
@@ -77,7 +90,7 @@
   // element as the emphasis, above it or below it; a nested tint (a neutral
   // panel in a brand page) still wins over the outer one.
   [data-emphasis="solid"] & {
-    @include solid-palette(neutral);
+    @include ink-palette;
   }
 
   @each $scheme in (brand, accent) {
@@ -98,24 +111,12 @@
 
   [data-emphasis="solid"] [data-tint] [data-tint="neutral"] &,
   [data-emphasis="solid"] [data-tint="neutral"] & {
-    @include solid-palette(neutral);
+    @include ink-palette;
   }
 
   // A soft scope inside a solid page (a StyleScope with emphasis "soft"):
-  // back to the faint tile of whichever tint applies.
+  // back to each component's grey.
   [data-emphasis] [data-emphasis="soft"] & {
     @include reset;
-  }
-
-  [data-tint="brand"] [data-emphasis] [data-emphasis="soft"] &,
-  [data-tint="brand"][data-emphasis] [data-emphasis="soft"] &,
-  [data-emphasis] [data-emphasis="soft"][data-tint="brand"] & {
-    @include palette(brand);
-  }
-
-  [data-tint="accent"] [data-emphasis] [data-emphasis="soft"] &,
-  [data-tint="accent"][data-emphasis] [data-emphasis="soft"] &,
-  [data-emphasis] [data-emphasis="soft"][data-tint="accent"] & {
-    @include palette(accent);
   }
 }

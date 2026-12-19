@@ -677,6 +677,7 @@
     "AppCheckOptions",
     "AppCheckResult",
     "AppDensity",
+    "AppEmphasis",
     "AppEntryRoute",
     "AppEntrySpec",
     "AppFootItem",

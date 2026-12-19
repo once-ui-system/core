@@ -19,9 +19,8 @@
   overflow: visible;
 }
 
-/* `data-emphasis="solid"` on the page or a scope: bars on core's default
-   variant fill solid (the gradient's stops at full strength). A chart or
-   dataStyle that names its variant keeps it. */
+/* `data-emphasis="solid"` on the page or a scope: bars fill solid (the
+   gradient's stops at full strength). A chart with its own `variant` keeps it. */
 :global([data-emphasis="solid"])
   .svg:not(:global([data-emphasis="solid"] [data-emphasis="soft"] *))
   [data-emphasis-fill]

@@ -181,12 +181,7 @@ export interface AppAppearanceSpec {
    * or the accent. Left out, they stay grey.
    */
   tint?: AppAppearanceSetting<AppTint>;
-  /**
-   * How selected and filled controls carry that colour: `soft`, a faint
-   * tile; `solid`, filled in it with on-solid text (the segmented pill, the
-   * nav's current row, the tab bar's current item, selected chips), and
-   * charts default to a solid fill. Left out, `soft`.
-   */
+  /** How they carry it: `soft` (default) a faint tile, `solid` filled; bars fill solid too. */
   emphasis?: AppAppearanceSetting<AppEmphasis>;
   /**
    * An accent by name, from the app's own short list: the app maps each name

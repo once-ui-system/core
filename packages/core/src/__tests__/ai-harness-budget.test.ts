@@ -38,7 +38,8 @@ const BUNDLES: Record<string, number> = {
   // rule names EmptyState kinds for errors and the 404 page.
   "list-page": 45_000,
   "map-app": 43_200,
-  "marketing-hero": 45_300,
+  // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
+  "marketing-hero": 45_400,
   page: 39_600,
   pricing: 44_100,
   roadmap: 36_200,
@@ -55,7 +56,8 @@ const BUNDLES: Record<string, number> = {
 // AppShell's slice (the phone launcher).
 // 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
 // 8,000 (19 Dec 2026): `phone.more`'s three cases (sheet, rail, none).
-const SLICE_MAX = 8_000;
+// 8,100 (19 Dec 2026): app.json `appearance.emphasis` (soft or solid) and its label.
+const SLICE_MAX = 8_100;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -100,7 +102,8 @@ const SLICE_MEDIAN = 800;
 // `phone.moreLook` and the nav item `hue` (the phone launcher).
 // +700 (18 Dec 2026): StateArtProvider's slice, EmptyState `kind` and
 // AppShell `stateArt` (the app mascot in empty, error and 404 states).
-const SLICE_TOTAL = 359_800;
+// 360,100 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
+const SLICE_TOTAL = 360_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
