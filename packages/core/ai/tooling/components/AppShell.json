@@ -55,6 +55,13 @@
    "compact",
    "spacious"
   ],
+  "AppEntrySpec": {
+   "signedIn": "\"app\" | \"landing\"",
+   "landing": "string",
+   "start": "string",
+   "splash": "AppSplashKind | false",
+   "minSplash": "number"
+  },
   "AppFootItem": [
    "search",
    "help",
@@ -65,19 +72,40 @@
    "notifications",
    "account"
   ],
+  "AppHue": [
+   "blue",
+   "indigo",
+   "violet",
+   "magenta",
+   "pink",
+   "red",
+   "orange",
+   "yellow",
+   "moss",
+   "green",
+   "emerald",
+   "aqua",
+   "cyan"
+  ],
+  "AppIdentity": {
+   "name": "!string",
+   "logo": "string",
+   "home": "!string"
+  },
   "AppLabel": {
    "[key: number]": "string"
   },
   "AppManifest": {
    "$schema": "string",
    "version": "!typeof appManifestVersion",
-   "app": "!{ name: string; /** An image path for the mark; left out, the name's monogram. */ logo?: string; /** Where the logo and Home go. */ home: string; }",
+   "app": "!AppIdentity",
    "appearance": "AppAppearanceSpec",
    "roles": "string[]",
    "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
+   "entry": "AppEntrySpec",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
-   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
+   "phone": "{ tabBar: string[]; more?: boolean; /** * How More opens: `sheet` (default), a bottom sheet of small tiles, or * `launcher`, a page of big tiles with coloured icons and a search field * over the bar. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
    "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
@@ -110,6 +138,7 @@
    "role": "string",
    "href": "!string",
    "badge": "string",
+   "hue": "AppHue",
    "match": "string[]",
    "feature": "string",
    "can": "AppCapability"
@@ -118,6 +147,7 @@
    "id": "!string",
    "label": "!AppLabel",
    "icon": "!string",
+   "hue": "AppHue",
    "href": "!string",
    "match": "string[]",
    "feature": "string",
@@ -196,6 +226,11 @@
    "main.header",
    "dock"
   ],
+  "AppSplashKind": [
+   "mascot",
+   "logo",
+   "spinner"
+  ],
   "AppTheme": [
    "dark",
    "light",
@@ -213,6 +248,10 @@
   "AuthConsent": [
    "checkbox",
    "notice"
+  ],
+  "AuthFieldStyle": [
+   "separate",
+   "fused"
   ],
   "AuthLayout": [
    "centered",
@@ -237,6 +276,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
+   "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
    "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
   },

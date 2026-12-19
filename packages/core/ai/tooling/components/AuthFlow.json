@@ -57,6 +57,10 @@
    "network",
    "unknown"
   ],
+  "AuthFieldStyle": [
+   "separate",
+   "fused"
+  ],
   "AuthLabelsInput": [
    "titles",
    "methods",
@@ -155,6 +159,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
+   "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
    "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
   },
