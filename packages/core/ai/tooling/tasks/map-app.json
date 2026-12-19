@@ -37,7 +37,7 @@
     "markers": "MapMarkers with cluster and activeId; MapPin tone carries status with a text label too; selecting in the list frames the item on the map",
     "identity": "Logo in the panel header; status as Tags with tone and words, urgent ones danger",
     "phone": "On a phone the list panel becomes a bottom sheet (s={{ … }} on the panel) or a Drawer; the map stays full-bleed",
-    "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone=\"danger\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data",
+    "states": "Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind=\"error\" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind=\"error\" or \"notFound\", size=\"l\".",
     "writes": "Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: \"danger\" }) when the save fails"
   }
 }

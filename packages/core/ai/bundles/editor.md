@@ -536,7 +536,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 - The canvas is a stage, not a blank pane: the picture framed at its aspect ratio (aspectRatio="16/9", radius, border) on a darker background, with the playhead's timecode as a Tag over its corner
 - Nothing selected is a designed state: an Icon box, a title and one line saying what to select. With a selection, labelled sections (label-default-xs neutral-weak headings) of facts in a Grid, values in code type
 - The header names the project and its format in neutral-weak beside it ("1920 × 1080 · 30 fps · 0:30", hidden below s); IconButtons with tooltips; one primary action (Export) at most; borderBottom
-- Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind="error" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind="error" or "notFound", size="l".
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
 ## Layout shell

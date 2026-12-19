@@ -24,7 +24,16 @@ import {
   useForm,
   useIcons,
 } from "@once-ui-system/core";
-import { type FocusEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  type FocusEvent,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { mergeLabels } from "../internal/labels.js";
 import { type AuthLabels, defaultAuthLabels } from "./labels.js";
 import { providerMarks } from "./providerMarks.js";
@@ -107,17 +116,28 @@ function focusedOf(target: EventTarget | null): Focused {
 
 type FieldState = { controlId: string; error?: string };
 
-/** An input's error state in a fused group, pointing at the message under the group. */
-function invalid(field: FieldState) {
+/** How the inputs sit: on their own (default) or fused into one group (`auth.fields`). */
+const FieldStyle = createContext<"separate" | "fused">("separate");
+/** True when the inputs are fused into one group. */
+function useFused() {
+  return useContext(FieldStyle) === "fused";
+}
+
+/**
+ * An input's error state. Fused: the error state, pointing at the message
+ * under the group. Separate: the input's own message, under it.
+ */
+function invalid(field: FieldState, fused: boolean) {
+  if (!fused) return { errorMessage: field.error };
   return field.error
     ? { error: true, "aria-invalid": true as const, "aria-describedby": `${field.controlId}-error` }
     : {};
 }
 
 /** The messages of a fused group, under it, each named by its input. */
-function GroupErrors({ fields }: { fields: FieldState[] }) {
+function GroupErrors({ fields, fused }: { fields: FieldState[]; fused: boolean }) {
   const shown = fields.filter((f) => f.error);
-  if (shown.length === 0) return null;
+  if (!fused || shown.length === 0) return null;
   return (
     <Column fillWidth gap="4" paddingX="4">
       {shown.map((f) => (
@@ -315,10 +335,11 @@ export function AuthFlow({
     ) : (
       mascot(pose)
     );
+  // The mark with the name beside it: a lone icon on the form loses the brand.
   const logo = manifest.app.logo ? (
-    <Logo icon={manifest.app.logo} href={manifest.app.home} alt={manifest.app.name} />
+    <Logo icon={manifest.app.logo} text={manifest.app.name} href={manifest.app.home} />
   ) : (
-    <Logo text={manifest.app.name} monogram href={manifest.app.home} />
+    <Logo text={manifest.app.name} monogram tone="brand" href={manifest.app.home} />
   );
   const onFocusCapture = (event: FocusEvent) => setFocused(focusedOf(event.target));
   const onBlurCapture = (event: FocusEvent) => {
@@ -372,15 +393,17 @@ export function AuthFlow({
   );
 
   return (
-    <AuthFrame
-      layout={spec.layout}
-      aside={aside ?? (mascot ? drawMascot(240) : undefined)}
-      backdrop={backdrop}
-      manifest={manifest}
-      logo={logo}
-    >
-      {body}
-    </AuthFrame>
+    <FieldStyle.Provider value={spec.fields}>
+      <AuthFrame
+        layout={spec.layout}
+        aside={aside ?? (mascot ? drawMascot(240) : undefined)}
+        backdrop={backdrop}
+        manifest={manifest}
+        logo={logo}
+      >
+        {body}
+      </AuthFrame>
+    </FieldStyle.Provider>
   );
 }
 
@@ -432,14 +455,16 @@ function AuthFrame({
             center
             radius="xl"
             overflow="hidden"
-            background="brand-alpha-weak"
-            border="brand-alpha-weak"
+            // An app's own picture sits on its surface; the default brand panel is tinted.
+            background={aside ? "surface" : "brand-alpha-medium"}
+            border={aside ? "neutral-alpha-weak" : "brand-alpha-weak"}
           >
+            {/* Left out, the brand panel: the mark and the name, large. */}
             {aside ??
               (manifest.app.logo ? (
-                <Logo icon={manifest.app.logo} size="xl" alt={manifest.app.name} />
+                <Logo icon={manifest.app.logo} text={manifest.app.name} size="xl" />
               ) : (
-                <Logo text={manifest.app.name} monogram size="xl" />
+                <Logo text={manifest.app.name} monogram tone="brand" size="xl" />
               ))}
           </Column>
         </Column>
@@ -624,6 +649,7 @@ function PasswordSignIn({
   setProblem: (s: Shown | null) => void;
 }) {
   const { adapter, labels, next, finish, go } = ctx;
+  const fused = useFused();
   const [resent, setResent] = useState(false);
   const form = useForm({
     initialValues: { email: "", password: "" },
@@ -671,25 +697,25 @@ function PasswordSignIn({
       <Form as="form" noValidate onSubmit={form.handleSubmit}>
         {/* The reset link belongs to the password, so it sits on the field, away from Sign in. */}
         <Column fillWidth gap="4" paddingBottom="8">
-          <Column fillWidth gap="-1">
+          <Column fillWidth gap={fused ? "-1" : "12"}>
             <Input
               label={labels.email}
               type="email"
               autoComplete="email"
-              corners="top"
-              {...invalid(form.field("email"))}
+              corners={fused ? "top" : undefined}
+              {...invalid(form.field("email"), fused)}
               {...form.control("email")}
             />
             <Input
               label={labels.password}
               type="password"
               autoComplete="current-password"
-              corners="bottom"
-              {...invalid(form.field("password"))}
+              corners={fused ? "bottom" : undefined}
+              {...invalid(form.field("password"), fused)}
               {...form.control("password")}
             />
           </Column>
-          <GroupErrors fields={[form.field("email"), form.field("password")]} />
+          <GroupErrors fused={fused} fields={[form.field("email"), form.field("password")]} />
           {adapter.password?.requestReset && (
             <Row fillWidth horizontal="end">
               <Button size="s" variant="tertiary" onClick={() => go("forgot")}>
@@ -724,6 +750,7 @@ function EmailSignIn({
   consent?: ReactNode;
 }) {
   const { adapter, spec, labels, next, go } = ctx;
+  const fused = useFused();
   const byLink = spec.methods.includes("magicLink");
   const form = useForm({
     initialValues: { email: "", name: "" },
@@ -752,13 +779,13 @@ function EmailSignIn({
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
       <Form as="form" noValidate onSubmit={form.handleSubmit}>
-        <Column fillWidth gap="-1">
+        <Column fillWidth gap={fused ? "-1" : "12"}>
           {withName && (
             <Input
               label={labels.name}
               autoComplete="name"
-              corners="top"
-              {...invalid(form.field("name"))}
+              corners={fused ? "top" : undefined}
+              {...invalid(form.field("name"), fused)}
               {...form.control("name")}
             />
           )}
@@ -766,12 +793,12 @@ function EmailSignIn({
             label={labels.email}
             type="email"
             autoComplete="email"
-            corners={withName ? "bottom" : undefined}
-            {...invalid(form.field("email"))}
+            corners={fused && withName ? "bottom" : undefined}
+            {...invalid(form.field("email"), fused)}
             {...form.control("email")}
           />
         </Column>
-        <GroupErrors fields={[form.field("name"), form.field("email")]} />
+        <GroupErrors fused={fused} fields={[form.field("name"), form.field("email")]} />
         {consent}
         <SubmitButton fillWidth arrowIcon>
           {byLink ? labels.sendLink : labels.sendCode}
@@ -803,6 +830,7 @@ function SignUpView({
   extra?: ReactNode;
 }) {
   const { adapter, spec, labels, next, finish } = ctx;
+  const fused = useFused();
   const signUp = spec.signUp === false ? null : spec.signUp;
   const withName = Boolean(signUp?.fields.includes("name"));
   const needsBox =
@@ -866,13 +894,13 @@ function SignUpView({
         <>
           {problem && <ErrorNote shown={problem} labels={labels} />}
           <Form as="form" noValidate onSubmit={form.handleSubmit}>
-            <Column fillWidth gap="-1">
+            <Column fillWidth gap={fused ? "-1" : "12"}>
               {withName && (
                 <Input
                   label={labels.name}
                   autoComplete="name"
-                  corners="top"
-                  {...invalid(form.field("name"))}
+                  corners={fused ? "top" : undefined}
+                  {...invalid(form.field("name"), fused)}
                   {...form.control("name")}
                 />
               )}
@@ -880,20 +908,21 @@ function SignUpView({
                 label={labels.email}
                 type="email"
                 autoComplete="email"
-                corners={withName ? "none" : "top"}
-                {...invalid(form.field("email"))}
+                corners={fused ? (withName ? "none" : "top") : undefined}
+                {...invalid(form.field("email"), fused)}
                 {...form.control("email")}
               />
               <Input
                 label={labels.password}
                 type="password"
                 autoComplete="new-password"
-                corners="bottom"
-                {...invalid(form.field("password"))}
+                corners={fused ? "bottom" : undefined}
+                {...invalid(form.field("password"), fused)}
                 {...form.control("password")}
               />
             </Column>
             <GroupErrors
+              fused={fused}
               fields={[form.field("name"), form.field("email"), form.field("password")]}
             />
             {consent}
@@ -924,6 +953,7 @@ function SignUpView({
 
 function ForgotView({ ctx, onSent }: { ctx: ViewContext; onSent: (sent: Sent) => void }) {
   const { adapter, labels, go } = ctx;
+  const fused = useFused();
   const [problem, setProblem] = useState<Shown | null>(null);
   const form = useForm({
     initialValues: { email: "" },
@@ -946,16 +976,16 @@ function ForgotView({ ctx, onSent }: { ctx: ViewContext; onSent: (sent: Sent) =>
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
       <Form as="form" noValidate onSubmit={form.handleSubmit}>
-        <Column fillWidth gap="-1">
+        <Column fillWidth gap={fused ? "-1" : "12"}>
           <Input
             label={labels.email}
             type="email"
             autoComplete="email"
-            {...invalid(form.field("email"))}
+            {...invalid(form.field("email"), fused)}
             {...form.control("email")}
           />
         </Column>
-        <GroupErrors fields={[form.field("email")]} />
+        <GroupErrors fused={fused} fields={[form.field("email")]} />
         <SubmitButton fillWidth arrowIcon>
           {labels.sendReset}
         </SubmitButton>
@@ -966,6 +996,7 @@ function ForgotView({ ctx, onSent }: { ctx: ViewContext; onSent: (sent: Sent) =>
 
 function ResetView({ ctx, token }: { ctx: ViewContext; token: string | null }) {
   const { adapter, spec, labels, next, finish } = ctx;
+  const fused = useFused();
   const [problem, setProblem] = useState<Shown | null>(null);
   const form = useForm({
     initialValues: { password: "" },
@@ -988,16 +1019,16 @@ function ResetView({ ctx, token }: { ctx: ViewContext; token: string | null }) {
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
       <Form as="form" noValidate onSubmit={form.handleSubmit}>
-        <Column fillWidth gap="-1">
+        <Column fillWidth gap={fused ? "-1" : "12"}>
           <Input
             label={labels.newPassword}
             type="password"
             autoComplete="new-password"
-            {...invalid(form.field("password"))}
+            {...invalid(form.field("password"), fused)}
             {...form.control("password")}
           />
         </Column>
-        <GroupErrors fields={[form.field("password")]} />
+        <GroupErrors fused={fused} fields={[form.field("password")]} />
         <SubmitButton fillWidth arrowIcon>
           {labels.savePassword}
         </SubmitButton>
@@ -1124,6 +1155,7 @@ function TwoFactorView({
   twoFactor: NonNullable<AuthAdapter["twoFactor"]>;
 }) {
   const { adapter, labels, next, finish, go, codeLength } = ctx;
+  const fused = useFused();
   const [backup, setBackup] = useState(false);
   const [trust, setTrust] = useState(false);
   const [problem, setProblem] = useState<Shown | null>(null);
@@ -1161,15 +1193,15 @@ function TwoFactorView({
       {problem && <ErrorNote shown={problem} labels={labels} />}
       {backup ? (
         <Form as="form" noValidate onSubmit={backupForm.handleSubmit}>
-          <Column fillWidth gap="-1">
+          <Column fillWidth gap={fused ? "-1" : "12"}>
             <Input
               label={labels.backupCode}
               autoComplete="one-time-code"
-              {...invalid(backupForm.field("code"))}
+              {...invalid(backupForm.field("code"), fused)}
               {...backupForm.control("code")}
             />
           </Column>
-          <GroupErrors fields={[backupForm.field("code")]} />
+          <GroupErrors fused={fused} fields={[backupForm.field("code")]} />
           <SubmitButton fillWidth arrowIcon>
             {labels.verify}
           </SubmitButton>

@@ -34,6 +34,7 @@ export {
   MASCOT_SKIN_SOURCE,
   useMascotSkin,
 } from "./mascotSkin.js";
+export { mascotStateArt } from "./mascotStateArt.js";
 export type { MascotSvgOptions } from "./mascotSvg.js";
 export { mascotDataUrl, mascotSvg } from "./mascotSvg.js";
 export type { MascotSeedReading } from "./mascotWords.js";
