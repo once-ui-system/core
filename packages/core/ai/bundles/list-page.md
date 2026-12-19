@@ -272,6 +272,14 @@ Avoid: Passing the same text as label and children — the children are dropped
 - style?: React.CSSProperties
 - className?: string
 
+### EmptyState
+- visual, description, action, secondaryAction?: ReactNode
+- icon?: IconName
+- kind?: StateKind = empty
+- title: ReactNode
+- size?: EmptyStateSize = m
+- titleAs?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" = h2
+
 ### Option
 - label, prefix, suffix, description, children?: React.ReactNode
 - href?: string
@@ -531,6 +539,7 @@ type ColorWeight = "strong" | "medium" | "weak"
 type Colors = `${"neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success"}-${"strong" | "medium" | "weak"}` | `${"neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success"}-alpha-${"strong" | "medium" | "weak"}`
 type ColumnHide = Partial<Record<BreakpointKey, boolean>>
 type CursorPresetValue = "rounded" | "dot" | "system" | "soft"
+type EmptyStateSize = "s" | "l" | "m"
 // type FieldSize is one of these strings: s xl l m xs xxs
 // type FlexBreakpointProps: an object of these Flex props, all optional (padding* is padding, paddingX, paddingTop and the rest):
 // center style direction horizontal vertical wrap flex textVariant background solid border* radius shadow padding* margin* gap top right bottom left width height maxWidth minWidth minHeight maxHeight fit* fill* aspectRatio onBackground onSolid align hide pointerEvents position overflow* scrollbar transition opacity zIndex
@@ -564,6 +573,7 @@ type SelectOptionType = Omit<OptionProps, "selected">
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
+type StateKind = "error" | "empty" | "notFound" | "offline" | "denied"
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
 type SurfaceStyle = "filled" | "translucent"
@@ -620,7 +630,7 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 - Offer the way back (clear the filter), not only 'No results'
 - Icon actions with tooltips; destructive ones take tone="danger"
 - Records with a location: a Map beside the list (MapMarkers with cluster, activeId = the hovered row, bounds = the results' positions); it stacks under the list at s
-- Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind="error" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind="error" or "notFound", size="l".
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 
 ## Gold example

@@ -6,6 +6,7 @@ Whole app shell (rail, nav, foot, tab bar, ⌘K, settings) drawn from app.json
 - slots?: Record<string, ReactNode>
 - saved?: SidebarCookieState
 - labels?: Partial<AppShellLabels>
+- stateArt?: StateArt | false
 - children: ReactNode
 
 ## Types
@@ -37,14 +38,18 @@ type AppTheme = "dark" | "light" | "system"
 type AppTint = "neutral" | "brand" | "accent"
 type AppTopBarItem = "help" | "account"
 type AuthConsent = "checkbox" | "notice"
+type AuthFieldStyle = "separate" | "fused"
 type AuthLayout = "centered" | "split" | "fullBleed"
 type AuthMethod = "password" | "magicLink" | "emailCode"
 type AuthSignUpSpec = { consent?: AuthConsent; fields?: "name"[] }
-type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; twoFactor?: boolean; password?: { /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; } }
+type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; fields?: AuthFieldStyle; twoFactor?: boolean; password?: { /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; } }
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
 type SettingsDialogSection = { group?: string; keywords?: string[]; badge?: number | ReactNode; value: string; label: ReactNode; icon?: IconName; content: ReactNode }
 type SidebarCookieState = { width?: number; collapsed?: boolean }
+type StateArt = (kind: StateKind, size: StateArtSize) => ReactNode
+type StateArtSize = "s" | "l" | "m"
+type StateKind = "error" | "empty" | "notFound" | "offline" | "denied"
 type WorkspaceSwitcherItem = { value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }
 ```

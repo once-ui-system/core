@@ -12,6 +12,7 @@
  "props": {
   "visual": "ReactNode",
   "icon": "IconName",
+  "kind": "StateKind = empty",
   "title": "!ReactNode",
   "description": "ReactNode",
   "action": "ReactNode",
@@ -150,6 +151,13 @@
    "l",
    "m"
   ],
-  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>"
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
+  ]
  }
 }
