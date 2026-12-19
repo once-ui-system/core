@@ -10,6 +10,11 @@
 //
 // The nearest `data-tint` wins up to two levels deep (a neutral panel inside
 // a brand page). A component's own `tone` outranks it.
+//
+// `data-emphasis="solid"` on the same element or above fills those controls
+// in the tint's solid colour with on-solid text (ink with no tint), through
+// the same variables, so components need nothing new. `"soft"` (or none) is
+// the faint tile above.
 
 @mixin palette($scheme) {
   --tint-selected: var(--#{$scheme}-alpha-weak);
@@ -20,6 +25,18 @@
   --tint-text: var(--#{$scheme}-on-background-strong);
   --tint-icon: var(--#{$scheme}-on-background-weak);
   --tint-handle: var(--#{$scheme}-on-background-medium);
+}
+
+// Solid emphasis: the scheme's solid fill, its on-solid text.
+@mixin solid-palette($scheme) {
+  --tint-selected: var(--#{$scheme}-solid-strong);
+  --tint-selected-hover: var(--#{$scheme}-solid-medium);
+  --tint-selected-border: var(--static-transparent);
+  --tint-fill: var(--#{$scheme}-solid-medium);
+  --tint-fill-strong: var(--#{$scheme}-solid-strong);
+  --tint-text: var(--#{$scheme}-on-solid-strong);
+  --tint-icon: var(--#{$scheme}-on-solid-strong);
+  --tint-handle: var(--#{$scheme}-solid-strong);
 }
 
 // Back to each component's own grey: `initial` makes var() take its fallback.
@@ -53,5 +70,52 @@
 
   [data-tint] [data-tint="neutral"] & {
     @include reset;
+  }
+
+  // Solid emphasis, after the soft rules and one level more specific, so it
+  // wins wherever both apply. No tint: ink. The tint can sit on the same
+  // element as the emphasis, above it or below it; a nested tint (a neutral
+  // panel in a brand page) still wins over the outer one.
+  [data-emphasis="solid"] & {
+    @include solid-palette(neutral);
+  }
+
+  @each $scheme in (brand, accent) {
+    [data-emphasis="solid"][data-tint="#{$scheme}"] &,
+    [data-emphasis="solid"] [data-tint="#{$scheme}"] &,
+    [data-tint="#{$scheme}"] [data-emphasis="solid"] & {
+      @include solid-palette($scheme);
+    }
+  }
+
+  [data-emphasis="solid"] [data-tint] [data-tint="brand"] & {
+    @include solid-palette(brand);
+  }
+
+  [data-emphasis="solid"] [data-tint] [data-tint="accent"] & {
+    @include solid-palette(accent);
+  }
+
+  [data-emphasis="solid"] [data-tint] [data-tint="neutral"] &,
+  [data-emphasis="solid"] [data-tint="neutral"] & {
+    @include solid-palette(neutral);
+  }
+
+  // A soft scope inside a solid page (a StyleScope with emphasis "soft"):
+  // back to the faint tile of whichever tint applies.
+  [data-emphasis] [data-emphasis="soft"] & {
+    @include reset;
+  }
+
+  [data-tint="brand"] [data-emphasis] [data-emphasis="soft"] &,
+  [data-tint="brand"][data-emphasis] [data-emphasis="soft"] &,
+  [data-emphasis] [data-emphasis="soft"][data-tint="brand"] & {
+    @include palette(brand);
+  }
+
+  [data-tint="accent"] [data-emphasis] [data-emphasis="soft"] &,
+  [data-tint="accent"][data-emphasis] [data-emphasis="soft"] &,
+  [data-emphasis] [data-emphasis="soft"][data-tint="accent"] & {
+    @include palette(accent);
   }
 }

@@ -34,6 +34,12 @@ export type SurfaceStyle = "filled" | "translucent";
  * the grey every control has without one.
  */
 export type TintStyle = "neutral" | "brand" | "accent";
+/**
+ * How selected and filled controls carry the tint: `data-emphasis`. `"soft"`
+ * (the default) is a faint tile; `"solid"` fills them in the tint's solid
+ * colour (ink with no tint) and draws charts with a solid fill.
+ */
+export type EmphasisStyle = "soft" | "solid";
 export type TransitionStyle = "all" | "micro" | "macro" | "none";
 export type ScalingSize = "90" | "95" | "100" | "105" | "110";
 export type BodySize = "90" | "95" | "100" | "105" | "110";
@@ -135,6 +141,14 @@ export interface OnceUIStyleConfig {
    * and a StyleScope can set another tint for its subtree.
    */
   tint?: TintStyle;
+  /**
+   * How selected and filled controls carry the tint: a faint tile (`soft`,
+   * the default) or filled solid with on-solid text (`solid`): the
+   * SegmentedControl pill, the selected ToggleButton, the nav's current row,
+   * the TabBar's current item. Under `solid`, charts with no `variant` of
+   * their own draw their bars solid. `data-emphasis`.
+   */
+  emphasis?: EmphasisStyle;
   transition?: TransitionStyle;
   /**
    * Everything sized in rem, and every number on a size, spacing or offset
@@ -238,6 +252,7 @@ interface StyleOptions {
   cursorInteractive?: InteractiveCursor;
   cursor?: CursorPresetValue;
   tint?: TintStyle;
+  emphasis?: EmphasisStyle;
 }
 
 type ThemeProviderState = {
@@ -312,6 +327,7 @@ function getStoredStyleValues(store: StylePersistenceAdapter | null) {
       "cursor-interactive",
       "cursor",
       "tint",
+      "emphasis",
     ];
 
     for (const kebabKey of styleKeys) {
@@ -372,6 +388,7 @@ export function ThemeProvider({
   cursorInteractive,
   cursor,
   tint,
+  emphasis,
   brandSeed,
   accentSeed,
   neutralSeed,
@@ -499,6 +516,7 @@ export function ThemeProvider({
   if (cursorInteractive) directProps.cursorInteractive = cursorInteractive;
   if (cursor) directProps.cursor = cursor;
   if (tint) directProps.tint = tint;
+  if (emphasis) directProps.emphasis = emphasis;
 
   // A seed's scheme, written as the `--scheme-<name>-*` properties that
   // `data-<name>="custom"` reads. ThemeInit puts the same values in a server-

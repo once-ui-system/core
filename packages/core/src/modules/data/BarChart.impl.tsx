@@ -90,7 +90,7 @@ const BarChart = ({
 }: BarChartProps) => {
   // `data` takes interface-typed rows too; each row is read by key all the same.
   const data = rows as readonly DataPoint[];
-  const { variant: themeVariant, mode, height } = useDataTheme();
+  const { variant: themeVariant, variantIsDefault, mode, height } = useDataTheme();
   const variant = variantProp || themeVariant;
   const legend = {
     display: legendProp.display !== undefined ? legendProp.display : true,
@@ -232,6 +232,7 @@ const BarChart = ({
               kind: "bar",
             }))}
             variant={variant as ChartVariant}
+            followEmphasis={!variantProp && variantIsDefault}
             axis={axis}
             grid={grid}
             legend={legend}

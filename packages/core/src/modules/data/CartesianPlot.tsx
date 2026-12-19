@@ -160,6 +160,11 @@ export interface CartesianPlotProps {
   xKey: string;
   series: PlotSeries[];
   variant: ChartVariant;
+  /**
+   * The variant is core's default, not one the chart or `dataStyle` chose:
+   * bars then fill solid inside `data-emphasis="solid"`.
+   */
+  followEmphasis?: boolean;
   axis: NonNullable<ChartProps["axis"]>;
   grid: NonNullable<ChartProps["grid"]>;
   legend: {
@@ -219,6 +224,7 @@ export function CartesianPlot({
   xKey,
   series: allSeries,
   variant,
+  followEmphasis = false,
   axis,
   grid,
   legend,
@@ -647,7 +653,13 @@ export function CartesianPlot({
       >
         <defs>
           {dataSeries.map((s) => (
-            <LinearGradient key={s.key} id={gradient(s.i)} variant={variant} color={s.color} />
+            <LinearGradient
+              key={s.key}
+              id={gradient(s.i)}
+              variant={variant}
+              color={s.color}
+              followEmphasis={followEmphasis && s.kind === "bar"}
+            />
           ))}
           {marks.map((m) =>
             m.kind === "band" && m.stroke.hatch ? (
