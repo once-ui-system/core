@@ -23,7 +23,9 @@ import {
 
 const wrap = (node: ReactNode) => (
   <LayoutProvider>
-    <ThemeProvider>{node}</ThemeProvider>
+    <ThemeProvider>
+      <ToastProvider>{node}</ToastProvider>
+    </ThemeProvider>
   </LayoutProvider>
 );
 
@@ -378,6 +380,34 @@ describe("appearanceStyle", () => {
 });
 
 describe("AppShell", () => {
+  it("names the app in the phone's top bar when it has no header of its own", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true };
+    const { container } = render(
+      wrap(
+        <AppShell manifest={m} pathname="/fjell/home">
+          <p>Page</p>
+        </AppShell>,
+      ),
+    );
+    const bar = container.querySelector("main")?.previousElementSibling as HTMLElement;
+    expect(bar).toBeTruthy();
+    expect(within(bar).getAllByText(m.app.name).length).toBeGreaterThan(0);
+  });
+
+  it("draws no More tab with `phone.more: false`", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: false };
+    render(
+      wrap(
+        <AppShell manifest={m} pathname="/fjell/home">
+          <p>Page</p>
+        </AppShell>,
+      ),
+    );
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+  });
+
   it("puts Help in the phone's top bar, beside the app's own header, and not in More", () => {
     const m = clone();
     m.phone = { tabBar: ["home"], more: true };

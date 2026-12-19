@@ -54,7 +54,8 @@ const BUNDLES: Record<string, number> = {
 // 7,700 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
 // AppShell's slice (the phone launcher).
 // 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
-const SLICE_MAX = 7_900;
+// 8,000 (19 Dec 2026): `phone.more`'s three cases (sheet, rail, none).
+const SLICE_MAX = 8_000;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;

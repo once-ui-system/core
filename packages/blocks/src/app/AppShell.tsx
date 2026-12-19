@@ -681,7 +681,30 @@ export function AppShell({
         {phoneAccount}
       </>
     ) : null;
-  const scrolled = usePageScrolled(!!(manifest.phone && phoneEnd));
+  // With no `main.header`, a phone's top bar still says whose app this is: the
+  // app's logo and name, as at the top of the rail.
+  const phoneBrand =
+    manifest.phone && !mainHeader ? (
+      <Row
+        hide
+        s={{ hide: false }}
+        flex={1}
+        minWidth={0}
+        vertical="center"
+        paddingX="12"
+        paddingY="8"
+      >
+        <Logo
+          size="s"
+          text={t(manifest.app.name)}
+          monogram
+          icon={manifest.app.logo}
+          href={fill(manifest.app.home)}
+        />
+      </Row>
+    ) : null;
+  const phoneBar = !!(phoneEnd || phoneBrand);
+  const scrolled = usePageScrolled(!!(manifest.phone && phoneBar));
   const phoneFoot = (
     <Column fillWidth gap="8">
       {inMore("workspace") ? header : null}
@@ -740,7 +763,7 @@ export function AppShell({
           {/* The app's own top bar sits above the surface, not on it, so the
             surface keeps its rounded corners under it (a phone's top bar). */}
           <Column flex={1} minWidth={0}>
-            {phoneEnd ? (
+            {phoneBar ? (
               <Row
                 fillWidth
                 vertical="center"
@@ -757,22 +780,26 @@ export function AppShell({
                   <Column flex={1} minWidth={0}>
                     {mainHeader}
                   </Column>
-                ) : null}
+                ) : (
+                  phoneBrand
+                )}
                 {/* Help (and the account with `phone.topBar`) are in the rail's
                   foot on wider screens; on a phone they end the top bar, 4px
                   apart like the header's own icons, the avatar last. */}
-                <Row
-                  hide
-                  s={{ hide: false }}
-                  flex={mainHeader ? undefined : 1}
-                  horizontal="end"
-                  vertical="center"
-                  gap="4"
-                  paddingRight="12"
-                  paddingY="4"
-                >
-                  {phoneEnd}
-                </Row>
+                {phoneEnd ? (
+                  <Row
+                    hide
+                    s={{ hide: false }}
+                    flex={mainHeader || phoneBrand ? undefined : 1}
+                    horizontal="end"
+                    vertical="center"
+                    gap="4"
+                    paddingRight="12"
+                    paddingY="4"
+                  >
+                    {phoneEnd}
+                  </Row>
+                ) : null}
               </Row>
             ) : (
               mainHeader
@@ -845,7 +872,7 @@ export function AppShell({
                 }))}
                 footer={phoneFoot}
               />
-            ) : (
+            ) : manifest.phone.more === false ? null : (
               <TabBarSidebarTrigger label={labels.more} />
             )}
           </TabBar>

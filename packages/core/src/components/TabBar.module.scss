@@ -71,7 +71,8 @@
     padding: var(--static-space-4);
     border: 1px solid var(--neutral-alpha-medium);
     border-radius: var(--radius-full);
-    background: color-mix(in oklch, var(--page-background) 72%, transparent);
+    // Opaque enough that page text scrolling under it never reads through.
+    background: color-mix(in oklch, var(--page-background) 92%, transparent);
     backdrop-filter: blur(1rem) saturate(1.4);
     -webkit-backdrop-filter: blur(1rem) saturate(1.4);
     box-shadow: var(--shadow-l);
