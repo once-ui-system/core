@@ -1,4 +1,4 @@
-import { Column, Media, Row } from "@once-ui-system/core";
+import { Column, Media, Row, StyleScope } from "@once-ui-system/core";
 import { ctaLayouts } from "./layouts.js";
 import { choice, text } from "./props.js";
 import {
@@ -62,41 +62,43 @@ export function CtaSection(props: CtaSectionProps) {
 
   const image = text(props.image);
   if (layout === "cover" && image) {
-    // A band of photo across the page, veiled in the page colour under the
-    // words so they read in either theme.
+    // A band of photo across the page, veiled dark under the words. It keeps
+    // the dark theme in either site theme: a light veil washed the photo out.
     return (
-      <Column
-        as="section"
-        fillWidth
-        minHeight="32rem"
-        s={{ minHeight: "24rem" }}
-        center
-        radius="xl"
-        overflow="hidden"
-      >
-        <Media
-          position="absolute"
-          top="0"
-          left="0"
-          fill
-          src={image}
-          alt={text(props.imageAlt)}
-          sizes="100vw"
-        />
-        <Column position="absolute" top="0" left="0" fill background="page" opacity={70} />
+      <StyleScope config={{ theme: "dark" }} fillWidth>
         <Column
-          zIndex={1}
-          maxWidth="40rem"
-          horizontal="center"
-          gap="32"
-          paddingX="48"
-          paddingY="64"
-          s={{ paddingX: "24", paddingY: "40" }}
+          as="section"
+          fillWidth
+          minHeight="32rem"
+          s={{ minHeight: "24rem" }}
+          center
+          radius="xl"
+          overflow="hidden"
         >
-          <SectionHeader {...heading} center />
-          <SectionActions {...buttons} center size="l" />
+          <Media
+            position="absolute"
+            top="0"
+            left="0"
+            fill
+            src={image}
+            alt={text(props.imageAlt)}
+            sizes="100vw"
+          />
+          <Column position="absolute" top="0" left="0" fill background="page" opacity={70} />
+          <Column
+            zIndex={1}
+            maxWidth="40rem"
+            horizontal="center"
+            gap="32"
+            paddingX="48"
+            paddingY="64"
+            s={{ paddingX: "24", paddingY: "40" }}
+          >
+            <SectionHeader {...heading} center />
+            <SectionActions {...buttons} center size="l" />
+          </Column>
         </Column>
-      </Column>
+      </StyleScope>
     );
   }
 
