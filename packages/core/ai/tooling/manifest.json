@@ -1,6 +1,6 @@
 {
  "version": "3.7.1",
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -578,6 +578,7 @@
     "authHref",
     "authMethods",
     "authLayouts",
+    "authFieldStyles",
     "authViews",
     "authErrorCodes",
     "formatPlanPrice",
@@ -705,6 +706,7 @@
     "AuthAdapterRoutes",
     "AuthConsent",
     "AuthErrorCode",
+    "AuthFieldStyle",
     "AuthFlowProps",
     "AuthLabels",
     "AuthLabelsInput",

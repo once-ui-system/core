@@ -1242,6 +1242,12 @@
    "type": "readonly [\"centered\", \"split\", \"fullBleed\"]",
    "doc": "How the screen is laid out."
   },
+  "authFieldStyles": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"separate\", \"fused\"]"
+  },
   "authViews": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -2152,6 +2158,10 @@
    "network",
    "unknown"
   ],
+  "AuthFieldStyle": [
+   "separate",
+   "fused"
+  ],
   "AuthLabels": {
    "titles": "!{ signIn: (app: string) => string; signUp: string; forgot: string; reset: string; checkEmail: string; twoFactor: string; }",
    "methods": "!{ password: string; email: string; code: string }",
@@ -2241,6 +2251,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
+   "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
    "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
   },
@@ -3768,6 +3779,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "!{ terms?: string; privacy?: string }",
    "layout": "!AuthLayout",
+   "fields": "!AuthFieldStyle",
    "twoFactor": "!boolean",
    "minPasswordLength": "!number"
   },

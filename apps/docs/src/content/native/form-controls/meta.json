@@ -24,6 +24,7 @@
     "datePicker": 20,
     "dateInput": 21,
     "combobox": 22,
-    "tagInput": 23
+    "tagInput": 23,
+    "colorPicker": 24
   }
 }

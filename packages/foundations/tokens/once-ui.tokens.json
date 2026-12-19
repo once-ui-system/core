@@ -3073,6 +3073,24 @@
         "data-gray": "{scheme-gray-400}",
         "data-contrast": "{static-black}"
       }
+    },
+    {
+      "when": {
+        "theme": "dark"
+      },
+      "tokens": {
+        "data-brand": "{function-brand-400}",
+        "data-accent": "{function-accent-400}"
+      }
+    },
+    {
+      "when": {
+        "theme": "light"
+      },
+      "tokens": {
+        "data-brand": "{function-brand-400}",
+        "data-accent": "{function-accent-400}"
+      }
     }
   ]
 }

@@ -38,10 +38,11 @@ type AppTheme = "dark" | "light" | "system"
 type AppTint = "neutral" | "brand" | "accent"
 type AppTopBarItem = "help" | "account"
 type AuthConsent = "checkbox" | "notice"
+type AuthFieldStyle = "separate" | "fused"
 type AuthLayout = "centered" | "split" | "fullBleed"
 type AuthMethod = "password" | "magicLink" | "emailCode"
 type AuthSignUpSpec = { consent?: AuthConsent; fields?: "name"[] }
-type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; twoFactor?: boolean; password?: { /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; } }
+type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; fields?: AuthFieldStyle; twoFactor?: boolean; password?: { /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; } }
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }

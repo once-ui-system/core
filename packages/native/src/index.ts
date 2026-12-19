@@ -39,6 +39,11 @@ export {
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
 export {
+  ColorPicker,
+  type ColorPickerLabels,
+  type ColorPickerProps,
+} from "./components/ColorPicker";
+export {
   Combobox,
   type ComboboxLabels,
   type ComboboxOption,
@@ -74,6 +79,7 @@ export {
   formatChatTime,
   formatRelativeChatTime,
 } from "./components/chatTime";
+export type { ColorFormat } from "./components/colorPickerMath";
 export {
   DateInput,
   type DateInputProps,
