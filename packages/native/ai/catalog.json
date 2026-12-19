@@ -19,6 +19,7 @@
   "ChatMessageList": {"purpose":"The scrolling column a conversation lives in."},
   "Checkbox": {"purpose":"Checkbox with label and description, including an indeterminate state"},
   "CodeBlock": {"purpose":"One or more snippets, with tabs between them, a copy button, line numbers and highlighted lines, coloured by a small built-in tokenizer in place of Prism."},
+  "ColorPicker": {"purpose":"A saturation and brightness area, a hue track and an opacity track that follow the finger, a field that reads and writes hex, RGB or OKLCH, and the theme's colours and your own as swatches."},
   "Column": {"purpose":"Vertical flex layout — default direction column"},
   "Combobox": {"purpose":"A text field with suggestions, such as a city, a tag or a client's name."},
   "ConfirmButton": {"purpose":"A button for an action that is hard to take back."},

@@ -692,7 +692,7 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 - Profile fields in a Form (columns per breakpoint), not hand-spaced Columns
 - background="surface" border radius="l" padding="24"
 - border="danger-alpha-medium" on danger actions only
-- Every view that loads data shows loading (Skeleton shaped like the content), empty (title, one line, the action that fills it), error (Feedback tone="danger" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data
+- Every view that loads data shows loading (Skeleton shaped like the content), empty (EmptyState with the action that fills it), error (EmptyState kind="error" with Retry) and filled, through a typed lib/ data layer of async functions over mock data — even when the brief never mentions data error.tsx and not-found.tsx: EmptyState kind="error" or "notFound", size="l".
 - Writes are optimistic: loading on the pressed Button, rollback plus addToast({ tone: "danger" }) when the save fails
 - Every control has a name: label, or aria-label repeating the Setting row's label (npx -p @once-ui-system/core once-ui-validate-ai-code reports a11y.name). Then createAgent() from @once-ui-system/core/agent lists each setting by name and one act call can change them all. data-agent-confirm on destructive buttons, data-agent-secret on API keys and tokens
 
