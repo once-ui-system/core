@@ -38,10 +38,21 @@ const exportsUnderTest: Record<string, unknown> = {
 const noop = () => {};
 const avatar = { src: "/avatar.jpg" };
 
+const graphNode = {
+  id: "n",
+  x: 0,
+  y: 0,
+  width: 100,
+  height: 60,
+  ports: [{ id: "out", direction: "out" as const }],
+};
+
 /** Props for components whose required props make an empty render meaningless. */
 const fixtures: Record<string, Record<string, unknown>> = {
   CanvasAnchor: { x: 10, y: 10 },
   CanvasItem: { x: 0, y: 0, width: 100, height: 60 },
+  CanvasGraph: { nodes: [graphNode], edges: [], onConnect: noop },
+  CanvasPorts: { node: graphNode },
   SnapGuides: { guides: [{ axis: "x", at: 10, start: 0, end: 100, gap: 20 }] },
   TransformHandles: { rect: { x: 0, y: 0, width: 100, height: 60 }, onTransform: noop },
   Calendar: { events: [], defaultDate: new Date(2026, 10, 11) },
@@ -192,6 +203,13 @@ const parents: Record<string, (child: React.ReactElement) => React.ReactElement>
   RadialGradient: inSvg,
   CanvasAnchor: inCanvas,
   CanvasItem: inCanvas,
+  CanvasGraph: inCanvas,
+  CanvasPorts: (child) =>
+    inCanvas(
+      <CanvasModule.CanvasGraph nodes={[graphNode]} edges={[]} onConnect={noop}>
+        {child}
+      </CanvasModule.CanvasGraph>,
+    ),
   CanvasOverlay: inCanvas,
   SelectionBox: inCanvas,
   SnapGuides: inCanvas,

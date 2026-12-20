@@ -82,6 +82,37 @@ A `ref` gives the camera to the app: `zoomBy`, `zoomTo`, `fitTo(rect)`, `screenT
 - The zoom controls are buttons with names, and the zoom readout goes back to 100%.
 - The canvas can't describe your shapes for you. Give each `CanvasItem` a role and a name, or offer a layers list beside the canvas.
 
+## Nodes and edges
+
+For workflow builders and diagrams, `CanvasGraph` connects nodes with edges. You own `nodes` and `edges` as plain data. Each node is a box with `ports`, and each edge joins an out port to an in port.
+
+```tsx
+<Canvas>
+  <CanvasGraph
+    nodes={nodes}
+    edges={edges}
+    onConnect={(edge) => setEdges((all) => [...all, edge])}
+    onDisconnect={(id) => setEdges((all) => all.filter((e) => e.id !== id))}
+    selectedEdge={selected}
+    onSelectEdge={setSelected}
+  >
+    {nodes.map((node) => (
+      <CanvasItem key={node.id} x={node.x} y={node.y} width={node.width} height={node.height}>
+        <NodeCard node={node} />
+        <CanvasPorts node={node} />
+      </CanvasItem>
+    ))}
+  </CanvasGraph>
+</Canvas>
+```
+
+- A port has a `direction` (`in` or `out`), a `side` (in ports on the left and out ports on the right by default), an `offset` along that side, an optional `type` and a `label`.
+- Drag from a port to connect. The loose end snaps to the nearest port that can take it, and the ports that can't take it dim. Dropping on empty canvas calls `onConnectEnd({ from, at })`, a place to offer "add a node here".
+- `canConnect` decides what may connect. The default, `defaultCanConnect`, takes out to in with matching types, never within one node or twice, and an in port holds one edge unless it is `multiple`.
+- Edges are computed from the node boxes, so they follow a drag with nothing to measure. `route` draws them as `curve`, `step` or `straight`. An edge's `state` of `active` animates a flow along it, and `error` draws it in the danger colour.
+- From the keyboard, Enter on a port starts a connection, the arrow keys choose the other end, Enter connects and Escape cancels. Edges are buttons: focus one to select it, and Delete removes it.
+- The maths is exported too: `portPoint`, `edgePath`, `routePath` and `graphBounds`.
+
 ## Geometry
 
 The maths is exported for your own tools and for tests: `resizeRect`, `rotateRect`, `snapRect`, `snapToGrid`, `rectsBounds`, `rectAABB`, `rectCorners`, `rectContainsPoint`, `rectFromPoints`, `mapRect`, `fitView`, `zoomAt`, `screenToWorld` and `worldToScreen`.
