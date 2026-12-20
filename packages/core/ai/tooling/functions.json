@@ -391,6 +391,13 @@
    "signature": "() => CanvasApi",
    "doc": "The canvas's camera controls, without re-rendering when the camera moves."
   },
+  "useCanvasGraph": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "hook",
+   "signature": "() => { nodes: GraphNode[]; connecting: Connecting | null; }",
+   "doc": "The graph's connecting state, from inside a `CanvasGraph`."
+  },
   "fitView": {
    "group": "canvas",
    "importFrom": "@once-ui-system/core/canvas",
@@ -518,6 +525,62 @@
    "kind": "function",
    "signature": "(view: CanvasView, zoom: number, at: CanvasPoint) => CanvasView",
    "doc": "The camera zoomed to `zoom`, keeping the screen point `at` over the same world point."
+  },
+  "defaultCanConnect": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(options: ConnectQuery) => boolean",
+   "doc": "The default rule: out to in, matching types (or either unset), not within one node, no edge twice, and an in port without `multiple` must be free."
+  },
+  "edgeId": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(from: GraphEnd, to: GraphEnd) => string",
+   "doc": "The id `CanvasGraph` proposes for a new edge."
+  },
+  "edgePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(edge: GraphEdge, nodes: GraphNode[], route?: EdgeRoute) => string | null",
+   "doc": "An edge's SVG path, or null when either end is missing."
+  },
+  "graphBounds": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(nodes: GraphNode[]) => CanvasRect | null",
+   "doc": "The box around every node, for `fitTo`."
+  },
+  "portOffset": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, port: GraphPort) => number",
+   "doc": "Where along its side (0 to 1) a port sits."
+  },
+  "portPoint": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, portId: string) => PortPoint | null",
+   "doc": "A port's world point and outward normal, turned with its node."
+  },
+  "portSide": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(port: GraphPort) => PortSide",
+   "doc": "The side a port sits on, with its default."
+  },
+  "routePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(a: PortPoint, b: PortPoint, route?: EdgeRoute) => string",
+   "doc": "An SVG path `d` from one port point to another."
   },
   "useCanvasDrag": {
    "group": "canvas",
@@ -2569,6 +2632,18 @@
    "apply": "!() => Promise<BillingState | void>",
    "success": "ReactNode"
   },
+  "ConnectQuery": {
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "nodes": "!GraphNode[]",
+   "edges": "!GraphEdge[]"
+  },
+  "Connecting": {
+   "origin": "!GraphEnd",
+   "point": "!CanvasPoint",
+   "target": "!GraphEnd | null",
+   "keyboard": "!boolean"
+  },
   "ConsentAvatar": [
    "{ src: string; unoptimized?: boolean | undefined; }",
    "{ value: string; }"
@@ -2660,6 +2735,11 @@
   "Dispatch": [
    "undefined",
    "(args?: any) => any"
+  ],
+  "EdgeRoute": [
+   "step",
+   "curve",
+   "straight"
   ],
   "ElementPicker": {
    "picking": "!boolean",
@@ -2768,6 +2848,36 @@
    "authors": "{ name: string; url?: string }[]",
    "robots": "string",
    "alternates": "{ canonical?: string; languages?: Record<string, string>; }"
+  },
+  "GraphEdge": {
+   "id": "!string",
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "label": "string",
+   "state": "\"idle\" | \"active\" | \"error\""
+  },
+  "GraphEnd": {
+   "node": "!string",
+   "port": "!string"
+  },
+  "GraphNode": {
+   "id": "!string",
+   "label": "string",
+   "ports": "!GraphPort[]",
+   "x": "!number",
+   "y": "!number",
+   "width": "!number",
+   "height": "!number",
+   "rotation": "number"
+  },
+  "GraphPort": {
+   "id": "!string",
+   "direction": "!\"in\" | \"out\"",
+   "side": "PortSide",
+   "offset": "number",
+   "type": "string",
+   "label": "string",
+   "multiple": "boolean"
   },
   "GroupKey": [
    "body",
@@ -3718,6 +3828,17 @@
    "usage": "string",
    "trialDays": "number"
   },
+  "PortPoint": {
+   "normal": "!CanvasPoint",
+   "x": "!number",
+   "y": "!number"
+  },
+  "PortSide": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
   "ProfilePatch": {
    "name": "string",
    "username": "string"

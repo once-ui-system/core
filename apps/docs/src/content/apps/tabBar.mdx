@@ -101,8 +101,10 @@ The bar sits over the page, so it leaves a `spacer` of its own height where it i
 
 `variant="floating"` draws the bar as a translucent pill a step in from the
 edges and the home indicator, the page showing through it, as Instagram's
-and iOS 26's bars do. The default, `docked`, runs edge to edge behind a
-hairline.
+and iOS 26's bars do. `variant="glass"` is the same pill in liquid glass, as
+`LiquidGlass` draws it: a lit rim and sheen in every browser, and the page
+bending at the edge in Chromium. The default, `docked`, runs edge to edge
+behind a hairline.
 
 `collapseOnScroll` gives a phone's screen to the content while the page
 scrolls down, and the first scroll up brings the bar back. `shrink` draws a
@@ -128,7 +130,7 @@ The bar is a `nav`; give it an `aria-label`. The current item carries `aria-curr
   describe={{
     showBelow: "Shown at and below this breakpoint, hidden above it. false shows it always.",
     spacer: "Leave room for the bar where it is rendered. Default true.",
-    variant: "docked (edge to edge) or floating (a translucent pill). Default docked.",
+    variant: "docked (edge to edge), floating (a translucent pill) or glass (the pill in liquid glass). Default docked.",
     collapseOnScroll: "While the page scrolls down: shrink (floating only; a docked bar hides), hide, or none. Default none.",
     hideOnScroll: "Same as collapseOnScroll=\"hide\".",
   }}
