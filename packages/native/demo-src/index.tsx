@@ -25,7 +25,8 @@ const screen =
   param === "photos" ||
   param === "photo-viewer" ||
   param === "gallery" ||
-  param === "colors"
+  param === "colors" ||
+  param === "reorder"
     ? param
     : "card";
 const root = document.getElementById("root");
