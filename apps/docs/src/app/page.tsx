@@ -57,7 +57,7 @@ export default function Home() {
                 border="brand-alpha-weak"
                 arrow={false}
                 paddingY="8"
-                href="https://github.com/once-ui-system/core/releases"
+                href="https://github.com/once-ui-system/core/blob/main/CHANGELOG.md"
               >
                 <Row vertical="center">
                   <StatusIndicator pulse size="s"/>
