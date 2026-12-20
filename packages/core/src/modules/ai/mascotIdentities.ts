@@ -159,8 +159,7 @@ export const MASCOT_IDENTITIES: readonly MascotIdentity[] = [
     handle: "stack",
     name: "Stack",
     owner: "dopler",
-    about:
-      "Once UI's tile eyes under two lit layers: the logo's bars floating as a halo.",
+    about: "Once UI's tile eyes under two lit layers: the logo's bars floating as a halo.",
     seed: "blue-block-tile-none-layers",
     look: {
       color: "#2d69fa",
