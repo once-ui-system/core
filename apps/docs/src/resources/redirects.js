@@ -76,7 +76,7 @@ export function applyPrefixMoves(slug) {
  * picks its destination (the public Chirio board, or ROADMAP.md before that).
  */
 export const retiredPages = [
-  { from: "changelog", to: "https://github.com/once-ui-system/core/releases" },
+  { from: "changelog", to: "https://github.com/once-ui-system/core/blob/main/CHANGELOG.md" },
   { from: "roadmap", to: "https://once-ui.com/roadmap" },
 ];
 

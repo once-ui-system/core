@@ -130,7 +130,7 @@ export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
     section: "Navigation",
     shortcut: [],
     keywords: "changelog, releases, versions, what changed",
-    href: "https://github.com/once-ui-system/core/releases",
+    href: "https://github.com/once-ui-system/core/blob/main/CHANGELOG.md",
     icon: "github",
   });
 
