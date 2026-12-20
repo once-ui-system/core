@@ -1,3 +1,5 @@
+@use "../styles/glass.scss" as glass;
+
 // The phone's bottom navigation (TabBar). Hidden above its breakpoint, where
 // a Sidebar is the navigation; the edges match the `s={{ hide: true }}`
 // classes and Sidebar's `mobileBelow` (max-width, inclusive).
@@ -80,6 +82,14 @@
     .item {
         border-radius: var(--radius-full);
     }
+}
+
+// Glass: the floating pill in liquid glass. The tint stays opaque enough that
+// page text under it doesn't read through; GlassFilter adds the bend.
+.bar.glass {
+    @include glass.surface;
+    --glass-tint-mix: 60%;
+    border-radius: var(--radius-full);
 }
 
 .spacer.floating {
