@@ -1,0 +1,94 @@
+---
+title: "Sortable"
+summary: "A list people reorder by holding a row, or touching its grip, and dragging it."
+updatedAt: "2026-12-20"
+docs: "once-ui/native/components/sortable.mdx"
+github: "packages/native/src/components/Sortable.tsx"
+navLabel: "Sortable"
+navIcon: "components"
+status: "unreleased"
+---
+
+`Sortable` makes a list reorderable: press and hold a row for a moment, then drag it. The other rows slide aside as it passes, or jump into place with reduce motion on. Like the [web Sortable](/components/sortable), it keeps no order of its own: it reports each move through `onReorder` and shows whatever order `items` holds.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { Sortable, SortableItem, Text } from "@once-ui-system/native";
+
+export function Sections() {
+  const [rows, setRows] = useState(["Starters", "Mains", "Desserts"]);
+  return (
+    <Sortable items={rows} label="Menu sections" onReorder={setRows}>
+      {rows.map((name) => (
+        <SortableItem key={name} id={name} label={name}>
+          <Text>{name}</Text>
+        </SortableItem>
+      ))}
+    </Sortable>
+  );
+}`,
+    language: "tsx",
+    label: "Sortable"
+  }
+]} />
+
+## With a grip
+
+With `handle`, a row moves only by its `SortableHandle`, and a touch on the grip lifts it at once with no press and hold. Use it when the rows hold their own buttons or switches, or sit in a scrolling list where a hold would get in the way.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<Sortable items={ids} handle onReorder={(next, { from, to }) => setRows(arrayMove(rows, from, to))}>
+  {rows.map((row) => (
+    <SortableItem key={row.id} id={row.id} label={row.name}>
+      <Row background="surface" radius="l" padding="12" vertical="center">
+        <Text style={{ flex: 1 }}>{row.name}</Text>
+        <SortableHandle />
+      </Row>
+    </SortableItem>
+  ))}
+</Sortable>`,
+    language: "tsx",
+    label: "Handle"
+  }
+]} />
+
+## Accessibility
+
+Every row carries screen reader actions, "Move up" and "Move down" ("Move left" and "Move right" with `direction="row"`), and each move is announced with the row's `label` and its new position. Pass `labels` for a translated interface.
+
+## Differences from the web
+
+- One list at a time: `group`, `name` and `onMove` are accepted for the same JSX, but a row does not move between lists.
+- No keyboard pick-up with Space: screen reader actions move rows instead.
+- Keep each `SortableItem` a direct child of `Sortable`, which measures the rows where they sit.
+
+## API reference
+
+### Sortable
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `string[]` | | The rows' ids in their current order. |
+| `onReorder` | `(items: string[], move: { id, from, to }) => void` | | Called with the new order after a drop or a screen reader move. |
+| `direction` | `"column" \| "row"` | `"column"` | `row` for a horizontal strip. |
+| `handle` | `boolean` | `false` | Drag only by a `SortableHandle`, at once. |
+| `disabled` | `boolean` | `false` | Turns dragging off. |
+| `label` | `string` | | The list's name in announcements. |
+| `labels` | `Partial<SortableLabels>` | | What screen readers hear. |
+| `gap` | `SpacingToken` | `"8"` | Space between rows. |
+
+### SortableItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | | The row's id, as in `items`. |
+| `label` | `string` | | What screen readers call the row. Defaults to its id. |
+| `disabled` | `boolean` | `false` | Keeps this row where it is. |
+
+`SortableHandle` takes IconButton props; its name is `labels.handle(label)`, "Reorder Starters" by default. `arrayMove(items, from, to)` returns the moved array.
