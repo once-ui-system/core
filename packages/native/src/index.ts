@@ -236,6 +236,20 @@ export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { SmartLink, type SmartLinkProps } from "./components/SmartLink";
+export {
+  arrayMove,
+  DEFAULT_SORTABLE_LABELS,
+  Sortable,
+  type SortableAnnouncement,
+  type SortableDirection,
+  SortableHandle,
+  type SortableHandleProps,
+  SortableItem,
+  type SortableItemProps,
+  type SortableLabels,
+  type SortableProps,
+  type SortableReorder,
+} from "./components/Sortable";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
 export {
   StatTile,

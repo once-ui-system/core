@@ -34,6 +34,7 @@ import { Menu } from "./Menu";
 import { Order } from "./Order";
 import { Photos } from "./Photos";
 import { Post } from "./Post";
+import { Reorder } from "./Reorder";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
@@ -169,7 +170,8 @@ export function App({
     | "photos"
     | "photo-viewer"
     | "gallery"
-    | "colors";
+    | "colors"
+    | "reorder";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -198,6 +200,8 @@ export function App({
           <Gallery />
         ) : screen === "photos" || screen === "photo-viewer" ? (
           <Photos open={screen === "photo-viewer"} />
+        ) : screen === "reorder" ? (
+          <Reorder />
         ) : screen === "colors" ? (
           <Colors />
         ) : screen === "inputs" ? (

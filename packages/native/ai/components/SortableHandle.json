@@ -1,0 +1,41 @@
+{
+ "name": "SortableHandle",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "The grip a row is dragged by, for a list with `handle`.",
+ "mixins": [
+  "IconButtonProps"
+ ],
+ "reactNative": [
+  "PressableProps"
+ ],
+ "props": {},
+ "resolvedMixins": {
+  "IconButtonProps": {
+   "style": "ViewStyle",
+   "onClick": "() => void",
+   "aria-label": "string",
+   "children": "ReactNode",
+   "disabled": "boolean",
+   "size": "TShirtSizes",
+   "variant": "ButtonVariant",
+   "loading": "boolean",
+   "corners": "ButtonCorners",
+   "tone": "Tone",
+   "rounded": "boolean",
+   "icon": "IconName",
+   "tooltip": "ReactNode",
+   "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\""
+  }
+ },
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "ButtonCorners": "\"none\" | \"top\" | \"right\" | \"bottom\" | \"left\" | \"top-left\" | \"top-right\" | \"bottom-right\" | \"bottom-left\"",
+  "ButtonVariant": "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"link\" | \"subtle\"",
+  "ColorScheme": "\"neutral\" | \"brand\" | \"accent\" | \"info\" | \"danger\" | \"warning\" | \"success\"",
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "Tone": "ColorScheme",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}
