@@ -763,6 +763,8 @@
   "SelectionBox": { "purpose": "Drag-to-select box on a Canvas", "tags": ["canvas"] },
   "CanvasAnchor": { "purpose": "Screen-sized content pinned to a world point", "tags": ["canvas"] },
   "CanvasOverlay": { "purpose": "Screen-space layer over a Canvas", "tags": ["canvas"] },
+  "CanvasGraph": { "purpose": "Nodes joined by edges on a Canvas; drag ports to connect", "tags": ["canvas"] },
+  "CanvasPorts": { "purpose": "A graph node's in and out ports", "tags": ["canvas"] },
   "Map": {
     "purpose": "Themed map on free tiles, React markers (needs maplibre-gl)",
     "tags": ["map", "location", "list"],

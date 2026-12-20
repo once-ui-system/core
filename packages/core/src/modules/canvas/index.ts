@@ -9,6 +9,8 @@ export type {
 export { Canvas, CanvasAnchor, CanvasOverlay, SelectionBox } from "./Canvas.js";
 export type { CanvasApi } from "./CanvasContext.js";
 export { useCanvas, useCanvasApi } from "./CanvasContext.js";
+export type { CanvasGraphLabels, CanvasGraphProps, CanvasPortsProps } from "./CanvasGraph.js";
+export { CanvasGraph, CanvasPorts, useCanvasGraph } from "./CanvasGraph.js";
 export type { CanvasItemProps } from "./CanvasItem.js";
 export { CanvasItem } from "./CanvasItem.js";
 export type {
@@ -41,6 +43,26 @@ export {
   worldToScreen,
   zoomAt,
 } from "./geometry.js";
+export type {
+  ConnectQuery,
+  EdgeRoute,
+  GraphEdge,
+  GraphEnd,
+  GraphNode,
+  GraphPort,
+  PortPoint,
+  PortSide,
+} from "./graph.js";
+export {
+  defaultCanConnect,
+  edgeId,
+  edgePath,
+  graphBounds,
+  portOffset,
+  portPoint,
+  portSide,
+  routePath,
+} from "./graph.js";
 export type { SnapGuidesProps } from "./SnapGuides.js";
 export { SnapGuides } from "./SnapGuides.js";
 export type {
