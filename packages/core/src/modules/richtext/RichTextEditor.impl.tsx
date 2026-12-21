@@ -3,7 +3,6 @@
 import { Placeholder } from "@tiptap/extensions";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
-import classNames from "clsx";
 import { useEffect, useId, useState } from "react";
 import { Button } from "../../components/Button.js";
 import { Column } from "../../components/Column.js";
@@ -13,6 +12,7 @@ import { Text } from "../../components/Text.js";
 import { ToggleButton } from "../../components/ToggleButton.js";
 import { createIcon } from "../../icons/renderIcon.js";
 import { useLabels } from "../../internal/localeLabels.js";
+import classNames from "../../utils/cx.js";
 import { toolIcons } from "./icons.js";
 import styles from "./RichTextEditor.module.scss";
 import type { RichTextEditorLabels, RichTextEditorProps, RichTextTool } from "./types.js";

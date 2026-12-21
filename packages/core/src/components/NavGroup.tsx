@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
 import type { IconName } from "../icons.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
+import classNames from "../utils/cx.js";
 import { Accordion } from "./Accordion.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";

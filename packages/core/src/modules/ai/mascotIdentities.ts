@@ -159,9 +159,8 @@ export const MASCOT_IDENTITIES: readonly MascotIdentity[] = [
     handle: "stack",
     name: "Stack",
     owner: "dopler",
-    about:
-      "The builder: Once UI's tile eyes under a hard hat. The hat stays a separate cap in the logo.",
-    seed: "blue-block-tile-none-hardhat",
+    about: "Once UI's tile eyes under two lit layers: the logo's bars floating as a halo.",
+    seed: "blue-block-tile-none-layers",
     look: {
       color: "#2d69fa",
       surface: "flat",
@@ -175,16 +174,14 @@ export const MASCOT_IDENTITIES: readonly MascotIdentity[] = [
     },
     layers: [
       {
-        d: "M54 74Q54 26 100 26Q146 26 146 74Z",
-        fill: "#f5b301",
+        d: "M57 44H143Q150 44 150 51Q150 58 143 58H57Q50 58 50 51Q50 44 57 44Z",
+        fill: "body",
+        opacity: 0.75,
       },
       {
-        d: "M100 25H100Q107 25 107 32V64Q107 71 100 71H100Q93 71 93 64V32Q93 25 100 25Z",
-        fill: "#ffd54d",
-      },
-      {
-        d: "M46.5 66H153.5Q160 66 160 72.5V72.5Q160 79 153.5 79H46.5Q40 79 40 72.5V72.5Q40 66 46.5 66Z",
-        fill: "#dc9a00",
+        d: "M68.5 22H131.5Q138 22 138 28.5Q138 35 131.5 35H68.5Q62 35 62 28.5Q62 22 68.5 22Z",
+        fill: "body",
+        opacity: 0.45,
       },
     ],
   },

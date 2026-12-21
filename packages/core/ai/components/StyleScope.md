@@ -10,6 +10,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 
 ```ts
 type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
+type EmphasisStyle = "solid" | "soft"
 // type NeutralColor is one of these strings: slate sand gray rose mint dusk
 // type SchemeRampWeight is one of these strings: 100 1200 200 300 400 500 600 700 800 900 1000 1100
 type SchemeScale = Partial< Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string> >
@@ -17,7 +18,7 @@ type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
-type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle }
+type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>
 type SurfaceStyle = "filled" | "translucent"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }

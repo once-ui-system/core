@@ -1,5 +1,14 @@
 "use client";
 
+import React, { useEffect, useState } from "react";
+import { Column } from "../../components/Column.js";
+import { DatePicker, type DateRange } from "../../components/DatePicker.js";
+import { Dropdown } from "../../components/Dropdown.js";
+import { IconButton } from "../../components/IconButton.js";
+import { Row } from "../../components/Row.js";
+import { Text } from "../../components/Text.js";
+import { ToggleButton } from "../../components/ToggleButton.js";
+import { DateConfig, PresetsConfig } from "./interfaces.js";
 import {
   endOfMonth,
   endOfWeek,
@@ -11,16 +20,7 @@ import {
   subMonths,
   subWeeks,
   subYears,
-} from "date-fns";
-import React, { useEffect, useState } from "react";
-import { Column } from "../../components/Column.js";
-import { DatePicker, type DateRange } from "../../components/DatePicker.js";
-import { Dropdown } from "../../components/Dropdown.js";
-import { IconButton } from "../../components/IconButton.js";
-import { Row } from "../../components/Row.js";
-import { Text } from "../../components/Text.js";
-import { ToggleButton } from "../../components/ToggleButton.js";
-import { DateConfig, PresetsConfig } from "./interfaces.js";
+} from "./utils/dates.js";
 
 interface ChartHeaderProps
   extends Omit<React.ComponentProps<typeof Column>, "title" | "description"> {

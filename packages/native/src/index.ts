@@ -39,6 +39,11 @@ export {
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
 export {
+  ColorPicker,
+  type ColorPickerLabels,
+  type ColorPickerProps,
+} from "./components/ColorPicker";
+export {
   Combobox,
   type ComboboxLabels,
   type ComboboxOption,
@@ -74,6 +79,7 @@ export {
   formatChatTime,
   formatRelativeChatTime,
 } from "./components/chatTime";
+export type { ColorFormat } from "./components/colorPickerMath";
 export {
   DateInput,
   type DateInputProps,
@@ -230,6 +236,20 @@ export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
 export { SmartLink, type SmartLinkProps } from "./components/SmartLink";
+export {
+  arrayMove,
+  DEFAULT_SORTABLE_LABELS,
+  Sortable,
+  type SortableAnnouncement,
+  type SortableDirection,
+  SortableHandle,
+  type SortableHandleProps,
+  SortableItem,
+  type SortableItemProps,
+  type SortableLabels,
+  type SortableProps,
+  type SortableReorder,
+} from "./components/Sortable";
 export { Spinner, type SpinnerProps } from "./components/Spinner";
 export {
   StatTile,
@@ -239,6 +259,12 @@ export {
   type StatTilesProps,
 } from "./components/StatTile";
 export { StatusIndicator, type StatusIndicatorProps } from "./components/StatusIndicator";
+export {
+  StyleScope,
+  type StyleScopeConfig,
+  type StyleScopeFonts,
+  type StyleScopeProps,
+} from "./components/StyleScope";
 export { Switch, type SwitchProps } from "./components/Switch";
 export type { Length, SpacingValue } from "./components/spacing";
 export {

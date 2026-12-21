@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "publishConfig": {
     "access": "public"
   },
@@ -672,9 +672,7 @@
     "generate-runtime-catalog": "node scripts/generate-runtime-catalog.cjs"
   },
   "dependencies": {
-    "@floating-ui/react-dom": "^2.1.9",
-    "clsx": "^2.1.1",
-    "date-fns": "^4.4.0"
+    "@floating-ui/react-dom": "^2.1.9"
   },
   "peerDependencies": {
     "@tiptap/extensions": "^3.0.0",
@@ -749,27 +747,29 @@
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@tiptap/core": "^3.35.2",
-    "@tiptap/extensions": "^3.35.2",
-    "@tiptap/pm": "^3.35.2",
-    "@tiptap/react": "^3.35.2",
-    "@tiptap/starter-kit": "^3.35.2",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "@types/node": "26.6.12",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@types/three": "0.186.0",
     "@vitest/ui": "^4.1.12",
     "axe-core": "^4.14.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "esbuild": "0.28.2",
     "jsdom": "^30.0.0",
-    "maplibre-gl": "^6.22.0",
+    "maplibre-gl": "^6.23.0",
     "publint": "^0.3.25",
     "react-icons": "^5.7.0",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "sass": "^1.109.0",
     "three": "0.186.1",
     "typescript": "6.0.3",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.12",
     "zod": "^4.6.7"
   },

@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import dirStyles from "../internal/Direction.module.scss";
 import { useLabels } from "../internal/localeLabels.js";
 import { pageCount, paginationItems } from "../internal/pagination.js";
 import type { TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Button } from "./Button.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./Pagination.module.scss";

@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useEffect } from "react";
 import type { IconName } from "../icons.js";
@@ -8,6 +7,7 @@ import type { LeafProps } from "../interfaces.js";
 import { defaultButtonTone } from "../internal/buttonTone.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
 import type { Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { dev } from "../utils/devLogger.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import type { ButtonVariant } from "./Button.js";

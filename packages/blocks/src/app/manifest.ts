@@ -22,12 +22,35 @@ export type AppLabel = string;
 export type AppCapability = string | string[];
 
 /** One row of the nav. */
+/** The hues a launcher icon takes, core's palette names. */
+export const appHues = [
+  "blue",
+  "indigo",
+  "violet",
+  "magenta",
+  "pink",
+  "red",
+  "orange",
+  "yellow",
+  "moss",
+  "green",
+  "emerald",
+  "aqua",
+  "cyan",
+] as const;
+export type AppHue = (typeof appHues)[number];
+
 export interface AppNavItem {
   /** Stays when entries move; the phone tab bar and `commands` name it. */
   id: string;
   label: AppLabel;
   /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
   icon: string;
+  /**
+   * The icon's colour on the phone's launcher (`phone.moreLook: "launcher"`):
+   * a hue such as `yellow` or `blue`. Left out, the rows take turns.
+   */
+  hue?: AppHue;
   /** The page. `{workspace}` is filled in with the current workspace. */
   href: string;
   /** More path prefixes that select this row (`"/{workspace}/audience"`). */
@@ -124,6 +147,7 @@ export const appAppearanceValues = {
   border: ["conservative", "rounded", "playful"],
   mobileSize: ["15", "16", "17", "18"],
   tint: ["neutral", "brand", "accent"],
+  emphasis: ["soft", "solid"],
 } as const;
 
 export type AppTheme = (typeof appAppearanceValues.theme)[number];
@@ -132,12 +156,13 @@ export type AppScaling = (typeof appAppearanceValues.scaling)[number];
 export type AppBorder = (typeof appAppearanceValues.border)[number];
 export type AppMobileSize = (typeof appAppearanceValues.mobileSize)[number];
 export type AppTint = (typeof appAppearanceValues.tint)[number];
+export type AppEmphasis = (typeof appAppearanceValues.emphasis)[number];
 
 /**
  * The look the app starts with and the few settings people may change: a
  * small, fixed set, so apps keep looking like themselves. The choice is
  * written to `<html>` as `data-theme`, `data-density`, `data-scaling`,
- * `data-border`, `data-mobile-size` and `data-tint`, which ThemeInit applies before the
+ * `data-border`, `data-mobile-size`, `data-tint` and `data-emphasis`, which ThemeInit applies before the
  * first paint.
  */
 export interface AppAppearanceSpec {
@@ -156,6 +181,8 @@ export interface AppAppearanceSpec {
    * or the accent. Left out, they stay grey.
    */
   tint?: AppAppearanceSetting<AppTint>;
+  /** How they carry it: `soft` (default) a faint tile, `solid` filled; bars fill solid too. */
+  emphasis?: AppAppearanceSetting<AppEmphasis>;
   /**
    * An accent by name, from the app's own short list: the app maps each name
    * to a seed. Never a free colour.
@@ -168,17 +195,40 @@ export interface AppAppearanceSpec {
   persist?: "local" | "account";
 }
 
+/** What a loading app shows: the app's mascot hopping, its logo drawing in, a spinner, or nothing. */
+export type AppSplashKind = "mascot" | "logo" | "spinner";
+
+export interface AppEntrySpec {
+  /**
+   * Who gets the app at `/`. `app` (the default): someone with a session
+   * cookie gets the start page at the same URL, everyone else (crawlers
+   * included) the landing page. `landing`: `/` is always the landing page.
+   */
+  signedIn?: "app" | "landing";
+  /** Where people with a session read the landing page; visitors get a permanent redirect to `/`. `"/home"` by default. */
+  landing?: string;
+  /** The page `/` becomes for people with a session: it checks the session for real and plays the splash. `"/start"` by default. */
+  start?: string;
+  /** `mascot` by default (the app's mascot, seeded by its name); `false` goes straight to the app. */
+  splash?: AppSplashKind | false;
+  /** The least the splash shows, in ms, so it reads as an intro and not a flash. 1200 by default. */
+  minSplash?: number;
+}
+
+/** Who the app is: its name, mark and home. */
+export interface AppIdentity {
+  name: string;
+  /** An image path for the mark; left out, the name's monogram. */
+  logo?: string;
+  /** Where the logo and Home go. */
+  home: string;
+}
+
 export interface AppManifest {
   /** `https://once-ui.com/schema/app.v1.json`, so editors validate the file. */
   $schema?: string;
   version: typeof appManifestVersion;
-  app: {
-    name: string;
-    /** An image path for the mark; left out, the name's monogram. */
-    logo?: string;
-    /** Where the logo and Home go. */
-    home: string;
-  };
+  app: AppIdentity;
   appearance?: AppAppearanceSpec;
   /** Roles from lowest to highest, for `role` on nav entries. */
   roles?: string[];
@@ -200,6 +250,12 @@ export interface AppManifest {
     /** Where pending onboarding goes. */
     onboarding?: string;
   };
+  /**
+   * What `/` is: the landing page for visitors, the app for people with a
+   * session. `appEntryRoute` decides it in the app's proxy; `AppSplash` plays
+   * on the start page while the app loads.
+   */
+  entry?: AppEntrySpec;
   nav: {
     /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
@@ -210,7 +266,14 @@ export interface AppManifest {
   /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
   phone?: {
     tabBar: string[];
+    /** More: `true` a sheet, unset the rail, `false` none. */
     more?: boolean;
+    /**
+     * How More opens: `sheet` (default), a bottom sheet of small tiles, or
+     * `launcher`, a page of big tiles with coloured icons and a search field
+     * over the bar.
+     */
+    moreLook?: "sheet" | "launcher";
     /** `floating` (default, a pill) or `docked`. */
     style?: "floating" | "docked";
     /** Scrolling down: `shrink` (default), `hide` or `none`. */
@@ -258,6 +321,7 @@ export const appManifestKeys = [
   "roles",
   "workspaces",
   "auth",
+  "entry",
   "nav",
   "phone",
   "commands",

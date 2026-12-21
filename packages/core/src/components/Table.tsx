@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   isValidElement,
@@ -21,6 +20,7 @@ import { useLabels } from "../internal/localeLabels.js";
 import { pageCount } from "../internal/pagination.js";
 import { useScrollableTabStop } from "../internal/scrollableTabStop.js";
 import type { Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import { dev } from "../utils/devLogger.js";
 import { tokenLength, withTokenLengths } from "../utils/layoutClasses.js";
 import { Button } from "./Button.js";

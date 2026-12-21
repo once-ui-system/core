@@ -54,6 +54,11 @@
     "tags": ["auth", "forms", "app"],
     "pairsWith": ["AppShell", "SettingsDialog"]
   },
+  "AppSplash": {
+    "purpose": "Opening splash from app.json's entry: mascot, logo or spinner",
+    "tags": ["feedback", "app"],
+    "pairsWith": ["AppShell", "MascotLoader"]
+  },
   "AlarmList": {
     "purpose": "Alarms in working order with priority, state in words and Acknowledge",
     "tags": ["data", "feedback"],
@@ -755,6 +760,11 @@
     "tags": ["ai", "settings"],
     "pairsWith": ["MascotPanelRoot"]
   },
+  "StateArtProvider": {
+    "purpose": "Sets what each EmptyState kind shows, e.g. the app mascot (mascotStateArt)",
+    "tags": ["provider"],
+    "pairsWith": ["EmptyState"]
+  },
   "TransformHandles": {
     "purpose": "Resize and rotate handles for a canvas selection",
     "tags": ["canvas"]
@@ -763,6 +773,11 @@
   "SelectionBox": { "purpose": "Drag-to-select box on a Canvas", "tags": ["canvas"] },
   "CanvasAnchor": { "purpose": "Screen-sized content pinned to a world point", "tags": ["canvas"] },
   "CanvasOverlay": { "purpose": "Screen-space layer over a Canvas", "tags": ["canvas"] },
+  "CanvasGraph": {
+    "purpose": "Nodes joined by edges on a Canvas; drag ports to connect",
+    "tags": ["canvas"]
+  },
+  "CanvasPorts": { "purpose": "A graph node's in and out ports", "tags": ["canvas"] },
   "Map": {
     "purpose": "Themed map on free tiles, React markers (needs maplibre-gl)",
     "tags": ["map", "location", "list"],

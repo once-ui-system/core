@@ -1,6 +1,6 @@
-import classNames from "clsx";
 import React from "react";
 import type { FlexPropsOf } from "../interfaces.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 
 interface ListProps extends Omit<FlexPropsOf<"ul">, "ref"> {

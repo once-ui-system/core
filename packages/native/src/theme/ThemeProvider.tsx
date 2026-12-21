@@ -200,6 +200,11 @@ export function useThemeChoice(): ThemeChoice {
   );
 }
 
+/** Puts a theme made from the one around it (a StyleScope) under `children`. */
+export function ThemeScope({ value, children }: { value: OnceTheme; children: ReactNode }) {
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
 /** The resolved theme. Outside a `ThemeProvider`, core's defaults in dark. */
 export function useTheme(): OnceTheme {
   const context = useContext(ThemeContext);

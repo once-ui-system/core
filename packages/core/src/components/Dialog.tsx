@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useId, useRef } from "react";
 import ReactDOM from "react-dom";
 import { OVERLAY_EXEMPT_ATTR, useOverlay } from "../internal/useOverlay.js";
+import classNames from "../utils/cx.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
 import styles from "./Dialog.module.scss";

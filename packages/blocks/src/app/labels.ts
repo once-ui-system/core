@@ -23,6 +23,7 @@ export interface AppShellLabels {
   mobileSize: string;
   border: string;
   tint: string;
+  emphasis: string;
   accent: string;
   pages: string;
   workspaces: string;
@@ -54,6 +55,7 @@ export const defaultAppShellLabels: AppShellLabels = {
   mobileSize: "Text size on phones",
   border: "Corners",
   tint: "Highlight",
+  emphasis: "Highlight style",
   accent: "Accent",
   pages: "Pages",
   workspaces: "Workspaces",
@@ -80,6 +82,8 @@ export const defaultAppShellLabels: AppShellLabels = {
     neutral: "Neutral",
     brand: "Brand",
     accent: "Accent",
+    soft: "Soft",
+    solid: "Solid",
   },
 };
 
@@ -107,6 +111,7 @@ export const appShellLabelsHu: AppShellLabels = {
   mobileSize: "Szövegméret telefonon",
   border: "Sarkok",
   tint: "Kijelölés színe",
+  emphasis: "Kijelölés stílusa",
   accent: "Kiemelőszín",
   pages: "Oldalak",
   workspaces: "Munkaterületek",
@@ -133,5 +138,7 @@ export const appShellLabelsHu: AppShellLabels = {
     neutral: "Semleges",
     brand: "Márkaszín",
     accent: "Kiemelőszín",
+    soft: "Halvány",
+    solid: "Telt",
   },
 };

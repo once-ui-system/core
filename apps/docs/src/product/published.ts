@@ -38,10 +38,38 @@ type Lookup = PublishedPackage | "unpublished" | null;
 
 const lookups = new Map<string, { at: number; pending: Promise<Lookup> }>();
 
+/** Whichever of `latest` and `next` is the newer version. */
+const NEWEST = "newest";
+
 function distTag(platform: Platform): string {
-  // The web docs follow the docs version; other platforms version on their
-  // own and read `latest`.
-  return platform.id === "web" ? (currentVersion.npmTag ?? "latest") : "latest";
+  // The web docs follow the docs version. Other platforms version on their
+  // own and read the newest of `latest` and `next`: native ships its betas on
+  // `next`, which `npm i <package>@next` installs today.
+  return platform.id === "web" ? (currentVersion.npmTag ?? "latest") : NEWEST;
+}
+
+/** Semver order, prereleases before their release (0.2.0-beta.3 < 0.2.0). */
+export function compareVersions(a: string, b: string): number {
+  const split = (v: string) => {
+    const [core, pre] = v.split("-", 2) as [string, string | undefined];
+    return { nums: core.split(".").map(Number), pre };
+  };
+  const x = split(a);
+  const y = split(b);
+  for (let i = 0; i < 3; i++) {
+    const d = (x.nums[i] ?? 0) - (y.nums[i] ?? 0);
+    if (d) return d;
+  }
+  if (x.pre === y.pre) return 0;
+  if (x.pre === undefined) return 1;
+  if (y.pre === undefined) return -1;
+  return x.pre.localeCompare(y.pre, "en", { numeric: true });
+}
+
+function taggedVersion(tags: Record<string, string> | undefined, tag: string): string | undefined {
+  if (tag !== NEWEST) return tags?.[tag];
+  const found = [tags?.latest, tags?.next].filter((v): v is string => Boolean(v));
+  return found.sort(compareVersions).at(-1);
 }
 
 /**
@@ -101,7 +129,7 @@ async function readPublished(name: string, tag: string): Promise<Lookup> {
     "dist-tags"?: Record<string, string>;
     versions?: Record<string, { dist?: { tarball?: string } }>;
   };
-  const version = doc["dist-tags"]?.[tag];
+  const version = taggedVersion(doc["dist-tags"], tag);
   if (!version) return "unpublished";
   const tarball = doc.versions?.[version]?.dist?.tarball;
   if (!tarball) throw new Error(`no tarball for ${version}`);

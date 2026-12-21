@@ -1,6 +1,6 @@
-import classNames from "clsx";
 import React, { ReactNode } from "react";
 import type { LeafPropsOf } from "../interfaces.js";
+import classNames from "../utils/cx.js";
 import { Flex } from "./Flex.js";
 import styles from "./InlineCode.module.scss";
 

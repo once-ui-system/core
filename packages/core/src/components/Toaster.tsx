@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLayout } from "../contexts/LayoutProvider.js";
 import { ToastPosition, Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Row } from "./Row.js";
 import type { Toast as ToastComponent } from "./Toast.js";

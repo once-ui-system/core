@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import { Avatar, type AvatarProps } from "../../components/Avatar.js";
@@ -9,6 +8,7 @@ import { ElementType } from "../../components/ElementType.js";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { VisuallyHidden } from "../../components/VisuallyHidden.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Chat.module.scss";
 import { type ChatTime, renderChatTime } from "./chatTime.js";
 

@@ -8,24 +8,75 @@ import {
   Icon,
   Row,
   SegmentedControl,
-  StatusIndicator,
+  StatTile,
+  StatTiles,
   Table,
   Tag,
   Text,
   useInViewport,
 } from "@once-ui-system/core";
-import { CountFx, RevealFx } from "@once-ui-system/fx";
+import { CountFx } from "@once-ui-system/fx";
 /**
  * Gold example: dashboard
  * Target: KPI stat row, chart placeholders, recent activity table
  */
 import { useEffect, useRef, useState } from "react";
 
-const stats = [
-  { label: "Revenue", value: 128400, prefix: "$", change: "+12.4%", up: true },
-  { label: "Active users", value: 2847, change: "+8.1%", up: true },
-  { label: "Churn rate", value: 2.1, suffix: "%", change: "−0.3%", up: true },
-  { label: "Support tickets", value: 34, change: "+4", up: false },
+const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+const count = (n: number) => Math.round(n).toLocaleString("en-US");
+
+const stats: {
+  label: string;
+  value: number;
+  format: (n: number) => string;
+  change: string;
+  direction: "up" | "down";
+  good: boolean;
+  hint: string;
+  href: string;
+  tone?: "danger" | "warning";
+}[] = [
+  {
+    label: "Revenue",
+    value: 128400,
+    format: money,
+    change: "+12.4%",
+    direction: "up",
+    good: true,
+    hint: "vs last 7 days",
+    href: "/revenue",
+  },
+  {
+    label: "Active users",
+    value: 2847,
+    format: count,
+    change: "+8.1%",
+    direction: "up",
+    good: true,
+    hint: "signed in this week",
+    href: "/users",
+  },
+  {
+    label: "Churn rate",
+    value: 2.1,
+    format: (n) => `${n.toFixed(1)}%`,
+    change: "−0.3 pt",
+    direction: "down",
+    good: true,
+    hint: "of paying teams",
+    href: "/churn",
+  },
+  {
+    label: "Open tickets",
+    value: 34,
+    format: count,
+    change: "+4",
+    direction: "up",
+    good: false,
+    hint: "6 waiting over a day",
+    href: "/support",
+    tone: "warning",
+  },
 ];
 
 // Rows as arrays of cells: each column shows the cell at its position.
@@ -103,36 +154,32 @@ export function DashboardExample() {
           />
         </Row>
 
-        <Grid ref={statsRef} columns="4" gap="16" m={{ columns: 2 }} s={{ columns: 1 }}>
-          {stats.map((stat, index) => (
-            <RevealFx key={stat.label} fill revealed={seen} translateY="8" delay={index * 100}>
-              <Column background="surface" border radius="l" padding="24" gap="16">
-                <Row fillWidth horizontal="between" vertical="center">
-                  <Text textVariant="label-default-s" onBackground="neutral-weak">
-                    {stat.label}
-                  </Text>
-                  <StatusIndicator scheme={stat.up ? "green" : "orange"} />
-                </Row>
-                <Row vertical="end" gap="4">
-                  {stat.prefix && <Text textVariant="display-strong-xs">{stat.prefix}</Text>}
-                  <CountFx
-                    textVariant="display-strong-xs"
-                    value={seen ? stat.value : 0}
-                    duration={1200}
-                    separator=","
-                  />
-                  {stat.suffix && <Text textVariant="display-strong-xs">{stat.suffix}</Text>}
-                </Row>
-                <Text
-                  textVariant="label-default-s"
-                  onBackground={stat.up ? "success-medium" : "warning-medium"}
-                >
-                  {stat.change}
-                </Text>
-              </Column>
-            </RevealFx>
+        {/* Key figures: StatTiles of StatTile. The one that needs attention
+            takes a tone; the rest stay plain, so it stands out. */}
+        <StatTiles ref={statsRef}>
+          {stats.map((stat) => (
+            <StatTile
+              key={stat.label}
+              label={stat.label}
+              href={stat.href}
+              tone={stat.tone}
+              hint={stat.hint}
+              delta={{
+                label: stat.change,
+                direction: stat.direction,
+                tone: stat.good ? "success" : "danger",
+              }}
+              value={
+                <CountFx
+                  textVariant="display-strong-xs"
+                  value={seen ? stat.value : 0}
+                  format={stat.format}
+                  duration={1200}
+                />
+              }
+            />
           ))}
-        </Grid>
+        </StatTiles>
 
         <Grid columns="2" gap="24" s={{ columns: 1 }}>
           <Column background="surface" border radius="l" padding="24" gap="16" minHeight="32rem">

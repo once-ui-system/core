@@ -26,6 +26,7 @@ import { Assistant } from "./Assistant";
 import { Booking, Calendar } from "./Booking";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
+import { Colors } from "./Colors";
 import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
 import { Inputs } from "./Inputs";
@@ -33,6 +34,8 @@ import { Menu } from "./Menu";
 import { Order } from "./Order";
 import { Photos } from "./Photos";
 import { Post } from "./Post";
+import { Reorder } from "./Reorder";
+import { Scopes } from "./Scopes";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
@@ -167,7 +170,10 @@ export function App({
     | "inputs"
     | "photos"
     | "photo-viewer"
-    | "gallery";
+    | "gallery"
+    | "colors"
+    | "reorder"
+    | "scopes";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -196,6 +202,12 @@ export function App({
           <Gallery />
         ) : screen === "photos" || screen === "photo-viewer" ? (
           <Photos open={screen === "photo-viewer"} />
+        ) : screen === "scopes" ? (
+          <Scopes />
+        ) : screen === "reorder" ? (
+          <Reorder />
+        ) : screen === "colors" ? (
+          <Colors />
         ) : screen === "inputs" ? (
           <Inputs />
         ) : screen === "workspaces" ? (

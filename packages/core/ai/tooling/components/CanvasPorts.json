@@ -1,0 +1,40 @@
+{
+ "name": "CanvasPorts",
+ "group": "canvas",
+ "importFrom": "@once-ui-system/core/canvas",
+ "props": {
+  "node": "!GraphNode",
+  "showLabels": "boolean = true"
+ },
+ "tags": [
+  "canvas"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "GraphNode": {
+   "id": "!string",
+   "label": "string",
+   "ports": "!GraphPort[]",
+   "x": "!number",
+   "y": "!number",
+   "width": "!number",
+   "height": "!number",
+   "rotation": "number"
+  },
+  "GraphPort": {
+   "id": "!string",
+   "direction": "!\"in\" | \"out\"",
+   "side": "PortSide",
+   "offset": "number",
+   "type": "string",
+   "label": "string",
+   "multiple": "boolean"
+  },
+  "PortSide": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ]
+ }
+}

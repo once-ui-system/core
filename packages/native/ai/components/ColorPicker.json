@@ -1,0 +1,27 @@
+{
+ "name": "ColorPicker",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A saturation and brightness area, a hue track and an opacity track that follow the finger, a field that reads and writes hex, RGB or OKLCH, and the theme's colours and your own as swatches.",
+ "mixins": [],
+ "props": {
+  "value": "string",
+  "defaultValue": "string = \"#808080\"",
+  "onValueChange": "(value: string) => void",
+  "onValueCommit": "(value: string) => void",
+  "supportAlpha": "boolean = false",
+  "format": "ColorFormat",
+  "onFormatChange": "(format: ColorFormat) => void",
+  "swatches": "string[]",
+  "themeSwatches": "boolean = true",
+  "eyeDropper": "boolean",
+  "disabled": "boolean = false",
+  "labels": "ColorPickerLabels",
+  "style": "ViewStyle",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "ColorFormat": "\"hex\" | \"rgb\" | \"oklch\"",
+  "ColorPickerLabels": "{ area?: string; hue?: string; alpha?: string; eyeDropper?: string; format?: string; red?: string; green?: string; blue?: string; swatches?: string; brand?: string; accent?: string; neutral?: string }"
+ }
+}

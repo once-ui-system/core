@@ -19,6 +19,15 @@
   overflow: visible;
 }
 
+/* `data-emphasis="solid"` on the page or a scope: bars fill solid (the
+   gradient's stops at full strength). A chart with its own `variant` keeps it. */
+:global([data-emphasis="solid"])
+  .svg:not(:global([data-emphasis="solid"] [data-emphasis="soft"] *))
+  [data-emphasis-fill]
+  stop {
+  stop-opacity: 1;
+}
+
 /* Before the plot is measured the SVG stretches to its box; strokes keep their width. */
 .svg :is(path, line, rect, circle) {
   vector-effect: non-scaling-stroke;

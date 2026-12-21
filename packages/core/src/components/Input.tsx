@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import {
   type InputHTMLAttributes,
@@ -15,6 +14,7 @@ import type { LeafProps } from "../interfaces.js";
 import { typeInto, useAgentControl, useOwnRef } from "../internal/agentRegistry.js";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import type { FieldSize } from "../types.js";
+import classNames from "../utils/cx.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import { Column } from "./Column.js";
 import { useControlRadius } from "./ControlLabelContext.js";

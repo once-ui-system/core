@@ -43,15 +43,15 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "tar": "^8.1.8"
+    "tar": "^8.1.12"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
     "@once-ui-system/blocks": "workspace:*",
-    "@types/node": "26.1.2",
-    "rimraf": "^6.1.5",
+    "@types/node": "26.6.12",
+    "rimraf": "^6.1.6",
     "typescript": "6.0.3",
-    "vite": "^7.3.7",
+    "vite": "^7.3.8",
     "vitest": "^4.1.12"
   }
 }

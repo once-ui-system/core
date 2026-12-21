@@ -1,0 +1,30 @@
+{
+ "name": "StateArtProvider",
+ "group": "contexts",
+ "props": {
+  "art": "!StateArt | null",
+  "children": "!ReactNode"
+ },
+ "tags": [
+  "provider"
+ ],
+ "pairsWith": [
+  "EmptyState"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "StateArt": "(kind: StateKind, size: StateArtSize) => ReactNode",
+  "StateArtSize": [
+   "s",
+   "l",
+   "m"
+  ],
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
+  ]
+ }
+}

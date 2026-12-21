@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import {
   type ComponentProps,
   createElement,
@@ -10,6 +9,7 @@ import {
   useMemo,
 } from "react";
 import { Column } from "../../components/Column.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Markdown.module.scss";
 import {
   MdxBlockQuote,

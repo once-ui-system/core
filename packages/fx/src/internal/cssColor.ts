@@ -91,9 +91,10 @@ export function cssColor(value: string, prefix = ""): string {
   }
   if (prefix && DATA_HUES.has(v)) return `var(--${prefix}${v})`;
   // In a chart, `brand` and `accent` are the theme's colours at the step the
-  // palette hues are drawn at, so they sit with them in light and dark. A bare
-  // tone was `var(--data-brand)` before, which no theme defines.
-  if (prefix && THEME_HUES.has(v)) return `var(--function-${v}-400)`;
+  // palette hues are drawn at, so they sit with them in light and dark.
+  // --data-brand / --data-accent (theme tokens) keep that step readable on
+  // the theme's surfaces: a navy brand is lightened on a dark page.
+  if (prefix && THEME_HUES.has(v)) return `var(--data-${v}, var(--function-${v}-400))`;
   if (isRawColor(v)) return v;
   if (v.startsWith("--")) return `var(${v})`;
   const short = TONE_WEIGHT.exec(v);

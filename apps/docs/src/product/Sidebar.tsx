@@ -252,7 +252,7 @@ const SidebarContent: React.FC<{
           />
         )}
         <ResourceLink
-          href="https://github.com/once-ui-system/core/releases"
+          href="https://github.com/once-ui-system/core/blob/main/CHANGELOG.md"
           icon="github"
           label="Changelog"
           pathname={pathname}

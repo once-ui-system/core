@@ -1,0 +1,16 @@
+{
+ "name": "SortableItem",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "One row of a Sortable.",
+ "mixins": [],
+ "props": {
+  "id": "!string",
+  "label": "string",
+  "disabled": "boolean = false",
+  "style": "ViewStyle",
+  "testID": "string",
+  "children": "ReactNode"
+ },
+ "resolvedMixins": {},
+ "types": {}
+}
