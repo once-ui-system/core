@@ -130,7 +130,7 @@ export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
     section: "Navigation",
     shortcut: [],
     keywords: "changelog, releases, versions, what changed",
-    href: "https://github.com/once-ui-system/core/releases",
+    href: "https://github.com/once-ui-system/core/blob/main/CHANGELOG.md",
     icon: "github",
   });
 
@@ -311,7 +311,6 @@ export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
                   close: "Close",
                 }}
               />
-              <AccountMenu sessionUrl={sessionUrl} site={account.site} />
             </Row>
             <ThemeSwitcher style={{ scale: 0.85 }} />
             <Line vert height="20" marginRight="8" s={{ hide: true }} />
@@ -319,6 +318,10 @@ export function Header({ sessionUrl }: { sessionUrl?: string } = {}) {
             <Button href="https://once-ui.com" size="s">
               Open Once UI
             </Button>
+            {/* The account sits at the far right, beside the CTA. */}
+            <Row vertical="center" s={{ hide: true }}>
+              <AccountMenu sessionUrl={sessionUrl} site={account.site} />
+            </Row>
           </Row>
         </Row>
       </Flex>

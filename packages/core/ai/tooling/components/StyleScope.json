@@ -148,6 +148,10 @@
    "playful",
    "sharp"
   ],
+  "EmphasisStyle": [
+   "solid",
+   "soft"
+  ],
   "NeutralColor": [
    "slate",
    "sand",
@@ -218,7 +222,8 @@
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
-   "tint": "TintStyle"
+   "tint": "TintStyle",
+   "emphasis": "EmphasisStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "SurfaceStyle": [

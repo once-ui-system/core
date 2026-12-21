@@ -361,7 +361,7 @@ Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix?: ReactNode
+- prefix, suffix?: ReactNode
 - badge?: number | ReactNode
 - indicator?: boolean
 - truncate?: boolean = true

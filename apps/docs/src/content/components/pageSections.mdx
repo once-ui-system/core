@@ -266,7 +266,51 @@ Plans side by side. `features` is a string with one feature per line.
 />
 
 Layouts (`pricingLayouts`): `cards` (default), `list`. `price` is shown as
-written, so include the currency.
+written, so include the currency. The highlighted plan sits on a slow brand
+glow (a `GradientFx`) with a stronger edge; on a section backdrop it keeps the
+edge and the lift only.
+
+## Backdrops, spacing and alignment
+
+Every section takes `backdrop`, `spacing` and `align`. `backdrop="panel"` frames
+the section on a surface, `"gradient"` sets it on a slow `GradientFx` in the
+theme's brand and accent colours, and `"aurora"` on GradientFx's aurora preset,
+with the section in the dark theme whatever the page's. A backdrop is a rounded
+frame the width of the content, with the content inset by `spacing` (`"s"`,
+`"m"`, `"l"`), which also sets the room between the header and the content.
+`align="center"` centres the eyebrow, headline and lead. Give one or two
+sections a page a backdrop: the pricing and the closing call to action.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="24"
+  preview={
+    <PricingSection
+      backdrop="aurora"
+      align="center"
+      spacing="l"
+      title="Pricing"
+      items={[
+        { name: "Studio", price: "€19", period: "/ month", description: "For one person.", features: "One site\nEmail support", ctaLabel: "Start", ctaHref: "#" },
+        { name: "Team", price: "€49", period: "/ month", description: "For a small team.", features: "Five sites\nPriority support\nShared library", ctaLabel: "Start", ctaHref: "#", badge: "Popular", highlighted: true },
+        { name: "Agency", price: "€99", period: "/ month", description: "For client work.", features: "Unlimited sites\nClient handover", ctaLabel: "Talk to us", ctaHref: "#" },
+      ]}
+    />
+  }
+  codes={[
+    {
+      code:
+`<PricingSection backdrop="aurora" align="center" spacing="l" title="Pricing" items={plans} />
+<CtaSection backdrop="gradient" title="Ready when you are" primaryLabel="Get in touch" primaryHref="/contact" />`,
+      language: "tsx",
+      label: "Backdrops"
+    }
+  ]}
+/>
+
+The call to action's `banner` and `split` layouts drop their own frame on a
+backdrop, so the section is framed once.
 
 ## FaqSection
 
@@ -683,7 +727,7 @@ and `isSectionType(value)` checks a stored type.
 
 sectionSchemas.pricing.layouts; // ["cards", "list"]
 sectionSchemas.pricing.fields.map((field) => field.key);
-// ["layout", "eyebrow", "title", "description", "items", "width"]
+// ["layout", "eyebrow", "title", "description", "items", "width", "backdrop", "spacing", "align"]
 
 // A new section starts from its sample.
 const section = { id: crypto.randomUUID(), type: "faq", props: sectionSchemas.faq.sample };`,
@@ -702,6 +746,9 @@ section above.
 | --- | --- | --- | --- |
 | `layout` | `string`: one of the section's layouts | the first layout | all |
 | `width` | `"s"`, `"m"` or `"l"`: how wide the content runs | `"l"` | all |
+| `backdrop` | `"none"`, `"panel"`, `"gradient"` or `"aurora"`: what the section sits on | `"none"` | all |
+| `spacing` | `"s"`, `"m"` or `"l"`: the room inside the section and its backdrop | `"m"` | all |
+| `align` | `"auto"`, `"start"` or `"center"`: where the header sits | `"auto"` (the layout's) | all |
 | `eyebrow` | `string` | | all |
 | `title` | `string` | | all |
 | `description` | `string` | | all |

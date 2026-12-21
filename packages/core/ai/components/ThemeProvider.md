@@ -8,6 +8,7 @@ Root provider for theme and style, persisted; read and set with useTheme and use
 - border?: BorderStyle
 - surface?: SurfaceStyle
 - tint?: TintStyle
+- emphasis?: EmphasisStyle
 - transition?: TransitionStyle
 - scaling?: ScalingSize
 - density?: Density
@@ -31,6 +32,7 @@ type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 type CursorPresetValue = "rounded" | "dot" | "system" | "soft"
 type Density = "normal" | "compact" | "spacious"
 // type DeviceFontSize is one of these strings: 16 13 14 15 17 18
+type EmphasisStyle = "solid" | "soft"
 type InteractiveCursor = "default" | "pointer"
 // type NeutralColor is one of these strings: slate sand gray rose mint dusk
 type ScalingSize = "90" | "95" | "100" | "105" | "110"

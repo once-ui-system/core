@@ -1,0 +1,70 @@
+---
+title: "StyleScope"
+summary: "One look inside another screen: a venue's own brand on its card, a hero in the opposite theme."
+updatedAt: "2026-12-21"
+docs: "once-ui/native/components/styleScope.mdx"
+github: "packages/native/src/components/StyleScope.tsx"
+navLabel: "StyleScope"
+navIcon: "components"
+---
+
+`StyleScope` gives part of a screen a look of its own: each venue's brand on its booking card, a hero in the opposite theme, a preview of a customer's site inside your app. It builds a theme from the one around it with `config` laid over, and every component inside reads that theme. Scopes nest, and two with different brands sit side by side. It takes the same `config` as core's StyleScope (see [Config](/config)) and lays out like a `Column`.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Button, Heading, StyleScope, Text } from "@once-ui-system/native";
+
+export function VenueCard({ venue }: { venue: { name: string; brand: string } }) {
+  return (
+    <StyleScope
+      config={{ brandSeed: venue.brand, solid: "color" }}
+      background="surface"
+      radius="l"
+      padding="16"
+      gap="12"
+    >
+      <Heading textVariant="heading-strong-m">{venue.name}</Heading>
+      <Button variant="primary" fillWidth>Book a table</Button>
+    </StyleScope>
+  );
+}`,
+    language: "tsx",
+    label: "Brand per card"
+  }
+]} />
+
+## Opposite theme
+
+`theme: "invert"` takes the opposite of the theme around it: light on a dark screen, dark on a light one. `"light"` and `"dark"` pin it.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<StyleScope config={{ theme: "invert" }} background="page" radius="l" padding="20">
+  <Heading textVariant="heading-strong-l">Three places worth the trip</Heading>
+</StyleScope>`,
+    language: "tsx",
+    label: "Invert"
+  }
+]} />
+
+## Fonts
+
+`fonts` sets font families for the subtree (`heading`, `body`, `label`, `code`); roles left out keep the app's. Load the fonts in the app first, as for `ThemeProvider`.
+
+## Differences from the web
+
+- `pageBackground`, `surfaceBackground`, `tint` and `emphasis` are accepted so a web config spreads in unchanged, and ignored: on a phone the page and surface colours come from `neutral` and `surface`.
+- Root-only settings (scaling, density, type sizes, insets) stay with the `ThemeProvider`.
+
+## API reference
+
+StyleScope extends Flex props (it renders a `Column`).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `config` | `StyleScopeConfig` | `{}` | `brand`, `accent`, `neutral`, `solid`, `solidStyle`, `border`, `surface`, the seeds and scales, and `theme`. |
+| `fonts` | `{ heading?, body?, label?, code? }` | | Font families for this subtree. |

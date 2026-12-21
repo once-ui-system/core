@@ -200,6 +200,8 @@ Mixins: CommonProps, LeafProps, TextProps.
 - rail?: boolean = true
 - collapsed, expandOnHover?: boolean = false
 - expandedWidth?: number | SpacingToken = 256
+- groups?: NavGroups
+- groupsOpenOn?: "click" | "hover"
 
 ### NavGroup
 - label, children: ReactNode
@@ -208,13 +210,15 @@ Mixins: CommonProps, LeafProps, TextProps.
 - defaultOpen, selected?: boolean = false
 - onOpenChange?: (open: boolean) => void
 - badge?: number | ReactNode
+- display?: "accordion" | "flyout"
+- openOn?: "click" | "hover"
 
 ### NavItem
 Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix?: ReactNode
+- prefix, suffix?: ReactNode
 - badge?: number | ReactNode
 - indicator?: boolean
 - truncate?: boolean = true
@@ -238,7 +242,7 @@ Mixins: LeafProps.
 - aria-label: string
 - showBelow?: TabBarBreakpoint | false = s
 - spacer?: boolean = true
-- variant?: "docked" | "floating" = docked
+- variant?: "docked" | "floating" | "glass" = docked
 - collapseOnScroll?: "none" | "shrink" | "hide" = hideOnScroll ? "hide" : "none"
 - hideOnScroll?: boolean = false
 - children: ReactNode
@@ -595,6 +599,7 @@ type KbarItem = { id: string; name: string; section: string; shortcut?: string[]
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LogoSource = string | { light: string; dark: string; }
 type NavDensity = "normal" | "compact" | "spacious"
+type NavGroups = "accordion" | "flyout"
 type NavVariant = "solid" | "subtle" | "minimal"
 type NavigationLayout = "grid" | "row" | "column"
 // type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100

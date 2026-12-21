@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/fx",
-  "version": "3.6.0",
+  "version": "3.8.0",
   "description": "Once UI effects: RevealFx, CountFx, MatrixFx and the other motion and decoration components, on top of @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -70,7 +70,7 @@
     "axe-core": "^4.14.1",
     "jsdom": "^30.0.0",
     "publint": "^0.3.25",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "typescript": "6.0.3",
     "vitest": "^4.1.12"
   }

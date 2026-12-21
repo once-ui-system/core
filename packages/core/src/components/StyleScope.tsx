@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { OnceUIStyleConfig, TintStyle } from "../contexts/ThemeProvider.js";
+import type { EmphasisStyle, OnceUIStyleConfig, TintStyle } from "../contexts/ThemeProvider.js";
 import { cssColor } from "../internal/cssColor.js";
 import {
   type CustomScheme,
@@ -50,6 +50,8 @@ export type StyleScopeConfig = Pick<
    * still wins.
    */
   tint?: TintStyle;
+  /** How those controls carry it, `soft` or `solid`, set as `data-emphasis`. Unset, the page's. */
+  emphasis?: EmphasisStyle;
 };
 
 export interface StyleScopeProps extends Omit<React.ComponentProps<typeof Flex>, "style"> {
@@ -96,6 +98,7 @@ const ATTRIBUTES = [
   "border",
   "surface",
   "tint",
+  "emphasis",
 ] as const;
 
 const toKebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);

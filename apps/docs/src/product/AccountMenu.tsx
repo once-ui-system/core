@@ -19,7 +19,7 @@ function initials(name: string): string {
 }
 
 /**
- * Who is signed in on once-ui.com, in the docs header beside Feedback: an
+ * Who is signed in on once-ui.com, at the far right of the docs header, beside the CTA: an
  * avatar that opens a menu (name and plan, the dashboard, sign out), or a
  * quiet Sign in link. It makes plain whether feedback pins post as you or as
  * a guest. Sign in and out happen on once-ui.com, which sends you back to
@@ -83,6 +83,9 @@ export function AccountMenu({ sessionUrl, site }: { sessionUrl?: string; site: s
       avatarProps={{
         size: "s",
         src: person.avatar ?? undefined,
+        // The picture lives on once-ui.com's storage or a sign-in provider's
+        // host, none of which the docs' image optimizer allows: load it as is.
+        unoptimized: true,
         value: person.avatar ? undefined : initials(person.name),
         ...({ "aria-label": `Account: ${person.name}` } as object),
       }}

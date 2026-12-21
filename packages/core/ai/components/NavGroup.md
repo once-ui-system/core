@@ -7,6 +7,8 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - defaultOpen, selected?: boolean = false
 - onOpenChange?: (open: boolean) => void
 - badge?: number | ReactNode
+- display?: "accordion" | "flyout"
+- openOn?: "click" | "hover"
 
 ## Types
 

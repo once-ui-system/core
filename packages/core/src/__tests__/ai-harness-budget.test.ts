@@ -21,7 +21,9 @@ const over = (file: string, budget: number) => {
 };
 
 const BUNDLES: Record<string, number> = {
-  "app-shell": 44_300,
+  // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
+  // and NavItem `suffix`, the flyout groups Lorant asked for.
+  "app-shell": 44_550,
   auth: 32_600,
   chat: 46_200,
   dashboard: 52_600,
@@ -38,7 +40,8 @@ const BUNDLES: Record<string, number> = {
   // rule names EmptyState kinds for errors and the 404 page.
   "list-page": 45_000,
   "map-app": 43_200,
-  "marketing-hero": 45_300,
+  // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
+  "marketing-hero": 45_400,
   page: 39_600,
   pricing: 44_100,
   roadmap: 36_200,
@@ -55,7 +58,8 @@ const BUNDLES: Record<string, number> = {
 // AppShell's slice (the phone launcher).
 // 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
 // 8,000 (19 Dec 2026): `phone.more`'s three cases (sheet, rail, none).
-const SLICE_MAX = 8_000;
+// 8,100 (19 Dec 2026): app.json `appearance.emphasis` (soft or solid) and its label.
+const SLICE_MAX = 8_100;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -100,7 +104,13 @@ const SLICE_MEDIAN = 800;
 // `phone.moreLook` and the nav item `hue` (the phone launcher).
 // +700 (18 Dec 2026): StateArtProvider's slice, EmptyState `kind` and
 // AppShell `stateArt` (the app mascot in empty, error and 404 states).
-const SLICE_TOTAL = 359_800;
+// +2_400 (20 Dec 2026): CanvasGraph and CanvasPorts' slices (the node graph
+// for workflow builders: ports, edges, drag-to-connect).
+// +300 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
+// +500 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`,
+// NavItem `suffix` (flyout groups), on top of the sections' `backdrop`,
+// `spacing` and `align` from the same day.
+const SLICE_TOTAL = 363_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -132,7 +142,8 @@ describe("ai harness byte budgets", () => {
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
+    // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
+    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

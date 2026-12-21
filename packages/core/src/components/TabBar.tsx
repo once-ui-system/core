@@ -1,7 +1,15 @@
 "use client";
 
 import type React from "react";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import type { IconName } from "../icons.js";
 import type { Schemes } from "../types.js";
@@ -18,6 +26,9 @@ import { useSidebar } from "./Sidebar.js";
 import styles from "./TabBar.module.scss";
 import { Text } from "./Text.js";
 import { VisuallyHidden } from "./VisuallyHidden.js";
+
+// The bend at the rim (Chromium), loaded only by glass bars.
+const GlassFilter = lazy(() => import("../internal/liquidGlass.js"));
 
 type TabBarBreakpoint = "xs" | "s" | "m" | "l";
 
@@ -41,8 +52,10 @@ interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"
    * `docked` (default): edge to edge along the bottom, behind a hairline.
    * `floating`: a rounded, translucent pill a step in from the edges, the
    * page showing through it, as Instagram's and iOS 26's bars do.
+   * `glass`: the floating pill in liquid glass (as `LiquidGlass`): a lit rim
+   * and sheen everywhere, the backdrop bending at the edge in Chromium.
    */
-  variant?: "docked" | "floating";
+  variant?: "docked" | "floating" | "glass";
   /**
    * What the bar does while the page scrolls down, giving a phone's screen to
    * the content; the first scroll up brings it back.
@@ -83,19 +96,19 @@ function TabBar({
   ...nav
 }: TabBarProps) {
   const shown = showBelow ? styles[`below-${showBelow}`] : styles.always;
-  const collapse =
-    collapseOnScroll === "shrink" && variant !== "floating" ? "hide" : collapseOnScroll;
+  const floating = variant !== "docked";
+  // Glass is the floating pill with a glass surface: it takes floating's shape.
+  const look = classNames(styles[variant], variant === "glass" && styles.floating);
+  const collapse = collapseOnScroll === "shrink" && !floating ? "hide" : collapseOnScroll;
   const [collapsed, expand] = useCollapseOnScroll(collapse !== "none");
   const navRef = useRef<HTMLElement | null>(null);
   const pillRef = useRef<HTMLSpanElement | null>(null);
   const pillReady = useSlidingPill(navRef, pillRef);
   return (
     <>
-      {spacer && (
-        <div className={classNames(styles.spacer, styles[variant], shown)} aria-hidden="true" />
-      )}
+      {spacer && <div className={classNames(styles.spacer, look, shown)} aria-hidden="true" />}
       <nav
-        className={classNames(styles.bar, styles[variant], shown, className)}
+        className={classNames(styles.bar, look, shown, className)}
         data-hidden={(collapsed && collapse === "hide") || undefined}
         data-shrunk={(collapsed && collapse === "shrink") || undefined}
         // A press on a shrunk bar brings it back; the tap still goes through.
@@ -106,6 +119,11 @@ function TabBar({
       >
         <span ref={pillRef} className={styles.pill} aria-hidden="true" />
         {children}
+        {variant === "glass" && (
+          <Suspense fallback={null}>
+            <GlassFilter target={navRef} refraction={0.5} blur={1.5} saturation={1.6} />
+          </Suspense>
+        )}
       </nav>
     </>
   );

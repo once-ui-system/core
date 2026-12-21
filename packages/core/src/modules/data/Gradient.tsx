@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useDataTheme } from "../../contexts/DataThemeProvider.js";
-import { ChartVariant } from "./interfaces.js";
+import type { ChartVariant } from "./interfaces.js";
 
 interface GradientStop {
   offset: string;
@@ -19,6 +19,11 @@ interface LinearGradientProps {
   y2?: string;
   stops?: GradientStop[];
   variant?: ChartVariant;
+  /**
+   * Marks the fill as following `data-emphasis`: solid inside `"solid"`
+   * (Chart.module.css), as drawn otherwise.
+   */
+  followEmphasis?: boolean;
 }
 
 interface RadialGradientProps {
@@ -89,13 +94,21 @@ export const LinearGradient = ({
   y2 = "1",
   stops,
   variant,
+  followEmphasis,
 }: LinearGradientProps) => {
   // Read the theme on every render: as a default parameter the hook ran only
   // when `variant` was omitted.
   const theme = useDataTheme();
   const gradientStops = stops || getStopsByVariant(variant ?? theme.variant);
   return (
-    <linearGradient id={id} x1={x1} y1={y1} x2={x2} y2={y2}>
+    <linearGradient
+      id={id}
+      x1={x1}
+      y1={y1}
+      x2={x2}
+      y2={y2}
+      data-emphasis-fill={followEmphasis && !stops ? "" : undefined}
+    >
       {gradientStops.map((stop, index) => (
         <stop key={index} offset={stop.offset} stopColor={color} stopOpacity={stop.opacity} />
       ))}

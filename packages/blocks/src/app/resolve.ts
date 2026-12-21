@@ -3,6 +3,7 @@ import type {
   AppAppearanceSpec,
   AppBorder,
   AppDensity,
+  AppEmphasis,
   AppEntrySpec,
   AppHue,
   AppManifest,
@@ -247,6 +248,7 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   border?: AppBorder;
   mobileSize?: AppMobileSize;
   tint?: AppTint;
+  emphasis?: AppEmphasis;
 } {
   const style: ReturnType<typeof appearanceStyle> = {};
   if (appearance?.theme) {
@@ -258,12 +260,22 @@ export function appearanceStyle(appearance: AppAppearanceSpec | undefined): {
   if (appearance?.border) style.border = appearance.border.default;
   if (appearance?.mobileSize) style.mobileSize = appearance.mobileSize.default;
   if (appearance?.tint) style.tint = appearance.tint.default;
+  if (appearance?.emphasis) style.emphasis = appearance.emphasis.default;
   return style;
 }
 
 /** The appearance settings people may change, with their choices, in display order. */
 export function adjustableAppearance(appearance: AppAppearanceSpec | undefined) {
-  const order = ["theme", "density", "scaling", "mobileSize", "border", "tint", "accent"] as const;
+  const order = [
+    "theme",
+    "density",
+    "scaling",
+    "mobileSize",
+    "border",
+    "tint",
+    "emphasis",
+    "accent",
+  ] as const;
   return order.flatMap((key) => {
     const setting = appearance?.[key];
     if (!setting?.userAdjustable) return [];

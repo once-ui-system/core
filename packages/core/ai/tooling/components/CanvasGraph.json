@@ -1,0 +1,85 @@
+{
+ "name": "CanvasGraph",
+ "group": "canvas",
+ "importFrom": "@once-ui-system/core/canvas",
+ "props": {
+  "nodes": "!GraphNode[]",
+  "edges": "!GraphEdge[]",
+  "onConnect": "!(edge: GraphEdge) => void",
+  "onDisconnect": "(edgeId: string) => void",
+  "canConnect": "(query: ConnectQuery) => boolean = defaultCanConnect",
+  "onConnectEnd": "(info: { from: GraphEnd; at: CanvasPoint }) => void",
+  "selectedEdge": "string | null = null",
+  "onSelectEdge": "(edgeId: string | null) => void",
+  "route": "EdgeRoute = curve",
+  "edgeLabel": "(edge: GraphEdge) => ReactNode",
+  "labels": "Partial<CanvasGraphLabels>",
+  "children": "ReactNode"
+ },
+ "tags": [
+  "canvas"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "CanvasGraphLabels": {
+   "connecting": "!(port: string) => string",
+   "target": "!(port: string) => string",
+   "noTarget": "!string",
+   "connected": "!(from: string, to: string) => string",
+   "cancelled": "!string",
+   "edges": "!string",
+   "edge": "!(from: string, to: string) => string"
+  },
+  "CanvasPoint": {
+   "x": "!number",
+   "y": "!number"
+  },
+  "ConnectQuery": {
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "nodes": "!GraphNode[]",
+   "edges": "!GraphEdge[]"
+  },
+  "EdgeRoute": [
+   "step",
+   "curve",
+   "straight"
+  ],
+  "GraphEdge": {
+   "id": "!string",
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "label": "string",
+   "state": "\"idle\" | \"active\" | \"error\""
+  },
+  "GraphEnd": {
+   "node": "!string",
+   "port": "!string"
+  },
+  "GraphNode": {
+   "id": "!string",
+   "label": "string",
+   "ports": "!GraphPort[]",
+   "x": "!number",
+   "y": "!number",
+   "width": "!number",
+   "height": "!number",
+   "rotation": "number"
+  },
+  "GraphPort": {
+   "id": "!string",
+   "direction": "!\"in\" | \"out\"",
+   "side": "PortSide",
+   "offset": "number",
+   "type": "string",
+   "label": "string",
+   "multiple": "boolean"
+  },
+  "PortSide": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ]
+ }
+}

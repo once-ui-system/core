@@ -30,6 +30,7 @@ export function LogosSection(props: LogosSectionProps) {
 
   const header = (
     <SectionHeader
+      look={props}
       center
       eyebrow={props.eyebrow}
       title={props.title}
@@ -39,7 +40,7 @@ export function LogosSection(props: LogosSectionProps) {
 
   if (layout === "grid") {
     return (
-      <SectionShell width={width} horizontal="center">
+      <SectionShell width={width} look={props} horizontal="center">
         {header}
         <Grid fillWidth columns="4" m={{ columns: 3 }} s={{ columns: 2 }} gap="12">
           {logos.map((logo) => (
@@ -61,7 +62,7 @@ export function LogosSection(props: LogosSectionProps) {
   }
 
   return (
-    <SectionShell width={width} horizontal="center" gap="32">
+    <SectionShell width={width} look={props} horizontal="center" gap="32">
       {header}
       <Row fillWidth wrap center gap="48" s={{ gap: "32" }}>
         {logos.map((logo) => (

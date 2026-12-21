@@ -43,10 +43,11 @@
         color: var(--tint-text, var(--neutral-on-background-strong));
     }
 
-    // Icons take the tint's colour only inside one; a nested neutral leaves
-    // the variable unset, so they inherit the label's grey.
+    // Icons take the tint's colour only inside one (or a solid emphasis); a
+    // nested neutral leaves the variable unset, so they inherit the label's grey.
     [data-tint="brand"] &.selected:not([data-disabled]) svg,
-    [data-tint="accent"] &.selected:not([data-disabled]) svg {
+    [data-tint="accent"] &.selected:not([data-disabled]) svg,
+    [data-emphasis="solid"] &.selected:not([data-disabled]) svg {
         color: var(--tint-icon);
     }
 

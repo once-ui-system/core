@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.7.1",
- "generated": "2026-12-19",
+ "version": "3.8.0",
+ "generated": "2026-12-21",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -527,6 +527,7 @@
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
    "tint": "AppAppearanceSetting<AppTint>",
+   "emphasis": "AppAppearanceSetting<AppEmphasis>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -553,6 +554,10 @@
    "normal",
    "compact",
    "spacious"
+  ],
+  "AppEmphasis": [
+   "solid",
+   "soft"
   ],
   "AppEntryRoute": [
    "{ action: \"rewrite\"; to: string; }",
@@ -733,6 +738,7 @@
    "mobileSize": "!string",
    "border": "!string",
    "tint": "!string",
+   "emphasis": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -1375,6 +1381,15 @@
    "delta": "!CanvasPoint",
    "event": "!PointerEvent"
   },
+  "CanvasGraphLabels": {
+   "connecting": "!(port: string) => string",
+   "target": "!(port: string) => string",
+   "noTarget": "!string",
+   "connected": "!(from: string, to: string) => string",
+   "cancelled": "!string",
+   "edges": "!string",
+   "edge": "!(from: string, to: string) => string"
+  },
   "CanvasGuide": {
    "axis": "!\"x\" | \"y\"",
    "at": "!number",
@@ -1752,6 +1767,18 @@
    "apply": "!() => Promise<BillingState | void>",
    "success": "ReactNode"
   },
+  "Connecting": {
+   "origin": "!GraphEnd",
+   "point": "!CanvasPoint",
+   "target": "!GraphEnd | null",
+   "keyboard": "!boolean"
+  },
+  "ConnectQuery": {
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "nodes": "!GraphNode[]",
+   "edges": "!GraphEdge[]"
+  },
   "ConsentAvatar": [
    "{ src: string; unoptimized?: boolean | undefined; }",
    "{ value: string; }"
@@ -1990,6 +2017,11 @@
    "ease-in-out",
    "spring"
   ],
+  "EdgeRoute": [
+   "step",
+   "curve",
+   "straight"
+  ],
   "EffectType": [
    "none",
    "blob",
@@ -2013,6 +2045,10 @@
    "hoverOutline": "string",
    "cursor": "string"
   },
+  "EmphasisStyle": [
+   "solid",
+   "soft"
+  ],
   "EmptyStateSize": [
    "s",
    "l",
@@ -2284,6 +2320,36 @@
    "offset": "!string",
    "opacity": "!number",
    "variant": "ChartVariant"
+  },
+  "GraphEdge": {
+   "id": "!string",
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "label": "string",
+   "state": "\"idle\" | \"active\" | \"error\""
+  },
+  "GraphEnd": {
+   "node": "!string",
+   "port": "!string"
+  },
+  "GraphNode": {
+   "id": "!string",
+   "label": "string",
+   "ports": "!GraphPort[]",
+   "x": "!number",
+   "y": "!number",
+   "width": "!number",
+   "height": "!number",
+   "rotation": "number"
+  },
+  "GraphPort": {
+   "id": "!string",
+   "direction": "!\"in\" | \"out\"",
+   "side": "PortSide",
+   "offset": "number",
+   "type": "string",
+   "label": "string",
+   "multiple": "boolean"
   },
   "GridBreakpointProps": [
    "style",
@@ -3222,6 +3288,10 @@
    "compact",
    "spacious"
   ],
+  "NavGroups": [
+   "accordion",
+   "flyout"
+  ],
   "NavigationLayout": [
    "grid",
    "row",
@@ -3465,6 +3535,7 @@
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
    "tint": "TintStyle",
+   "emphasis": "EmphasisStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -3672,6 +3743,17 @@
    "usage": "string",
    "trialDays": "number"
   },
+  "PortPoint": {
+   "normal": "!CanvasPoint",
+   "x": "!number",
+   "y": "!number"
+  },
+  "PortSide": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
   "PositionAnchor": [
    "center",
    "top",
@@ -3762,8 +3844,8 @@
    "{ recentSignIn: true; }"
   ],
   "Rect": {
-   "left": "!number",
-   "top": "!number",
+   "x": "!number",
+   "y": "!number",
    "width": "!number",
    "height": "!number"
   },
@@ -4104,6 +4186,9 @@
   "SectionBaseProps": {
    "layout": "string",
    "width": "string",
+   "backdrop": "string",
+   "spacing": "string",
+   "align": "string",
    "eyebrow": "string",
    "title": "string",
    "description": "string",
@@ -4525,7 +4610,8 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
-   "tint": "TintStyle"
+   "tint": "TintStyle",
+   "emphasis": "EmphasisStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -4785,6 +4871,7 @@
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
    "tint": "TintStyle",
+   "emphasis": "EmphasisStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "StyleRowProps": {
@@ -4808,7 +4895,8 @@
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
-   "tint": "TintStyle"
+   "tint": "TintStyle",
+   "emphasis": "EmphasisStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "SubscriptionStatus": [
@@ -6637,7 +6725,9 @@
     "rail": "boolean = true",
     "collapsed": "boolean = false",
     "expandOnHover": "boolean = false",
-    "expandedWidth": "number | SpacingToken = 256"
+    "expandedWidth": "number | SpacingToken = 256",
+    "groups": "NavGroups",
+    "groupsOpenOn": "\"click\" | \"hover\""
    }
   },
   "NavSection": {
@@ -6674,7 +6764,9 @@
     "onOpenChange": "(open: boolean) => void",
     "selected": "boolean = false",
     "badge": "number | ReactNode",
-    "indicator": "boolean"
+    "indicator": "boolean",
+    "display": "\"accordion\" | \"flyout\"",
+    "openOn": "\"click\" | \"hover\""
    }
   },
   "NavIcon": {
@@ -6701,6 +6793,7 @@
     "prefix": "ReactNode",
     "badge": "number | ReactNode",
     "indicator": "boolean",
+    "suffix": "ReactNode",
     "truncate": "boolean = true"
    }
   },
@@ -7539,7 +7632,7 @@
     "aria-label": "!string",
     "showBelow": "TabBarBreakpoint | false = s",
     "spacer": "boolean = true",
-    "variant": "\"docked\" | \"floating\" = docked",
+    "variant": "\"docked\" | \"floating\" | \"glass\" = docked",
     "collapseOnScroll": "\"none\" | \"shrink\" | \"hide\" = hideOnScroll ? \"hide\" : \"none\"",
     "hideOnScroll": "boolean = false",
     "children": "!ReactNode"
@@ -8562,7 +8655,8 @@
     "x2": "string = 0",
     "y2": "string = 1",
     "stops": "GradientStop[]",
-    "variant": "ChartVariant"
+    "variant": "ChartVariant",
+    "followEmphasis": "boolean"
    }
   },
   "RadialGradient": {
@@ -9265,6 +9359,32 @@
     "rect": "!CanvasRect | null"
    }
   },
+  "CanvasGraph": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "props": {
+    "nodes": "!GraphNode[]",
+    "edges": "!GraphEdge[]",
+    "onConnect": "!(edge: GraphEdge) => void",
+    "onDisconnect": "(edgeId: string) => void",
+    "canConnect": "(query: ConnectQuery) => boolean = defaultCanConnect",
+    "onConnectEnd": "(info: { from: GraphEnd; at: CanvasPoint }) => void",
+    "selectedEdge": "string | null = null",
+    "onSelectEdge": "(edgeId: string | null) => void",
+    "route": "EdgeRoute = curve",
+    "edgeLabel": "(edge: GraphEdge) => ReactNode",
+    "labels": "Partial<CanvasGraphLabels>",
+    "children": "ReactNode"
+   }
+  },
+  "CanvasPorts": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "props": {
+    "node": "!GraphNode",
+    "showLabels": "boolean = true"
+   }
+  },
   "CanvasItem": {
    "group": "canvas",
    "importFrom": "@once-ui-system/core/canvas",
@@ -9512,6 +9632,7 @@
     "border": "BorderStyle",
     "surface": "SurfaceStyle",
     "tint": "TintStyle",
+    "emphasis": "EmphasisStyle",
     "transition": "TransitionStyle",
     "scaling": "ScalingSize",
     "density": "Density",
@@ -9909,10 +10030,13 @@
    "props": {
     "colors": "string[]",
     "speed": "Speed",
-    "grain": "number = 0.35",
-    "blur": "number = 0.6",
-    "angle": "number = -30",
+    "grain": "number",
+    "blur": "number",
+    "angle": "number",
     "seed": "number = 0",
+    "beams": "number",
+    "fade": "number",
+    "preset": "\"aurora\"",
     "reducedMotion": "boolean | \"auto\" = auto",
     "children": "React.ReactNode"
    }
@@ -11296,6 +11420,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11316,6 +11443,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11333,6 +11463,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11352,6 +11485,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11371,6 +11507,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11384,6 +11523,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11398,6 +11540,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11411,6 +11556,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11431,6 +11579,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11444,6 +11595,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11466,6 +11620,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11479,6 +11636,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11493,6 +11653,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11585,7 +11748,7 @@
   "useNavStyle": {
    "group": "components",
    "kind": "hook",
-   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 4 more...",
+   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 6 more...",
    "doc": "The look the nearest Nav set, or the defaults outside one."
   },
   "NOTIFICATION_PANEL_LABELS": {
@@ -11961,6 +12124,13 @@
    "signature": "() => CanvasApi",
    "doc": "The canvas's camera controls, without re-rendering when the camera moves."
   },
+  "useCanvasGraph": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "hook",
+   "signature": "() => { nodes: GraphNode[]; connecting: Connecting | null; }",
+   "doc": "The graph's connecting state, from inside a `CanvasGraph`."
+  },
   "fitView": {
    "group": "canvas",
    "importFrom": "@once-ui-system/core/canvas",
@@ -12088,6 +12258,62 @@
    "kind": "function",
    "signature": "(view: CanvasView, zoom: number, at: CanvasPoint) => CanvasView",
    "doc": "The camera zoomed to `zoom`, keeping the screen point `at` over the same world point."
+  },
+  "defaultCanConnect": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(options: ConnectQuery) => boolean",
+   "doc": "The default rule: out to in, matching types (or either unset), not within one node, no edge twice, and an in port without `multiple` must be free."
+  },
+  "edgeId": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(from: GraphEnd, to: GraphEnd) => string",
+   "doc": "The id `CanvasGraph` proposes for a new edge."
+  },
+  "edgePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(edge: GraphEdge, nodes: GraphNode[], route?: EdgeRoute) => string | null",
+   "doc": "An edge's SVG path, or null when either end is missing."
+  },
+  "graphBounds": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(nodes: GraphNode[]) => CanvasRect | null",
+   "doc": "The box around every node, for `fitTo`."
+  },
+  "portOffset": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, port: GraphPort) => number",
+   "doc": "Where along its side (0 to 1) a port sits."
+  },
+  "portPoint": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, portId: string) => PortPoint | null",
+   "doc": "A port's world point and outward normal, turned with its node."
+  },
+  "portSide": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(port: GraphPort) => PortSide",
+   "doc": "The side a port sits on, with its default."
+  },
+  "routePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(a: PortPoint, b: PortPoint, route?: EdgeRoute) => string",
+   "doc": "An SVG path `d` from one port point to another."
   },
   "useCanvasDrag": {
    "group": "canvas",
@@ -12665,7 +12891,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; rea...",
    "doc": "Every value each appearance setting can take."
   },
   "appManifestKeys": {
@@ -12707,14 +12933,14 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; emphasis?: AppEmphasis; }",
    "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
   },
   "adjustableAppearance": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"emphasis\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
   },
   "appEntry": {
