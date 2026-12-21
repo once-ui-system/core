@@ -67,6 +67,10 @@ export interface OnceTheme {
   rem: number;
   /** Every resolved token, by its CSS name without `--`. */
   tokens: Record<string, TokenValue>;
+  /** The fonts this theme was made with, for a StyleScope to build on. */
+  fonts: FontFamilies;
+  /** The extra tokens (custom schemes) this theme was made with, for a StyleScope to build on. */
+  extraTokens: Record<string, TokenValue>;
   /** A length token (`"radius-l-nest-4"`, `"solid-border-width"`) in points. */
   px: (name: string) => number;
   /** A colour token: `"brand-solid-strong"`, `"neutral-alpha-weak"`, `"page-background"`. */
@@ -181,6 +185,8 @@ export function createTheme(
     controlSize: DENSITIES[settings.density ?? "normal"]?.size ?? "m",
     rem,
     tokens,
+    fonts,
+    extraTokens: extra,
     px: (name) => px(name),
     color,
     background: (value) => schemeColor(value, "background"),
