@@ -108,6 +108,7 @@ export function ContactSection(props: ContactSectionProps) {
 
   const header = (
     <SectionHeader
+      look={props}
       center={centered}
       eyebrow={props.eyebrow}
       title={props.title}
@@ -124,7 +125,7 @@ export function ContactSection(props: ContactSectionProps) {
 
   if (layout === "cards") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Grid
           fillWidth
@@ -147,7 +148,7 @@ export function ContactSection(props: ContactSectionProps) {
 
   if (centered) {
     return (
-      <SectionShell width={width} horizontal="center" gap="32">
+      <SectionShell width={width} look={props} horizontal="center" gap="32">
         {header}
         <Column maxWidth="28rem" gap="8" horizontal="start">
           {details.map((detail) => (
@@ -160,7 +161,7 @@ export function ContactSection(props: ContactSectionProps) {
   }
 
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       <Row fillWidth gap="64" m={{ direction: "column", gap: "32" }}>
         <Column flex={1} m={{ flex: "0" }} gap="32">
           {header}

@@ -133,4 +133,39 @@ describe("page sections", () => {
       html(<Sections items={items} renderCustom={(item) => <p>{String(item.props?.title)}</p>} />),
     ).toBe("<p>Lunch</p>");
   });
+
+  it("offers the same backdrop, spacing and alignment on every section", () => {
+    for (const type of sectionTypes) {
+      const keys = sectionSchemas[type].fields.map((field) => field.key);
+      for (const key of ["width", "backdrop", "spacing", "align"])
+        expect(keys, type).toContain(key);
+    }
+  });
+
+  it("frames a section on its backdrop, and reads an unknown one as none", () => {
+    const plans = [{ name: "Pro", price: "€49", highlighted: true }];
+    for (const backdrop of ["panel", "gradient", "aurora"]) {
+      expect(html(<PricingSection items={plans} backdrop={backdrop} />), backdrop).toContain(
+        `data-backdrop="${backdrop}"`,
+      );
+    }
+    expect(html(<PricingSection items={plans} backdrop="lava" />)).not.toContain("data-backdrop");
+    expect(html(<PricingSection items={plans} backdrop="aurora" />)).toContain('data-theme="dark"');
+  });
+
+  it("centres a header on align, and leaves it to the layout on auto", () => {
+    expect(html(<PricingSection title="Plans" />)).not.toContain("text-align-center");
+    expect(html(<PricingSection title="Plans" align="center" />)).toContain("text-align-center");
+    expect(html(<CtaSection title="Come by" align="auto" />)).toBe(
+      html(<CtaSection title="Come by" />),
+    );
+    expect(html(<CtaSection title="Come by" align="start" />)).not.toContain("text-align-center");
+  });
+
+  it("drops the call to action's own frame on a backdrop", () => {
+    const plain = html(<CtaSection title="Come by" />);
+    const onAurora = html(<CtaSection title="Come by" backdrop="aurora" />);
+    expect(plain).toContain("brand-background-alpha-weak");
+    expect(onAurora).not.toContain("brand-background-alpha-weak");
+  });
 });

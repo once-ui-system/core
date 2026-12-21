@@ -1,5 +1,7 @@
 import { Button, Column, Grid, Heading, Icon, Line, Row, Tag, Text } from "@once-ui-system/core";
-import { pricingLayouts } from "./layouts.js";
+import { GradientFx } from "@once-ui-system/fx";
+import type { ReactNode } from "react";
+import { pricingLayouts, SECTION_BACKDROPS } from "./layouts.js";
 import { action, choice, flag, lines, rows, text } from "./props.js";
 import { type SectionBaseProps, SectionHeader, SectionShell, sectionWidth } from "./shared.js";
 
@@ -35,12 +37,12 @@ const columnsFor = (count: number) => Math.min(4, Math.max(1, count)) as 1 | 2 |
 function PlanPrice({ plan }: { plan: Plan }) {
   if (!plan.price) return null;
   return (
-    <Row gap="4" vertical="end" wrap>
+    <Row gap="8" vertical="baseline" wrap>
       <Text textVariant="display-strong-s" onBackground="neutral-strong">
         {plan.price}
       </Text>
       {plan.period && (
-        <Text textVariant="body-default-s" onBackground="neutral-weak" marginBottom="4">
+        <Text textVariant="body-default-m" onBackground="neutral-weak">
           {plan.period}
         </Text>
       )}
@@ -55,11 +57,21 @@ function PlanFeatures({ features, inline = false }: { features: string[]; inline
       // biome-ignore lint/suspicious/noArrayIndexKey: a feature line has no identity beyond its text and order
       key={`${index}-${feature}`}
       as="li"
-      gap="8"
-      vertical="start"
+      gap="12"
+      vertical="center"
     >
-      <Icon name="check" size="s" onBackground="brand-medium" />
-      <Text textVariant="body-default-s" onBackground="neutral-medium">
+      <Row
+        center
+        flex={0}
+        width="20"
+        height="20"
+        radius="full"
+        background="brand-alpha-weak"
+        border="brand-alpha-medium"
+      >
+        <Icon name="check" size="xs" onBackground="brand-strong" />
+      </Row>
+      <Text textVariant="body-default-m" onBackground="neutral-medium">
         {feature}
       </Text>
     </Row>
@@ -86,6 +98,36 @@ function PlanName({ plan }: { plan: Plan }) {
   );
 }
 
+// The plan most people want: the same card on a slow brand glow that rises
+// from its foot, with a stronger edge and a lift, so the eye lands on it.
+function HighlightedCard({ children }: { children: ReactNode }) {
+  return (
+    <GradientFx
+      fill
+      direction="column"
+      gap="40"
+      padding="32"
+      radius="xl"
+      vertical="between"
+      border="brand-alpha-strong"
+      shadow="xl"
+      colors={[
+        "surface-background",
+        "surface-background",
+        "brand-background-strong",
+        "accent-background-strong",
+      ]}
+      angle={-20}
+      blur={0.9}
+      grain={0.12}
+      beams={0.35}
+      speed="slow"
+    >
+      {children}
+    </GradientFx>
+  );
+}
+
 // Plans side by side, one marked when it is the one most people want.
 // `cards` frames each plan in a column; `list` runs them as rows, which
 // suits services with a sentence each rather than a feature table.
@@ -107,12 +149,17 @@ export function PricingSection(props: PricingSectionProps) {
     .filter((plan) => plan.name);
 
   const header = (
-    <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionHeader
+      look={props}
+      eyebrow={props.eyebrow}
+      title={props.title}
+      description={props.description}
+    />
   );
 
   if (layout === "list") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Column fillWidth>
           {plans.map((plan, index) => (
@@ -150,8 +197,10 @@ export function PricingSection(props: PricingSectionProps) {
   }
 
   const columns = columnsFor(plans.length);
+  const backdrop = choice(props.backdrop, SECTION_BACKDROPS, "none");
+  const onFx = backdrop === "gradient" || backdrop === "aurora";
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       {header}
       <Grid
         fillWidth
@@ -160,42 +209,53 @@ export function PricingSection(props: PricingSectionProps) {
         s={{ columns: 1 }}
         gap="24"
       >
-        {plans.map((plan) => (
-          <Column
-            key={plan.key}
-            fill
-            gap="24"
-            padding="32"
-            radius="l"
-            vertical="between"
-            background="surface"
-            border={plan.highlighted ? "brand-alpha-medium" : true}
-            shadow={plan.highlighted ? "l" : undefined}
-          >
-            <Column gap="20">
-              <Column gap="8">
-                <PlanName plan={plan} />
-                {plan.description && (
-                  <Text textVariant="body-default-s" onBackground="neutral-weak" wrap="pretty">
-                    {plan.description}
-                  </Text>
-                )}
+        {plans.map((plan) => {
+          const body = (
+            <>
+              <Column gap="24">
+                <Column gap="8">
+                  <PlanName plan={plan} />
+                  {plan.description && (
+                    <Text textVariant="body-default-m" onBackground="neutral-weak" wrap="pretty">
+                      {plan.description}
+                    </Text>
+                  )}
+                </Column>
+                <PlanPrice plan={plan} />
+                {plan.features.length > 0 && <Line background="neutral-alpha-weak" />}
+                <PlanFeatures features={plan.features} />
               </Column>
-              <PlanPrice plan={plan} />
-              {plan.features.length > 0 && <Line background="neutral-alpha-weak" />}
-              <PlanFeatures features={plan.features} />
+              {plan.cta && (
+                <Button
+                  fillWidth
+                  size="l"
+                  href={plan.cta.href}
+                  variant={plan.highlighted ? "primary" : "secondary"}
+                >
+                  {plan.cta.label}
+                </Button>
+              )}
+            </>
+          );
+          // On a backdrop the band already moves: the plan stands out by its edge and lift alone.
+          return plan.highlighted && !onFx ? (
+            <HighlightedCard key={plan.key}>{body}</HighlightedCard>
+          ) : (
+            <Column
+              key={plan.key}
+              fill
+              gap="40"
+              padding="32"
+              radius="xl"
+              vertical="between"
+              background={onFx ? "overlay" : "surface"}
+              border={plan.highlighted ? "brand-alpha-strong" : "neutral-alpha-weak"}
+              shadow={plan.highlighted ? "xl" : undefined}
+            >
+              {body}
             </Column>
-            {plan.cta && (
-              <Button
-                fillWidth
-                href={plan.cta.href}
-                variant={plan.highlighted ? "primary" : "secondary"}
-              >
-                {plan.cta.label}
-              </Button>
-            )}
-          </Column>
-        ))}
+          );
+        })}
       </Grid>
     </SectionShell>
   );

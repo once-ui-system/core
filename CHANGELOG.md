@@ -14,16 +14,22 @@ item (see `ROADMAP.md`, Week 4).
 ## [Unreleased]
 
 ### Added
-
 - `Nav` takes `groups="flyout"`: each `NavGroup` is one flat row with a chevron and its rows open in a menu beside it, instead of an accordion under it; `groupsOpenOn` is `"click"` (default) or `"hover"`. A `NavGroup`'s own `display` and `openOn` win. `NavItem` takes `suffix`, any node at the end of the row after the badge.
-
-## [3.8.0] - 2026-12-21
-
-Core, blocks and fx drop `clsx` and `date-fns`, the first step to a dependency-free core. Canvas gets nodes and edges, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
+- fx `GradientFx` takes `beams` (long light sweeps along `angle`, each a sharp edge with a soft tail), `fade` (to the ground colour toward the bottom) and `preset="aurora"` (violet and electric-blue light over deep navy with a red glow at the far edge, beams and a fade; props you pass win). The CSS look draws beams and the fade too.
+- blocks: every page section takes `backdrop` (`panel`, `gradient` on a GradientFx in the brand colours, `aurora` on the dark aurora), `spacing` (`s`, `m`, `l`) and `align` (`auto`, `start`, `center`), offered in `sectionSchemas` too. The CTA's banner and split layouts drop their own frame on a backdrop.
 
 ### Changed
 
-- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core's only dependency is `@floating-ui/react-dom`. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+- blocks: `PricingSection` cards are rounder and roomier: the highlighted plan sits on a slow brand glow with a stronger edge and lift, features have check tiles at body size, the period sits on the price's baseline, and the buttons are large.
+
+## [3.8.0] - 2026-12-21
+
+Core is dependency-free: it drops `clsx`, `date-fns` and `@floating-ui/react-dom` and positions its panels itself. Canvas gets nodes and edges, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
+
+### Changed
+
+- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core installs no dependencies at all. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+- Dropdown, Submenu and `Animation` place their panels with core's own positioning engine (`src/internal/floating.ts`, a port of Floating UI's `computePosition`, `offset`, `flip`, `shift`, `size` and `autoUpdate`, MIT notice kept), so core no longer depends on `@floating-ui/react-dom`. Placements are the same: 17,280 of 17,280 checks against Floating UI match in Chromium (`pnpm check:floating`), and screenshots of selects, submenus and tooltips at the screen's edges are identical on desktop and phone.
 
 ### Added
 - **Nodes and edges on `Canvas`** (`@once-ui-system/core/canvas`): `<CanvasGraph nodes edges onConnect onDisconnect>` draws edges between node ports under the canvas items and handles drag-to-connect (snaps to the nearest open port within 24 px, follows zoom and rotation), and `<CanvasPorts node />` puts a node's ports on its edges as buttons. `canConnect` decides which ports may join (by default an out port to an in port of the same `type`, one edge per in port unless `multiple`), `route` picks `curve`, `step` or `straight`, and `GraphEdge.state` (`idle`, `active`, `error`) shows a running or failed edge. From the keyboard: Enter on a port starts a connection, arrows pick the target, Enter connects, Escape cancels; a focused edge is removed with Delete. Pure helpers (`portPoint`, `edgePath`, `routePath`, `graphBounds`, `edgeId`, `defaultCanConnect`) work without React. The agent bridge for graphs follows.

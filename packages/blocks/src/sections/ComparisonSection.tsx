@@ -58,8 +58,13 @@ export function ComparisonSection(props: ComparisonSectionProps) {
   const showChart = layout !== "table" && columns.length > 0 && points.length > 1;
 
   return (
-    <SectionShell width={width} gap="40">
-      <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionShell width={width} look={props} gap="40">
+      <SectionHeader
+        look={props}
+        eyebrow={props.eyebrow}
+        title={props.title}
+        description={props.description}
+      />
       {showTable ? (
         <Column fillWidth gap="16">
           <Column fillWidth border="neutral-alpha-medium" overflowX="auto" role="table">

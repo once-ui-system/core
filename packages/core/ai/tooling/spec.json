@@ -3844,8 +3844,8 @@
    "{ recentSignIn: true; }"
   ],
   "Rect": {
-   "left": "!number",
-   "top": "!number",
+   "x": "!number",
+   "y": "!number",
    "width": "!number",
    "height": "!number"
   },
@@ -4186,6 +4186,9 @@
   "SectionBaseProps": {
    "layout": "string",
    "width": "string",
+   "backdrop": "string",
+   "spacing": "string",
+   "align": "string",
    "eyebrow": "string",
    "title": "string",
    "description": "string",
@@ -10027,10 +10030,13 @@
    "props": {
     "colors": "string[]",
     "speed": "Speed",
-    "grain": "number = 0.35",
-    "blur": "number = 0.6",
-    "angle": "number = -30",
+    "grain": "number",
+    "blur": "number",
+    "angle": "number",
     "seed": "number = 0",
+    "beams": "number",
+    "fade": "number",
+    "preset": "\"aurora\"",
     "reducedMotion": "boolean | \"auto\" = auto",
     "children": "React.ReactNode"
    }
@@ -11414,6 +11420,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11434,6 +11443,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11451,6 +11463,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11470,6 +11485,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11489,6 +11507,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11502,6 +11523,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11516,6 +11540,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11529,6 +11556,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11549,6 +11579,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11562,6 +11595,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11584,6 +11620,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11597,6 +11636,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11611,6 +11653,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",

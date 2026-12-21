@@ -1,6 +1,5 @@
 "use client";
 
-import { autoUpdate, flip, shift, useFloating } from "@floating-ui/react-dom";
 import React, {
   CSSProperties,
   ReactNode,
@@ -12,9 +11,11 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { autoUpdate, flip, shift } from "../internal/floating.js";
 import { getFocusableElements } from "../internal/focusable.js";
 import { lastInputWasKeyboard, trackInputModality } from "../internal/inputModality.js";
 import { cannotHover } from "../internal/pointer.js";
+import { useFloating } from "../internal/useFloating.js";
 import type { CSSUnit, Placement, SpacingToken } from "../types.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Flex } from "./Flex.js";

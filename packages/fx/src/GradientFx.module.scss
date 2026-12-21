@@ -74,6 +74,23 @@
     }
 }
 
+// Beams in the CSS look: two light bands along the field's angle, each with
+// a sharp leading edge and a soft tail.
+.beams {
+    position: absolute;
+    inset: 0;
+    opacity: calc(var(--gradient-fx-beams) * 0.5);
+    mix-blend-mode: screen;
+    background:
+        linear-gradient(var(--gradient-fx-beam-angle), transparent 38%, rgb(140 120 255 / 0.55) 38.5%, transparent 58%),
+        linear-gradient(var(--gradient-fx-beam-angle), transparent 60%, rgb(120 140 255 / 0.4) 60.5%, transparent 76%);
+}
+
+// The fade to the ground at the bottom, over the shader and the CSS look alike.
+.fade {
+    background: linear-gradient(to bottom, transparent var(--gradient-fx-fade), var(--gradient-fx-base));
+}
+
 // Film grain: fractal noise as a tiny SVG tile, blended over the colours.
 .grain {
     position: absolute;

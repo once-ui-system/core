@@ -51,8 +51,9 @@ export function TestimonialsSection(props: TestimonialsSectionProps) {
     .filter((item) => item.quote);
   if (items.length === 0) {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <SectionHeader
+          look={props}
           eyebrow={props.eyebrow}
           title={props.title}
           description={props.description}
@@ -64,8 +65,9 @@ export function TestimonialsSection(props: TestimonialsSectionProps) {
   if (layout === "spotlight") {
     const [first, ...rest] = items;
     return (
-      <SectionShell width={width} horizontal="center" align="center" gap="48">
+      <SectionShell width={width} look={props} horizontal="center" align="center" gap="48">
         <SectionHeader
+          look={props}
           center
           eyebrow={props.eyebrow}
           title={props.title}
@@ -115,8 +117,13 @@ export function TestimonialsSection(props: TestimonialsSectionProps) {
 
   const plain = layout === "plain";
   return (
-    <SectionShell width={width}>
-      <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionShell width={width} look={props}>
+      <SectionHeader
+        look={props}
+        eyebrow={props.eyebrow}
+        title={props.title}
+        description={props.description}
+      />
       <Grid
         fillWidth
         columns={columnsFor(items.length)}

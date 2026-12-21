@@ -7,6 +7,6 @@ Renders stored sections [{ type, props }]; fields in sectionSchemas
 ## Types
 
 ```ts
-type SectionBaseProps = { layout?: string; width?: string; eyebrow?: string; title?: string; description?: string; resolveHref?: (href: string) => string }
+type SectionBaseProps = { layout?: string; width?: string; backdrop?: string; spacing?: string; align?: string; eyebrow?: string; title?: string; description?: string; resolveHref?: (href: string) => string }
 type SectionItem = { id?: string; type: string; props?: Record<string, unknown> }
 ```
