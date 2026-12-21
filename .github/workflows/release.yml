@@ -139,3 +139,49 @@ jobs:
 
       - name: Check dist-tags
         run: npm view ${{ needs.resolve.outputs.name }} dist-tags
+
+  # The GitHub release shows the changelog section itself, not a link to it:
+  # a release page that reads empty undersells the release (Chirio's
+  # cross-review, 20 Dec 2026). Only a body that is empty or just the
+  # "Release notes: <link>" line is replaced; the link stays at its foot.
+  # Packages without a changelog section for the version are left alone.
+  notes:
+    name: Release notes from the changelog
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the changelog section into the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          DIR: ${{ needs.resolve.outputs.dir }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          case "$DIR" in
+            packages/cli) file=packages/cli/CHANGELOG.md ;;
+            packages/native) echo "native has no changelog section; leaving the release as it is"; exit 0 ;;
+            *) file=CHANGELOG.md ;;
+          esac
+          if ! notes=$(node scripts/release-notes.mjs "$file" "$VERSION"); then
+            echo "No [$VERSION] section in $file; leaving the release as it is"
+            exit 0
+          fi
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" 2>/dev/null) || {
+            echo "No GitHub release for $TAG (tag pushed without one); nothing to update"
+            exit 0
+          }
+          id=$(jq -r .id <<<"$release")
+          body=$(jq -r '.body // ""' <<<"$release")
+          if [ -n "$(tr -d '[:space:]' <<<"$body")" ] && ! grep -qx 'Release notes: .*' <<<"$(sed '/^\s*$/d' <<<"$body")"; then
+            echo "The release already has its own notes; leaving them"
+            exit 0
+          fi
+          anchor=$(sed -n "s/^## \[\(${VERSION//./\\.}\)\] - \(.*\)$/\1---\2/p" "$file" | tr -d '.' | head -1)
+          link="https://github.com/$GITHUB_REPOSITORY/blob/main/$file#$anchor"
+          printf '%s\n\nFull changelog: %s\n' "$notes" "$link" > notes.md
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F body=@notes.md --jq .html_url

@@ -102,8 +102,10 @@ const SLICE_MEDIAN = 800;
 // `phone.moreLook` and the nav item `hue` (the phone launcher).
 // +700 (18 Dec 2026): StateArtProvider's slice, EmptyState `kind` and
 // AppShell `stateArt` (the app mascot in empty, error and 404 states).
-// 360,100 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
-const SLICE_TOTAL = 360_100;
+// +2_400 (20 Dec 2026): CanvasGraph and CanvasPorts' slices (the node graph
+// for workflow builders: ports, edges, drag-to-connect).
+// +300 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
+const SLICE_TOTAL = 362_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -135,7 +137,8 @@ describe("ai harness byte budgets", () => {
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
+    // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
+    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

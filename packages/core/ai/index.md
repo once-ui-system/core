@@ -23,7 +23,7 @@ Use what ships before writing your own. Each has a slice at `ai/components/<Name
 - **Landing page sections** (from `blocks`): AboutSection, ClosingCta, ComparisonSection, ContactSection, CountingStats, CtaSection, FamilyFooter, FaqSection, FeaturesSection, GallerySection, HeroSection, LandingEffectSlot, LandingPage, LogoCloud, LogosSection, MomentBand, PricingSection, Sections, StageHeader, StatsSection, TeamSection, TestimonialsSection
 - **Effects and motion**: Animation, CelebrationFx (fx), CountdownFx (fx), CountFx (fx), Fade, FlipFx (fx), GlitchFx (fx), GradientFx (fx), HoloFx (fx), LetterFx (fx), LiquidGlass, RevealFx (fx), ShineFx (fx), TiltFx (fx), TypeFx (fx)
 - **Decoration**: Arrow, Background, BlobFx (fx), Effect (fx), Line, Mask, MatrixFx (fx), ParticleFx (fx), WeatherFx (fx)
-- **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasItem, CanvasOverlay, SelectionBox, SnapGuides, TransformHandles
+- **Canvas** (from `/canvas`): Canvas, CanvasAnchor, CanvasGraph, CanvasItem, CanvasOverlay, CanvasPorts, SelectionBox, SnapGuides, TransformHandles
 - **3D scenes** (from `/scene`): MapModel, Scene, SceneGroup, SceneLabel, SceneMesh, SceneModel
 - **Collaboration**: PeerCursor, PeerCursors, Reaction, Reactions
 - **Other**: AddonList (blocks), AuthFlow (blocks), BalanceCard (blocks), BillingLabelsProvider (blocks), BillingOverview (blocks), BillingProvider (blocks), CheckoutDialog (blocks), ConsentLogos (blocks), CreditsCard (blocks), FocusTrap, InvoiceList (blocks), OAuthConsent (blocks), OAuthConsentNotice (blocks), PayoutAccountCard (blocks), PayoutList (blocks), PlanPicker (blocks), ScrollLock, SkipLink, UpgradeNotice (blocks), VisuallyHidden

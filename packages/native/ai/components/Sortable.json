@@ -1,0 +1,34 @@
+{
+ "name": "Sortable",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A list people reorder by pressing and holding a row (or touching its handle) and dragging it.",
+ "mixins": [],
+ "props": {
+  "items": "!readonly string[]",
+  "onReorder": "(items: string[], move: SortableReorder) => void",
+  "group": "string",
+  "name": "string",
+  "onMove": "(...args: never[]) => void",
+  "direction": "SortableDirection = \"column\"",
+  "handle": "boolean = false",
+  "disabled": "boolean = false",
+  "label": "string",
+  "labels": "Partial<SortableLabels>",
+  "gap": "SpacingToken = \"8\"",
+  "style": "ViewStyle",
+  "testID": "string",
+  "children": "ReactNode"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
+  "ResponsiveSpacingToken": "TShirtSizes",
+  "SortableAnnouncement": "{ item: string; position: number; total: number; list?: string }",
+  "SortableDirection": "\"column\" | \"row\"",
+  "SortableLabels": "{ instructions: string; handle: (item?: string) => string; lifted: (a: SortableAnnouncement) => string; moved: (a: SortableAnnouncement) => string; dropped: (a: SortableAnnouncement) => string; cancelled: (a: SortableAnnouncement) => string; moveBack?: (direction: SortableDirection) => string; moveForward?: (direction: SortableDirection) => string }",
+  "SortableReorder": "{ id: string; from: number; to: number }",
+  "SpacingToken": "StaticSpacingToken | ResponsiveSpacingToken",
+  "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
+  "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
+ }
+}

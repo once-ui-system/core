@@ -87,6 +87,14 @@
     }
 }
 
+// Glass: the floating pill in liquid glass. The tint stays opaque enough that
+// page text under it doesn't read through; GlassFilter adds the bend.
+.bar.glass {
+    @include glass.surface;
+    --glass-tint-mix: 60%;
+    border-radius: var(--radius-full);
+}
+
 .spacer.floating {
     height: calc(64px + var(--static-space-12) + env(safe-area-inset-bottom));
 }
