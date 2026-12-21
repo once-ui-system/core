@@ -10018,10 +10018,13 @@
    "props": {
     "colors": "string[]",
     "speed": "Speed",
-    "grain": "number = 0.35",
-    "blur": "number = 0.6",
-    "angle": "number = -30",
+    "grain": "number",
+    "blur": "number",
+    "angle": "number",
     "seed": "number = 0",
+    "beams": "number",
+    "fade": "number",
+    "preset": "\"aurora\"",
     "reducedMotion": "boolean | \"auto\" = auto",
     "children": "React.ReactNode"
    }

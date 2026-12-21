@@ -121,6 +121,31 @@ Change `colors` while it runs and the field blends to the new palette over about
   ]}
 />
 
+## Beams, fade and the aurora preset
+
+`beams` (0 to 1) lays two long light sweeps across the field along `angle`, each with a sharp leading edge and a soft tail, so the soft colour reads against crisp light. `fade` (0 to 1) fades the field to its ground colour toward the bottom, the share of the height it takes, so the content under a hero sits on solid ground. `preset="aurora"` is a designed look built from both: violet and electric-blue light over deep navy, a red-magenta glow at the far edge. Any prop you pass wins over the preset's.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  previewPadding="0"
+  preview={
+    <Grid fillWidth columns="2" gap="16" padding="16" m={{columns: "1"}}>
+      <GradientFx radius="l" height="16rem" preset="aurora" seed={3} />
+      <GradientFx radius="l" height="16rem" beams={1} fade={0.4} seed={8} />
+    </Grid>
+  }
+  codes={[
+    {
+      code:
+`<GradientFx preset="aurora" seed={3} />
+<GradientFx beams={1} fade={0.4} seed={8} />`,
+      language: "tsx",
+      label: "Beams, fade and aurora"
+    }
+  ]}
+/>
+
 ## As a hero
 
 `GradientFx` is a `Flex`, so it takes layout props and lays out its children like a `Column` or `Row`. A dark palette reads the same in both themes; wrap it in a `StyleScope` with `config={{ theme: "dark" }}` so the text on it is set for a dark ground.
@@ -204,6 +229,9 @@ Change `colors` while it runs and the field blends to the new palette over about
     blur: "How soft the bands are, 0 (crisp ribbons) to 1 (a haze). Default 0.6.",
     angle: "Degrees the bands run along; 0 is left to right, positive turns them clockwise. Default -30.",
     seed: "Picks the field. The same seed draws the same field, on the server too.",
+    beams: "Light sweeps along angle, each a sharp edge with a soft tail, 0 (none) to 1. Default 0.",
+    fade: "Fades to the ground colour toward the bottom, the share of the height, 0 to 1. Default 0.",
+    preset: "\"aurora\": a designed look (navy, violet, electric blue, a red glow, beams, fade). Props you pass win.",
     reducedMotion: "\"auto\" follows the visitor's setting; true holds a still frame; false always moves.",
   }}
 />
