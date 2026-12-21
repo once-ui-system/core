@@ -197,6 +197,10 @@
       "types": "./dist/components/FileTree.d.ts",
       "default": "./dist/components/FileTree.js"
     },
+    "./components/FillScreen": {
+      "types": "./dist/components/FillScreen.d.ts",
+      "default": "./dist/components/FillScreen.js"
+    },
     "./components/Flex": {
       "types": "./dist/components/Flex.d.ts",
       "default": "./dist/components/Flex.js"
