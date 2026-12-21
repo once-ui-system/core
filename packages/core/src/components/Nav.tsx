@@ -25,7 +25,13 @@ interface NavStyle {
   tone?: Tone;
   /** Icons only right now: a collapsed Nav that is not expanded over the page. */
   collapsed: boolean;
+  /** How NavGroups inside open their rows: inline (`accordion`) or in a menu beside the row (`flyout`). */
+  groups?: NavGroups;
+  /** What opens a flyout group's menu. */
+  groupsOpenOn?: "click" | "hover";
 }
+
+type NavGroups = "accordion" | "flyout";
 
 /**
  * The sizes behind each density. `toggle` is the ToggleButton size a row
@@ -144,6 +150,16 @@ interface NavProps extends React.ComponentProps<typeof Column> {
   expandOnHover?: boolean;
   /** How wide `expandOnHover` opens: a number on the px/token scale (default 256) or a spacing token. */
   expandedWidth?: number | SpacingToken;
+  /**
+   * How every NavGroup inside opens its rows. `accordion` (the default)
+   * expands them under the header, behind a rail. `flyout` keeps the list
+   * flat: the group is one row with a chevron, and its rows open in a menu
+   * beside it, as OpenAI's and Vercel's dashboards do. A NavGroup's own
+   * `display` wins.
+   */
+  groups?: NavGroups;
+  /** With `groups="flyout"`: what opens the menu, `"click"` (default) or `"hover"` (a tap on touch). */
+  groupsOpenOn?: "click" | "hover";
 }
 
 /**
@@ -160,6 +176,8 @@ const Nav = ({
   collapsed = false,
   expandOnHover = false,
   expandedWidth = 256,
+  groups,
+  groupsOpenOn,
   className,
   style,
   children,
@@ -176,7 +194,9 @@ const Nav = ({
   const { expanded, handlers } = useHoverExpand(ownCollapse && expandOnHover, column);
   const iconsOnly = sidebar ? collapsed || sidebar.iconsOnly : collapsed && !expanded;
   return (
-    <NavContext.Provider value={{ density, variant, rail, tone, collapsed: iconsOnly }}>
+    <NavContext.Provider
+      value={{ density, variant, rail, tone, collapsed: iconsOnly, groups, groupsOpenOn }}
+    >
       <Column
         ref={ref}
         as="nav"
@@ -271,5 +291,5 @@ const NavSection = ({ ref, label, action, children, ...column }: NavSectionProps
 
 NavSection.displayName = "NavSection";
 
-export type { NavDensity, NavProps, NavSectionProps, NavVariant };
+export type { NavDensity, NavGroups, NavProps, NavSectionProps, NavVariant };
 export { Nav, NavSection, useNavStyle };

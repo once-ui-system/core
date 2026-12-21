@@ -3288,6 +3288,10 @@
    "compact",
    "spacious"
   ],
+  "NavGroups": [
+   "accordion",
+   "flyout"
+  ],
   "NavigationLayout": [
    "grid",
    "row",
@@ -6721,7 +6725,9 @@
     "rail": "boolean = true",
     "collapsed": "boolean = false",
     "expandOnHover": "boolean = false",
-    "expandedWidth": "number | SpacingToken = 256"
+    "expandedWidth": "number | SpacingToken = 256",
+    "groups": "NavGroups",
+    "groupsOpenOn": "\"click\" | \"hover\""
    }
   },
   "NavSection": {
@@ -6758,7 +6764,9 @@
     "onOpenChange": "(open: boolean) => void",
     "selected": "boolean = false",
     "badge": "number | ReactNode",
-    "indicator": "boolean"
+    "indicator": "boolean",
+    "display": "\"accordion\" | \"flyout\"",
+    "openOn": "\"click\" | \"hover\""
    }
   },
   "NavIcon": {
@@ -6785,6 +6793,7 @@
     "prefix": "ReactNode",
     "badge": "number | ReactNode",
     "indicator": "boolean",
+    "suffix": "ReactNode",
     "truncate": "boolean = true"
    }
   },
@@ -11739,7 +11748,7 @@
   "useNavStyle": {
    "group": "components",
    "kind": "hook",
-   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 4 more...",
+   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 6 more...",
    "doc": "The look the nearest Nav set, or the defaults outside one."
   },
   "NOTIFICATION_PANEL_LABELS": {

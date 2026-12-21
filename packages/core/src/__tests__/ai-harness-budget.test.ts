@@ -21,7 +21,9 @@ const over = (file: string, budget: number) => {
 };
 
 const BUNDLES: Record<string, number> = {
-  "app-shell": 44_300,
+  // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
+  // and NavItem `suffix`, the flyout groups Lorant asked for.
+  "app-shell": 44_550,
   auth: 32_600,
   chat: 46_200,
   dashboard: 52_600,
@@ -105,7 +107,10 @@ const SLICE_MEDIAN = 800;
 // +2_400 (20 Dec 2026): CanvasGraph and CanvasPorts' slices (the node graph
 // for workflow builders: ports, edges, drag-to-connect).
 // +300 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
-const SLICE_TOTAL = 362_500;
+// +500 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`,
+// NavItem `suffix` (flyout groups), on top of the sections' `backdrop`,
+// `spacing` and `align` from the same day.
+const SLICE_TOTAL = 363_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

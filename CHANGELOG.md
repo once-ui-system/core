@@ -14,7 +14,7 @@ item (see `ROADMAP.md`, Week 4).
 ## [Unreleased]
 
 ### Added
-
+- `Nav` takes `groups="flyout"`: each `NavGroup` is one flat row with a chevron and its rows open in a menu beside it, instead of an accordion under it; `groupsOpenOn` is `"click"` (default) or `"hover"`. A `NavGroup`'s own `display` and `openOn` win. `NavItem` takes `suffix`, any node at the end of the row after the badge.
 - fx `GradientFx` takes `beams` (long light sweeps along `angle`, each a sharp edge with a soft tail), `fade` (to the ground colour toward the bottom) and `preset="aurora"` (violet and electric-blue light over deep navy with a red glow at the far edge, beams and a fade; props you pass win). The CSS look draws beams and the fade too.
 - blocks: every page section takes `backdrop` (`panel`, `gradient` on a GradientFx in the brand colours, `aurora` on the dark aurora), `spacing` (`s`, `m`, `l`) and `align` (`auto`, `start`, `center`), offered in `sectionSchemas` too. The CTA's banner and split layouts drop their own frame on a backdrop.
 
