@@ -2691,7 +2691,8 @@
             "spread": 0,
             "color": "#00000014"
           }
-        ]
+        ],
+        "shadow-floating": "inset 0px 1px 0px rgba(255, 255, 255, 0.06), 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 12px 32px rgba(0, 0, 0, 0.45)"
       }
     },
     {
@@ -2813,7 +2814,8 @@
             "spread": 0,
             "color": "#00000014"
           }
-        ]
+        ],
+        "shadow-floating": "inset 0px 1px 0px rgba(255, 255, 255, 0.06), 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 12px 32px rgba(0, 0, 0, 0.45)"
       }
     },
     {
@@ -2934,6 +2936,29 @@
             "blur": 64,
             "spread": 0,
             "color": "#0000000f"
+          }
+        ],
+        "shadow-floating": [
+          {
+            "x": 0,
+            "y": 0,
+            "blur": 0,
+            "spread": 1,
+            "color": "#00000005"
+          },
+          {
+            "x": 0,
+            "y": 2,
+            "blur": 6,
+            "spread": 0,
+            "color": "#0000000f"
+          },
+          {
+            "x": 0,
+            "y": 12,
+            "blur": 32,
+            "spread": 0,
+            "color": "#0000001a"
           }
         ]
       }

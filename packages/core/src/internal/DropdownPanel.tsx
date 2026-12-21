@@ -18,7 +18,8 @@ interface DropdownPanelProps extends Omit<React.ComponentProps<typeof Row>, "onS
  * read from the `data-value` of what was clicked. Internal since 3.0, when the
  * name `Dropdown` went to the trigger-and-panel component (2.x
  * DropdownWrapper). For a panel of your own, use a Column with
- * `border="neutral-medium"` and `background="surface"`.
+ * `border="neutral-alpha-weak"`, `background="surface"` and
+ * `style={{ boxShadow: "var(--shadow-floating)" }}`.
  */
 const DropdownPanel = ({
   ref,
@@ -67,7 +68,7 @@ const DropdownPanel = ({
         onKeyDown?.(event);
         if (event.key === "Escape" && onEscape && !event.defaultPrevented) onEscape();
       }}
-      border="neutral-medium"
+      border="neutral-alpha-weak"
       background="surface"
       // Clip to the rounded panel. The scrolling column inside clips only to
       // its square box, so a Background glow behind a menu's header painted
