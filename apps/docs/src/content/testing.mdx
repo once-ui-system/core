@@ -1,0 +1,64 @@
+---
+title: "How Once UI is tested"
+summary: "What every change to Once UI has to pass before it merges and before it reaches npm: unit and accessibility tests, a visual check of every demo, the docs examples typechecked and opened in a browser, a bundle-size gate and a release that waits for a person."
+updatedAt: "2026-12-21"
+docs: "once-ui/testing.mdx"
+github: ".github/workflows/ci.yml"
+navLabel: "How it's tested"
+navIcon: "security"
+---
+
+Once UI covers a lot of ground, from a `Button` to a whole app shell. This page says how we keep all of it working. Everything below runs in the open, in this repository's [GitHub Actions](https://github.com/once-ui-system/core/actions): on every pull request, on every push to `main`, and again on every release.
+
+## Every pull request
+
+Every pull request runs all of these checks.
+
+- **Build.** Core, fx and blocks build from source: TypeScript to ESM and the Sass to CSS.
+- **Typecheck.** Core, fx, blocks and the site editor typecheck with no errors.
+- **Tests.** Unit, interaction and accessibility tests for every package (see [below](#the-tests)).
+- **Lint gate.** Biome may report no more errors than the recorded baseline. The baseline only goes down.
+- **Bundle size.** Every entry point is bundled the way an app would bundle it, then gzipped. CI fails when one grows by more than 5% and 512 bytes, so a component that suddenly pulls in half the library can't slip through.
+- **Docs examples typecheck.** Every example on this site, both the live preview and the code you copy, is compiled against the built package. A renamed prop can't stay on a page.
+- **Props tables match the code.** Each props table is read from the generated spec, and any hand-written rows are checked against it.
+- **Docs pages run in a browser.** The built docs site is started, and every page in its sitemap is opened in Chrome and scrolled. The buttons, tabs, switches and checkboxes in its previews are pressed. It fails on anything that throws, logs an error or answers 4xx/5xx.
+- **Tailwind adapter.** The Tailwind preset renders correctly in a real browser.
+- **React Native.** Native components are tested against the real `react-native` package, and Metro bundles the demo for Android and iOS with Hermes, as a release build would. Design tokens and icons have to match the web package.
+
+## The visual check
+
+Typechecks and tests can't see a border that moved by two pixels. So for every pull request that touches core, foundations or the docs, CI screenshots **every live demo on this site**, on the pull request and on its base branch, and compares them.
+
+- A demo whose code didn't change but that now looks different fails the run.
+- Each side is captured twice. A shot that differs between its own two captures is animated or unstable, so it's reported but never fails the run.
+- An intended change has to be labelled `visual-change` on the pull request. The before, after and diff images are attached to every run.
+
+## The tests
+
+These were the counts at 3.8.0. Every one runs on every pull request.
+
+| Package | Test files | Tests |
+| --- | --- | --- |
+| `@once-ui-system/core` | 400 | 3,600+ |
+| `@once-ui-system/blocks` | 31 | 300+ |
+| `@once-ui-system/fx` | 25 | 170+ |
+| `@once-ui-system/foundations` | 12 | 60 |
+| React Native | 42 | 300+ |
+| CLI | 7 | 60+ |
+
+In core, 182 of those files also check what they render with axe.
+
+Most component tests check behaviour the way a person uses it: typing, the arrow keys, focus moving into a dialog and back out. The [axe](https://github.com/dequelabs/axe-core) checks mean an accessibility regression fails like any other bug.
+
+Some tests guard the agent harness, the files AI coding tools read (`AGENTS.md`, `ai/`). The catalog has to describe every component in the spec, and what an agent reads per task has to stay within a byte budget. The CSS API surface is snapshotted, so renaming a token or a class shows up in review.
+
+## Releases
+
+- **Versioning.** [RELEASING.md](https://github.com/once-ui-system/core/blob/main/RELEASING.md) defines what counts as a patch, a minor or a major. Anything you'd have to act on, like a removed prop, a narrower type or a higher peer dependency, waits for a major. If a change alters what the agent harness or the documented examples say, the harness updates ship in the same release.
+- **Changelog first.** Every change lands in [CHANGELOG.md](https://github.com/once-ui-system/core/blob/main/CHANGELOG.md) as it merges. A release moves those entries under its version and date.
+- **Publishing.** Pushing a release tag runs the release workflow. It checks that the tag matches `package.json`, then builds, typechecks, tests and publishes through npm trusted publishing, so no npm token is stored anywhere. A stable version reaches `latest` only after the maintainer approves the waiting run.
+- **Pre-releases** go to the same package under `next` or `alpha`. `npm install` never picks them up unless you ask for one by name.
+
+## Older versions
+
+Each major's docs are frozen and stay online, built against the package they document, so their live examples still render with the components that version shipped. Pick 1.x or 2.x from the version menu, and see [Migrating](/migrating) to move up.

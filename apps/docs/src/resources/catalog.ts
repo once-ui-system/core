@@ -21,6 +21,12 @@ export interface CatalogGroup {
   id: string;
   title: string;
   description?: string;
+  /**
+   * Draw the group larger: the first item across the whole row, the rest two
+   * to a row. For the group that sells the system (App building blocks); its
+   * thumbnails are rendered at twice the size (`size: 2` in the recipes).
+   */
+  featured?: boolean;
   items: CatalogItem[];
 }
 
@@ -31,16 +37,17 @@ export const appCatalog: CatalogGroup = {
   id: "app",
   title: "App building blocks",
   description: "The whole frame of a signed-in product, from one app.json down to the bell.",
+  featured: true,
   items: [
     i("apps/appShell", "Rail, workspaces, nav, tab bar, ⌘K and settings from one app.json"),
     i("apps/authFlow", "Every sign-in screen, on any auth provider"),
+    i("apps/oauthConsent", "Let an assistant connect to your app over MCP"),
+    i("apps/settingsBlocks", "Profile, security and organization settings"),
+    i("apps/billingBlocks", "Plans, checkout, credits and invoices"),
     i("apps/sidebar", "Resizable app sidebar that folds into an icon rail"),
     i("apps/tabBar", "Phone bottom navigation with a More sheet"),
     i("apps/workspaceSwitcher", "Switch workspaces, orgs or sites"),
-    i("apps/settingsBlocks", "Profile, security and organization settings"),
     i("apps/notificationCenter", "A bell and a panel of notifications"),
-    i("apps/billingBlocks", "Plans, checkout, credits and invoices"),
-    i("apps/oauthConsent", "Let an assistant connect to your app over MCP"),
   ],
 };
 
