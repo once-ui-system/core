@@ -279,6 +279,29 @@ describe("SettingsDialog", () => {
     expect(window.location.search).toBe("?settings=");
   });
 
+  it("opens from a router's query change, and stays closed while the router lags behind", () => {
+    window.history.replaceState(null, "", "/app");
+    let query = new URLSearchParams("");
+    const { result, rerender } = renderHook(() => useSettingsDialog({ searchParams: query }));
+    expect(result.current.open).toBe(false);
+    // A client-side link adds the parameter: no page load, no popstate.
+    query = new URLSearchParams("settings=billing");
+    rerender();
+    expect(result.current.open).toBe(true);
+    expect(result.current.value).toBe("billing");
+    // Closing: the router still reports ?settings=billing for a render.
+    act(() => result.current.close());
+    rerender();
+    expect(result.current.open).toBe(false);
+    query = new URLSearchParams("");
+    rerender();
+    expect(result.current.open).toBe(false);
+    // The same link again opens it again.
+    query = new URLSearchParams("settings=billing");
+    rerender();
+    expect(result.current.open).toBe(true);
+  });
+
   it("has no axe violations", async () => {
     render(<SettingsDialog open onClose={() => {}} sections={sections} />, { wrapper: wrap });
     await expectNoAxeViolations(document.body);

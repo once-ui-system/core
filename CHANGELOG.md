@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- blocks `useSettingsDialog` takes `searchParams` (Next.js: `useSearchParams()`): a client-side link to `?settings=…` opens the dialog, and closing it no longer reopens it while the router still reports the old query for a render. Apps can drop their own `SettingsUrlSync`.
+
 ## [3.8.0] - 2026-12-21
 
 Core, blocks and fx drop `clsx` and `date-fns`, the first step to a dependency-free core. Canvas gets nodes and edges, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
