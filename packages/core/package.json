@@ -672,8 +672,7 @@
     "generate-runtime-catalog": "node scripts/generate-runtime-catalog.cjs",
     "check:floating": "node scripts/floating-parity/run.mjs"
   },
-  "dependencies": {
-  },
+  "dependencies": {},
   "peerDependencies": {
     "@tiptap/extensions": "^3.0.0",
     "@tiptap/pm": "^3.0.0",
