@@ -88,6 +88,7 @@
   "StatTile": {"purpose":"One number that matters, with its label and context."},
   "StatTiles": {"purpose":"A strip of StatTiles."},
   "StatusIndicator": {"purpose":"Small coloured status dot (online, error, warning) by colour scheme"},
+  "StyleScope": {"purpose":"One look inside another screen, such as a venue's brand on its booking card or a dark hero on a light screen."},
   "SubmitButton": {"purpose":"A `Button` that submits the `Form` around it (React Native has no form element) and shows a spinner, ignoring taps, while the submit runs, so a double tap sends one request."},
   "Switch": {"purpose":"A 40×24 track with a sliding knob, and an optional label."},
   "Tab": {"purpose":"One tab: a `ToggleButton` with the `tab` role, so it takes every ToggleButton prop."},

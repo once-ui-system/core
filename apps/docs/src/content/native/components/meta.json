@@ -63,6 +63,7 @@
     "workspaceSwitcher": 59,
     "carousel": 60,
     "photoViewer": 61,
-    "sortable": 62
+    "sortable": 62,
+    "styleScope": 63
   }
 }

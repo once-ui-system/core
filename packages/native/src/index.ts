@@ -259,6 +259,12 @@ export {
   type StatTilesProps,
 } from "./components/StatTile";
 export { StatusIndicator, type StatusIndicatorProps } from "./components/StatusIndicator";
+export {
+  StyleScope,
+  type StyleScopeConfig,
+  type StyleScopeFonts,
+  type StyleScopeProps,
+} from "./components/StyleScope";
 export { Switch, type SwitchProps } from "./components/Switch";
 export type { Length, SpacingValue } from "./components/spacing";
 export {
