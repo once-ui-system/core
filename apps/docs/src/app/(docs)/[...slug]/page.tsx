@@ -14,8 +14,10 @@ import { Metadata } from "next";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImageUrl } from "@once-ui-system/core/next";
 import { ogSection } from "@/resources/og";
 
-// Release marks come from npm; see product/published.ts.
-export const revalidate = 3600;
+// Release marks come from npm; see product/published.ts. A day is enough:
+// a release also ships a new docs deploy, and each hourly re-render of every
+// crawled page was a billed ISR write (core-docs' second-largest Vercel cost).
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const docs = await getPages();
