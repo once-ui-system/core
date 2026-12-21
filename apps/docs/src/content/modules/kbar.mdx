@@ -1,7 +1,7 @@
 ---
 title: "Kbar"
 summary: "The Kbar component provides a command palette for quick navigation and actions throughout your application using keyboard shortcuts."
-updatedAt: "2026-10-18"
+updatedAt: "2026-12-21"
 docs: "once-ui/modules/kbar.mdx"
 github: "modules/navigation/Kbar.tsx"
 navLabel: "Kbar"
@@ -89,6 +89,55 @@ function Header() {
   ]}
 />
 
+## Open from the trigger
+
+With `anchor="trigger"` the palette drops from its trigger like a menu, its left edge on the trigger's, with no dimmed backdrop. ⌘K, a controlled `open` and phones still open it centred.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`<Kbar items={kbarItems} anchor="trigger">
+    <Button prefixIcon="search" variant="secondary">Search</Button>
+</Kbar>`,
+      language: "tsx",
+      label: "Anchored"
+    }
+  ]}
+/>
+
+## Tabs, a typed action and a preview
+
+For a big catalogue, `tabs` puts a tab per section above the results (All first); Tab and Shift+Tab move between them while focus stays in the search field. `queryItem` turns what was typed into an item of its own, shown first in every tab: "Build this", "Ask the docs", "Create a page named …". `preview` adds a pane beside the results that draws the active item, so a component or a template can be seen before it is opened; an item can also carry its own `preview`. The pane hides on phones.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`<Kbar
+    items={kbarItems}
+    tabs
+    queryItem={(query) => ({
+      id: "build",
+      name: \`Build “\${query}”\`,
+      section: "Build",
+      icon: "sparkles",
+      perform: () => startBuilding(query),
+    })}
+    preview={(item) => <Media src={thumbs[item.id]} aspectRatio="16/10" radius="m" />}
+>
+    <Button prefixIcon="search">Search</Button>
+</Kbar>`,
+      language: "tsx",
+      label: "Rich palette"
+    }
+  ]}
+/>
+
 ## Your own matching
 
 By default a query matches item names, keywords and sections, case-insensitively, in the order you passed the items. To rank results yourself (typo tolerance, recent items first), pass `filter`: it gets the items and the query and returns the items to show, in order. Sections follow the order of their first item. Kbar only calls it for a non-empty query.
@@ -127,7 +176,11 @@ By default a query matches item names, keywords and sections, case-insensitively
     defaultOpen: "The starting state when `open` is left out.",
     onOpenChange: "Called with the state Kbar moves to: on ⌘K, the trigger, Escape, an option and a route change.",
     filter: "Your own matching and ranking: return the items to show for the query, in order. Without it, a case-insensitive match on name, keywords and section.",
-    labels: "The palette's own words (dialog, results, noResults, navigate, goTo), for a translated interface.",
+    labels: "The palette's own words (dialog, results, noResults, navigate, goTo, all, tabs, preview), for a translated interface.",
+    anchor: "Where the trigger opens it: \"center\" (default) or \"trigger\", dropped from the trigger like a menu. ⌘K and phones open it centred.",
+    tabs: "A tab per section above the results, All first. Tab and Shift+Tab move between them.",
+    queryItem: "An item made from what was typed, shown first in every tab. Return nothing to leave it out.",
+    preview: "A pane beside the results that draws the active item: what this returns, else the item's own preview. Hidden on phones.",
   }}
   content={[
     ["children"]
@@ -145,7 +198,8 @@ By default a query matches item names, keywords and sections, case-insensitively
     ["perform", "() => void"],
     ["icon", "string"],
     ["description", "ReactNode"],
-    ["placeholder", "string"]
+    ["placeholder", "string"],
+    ["preview", "ReactNode"]
   ]}
 />
 
@@ -197,6 +251,7 @@ Each item in the command palette is defined by the `KbarItem` interface:
     perform?: () => void; // Action to perform when selected (optional)
     icon?: string;       // Icon name from Once UI icon set (optional)
     description?: ReactNode; // Additional description (optional)
+    preview?: ReactNode; // Drawn in the preview pane while active (optional)
 }`,
       language: "tsx",
       label: "KbarItem",

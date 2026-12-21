@@ -93,6 +93,9 @@ export const hu: LocaleLabels = {
     noResults: "Nincs találat",
     navigate: "Mozgás",
     goTo: "Ugrás",
+    all: "Mind",
+    tabs: "Szakaszok",
+    preview: "Előnézet",
   },
   map: {
     map: "Térkép",

@@ -23,7 +23,7 @@ const over = (file: string, budget: number) => {
 const BUNDLES: Record<string, number> = {
   // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
   // and NavItem `suffix`, the flyout groups Lorant asked for.
-  "app-shell": 44_550,
+  "app-shell": 44_700, // +150 (21 Dec): Kbar anchor, tabs, queryItem, preview
   auth: 32_600,
   chat: 46_200,
   dashboard: 52_600,

@@ -95,6 +95,9 @@ export const es: LocaleLabels = {
     noResults: "No hay resultados",
     navigate: "Navegar",
     goTo: "Abrir",
+    all: "Todo",
+    tabs: "Secciones",
+    preview: "Vista previa",
   },
   map: {
     map: "Mapa",
