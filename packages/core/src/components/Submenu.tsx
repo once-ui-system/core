@@ -1,6 +1,5 @@
 "use client";
 
-import { autoUpdate, flip, offset, shift, size, useFloating } from "@floating-ui/react-dom";
 import React, {
   type KeyboardEvent,
   type ReactNode,
@@ -15,6 +14,7 @@ import React, {
 import { createPortal } from "react-dom";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { isRtl } from "../internal/direction.js";
+import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
 import {
   isEnabledItem,
   MENU_ITEM_SELECTOR,
@@ -23,6 +23,7 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "../internal/menuTree.js";
+import { useFloating } from "../internal/useFloating.js";
 import type { CSSUnit } from "../types.js";
 import classNames from "../utils/cx.js";
 import { cssLength, withTokenLengths } from "../utils/layoutClasses.js";
