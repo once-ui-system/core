@@ -14,6 +14,8 @@
 }
 
 .dialog {
+    // Depth instead of a drawn line, as on menus (DropdownPanel).
+    box-shadow: var(--shadow-floating);
     max-width: 40rem;
     max-height: 100%;
     transform: scale(0.2);

@@ -2487,8 +2487,8 @@
   "Breakpoints": "Record<BreakpointKey, number>",
   "BuiltInIconName": "keyof typeof iconData",
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
@@ -4194,8 +4194,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [

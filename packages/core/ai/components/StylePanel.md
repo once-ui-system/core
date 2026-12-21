@@ -23,7 +23,7 @@ type Density = "normal" | "compact" | "spacious"
 type ScalingSize = "90" | "95" | "100" | "105" | "110"
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 // type ScrollerLabels: optional strings previous next
-type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
+type SolidStyle = "flat" | "glow" | "plastic" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 type StylePanelCustomColors = false | true | readonly ("neutral" | StylePanelSchemeRow)[]
 type StylePanelCustomLabels = { swatch?: (row: StylePanelSchemeRow) => string; picker?: (row: StylePanelSchemeRow) => string; description?: (seed: string, row: StylePanelSchemeRow) => ReactNode; remove?: string; neutral?: StylePanelNeutralCustomLabels }

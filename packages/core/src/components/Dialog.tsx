@@ -302,10 +302,9 @@ const Dialog = ({
             aria-describedby={description && !flush ? descriptionId : undefined}
             fillWidth
             transition="macro-medium"
-            shadow="xl"
             radius="xl"
             topRadius={flush ? "none" : undefined}
-            border="neutral-medium"
+            border="neutral-alpha-weak"
             background="neutral-weak"
             {...rest}
           >

@@ -64,6 +64,11 @@ interface InputProps
    *  click too: `:focus-visible` always matches a field that takes keyboard
    *  input, however it was focused. */
   focusRing?: boolean;
+  /** A lit edge for the one field a page is about, such as a hero prompt: a
+   *  thin brand-to-accent light travels round the border, and on focus the
+   *  whole edge lights up, turns faster and blooms, in place of the darker
+   *  border. Quieter in light mode; still under reduced motion. */
+  glow?: boolean;
   characterCount?: boolean;
   cursor?: undefined | "interactive";
   /** Receives the field's text on every change, after the native `onChange`.
@@ -99,6 +104,7 @@ const Input = ({
   suffix,
   variant = "default",
   focusRing = false,
+  glow = false,
   characterCount,
   loading = false,
   // Consumed by `Form`, never rendered. Destructured so it cannot reach
@@ -301,6 +307,7 @@ const Input = ({
           styles.base,
           variant === "ghost" && styles.ghost,
           focusRing && styles.focusRing,
+          glow && styles.glow,
           styles[resolvedSize],
           // Rounded like a Button of the same height: `radius-m` at xxs.
           corners === "none"

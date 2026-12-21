@@ -1263,8 +1263,8 @@
    "delay": "number"
   },
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
@@ -4384,8 +4384,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [
@@ -6509,6 +6509,7 @@
     "suffix": "ReactNode",
     "variant": "\"default\" | \"ghost\" = default",
     "focusRing": "boolean = false",
+    "glow": "boolean = false",
     "characterCount": "boolean",
     "cursor": "undefined | \"interactive\"",
     "onValueChange": "(value: string, details?: ChangeDetails) => void",

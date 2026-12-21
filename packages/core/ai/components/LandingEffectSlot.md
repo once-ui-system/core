@@ -8,7 +8,7 @@ Landing part: a plan's stage or moment effect, with fallback
 ## Types
 
 ```ts
-// type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
+// type ButtonHover is one of these strings: glow pulse pixel sweep rise shine
 type LandingAccent = "reveal" | "count" | "letter" | "tilt"
 type LandingEffectPlan = { effect: string; props?: Record<string, unknown>; fallback?: { effect: string; props?: Record<string, unknown> } }
 type LandingEffectRequest = { name: string; props: Record<string, unknown>; slot: "stage" | "moment" }

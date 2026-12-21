@@ -16,7 +16,7 @@ type EmphasisStyle = "solid" | "soft"
 type SchemeScale = Partial< Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string> >
 type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
-type SolidStyle = "flat" | "plastic" | "glow" | "cartoon"
+type SolidStyle = "flat" | "glow" | "plastic" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>

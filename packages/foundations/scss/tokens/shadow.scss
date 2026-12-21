@@ -14,6 +14,10 @@
     --shadow-m:  0px 0px 2px rgba(0, 0, 0, 0.12), 0px 2px 4px  rgba(0, 0, 0, 0.08),  0px 8px 8px   rgba(0, 0, 0, 0.08);
     --shadow-l:  0px 2px 4px rgba(0, 0, 0, 0.12), 0px 8px 12px rgba(0, 0, 0, 0.08),  0px 8px 16px  rgba(0, 0, 0, 0.08);
     --shadow-xl: 0px 4px 4px rgba(0, 0, 0, 0.12), 0px 8px 12px rgba(0, 0, 0, 0.08),  0px 24px 24px rgba(0, 0, 0, 0.08);
+    /* A floating panel (menu, select, popover, dialog): depth instead of a
+       drawn line. In dark mode a faint lit top edge and a deep, soft shadow;
+       the border beside it is a faint alpha hairline. */
+    --shadow-floating: inset 0px 1px 0px rgba(255, 255, 255, 0.06), 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="light"] {
@@ -22,4 +26,5 @@
     --shadow-m:  0px 0px 1px rgba(0, 0, 0, 0.08), 0px 2px 4px  rgba(0, 0, 0, 0.04), 0px 8px 16px  rgba(0, 0, 0, 0.05);
     --shadow-l:  0px 0px 1px rgba(0, 0, 0, 0.08), 0px 2px 4px  rgba(0, 0, 0, 0.03), 0px 12px 24px rgba(0, 0, 0, 0.06);
     --shadow-xl: 0px 0px 1px rgba(0, 0, 0, 0.08), 0px 4px 8px  rgba(0, 0, 0, 0.03), 0px 16px 32px rgba(0, 0, 0, 0.06), 0px 32px 64px rgba(0, 0, 0, 0.06);
+    --shadow-floating: 0px 0px 0px 1px rgba(0, 0, 0, 0.02), 0px 2px 6px rgba(0, 0, 0, 0.06), 0px 12px 32px rgba(0, 0, 0, 0.10);
 }
