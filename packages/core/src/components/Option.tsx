@@ -1,6 +1,7 @@
 "use client";
 
-import React, { KeyboardEvent, useContext, useEffect, useRef, useState } from "react";
+import type React from "react";
+import { type KeyboardEvent, useContext, useEffect, useRef, useState } from "react";
 import type { Tone } from "../types.js";
 import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
@@ -178,6 +179,9 @@ const Option = ({
         borderStyle="solid"
         cursor={disabled ? "not-allowed" : "interactive"}
         transition="micro-medium"
+        // The row a menu's sliding hover may sit under (internal/HoverIndicator).
+        data-hover-option={disabled || toned ? undefined : ""}
+        data-hover-danger={danger ? "" : undefined}
         // A danger option, or a selected one in a tone, takes its color from
         // the stylesheet, label and icon alike.
         onBackground={danger || toned ? undefined : "neutral-strong"}
