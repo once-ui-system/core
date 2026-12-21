@@ -81,6 +81,7 @@ row's accessible name so the link reads as the label alone.
     prefix: "Any node before the label, such as an Avatar. Decorative: hidden from assistive tech, so the row is named by its label.",
     badge: "A pill at the end of the row. A number is a count: above 9 it prints 9+, with the real number on the label for assistive tech. Text such as \"New\" prints as given.",
     indicator: "A dot at the end of the row, when there is no number worth showing.",
+    suffix: "Any node at the very end of the row, after the badge: a chevron, a shortcut. Decorative.",
   }}
 />
 
@@ -137,7 +138,49 @@ pill sits at the header's end, lined up with its items' badges.
     selected: "Mark the header itself as current, for a group that is also a link.",
     badge: "A pill at the end of the header, before the chevron, as on a NavItem: a number is a count, text such as \"New\" prints as given.",
     indicator: "A dot at the end of the header, for unread with no number worth showing.",
+    display: "accordion expands the rows under the header; flyout opens them in a menu beside the row. Left out, the Nav's groups.",
+    openOn: "With flyout: click or hover (a tap on touch). Left out, the Nav's groupsOpenOn, else click.",
   }}
+/>
+
+## Groups as flyouts
+
+`groups="flyout"` on the Nav keeps the list flat: each NavGroup is one row with a chevron, and its rows open in a menu beside it instead of expanding under it. `groupsOpenOn` picks what opens the menu, `"click"` (the default) or `"hover"` (a tap on touch). A NavGroup's own `display` and `openOn` win, so one group can fly out in an accordion sidebar.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column maxWidth="20rem" padding="8" radius="l" border>
+      <Nav aria-label="Platform" density="compact" groups="flyout" groupsOpenOn="hover">
+        <NavItem href="#" icon="home" label="Home" />
+        <NavGroup label="Audio" icon="music">
+          <NavItem href="#" label="Live" />
+          <NavItem href="#" label="Realtime" />
+          <NavItem href="#" label="Voices" />
+        </NavGroup>
+        <NavGroup label="Images" icon="image">
+          <NavItem href="#" label="Generate" />
+          <NavItem href="#" label="Edit" />
+        </NavGroup>
+      </Nav>
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Nav density="compact" groups="flyout" groupsOpenOn="hover">
+    <NavItem href="/" icon="home" label="Home" />
+    <NavGroup label="Audio" icon="music">
+        <NavItem href="/audio/live" label="Live" />
+        <NavItem href="/audio/realtime" label="Realtime" />
+        <NavItem href="/audio/voices" label="Voices" />
+    </NavGroup>
+</Nav>`,
+      language: "tsx",
+      label: "Flyout groups"
+    }
+  ]}
 />
 
 ## One look for the whole sidebar
@@ -264,6 +307,8 @@ sections is just a `Line`.
     collapsed: "Icons only. Labels, badges and headings fade out but stay the rows' accessible names; a group opens its rows in a menu beside its icon. Inside a Sidebar it follows the Sidebar.",
     expandOnHover: "With collapsed, open over the page on a resting mouse or keyboard focus, without moving the layout.",
     expandedWidth: "How wide expandOnHover opens: rem, or a spacing token. 16 by default.",
+    groups: "How every NavGroup inside opens: accordion (default) under its header, or flyout in a menu beside the row.",
+    groupsOpenOn: "With groups=\"flyout\": click (default) or hover.",
   }}
 />
 

@@ -16,7 +16,9 @@
   "rail": "boolean = true",
   "collapsed": "boolean = false",
   "expandOnHover": "boolean = false",
-  "expandedWidth": "number | SpacingToken = 256"
+  "expandedWidth": "number | SpacingToken = 256",
+  "groups": "NavGroups",
+  "groupsOpenOn": "\"click\" | \"hover\""
  },
  "tags": [
   "navigation",
@@ -150,6 +152,10 @@
    "normal",
    "compact",
    "spacious"
+  ],
+  "NavGroups": [
+   "accordion",
+   "flyout"
   ],
   "NavVariant": [
    "solid",
