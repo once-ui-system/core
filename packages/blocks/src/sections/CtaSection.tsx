@@ -2,6 +2,7 @@ import { Column, Media, Row, StyleScope } from "@once-ui-system/core";
 import { ctaLayouts } from "./layouts.js";
 import { choice, text } from "./props.js";
 import {
+  onBackdrop,
   SectionActions,
   type SectionBaseProps,
   SectionHeader,
@@ -36,24 +37,25 @@ export function CtaSection(props: CtaSectionProps) {
     resolveHref: props.resolveHref,
     hover: props.primaryHover,
   };
+  const framed = !onBackdrop(props);
   const heading = { eyebrow: props.eyebrow, title: props.title, description: props.description };
 
   if (layout === "split") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <Row
           fillWidth
           gap="32"
-          padding="48"
+          padding={framed ? "48" : undefined}
           vertical="center"
           horizontal="between"
-          radius="xl"
-          border
-          background="surface"
-          m={{ direction: "column", vertical: "start", padding: "32" }}
-          s={{ padding: "24" }}
+          radius={framed ? "xl" : undefined}
+          border={framed ? true : undefined}
+          background={framed ? "surface" : undefined}
+          m={{ direction: "column", vertical: "start", padding: framed ? "32" : undefined }}
+          s={framed ? { padding: "24" } : undefined}
         >
-          <SectionHeader {...heading} maxWidth="32rem" />
+          <SectionHeader look={props} {...heading} maxWidth="32rem" />
           <SectionActions {...buttons} size="l" />
         </Row>
       </SectionShell>
@@ -94,7 +96,7 @@ export function CtaSection(props: CtaSectionProps) {
             paddingY="64"
             s={{ paddingX: "24", paddingY: "40" }}
           >
-            <SectionHeader {...heading} center />
+            <SectionHeader look={props} {...heading} center />
             <SectionActions {...buttons} center size="l" />
           </Column>
         </Column>
@@ -104,27 +106,27 @@ export function CtaSection(props: CtaSectionProps) {
 
   if (layout === "minimal") {
     return (
-      <SectionShell width={width} horizontal="center" gap="32">
-        <SectionHeader {...heading} center />
+      <SectionShell width={width} look={props} horizontal="center" gap="32">
+        <SectionHeader look={props} {...heading} center />
         <SectionActions {...buttons} center size="l" />
       </SectionShell>
     );
   }
 
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       <Column
         fillWidth
         horizontal="center"
         gap="32"
-        paddingX="48"
-        paddingY="64"
-        radius="xl"
-        border="brand-alpha-medium"
-        background="brand-alpha-weak"
-        s={{ paddingX: "24", paddingY: "40" }}
+        paddingX={framed ? "48" : undefined}
+        paddingY={framed ? "64" : "32"}
+        radius={framed ? "xl" : undefined}
+        border={framed ? "brand-alpha-medium" : undefined}
+        background={framed ? "brand-alpha-weak" : undefined}
+        s={framed ? { paddingX: "24", paddingY: "40" } : { paddingY: "16" }}
       >
-        <SectionHeader {...heading} center />
+        <SectionHeader look={props} {...heading} center />
         <SectionActions {...buttons} center size="l" />
       </Column>
     </SectionShell>

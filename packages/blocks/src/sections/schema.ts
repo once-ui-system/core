@@ -11,7 +11,10 @@ import {
   IMAGE_SIDES,
   logosLayouts,
   pricingLayouts,
+  SECTION_ALIGNS,
+  SECTION_BACKDROPS,
   SECTION_COLUMNS,
+  SECTION_SPACINGS,
   SECTION_WIDTHS,
   statsLayouts,
   teamLayouts,
@@ -125,6 +128,21 @@ const width: SectionField = {
   options: SECTION_WIDTHS,
 };
 
+// How the band looks, the same on every section: its width, what it sits on,
+// the room inside it and where its header sits.
+const look: SectionField[] = [
+  width,
+  {
+    key: "backdrop",
+    kind: "choice",
+    label: "Backdrop",
+    options: SECTION_BACKDROPS,
+    hint: "One or two per page, for the sections that should stand out: pricing, the closing call to action.",
+  },
+  { key: "spacing", kind: "choice", label: "Spacing", options: SECTION_SPACINGS },
+  { key: "align", kind: "choice", label: "Header alignment", options: SECTION_ALIGNS },
+];
+
 const columns: SectionField = {
   key: "columns",
   kind: "choice",
@@ -140,7 +158,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
     description: "The page's opening: headline, lead, two buttons and a picture",
     layouts: heroLayouts,
     layoutGuide: heroLayoutGuide,
-    fields: [layoutField(heroLayouts), ...heading, ...actionPair, primaryHover, ...image, width],
+    fields: [layoutField(heroLayouts), ...heading, ...actionPair, primaryHover, ...image, ...look],
     sample: {
       eyebrow: "Welcome",
       title: "Say what you do in one line",
@@ -178,7 +196,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
         ],
       },
       { ...columns, when: { key: "layout", is: ["cards"] } },
-      width,
+      ...look,
     ],
     sample: {
       title: "Why people choose us",
@@ -208,7 +226,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
         when: { key: "layout", is: ["split"] },
       },
       ...actionPair,
-      width,
+      ...look,
     ],
     sample: {
       title: "Our story",
@@ -236,7 +254,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "description", kind: "textarea", label: "Description" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: {
       items: [
@@ -267,7 +285,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "caption", kind: "text", label: "Caption" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: { title: "Gallery", items: [] },
   },
@@ -293,7 +311,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "avatar", kind: "image", label: "Photo" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: {
       title: "What people say",
@@ -323,7 +341,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
         ],
       },
       { ...columns, when: { key: "layout", is: ["grid"] } },
-      width,
+      ...look,
     ],
     sample: {
       title: "Meet the team",
@@ -360,7 +378,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "highlighted", kind: "boolean", label: "Highlighted" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: {
       title: "Pricing",
@@ -397,7 +415,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "answer", kind: "textarea", label: "Answer" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: {
       title: "Questions",
@@ -424,7 +442,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
           { key: "href", kind: "link", label: "Link" },
         ],
       },
-      width,
+      ...look,
     ],
     sample: { eyebrow: "Trusted by" },
   },
@@ -440,7 +458,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
       ...actionPair,
       primaryHover,
       ...image.map((field) => ({ ...field, when: { key: "layout", is: ["cover"] } })),
-      width,
+      ...look,
     ],
     sample: {
       title: "Ready when you are",
@@ -464,7 +482,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
       { key: "hours", kind: "textarea", label: "Opening hours", split: "lines" },
       { key: "primaryLabel", kind: "text", label: "Button" },
       { key: "primaryHref", kind: "link", label: "Button link" },
-      width,
+      ...look,
     ],
     sample: {
       title: "Get in touch",
@@ -520,7 +538,7 @@ export const sectionSchemas: Record<SectionType, SectionSchema> = {
         ],
       },
       { key: "footnote", kind: "textarea", label: "Footnote" },
-      width,
+      ...look,
     ],
     sample: {
       title: "How it compares",

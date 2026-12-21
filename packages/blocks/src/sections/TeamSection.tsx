@@ -47,12 +47,17 @@ export function TeamSection(props: TeamSectionProps) {
     .filter((m) => m.name);
 
   const header = (
-    <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionHeader
+      look={props}
+      eyebrow={props.eyebrow}
+      title={props.title}
+      description={props.description}
+    />
   );
 
   if (layout === "list") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Column fillWidth>
           {members.map((member, index) => (
@@ -77,7 +82,7 @@ export function TeamSection(props: TeamSectionProps) {
   }
 
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       {header}
       <Grid fillWidth columns={columns} m={{ columns: 2 }} s={{ columns: 1 }} gap="32">
         {members.map((member) => (

@@ -58,6 +58,7 @@ export function HeroSection(props: HeroSectionProps) {
   const words = (
     <>
       <SectionHeader
+        look={props}
         hero
         display={display}
         center={centered}
@@ -80,7 +81,7 @@ export function HeroSection(props: HeroSectionProps) {
 
   if (layout === "centered") {
     return (
-      <SectionShell width={width} horizontal="center" gap="48">
+      <SectionShell width={width} look={props} horizontal="center" gap="48">
         <Column horizontal="center" gap="32">
           {words}
         </Column>
@@ -211,9 +212,10 @@ export function HeroSection(props: HeroSectionProps) {
     // Words first: a headline as wide as the section, the lead and the
     // buttons side by side under a rule, the picture a wide band beneath.
     return (
-      <SectionShell width={width} gap="40">
+      <SectionShell width={width} look={props} gap="40">
         {text(props.eyebrow) || text(props.title) ? (
           <SectionHeader
+            look={props}
             hero
             display
             eyebrow={props.eyebrow}
@@ -230,7 +232,7 @@ export function HeroSection(props: HeroSectionProps) {
           horizontal="between"
           m={{ direction: "column", vertical: "start", horizontal: "start" }}
         >
-          <SectionHeader description={props.description} maxWidth="32rem" />
+          <SectionHeader look={props} description={props.description} maxWidth="32rem" />
           <SectionActions
             size="l"
             primaryLabel={props.primaryLabel}
@@ -261,7 +263,7 @@ export function HeroSection(props: HeroSectionProps) {
     // The picture fills a tall frame and fades into the page under the words,
     // so they stay readable on any photo.
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {overPicture(
           <Column
             fillWidth
@@ -313,7 +315,7 @@ export function HeroSection(props: HeroSectionProps) {
 
   if (layout === "boxed") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <Row
           fillWidth
           gap="40"
@@ -351,7 +353,7 @@ export function HeroSection(props: HeroSectionProps) {
 
   // Split: the words beside a portrait picture; stacked on a phone.
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       <Row fillWidth gap="48" vertical="center" m={{ direction: "column", vertical: "start" }}>
         <Column flex={1} m={{ flex: "0" }} gap="32">
           {words}

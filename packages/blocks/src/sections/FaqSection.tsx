@@ -48,10 +48,11 @@ export function FaqSection(props: FaqSectionProps) {
 
   if (layout === "split") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <Row fillWidth gap="64" m={{ direction: "column", gap: "32" }}>
           <Column flex={2} m={{ flex: "0" }}>
             <SectionHeader
+              look={props}
               eyebrow={props.eyebrow}
               title={props.title}
               description={props.description}
@@ -67,8 +68,9 @@ export function FaqSection(props: FaqSectionProps) {
 
   if (layout === "grid") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <SectionHeader
+          look={props}
           eyebrow={props.eyebrow}
           title={props.title}
           description={props.description}
@@ -90,8 +92,9 @@ export function FaqSection(props: FaqSectionProps) {
   }
 
   return (
-    <SectionShell width={width} horizontal="center">
+    <SectionShell width={width} look={props} horizontal="center">
       <SectionHeader
+        look={props}
         center
         eyebrow={props.eyebrow}
         title={props.title}

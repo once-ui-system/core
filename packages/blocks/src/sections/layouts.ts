@@ -54,3 +54,14 @@ export type SectionWidth = (typeof SECTION_WIDTHS)[number];
 
 /** Columns a grid section may ask for; the renderer steps down on smaller screens. */
 export const SECTION_COLUMNS = ["3", "2", "4"] as const;
+
+/** What a section's band sits on: nothing (the page), a framed panel, a soft gradient in the theme's brand colours, or the dark aurora. */
+export const SECTION_BACKDROPS = ["none", "panel", "gradient", "aurora"] as const;
+export type SectionBackdrop = (typeof SECTION_BACKDROPS)[number];
+
+/** The room inside a section: between its header and content, and inside a backdrop. */
+export const SECTION_SPACINGS = ["m", "s", "l"] as const;
+export type SectionSpacing = (typeof SECTION_SPACINGS)[number];
+
+/** Where the section's eyebrow, headline and lead sit; `auto` keeps the layout's own choice. */
+export const SECTION_ALIGNS = ["auto", "start", "center"] as const;

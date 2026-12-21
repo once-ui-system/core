@@ -4182,6 +4182,9 @@
   "SectionBaseProps": {
    "layout": "string",
    "width": "string",
+   "backdrop": "string",
+   "spacing": "string",
+   "align": "string",
    "eyebrow": "string",
    "title": "string",
    "description": "string",
@@ -11408,6 +11411,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11428,6 +11434,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11445,6 +11454,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11464,6 +11476,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11483,6 +11498,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11496,6 +11514,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11510,6 +11531,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11523,6 +11547,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11543,6 +11570,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11556,6 +11586,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11578,6 +11611,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11591,6 +11627,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",
@@ -11605,6 +11644,9 @@
    "props": {
     "layout": "string",
     "width": "string",
+    "backdrop": "string",
+    "spacing": "string",
+    "align": "string",
     "eyebrow": "string",
     "title": "string",
     "description": "string",

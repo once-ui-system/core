@@ -55,12 +55,17 @@ export function FeaturesSection(props: FeaturesSectionProps) {
     .filter((f) => f.title || f.description);
 
   const header = (
-    <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionHeader
+      look={props}
+      eyebrow={props.eyebrow}
+      title={props.title}
+      description={props.description}
+    />
   );
 
   if (layout === "split") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <Row fillWidth gap="64" m={{ direction: "column", gap: "32" }}>
           <Column flex={2} m={{ flex: "0" }}>
             {header}
@@ -86,7 +91,7 @@ export function FeaturesSection(props: FeaturesSectionProps) {
 
   if (layout === "list") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Grid fillWidth columns="2" s={{ columns: 1 }} gap="40">
           {features.map((feature) => (
@@ -101,7 +106,7 @@ export function FeaturesSection(props: FeaturesSectionProps) {
   }
 
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       {header}
       <Grid fillWidth columns={columns} m={{ columns: 2 }} s={{ columns: 1 }} gap="24">
         {features.map((feature) => (

@@ -6,10 +6,18 @@ import {
   Icon,
   type IconName,
   Row,
+  StyleScope,
   Text,
 } from "@once-ui-system/core";
+import { GradientFx } from "@once-ui-system/fx";
 import type { ComponentProps, ReactNode } from "react";
-import { SECTION_WIDTHS, type SectionWidth } from "./layouts.js";
+import {
+  SECTION_ALIGNS,
+  SECTION_BACKDROPS,
+  SECTION_SPACINGS,
+  SECTION_WIDTHS,
+  type SectionWidth,
+} from "./layouts.js";
 import { action, choice, PRIMARY_HOVERS, text } from "./props.js";
 
 // The pieces every page section is built from, so the rhythm (the
@@ -22,6 +30,17 @@ export interface SectionBaseProps {
   layout?: string;
   /** How wide the content runs: `"s"`, `"m"` or `"l"` (default). The band itself spans the page. */
   width?: string;
+  /**
+   * What the band sits on: `"none"` (default, the page), `"panel"` (a framed
+   * surface), `"gradient"` (a slow GradientFx in the theme's brand colours) or
+   * `"aurora"` (GradientFx's dark aurora with light beams; the section reads in
+   * the dark theme on it). One or two per page: the pricing, the closing CTA.
+   */
+  backdrop?: string;
+  /** The room between the header and the content, and inside a backdrop: `"s"`, `"m"` (default) or `"l"`. */
+  spacing?: string;
+  /** Centres the eyebrow, headline and lead (`"center"`) or keeps them at the start (`"start"`); `"auto"` (default) leaves it to the layout. */
+  align?: string;
   eyebrow?: string;
   title?: string;
   description?: string;
@@ -35,43 +54,130 @@ export interface SectionBaseProps {
 /** The section's content width, read defensively from its `width` prop. */
 export const sectionWidth = (value: unknown): SectionWidth => choice(value, SECTION_WIDTHS, "l");
 
+const GAPS = { s: "24", l: "64" } as const;
+const INSET = { s: "32", m: "48", l: "80" } as const;
+const PHONE_INSET = { s: "20", m: "24", l: "32" } as const;
+
 /**
  * The outer band: full width, with a content column capped at the section's
- * width. It adds no outer padding: the page sets the gutter and the room
- * between sections.
+ * width. Without a backdrop it adds no outer padding: the page sets the
+ * gutter and the room between sections. With one, the backdrop is a rounded
+ * frame the width of the content, and the content sits inset in it.
  */
 export function SectionShell({
   width,
+  look,
   children,
   gap = "40",
   ...content
 }: {
   width: SectionWidth;
+  /** The section's own props, for `backdrop` and `spacing`. */
+  look?: SectionBaseProps;
   children: ReactNode;
   gap?: ComponentProps<typeof Column>["gap"];
 } & Omit<ComponentProps<typeof Column>, "children" | "maxWidth" | "gap">) {
-  return (
-    <Column as="section" fillWidth horizontal="center">
-      <Column fillWidth maxWidth={width} gap={gap} {...content}>
-        {children}
+  const backdrop = choice(look?.backdrop, SECTION_BACKDROPS, "none");
+  const spacing = choice(look?.spacing, SECTION_SPACINGS, "m");
+  const inner = (
+    <Column
+      fillWidth
+      maxWidth={backdrop === "none" ? width : undefined}
+      gap={spacing === "m" ? gap : GAPS[spacing]}
+      padding={backdrop === "none" ? undefined : INSET[spacing]}
+      s={backdrop === "none" ? undefined : { padding: PHONE_INSET[spacing] }}
+      {...content}
+    >
+      {children}
+    </Column>
+  );
+  if (backdrop === "none") {
+    return (
+      <Column as="section" fillWidth horizontal="center">
+        {inner}
       </Column>
+    );
+  }
+  const frame = {
+    fillWidth: true,
+    maxWidth: width,
+    radius: "xl",
+    overflow: "hidden",
+  } as const;
+  return (
+    <Column as="section" fillWidth horizontal="center" data-backdrop={backdrop}>
+      {backdrop === "panel" && (
+        <Column {...frame} background="surface" border="neutral-alpha-weak">
+          {inner}
+        </Column>
+      )}
+      {backdrop === "gradient" && (
+        <GradientFx
+          {...frame}
+          direction="column"
+          border="neutral-alpha-weak"
+          colors={[
+            "page-background",
+            "page-background",
+            "brand-background-strong",
+            "accent-background-strong",
+          ]}
+          beams={0.4}
+          blur={0.85}
+          grain={0.15}
+          speed="slow"
+        >
+          {inner}
+        </GradientFx>
+      )}
+      {backdrop === "aurora" && (
+        <StyleScope config={{ theme: "dark" }} {...frame}>
+          <GradientFx
+            fillWidth
+            direction="column"
+            preset="aurora"
+            speed="slow"
+            border="neutral-alpha-weak"
+            radius="xl"
+          >
+            {inner}
+          </GradientFx>
+        </StyleScope>
+      )}
     </Column>
   );
 }
+
+/**
+ * Whether the section sits on a backdrop. A layout that frames its own
+ * content (the CTA's banner, a split row) drops that frame then: the
+ * backdrop is the frame.
+ */
+export const onBackdrop = (look: SectionBaseProps | undefined): boolean =>
+  choice(look?.backdrop, SECTION_BACKDROPS, "none") !== "none";
+
+/** Whether the section asked for a centred header; `fallback` is the layout's own choice. */
+export const sectionCentered = (look: SectionBaseProps | undefined, fallback = false): boolean => {
+  const align = choice(look?.align, SECTION_ALIGNS, "auto");
+  return align === "auto" ? fallback : align === "center";
+};
 
 /**
  * Eyebrow, headline and lead. The hero's headline is the page's `h1` in
  * display size; every other section's is an `h2`.
  */
 export function SectionHeader({
+  look,
   eyebrow,
   title,
   description,
-  center = false,
+  center: layoutCenter = false,
   hero = false,
   display = false,
   maxWidth = "40rem",
 }: {
+  /** The section's own props: an `align` there overrides the layout's choice. */
+  look?: SectionBaseProps;
   eyebrow?: unknown;
   title?: unknown;
   description?: unknown;
@@ -81,6 +187,7 @@ export function SectionHeader({
   display?: boolean;
   maxWidth?: ComponentProps<typeof Column>["maxWidth"];
 }) {
+  const center = sectionCentered(look, layoutCenter);
   const e = text(eyebrow);
   const t = text(title);
   const d = text(description);

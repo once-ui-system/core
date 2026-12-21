@@ -31,7 +31,7 @@ export function StatsSection(props: StatsSectionProps) {
     // A band of facts between two rules: the heading on one side, the
     // figures in a line on the other. Light enough to sit right under a hero.
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         <Row
           fillWidth
           gap="48"
@@ -42,7 +42,12 @@ export function StatsSection(props: StatsSectionProps) {
           m={{ direction: "column", vertical: "start", gap: "24" }}
         >
           <Column flex={1} fillWidth m={{ flex: "0" }}>
-            <SectionHeader eyebrow={props.eyebrow} title={props.title} maxWidth="24rem" />
+            <SectionHeader
+              look={props}
+              eyebrow={props.eyebrow}
+              title={props.title}
+              maxWidth="24rem"
+            />
           </Column>
           <Column flex={2} m={{ flex: "0" }} fillWidth>
             <Grid
@@ -71,8 +76,13 @@ export function StatsSection(props: StatsSectionProps) {
   }
 
   return (
-    <SectionShell width={width}>
-      <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionShell width={width} look={props}>
+      <SectionHeader
+        look={props}
+        eyebrow={props.eyebrow}
+        title={props.title}
+        description={props.description}
+      />
       <Grid
         fillWidth
         columns={columns}
