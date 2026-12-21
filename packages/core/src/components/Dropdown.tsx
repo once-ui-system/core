@@ -27,8 +27,8 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "../internal/menuTree.js";
-import { useFloating } from "../internal/useFloating.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
+import { useFloating } from "../internal/useFloating.js";
 import { useIsPhone } from "../internal/usePhoneSheet.js";
 import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import type { CSSUnit, Placement } from "../types.js";
