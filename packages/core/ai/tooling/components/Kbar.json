@@ -10,11 +10,7 @@
   "labels": "KbarLabels",
   "open": "boolean",
   "defaultOpen": "boolean = false",
-  "onOpenChange": "(open: boolean) => void",
-  "anchor": "\"center\" | \"trigger\" = center",
-  "tabs": "boolean",
-  "queryItem": "(query: string) => KbarItem | null | undefined",
-  "preview": "(item: KbarItem) => ReactNode"
+  "onOpenChange": "(open: boolean) => void"
  },
  "tags": [
   "navigation",
@@ -39,18 +35,14 @@
    "perform": "() => void",
    "icon": "IconName",
    "description": "ReactNode",
-   "placeholder": "string",
-   "preview": "ReactNode"
+   "placeholder": "string"
   },
   "KbarLabels": {
    "dialog": "string",
    "results": "string",
    "noResults": "string",
    "navigate": "string",
-   "goTo": "string",
-   "all": "string",
-   "tabs": "string",
-   "preview": "string"
+   "goTo": "string"
   },
   "TShirtSizes": [
    "s",

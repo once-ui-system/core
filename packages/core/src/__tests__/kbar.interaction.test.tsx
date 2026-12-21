@@ -340,3 +340,19 @@ describe("Kbar anchor, tabs, query item and preview", () => {
     expect(pane).toHaveTextContent("Preview of Docs");
   });
 });
+
+describe("Kbar shortcut", () => {
+  it("ignores Cmd/Ctrl+K with shortcut={false}", async () => {
+    const user = userEvent.setup();
+    render(
+      <Kbar items={items} shortcut={false}>
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.keyboard("{Control>}k{/Control}");
+    expect(palette()).toBeNull();
+    await user.click(trigger());
+    await waitForPalette();
+  });
+});

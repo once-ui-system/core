@@ -85,11 +85,19 @@ const DEFAULT_LABELS: Required<KbarLabels> = {
   preview: "Preview",
 };
 
-/** Where an anchored palette's top-left corner goes, in viewport pixels. */
+/**
+ * Where an anchored palette opens, in viewport pixels: its top-left corner at
+ * `top`/`left`, or, when it does not fit below, its bottom edge at `above`
+ * (the trigger's top edge, less a margin), so it grows upwards from there.
+ */
 export interface KbarAnchor {
   top: number;
   left: number;
+  above?: number;
 }
+
+/** Where an anchored palette ended up: one of `top` or `bottom` is set. */
+type KbarPlace = { left: number; top?: number; bottom?: number };
 
 /** Below this width an anchored palette opens centred, as ⌘K does. */
 const ANCHOR_MIN_VIEWPORT = 768;
@@ -241,7 +249,7 @@ export const KbarContent = ({
   const navigate = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
   const [tab, setTab] = useState<string | null>(null);
-  const [place, setPlace] = useState<KbarAnchor | null>(null);
+  const [place, setPlace] = useState<KbarPlace | null>(null);
   const baseId = useId();
   const listboxId = `${baseId}-listbox`;
   const optionId = (index: number) => `${baseId}-option-${index}`;
@@ -441,12 +449,20 @@ export const KbarContent = ({
       return;
     }
     const width = containerRef.current?.offsetWidth ?? 0;
+    const height = containerRef.current?.offsetHeight ?? 0;
     const left = Math.max(
       ANCHOR_MARGIN,
       Math.min(anchor.left, window.innerWidth - width - ANCHOR_MARGIN),
     );
-    setPlace({ top: anchor.top, left });
-  }, [open, anchor?.top, anchor?.left]);
+    const roomBelow = window.innerHeight - anchor.top - ANCHOR_MARGIN;
+    // A trigger low on the screen (a sidebar's foot) opens the palette upwards,
+    // its bottom edge held there while the results change its height.
+    if (height > roomBelow && anchor.above != null && anchor.above > roomBelow) {
+      setPlace({ left, bottom: window.innerHeight - anchor.above });
+    } else {
+      setPlace({ left, top: anchor.top });
+    }
+  }, [open, anchor?.top, anchor?.left, anchor?.above]);
 
   // Focus search input when kbar is opened
   useEffect(() => {
@@ -517,9 +533,9 @@ export const KbarContent = ({
           style={
             anchor
               ? place
-                ? { position: "fixed", top: place.top, left: place.left }
+                ? { position: "fixed", top: place.top, bottom: place.bottom, left: place.left }
                 : // measured on the first frame, then placed
-                  { position: "fixed", top: anchor.top, left: anchor.left, visibility: "hidden" }
+                  { position: "fixed", top: anchor.top, left: anchor.left, opacity: 0 }
               : undefined
           }
           onClick={(e) => e.stopPropagation()}
@@ -568,7 +584,7 @@ export const KbarContent = ({
               ))}
             </Row>
           )}
-          <Row fillWidth>
+          <Row fillWidth vertical="start">
             <Column
               maxHeight="32rem"
               fillWidth
@@ -642,13 +658,13 @@ export const KbarContent = ({
                 aria-live="polite"
                 fillWidth
                 maxHeight="32rem"
-                minHeight="20"
                 overflow="hidden"
                 marginLeft="8"
                 radius="l"
-                border="neutral-alpha-weak"
-                background="neutral-alpha-weak"
-                center
+                // An item with nothing to draw leaves the pane empty, not a box.
+                border={previewContent != null ? "neutral-alpha-weak" : undefined}
+                background={previewContent != null ? "neutral-alpha-weak" : undefined}
+                fitHeight
                 s={{ hide: true }}
               >
                 {previewContent}
@@ -725,6 +741,11 @@ export interface KbarProps {
    * open it centred, and so does a phone.
    */
   anchor?: "center" | "trigger";
+  /**
+   * Toggle the palette with ⌘K/Ctrl+K. Default true. Turn it off on a second
+   * Kbar mounted for another breakpoint, so one keypress opens one palette.
+   */
+  shortcut?: boolean;
   /** A tab per section above the results, with All first. Tab and Shift+Tab move between them. */
   tabs?: boolean;
   /**
@@ -752,6 +773,7 @@ export const Kbar = ({
   defaultOpen = false,
   onOpenChange,
   anchor = "center",
+  shortcut = true,
   tabs,
   queryItem,
   preview,
@@ -771,7 +793,11 @@ export const Kbar = ({
 
   const handleOpen = () => {
     const rect = anchor === "trigger" ? triggerRef.current?.getBoundingClientRect() : undefined;
-    setAnchorAt(rect ? { top: rect.bottom + ANCHOR_MARGIN, left: rect.left } : null);
+    setAnchorAt(
+      rect
+        ? { top: rect.bottom + ANCHOR_MARGIN, left: rect.left, above: rect.top - ANCHOR_MARGIN }
+        : null,
+    );
     setOpen(true);
   };
 
@@ -791,6 +817,7 @@ export const Kbar = ({
 
   // Add keyboard shortcut listener
   useEffect(() => {
+    if (!shortcut) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // Check for Command+K (Mac) or Control+K (Windows/Linux)
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -807,7 +834,7 @@ export const Kbar = ({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [shortcut]);
 
   return (
     <>

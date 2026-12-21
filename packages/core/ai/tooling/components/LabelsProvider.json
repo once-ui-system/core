@@ -128,10 +128,7 @@
    "results": "string",
    "noResults": "string",
    "navigate": "string",
-   "goTo": "string",
-   "all": "string",
-   "tabs": "string",
-   "preview": "string"
+   "goTo": "string"
   },
   "LocaleLabels": {
    "alarms": "AnnunciatorLabels",
