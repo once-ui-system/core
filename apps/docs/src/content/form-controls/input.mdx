@@ -468,6 +468,32 @@ takes keyboard input, however that field was focused.
   ]}
 />
 
+## Glow
+
+For the one field a page is about, such as a hero prompt, set `glow`. A thin
+brand-to-accent light travels round the border; on focus the whole edge lights
+up, turns faster and blooms outside the field, in place of the darker border.
+It is quieter in light mode and holds still under reduced motion. Use it once
+per page.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column fillWidth gap="16">
+      <Input id="glow-prompt" label="What are you building?" glow size="l" />
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Input id="prompt" label="What are you building?" glow size="l" />`,
+      language: "tsx",
+      label: "Glow"
+    }
+  ]}
+/>
+
 ## Built on Input
 
 Three components build on `Input`. They keep everything on this page and add one
@@ -487,6 +513,7 @@ thing each, so they live on pages of their own:
     placeholder: "Shown while the field is empty. Not a substitute for a label.",
     size: "Field height and type scale: xxs 32px, xs 40px, s 48px, m 56px (default), l 64px, xl 72px. xxs matches a size=\"s\" Button, for toolbars.",
     error: "Put the field in its error state.",
+    glow: "A lit edge for the page's one key field: a light travels round the border, and on focus the edge lights up and blooms in place of the darker border.",
     errorMessage: "Message shown under the field when error is set.",
     description: "Helper text under the field, for the rule the label cannot carry.",
     corners: "Round only some corners \u2014 for stacking fields into one block by hand. Inside a [Form](/form-controls/form) with density=\"stacked\" this is worked out for you.",

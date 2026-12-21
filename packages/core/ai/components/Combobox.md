@@ -21,7 +21,7 @@ Mixins: LeafProps.
 - id: string
 - label, placeholder?: string
 - size?: FieldSize
-- error, focusRing, loading?: boolean = false
+- error, focusRing, glow, loading?: boolean = false
 - errorMessage, description, prefix, suffix?: ReactNode
 - corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"
 - variant?: "default" | "ghost" = default
