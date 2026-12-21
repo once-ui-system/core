@@ -234,3 +234,125 @@ describe("KbarContent", () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 });
+
+/**
+ * The richer palette: opening from the trigger like a menu, a tab per
+ * section, an item made from the query, and a preview pane for the active
+ * result.
+ */
+describe("Kbar anchor, tabs, query item and preview", () => {
+  it("drops from its trigger with anchor=trigger, and opens centred on Ctrl+K", async () => {
+    const user = userEvent.setup();
+    render(
+      <Kbar items={items} anchor="trigger">
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.click(trigger());
+    await waitForPalette();
+    expect(palette()?.style.position).toBe("fixed");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(palette()).toBeNull());
+    await user.keyboard("{Control>}k{/Control}");
+    await waitForPalette();
+    expect(palette()?.style.position).toBe("");
+  });
+
+  it("shows a tab per section, narrows the results, and moves with Tab", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Kbar items={items} tabs>
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.click(trigger());
+    await waitForPalette();
+    const tabs = within(screen.getByRole("tablist", { name: "Sections" })).getAllByRole("tab");
+    expect(tabs.map((t) => t.textContent)).toEqual(["All", "Navigation", "Actions"]);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+
+    await user.keyboard("{Tab}");
+    expect(screen.getByRole("tab", { name: "Navigation" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(
+      expect.arrayContaining([expect.stringContaining("Home")]),
+    );
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+    expect(search()).toHaveFocus();
+
+    await user.keyboard("{Shift>}{Tab}{Tab}{/Shift}");
+    expect(screen.getByRole("tab", { name: "Actions" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+
+    await user.click(screen.getByRole("tab", { name: "All" }));
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    await expectNoAxeViolations(container.ownerDocument.body);
+  });
+
+  it("puts the query item first, in every tab, and runs it on Enter", async () => {
+    const user = userEvent.setup();
+    const build = vi.fn();
+    render(
+      <Kbar
+        items={items}
+        tabs
+        queryItem={(query) => ({
+          id: "build",
+          name: `Build “${query}”`,
+          section: "Build",
+          perform: () => build(query),
+        })}
+      >
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.click(trigger());
+    await waitForPalette();
+    expect(screen.queryByRole("tab", { name: "Build" })).toBeNull();
+    await user.type(search(), "zz");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(screen.getByRole("option")).toHaveTextContent("Build “zz”");
+    await user.keyboard("{Tab}");
+    expect(screen.getByRole("option")).toHaveTextContent("Build “zz”");
+    await user.keyboard("{Enter}");
+    expect(build).toHaveBeenCalledWith("zz");
+  });
+
+  it("draws the active item in the preview pane", async () => {
+    const user = userEvent.setup();
+    render(
+      <Kbar items={items} preview={(item) => <span>Preview of {item.name}</span>}>
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.click(trigger());
+    await waitForPalette();
+    const pane = screen.getByRole("region", { name: "Preview" });
+    expect(pane).toHaveTextContent("Preview of Home");
+    await user.keyboard("{ArrowDown}");
+    expect(pane).toHaveTextContent("Preview of Docs");
+  });
+});
+
+describe("Kbar shortcut", () => {
+  it("ignores Cmd/Ctrl+K with shortcut={false}", async () => {
+    const user = userEvent.setup();
+    render(
+      <Kbar items={items} shortcut={false}>
+        <Button prefixIcon="search">Search</Button>
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    await user.keyboard("{Control>}k{/Control}");
+    expect(palette()).toBeNull();
+    await user.click(trigger());
+    await waitForPalette();
+  });
+});

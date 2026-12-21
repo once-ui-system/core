@@ -94,6 +94,9 @@ export const ar: LocaleLabels = {
     noResults: "لا توجد نتائج",
     navigate: "تنقّل",
     goTo: "فتح",
+    all: "الكل",
+    tabs: "الأقسام",
+    preview: "معاينة",
   },
   map: {
     map: "خريطة",
