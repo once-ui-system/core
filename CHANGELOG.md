@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- Floating panels read by depth instead of a drawn line. Menus, selects, context menus, submenus and dialogs swap the solid grey border for a faint alpha hairline (`neutral-alpha-weak`) and the new `--shadow-floating` token: a lit top edge and a deep, soft shadow in dark mode, a soft lift in light mode. Menus had no shadow at all before. foundations adds `--shadow-floating` for each theme.
+
 ## [3.8.0] - 2026-12-21
 
 Core is dependency-free: it drops `clsx`, `date-fns` and `@floating-ui/react-dom` and positions its panels itself. Canvas gets nodes and edges, `Nav` gets flyout groups, fx `GradientFx` gets beams and an aurora preset, every blocks page section gets backdrops, spacing and alignment, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.

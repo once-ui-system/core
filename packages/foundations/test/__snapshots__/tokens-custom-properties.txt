@@ -647,6 +647,7 @@
 --scheme-yellow-700
 --scheme-yellow-800
 --scheme-yellow-900
+--shadow-floating
 --shadow-l
 --shadow-m
 --shadow-s

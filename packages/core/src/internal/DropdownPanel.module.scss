@@ -7,3 +7,11 @@
 .panel:global(.radius-l) {
     border-radius: min(var(--radius-l), 1.375rem);
 }
+
+// A floating panel reads by depth, not by a drawn line: a faint alpha hairline
+// (the border prop) and the theme's floating shadow, a lit top edge and a
+// deep soft shadow in dark mode, a soft lift in light (foundations
+// tokens/shadow.scss).
+.panel {
+    box-shadow: var(--shadow-floating);
+}
