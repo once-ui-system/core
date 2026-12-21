@@ -19,6 +19,19 @@ export const movedPages = [
   // An internal hook removed in 2.0 with custom breakpoints; how responsive
   // props render now is described on the Breakpoints page.
   { from: "hooks/useResponsiveClasses", to: "basics/responsive" },
+  // The pieces of a signed-in app's frame got their own section (Dec 2026),
+  // so the app shell is not one row among a hundred components.
+  ...[
+    "appShell",
+    "authFlow",
+    "sidebar",
+    "tabBar",
+    "workspaceSwitcher",
+    "settingsBlocks",
+    "notificationCenter",
+    "billingBlocks",
+    "oauthConsent",
+  ].map((slug) => ({ from: `components/${slug}`, to: `apps/${slug}` })),
 ];
 
 /**
@@ -63,7 +76,7 @@ export function applyPrefixMoves(slug) {
  * picks its destination (the public Chirio board, or ROADMAP.md before that).
  */
 export const retiredPages = [
-  { from: "changelog", to: "https://github.com/once-ui-system/core/releases" },
+  { from: "changelog", to: "https://github.com/once-ui-system/core/blob/main/CHANGELOG.md" },
   { from: "roadmap", to: "https://once-ui.com/roadmap" },
 ];
 

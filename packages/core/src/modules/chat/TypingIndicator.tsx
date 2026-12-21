@@ -1,9 +1,9 @@
-import classNames from "clsx";
 import type React from "react";
 import type { ReactNode } from "react";
 import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { VisuallyHidden } from "../../components/VisuallyHidden.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Chat.module.scss";
 
 export interface TypingIndicatorProps

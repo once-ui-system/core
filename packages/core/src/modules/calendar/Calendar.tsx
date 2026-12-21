@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -22,6 +21,7 @@ import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { Tone } from "../../types.js";
 import { fieldLocale, getCalendarNames } from "../../utils/calendarLocale.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Calendar.module.css";
 import {
   addDays,

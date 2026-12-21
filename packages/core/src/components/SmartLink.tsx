@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import React, { ReactNode } from "react";
 import { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
 import { ElementType } from "./ElementType.js";
 import { Icon } from "./Icon.js";

@@ -1,9 +1,9 @@
-import classNames from "clsx";
 import type { CSSProperties, ReactNode } from "react";
 import React from "react";
 import { Column } from "../components/Column.js";
 import { Flex } from "../components/Flex.js";
 import { SpacingToken } from "../types.js";
+import classNames from "../utils/cx.js";
 import { sizeValue } from "../utils/layoutClasses.js";
 import styles from "./Masonry.module.scss";
 

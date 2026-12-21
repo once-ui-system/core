@@ -1,9 +1,9 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useMemo } from "react";
 import { useLabels } from "../internal/localeLabels.js";
+import classNames from "../utils/cx.js";
 import styles from "./Schematic.module.scss";
 import { VisuallyHidden } from "./VisuallyHidden.js";
 

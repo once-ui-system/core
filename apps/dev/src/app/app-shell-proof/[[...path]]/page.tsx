@@ -88,9 +88,16 @@ export default function AppShellProof() {
   const [logo] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("logo"),
   );
+  // ?launcher=1: More opens the launcher page instead of the sheet.
+  const [launcher] = useState(
+    () =>
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
+  );
   const shown = useMemo<AppManifest>(
     () =>
-      logo
+      launcher && manifest.phone
+        ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
+        : logo
         ? withChildren(manifest)
         : bar && manifest.phone
           ? {
@@ -99,7 +106,7 @@ export default function AppShellProof() {
               slots: { ...manifest.slots, "main.header": "PhoneBar" },
             }
           : manifest,
-    [bar, logo],
+    [bar, logo, launcher],
   );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,

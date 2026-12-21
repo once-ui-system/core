@@ -44,6 +44,7 @@ export function AppAppearance({
     border: style.border,
     mobileSize: style.mobileSize,
     tint: style.tint,
+    emphasis: style.emphasis,
     accent,
   };
 
@@ -74,6 +75,7 @@ export function AppAppearance({
                   | "mobileSize"
                   | "border"
                   | "tint"
+                  | "emphasis"
                   | "accent"
               ]
             }

@@ -1,6 +1,6 @@
-import classNames from "clsx";
 import type React from "react";
 import type { Tone, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { Text } from "./Text.js";

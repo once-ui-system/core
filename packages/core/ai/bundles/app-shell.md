@@ -238,7 +238,7 @@ Mixins: LeafProps.
 - aria-label: string
 - showBelow?: TabBarBreakpoint | false = s
 - spacer?: boolean = true
-- variant?: "docked" | "floating" = docked
+- variant?: "docked" | "floating" | "glass" = docked
 - collapseOnScroll?: "none" | "shrink" | "hide" = hideOnScroll ? "hide" : "none"
 - hideOnScroll?: boolean = false
 - children: ReactNode

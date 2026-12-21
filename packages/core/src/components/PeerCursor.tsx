@@ -1,10 +1,10 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { LeafPropsOf } from "../interfaces.js";
 import { type Schemes, schemes } from "../types.js";
+import classNames from "../utils/cx.js";
 import styles from "./PeerCursor.module.scss";
 import { Text } from "./Text.js";
 

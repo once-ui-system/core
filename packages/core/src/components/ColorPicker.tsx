@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { LeafProps } from "../interfaces.js";
@@ -15,6 +14,7 @@ import {
 } from "../internal/colorPickerMath.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { toHex } from "../utils/colorMath.js";
+import classNames from "../utils/cx.js";
 import { takeLeafProps } from "../utils/leafLayout.js";
 import styles from "./ColorPicker.module.scss";
 import { Column } from "./Column.js";

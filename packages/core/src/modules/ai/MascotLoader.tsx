@@ -1,12 +1,12 @@
 "use client";
 
-import classNames from "clsx";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Column } from "../../components/Column.js";
 import { Text } from "../../components/Text.js";
 import { VisuallyHidden } from "../../components/VisuallyHidden.js";
 import type { LeafPropsOf } from "../../interfaces.js";
 import type { CSSUnit } from "../../types.js";
+import classNames from "../../utils/cx.js";
 import { Mascot, type MascotProps, mascotLook } from "./Mascot.js";
 import styles from "./MascotLoader.module.scss";
 

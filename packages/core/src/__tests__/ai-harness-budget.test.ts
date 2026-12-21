@@ -34,9 +34,12 @@ const BUNDLES: Record<string, number> = {
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
   editor: 46_300,
-  "list-page": 44_600,
+  // 45,000 (18 Dec 2026): EmptyState joins the list page, and the shared states
+  // rule names EmptyState kinds for errors and the 404 page.
+  "list-page": 45_000,
   "map-app": 43_200,
-  "marketing-hero": 45_300,
+  // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
+  "marketing-hero": 45_400,
   page: 39_600,
   pricing: 44_100,
   roadmap: 36_200,
@@ -48,7 +51,13 @@ const BUNDLES: Record<string, number> = {
 // 7,000 (15 Dec 2026): Table's phone sort select labels (sortBy, sortNone,
 // ascending, descending) in TableLabels.
 // 7,200 (16 Dec 2026): app.json `phone.topBar` in AppShell's slice.
-const SLICE_MAX = 7_200;
+// 7,300 (18 Dec 2026): app.json `entry` (signed-in redirect, splash) in AppShell's slice.
+// 7,700 (18 Dec 2026): app.json `phone.moreLook` and the nav item `hue` in
+// AppShell's slice (the phone launcher).
+// 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
+// 8,000 (19 Dec 2026): `phone.more`'s three cases (sheet, rail, none).
+// 8,100 (19 Dec 2026): app.json `appearance.emphasis` (soft or solid) and its label.
+const SLICE_MAX = 8_100;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -87,7 +96,16 @@ const SLICE_MEDIAN = 800;
 // NewsletterSignup, NewsletterSetting) and their labels type.
 // +300 (16 Dec 2026): app.json `phone.topBar` (Help, then the avatar).
 // +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
-const SLICE_TOTAL = 357_500;
+// +1_000 (18 Dec 2026): app.json `entry` and AppSplash's slice (it takes
+// `app` and `entry`, not the whole manifest, to stay small).
+// +600 (18 Dec 2026): TabBarMore `look` and `searchLabel`, and app.json
+// `phone.moreLook` and the nav item `hue` (the phone launcher).
+// +700 (18 Dec 2026): StateArtProvider's slice, EmptyState `kind` and
+// AppShell `stateArt` (the app mascot in empty, error and 404 states).
+// +2_400 (20 Dec 2026): CanvasGraph and CanvasPorts' slices (the node graph
+// for workflow builders: ports, edges, drag-to-connect).
+// +300 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
+const SLICE_TOTAL = 362_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -119,7 +137,8 @@ describe("ai harness byte budgets", () => {
     // 5,100 (12 Dec 2026): PullToRefresh.
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
-    expect(over(path.join(AI, "index.md"), 5_300)).toBeNull();
+    // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
+    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

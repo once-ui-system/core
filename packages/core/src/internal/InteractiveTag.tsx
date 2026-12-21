@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { Flex } from "../components/Flex.js";
 import { Icon } from "../components/Icon.js";
@@ -8,6 +7,7 @@ import { IconButton, type IconButtonProps } from "../components/IconButton.js";
 import type { TagProps } from "../components/Tag.js";
 import styles from "../components/Tag.module.scss";
 import { Text } from "../components/Text.js";
+import classNames from "../utils/cx.js";
 
 /**
  * Padding, text and icons per size, round a label that has 4 of its own on

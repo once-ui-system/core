@@ -140,7 +140,7 @@ const MASCOT_PANEL_PARTS = [
   "Motion",
 ].map((part) => `MascotPanel${part}`);
 /** The app shell drawn from app.json, and its Appearance section. */
-const APP_SHELL = ["AppAppearance", "AppShell", "HelpMenu"];
+const APP_SHELL = ["AppAppearance", "AppShell", "AppSplash", "HelpMenu"];
 /** The sign-in flow drawn from app.json's auth. */
 const AUTH = ["AuthFlow"];
 /** The newsletter blocks: sign-up opt-in, landing signup card, settings row. */

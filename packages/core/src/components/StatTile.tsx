@@ -4,12 +4,14 @@ import type React from "react";
 import { Children, type ReactNode } from "react";
 import type { IconName } from "../icons.js";
 import type { GridSize } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Card } from "./Card.js";
 import { Column } from "./Column.js";
 import { Grid } from "./Grid.js";
 import { Icon } from "./Icon.js";
 import { Row } from "./Row.js";
 import { Skeleton } from "./Skeleton.js";
+import styles from "./StatTile.module.scss";
 import { Text } from "./Text.js";
 
 /** The change since the last period: "+12%", "−3 since Monday". */
@@ -38,6 +40,16 @@ interface StatTileProps extends Omit<React.ComponentProps<typeof Column>, "child
   delta?: StatTileDelta;
   /** A small chart under the value, such as a `Sparkline`. */
   chart?: ReactNode;
+  /**
+   * Flags the figure that needs attention: `danger` for overdue or failing,
+   * `warning` for at risk, `success` for a goal met, `brand` for the one
+   * figure the page is about. Draws a line in the tone's colour down the
+   * tile's left edge and colours the figure, so one tile in a strip stands
+   * out instead of four looking the same. Under `data-emphasis="solid"` a
+   * `danger` tile adds a faint wash of red, never a solid fill; the others keep the line, so several
+   * flags never turn the page into a Christmas tree. Leave it out on the rest.
+   */
+  tone?: "danger" | "warning" | "success" | "brand";
   /** Makes the whole tile a link to the screen it sums up. */
   href?: string;
   /** Draws a placeholder for the value while it loads. */
@@ -62,9 +74,11 @@ const StatTile = ({
   hint,
   delta,
   chart,
+  tone,
   href,
   loading = false,
   size = "m",
+  className,
   ...rest
 }: StatTileProps) => {
   const deltaTone = delta?.tone ?? "neutral";
@@ -83,7 +97,9 @@ const StatTile = ({
         >
           {label}
         </Text>
-        {icon && <Icon name={icon} size="xs" onBackground="neutral-weak" />}
+        {icon && (
+          <Icon name={icon} size="xs" onBackground={tone ? `${tone}-medium` : "neutral-weak"} />
+        )}
       </Row>
       <Column gap="4" fillWidth>
         <Row gap="8" vertical="end" wrap>
@@ -97,6 +113,7 @@ const StatTile = ({
           ) : (
             <Text
               textVariant={small ? "heading-strong-l" : "display-strong-xs"}
+              onBackground={tone ? `${tone}-medium` : undefined}
               style={{ fontVariantNumeric: "tabular-nums" }}
             >
               {value}
@@ -136,6 +153,8 @@ const StatTile = ({
         direction="column"
         {...frame}
         border="neutral-alpha-medium"
+        data-tone={tone}
+        className={classNames(styles.tile, className)}
         {...(rest as Omit<React.ComponentProps<typeof Card>, "children">)}
       >
         {body}
@@ -144,7 +163,15 @@ const StatTile = ({
   }
 
   return (
-    <Column fillWidth {...frame} border="neutral-alpha-medium" background="surface" {...rest}>
+    <Column
+      fillWidth
+      {...frame}
+      border="neutral-alpha-medium"
+      background="surface"
+      data-tone={tone}
+      className={classNames(styles.tile, className)}
+      {...rest}
+    >
       {body}
     </Column>
   );

@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.7.0",
- "generated": "2026-12-16",
+ "version": "3.8.0",
+ "generated": "2026-12-21",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -527,6 +527,7 @@
    "border": "AppAppearanceSetting<AppBorder>",
    "mobileSize": "AppAppearanceSetting<AppMobileSize>",
    "tint": "AppAppearanceSetting<AppTint>",
+   "emphasis": "AppAppearanceSetting<AppEmphasis>",
    "accent": "AppAppearanceSetting<string>",
    "persist": "\"local\" | \"account\""
   },
@@ -554,6 +555,21 @@
    "compact",
    "spacious"
   ],
+  "AppEmphasis": [
+   "solid",
+   "soft"
+  ],
+  "AppEntryRoute": [
+   "{ action: \"rewrite\"; to: string; }",
+   "{ action: \"redirect\"; to: string; status: 308; headers: Record<string, string>; }"
+  ],
+  "AppEntrySpec": {
+   "signedIn": "\"app\" | \"landing\"",
+   "landing": "string",
+   "start": "string",
+   "splash": "AppSplashKind | false",
+   "minSplash": "number"
+  },
   "AppFootItem": [
    "search",
    "help",
@@ -564,6 +580,26 @@
    "notifications",
    "account"
   ],
+  "AppHue": [
+   "blue",
+   "indigo",
+   "violet",
+   "magenta",
+   "pink",
+   "red",
+   "orange",
+   "yellow",
+   "moss",
+   "green",
+   "emerald",
+   "aqua",
+   "cyan"
+  ],
+  "AppIdentity": {
+   "name": "!string",
+   "logo": "string",
+   "home": "!string"
+  },
   "AppIssue": {
    "code": "!string",
    "path": "!string",
@@ -575,13 +611,14 @@
   "AppManifest": {
    "$schema": "string",
    "version": "!typeof appManifestVersion",
-   "app": "!{ name: string; /** An image path for the mark; left out, the name's monogram. */ logo?: string; /** Where the logo and Home go. */ home: string; }",
+   "app": "!AppIdentity",
    "appearance": "AppAppearanceSpec",
    "roles": "string[]",
    "workspaces": "{ /** The segment the switcher swaps (`\"/{workspace}\"`); left out, a cookie picks it. */ route?: string; /** Where people make a new one; left out or false, no New row. */ create?: string | false; }",
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
+   "entry": "AppEntrySpec",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
-   "phone": "{ tabBar: string[]; more?: boolean; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
+   "phone": "{ tabBar: string[]; /** More: `true` a sheet, unset the rail, `false` none. */ more?: boolean; /** * How More opens: `sheet` (default), a bottom sheet of small tiles, or * `launcher`, a page of big tiles with coloured icons and a search field * over the bar. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
    "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
@@ -614,6 +651,7 @@
    "role": "string",
    "href": "!string",
    "badge": "string",
+   "hue": "AppHue",
    "match": "string[]",
    "feature": "string",
    "can": "AppCapability"
@@ -631,6 +669,7 @@
    "id": "!string",
    "label": "!AppLabel",
    "icon": "!string",
+   "hue": "AppHue",
    "href": "!string",
    "match": "string[]",
    "feature": "string",
@@ -699,6 +738,7 @@
    "mobileSize": "!string",
    "border": "!string",
    "tint": "!string",
+   "emphasis": "!string",
    "accent": "!string",
    "pages": "!string",
    "workspaces": "!string",
@@ -713,6 +753,11 @@
    "main.banner",
    "main.header",
    "dock"
+  ],
+  "AppSplashKind": [
+   "mascot",
+   "logo",
+   "spinner"
   ],
   "AppTheme": [
    "dark",
@@ -776,6 +821,10 @@
    "provider_error",
    "network",
    "unknown"
+  ],
+  "AuthFieldStyle": [
+   "separate",
+   "fused"
   ],
   "AuthLabels": {
    "titles": "!{ signIn: (app: string) => string; signUp: string; forgot: string; reset: string; checkEmail: string; twoFactor: string; }",
@@ -932,6 +981,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
+   "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
    "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
   },
@@ -1331,6 +1381,15 @@
    "delta": "!CanvasPoint",
    "event": "!PointerEvent"
   },
+  "CanvasGraphLabels": {
+   "connecting": "!(port: string) => string",
+   "target": "!(port: string) => string",
+   "noTarget": "!string",
+   "connected": "!(from: string, to: string) => string",
+   "cancelled": "!string",
+   "edges": "!string",
+   "edge": "!(from: string, to: string) => string"
+  },
   "CanvasGuide": {
    "axis": "!\"x\" | \"y\"",
    "at": "!number",
@@ -1708,6 +1767,18 @@
    "apply": "!() => Promise<BillingState | void>",
    "success": "ReactNode"
   },
+  "Connecting": {
+   "origin": "!GraphEnd",
+   "point": "!CanvasPoint",
+   "target": "!GraphEnd | null",
+   "keyboard": "!boolean"
+  },
+  "ConnectQuery": {
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "nodes": "!GraphNode[]",
+   "edges": "!GraphEdge[]"
+  },
   "ConsentAvatar": [
    "{ src: string; unoptimized?: boolean | undefined; }",
    "{ value: string; }"
@@ -1946,6 +2017,11 @@
    "ease-in-out",
    "spring"
   ],
+  "EdgeRoute": [
+   "step",
+   "curve",
+   "straight"
+  ],
   "EffectType": [
    "none",
    "blob",
@@ -1969,6 +2045,10 @@
    "hoverOutline": "string",
    "cursor": "string"
   },
+  "EmphasisStyle": [
+   "solid",
+   "soft"
+  ],
   "EmptyStateSize": [
    "s",
    "l",
@@ -2240,6 +2320,36 @@
    "offset": "!string",
    "opacity": "!number",
    "variant": "ChartVariant"
+  },
+  "GraphEdge": {
+   "id": "!string",
+   "from": "!GraphEnd",
+   "to": "!GraphEnd",
+   "label": "string",
+   "state": "\"idle\" | \"active\" | \"error\""
+  },
+  "GraphEnd": {
+   "node": "!string",
+   "port": "!string"
+  },
+  "GraphNode": {
+   "id": "!string",
+   "label": "string",
+   "ports": "!GraphPort[]",
+   "x": "!number",
+   "y": "!number",
+   "width": "!number",
+   "height": "!number",
+   "rotation": "number"
+  },
+  "GraphPort": {
+   "id": "!string",
+   "direction": "!\"in\" | \"out\"",
+   "side": "PortSide",
+   "offset": "number",
+   "type": "string",
+   "label": "string",
+   "multiple": "boolean"
   },
   "GridBreakpointProps": [
    "style",
@@ -3421,6 +3531,7 @@
    "border": "BorderStyle",
    "surface": "SurfaceStyle",
    "tint": "TintStyle",
+   "emphasis": "EmphasisStyle",
    "transition": "TransitionStyle",
    "scaling": "ScalingSize",
    "density": "Density",
@@ -3628,6 +3739,17 @@
    "usage": "string",
    "trialDays": "number"
   },
+  "PortPoint": {
+   "normal": "!CanvasPoint",
+   "x": "!number",
+   "y": "!number"
+  },
+  "PortSide": [
+   "top",
+   "right",
+   "bottom",
+   "left"
+  ],
   "PositionAnchor": [
    "center",
    "top",
@@ -3752,6 +3874,7 @@
    "access": "{ href: string; label?: string }",
    "legal": "!{ terms?: string; privacy?: string }",
    "layout": "!AuthLayout",
+   "fields": "!AuthFieldStyle",
    "twoFactor": "!boolean",
    "minPasswordLength": "!number"
   },
@@ -3768,6 +3891,7 @@
    "selected": "!boolean"
   },
   "ResolvedNavItem": {
+   "hue": "AppHue",
    "icon": "!IconName",
    "items": "ResolvedNavChild[]",
    "id": "!string",
@@ -4361,6 +4485,19 @@
    "{ value: unknown; issues?: undefined; }",
    "{ issues: readonly StandardIssue[]; }"
   ],
+  "StateArt": "(kind: StateKind, size: StateArtSize) => ReactNode",
+  "StateArtSize": [
+   "s",
+   "l",
+   "m"
+  ],
+  "StateKind": [
+   "error",
+   "empty",
+   "notFound",
+   "offline",
+   "denied"
+  ],
   "StaticSpacingToken": [
    "0",
    "1",
@@ -4466,7 +4603,8 @@
    "mobileSize": "DeviceFontSize",
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
-   "tint": "TintStyle"
+   "tint": "TintStyle",
+   "emphasis": "EmphasisStyle"
   },
   "StylePanelContextValue": {
    "value": "!StylePanelValue",
@@ -4726,6 +4864,7 @@
    "cursorInteractive": "InteractiveCursor",
    "cursor": "CursorPresetValue",
    "tint": "TintStyle",
+   "emphasis": "EmphasisStyle",
    "setStyle": "!(style: Partial<StyleOptions>) => void"
   },
   "StyleRowProps": {
@@ -4749,7 +4888,8 @@
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
-   "tint": "TintStyle"
+   "tint": "TintStyle",
+   "emphasis": "EmphasisStyle"
   },
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "SubscriptionStatus": [
@@ -4787,7 +4927,8 @@
    "label": "!string",
    "selected": "boolean",
    "badge": "number | boolean",
-   "group": "string"
+   "group": "string",
+   "hue": "Schemes"
   },
   "TableAction": {
    "icon": "!string",
@@ -6024,6 +6165,7 @@
    "props": {
     "visual": "ReactNode",
     "icon": "IconName",
+    "kind": "StateKind = empty",
     "title": "!ReactNode",
     "description": "ReactNode",
     "action": "ReactNode",
@@ -7364,6 +7506,7 @@
     "hint": "ReactNode",
     "delta": "StatTileDelta",
     "chart": "ReactNode",
+    "tone": "\"danger\" | \"warning\" | \"success\" | \"brand\"",
     "href": "string",
     "loading": "boolean = false",
     "size": "\"s\" | \"m\" = m"
@@ -7477,7 +7620,7 @@
     "aria-label": "!string",
     "showBelow": "TabBarBreakpoint | false = s",
     "spacer": "boolean = true",
-    "variant": "\"docked\" | \"floating\" = docked",
+    "variant": "\"docked\" | \"floating\" | \"glass\" = docked",
     "collapseOnScroll": "\"none\" | \"shrink\" | \"hide\" = hideOnScroll ? \"hide\" : \"none\"",
     "hideOnScroll": "boolean = false",
     "children": "!ReactNode"
@@ -7506,7 +7649,9 @@
     "icon": "IconName = moreHorizontal",
     "title": "ReactNode",
     "footer": "ReactNode",
-    "columns": "2 | 3 | 4 = 3",
+    "columns": "2 | 3 | 4",
+    "look": "\"sheet\" | \"launcher\" = sheet",
+    "searchLabel": "string = Search",
     "open": "boolean",
     "onOpenChange": "(open: boolean) => void",
     "style": "React.CSSProperties",
@@ -8498,7 +8643,8 @@
     "x2": "string = 0",
     "y2": "string = 1",
     "stops": "GradientStop[]",
-    "variant": "ChartVariant"
+    "variant": "ChartVariant",
+    "followEmphasis": "boolean"
    }
   },
   "RadialGradient": {
@@ -9201,6 +9347,32 @@
     "rect": "!CanvasRect | null"
    }
   },
+  "CanvasGraph": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "props": {
+    "nodes": "!GraphNode[]",
+    "edges": "!GraphEdge[]",
+    "onConnect": "!(edge: GraphEdge) => void",
+    "onDisconnect": "(edgeId: string) => void",
+    "canConnect": "(query: ConnectQuery) => boolean = defaultCanConnect",
+    "onConnectEnd": "(info: { from: GraphEnd; at: CanvasPoint }) => void",
+    "selectedEdge": "string | null = null",
+    "onSelectEdge": "(edgeId: string | null) => void",
+    "route": "EdgeRoute = curve",
+    "edgeLabel": "(edge: GraphEdge) => ReactNode",
+    "labels": "Partial<CanvasGraphLabels>",
+    "children": "ReactNode"
+   }
+  },
+  "CanvasPorts": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "props": {
+    "node": "!GraphNode",
+    "showLabels": "boolean = true"
+   }
+  },
   "CanvasItem": {
    "group": "canvas",
    "importFrom": "@once-ui-system/core/canvas",
@@ -9428,6 +9600,13 @@
     "children": "!ReactNode"
    }
   },
+  "StateArtProvider": {
+   "group": "contexts",
+   "props": {
+    "art": "!StateArt | null",
+    "children": "!ReactNode"
+   }
+  },
   "ThemeProvider": {
    "group": "contexts",
    "props": {
@@ -9441,6 +9620,7 @@
     "border": "BorderStyle",
     "surface": "SurfaceStyle",
     "tint": "TintStyle",
+    "emphasis": "EmphasisStyle",
     "transition": "TransitionStyle",
     "scaling": "ScalingSize",
     "density": "Density",
@@ -10120,7 +10300,19 @@
     "slots": "Record<string, ReactNode>",
     "saved": "SidebarCookieState",
     "labels": "Partial<AppShellLabels>",
+    "stateArt": "StateArt | false",
     "children": "!ReactNode"
+   }
+  },
+  "AppSplash": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "props": {
+    "app": "!AppIdentity",
+    "entry": "AppEntrySpec",
+    "onComplete": "!() => void",
+    "ready": "boolean = true",
+    "status": "ReactNode"
    }
   },
   "HelpMenu": {
@@ -11656,6 +11848,12 @@
    "signature": "(username: string | undefined, source?: string) => { skin: MascotSkin | null; ready: boolean; }",
    "doc": "A username's skin for a component: `ready` turns true when it arrived, or failed, or took longer than a moment, so the mascot never stays hidden."
   },
+  "mascotStateArt": {
+   "group": "modules",
+   "kind": "function",
+   "signature": "(look?: Omit<MascotProps, \"mood\" | \"state\" | \"size\">) => StateArt",
+   "doc": "A `StateArt` that draws the app's mascot with a mood per kind: happy when a list is empty, sad on an error, confused on a missing page, asleep offline, sceptical without access."
+  },
   "mascotDataUrl": {
    "group": "modules",
    "kind": "function",
@@ -11872,6 +12070,13 @@
    "signature": "() => CanvasApi",
    "doc": "The canvas's camera controls, without re-rendering when the camera moves."
   },
+  "useCanvasGraph": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "hook",
+   "signature": "() => { nodes: GraphNode[]; connecting: Connecting | null; }",
+   "doc": "The graph's connecting state, from inside a `CanvasGraph`."
+  },
   "fitView": {
    "group": "canvas",
    "importFrom": "@once-ui-system/core/canvas",
@@ -11999,6 +12204,62 @@
    "kind": "function",
    "signature": "(view: CanvasView, zoom: number, at: CanvasPoint) => CanvasView",
    "doc": "The camera zoomed to `zoom`, keeping the screen point `at` over the same world point."
+  },
+  "defaultCanConnect": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(options: ConnectQuery) => boolean",
+   "doc": "The default rule: out to in, matching types (or either unset), not within one node, no edge twice, and an in port without `multiple` must be free."
+  },
+  "edgeId": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(from: GraphEnd, to: GraphEnd) => string",
+   "doc": "The id `CanvasGraph` proposes for a new edge."
+  },
+  "edgePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(edge: GraphEdge, nodes: GraphNode[], route?: EdgeRoute) => string | null",
+   "doc": "An edge's SVG path, or null when either end is missing."
+  },
+  "graphBounds": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(nodes: GraphNode[]) => CanvasRect | null",
+   "doc": "The box around every node, for `fitTo`."
+  },
+  "portOffset": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, port: GraphPort) => number",
+   "doc": "Where along its side (0 to 1) a port sits."
+  },
+  "portPoint": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(node: GraphNode, portId: string) => PortPoint | null",
+   "doc": "A port's world point and outward normal, turned with its node."
+  },
+  "portSide": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(port: GraphPort) => PortSide",
+   "doc": "The side a port sits on, with its default."
+  },
+  "routePath": {
+   "group": "canvas",
+   "importFrom": "@once-ui-system/core/canvas",
+   "kind": "function",
+   "signature": "(a: PortPoint, b: PortPoint, route?: EdgeRoute) => string",
+   "doc": "An SVG path `d` from one port point to another."
   },
   "useCanvasDrag": {
    "group": "canvas",
@@ -12279,6 +12540,12 @@
    "signature": "() => Readonly<OgRoutes>",
    "doc": "The Open Graph routes in effect: the nearest `OgRoutesProvider`'s, or the defaults."
   },
+  "useStateArt": {
+   "group": "contexts",
+   "kind": "hook",
+   "signature": "() => StateArt | null",
+   "doc": "The nearest `StateArtProvider`'s picture function, or `null`."
+  },
   "useTheme": {
    "group": "contexts",
    "kind": "hook",
@@ -12518,6 +12785,13 @@
    "type": "1",
    "doc": "The manifest format's version; a newer major is refused rather than misread."
   },
+  "appHues": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"blue\", \"indigo\", \"violet\", \"magenta\", \"pink\", \"red\", \"orange\", \"yellow\", \"moss\", \"green\", \"emerald\", \"aqua\", \"cyan\"]",
+   "doc": "The hues a launcher icon takes, core's palette names."
+  },
   "appFootItems": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
@@ -12563,14 +12837,14 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; }",
+   "type": "{ readonly theme: readonly [\"dark\", \"light\", \"system\"]; readonly density: readonly [\"compact\", \"normal\", \"spacious\"]; readonly scaling: readonly [\"90\", \"95\", \"100\", \"105\", \"110\"]; readonly border: readonly [\"conservative\", \"rounded\", \"playful\"]; readonly mobileSize: readonly [...]; readonly tint: readonly [...]; rea...",
    "doc": "Every value each appearance setting can take."
   },
   "appManifestKeys": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
+   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"entry\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
    "doc": "The shell's own parts in an `app.json`, for tools that list them."
   },
   "fillAppHref": {
@@ -12605,15 +12879,29 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; }",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { /** Set when people may change the theme: where it starts. */ defaultTheme?: AppTheme; /** Set when the theme is locked: always this one. */ theme?: AppTheme; density?: AppDensity; scaling?: AppScaling; border?: AppBorder; mobileSize?: AppMobileSize; tint?: AppTint; emphasis?: AppEmphasis; }",
    "doc": "The look the app starts with, as `once-ui.config`'s `style` takes it: spread it in, so ThemeInit writes it to `<html>` before the first paint."
   },
   "adjustableAppearance": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
+   "signature": "(appearance: AppAppearanceSpec | undefined) => { key: \"border\" | \"emphasis\" | \"theme\" | \"density\" | \"accent\" | \"tint\" | \"scaling\" | \"mobileSize\"; default: string; options: string[] | undefined; }[]",
    "doc": "The appearance settings people may change, with their choices, in display order."
+  },
+  "appEntry": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: Pick<AppManifest, \"entry\">) => Required<AppEntrySpec>",
+   "doc": "app.json's `entry` with its defaults filled in."
+  },
+  "appEntryRoute": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(manifest: AppManifest, options: { pathname: string; signedIn: boolean }) => AppEntryRoute | null",
+   "doc": "`/` for the app's proxy: someone with a session cookie gets the start page at the same URL (a rewrite, so `/` stays the address and the landing page stays prerendered for everyone else); a visitor ..."
   },
   "appManifestSchema": {
    "group": "blocks",
@@ -12695,6 +12983,12 @@
    "kind": "value",
    "type": "readonly [\"centered\", \"split\", \"fullBleed\"]",
    "doc": "How the screen is laid out."
+  },
+  "authFieldStyles": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "value",
+   "type": "readonly [\"separate\", \"fused\"]"
   },
   "authViews": {
    "group": "blocks",

@@ -1,8 +1,8 @@
 "use client";
 
-import classNames from "clsx";
 import React from "react";
 import { CONTROL_TEXT, type ControlSize } from "../internal/controlChrome.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { IconButton, IconButtonProps } from "./IconButton.js";
 import { Row } from "./Row.js";

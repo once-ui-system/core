@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import React, {
   type KeyboardEvent,
   type ReactNode,
@@ -26,6 +25,7 @@ import {
 } from "../internal/menuTree.js";
 import { useFloating } from "../internal/useFloating.js";
 import type { CSSUnit } from "../types.js";
+import classNames from "../utils/cx.js";
 import { cssLength, withTokenLengths } from "../utils/layoutClasses.js";
 import { Column } from "./Column.js";
 import dropdownStyles from "./Dropdown.module.scss";

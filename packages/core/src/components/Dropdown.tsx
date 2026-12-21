@@ -28,6 +28,7 @@ import {
   useTypeahead,
 } from "../internal/menuTree.js";
 import { useFloating } from "../internal/useFloating.js";
+import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { useIsPhone } from "../internal/usePhoneSheet.js";
 import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import type { CSSUnit, Placement } from "../types.js";
@@ -250,6 +251,8 @@ const DropdownMenu = ({
 
   const isControlled = controlledIsOpen !== undefined;
   const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
+  // The panel portals to <body>: carry the trigger's StyleScope look along.
+  const scope = useScopeAttributes(wrapperRef, !!isOpen);
 
   /**
    * Whether the pointer opened the panel (`openOn="hover"`) and nothing has
@@ -1292,6 +1295,7 @@ const DropdownMenu = ({
                       disabled={getLastOpenedDropdown() !== dropdownId.current}
                     >
                       <Flex
+                        {...scope}
                         zIndex={9}
                         className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
                         minWidth={minWidth}
@@ -1439,6 +1443,7 @@ const DropdownMenu = ({
                     </ArrowNavigation>
                   ) : (
                     <Flex
+                      {...scope}
                       zIndex={9}
                       className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
                       minWidth={minWidth}

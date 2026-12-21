@@ -7,12 +7,15 @@ import {
   AppAppearance,
   type AppManifest,
   AppShell,
+  AppSplash,
   appAuthRedirect,
+  appEntryRoute,
   appExampleManifest,
   appearanceStyle,
   appHrefMatchesRoute,
   appManifestSchema,
   checkAppManifest,
+  appEntry as entryOf,
   formatAppCheck,
   resolveAppNav,
   useAppAppearanceDefaults,
@@ -20,7 +23,9 @@ import {
 
 const wrap = (node: ReactNode) => (
   <LayoutProvider>
-    <ThemeProvider>{node}</ThemeProvider>
+    <ThemeProvider>
+      <ToastProvider>{node}</ToastProvider>
+    </ThemeProvider>
   </LayoutProvider>
 );
 
@@ -69,6 +74,16 @@ describe("checkAppManifest", () => {
     expect(codes(m)).toEqual([]);
     m.phone.moreFoot = ["help", "ghost" as never];
     expect(codes(m)).toEqual(["type"]);
+  });
+
+  it("takes the launcher look and a hue per item, and refuses unknown ones", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], moreLook: "launcher" };
+    m.nav.sections[1].items[0].hue = "orange";
+    expect(codes(m)).toEqual([]);
+    m.phone.moreLook = "grid" as never;
+    m.nav.sections[1].items[0].hue = "beige" as never;
+    expect(codes(m).length).toBeGreaterThanOrEqual(2);
   });
 
   it("refuses more than four tabs", () => {
@@ -137,6 +152,76 @@ describe("checkAppManifest", () => {
     expect(Object.keys(appManifestSchema.properties).sort()).toEqual(
       ["$schema", "version", ...appEntry.appManifestKeys].sort(),
     );
+  });
+});
+
+describe("appEntryRoute", () => {
+  const m = appExampleManifest;
+  it("gives people with a session the start page at /, and visitors the landing page", () => {
+    expect(appEntryRoute(m, { pathname: "/", signedIn: true })).toEqual({
+      action: "rewrite",
+      to: "/start",
+    });
+    expect(appEntryRoute(m, { pathname: "/", signedIn: false })).toBeNull();
+  });
+
+  it("sends visitors from the landing alias to / for good, uncached, and lets members read it", () => {
+    expect(appEntryRoute(m, { pathname: "/home", signedIn: false })).toEqual({
+      action: "redirect",
+      to: "/",
+      status: 308,
+      headers: { "cache-control": "no-store" },
+    });
+    expect(appEntryRoute(m, { pathname: "/home/", signedIn: true })).toBeNull();
+    expect(appEntryRoute(m, { pathname: "/sites", signedIn: true })).toBeNull();
+  });
+
+  it("keeps / the landing page for everyone with signedIn: landing", () => {
+    const own = clone();
+    own.entry = { signedIn: "landing" };
+    expect(appEntryRoute(own, { pathname: "/", signedIn: true })).toBeNull();
+    expect(entryOf(own)).toMatchObject({
+      landing: "/home",
+      start: "/start",
+      splash: "mascot",
+      minSplash: 1200,
+    });
+  });
+
+  it("checks entry", () => {
+    const own = clone();
+    own.entry = { landing: "/", splash: "confetti" as unknown as "mascot", minSplash: 9000 };
+    expect(codes(own)).toEqual(expect.arrayContaining(["entry"]));
+    expect(checkAppManifest(own).errors.filter((e) => e.code === "entry")).toHaveLength(3);
+  });
+});
+
+describe("AppSplash", () => {
+  it("draws nothing and completes at once with splash: false", async () => {
+    const own = clone();
+    own.entry = { splash: false };
+    const done = vi.fn();
+    const { container } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} />),
+    );
+    await waitFor(() => expect(done).toHaveBeenCalledOnce());
+    expect(container.querySelector("[aria-busy]")).toBeNull();
+  });
+
+  it("holds the spinner for its least time and until ready", async () => {
+    vi.useFakeTimers();
+    const own = clone();
+    own.entry = { splash: "spinner", minSplash: 500 };
+    const done = vi.fn();
+    const { rerender } = render(
+      wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready={false} />),
+    );
+    await vi.advanceTimersByTimeAsync(600);
+    expect(done).not.toHaveBeenCalled();
+    rerender(wrap(<AppSplash app={own.app} entry={own.entry} onComplete={done} ready />));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(done).toHaveBeenCalledOnce();
+    vi.useRealTimers();
   });
 });
 
@@ -295,6 +380,34 @@ describe("appearanceStyle", () => {
 });
 
 describe("AppShell", () => {
+  it("names the app in the phone's top bar when it has no header of its own", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true };
+    const { container } = render(
+      wrap(
+        <AppShell manifest={m} pathname="/fjell/home">
+          <p>Page</p>
+        </AppShell>,
+      ),
+    );
+    const bar = container.querySelector("main")?.previousElementSibling as HTMLElement;
+    expect(bar).toBeTruthy();
+    expect(within(bar).getAllByText(m.app.name).length).toBeGreaterThan(0);
+  });
+
+  it("draws no More tab with `phone.more: false`", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: false };
+    render(
+      wrap(
+        <AppShell manifest={m} pathname="/fjell/home">
+          <p>Page</p>
+        </AppShell>,
+      ),
+    );
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+  });
+
   it("puts Help in the phone's top bar, beside the app's own header, and not in More", () => {
     const m = clone();
     m.phone = { tabBar: ["home"], more: true };

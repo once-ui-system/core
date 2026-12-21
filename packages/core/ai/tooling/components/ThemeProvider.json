@@ -12,6 +12,7 @@
   "border": "BorderStyle",
   "surface": "SurfaceStyle",
   "tint": "TintStyle",
+  "emphasis": "EmphasisStyle",
   "transition": "TransitionStyle",
   "scaling": "ScalingSize",
   "density": "Density",
@@ -81,6 +82,10 @@
    "15",
    "17",
    "18"
+  ],
+  "EmphasisStyle": [
+   "solid",
+   "soft"
   ],
   "InteractiveCursor": [
    "default",

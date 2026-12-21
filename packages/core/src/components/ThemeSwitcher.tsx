@@ -1,11 +1,11 @@
 "use client";
 
-import classNames from "clsx";
 import React from "react";
 import { type Theme, useTheme } from "../contexts/ThemeProvider.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { radioGroupKeyDown } from "../internal/radioKeys.js";
 import type { Tone } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import { IconButton } from "./IconButton.js";
 import { Row } from "./Row.js";

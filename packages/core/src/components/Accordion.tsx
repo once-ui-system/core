@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { useCallback, useEffect, useId, useImperativeHandle, useRef } from "react";
 import { iconMotions } from "../icons/motion.js";
@@ -8,6 +7,7 @@ import type { IconName } from "../icons.js";
 import { InsideControlContext } from "../internal/InsideControlContext.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import type { RadiusSize, TextVariant, TShirtSizes } from "../types.js";
+import classNames from "../utils/cx.js";
 import styles from "./Accordion.module.scss";
 import { Column } from "./Column.js";
 import type { Flex } from "./Flex.js";

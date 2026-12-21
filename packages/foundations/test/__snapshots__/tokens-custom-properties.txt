@@ -71,8 +71,10 @@
 --danger-solid-medium
 --danger-solid-strong
 --danger-solid-weak
+--data-accent
 --data-aqua
 --data-blue
+--data-brand
 --data-contrast
 --data-cyan
 --data-emerald

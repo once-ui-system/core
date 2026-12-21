@@ -11,6 +11,9 @@ export type AuthMethod = (typeof authMethods)[number];
 /** How the screen is laid out. */
 export const authLayouts = ["centered", "split", "fullBleed"] as const;
 export type AuthLayout = (typeof authLayouts)[number];
+export const authFieldStyles = ["separate", "fused"] as const;
+/** `separate`: each input on its own with its message under it. `fused`: one joined group, messages under the group. */
+export type AuthFieldStyle = (typeof authFieldStyles)[number];
 
 /** How a new account agrees to the terms: a box to tick, or a line under the button. */
 export type AuthConsent = "checkbox" | "notice";
@@ -49,6 +52,8 @@ export interface AuthSpec {
   legal?: { terms?: string; privacy?: string };
   /** Default `centered`. */
   layout?: AuthLayout;
+  /** Default `separate`: each input on its own, its message under it. `fused` joins them into one group. */
+  fields?: AuthFieldStyle;
   /** The two-step code screen after a password, for accounts that turned it on. Default `true`. */
   twoFactor?: boolean;
   password?: {
@@ -165,6 +170,7 @@ export interface ResolvedAuthSpec {
   access?: { href: string; label?: string };
   legal: { terms?: string; privacy?: string };
   layout: AuthLayout;
+  fields: AuthFieldStyle;
   twoFactor: boolean;
   minPasswordLength: number;
 }
@@ -184,6 +190,7 @@ export function resolveAuthSpec(spec: AuthSpec = {}, home = "/"): ResolvedAuthSp
     access: spec.access,
     legal: spec.legal ?? {},
     layout: spec.layout ?? "centered",
+    fields: spec.fields ?? "separate",
     twoFactor: spec.twoFactor ?? true,
     minPasswordLength: spec.password?.minLength ?? 8,
   };

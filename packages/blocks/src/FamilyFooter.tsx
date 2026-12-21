@@ -14,7 +14,6 @@ import {
   Text,
   ThemeSwitcher,
 } from "@once-ui-system/core";
-import classNames from "clsx";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import styles from "./FamilyFooter.module.scss";
 import {
@@ -25,6 +24,7 @@ import {
   familyProducts,
   familySiblings,
 } from "./family.js";
+import classNames from "./internal/cx.js";
 import { mergeLabels } from "./internal/labels.js";
 import { safeHref } from "./internal/safeHref.js";
 
