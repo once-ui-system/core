@@ -1,10 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface UseSettingsDialogOptions {
   /** The query parameter that holds the open section. Default `"settings"`. */
   param?: string;
+  /**
+   * The router's current query, for apps whose links change it without a
+   * page load (Next.js: `useSearchParams()`). The dialog then opens when a
+   * link adds or changes the parameter, with no sync component of the app's
+   * own. Only a change counts: the router reports the old query for a render
+   * after the dialog closes, and that must not open it again.
+   */
+  searchParams?: { get(name: string): string | null; has(name: string): boolean } | null;
 }
 
 export interface SettingsDialogState {
@@ -53,6 +61,7 @@ function writeUrl(param: string, value: string | null) {
  */
 export function useSettingsDialog({
   param = "settings",
+  searchParams,
 }: UseSettingsDialogOptions = {}): SettingsDialogState {
   const [state, setState] = useState<{ open: boolean; value: string | undefined }>({
     open: false,
@@ -65,6 +74,24 @@ export function useSettingsDialog({
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, [param]);
+
+  // The parameter as the router last reported it: `null` when absent,
+  // `undefined` when the app passes no router query.
+  const routed = searchParams
+    ? searchParams.has(param)
+      ? (searchParams.get(param) ?? "")
+      : null
+    : undefined;
+  const lastRouted = useRef(routed);
+  useEffect(() => {
+    if (routed === undefined || routed === lastRouted.current) return;
+    lastRouted.current = routed;
+    setState(
+      routed === null
+        ? { open: false, value: undefined }
+        : { open: true, value: routed || undefined },
+    );
+  }, [routed]);
 
   const openSettings = useCallback(
     (value?: string) => {
