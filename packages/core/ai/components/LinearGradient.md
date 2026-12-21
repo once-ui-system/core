@@ -5,6 +5,7 @@ SVG linear gradient definition for chart fills
 - y2?: string = 1
 - stops?: GradientStop[]
 - variant?: ChartVariant
+- followEmphasis?: boolean
 
 ## Types
 
