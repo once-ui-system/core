@@ -332,6 +332,8 @@ const Submenu = ({
           borderStyle="solid"
           cursor={disabled ? "not-allowed" : "interactive"}
           transition="micro-medium"
+          // The menu's sliding hover sits under it as under an Option.
+          data-hover-option={disabled ? undefined : ""}
           onBackground="neutral-strong"
           className={classNames(optionStyles.option, styles.row, {
             [optionStyles.disabled]: disabled,

@@ -179,3 +179,16 @@
     color: var(--neutral-on-background-weak);
     border: none;
 }
+// In a menu with a sliding hover (useHoverIndicator: Dropdown, ContextMenu,
+// Submenu), one highlight slides under the pointer, so the row draws no
+// hover fill of its own and nothing fades: the indicator is the one thing
+// that moves. Keyboard focus keeps the row's own fill and ring.
+:global([data-hover-slide]) .option[data-hover-option] {
+    transition: none;
+
+    @media (hover: hover) {
+        &:hover:not(:focus) {
+            background: var(--static-transparent);
+        }
+    }
+}
