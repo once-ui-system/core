@@ -247,8 +247,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [
