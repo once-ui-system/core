@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.
+
 ## [3.8.0] - 2026-12-21
 
 Core is dependency-free: it drops `clsx`, `date-fns` and `@floating-ui/react-dom` and positions its panels itself. Canvas gets nodes and edges, `Nav` gets flyout groups, fx `GradientFx` gets beams and an aurora preset, every blocks page section gets backdrops, spacing and alignment, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
