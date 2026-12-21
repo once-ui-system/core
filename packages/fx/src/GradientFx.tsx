@@ -20,14 +20,32 @@ export interface GradientFxProps extends React.ComponentProps<typeof Flex> {
   colors?: string[];
   /** A multiplier on the designed drift (`1`), or `"slow"`/`"medium"`/`"fast"` (0.5, 1, 2). */
   speed?: Speed;
-  /** Film grain, 0 (clean) to 1 (heavy). */
+  /** Film grain, 0 (clean) to 1 (heavy). Default 0.35. */
   grain?: number;
-  /** How soft the bands are, 0 (crisp ribbons) to 1 (a haze). */
+  /** How soft the bands are, 0 (crisp ribbons) to 1 (a haze). Default 0.6. */
   blur?: number;
-  /** Degrees the bands run along; 0 is left to right, positive turns them clockwise. */
+  /** Degrees the bands run along; 0 is left to right, positive turns them clockwise. Default -30. */
   angle?: number;
   /** Picks the field: the same seed draws the same field, on every visit. */
   seed?: number;
+  /**
+   * Long light sweeps across the field, along `angle`: each has a sharp
+   * leading edge that falls off softly, like a beam against the soft blobs.
+   * 0 (none, the default) to 1 (bright).
+   */
+  beams?: number;
+  /**
+   * Fades the field to its ground colour toward the bottom, so content below
+   * sits on solid ground: the share of the height the fade takes, 0 (none) to 1.
+   */
+  fade?: number;
+  /**
+   * A designed look, as a starting point: its colours, beams, fade, blur and
+   * angle apply where the matching prop is not given. `aurora`: violet and
+   * electric-blue light over deep navy, a red-magenta glow at the far edge,
+   * two beams and a fade at the bottom.
+   */
+  preset?: "aurora";
   reducedMotion?: boolean | "auto";
   children?: React.ReactNode;
 }
@@ -41,6 +59,20 @@ const DEFAULT_COLORS = [
 ];
 
 const MAX_STOPS = 6;
+
+/** Designed looks. Their colours are artwork, so they are literal. */
+const PRESETS = {
+  aurora: {
+    colors: ["#03041a", "#080c42", "#1c25c2", "#4a3ef2", "#8e46f2", "#f0365e"],
+    beams: 0.7,
+    fade: 0.3,
+    blur: 0.9,
+    grain: 0.2,
+    angle: -32,
+    // Most of the field rests in the navy; the light and the red stay at the edges.
+    level: -0.14,
+  },
+} as const;
 
 /** How long a new palette takes to blend in, in ms. */
 const BLEND_MS = 1200;
@@ -78,6 +110,8 @@ uniform float u_count;
 uniform vec3 u_from[${MAX_STOPS}];
 uniform float u_fromCount;
 uniform float u_mix;
+uniform float u_beams;
+uniform float u_level;
 
 vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
 
@@ -144,7 +178,17 @@ void main() {
     + snoise(r * 4.3 + o + 7.7) * 0.10 * (1.0 - u_soft);
   // A slow light across the field, so one side rests in shadow.
   float light = dot(p, vec2(u_dir.y, -u_dir.x)) * 0.5 + dot(p, u_dir) * 0.2;
-  float v = 0.48 + n * 0.55 + light;
+  float v = 0.48 + u_level + n * 0.55 + light;
+
+  // Beams: across the bands, a sharp leading edge and a long soft tail, bent
+  // a little by the noise so they read as light, not as a ruler.
+  vec2 across = vec2(-u_dir.y, u_dir.x);
+  float s = dot(p, across) + snoise(q * 0.35 + o + vec2(t * 0.4, 0.0)) * 0.06;
+  float c1 = -0.18 + sin(t * 1.3 + o.x) * 0.04;
+  float c2 = 0.22 + cos(t * 1.1 + o.y) * 0.05;
+  float b1 = smoothstep(c1 - 0.004, c1 + 0.012, s) * exp(-(s - c1) * 5.0);
+  float b2 = smoothstep(c2 - 0.004, c2 + 0.012, s) * exp(-(s - c2) * 7.0);
+  v += u_beams * (b1 * 0.42 + b2 * 0.3);
   v = smoothstep(0.0, 1.0, v);
 
   // While the palette changes, the old ramp blends into the new one.
@@ -173,22 +217,31 @@ const GradientFx = ({
   ref: forwardedRef,
   colors: colorsProp,
   speed: speedProp,
-  grain: grainProp = 0.35,
-  blur: blurProp = 0.6,
-  angle = -30,
+  grain: grainProp,
+  blur: blurProp,
+  angle: angleProp,
   seed = 0,
+  beams: beamsProp,
+  fade: fadeProp,
+  preset: presetName,
   reducedMotion = "auto",
   children,
   className,
   style,
   ...rest
 }: GradientFxProps) => {
-  const colors = (colorsProp?.length ? colorsProp : DEFAULT_COLORS).slice(0, MAX_STOPS);
+  const preset = presetName ? PRESETS[presetName] : undefined;
+  const colors = (
+    colorsProp?.length ? colorsProp : preset ? [...preset.colors] : DEFAULT_COLORS
+  ).slice(0, MAX_STOPS);
+  const angle = angleProp ?? preset?.angle ?? -30;
+  const beams = clamp01(beamsProp ?? preset?.beams ?? 0, 0);
+  const fade = clamp01(fadeProp ?? preset?.fade ?? 0, 0);
   if (colors.length === 1) colors.unshift("page-background");
   const colorsKey = colors.join("|");
   const speed = speedFactor(speedProp);
-  const grain = clamp01(grainProp, 0.35);
-  const blur = clamp01(blurProp, 0.6);
+  const grain = clamp01(grainProp ?? preset?.grain ?? 0.35, 0.35);
+  const blur = clamp01(blurProp ?? preset?.blur ?? 0.6, 0.6);
   const { shouldAnimate } = useReducedMotion(reducedMotion);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -215,8 +268,9 @@ const GradientFx = ({
 
   // The latest props, read by the running shader each frame, so a new
   // palette, softness, angle or seed changes the field without rebuilding it.
-  const live = useRef({ colors, grain, blur, angle, seed });
-  live.current = { colors, grain, blur, angle, seed };
+  const level = preset?.level ?? 0;
+  const live = useRef({ colors, grain, blur, angle, seed, beams, level });
+  live.current = { colors, grain, blur, angle, seed, beams, level };
   const paletteRef = useRef<PaletteState | null>(null);
   const handleRef = useRef<ReturnType<typeof createShaderStage>>(null);
 
@@ -276,6 +330,8 @@ const GradientFx = ({
         gl.uniform2f(uniform("u_dir"), Math.cos(radians), -Math.sin(radians));
         gl.uniform1f(uniform("u_soft"), now.blur);
         gl.uniform1f(uniform("u_grain"), now.grain);
+        gl.uniform1f(uniform("u_beams"), now.beams);
+        gl.uniform1f(uniform("u_level"), now.level);
         gl.uniform1f(uniform("u_frame"), motion ? frameCount : 0);
         gl.uniform3fv(uniform("u_colors"), state.palette);
         gl.uniform1f(uniform("u_count"), state.colors.length);
@@ -337,7 +393,7 @@ const GradientFx = ({
 
   // Held still, the field is drawn again when its look changes (the shader
   // reads the new values live; the first still is drawn at setup).
-  const lookKey = `${grain}|${blur}|${angle}|${seed}`;
+  const lookKey = `${grain}|${blur}|${angle}|${seed}|${beams}|${level}`;
   const drawnLook = useRef(lookKey);
   useEffect(() => {
     if (drawnLook.current === lookKey) return;
@@ -378,6 +434,9 @@ const GradientFx = ({
           "--gradient-fx-base": cssColor(colors[0]),
           "--gradient-fx-blur": `${2 + blur * 6}rem`,
           "--gradient-fx-grain": String(Math.round(grain * 80) / 100),
+          "--gradient-fx-beam-angle": `${90 - angle}deg`,
+          "--gradient-fx-beams": String(beams),
+          "--gradient-fx-fade": `${Math.round((1 - fade) * 100)}%`,
           ...style,
         } as React.CSSProperties
       }
@@ -394,6 +453,7 @@ const GradientFx = ({
             <div key={blob.key} className={styles.blob} style={blob.style} />
           ))}
         </div>
+        {beams > 0 && <div className={styles.beams} />}
         {grain > 0 && <div className={styles.grain} />}
       </div>
       {webgl && (
@@ -407,6 +467,7 @@ const GradientFx = ({
           />
         </div>
       )}
+      {fade > 0 && <div className={classNames(styles.layer, styles.fade)} aria-hidden="true" />}
       {children}
     </Flex>
   );
