@@ -65,12 +65,17 @@ export function AboutSection(props: AboutSectionProps) {
     />
   );
   const header = (
-    <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionHeader
+      look={props}
+      eyebrow={props.eyebrow}
+      title={props.title}
+      description={props.description}
+    />
   );
 
   if (layout === "stacked") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {image && (
           <Media
             src={image}
@@ -106,7 +111,7 @@ export function AboutSection(props: AboutSectionProps) {
     />
   );
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       <Row
         fillWidth
         gap="64"

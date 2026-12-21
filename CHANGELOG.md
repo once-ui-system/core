@@ -16,6 +16,11 @@ item (see `ROADMAP.md`, Week 4).
 ### Added
 
 - fx `GradientFx` takes `beams` (long light sweeps along `angle`, each a sharp edge with a soft tail), `fade` (to the ground colour toward the bottom) and `preset="aurora"` (violet and electric-blue light over deep navy with a red glow at the far edge, beams and a fade; props you pass win). The CSS look draws beams and the fade too.
+- blocks: every page section takes `backdrop` (`panel`, `gradient` on a GradientFx in the brand colours, `aurora` on the dark aurora), `spacing` (`s`, `m`, `l`) and `align` (`auto`, `start`, `center`), offered in `sectionSchemas` too. The CTA's banner and split layouts drop their own frame on a backdrop.
+
+### Changed
+
+- blocks: `PricingSection` cards are rounder and roomier: the highlighted plan sits on a slow brand glow with a stronger edge and lift, features have check tiles at body size, the period sits on the price's baseline, and the buttons are large.
 
 ## [3.8.0] - 2026-12-21
 

@@ -49,7 +49,12 @@ export function GallerySection(props: GallerySectionProps) {
     .filter((p) => p.src);
 
   const header = (
-    <SectionHeader eyebrow={props.eyebrow} title={props.title} description={props.description} />
+    <SectionHeader
+      look={props}
+      eyebrow={props.eyebrow}
+      title={props.title}
+      description={props.description}
+    />
   );
   const tiles = (list: Picture[]) =>
     list.length > 0 && (
@@ -72,7 +77,7 @@ export function GallerySection(props: GallerySectionProps) {
 
   if (layout === "masonry") {
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Grid masonry fillWidth columns={3} m={{ columns: 2 }} s={{ columns: 1 }} gap="16">
           {pictures.map((picture) => (
@@ -86,7 +91,7 @@ export function GallerySection(props: GallerySectionProps) {
   if (layout === "mosaic" && pictures.length >= 3) {
     const [lead, second, third, ...rest] = pictures as [Picture, Picture, Picture, ...Picture[]];
     return (
-      <SectionShell width={width}>
+      <SectionShell width={width} look={props}>
         {header}
         <Column fillWidth gap="16">
           <Row fillWidth gap="16" m={{ direction: "column" }}>
@@ -110,7 +115,7 @@ export function GallerySection(props: GallerySectionProps) {
   }
 
   return (
-    <SectionShell width={width}>
+    <SectionShell width={width} look={props}>
       {header}
       {tiles(pictures)}
     </SectionShell>
