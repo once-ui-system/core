@@ -2487,8 +2487,8 @@
   "Breakpoints": "Record<BreakpointKey, number>",
   "BuiltInIconName": "keyof typeof iconData",
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
@@ -4194,8 +4194,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [
@@ -4563,7 +4563,8 @@
    "disabled": "boolean"
   },
   "UseSettingsDialogOptions": {
-   "param": "string"
+   "param": "string",
+   "searchParams": "{ get(name: string): string | null; has(name: string): boolean } | null"
   },
   "UseTextStreamOptions": {
    "format": "TextStreamFormat",
