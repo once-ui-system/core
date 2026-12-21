@@ -85,7 +85,7 @@
     "axe-core": "^4.14.1",
     "jsdom": "^30.0.0",
     "publint": "^0.3.25",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "typescript": "6.0.3",
     "vitest": "^4.1.12"
   }
