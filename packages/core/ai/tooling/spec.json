@@ -5371,7 +5371,8 @@
    "all"
   ],
   "UseSettingsDialogOptions": {
-   "param": "string"
+   "param": "string",
+   "searchParams": "{ get(name: string): string | null; has(name: string): boolean } | null"
   },
   "UseTextStreamOptions": {
    "format": "TextStreamFormat",

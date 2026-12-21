@@ -1,9 +1,11 @@
 "use client";
 
-import React, { ReactNode, SyntheticEvent } from "react";
+import type React from "react";
+import { type ReactNode, type SyntheticEvent, useRef } from "react";
 import { Column } from "../components/Column.js";
 import { Row } from "../components/Row.js";
 import styles from "./DropdownPanel.module.scss";
+import { useHoverIndicator } from "./HoverIndicator.js";
 
 interface DropdownPanelProps extends Omit<React.ComponentProps<typeof Row>, "onSelect"> {
   selectedOption?: string;
@@ -32,6 +34,9 @@ const DropdownPanel = ({
   onClickCapture,
   ...flex
 }: DropdownPanelProps) => {
+  // One highlight slides to the option under the pointer.
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const hover = useHoverIndicator(listRef);
   const handleSelect = (event: SyntheticEvent<HTMLDivElement>) => {
     if (disabled) return;
 
@@ -84,7 +89,8 @@ const DropdownPanel = ({
       aria-disabled={disabled || undefined}
       {...flex}
     >
-      <Column flex={1} overflowY="auto" gap="2">
+      <Column ref={listRef} flex={1} overflowY="auto" gap="2" {...hover.listProps}>
+        {hover.indicator}
         {children}
       </Column>
     </Row>
