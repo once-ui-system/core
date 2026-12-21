@@ -246,10 +246,11 @@ export const MASCOT_IDENTITIES: readonly MascotIdentity[] = [
     handle: "aveiro",
     name: "Aveiro",
     owner: "dopler",
-    about: "A chubby chat bubble that talks: a rounded body with a chat tail at the bottom.",
-    seed: "cyan-window-round-smile-chat",
+    about:
+      "A chubby chat bubble that talks: a rounded body with a chat tail at the bottom, in the Dusk sun of Aveiro 2.0.",
+    seed: "c48d4f-bubble-round-smile-chat",
     look: {
-      color: "#049ee2",
+      color: "#c48d4f",
       surface: "flat",
       bodyPath:
         "M76 50H124Q186 50 186 112V114Q186 176 124 176H76Q14 176 14 114V112Q14 50 76 50ZM80 170L30 192L44 156Z",
