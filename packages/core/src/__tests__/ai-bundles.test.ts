@@ -91,8 +91,9 @@ describe("ai harness without spec.json", () => {
   // The notification center (13 Dec 2026) brings it to 38,213; the cap moves to 38,500.
   // Markdown and StreamingMarkdown (16 Dec 2026) bring it to 38,767, and the
   // newsletter blocks to 39,171; the cap moves to 39,400.
+  // FillScreen (21 Dec 2026) brings it to 39,423; the cap moves to 39,600.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(39_400);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(39_600);
   });
 });
 

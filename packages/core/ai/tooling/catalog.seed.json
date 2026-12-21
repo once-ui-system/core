@@ -413,6 +413,11 @@
     "tags": ["form", "layout"],
     "pairsWith": ["Form", "Field", "Input"]
   },
+  "FillScreen": {
+    "purpose": "Fills its pane; side-by-side panes, like an inbox, scroll on their own",
+    "tags": ["layout"],
+    "pairsWith": ["ChatScreen"]
+  },
   "FocusTrap": {
     "purpose": "Keeps Tab focus inside a region while active, with Escape handling and focus restore on close",
     "tags": ["utility", "overlay", "a11y"],

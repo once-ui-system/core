@@ -2,7 +2,7 @@
 title: "Chat"
 export: "ChatMessage"
 summary: "Building blocks for chat interfaces: message bubbles, a message list that follows the conversation, a composer with send and attach, a typing indicator and inbox rows."
-updatedAt: "2026-12-18"
+updatedAt: "2026-12-21"
 docs: "once-ui/modules/chat.mdx"
 github: "modules/chat/ChatMessage.tsx"
 navLabel: "Chat"
@@ -148,6 +148,41 @@ Give it a parent with a height. Inside blocks' `AppShell` nothing else is needed
     asideWidth: "The panel's width beside the chat.",
     asideCollapseBelow: "At or below this breakpoint the panel is a bottom sheet.",
     asideOpen: "Whether the panel shows. Leave it out to let the screen keep it.",
+  }}
+/>
+
+### Inbox: a list beside the chat
+
+`FillScreen` is the same fit for a page with several panes, like an inbox with the conversation list beside the thread. It fills its pane, the page never scrolls as a whole, and each child scrolls on its own, so the list keeps its place while the thread moves. Inside blocks' `AppShell` it gets the pane's height on every width, phones included. Put a `ChatScreen` in the thread's pane and its composer stays pinned too.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`<FillScreen gap="4">
+  <Column maxWidth="384px" border radius="l">
+    {conversations.map((c) => (
+      <ConversationItem key={c.id} name={c.name} preview={c.last} selected={c.id === open} />
+    ))}
+  </Column>
+  <ChatScreen composer={<ChatComposer onSend={send} />}>
+    {messages.map((m) => (
+      <ChatMessage key={m.id} from={m.from}>{m.text}</ChatMessage>
+    ))}
+  </ChatScreen>
+</FillScreen>`,
+      language: "tsx",
+      label: "FillScreen",
+    },
+  ]}
+/>
+
+<PropsTable
+  component="FillScreen"
+  describe={{
+    scroll: "`panes` gives each child its own scroll; `none` leaves scrolling to the children, as ChatScreen does.",
   }}
 />
 

@@ -89,7 +89,8 @@ const SLICE_MEDIAN = 800;
 // +200 (16 Dec 2026): Markdown `size` and the MDX elements\' `size` prop.
 // +1_100 (18 Dec 2026): ChatScreen's slice, ChatMessage `reactions` and the
 // `answer` variant, ChatMessageList `contentMaxWidth`.
-const SLICE_TOTAL = 358_600;
+// +400 (21 Dec 2026): FillScreen's slice (split pages whose panes scroll alone).
+const SLICE_TOTAL = 359_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

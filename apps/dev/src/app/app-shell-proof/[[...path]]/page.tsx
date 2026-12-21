@@ -12,6 +12,7 @@ import { Column, Grid, Heading, IconButton, Row, StatTile, Text } from "@once-ui
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ChatProof } from "../../chat-screen-proof/ChatProof";
+import { InboxProof } from "../../chat-screen-proof/InboxProof";
 
 // The worked app.json drawn by AppShell from fake adapters: the Aveiro 2.0
 // rail for the demo brand Fjell. Every href moves under /app-shell-proof so
@@ -106,6 +107,10 @@ export default function AppShellProof() {
   const [chat] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("chat"),
   );
+  // ?inbox=1: a FillScreen with a conversation list beside the chat.
+  const [inbox] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("inbox"),
+  );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,
   );
@@ -160,7 +165,9 @@ export default function AppShellProof() {
           ),
         }}
       >
-        {chat ? (
+        {inbox ? (
+          <InboxProof />
+        ) : chat ? (
           <ChatProof />
         ) : (
           <Column maxWidth="l" paddingX="32" paddingY="40" gap="32">

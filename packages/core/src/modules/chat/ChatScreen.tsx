@@ -5,6 +5,7 @@ import type React from "react";
 import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
 import { Column } from "../../components/Column.js";
 import { Drawer } from "../../components/Drawer.js";
+import { FillScreen } from "../../components/FillScreen.js";
 import { Row } from "../../components/Row.js";
 import { type BreakpointKey, useLayout } from "../../contexts/LayoutProvider.js";
 import styles from "./Chat.module.scss";
@@ -111,11 +112,8 @@ const ChatScreen = ({
 
   return (
     <ChatScreenContext.Provider value={context}>
-      <Row
-        fill
-        flex={1}
-        minHeight={0}
-        data-fill-screen=""
+      <FillScreen
+        scroll="none"
         className={classNames(styles.screen, className)}
         style={{ ...column, ...style }}
         {...flex}
@@ -167,7 +165,7 @@ const ChatScreen = ({
             {aside}
           </Column>
         )}
-      </Row>
+      </FillScreen>
       {aside && compact && (
         <Drawer
           side="bottom"

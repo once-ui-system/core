@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { FillScreen } from "../components/FillScreen";
 import { LayoutProvider } from "../contexts/LayoutProvider";
 import { a2uiReply } from "../modules/catalog/a2uiAnswer";
 import { ChatMessage, ChatMessageList, ChatScreen, useChatScreen } from "../modules/chat";
@@ -157,5 +158,34 @@ describe("a2uiReply", () => {
       a2uiReply({ name: "book", userMessage: "Book it", context: { date: "Fri", seats: [1, 2] } }),
     ).toBe("Book it\ndate: Fri\nseats: 1, 2");
     expect(a2uiReply({ name: "cancel" })).toBe("cancel");
+  });
+});
+
+describe("FillScreen", () => {
+  it("marks the screen for the app shell and lets each pane scroll on its own", () => {
+    const { container } = render(
+      <FillScreen>
+        <nav aria-label="Conversations">List</nav>
+        <main>Thread</main>
+      </FillScreen>,
+      { wrapper },
+    );
+    const root = container.querySelector("[data-fill-screen]") as HTMLElement;
+    expect(root).not.toBeNull();
+    expect(root.children).toHaveLength(2);
+    expect(root.className).toMatch(/panes/);
+  });
+
+  it("leaves scrolling to the children with scroll none, as ChatScreen does", () => {
+    const { container } = render(
+      <>
+        <FillScreen scroll="none">Pane</FillScreen>
+        <ChatScreen composer={<span>Composer</span>}>{[]}</ChatScreen>
+      </>,
+      { wrapper },
+    );
+    const roots = container.querySelectorAll("[data-fill-screen]");
+    expect(roots).toHaveLength(2);
+    for (const root of roots) expect(root.className).not.toMatch(/panes/);
   });
 });
