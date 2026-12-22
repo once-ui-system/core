@@ -456,7 +456,20 @@ export interface MarkdownProps extends Omit<FlexProps, "children"> {
   children: string;
   /** Called with a link's URL. Without it, links open with `Linking.openURL`. */
   onLinkPress?: (href: string) => void;
+  /**
+   * Which images may load, by address. An image loads without a tap, so text a
+   * model or a visitor wrote could send data out in its address: by default no
+   * remote image loads, and it becomes a link with its alt text. Return true for
+   * hosts you trust. Images inlined as `data:image/…` always show.
+   */
+  allowImage?: (src: string) => boolean;
 }
+
+/** An image whose bytes are in the text itself, so showing it calls no server. */
+const isInlineImage = (src: string) => /^data:image\//i.test(src);
+
+/** Only web addresses become a link: an image must not turn into an app or phone link. */
+const isWebUrl = (src: string) => /^https?:\/\//i.test(src);
 
 /**
  * Markdown rendered with Once UI, as core's MDX components render it on the
@@ -465,7 +478,7 @@ export interface MarkdownProps extends Omit<FlexProps, "children"> {
  * no dependencies; raw HTML and MDX tags are shown as text.
  */
 export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef, MarkdownProps>(
-  function Markdown({ children, onLinkPress, ...column }, ref) {
+  function Markdown({ children, onLinkPress, allowImage, ...column }, ref) {
     const theme = useTheme();
     const blocks = useMemo(() => parseMarkdown(children ?? ""), [children]);
     const bodyLine = theme.text(BODY).fontSize ?? 16;
@@ -571,6 +584,13 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
             paragraph(node.children, key)
           );
         case "image":
+          if (!isInlineImage(node.src) && !allowImage?.(node.src)) {
+            const label: MarkdownInline[] = [{ type: "text", text: node.alt || node.src }];
+            return paragraph(
+              isWebUrl(node.src) ? [{ type: "link", href: node.src, children: label }] : label,
+              key,
+            );
+          }
           return (
             <Media
               key={key}
