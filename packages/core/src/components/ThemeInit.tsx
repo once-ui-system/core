@@ -9,7 +9,7 @@ import type {
 } from "../utils/colorScheme.js";
 import { DENSITIES, densityScaling } from "../utils/density.js";
 import { safeScriptJson } from "../utils/safe-html.js";
-import { type ThemeColor, themeCssValue, themeStyle } from "../utils/themeCss.js";
+import { type ThemeColor, themeCssBlock, themeStyle } from "../utils/themeCss.js";
 
 /**
  * The shape `ThemeInit` took in 2.0: attribute names rather than the config's
@@ -126,10 +126,8 @@ export const ThemeInit = ({ config, dataStyle }: ThemeInitProps) => {
   const attributes = themeInitAttributes(config, dataStyle, schemes);
   const densityScales = derivedScaling(attributes);
   if (densityScales) attributes.scaling = densityScales[attributes.density];
-  const rootCss = Object.entries(root)
-    .map(([property, value]) => (themeCssValue(value) ? `${property}:${value.trim()};` : ""))
-    .join("");
-  const schemeCss = (rootCss ? `html:root{${rootCss}}` : "") + css;
+  const rootCss = themeCssBlock("html:root", root);
+  const schemeCss = rootCss + css;
 
   const script = (
     <script

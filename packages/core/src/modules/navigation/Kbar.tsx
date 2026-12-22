@@ -27,6 +27,7 @@ import { KbdCap } from "../../internal/KbdCap.js";
 import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { TShirtSizes } from "../../types.js";
+import { sanitizeHref } from "../../utils/safe-html.js";
 import styles from "./Kbar.module.scss";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -323,7 +324,7 @@ export const KbarContent = ({
                 </Row>
               ) : undefined,
             description: item.description,
-            href: item.href,
+            href: sanitizeHref(item.href),
             onClick: item.perform
               ? () => {
                   item.perform?.();
@@ -353,8 +354,9 @@ export const KbarContent = ({
       if (selectedOption) {
         const originalItem = allItems.find((item) => item.id === selectedOption.value);
         if (originalItem) {
-          if (originalItem.href) {
-            navigate(originalItem.href);
+          const href = sanitizeHref(originalItem.href);
+          if (href) {
+            navigate(href);
             handleClose();
           } else if (originalItem.perform) {
             originalItem.perform();

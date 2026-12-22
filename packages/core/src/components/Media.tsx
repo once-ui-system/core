@@ -7,6 +7,7 @@ import { useAdapters } from "../contexts/AdapterProvider.js";
 import type { CSSUnit } from "../types.js";
 import classNames from "../utils/cx.js";
 import { cssLength } from "../utils/layoutClasses.js";
+import { isVideoUrl, youTubeId } from "../utils/mediaUrl.js";
 import { Column } from "./Column.js";
 import { Flex } from "./Flex.js";
 import { MediaVideoPlayer } from "./MediaVideoPlayer.js";
@@ -149,19 +150,10 @@ const Media = ({
     return `translate(${translateX}px, ${translateY}px) scale(${scale})`;
   };
 
-  const isYouTubeVideo = (url: string) => {
-    const youtubeRegex =
-      /(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-    return youtubeRegex.test(url);
-  };
-
   const getYouTubeEmbedUrl = (url: string) => {
-    const match = url.match(
-      /(?:youtube\.com\/(?:[^/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/,
-    );
-    if (!match) return "";
+    const id = youTubeId(url);
+    if (!id) return "";
 
-    const id = match[1];
     let embedUrl = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
 
     if (!controls) embedUrl += "&controls=0";
@@ -172,13 +164,8 @@ const Media = ({
     return embedUrl;
   };
 
-  const isVideoUrl = (url: string) => {
-    const videoExtensions = /\.(mp4|webm|mov|avi|ogv|m4v|mkv|flv|wmv|3gp|3g2)(\?.*)?$/i;
-    return videoExtensions.test(url);
-  };
-
   const isVideo = isVideoUrl(src);
-  const isYouTube = isYouTubeVideo(src);
+  const isYouTube = youTubeId(src) !== null;
   const useCustomVideoControls = isVideo && controls;
   const canEnlarge = enlarge && !useCustomVideoControls;
   const resolvedSizes =
