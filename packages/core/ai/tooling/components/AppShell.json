@@ -299,7 +299,8 @@
    "perform": "() => void",
    "icon": "IconName",
    "description": "ReactNode",
-   "placeholder": "string"
+   "placeholder": "string",
+   "preview": "ReactNode"
   },
   "SettingsDialogSection": {
    "group": "string",

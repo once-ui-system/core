@@ -280,9 +280,13 @@ Mixins: LeafProps.
 - placeholder?: string
 - filter?: KbarFilter
 - labels?: KbarLabels
-- open?: boolean
+- open, tabs?: boolean
 - defaultOpen?: boolean = false
 - onOpenChange?: (open: boolean) => void
+- anchor?: "center" | "trigger" = center
+- shortcut?: boolean = true
+- queryItem?: (query: string) => KbarItem | null | undefined
+- preview?: (item: KbarItem) => ReactNode
 
 ### Dropdown
 - fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected, sheet?: boolean
@@ -594,8 +598,8 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarFilter = (items: KbarItem[], query: string) => KbarItem[]
-type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
-// type KbarLabels: optional strings dialog results noResults navigate goTo
+type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string; preview?: ReactNode }
+// type KbarLabels: optional strings dialog results noResults navigate goTo all tabs preview
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LogoSource = string | { light: string; dark: string; }
 type NavDensity = "normal" | "compact" | "spacious"

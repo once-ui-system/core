@@ -110,7 +110,8 @@ const SLICE_MEDIAN = 800;
 // +500 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`,
 // NavItem `suffix` (flyout groups), on top of the sections' `backdrop`,
 // `spacing` and `align` from the same day.
-const SLICE_TOTAL = 363_000;
+// +500 (22 Dec 2026): AccordionGroup `variant` and `size`.
+const SLICE_TOTAL = 363_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

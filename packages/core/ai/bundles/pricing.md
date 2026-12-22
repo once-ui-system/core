@@ -278,11 +278,13 @@ Extends Scroller.
 
 ### AccordionGroup
 - items: AccordionItem[]
-- size?: CondensedTShirtSizes = m
+- variant?: "split" | "cards" | "lines" | "outline" = split
+- size?: CondensedTShirtSizes = variant === "outline" ? "m" : "l"
 - autoCollapse?: boolean = true
 - titleVariant?: TextVariant
 - className?: string
 - style?: React.CSSProperties
+- textVariant?: TextVariant = variant === "outline" ? undefined : "body-default-m"
 
 ### Tag
 Avoid: Passing the same text as label and children — the children are dropped
