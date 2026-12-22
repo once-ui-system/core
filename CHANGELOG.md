@@ -30,6 +30,12 @@ item (see `ROADMAP.md`, Week 4).
 - Menus hover with one highlight that slides to the row under the pointer, as SegmentedControl's pill slides, instead of each row fading its own fill in. It moves in 140 ms, appears in place when the pointer enters and leaves with it, turns red on a danger row, and only fades under reduced motion. Dropdown, Select, ContextMenu and Submenu lists get it from their panel; keyboard focus keeps the row's own fill and ring, and touch shows no hover.
 - Floating panels read by depth instead of a drawn line. Menus, selects, context menus, submenus and dialogs swap the solid grey border for a faint alpha hairline (`neutral-alpha-weak`) and the new `--shadow-floating` token: a lit top edge and a deep, soft shadow in dark mode, a soft lift in light mode. Menus had no shadow at all before. foundations adds `--shadow-floating` for each theme.
 
+### Fixed
+
+- Breakpoint sizes (`m={{ maxWidth: "100%" }}`, `s={{ minHeight: "20rem" }}`, `aspectRatio`) are in the first paint. They were applied after hydration, so a phone drew the desktop size and then moved, in `HeroSection` and `CtaSection` too. `Flex` and `Grid` now write them as a class that reads the value inside the media query. Numbers and CSS lengths for spacing and offsets still wait for hydration; spacing tokens never did.
+- A `StyleScope` with its own `theme` keeps its `pageBackground`, `surfaceBackground` and seeds inside an app that sets them too. The app's rule used to win there.
+- The typography docs say which variable sets body weight: `--font-body-weight-default`. `--font-weight-body-default` is a plain value no text class reads.
+
 ## [3.8.0] - 2026-12-21
 
 Core is dependency-free: it drops `clsx`, `date-fns` and `@floating-ui/react-dom` and positions its panels itself. Canvas gets nodes and edges, `Nav` gets flyout groups, fx `GradientFx` gets beams and an aurora preset, every blocks page section gets backdrops, spacing and alignment, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.

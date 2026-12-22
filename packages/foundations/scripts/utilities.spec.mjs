@@ -502,6 +502,23 @@ export const SIZE_RULES = [
 ];
 
 /**
+ * Sizes a breakpoint object sets. A size is any number or CSS length, so no
+ * class matrix can hold it: `Flex` and `Grid` write the value to a custom
+ * property on the element (`--m-max-width`) beside `.m-set-max-width`, which
+ * reads it inside the media query. The first paint is then right at every
+ * width, with no script. `!important`, because the base size is inline.
+ */
+export const BREAKPOINT_SIZE_PROPERTIES = [
+  "width",
+  "height",
+  "min-width",
+  "max-width",
+  "min-height",
+  "max-height",
+  "aspect-ratio",
+];
+
+/**
  * "The viewport below the app header", for the scrolling pane of an app shell
  * and the panels that hang from its header. The apps wrote
  * `calc(100dvh - var(--static-space-56))` by hand, 25 times across five apps,

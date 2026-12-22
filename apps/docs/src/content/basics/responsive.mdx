@@ -236,9 +236,11 @@ type GridBreakpointProps = BreakpointProps<AllGridProps,
 
 1. **Values with a class (server-rendered):** a breakpoint value that maps to a utility class — a spacing token, a direction, an alignment — renders as that class on the server (e.g. `m-padding-l`, `s-flex-column`), so the layout is right in the first paint.
 
-2. **Values without a class (client-rendered):** `width`, `height` and their min/max siblings, `aspectRatio`, `style`, and spacing given as a number (px) or a CSS length have no class behind them. An element that sets one of these at a breakpoint renders through `ClientFlex`/`ClientGrid`, which applies it as an inline style after hydration, for the breakpoint `LayoutProvider` reports. Prefer tokens where you can.
+2. **Sizes (server-rendered):** `width`, `height`, their min/max siblings and `aspectRatio` take any number, token or CSS length. The value is written to a custom property on the element beside a class that reads it inside the media query (`--m-max-width` and `m-set-max-width`), so sizes are right in the first paint too.
 
-3. **Cascade order:** `xl` → `l` → `m` → `s` → `xs`. Larger breakpoints flow down to smaller ones. Setting `xl={{ padding: "32" }}` applies `padding: 32` at all sizes unless a smaller breakpoint overrides it.
+3. **Everything else (client-rendered):** `style`, borders, and spacing or offsets given as a number or a CSS length have no class behind them. They are applied as an inline style after hydration, for the breakpoint `LayoutProvider` reports, and can shift the layout as the page loads. Use spacing tokens.
+
+4. **Cascade order:** `xl` → `l` → `m` → `s` → `xs`. Larger breakpoints flow down to smaller ones. Setting `xl={{ padding: "32" }}` applies `padding: 32` at all sizes unless a smaller breakpoint overrides it.
 
 ## Examples
 

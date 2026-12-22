@@ -11,6 +11,9 @@
     --font-weight-bold:            700;
     --font-weight-extraBold:       800;
 
+    /* Plain values for component styles. The text classes read
+     * --font-<family>-weight-<weight>, then the display weights below, so
+     * setting one of these does not change body, label, code or heading text. */
     --font-weight-body-default:    var(--font-weight-normal);
     --font-weight-body-strong:     var(--font-weight-bold);
     --font-weight-label-default:   var(--font-weight-normal);

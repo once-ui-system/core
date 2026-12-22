@@ -7,6 +7,7 @@ import { cursorProps } from "../utils/cursor.js";
 import classNames from "../utils/cx.js";
 import {
   BELOW_HEADER,
+  breakpointSizes,
   crossAxisClass,
   elementReset,
   hiddenAboveBreakpoints,
@@ -354,10 +355,20 @@ const ServerFlex = ({
   // Without a breakpoint object every cascaded step holds only `direction`,
   // which writes no class here, so the whole pass is skipped: it is most of a
   // Flex's render cost, and most Flexes have no breakpoint object.
+  let sizes: Record<string, string> | undefined;
   if (xl || l || m || s || xs) {
+    const breakpoint = breakpointSizes([
+      ["xl", cascadedXl],
+      ["l", cascadedL],
+      ["m", cascadedM],
+      ["s", cascadedS],
+      ["xs", cascadedXs],
+    ]);
+    sizes = breakpoint.style;
     classes +=
       " " +
       classNames(
+        ...breakpoint.classes,
         ...spacingClasses("xl", cascadedXl),
         ...spacingClasses("l", cascadedL),
         ...spacingClasses("m", cascadedM),
@@ -526,6 +537,7 @@ const ServerFlex = ({
       WebkitBackdropFilter: `blur(${spacingValue(backdropBlur)})`,
       backdropFilter: `blur(${spacingValue(backdropBlur)})`,
     }),
+    ...sizes,
     ...style,
   };
 

@@ -20,6 +20,7 @@ import {
   BORDER_STYLES,
   BORDER_WIDTHS,
   BREAKPOINTS,
+  BREAKPOINT_SIZE_PROPERTIES,
   BREAKPOINTS_CASCADE,
   belowHeaderValue,
   CURSORS,
@@ -513,6 +514,15 @@ function size() {
   // After `.fill-height`, so `height="below-header"` beside `fillHeight` wins.
   for (const prop of BELOW_HEADER_PROPERTIES) {
     out.push(rule(`.${prop}-below-header`, [`${prop}: ${belowHeaderValue};`]));
+  }
+  for (const { key, query } of BREAKPOINTS_CASCADE) {
+    const body = BREAKPOINT_SIZE_PROPERTIES.map((prop) =>
+      rule(`.${key}-set-${prop}`, [`${prop}: var(--${key}-${prop}) !important;`]),
+    )
+      .join("\n")
+      .replace(/^/gm, "  ")
+      .replace(/^\s+$/gm, "");
+    out.push(`@media ${query} {\n${body}}\n`);
   }
   return out.join("\n");
 }
