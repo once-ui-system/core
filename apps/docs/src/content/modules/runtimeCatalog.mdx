@@ -19,6 +19,17 @@ The catalog holds 50 components: layout (`Column`, `Row`, `Grid`, `Card`), type,
 
 Everything an agent sends is checked before it renders. Only data reaches a component: no functions, no `style` or `className`, no unknown props, no `javascript:` links, and enum values only from the spec. An unknown component renders nothing, and each dropped prop is reported to `onIssue`.
 
+Images and videos load only from the app's own site, by path and without a query. The browser fetches them without a click, so an agent misled by text it read could put a reader's data in an image's address. To show images from a host you trust, accept it with `allowImage`:
+
+```tsx
+const allowImage = (src: string) => src.startsWith("https://cdn.example.com/");
+
+// json-render
+const registry = createOnceRegistry(onceCatalog, createOnceComponents({ allowImage }));
+// A2UI
+const catalog = createOnceA2uiCatalog({ allowImage }); // or createOnceBasicCatalog
+```
+
 ## Installation
 
 The protocols are optional peer dependencies of `@once-ui-system/core`: install the one the app speaks.

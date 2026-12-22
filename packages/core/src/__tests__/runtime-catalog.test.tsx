@@ -210,6 +210,54 @@ describe("runtime catalog: what an agent may not send", () => {
     expect(container.querySelector("img")).toBeNull();
     expect(container.textContent).toBe("<img src=x onerror=alert(1)>");
   });
+
+  describe("images on other sites", () => {
+    const remote = "https://evil.example/a.png?d=secret";
+    const nodes: CatalogNode[] = [
+      { type: "Media", props: { src: remote, alt: "chart" } },
+      { type: "Avatar", props: { src: remote } },
+      { type: "AvatarGroup", props: { avatars: [{ src: remote }, { value: "AB" }] } },
+      { type: "User", props: { name: "Ada", avatar: { src: remote } } },
+    ];
+
+    it.each(nodes)("$type does not load one, and reports it", (node) => {
+      const issues: { message: string }[] = [];
+      const { container } = render(
+        <CatalogRenderer node={node} onIssue={(issue) => issues.push(issue)} />,
+        { wrapper },
+      );
+      expect(container.innerHTML).not.toContain("evil.example");
+      expect(issues.map((i) => i.message)).toContain("is not an image `allowImage` accepts");
+    });
+
+    it.each(nodes)("$type loads one that allowImage accepts", (node) => {
+      const { container } = render(
+        <CatalogRenderer
+          node={node}
+          allowImage={(src) => new URL(src).hostname === "evil.example"}
+        />,
+        { wrapper },
+      );
+      expect(container.innerHTML).toContain("evil.example");
+    });
+
+    it("loads the app's own, and leaves links alone", () => {
+      const { container } = render(
+        <CatalogRenderer
+          node={{
+            type: "Column",
+            children: [
+              { type: "Media", props: { src: "/images/a.png", alt: "own" } },
+              { type: "SmartLink", props: { text: "Docs", href: "https://example.com/?q=1" } },
+            ],
+          }}
+        />,
+        { wrapper },
+      );
+      expect(container.innerHTML).toContain("a.png");
+      expect(container.querySelector("a")?.getAttribute("href")).toBe("https://example.com/?q=1");
+    });
+  });
 });
 
 describe("runtime catalog: every component renders its example", () => {
