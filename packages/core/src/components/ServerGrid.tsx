@@ -7,6 +7,7 @@ import { cursorProps } from "../utils/cursor.js";
 import classNames from "../utils/cx.js";
 import {
   BELOW_HEADER,
+  breakpointSizes,
   elementReset,
   hiddenAboveBreakpoints,
   isCSSUnit,
@@ -323,9 +324,18 @@ const ServerGrid = ({
     className,
   );
 
+  const sizes = breakpointSizes([
+    ["xl", cascadedXl],
+    ["l", cascadedL],
+    ["m", cascadedM],
+    ["s", cascadedS],
+    ["xs", cascadedXs],
+  ]);
+
   classes +=
     " " +
     classNames(
+      ...sizes.classes,
       ...breakpointClasses("xl", cascadedXl, hiddenAbove.xl),
       ...breakpointClasses("l", cascadedL, hiddenAbove.l),
       ...breakpointClasses("m", cascadedM, hiddenAbove.m),
@@ -388,6 +398,7 @@ const ServerGrid = ({
       backdropFilter: `blur(${spacingValue(backdropBlur)})`,
     }),
     ...(minColumnWidthValue && { "--grid-min-column-width": minColumnWidthValue }),
+    ...sizes.style,
     ...style,
   };
 

@@ -127,6 +127,10 @@ const colorFor = (color: ThemeColor | undefined, theme: "light" | "dark") => {
 const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: StyleScopeProps) => {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const scope = `[data-style-scope="${id}"]`;
+  // ThemeInit writes the app's own backgrounds and scales on `html:root` with a
+  // `[data-surface][data-theme]` branch, which outranks one attribute. Repeated,
+  // the scope's selector wins over the app's inside it, as the nearest should.
+  const strong = scope.repeat(3);
 
   const seeds: CustomSchemeSeeds = {
     brand: config.brandSeed,
@@ -161,14 +165,14 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
   // Flat schemes and fonts go on the scope's own rule rather than an inline
   // style, which would turn the Flex into a client component; foundations'
   // `[data-brand="custom"]` reads them on this element.
-  const inline: Record<string, string> = { ...root };
+  const inline: Record<string, string> = {};
   for (const [role, family] of Object.entries(fonts ?? {})) {
     if (family) inline[`--font-${role}`] = family;
   }
 
   // Per-theme scales and backgrounds key off the theme the scope is in: its
   // own `data-theme`, or the page's when it has none.
-  const rules: string[] = [themeCssBlock(scope, inline)];
+  const rules: string[] = [themeCssBlock(scope, inline), themeCssBlock(strong, root)];
   for (const theme of THEMES) {
     const properties: Record<string, string> = { ...perTheme[theme] };
     const page = colorFor(config.pageBackground, theme);
@@ -177,7 +181,7 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
     if (surface) properties["--surface-background"] = surface;
     rules.push(
       themeCssBlock(
-        `${scope}${themeSelector(theme)},:root[data-theme="${theme}"] ${scope}:not([data-theme]),${scope} ${themeSelector(theme)}`,
+        `${strong}${themeSelector(theme)},:root[data-theme="${theme}"] ${scope}:not([data-theme]),${strong} ${themeSelector(theme)}`,
         properties,
       ),
     );
