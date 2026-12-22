@@ -16,6 +16,7 @@
   "caret": "boolean = true",
   "breaks": "ParseMarkdownOptions[\"breaks\"]",
   "components": "Partial<MdxComponents>",
+  "allowImage": "(src: string) => boolean = isOwnPath",
   "size": "ProseSize"
  },
  "tags": [
