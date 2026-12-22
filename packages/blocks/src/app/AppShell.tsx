@@ -176,6 +176,13 @@ const NO_SLOTS: Record<string, ReactNode> = {};
 /** The narrowest the icon rail opens to; the header is laid out at it. */
 const RAIL_OPEN_MIN = 224;
 
+/**
+ * The narrowest the Help and account menus draw. It goes on the panel, whose
+ * width includes its border: on the content inside, it overflowed a panel as
+ * wide as the rail's row and drew a horizontal scrollbar on Windows.
+ */
+const MENU_MIN = "14rem";
+
 const slug = (name: string) =>
   name
     .toLowerCase()
@@ -443,7 +450,7 @@ export function AppShell({
 
   const user = adapters.user;
   const accountMenu = (
-    <Column padding="4" gap="2" minWidth="14rem">
+    <Column padding="4" gap="2">
       {user ? (
         <Column paddingX="12" paddingY="8">
           <Text textVariant="label-strong-s">{user.name}</Text>
@@ -493,6 +500,7 @@ export function AppShell({
           fillWidth
           openOn="hover"
           placement={placement}
+          minWidth={MENU_MIN}
           trigger={
             <NavItem
               icon={adapters.feedbackUnread ? undefined : "help"}
@@ -502,7 +510,7 @@ export function AppShell({
             />
           }
         >
-          <Column padding="4" gap="2" minWidth="14rem">
+          <Column padding="4" gap="2">
             {helpOptions}
           </Column>
         </Dropdown>
@@ -555,6 +563,7 @@ export function AppShell({
           fillWidth
           openOn="hover"
           placement={placement}
+          minWidth={MENU_MIN}
           trigger={
             <NavItem
               label={user?.name ?? labels.account}
@@ -650,6 +659,7 @@ export function AppShell({
     manifest.phone && topBar.has("account") && foot.has("account") ? (
       <Dropdown
         placement="bottom-end"
+        minWidth={MENU_MIN}
         trigger={
           // A 40px round button like the icons beside it, named for the person.
           <Row
