@@ -9697,6 +9697,7 @@
     "caret": "boolean = true",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
     "components": "Partial<MdxComponents>",
+    "allowImage": "(src: string) => boolean = isOwnPath",
     "size": "ProseSize"
    }
   },
@@ -9717,7 +9718,8 @@
     "size": "ProseSize",
     "caret": "boolean",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
-    "components": "Partial<MdxComponents>"
+    "components": "Partial<MdxComponents>",
+    "allowImage": "(src: string) => boolean"
    }
   },
   "MdxBlockQuote": {
