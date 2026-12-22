@@ -91,6 +91,8 @@ export function majorOf(to: string | undefined): number {
   return Number(match[1]);
 }
 
+const VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
+
 /** The newest version of the major among the package's dist-tags: `latest` before `next`. */
 export async function newestRelease(registry: string, major: number): Promise<string> {
   const res = await fetch(`${registry}/${PACKAGE}`, {
@@ -101,7 +103,8 @@ export async function newestRelease(registry: string, major: number): Promise<st
   const tags = body["dist-tags"] ?? {};
   const candidates = ["latest", "next", ...Object.keys(tags)]
     .map((tag) => tags[tag])
-    .filter((v): v is string => !!v && Number(v.split(".")[0]) === major);
+    // The version becomes part of the codemod's URL, so it has to be one.
+    .filter((v): v is string => VERSION.test(v ?? "") && Number(v.split(".")[0]) === major);
   if (!candidates.length) {
     throw new CliError(`${PACKAGE} ${major}.0 isn't published yet, so there is no codemod for it.`);
   }

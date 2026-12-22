@@ -95,7 +95,8 @@ export function brandConfig(source: string, brand: PulledBrand["config"]): strin
   const seed = brand.style.brandSeed;
   let out = source;
   const style = /(const style\s*=\s*\{)([\s\S]*?)(\n\};?)/.exec(out);
-  if (style) {
+  // The seed is written into code, so only a hex colour goes in.
+  if (style && /^#[0-9a-f]{3,8}$/i.test(seed)) {
     let body = style[2].replace(/(\n\s*brand:\s*)["'][^"']*["']/, `$1"custom"`);
     if (/\n\s*brandSeed:/.test(body))
       body = body.replace(/(\n\s*brandSeed:\s*)["'][^"']*["']/, `$1"${seed}"`);

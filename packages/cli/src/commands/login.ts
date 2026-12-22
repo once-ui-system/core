@@ -5,10 +5,19 @@ import { type ApiClient, CliError, createClient, failureFrom } from "../lib/api.
 import { clearToken, configPath, getToken, saveToken } from "../lib/config.js";
 import { readStdin } from "../lib/prompt.js";
 
+/**
+ * The program that opens `url` in the default browser. Windows gets rundll32,
+ * not `cmd /c start`: cmd ends a command at `&`, which cut the link after its
+ * first parameter, and the page then read it as expired.
+ */
+export function browserCommand(url: string, platform = process.platform): [string, string[]] {
+  if (platform === "darwin") return ["open", [url]];
+  if (platform === "win32") return ["rundll32", ["url.dll,FileProtocolHandler", url]];
+  return ["xdg-open", [url]];
+}
+
 function openInBrowser(url: string) {
-  const command =
-    process.platform === "darwin" ? "open" : process.platform === "win32" ? "cmd" : "xdg-open";
-  const args = process.platform === "win32" ? ["/c", "start", "", url] : [url];
+  const [command, args] = browserCommand(url);
   try {
     const child = spawn(command, args, { stdio: "ignore", detached: true });
     child.on("error", () => {});
