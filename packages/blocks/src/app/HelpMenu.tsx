@@ -69,6 +69,7 @@ export function HelpMenu({
   return (
     <Dropdown
       placement={placement}
+      minWidth="14rem"
       trigger={
         <Row position="relative">
           <IconButton
@@ -83,7 +84,7 @@ export function HelpMenu({
         </Row>
       }
     >
-      <Column padding="4" gap="2" minWidth="14rem">
+      <Column padding="4" gap="2">
         {onFeedback ? (
           <Option
             value="feedback"

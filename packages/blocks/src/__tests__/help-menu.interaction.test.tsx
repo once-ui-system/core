@@ -35,4 +35,12 @@ describe("HelpMenu", () => {
     const { container } = render(wrap(<HelpMenu />));
     expect(container.querySelector("button")).toBeNull();
   });
+
+  it("sets its least width on the panel, not on the rows inside its border", async () => {
+    render(wrap(<HelpMenu onFeedback={() => {}} />));
+    fireEvent.click(screen.getByRole("button", { name: "Help" }));
+    const rows = (await screen.findByText("Send feedback")).closest<HTMLElement>(".padding-4");
+    expect(rows?.style.minWidth).toBe("");
+    expect(rows?.parentElement?.closest<HTMLElement>('[style*="min-width: 14rem"]')).toBeTruthy();
+  });
 });
