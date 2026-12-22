@@ -57,12 +57,8 @@ export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "chil
    */
   components?: Partial<MdxComponents>;
   /**
-   * Which image URLs load. The browser fetches an image without a click, so
-   * text a model wrote could send what it knows to another server in an image's
-   * address. By default only a path on the app's own site, without a query,
-   * loads; an image on another site becomes a link with its alt text. A video or
-   * YouTube URL never plays.
-   *
+   * Which image URLs load. Defaults to paths on the app's own site, without a
+   * query; an image elsewhere becomes a link. Videos never play.
    * @example allowImage={(src) => src.startsWith("https://cdn.example.com/")}
    */
   allowImage?: (src: string) => boolean;
@@ -104,7 +100,9 @@ type Render = {
 };
 
 /**
- * A path on the app's own site and nothing else: no scheme, no other host
+ * The browser fetches an image without a click, so text a model wrote could
+ * send what it knows to another server in an image's address. By default only
+ * a path on the app's own site loads: no scheme, no other host
  * (`//host`, `/\host`), and no query, which could name a host to an image
  * proxy such as `/_next/image?url=`.
  */
