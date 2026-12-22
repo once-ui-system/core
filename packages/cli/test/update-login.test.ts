@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { add, type RegistryItem } from "../src/commands/add.js";
-import { login, loginUrl, logout, newLoginRequest } from "../src/commands/login.js";
+import { browserCommand, login, loginUrl, logout, newLoginRequest } from "../src/commands/login.js";
 import { update } from "../src/commands/update.js";
 import { createClient } from "../src/lib/api.js";
 import { getToken } from "../src/lib/config.js";
@@ -194,6 +194,16 @@ describe("update", () => {
 });
 
 describe("login", () => {
+  it("opens the whole link on Windows, where cmd would cut it at the first &", () => {
+    const url = loginUrl("https://once-ui.com", "a".repeat(64), "pc", 1);
+    expect(url).toContain("&t=1");
+    const [command, args] = browserCommand(url, "win32");
+    expect(command).toBe("rundll32");
+    expect(args.at(-1)).toBe(url);
+    expect(browserCommand(url, "darwin")).toEqual(["open", [url]]);
+    expect(browserCommand(url, "linux")).toEqual(["xdg-open", [url]]);
+  });
+
   beforeEach(() => {
     process.env.XDG_CONFIG_HOME = tmp();
     delete process.env.ONCE_UI_TOKEN;

@@ -138,6 +138,15 @@ describe("brandConfig", () => {
     expect(again.match(/import \{ Space_Grotesk \}/g)).toHaveLength(1);
   });
 
+  it("writes no seed that isn't a hex colour", () => {
+    const out = brandConfig(CONFIG, {
+      ...pulled.config,
+      style: { brand: "custom", brandSeed: '#fff", x: process.exit(), y: "' },
+    });
+    expect(out).not.toContain("process.exit");
+    expect(out).not.toContain("brandSeed");
+  });
+
   it("leaves a config without the anchors as it is", () => {
     expect(brandConfig("export const x = 1;\n", pulled.config)).toBe("export const x = 1;\n");
   });
