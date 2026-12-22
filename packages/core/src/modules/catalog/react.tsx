@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Fragment } from "react";
+import { isOwnPath } from "../../utils/mediaUrl.js";
 import { RUNTIME_CATALOG } from "./catalog.generated.js";
 import { isAllowedChild, isCatalogComponent, sanitizeProps } from "./schema.js";
 import type { PropIssue } from "./types.js";
@@ -28,6 +29,35 @@ export interface CatalogElementProps {
   bound?: CatalogViewProps["bound"];
   setValue?: CatalogViewProps["setValue"];
   onIssue?: (issue: CatalogIssue) => void;
+  /** Which image and video URLs may load. Default: a path on the app's own site, without a query. */
+  allowImage?: (src: string) => boolean;
+}
+
+/**
+ * The checked props without the media they may not load. Every image, avatar
+ * and video in the catalog is named `src`, at the top level or in a list item;
+ * links are `href` and load nothing until someone presses them.
+ */
+function withAllowedMedia(
+  value: unknown,
+  allowImage: (src: string) => boolean,
+  path: string,
+  issues: PropIssue[],
+): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item, i) => withAllowedMedia(item, allowImage, `${path}[${i}]`, issues));
+  }
+  if (value === null || typeof value !== "object") return value;
+  const out: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value)) {
+    const at = path ? `${path}.${key}` : key;
+    if (key === "src" && typeof item === "string" && !allowImage(item)) {
+      issues.push({ path: at, message: "is not an image `allowImage` accepts" });
+    } else {
+      out[key] = withAllowedMedia(item, allowImage, at, issues);
+    }
+  }
+  return out;
 }
 
 const never = () => false;
@@ -37,7 +67,9 @@ const noop = () => {};
  * One element from an agent's payload, rendered as its Once UI component.
  * Unknown types and elements missing a required prop render nothing; every
  * prop is checked against the catalog first, so no function, unknown prop or
- * unsafe URL reaches the component. Each dropped prop is reported to `onIssue`.
+ * unsafe URL reaches the component. An image on another site loads only when
+ * `allowImage` says so: a prompt injection can put a reader's data in its URL.
+ * Each dropped prop is reported to `onIssue`.
  */
 export function CatalogElement({
   type,
@@ -48,6 +80,7 @@ export function CatalogElement({
   bound = never,
   setValue,
   onIssue,
+  allowImage = isOwnPath,
 }: CatalogElementProps) {
   const View = Object.hasOwn(catalogViews, type) ? catalogViews[type] : undefined;
   if (!View) {
@@ -55,11 +88,15 @@ export function CatalogElement({
     return null;
   }
   const checked = sanitizeProps(type, props);
-  for (const issue of checked.issues) onIssue?.({ ...issue, type, id });
-  if (!checked.ok) return null;
+  const issues = [...checked.issues];
+  const data = withAllowedMedia(checked.props, allowImage, "", issues) as Record<string, unknown>;
+  for (const issue of issues) onIssue?.({ ...issue, type, id });
   const component = RUNTIME_CATALOG.components[type];
+  // A Media whose `src` was refused has nothing left to show.
+  const missing = component.props.required?.some((key) => !Object.hasOwn(data, key));
+  if (!checked.ok || missing) return null;
   return (
-    <View props={checked.props} emit={emit} bound={bound} setValue={setValue}>
+    <View props={data} emit={emit} bound={bound} setValue={setValue}>
       {component.children === "many" ? children : undefined}
     </View>
   );
@@ -79,6 +116,8 @@ export interface CatalogRendererProps {
   onIssue?: (issue: CatalogIssue) => void;
   /** Deeper trees are cut off here (default 32). */
   maxDepth?: number;
+  /** Which image and video URLs may load (default: the app's own site). */
+  allowImage?: CatalogElementProps["allowImage"];
 }
 
 /**
@@ -87,7 +126,13 @@ export interface CatalogRendererProps {
  * any transport that is not A2UI or json-render. Children that may not sit in
  * their parent are dropped and reported.
  */
-export function CatalogRenderer({ node, onEvent, onIssue, maxDepth = 32 }: CatalogRendererProps) {
+export function CatalogRenderer({
+  node,
+  onEvent,
+  onIssue,
+  maxDepth = 32,
+  allowImage,
+}: CatalogRendererProps) {
   const renderNode = (
     current: CatalogNode,
     path: string,
@@ -116,6 +161,7 @@ export function CatalogRenderer({ node, onEvent, onIssue, maxDepth = 32 }: Catal
         emit={(event) => onEvent?.(event, path)}
         bound={() => Boolean(onEvent)}
         onIssue={onIssue}
+        allowImage={allowImage}
       >
         {kids.length
           ? kids.map((child, index) => (

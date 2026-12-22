@@ -10,7 +10,7 @@ import {
 } from "react";
 import { Column } from "../../components/Column.js";
 import classNames from "../../utils/cx.js";
-import { isVideoUrl, youTubeId } from "../../utils/mediaUrl.js";
+import { isOwnPath, isVideoUrl, youTubeId } from "../../utils/mediaUrl.js";
 import styles from "./Markdown.module.scss";
 import {
   MdxBlockQuote,
@@ -98,22 +98,6 @@ type Render = {
   (tag: string, props: Record<string, unknown>, ...children: ReactNode[]): ReactNode;
   allowImage: (src: string) => boolean;
 };
-
-/**
- * The browser fetches an image without a click, so text a model wrote could
- * send what it knows to another server in an image's address. By default only
- * a path on the app's own site loads: no scheme, no other host
- * (`//host`, `/\host`), and no query, which could name a host to an image
- * proxy such as `/_next/image?url=`.
- */
-function isOwnPath(src: string): boolean {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(src) || src.includes("?")) return false;
-  try {
-    return new URL(src, "https://own.invalid").origin === "https://own.invalid";
-  } catch {
-    return false;
-  }
-}
 
 function renderInline(nodes: MarkdownInline[], render: Render, inLink = false): ReactNode[] {
   return nodes.map((node, index) => {
