@@ -23,7 +23,7 @@ const over = (file: string, budget: number) => {
 const BUNDLES: Record<string, number> = {
   // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
   // and NavItem `suffix`, the flyout groups Lorant asked for.
-  "app-shell": 44_550,
+  "app-shell": 44_700, // +150 (21 Dec): Kbar anchor, shortcut, tabs, queryItem, preview
   auth: 32_600,
   chat: 46_200,
   dashboard: 52_600,
@@ -110,7 +110,8 @@ const SLICE_MEDIAN = 800;
 // +500 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`,
 // NavItem `suffix` (flyout groups), on top of the sections' `backdrop`,
 // `spacing` and `align` from the same day.
-const SLICE_TOTAL = 363_000;
+// +500 (22 Dec 2026): AccordionGroup `variant` and `size`.
+const SLICE_TOTAL = 363_500;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

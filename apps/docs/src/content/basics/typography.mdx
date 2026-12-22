@@ -66,6 +66,8 @@ Every family reads the display weights unless you give it its own: `--font-<fami
 }
 ```
 
+Mind the order of the words: `--font-weight-body-default` and its siblings are plain values that no text class reads, so setting them does not change your text. Body text follows `--font-weight-display-default` (300) until you set `--font-body-weight-default`.
+
 ## Color
 
 Learn about setting `color` properties in the

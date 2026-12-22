@@ -1,7 +1,7 @@
 ---
 title: "Markdown"
 summary: "Render Markdown, such as a post body or release notes, with Once UI components in React Native."
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-22"
 docs: "once-ui/native/components/markdown.mdx"
 github: "packages/native/src/components/Markdown.tsx"
 navLabel: "Markdown"
@@ -67,6 +67,30 @@ export function Article({ body }: { body: string }) {
   }
 ]} />
 
+## Images
+
+A remote image does not load on its own. A phone fetches images without a tap, so text a model was talked into writing could send data out in an image's address. By default, a remote image becomes a link with its alt text. Pass `allowImage` for the hosts you trust. Images inlined as `data:image/…` always show.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Markdown } from "@once-ui-system/native";
+
+export function PostBody({ body }: { body: string }) {
+  return (
+    <Markdown allowImage={(src) => src.startsWith("https://cdn.example.com/")}>
+      {body}
+    </Markdown>
+  );
+}`,
+    language: "tsx",
+    label: "PostBody.tsx"
+  }
+]} />
+
+End the address you check with a slash: without it, `https://cdn.example.com.evil.site` passes too.
+
 ## What it reads
 
 - **Blocks:** `#` and underlined headings, paragraphs, fenced code with a language, `>` quotes, `-` and `1.` lists (nested, and an ordered list keeps its first number), GFM tables with `:---:` alignment, `---` rules, and an image on its own line.
@@ -78,7 +102,7 @@ To get at the parsed tree, for example to build an excerpt, use `parseMarkdown(s
 
 - **A string, not MDX.** On the web, MDX compiles at build time and can use components as tags. On a phone, `Markdown` parses plain Markdown when it renders. Raw HTML and MDX tags show up as text.
 - **No heading anchors.** Headings are announced as headers with their level, but they don't get link anchors.
-- **Images** are drawn with `Media` at full width. An image inside a sentence shows its alt text.
+- **Images** you allow are drawn with `Media` at full width. An image inside a sentence shows its alt text.
 
 ## API reference
 
@@ -86,5 +110,6 @@ To get at the parsed tree, for example to build an excerpt, use `parseMarkdown(s
 | --- | --- | --- | --- |
 | `children` | `string` | | The Markdown source. Required. |
 | `onLinkPress` | `(href: string) => void` | | Called when a link is tapped. Without it, `Linking.openURL` opens the link. |
+| `allowImage` | `(src: string) => boolean` | | Which remote images may load. Without it, none do, and each becomes a link with its alt text. |
 
 `Markdown` also takes every `Flex` prop for its column, such as `gap`, `padding` or `maxWidth`.

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Column } from "../../components/Column.js";
 import classNames from "../../utils/cx.js";
+import { isOwnPath, isVideoUrl, youTubeId } from "../../utils/mediaUrl.js";
 import styles from "./Markdown.module.scss";
 import {
   MdxBlockQuote,
@@ -56,6 +57,12 @@ export interface MarkdownProps extends Omit<ComponentProps<typeof Column>, "chil
    */
   components?: Partial<MdxComponents>;
   /**
+   * Which image URLs load. Defaults to paths on the app's own site, without a
+   * query; an image elsewhere becomes a link. Videos never play.
+   * @example allowImage={(src) => src.startsWith("https://cdn.example.com/")}
+   */
+  allowImage?: (src: string) => boolean;
+  /**
    * `"m"`, an article's body text, or `"s"`, a chat message's: body-s in the
    * surrounding text's colour, its own line height and close spacing. Left
    * out, it follows the place it sits in (`"s"` inside `ChatMessage`), else `"m"`.
@@ -87,9 +94,12 @@ const chatElements: Partial<MdxComponents> = {
 
 const Caret = () => <span className={styles.caret} aria-hidden="true" data-markdown-caret="" />;
 
-type Render = (tag: string, props: Record<string, unknown>, ...children: ReactNode[]) => ReactNode;
+type Render = {
+  (tag: string, props: Record<string, unknown>, ...children: ReactNode[]): ReactNode;
+  allowImage: (src: string) => boolean;
+};
 
-function renderInline(nodes: MarkdownInline[], render: Render): ReactNode[] {
+function renderInline(nodes: MarkdownInline[], render: Render, inLink = false): ReactNode[] {
   return nodes.map((node, index) => {
     const key = index;
     switch (node.type) {
@@ -100,21 +110,27 @@ function renderInline(nodes: MarkdownInline[], render: Render): ReactNode[] {
       case "code":
         return render("code", { key }, node.value);
       case "strong":
-        return createElement("strong", { key }, ...renderInline(node.children, render));
+        return createElement("strong", { key }, ...renderInline(node.children, render, inLink));
       case "em":
-        return createElement("em", { key }, ...renderInline(node.children, render));
+        return createElement("em", { key }, ...renderInline(node.children, render, inLink));
       case "del":
-        return createElement("del", { key }, ...renderInline(node.children, render));
+        return createElement("del", { key }, ...renderInline(node.children, render, inLink));
       case "link":
         return node.href
           ? render(
               "a",
               { key, href: node.href, title: node.title },
-              ...renderInline(node.children, render),
+              ...renderInline(node.children, render, true),
             )
           : createElement("span", { key }, ...renderInline(node.children, render));
       case "image":
-        return render("img", { key, src: node.src, alt: node.alt, title: node.title });
+        if (render.allowImage(node.src) && !isVideoUrl(node.src) && !youTubeId(node.src))
+          return render("img", { key, src: node.src, alt: node.alt, title: node.title });
+        // Its text is enough inside a link, which holds no other link, and for a
+        // path here, which a router could prefetch without a click.
+        return inLink || !/^https?:/i.test(node.src)
+          ? node.alt
+          : render("a", { key, href: node.src, title: node.title }, node.alt || node.src);
     }
     return null;
   });
@@ -224,7 +240,8 @@ function renderBlocks(
  * Markdown rendered with Once UI: headings, paragraphs, lists, quotes, code
  * blocks with copy, GFM tables, links and images, through the same element
  * map as MDX content. It never renders raw HTML and drops unsafe link targets,
- * so it is safe for text a model or a person wrote. No parser to install.
+ * and loads images only from the app's own site unless `allowImage` says
+ * otherwise, so it is safe for text a model or a person wrote. No parser to install.
  *
  * ```tsx
  * <Markdown>{post.body}</Markdown>
@@ -236,6 +253,7 @@ export const Markdown = memo(function Markdown({
   caret = true,
   breaks,
   components,
+  allowImage = isOwnPath,
   size,
   className,
   ...flex
@@ -250,8 +268,11 @@ export const Markdown = memo(function Markdown({
     () => ({ ...mdxComponents, ...(prose === "s" ? chatElements : null), ...components }),
     [components, prose],
   );
-  const render: Render = (tag, props, ...content) =>
-    createElement((map[tag] ?? tag) as ElementType, props, ...content);
+  const render: Render = Object.assign(
+    (tag: string, props: Record<string, unknown>, ...content: ReactNode[]) =>
+      createElement((map[tag] ?? tag) as ElementType, props, ...content),
+    { allowImage },
+  );
   const showCaret = streaming && caret;
 
   return (

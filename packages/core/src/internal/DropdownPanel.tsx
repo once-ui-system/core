@@ -1,9 +1,11 @@
 "use client";
 
-import React, { ReactNode, SyntheticEvent } from "react";
+import type React from "react";
+import { type ReactNode, type SyntheticEvent, useRef } from "react";
 import { Column } from "../components/Column.js";
 import { Row } from "../components/Row.js";
 import styles from "./DropdownPanel.module.scss";
+import { useHoverIndicator } from "./HoverIndicator.js";
 
 interface DropdownPanelProps extends Omit<React.ComponentProps<typeof Row>, "onSelect"> {
   selectedOption?: string;
@@ -18,7 +20,8 @@ interface DropdownPanelProps extends Omit<React.ComponentProps<typeof Row>, "onS
  * read from the `data-value` of what was clicked. Internal since 3.0, when the
  * name `Dropdown` went to the trigger-and-panel component (2.x
  * DropdownWrapper). For a panel of your own, use a Column with
- * `border="neutral-medium"` and `background="surface"`.
+ * `border="neutral-alpha-weak"`, `background="surface"` and
+ * `style={{ boxShadow: "var(--shadow-floating)" }}`.
  */
 const DropdownPanel = ({
   ref,
@@ -32,6 +35,9 @@ const DropdownPanel = ({
   onClickCapture,
   ...flex
 }: DropdownPanelProps) => {
+  // One highlight slides to the option under the pointer.
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const hover = useHoverIndicator(listRef);
   const handleSelect = (event: SyntheticEvent<HTMLDivElement>) => {
     if (disabled) return;
 
@@ -67,7 +73,7 @@ const DropdownPanel = ({
         onKeyDown?.(event);
         if (event.key === "Escape" && onEscape && !event.defaultPrevented) onEscape();
       }}
-      border="neutral-medium"
+      border="neutral-alpha-weak"
       background="surface"
       // Clip to the rounded panel. The scrolling column inside clips only to
       // its square box, so a Background glow behind a menu's header painted
@@ -84,7 +90,8 @@ const DropdownPanel = ({
       aria-disabled={disabled || undefined}
       {...flex}
     >
-      <Column flex={1} overflowY="auto" gap="2">
+      <Column ref={listRef} flex={1} overflowY="auto" gap="2" {...hover.listProps}>
+        {hover.indicator}
         {children}
       </Column>
     </Row>

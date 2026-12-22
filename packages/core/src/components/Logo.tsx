@@ -10,6 +10,7 @@ import { SidebarRailContext } from "../internal/sidebarRail.js";
 import type { SpacingToken, Tone, TShirtSizes } from "../types.js";
 import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
+import { sanitizeHref } from "../utils/safe-html.js";
 import { Column } from "./Column.js";
 import { Dropdown } from "./Dropdown.js";
 import { Flex } from "./Flex.js";
@@ -420,8 +421,10 @@ const Logo = ({
 
   const enableContext = brand && ((brand.copy && (icon || wordmark)) || brand.url);
 
+  const safeHref = sanitizeHref(href);
+
   const renderLogo = () => {
-    if (href) {
+    if (safeHref) {
       return (
         <Link
           className={classNames(
@@ -435,7 +438,7 @@ const Logo = ({
             className,
           )}
           style={{ ...layout.style, ...style }}
-          href={href}
+          href={safeHref}
           // With text, the visible name names the link (the mark beside it is
           // aria-hidden). A label would have to contain every visible
           // character, the monogram's letter included, or axe 4.14 reports

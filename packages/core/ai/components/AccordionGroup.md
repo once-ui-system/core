@@ -2,11 +2,13 @@
 Stack of Accordions from an items array, with optional auto-collapse — FAQs and disclosure lists
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - items: AccordionItem[]
-- size?: CondensedTShirtSizes = m
+- variant?: "split" | "cards" | "lines" | "outline" = split
+- size?: CondensedTShirtSizes = variant === "outline" ? "m" : "l"
 - autoCollapse?: boolean = true
 - titleVariant?: TextVariant
 - className?: string
 - style?: React.CSSProperties
+- textVariant?: TextVariant = variant === "outline" ? undefined : "body-default-m"
 
 ## Types
 

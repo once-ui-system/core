@@ -134,8 +134,15 @@ export const onceComponentDefinitions: Record<string, OnceComponentDefinition> =
   }),
 );
 
+export interface CreateOnceComponentsOptions {
+  /** What the renderers dropped from a spec. */
+  onIssue?: (issue: CatalogIssue) => void;
+  /** Which image and video URLs may load. Default: a path on the app's own site, without a query. */
+  allowImage?: (src: string) => boolean;
+}
+
 /** The json-render React renderer for one catalog component. */
-function componentFor(type: string, onIssue?: (issue: CatalogIssue) => void) {
+function componentFor(type: string, { onIssue, allowImage }: CreateOnceComponentsOptions) {
   const bind = RUNTIME_CATALOG.components[type]?.bind;
   function OnceJsonRenderComponent({
     props,
@@ -157,6 +164,7 @@ function componentFor(type: string, onIssue?: (issue: CatalogIssue) => void) {
         bound={(event) => on(event).bound}
         setValue={bound ? setValue : undefined}
         onIssue={onIssue}
+        allowImage={allowImage}
       >
         {children}
       </CatalogElement>
@@ -173,13 +181,10 @@ export type OnceJsonRenderComponents = Record<string, (ctx: BaseComponentProps) 
  * components and invalid or unsafe props (the rest of the spec renders).
  */
 export function createOnceComponents(
-  options: { onIssue?: (issue: CatalogIssue) => void } = {},
+  options: CreateOnceComponentsOptions = {},
 ): OnceJsonRenderComponents {
   return Object.fromEntries(
-    Object.keys(RUNTIME_CATALOG.components).map((name) => [
-      name,
-      componentFor(name, options.onIssue),
-    ]),
+    Object.keys(RUNTIME_CATALOG.components).map((name) => [name, componentFor(name, options)]),
   );
 }
 

@@ -33,7 +33,7 @@ Mixins: LeafProps.
 
 ```ts
 // type BuiltInIconName: the icon names listed under Types in every bundle
-// type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
+// type ButtonHover is one of these strings: glow pulse pixel sweep rise shine
 type ButtonProps = Button props
 // type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type ConfirmButtonLabels = { confirm: string; armed: string; holding: string }

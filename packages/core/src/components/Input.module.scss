@@ -451,3 +451,88 @@
     --fld-autofill: 1;
   }
 }
+
+/* `glow`: a lit edge for the one field a page is about. A thin light travels
+   round the border; on focus the whole edge lights in brand and accent, turns
+   faster and blooms outside the field, in place of the darker border. The
+   edge is a conic gradient shown only on a 1.5px ring; the bloom is a shadow,
+   so it lights around the field and never its face. Brand and accent borders,
+   not solids, so a contrast solid style keeps the colour. */
+@property --fld-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.base.glow {
+  position: relative;
+  isolation: isolate;
+  transition:
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--fld-border));
+    z-index: 1;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--fld-glow-angle),
+      transparent 0deg 250deg,
+      var(--brand-border-strong) 300deg,
+      var(--accent-border-strong) 340deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: fldGlowTurn 6s linear infinite;
+  }
+}
+
+.base.glow:has(.input:focus-visible),
+.focused .base.glow {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand-border-strong) 40%, transparent),
+    0 0 56px -12px color-mix(in srgb, var(--brand-border-strong) 70%, transparent),
+    0 28px 90px -30px color-mix(in srgb, var(--accent-border-strong) 70%, transparent);
+
+  &::before {
+    background: conic-gradient(
+      from var(--fld-glow-angle),
+      var(--brand-border-strong),
+      var(--accent-border-strong) 30%,
+      transparent 50%,
+      var(--accent-border-strong) 70%,
+      var(--brand-border-strong)
+    );
+    animation-duration: 3s;
+  }
+}
+
+:global([data-theme="light"]) .base.glow:has(.input:focus-visible),
+:global([data-theme="light"]) .focused .base.glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand-border-strong) 35%, transparent),
+    0 0 40px -14px color-mix(in srgb, var(--brand-border-strong) 45%, transparent),
+    0 24px 70px -32px color-mix(in srgb, var(--accent-border-strong) 40%, transparent);
+}
+
+@keyframes fldGlowTurn {
+  to {
+    --fld-glow-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base.glow::before {
+    animation: none;
+    --fld-glow-angle: 45deg;
+  }
+}

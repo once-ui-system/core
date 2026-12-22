@@ -90,3 +90,45 @@ describe("AccordionGroup: keyboard", () => {
     expect(expanded()).toEqual(["Shipping", "Warranty"]);
   });
 });
+
+describe("AccordionGroup: variants", () => {
+  const rows = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll<HTMLElement>("[class*='item']")).map((row) => ({
+      open: row.hasAttribute("data-open"),
+      top: row.hasAttribute("data-joined-top"),
+      bottom: row.hasAttribute("data-joined-bottom"),
+    }));
+
+  it("joins closed rows in split, the default, and frees the open one", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<AccordionGroup items={items} />, { wrapper });
+    expect(rows(container)).toEqual([
+      { open: false, top: false, bottom: true },
+      { open: false, top: true, bottom: true },
+      { open: false, top: true, bottom: false },
+    ]);
+
+    await user.click(header("Shipping"));
+    expect(rows(container)).toEqual([
+      { open: true, top: false, bottom: false },
+      { open: false, top: false, bottom: true },
+      { open: false, top: true, bottom: false },
+    ]);
+  });
+
+  it.each(["split", "cards", "lines", "outline"] as const)(
+    "opens rows and passes axe as %s",
+    async (variant) => {
+      const user = userEvent.setup();
+      const { container } = render(<AccordionGroup items={items} variant={variant} />, {
+        wrapper,
+      });
+      await user.click(header("Returns"));
+      expect(expanded()).toEqual(["Returns"]);
+      if (variant !== "split") {
+        expect(container.querySelector("[data-joined-top], [data-joined-bottom]")).toBeNull();
+      }
+      await expectNoAxeViolations(container);
+    },
+  );
+});

@@ -17,8 +17,8 @@
  "mixinsRef": [],
  "types": {
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",

@@ -8,7 +8,7 @@ import {
   customSchemeThemeProperties,
   type ThemedSchemeScale,
 } from "../utils/colorScheme.js";
-import { type ThemeColor, themeCssValue, themeSelector } from "../utils/themeCss.js";
+import { type ThemeColor, themeCssBlock, themeCssValue, themeSelector } from "../utils/themeCss.js";
 import { Flex } from "./Flex.js";
 
 /** A font per role, as a CSS `font-family` value or a `var(--…)` from next/font. */
@@ -103,16 +103,6 @@ const ATTRIBUTES = [
 
 const toKebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-const block = (selector: string, properties: Record<string, string>) => {
-  const body = Object.entries(properties)
-    .map(([property, value]) => {
-      const safe = themeCssValue(value);
-      return safe ? `${property}:${safe};` : "";
-    })
-    .join("");
-  return body ? `${selector}{${body}}` : "";
-};
-
 const colorFor = (color: ThemeColor | undefined, theme: "light" | "dark") => {
   const safe = themeCssValue(typeof color === "string" ? color : color?.[theme]);
   return safe ? cssColor(safe.replace(/^--/, "")) : null;
@@ -137,6 +127,10 @@ const colorFor = (color: ThemeColor | undefined, theme: "light" | "dark") => {
 const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: StyleScopeProps) => {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const scope = `[data-style-scope="${id}"]`;
+  // ThemeInit writes the app's own backgrounds and scales on `html:root` with a
+  // `[data-surface][data-theme]` branch, which outranks one attribute. Repeated,
+  // the scope's selector wins over the app's inside it, as the nearest should.
+  const strong = scope.repeat(3);
 
   const seeds: CustomSchemeSeeds = {
     brand: config.brandSeed,
@@ -172,18 +166,13 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
   // style, which would turn the Flex into a client component; foundations'
   // `[data-brand="custom"]` reads them on this element.
   const inline: Record<string, string> = {};
-  for (const [property, value] of Object.entries(root)) {
-    const safe = themeCssValue(value);
-    if (safe) inline[property] = safe;
-  }
   for (const [role, family] of Object.entries(fonts ?? {})) {
-    const safe = themeCssValue(family);
-    if (safe) inline[`--font-${role}`] = safe;
+    if (family) inline[`--font-${role}`] = family;
   }
 
   // Per-theme scales and backgrounds key off the theme the scope is in: its
   // own `data-theme`, or the page's when it has none.
-  const rules: string[] = [block(scope, inline)];
+  const rules: string[] = [themeCssBlock(scope, inline), themeCssBlock(strong, root)];
   for (const theme of THEMES) {
     const properties: Record<string, string> = { ...perTheme[theme] };
     const page = colorFor(config.pageBackground, theme);
@@ -191,8 +180,8 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
     const surface = colorFor(config.surfaceBackground, theme);
     if (surface) properties["--surface-background"] = surface;
     rules.push(
-      block(
-        `${scope}${themeSelector(theme)},:root[data-theme="${theme}"] ${scope}:not([data-theme]),${scope} ${themeSelector(theme)}`,
+      themeCssBlock(
+        `${strong}${themeSelector(theme)},:root[data-theme="${theme}"] ${scope}:not([data-theme]),${strong} ${themeSelector(theme)}`,
         properties,
       ),
     );
@@ -204,7 +193,7 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
     for (const step of STEPS) {
       remap[`--function-${scheme}-${step}`] = `var(--scheme-${scheme}-${step})`;
     }
-    rules.push(block(`${scope} [data-theme]`, remap));
+    rules.push(themeCssBlock(`${scope} [data-theme]`, remap));
   }
   const css = rules.join("");
 

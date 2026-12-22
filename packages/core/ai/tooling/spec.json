@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.8.0",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -1263,8 +1263,8 @@
    "delay": "number"
   },
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
@@ -2500,14 +2500,18 @@
    "perform": "() => void",
    "icon": "IconName",
    "description": "ReactNode",
-   "placeholder": "string"
+   "placeholder": "string",
+   "preview": "ReactNode"
   },
   "KbarLabels": {
    "dialog": "string",
    "results": "string",
    "noResults": "string",
    "navigate": "string",
-   "goTo": "string"
+   "goTo": "string",
+   "all": "string",
+   "tabs": "string",
+   "preview": "string"
   },
   "LandingAccent": [
    "reveal",
@@ -4384,8 +4388,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [
@@ -5371,7 +5375,8 @@
    "all"
   ],
   "UseSettingsDialogOptions": {
-   "param": "string"
+   "param": "string",
+   "searchParams": "{ get(name: string): string | null; has(name: string): boolean } | null"
   },
   "UseTextStreamOptions": {
    "format": "TextStreamFormat",
@@ -5587,11 +5592,13 @@
    ],
    "props": {
     "items": "!AccordionItem[]",
-    "size": "CondensedTShirtSizes = m",
+    "variant": "\"split\" | \"cards\" | \"lines\" | \"outline\" = split",
+    "size": "CondensedTShirtSizes = variant === \"outline\" ? \"m\" : \"l\"",
     "autoCollapse": "boolean = true",
     "titleVariant": "TextVariant",
     "className": "string",
-    "style": "React.CSSProperties"
+    "style": "React.CSSProperties",
+    "textVariant": "TextVariant = variant === \"outline\" ? undefined : \"body-default-m\""
    }
   },
   "AlarmList": {
@@ -6508,6 +6515,7 @@
     "suffix": "ReactNode",
     "variant": "\"default\" | \"ghost\" = default",
     "focusRing": "boolean = false",
+    "glow": "boolean = false",
     "characterCount": "boolean",
     "cursor": "undefined | \"interactive\"",
     "onValueChange": "(value: string, details?: ChangeDetails) => void",
@@ -8124,7 +8132,12 @@
     "labels": "KbarLabels",
     "open": "boolean",
     "defaultOpen": "boolean = false",
-    "onOpenChange": "(open: boolean) => void"
+    "onOpenChange": "(open: boolean) => void",
+    "anchor": "\"center\" | \"trigger\" = center",
+    "shortcut": "boolean = true",
+    "tabs": "boolean",
+    "queryItem": "(query: string) => KbarItem | null | undefined",
+    "preview": "(item: KbarItem) => ReactNode"
    }
   },
   "MegaMenu": {
@@ -8142,7 +8155,8 @@
     "className": "string",
     "collapseBelow": "Breakpoint | \"always\"",
     "collapseAs": "\"accordion\" | \"drill\" = accordion",
-    "onClose": "() => void"
+    "onClose": "() => void",
+    "panelTransition": "\"scale\" | \"fade\" | \"slide\" | \"none\""
    }
   },
   "Mascot": {
@@ -9683,6 +9697,7 @@
     "caret": "boolean = true",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
     "components": "Partial<MdxComponents>",
+    "allowImage": "(src: string) => boolean = isOwnPath",
     "size": "ProseSize"
    }
   },
@@ -9703,7 +9718,8 @@
     "size": "ProseSize",
     "caret": "boolean",
     "breaks": "ParseMarkdownOptions[\"breaks\"]",
-    "components": "Partial<MdxComponents>"
+    "components": "Partial<MdxComponents>",
+    "allowImage": "(src: string) => boolean"
    }
   },
   "MdxBlockQuote": {

@@ -19,6 +19,7 @@ import { Option } from "../../components/Option.js";
 import { Row } from "../../components/Row.js";
 import { ScrollLock } from "../../components/ScrollLock.js";
 import { Text } from "../../components/Text.js";
+import { ToggleButton } from "../../components/ToggleButton.js";
 import { useAdapters } from "../../contexts/AdapterProvider.js";
 import type { IconName } from "../../icons.js";
 import { InsideControlContext } from "../../internal/InsideControlContext.js";
@@ -26,6 +27,7 @@ import { KbdCap } from "../../internal/KbdCap.js";
 import { useLabels } from "../../internal/localeLabels.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { TShirtSizes } from "../../types.js";
+import { sanitizeHref } from "../../utils/safe-html.js";
 import styles from "./Kbar.module.scss";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -41,6 +43,8 @@ export interface KbarItem {
   icon?: IconName;
   description?: ReactNode;
   placeholder?: string;
+  /** Drawn in the preview pane while the item is active (see `preview` on Kbar). */
+  preview?: ReactNode;
 }
 
 /**
@@ -63,6 +67,12 @@ export interface KbarLabels {
   navigate?: string;
   /** The footer hint beside Enter. Defaults to `"Go to"`. */
   goTo?: string;
+  /** The first tab, every section at once. Defaults to `"All"`. */
+  all?: string;
+  /** The tab row's accessible name. Defaults to `"Sections"`. */
+  tabs?: string;
+  /** The preview pane's accessible name. Defaults to `"Preview"`. */
+  preview?: string;
 }
 
 const DEFAULT_LABELS: Required<KbarLabels> = {
@@ -71,7 +81,28 @@ const DEFAULT_LABELS: Required<KbarLabels> = {
   noResults: "No results found",
   navigate: "Navigate",
   goTo: "Go to",
+  all: "All",
+  tabs: "Sections",
+  preview: "Preview",
 };
+
+/**
+ * Where an anchored palette opens, in viewport pixels: its top-left corner at
+ * `top`/`left`, or, when it does not fit below, its bottom edge at `above`
+ * (the trigger's top edge, less a margin), so it grows upwards from there.
+ */
+export interface KbarAnchor {
+  top: number;
+  left: number;
+  above?: number;
+}
+
+/** Where an anchored palette ended up: one of `top` or `bottom` is set. */
+type KbarPlace = { left: number; top?: number; bottom?: number };
+
+/** Below this width an anchored palette opens centred, as ⌘K does. */
+const ANCHOR_MIN_VIEWPORT = 768;
+const ANCHOR_MARGIN = 8;
 
 /** Case-insensitive substring match on name, keywords and section, in the given order. */
 const matchItems: KbarFilter = (items, query) => {
@@ -180,6 +211,21 @@ export interface KbarContentProps {
   filter?: KbarFilter;
   /** The palette's own words, for a translated interface. */
   labels?: KbarLabels;
+  /** Open at this point instead of the middle of the screen (see `anchor` on Kbar). */
+  anchor?: KbarAnchor | null;
+  /** A tab per section above the results, with All first. Tab and Shift+Tab move between them. */
+  tabs?: boolean;
+  /**
+   * An item made from what the visitor typed, shown first in every tab: "Build
+   * this", "Ask the docs", "Create a page named …". Return nothing to leave it out.
+   */
+  queryItem?: (query: string) => KbarItem | null | undefined;
+  /**
+   * A pane beside the results that draws the active item: what this returns,
+   * else the item's own `preview`. Shown when this is set or any item has a
+   * `preview`; hidden on phones.
+   */
+  preview?: (item: KbarItem) => ReactNode;
 }
 
 export const KbarContent = ({
@@ -190,6 +236,10 @@ export const KbarContent = ({
   size = "m",
   filter,
   labels,
+  anchor,
+  tabs = false,
+  queryItem,
+  preview,
 }: KbarContentProps) => {
   const words = useLabels("kbar", DEFAULT_LABELS, labels);
   const [searchQuery, setSearchQuery] = useState("");
@@ -199,6 +249,8 @@ export const KbarContent = ({
   const { useNavigate } = useAdapters();
   const navigate = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
+  const [tab, setTab] = useState<string | null>(null);
+  const [place, setPlace] = useState<KbarPlace | null>(null);
   const baseId = useId();
   const listboxId = `${baseId}-listbox`;
   const optionId = (index: number) => `${baseId}-option-${index}`;
@@ -212,11 +264,35 @@ export const KbarContent = ({
     });
   }, [onClose]);
 
-  // The items the query shows, in the order to show them.
-  const filteredItems = useMemo(
+  // The item made from the query, if the app makes one.
+  const typed = useMemo(() => {
+    const query = searchQuery.trim();
+    return query && queryItem ? (queryItem(query) ?? null) : null;
+  }, [searchQuery, queryItem]);
+
+  // Every item the palette can act on: the typed one first.
+  const allItems = useMemo(() => (typed ? [typed, ...items] : items), [typed, items]);
+
+  // The items the query matches, before a tab narrows them.
+  const matched = useMemo(
     () => (searchQuery ? (filter ?? matchItems)(items, searchQuery) : items),
     [items, searchQuery, filter],
   );
+
+  // One tab per section, in the order sections first appear in `items`.
+  const tabNames = useMemo(
+    () => (tabs ? Array.from(new Set(items.map((item) => item.section))) : []),
+    [tabs, items],
+  );
+  const activeTab = tab && tabNames.includes(tab) ? tab : null;
+
+  // The items the query shows, in the order to show them.
+  const filteredItems = useMemo(() => {
+    const inTab = activeTab ? matched.filter((item) => item.section === activeTab) : matched;
+    return typed ? [typed, ...inTab] : inTab;
+  }, [matched, activeTab, typed]);
+
+  const hasPreview = Boolean(preview) || items.some((item) => item.preview != null);
 
   // Group items by section. `start` is the section's first index in the flat
   // list the arrow keys and `aria-activedescendant` count in.
@@ -248,7 +324,7 @@ export const KbarContent = ({
                 </Row>
               ) : undefined,
             description: item.description,
-            href: item.href,
+            href: sanitizeHref(item.href),
             onClick: item.perform
               ? () => {
                   item.perform?.();
@@ -267,15 +343,20 @@ export const KbarContent = ({
   const hasResults = options.length > 0;
   const active = hasResults ? Math.min(activeIndex, options.length - 1) : -1;
 
+  const activeItem =
+    active >= 0 ? allItems.find((item) => item.id === options[active]?.value) : undefined;
+  const previewContent = activeItem ? (preview?.(activeItem) ?? activeItem.preview) : null;
+
   // Handle item selection
   const handleSelect = useCallback(
     (index: number) => {
       const selectedOption = options[index];
       if (selectedOption) {
-        const originalItem = items.find((item) => item.id === selectedOption.value);
+        const originalItem = allItems.find((item) => item.id === selectedOption.value);
         if (originalItem) {
-          if (originalItem.href) {
-            navigate(originalItem.href);
+          const href = sanitizeHref(originalItem.href);
+          if (href) {
+            navigate(href);
             handleClose();
           } else if (originalItem.perform) {
             originalItem.perform();
@@ -284,7 +365,7 @@ export const KbarContent = ({
         }
       }
     },
-    [options, items, navigate, handleClose],
+    [options, allItems, navigate, handleClose],
   );
 
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -310,11 +391,19 @@ export const KbarContent = ({
         e.preventDefault();
         handleSelect(active);
         break;
-      case "Tab":
+      case "Tab": {
         // The search field is the dialog's only tab stop. Tab stays on it
-        // rather than walking out to the page behind the modal overlay.
+        // rather than walking out to the page behind the modal overlay; with
+        // tabs it moves between them instead.
         e.preventDefault();
+        if (tabNames.length === 0) break;
+        const order = [null, ...tabNames];
+        const at = order.indexOf(activeTab);
+        const next = (at + (e.shiftKey ? -1 : 1) + order.length) % order.length;
+        setTab(order[next]);
+        setActiveIndex(0);
         break;
+      }
     }
   };
 
@@ -350,8 +439,32 @@ export const KbarContent = ({
     if (!open) {
       setSearchQuery("");
       setActiveIndex(0);
+      setTab(null);
     }
   }, [open]);
+
+  // An anchored palette keeps inside the viewport, and opens centred where
+  // there is no room for it beside its trigger.
+  useIsomorphicLayoutEffect(() => {
+    if (!open || !anchor || window.innerWidth < ANCHOR_MIN_VIEWPORT) {
+      setPlace(null);
+      return;
+    }
+    const width = containerRef.current?.offsetWidth ?? 0;
+    const height = containerRef.current?.offsetHeight ?? 0;
+    const left = Math.max(
+      ANCHOR_MARGIN,
+      Math.min(anchor.left, window.innerWidth - width - ANCHOR_MARGIN),
+    );
+    const roomBelow = window.innerHeight - anchor.top - ANCHOR_MARGIN;
+    // A trigger low on the screen (a sidebar's foot) opens the palette upwards,
+    // its bottom edge held there while the results change its height.
+    if (height > roomBelow && anchor.above != null && anchor.above > roomBelow) {
+      setPlace({ left, bottom: window.innerHeight - anchor.above });
+    } else {
+      setPlace({ left, top: anchor.top });
+    }
+  }, [open, anchor?.top, anchor?.left, anchor?.above]);
 
   // Focus search input when kbar is opened
   useEffect(() => {
@@ -400,9 +513,9 @@ export const KbarContent = ({
         right="0"
         bottom="0"
         zIndex={10}
-        center
-        background="overlay"
-        className={`${styles.overlay} ${isClosing ? styles.closing : ""}`}
+        center={!anchor}
+        background={anchor ? undefined : "overlay"}
+        className={`${anchor ? styles.anchoredOverlay : styles.overlay} ${isClosing ? styles.closing : ""}`}
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             handleClose();
@@ -412,13 +525,21 @@ export const KbarContent = ({
         <Column
           ref={containerRef}
           fitHeight
-          maxWidth="xs"
+          maxWidth={hasPreview ? "m" : "xs"}
           background="surface"
           radius="l-4"
           border="neutral-alpha-medium"
           overflow="hidden"
           shadow="l"
-          className={`${styles.content} ${isClosing ? styles.closing : ""}`}
+          className={`${styles.content} ${anchor ? styles.anchored : ""} ${isClosing ? styles.closing : ""}`}
+          style={
+            anchor
+              ? place
+                ? { position: "fixed", top: place.top, bottom: place.bottom, left: place.left }
+                : // measured on the first frame, then placed
+                  { position: "fixed", top: anchor.top, left: anchor.left, opacity: 0 }
+              : undefined
+          }
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
@@ -437,72 +558,121 @@ export const KbarContent = ({
               activeOptionId={hasResults ? optionId(active) : undefined}
             />
           </Row>
-          <Column
-            maxHeight="32rem"
-            fillWidth
-            padding="4"
-            gap="2"
-            overflowY="auto"
-            radius="l"
-            border
-            role={hasResults ? "listbox" : undefined}
-            id={hasResults ? listboxId : undefined}
-            aria-label={hasResults ? words.results : undefined}
-          >
-            {sections.map((group, sectionIndex) => (
-              // A labelled group per section, so the section name is read as
-              // the options' context instead of loose text inside the list.
+          {tabNames.length > 0 && (
+            <Row
+              role="tablist"
+              aria-label={words.tabs}
+              fillWidth
+              gap="4"
+              paddingX="8"
+              paddingBottom="8"
+              overflowX="auto"
+            >
+              {[null, ...tabNames].map((name) => (
+                <ToggleButton
+                  key={name ?? "__all"}
+                  role="tab"
+                  aria-selected={activeTab === name}
+                  tabIndex={-1}
+                  size="s"
+                  selected={activeTab === name}
+                  label={name ?? words.all}
+                  onClick={() => {
+                    setTab(name);
+                    setActiveIndex(0);
+                    inputRef.current?.focus();
+                  }}
+                />
+              ))}
+            </Row>
+          )}
+          <Row fillWidth vertical="start">
+            <Column
+              maxHeight="32rem"
+              fillWidth
+              padding="4"
+              gap="2"
+              overflowY="auto"
+              radius="l"
+              border
+              role={hasResults ? "listbox" : undefined}
+              id={hasResults ? listboxId : undefined}
+              aria-label={hasResults ? words.results : undefined}
+            >
+              {sections.map((group, sectionIndex) => (
+                // A labelled group per section, so the section name is read as
+                // the options' context instead of loose text inside the list.
+                <Column
+                  key={group.section}
+                  role="group"
+                  aria-labelledby={sectionId(sectionIndex)}
+                  fillWidth
+                  gap="2"
+                >
+                  <SectionHeader id={sectionId(sectionIndex)} label={group.section} />
+                  {group.options.map((option, i) => {
+                    const index = group.start + i;
+                    return (
+                      <Option
+                        key={option.value}
+                        id={optionId(index)}
+                        // Selection follows the active option, as in any
+                        // single-select combobox; the look stays the keyboard
+                        // highlight it always was.
+                        aria-selected={index === active}
+                        highlighted={index === active}
+                        tabIndex={-1}
+                        onMouseEnter={() => setActiveIndex(index)}
+                        label={option.label}
+                        value={option.value}
+                        prefix={option.prefix}
+                        suffix={option.suffix}
+                        description={option.description}
+                        {...(option.href
+                          ? {
+                              href: option.href,
+                              onClick: undefined,
+                              onLinkClick: handleClose,
+                            }
+                          : { onClick: option.onClick })}
+                      />
+                    );
+                  })}
+                </Column>
+              ))}
+              {searchQuery && filteredItems.length === 0 && (
+                <Flex
+                  fillWidth
+                  center
+                  paddingX="16"
+                  paddingY="64"
+                  textVariant="body-default-m"
+                  onBackground="neutral-weak"
+                >
+                  {words.noResults}
+                </Flex>
+              )}
+            </Column>
+            {hasPreview && (
               <Column
-                key={group.section}
-                role="group"
-                aria-labelledby={sectionId(sectionIndex)}
+                role="region"
+                aria-label={words.preview}
+                aria-live="polite"
                 fillWidth
-                gap="2"
+                maxHeight="32rem"
+                overflow="hidden"
+                marginLeft="8"
+                radius="l"
+                // An item with nothing to draw leaves the pane empty, not a box.
+                border={previewContent != null ? "neutral-alpha-weak" : undefined}
+                background={previewContent != null ? "neutral-alpha-weak" : undefined}
+                fitHeight
+                s={{ hide: true }}
               >
-                <SectionHeader id={sectionId(sectionIndex)} label={group.section} />
-                {group.options.map((option, i) => {
-                  const index = group.start + i;
-                  return (
-                    <Option
-                      key={option.value}
-                      id={optionId(index)}
-                      // Selection follows the active option, as in any
-                      // single-select combobox; the look stays the keyboard
-                      // highlight it always was.
-                      aria-selected={index === active}
-                      highlighted={index === active}
-                      tabIndex={-1}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      label={option.label}
-                      value={option.value}
-                      prefix={option.prefix}
-                      suffix={option.suffix}
-                      description={option.description}
-                      {...(option.href
-                        ? {
-                            href: option.href,
-                            onClick: undefined,
-                            onLinkClick: handleClose,
-                          }
-                        : { onClick: option.onClick })}
-                    />
-                  );
-                })}
+                {previewContent}
               </Column>
-            ))}
-            {searchQuery && filteredItems.length === 0 && (
-              <Flex
-                fillWidth
-                center
-                paddingX="16"
-                paddingY="64"
-                textVariant="body-default-m"
-                onBackground="neutral-weak"
-              >
-                {words.noResults}
-              </Flex>
             )}
-          </Column>
+          </Row>
           <Row fillWidth paddingX="24" paddingY="8">
             <Row
               style={{ transform: "scale(0.8)", transformOrigin: "left" }}
@@ -566,6 +736,31 @@ export interface KbarProps {
   /** Called with the state Kbar moves to: on the trigger, ⌘K/Ctrl+K, a
    *  dismissal, and a route change. */
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Where the palette opens from its trigger. `"center"` (default) is the
+   * middle of the screen; `"trigger"` drops it from the trigger, like a menu,
+   * its left edge on the trigger's. ⌘K/Ctrl+K and a controlled `open` still
+   * open it centred, and so does a phone.
+   */
+  anchor?: "center" | "trigger";
+  /**
+   * Toggle the palette with ⌘K/Ctrl+K. Default true. Turn it off on a second
+   * Kbar mounted for another breakpoint, so one keypress opens one palette.
+   */
+  shortcut?: boolean;
+  /** A tab per section above the results, with All first. Tab and Shift+Tab move between them. */
+  tabs?: boolean;
+  /**
+   * An item made from what the visitor typed, shown first in every tab: "Build
+   * this", "Ask the docs", "Create a page named …". Return nothing to leave it out.
+   */
+  queryItem?: (query: string) => KbarItem | null | undefined;
+  /**
+   * A pane beside the results that draws the active item: what this returns,
+   * else the item's own `preview`. Shown when this is set or any item has a
+   * `preview`; hidden on phones.
+   */
+  preview?: (item: KbarItem) => ReactNode;
   [key: string]: any; // Allow any additional props
 }
 
@@ -579,6 +774,11 @@ export const Kbar = ({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
+  anchor = "center",
+  shortcut = true,
+  tabs,
+  queryItem,
+  preview,
   ...rest
 }: KbarProps) => {
   const [open, setOpen] = useControllableState({
@@ -589,7 +789,17 @@ export const Kbar = ({
   const { usePathname } = useAdapters();
   const pathname = usePathname();
 
+  const triggerRef = useRef<HTMLDivElement>(null);
+  // Set only when the trigger opened the palette; ⌘K leaves it centred.
+  const [anchorAt, setAnchorAt] = useState<KbarAnchor | null>(null);
+
   const handleOpen = () => {
+    const rect = anchor === "trigger" ? triggerRef.current?.getBoundingClientRect() : undefined;
+    setAnchorAt(
+      rect
+        ? { top: rect.bottom + ANCHOR_MARGIN, left: rect.left, above: rect.top - ANCHOR_MARGIN }
+        : null,
+    );
     setOpen(true);
   };
 
@@ -609,10 +819,12 @@ export const Kbar = ({
 
   // Add keyboard shortcut listener
   useEffect(() => {
+    if (!shortcut) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // Check for Command+K (Mac) or Control+K (Windows/Linux)
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault(); // Prevent default browser behavior
+        setAnchorAt(null);
         setOpen((prev) => !prev); // Toggle Kbar open/close
       }
     };
@@ -624,12 +836,13 @@ export const Kbar = ({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [shortcut]);
 
   return (
     <>
       {children != null && (
         <KbarTrigger
+          ref={triggerRef}
           tabIndex={0}
           // It is the element Tab lands on (its Button child stays a plain
           // div, through InsideControlContext), so it is the button: it had no role, and said nothing about
@@ -659,6 +872,10 @@ export const Kbar = ({
             size={size}
             filter={filter}
             labels={labels}
+            anchor={anchorAt}
+            tabs={tabs}
+            queryItem={queryItem}
+            preview={preview}
           />,
           document.body,
         )}

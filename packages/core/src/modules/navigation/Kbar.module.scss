@@ -10,11 +10,47 @@
   }
 }
 
+/* Anchored: a menu dropped from its trigger, so no dimming and no blur. */
+.anchoredOverlay {
+  animation: none;
+
+  &.closing {
+    animation: none;
+  }
+}
+
 .content {
   animation: scaleIn 0.2s ease-out forwards;
 
   &.closing {
     animation: scaleOut 0.2s ease-out forwards;
+  }
+}
+
+.content.anchored {
+  transform-origin: top left;
+  animation: dropIn 0.16s ease-out forwards;
+
+  &.closing {
+    animation: scaleOut 0.12s ease-out forwards;
+  }
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .content.anchored {
+    animation: none;
   }
 }
 
