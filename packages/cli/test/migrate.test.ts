@@ -80,6 +80,9 @@ describe("migrate", () => {
     tags = { latest: "3.0.0", next: "3.0.0-beta.1" };
     expect(await newestRelease(`${base}/registry`, 3)).toBe("3.0.0");
     await expect(newestRelease(`${base}/registry`, 4)).rejects.toThrow("isn't published yet");
+    // A dist-tag that isn't a version never becomes part of a download URL.
+    tags = { latest: "3.0.0/../../../someone/else/main" };
+    await expect(newestRelease(`${base}/registry`, 3)).rejects.toThrow("isn't published yet");
   });
 
   it("downloads the codemod and every module it imports", async () => {
