@@ -1,4 +1,3 @@
-"use client";
 
 import React from "react";
 import { Column, Flex, HeadingLink } from "@once-ui-system/core";
