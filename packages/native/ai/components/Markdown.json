@@ -11,7 +11,8 @@
  ],
  "props": {
   "children": "!string",
-  "onLinkPress": "(href: string) => void"
+  "onLinkPress": "(href: string) => void",
+  "allowImage": "(src: string) => boolean"
  },
  "resolvedMixins": {
   "FlexProps": {

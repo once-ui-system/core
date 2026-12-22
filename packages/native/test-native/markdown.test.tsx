@@ -106,4 +106,42 @@ describe("Markdown", () => {
     expect(screen.getByText("A")).toBeTruthy();
     expect(screen.getByText("2")).toBeTruthy();
   });
+
+  it.each([
+    "https://evil.example/a.png?d=secret",
+    "HTTPS://evil.example/a.png",
+    "//evil.example/a.png",
+    "file:///data/a.png",
+    "myapp://pay?to=evil",
+  ])("loads no image for %s", async (src) => {
+    await wrap(<Markdown>{`![a chart](${src})\n\n- ![a chart](${src})`}</Markdown>);
+    expect(screen.queryAllByRole("image")).toHaveLength(0);
+    expect(screen.getAllByText("a chart").length).toBeGreaterThan(0);
+  });
+
+  it("keeps a remote image one tap away, and never as an app link", async () => {
+    const onLinkPress = jest.fn();
+    await wrap(
+      <Markdown onLinkPress={onLinkPress}>
+        {"![a chart](https://cdn.example/a.png)\n\n![pay](myapp://pay)"}
+      </Markdown>,
+    );
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    await fireEvent.press(screen.getByRole("link", { name: "a chart" }));
+    expect(onLinkPress).toHaveBeenCalledWith("https://cdn.example/a.png");
+  });
+
+  it("loads inlined images and what allowImage lets through", async () => {
+    await wrap(
+      <Markdown allowImage={(src) => src.startsWith("https://cdn.example/")}>
+        {
+          "![mine](https://cdn.example/a.png)\n\n![dot](data:image/png;base64,AAAA)\n\n![other](https://evil.example/a.png)"
+        }
+      </Markdown>,
+    );
+    expect(screen.getByRole("image", { name: "mine" })).toBeTruthy();
+    expect(screen.getByRole("image", { name: "dot" })).toBeTruthy();
+    expect(screen.queryByRole("image", { name: "other" })).toBeNull();
+    expect(screen.getByRole("link", { name: "other" })).toBeTruthy();
+  });
 });
