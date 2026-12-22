@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import type React from "react";
+import { useCallback, useState } from "react";
 import type { CondensedTShirtSizes, TextVariant } from "../types.js";
+import classNames from "../utils/cx.js";
 import { Accordion } from "./Accordion.js";
+import styles from "./AccordionGroup.module.scss";
 import { Column } from "./Column.js";
-import { Flex } from "./Flex.js";
-import { Line } from "./Line.js";
+import type { Flex } from "./Flex.js";
 
 export type AccordionItem = {
   title: React.ReactNode;
@@ -16,6 +18,14 @@ export type AccordionItem = {
 
 export interface AccordionGroupProps extends React.ComponentProps<typeof Flex> {
   items: AccordionItem[];
+  /**
+   * How the rows sit together. `split` (the default) is one joined panel whose
+   * open row slides apart from the rest; `cards` gives every row its own card
+   * and lifts the open one; `lines` has no box, only hairlines between rows;
+   * `outline` is one bordered box with full lines, the look before 3.9.
+   */
+  variant?: "split" | "cards" | "lines" | "outline";
+  /** Row height and padding. Defaults to `l`, or `m` with `variant="outline"`. */
   size?: CondensedTShirtSizes;
   autoCollapse?: boolean;
   /** Text style of every item's title, as on Accordion. Defaults to `heading-strong-s`. */
@@ -27,71 +37,101 @@ export interface AccordionGroupProps extends React.ComponentProps<typeof Flex> {
 const AccordionGroup = ({
   ref,
   items,
-  size = "m",
+  variant = "split",
+  size = variant === "outline" ? "m" : "l",
   style,
   className,
   autoCollapse = true,
   titleVariant,
+  textVariant = variant === "outline" ? undefined : "body-default-m",
   ...rest
 }: AccordionGroupProps) => {
-  // With autoCollapse the group owns which one item is open; without it,
-  // each accordion keeps its own state from its item's `defaultOpen`.
-  const [openAccordion, setOpenAccordion] = useState<number | null>(() => {
-    const first = items?.findIndex((item) => item.defaultOpen) ?? -1;
-    return first === -1 ? null : first;
+  // The group owns which items are open: `split` shapes a row by its
+  // neighbours, so it has to know about all of them.
+  const [openItems, setOpenItems] = useState<number[]>(() => {
+    const open = (items ?? []).flatMap((item, index) => (item.defaultOpen ? [index] : []));
+    return autoCollapse ? open.slice(0, 1) : open;
   });
 
-  const handleOpenChange = useCallback((index: number, open: boolean) => {
-    setOpenAccordion((current) => (open ? index : current === index ? null : current));
-  }, []);
+  const handleOpenChange = useCallback(
+    (index: number, open: boolean) => {
+      setOpenItems((current) => {
+        const others = current.filter((item) => item !== index);
+        if (!open) return others;
+        return autoCollapse ? [index] : [...others, index];
+      });
+    },
+    [autoCollapse],
+  );
 
   if (!items || items.length === 0) {
     return null;
   }
 
+  const last = items.length - 1;
+  const isOpen = (index: number) => openItems.includes(index);
+
+  const boxed = variant === "outline";
+  const flush = variant === "lines";
+
   return (
     <Column
       fillWidth
-      radius="m"
-      border="neutral-alpha-medium"
-      overflow="hidden"
+      {...(boxed
+        ? {
+            radius: "m" as const,
+            border: "neutral-alpha-medium" as const,
+            overflow: "hidden" as const,
+          }
+        : {})}
+      textVariant={textVariant}
       style={style}
       className={className || ""}
       {...rest}
     >
       {items.map((item, index) => {
-        const isFirst = index === 0;
-        const isLast = index === items.length - 1;
-
-        let radiusStyle: React.CSSProperties | undefined;
-        if (items.length > 1) {
-          if (isFirst) {
-            radiusStyle = { borderRadius: "var(--radius-m) var(--radius-m) 0 0" };
-          } else if (isLast) {
-            radiusStyle = { borderRadius: "0 0 var(--radius-m) var(--radius-m)" };
-          } else {
-            radiusStyle = { borderRadius: 0 };
-          }
-        }
-
+        const open = isOpen(index);
+        // Two closed neighbours are joined; an open row stands on its own.
+        const joinedTop = variant === "split" && index > 0 && !open && !isOpen(index - 1);
+        const joinedBottom = variant === "split" && index < last && !open && !isOpen(index + 1);
         return (
-          <React.Fragment key={index}>
+          <Column
+            key={index}
+            fillWidth
+            className={classNames(styles.item, styles[variant])}
+            data-open={open ? "" : undefined}
+            data-joined-top={joinedTop ? "" : undefined}
+            data-joined-bottom={joinedBottom ? "" : undefined}
+          >
             <Accordion
               title={item.title}
               size={size}
               titleVariant={titleVariant}
-              {...(autoCollapse
-                ? {
-                    open: openAccordion === index,
-                    onOpenChange: (open: boolean) => handleOpenChange(index, open),
-                  }
-                : { defaultOpen: item.defaultOpen })}
-              headerProps={radiusStyle ? { style: radiusStyle } : undefined}
+              icon={variant === "split" || flush ? "plus" : "chevronDown"}
+              open={open}
+              onOpenChange={(next) => handleOpenChange(index, next)}
+              headerProps={{
+                className: styles.header,
+                // A long title never touches the icon.
+                gap: "16",
+                ...(flush ? { paddingX: "0" } : {}),
+              }}
+              contentProps={
+                boxed
+                  ? undefined
+                  : {
+                      onBackground: "neutral-weak",
+                      paddingTop: "0",
+                      paddingBottom: "20",
+                      // Clear of the icon's column.
+                      paddingRight: "48",
+                      ...(flush ? { paddingLeft: "0" as const } : {}),
+                    }
+              }
             >
               {item.content}
             </Accordion>
-            {!isLast && <Line background="neutral-alpha-medium" />}
-          </React.Fragment>
+          </Column>
         );
       })}
     </Column>

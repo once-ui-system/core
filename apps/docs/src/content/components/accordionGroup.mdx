@@ -10,9 +10,9 @@ navTag: "Update"
 navTagVariant: "success"
 ---
 
-A container component that groups multiple Accordion components together with consistent styling and dividers between each item. It's useful for creating FAQ sections, navigation menus, and other grouped collapsible content.
+A container component that groups multiple Accordion components together with one look for every row. It's useful for creating FAQ sections, navigation menus, and other grouped collapsible content.
 
-AccordionGroup applies smart border-radius: the first item gets top-radius, the last item gets bottom-radius, and middle items have no radius — creating a cohesive grouped appearance.
+By default the closed rows form one joined panel, and the row you open slides apart from the rest.
 
 <CodeBlock
   marginTop="16"
@@ -69,6 +69,71 @@ AccordionGroup applies smart border-radius: the first item gets top-radius, the 
   ]}
 />
 
+## Variants
+
+`variant` sets how the rows sit together:
+
+- `split`, the default: one joined panel, and an open row slides apart from its neighbours.
+- `cards`: every row is its own card, and the open one lifts with a soft shadow.
+- `lines`: no box, only hairlines between the rows. Good on a marketing page with room around it.
+- `outline`: one bordered box with full lines. This was the only look before `variant`.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column fillWidth gap="40">
+    <AccordionGroup
+      variant="split"
+      items={[
+        { title: "Can I cancel?", content: "Any time, from settings." },
+        { title: "Do you offer refunds?", content: "Within 30 days of buying, no questions asked.", defaultOpen: true },
+        { title: "Is there a free plan?", content: "Yes, with one project." },
+        { title: "Can I invite my team?", content: "Up to five people on every paid plan." }
+      ]}
+    />
+    <AccordionGroup
+      variant="cards"
+      items={[
+        { title: "Can I cancel?", content: "Any time, from settings." },
+        { title: "Do you offer refunds?", content: "Within 30 days of buying, no questions asked.", defaultOpen: true },
+        { title: "Is there a free plan?", content: "Yes, with one project." },
+        { title: "Can I invite my team?", content: "Up to five people on every paid plan." }
+      ]}
+    />
+    <AccordionGroup
+      variant="lines"
+      items={[
+        { title: "Can I cancel?", content: "Any time, from settings." },
+        { title: "Do you offer refunds?", content: "Within 30 days of buying, no questions asked.", defaultOpen: true },
+        { title: "Is there a free plan?", content: "Yes, with one project." },
+        { title: "Can I invite my team?", content: "Up to five people on every paid plan." }
+      ]}
+    />
+    <AccordionGroup
+      variant="outline"
+      items={[
+        { title: "Can I cancel?", content: "Any time, from settings." },
+        { title: "Do you offer refunds?", content: "Within 30 days of buying, no questions asked.", defaultOpen: true },
+        { title: "Is there a free plan?", content: "Yes, with one project." },
+        { title: "Can I invite my team?", content: "Up to five people on every paid plan." }
+      ]}
+    />
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<AccordionGroup variant="split" items={items} />
+<AccordionGroup variant="cards" items={items} />
+<AccordionGroup variant="lines" items={items} />
+<AccordionGroup variant="outline" items={items} />`,
+      language: "tsx",
+      label: "Variants"
+    }
+  ]}
+/>
+
 ## Title style
 
 `titleVariant` sets every item's title style; the default is `heading-strong-s`.
@@ -108,6 +173,8 @@ AccordionGroup applies smart border-radius: the first item gets top-radius, the 
   describe={{
     autoCollapse: "Close the open item when another one is opened.",
     items: "Each item's title and content, and `defaultOpen` to start it open (with autoCollapse, only the first such item).",
+    variant: "How the rows sit together: one panel that splits, cards, hairlines, or one bordered box.",
+    size: "Row height and padding; `l` by default, `m` with `outline`.",
     titleVariant: "Text style of every item's title.",
   }}
   content={[

@@ -15,10 +15,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
 - `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.
 
 ### Changed
 
+- `AccordionGroup` looks different by default: the `split` variant, roomier rows (`size` defaults to `l`), and answers in `body-default-m` and a softer colour. Pass `variant="outline"` to keep the old box.
 - Menus hover with one highlight that slides to the row under the pointer, as SegmentedControl's pill slides, instead of each row fading its own fill in. It moves in 140 ms, appears in place when the pointer enters and leaves with it, turns red on a danger row, and only fades under reduced motion. Dropdown, Select, ContextMenu and Submenu lists get it from their panel; keyboard focus keeps the row's own fill and ring, and touch shows no hover.
 - Floating panels read by depth instead of a drawn line. Menus, selects, context menus, submenus and dialogs swap the solid grey border for a faint alpha hairline (`neutral-alpha-weak`) and the new `--shadow-floating` token: a lit top edge and a deep, soft shadow in dark mode, a soft lift in light mode. Menus had no shadow at all before. foundations adds `--shadow-floating` for each theme.
 
