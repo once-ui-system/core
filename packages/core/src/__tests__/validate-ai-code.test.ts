@@ -1043,6 +1043,21 @@ describe("states: Next request APIs", () => {
   });
 });
 
+describe("states: language of a server page", () => {
+  it("does not read await getLocale() as loading data", () => {
+    const page = `export default async function Page() {
+  const l = labelsFor(LABELS, await getLocale());
+  const t = await getTranslations("home");
+  return <Column><Heading as="h1">{l.title}</Heading><Text>{t("intro")}</Text></Column>;
+}`;
+    expect(rules(page)).not.toContain("states.loading");
+    expect(rules(page)).not.toContain("states.error");
+    expect(rules(page.replace("await getTranslations", "await getArticle"))).toContain(
+      "states.loading",
+    );
+  });
+});
+
 describe("size.rem", () => {
   it("flags an icon box sized as if numbers were still rem, which 3.0 reads as px", () => {
     expect(rules(`<Row width={2} height={2} center><Icon name="check" /></Row>`)).toContain(
