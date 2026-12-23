@@ -5,7 +5,7 @@ import { type ApiClient, CliError, failureFrom } from "./api.js";
 
 /**
  * Brands from once-ui.com's Brand Kit, through its API (/api/brand-kit/v1):
- * generate one from a description (Pro and Indie), keep a candidate, and
+ * generate one from a description (with Pro), keep a candidate, and
  * write a saved brand into an app. The server draws every file; this side
  * writes them and points the app's once-ui.config at the brand.
  */

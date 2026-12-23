@@ -144,6 +144,19 @@ describe("create", () => {
     });
   });
 
+  it("leaves out the slices named by --without", async () => {
+    await create(createClient(base, null), join(tmp(), "a"), {
+      surfaces: "docs",
+      without: "newsletter",
+    });
+    expect(requests.at(-1)?.body).toEqual({
+      surfaces: ["docs"],
+      slices: [],
+      name: "a",
+      without: ["newsletter"],
+    });
+  });
+
   it("sends how billing sells, and refuses anything else", async () => {
     await create(createClient(base, null), join(tmp(), "a"), {
       surfaces: "docs",

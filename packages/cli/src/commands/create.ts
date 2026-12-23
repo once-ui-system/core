@@ -10,6 +10,8 @@ import { brandForCreate, pull } from "./brand.js";
 export type CreateFlags = {
   surfaces?: string;
   slices?: string;
+  /** Slices a surface brings by default that this app leaves out: `newsletter`. */
+  without?: string;
   name?: string;
   url?: string;
   /** Platforms beyond the web, comma-separated: `desktop`, `mobile`. */
@@ -23,7 +25,7 @@ export type CreateFlags = {
    * default) or `direct` (your own Stripe account, your own tax).
    */
   payments?: string;
-  /** A saved brand's id, or a description to generate one from (Pro and Indie). */
+  /** A saved brand's id, or a description to generate one from (with Pro). */
   brand?: string;
   /** With a description: which candidate to keep, instead of asking. */
   pick?: string;
@@ -59,6 +61,8 @@ export async function create(client: ApiClient, dir: string | undefined, flags: 
 
   const locales = split(flags.locales);
 
+  const without = split(flags.without);
+
   const payments = flags.payments?.trim();
   if (payments && payments !== "managed" && payments !== "direct") {
     throw new CliError(`--payments is managed or direct, not "${payments}".`);
@@ -87,6 +91,7 @@ export async function create(client: ApiClient, dir: string | undefined, flags: 
     body: JSON.stringify({
       surfaces,
       slices: split(flags.slices),
+      ...(without.length ? { without } : {}),
       name: flags.name ?? packageNameFrom(target),
       ...(flags.url ? { url: flags.url } : {}),
       ...(targets.length ? { targets } : {}),
