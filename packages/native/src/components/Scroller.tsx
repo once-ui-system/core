@@ -1,14 +1,9 @@
-import { type ComponentRef, forwardRef, type ReactNode, useState } from "react";
-import {
-  Platform,
-  RefreshControl,
-  ScrollView,
-  type ScrollViewProps,
-  type ViewStyle,
-} from "react-native";
+import { type ComponentRef, forwardRef, type ReactNode } from "react";
+import { Platform, ScrollView, type ScrollViewProps, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, flexStyle, wrapText } from "./Flex";
 import type { RefComponent, Writable } from "./refs";
+import { useRefreshControl } from "./useRefreshControl";
 
 export type ScrollerRef = ComponentRef<typeof ScrollView>;
 
@@ -97,6 +92,17 @@ const OUTER: (keyof ViewStyle)[] = [
   "aspectRatio",
 ];
 
+/** A Flex style split between a scroll view and its content. */
+export function splitScrollStyle(style: ViewStyle) {
+  const outer: Writable<ViewStyle> = {};
+  const content: Writable<ViewStyle> = {};
+  for (const [key, value] of Object.entries(style)) {
+    if (OUTER.includes(key as keyof ViewStyle)) (outer as Record<string, unknown>)[key] = value;
+    else (content as Record<string, unknown>)[key] = value;
+  }
+  return { outer, content };
+}
+
 /**
  * Core's `Scroller` as a `ScrollView`: Flex props lay out the content (`gap`,
  * `padding`, `safeArea` for the home indicator), size props size the view.
@@ -119,27 +125,14 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
   ref,
 ) {
   const theme = useTheme();
-  const [pending, setPending] = useState(false);
+  const horizontal = direction === "row";
+  const refreshControl = useRefreshControl(horizontal ? undefined : onRefresh, refreshingProp);
   const { style, rest, userStyle, hidden } = flexStyle(theme, { direction, ...props });
   if (hidden) return null;
 
-  const outer: Writable<ViewStyle> = {};
-  const content: Writable<ViewStyle> = {};
-  for (const [key, value] of Object.entries(style)) {
-    if (OUTER.includes(key as keyof ViewStyle)) (outer as Record<string, unknown>)[key] = value;
-    else (content as Record<string, unknown>)[key] = value;
-  }
+  const { outer, content } = splitScrollStyle(style);
   // A full-height column fills the view, so `vertical="center"` and empty states can center.
   if (direction === "column") content.flexGrow = 1;
-
-  const horizontal = direction === "row";
-  const refresh = () => {
-    const result = onRefresh?.();
-    if (refreshingProp === undefined && result instanceof Promise) {
-      setPending(true);
-      result.finally(() => setPending(false));
-    }
-  };
 
   return (
     <ScrollView
@@ -147,17 +140,7 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
       horizontal={horizontal}
       showsHorizontalScrollIndicator={horizontal && showScrollbar}
       showsVerticalScrollIndicator={!horizontal && showScrollbar}
-      refreshControl={
-        onRefresh && !horizontal ? (
-          <RefreshControl
-            refreshing={refreshingProp ?? pending}
-            onRefresh={refresh}
-            tintColor={theme.color("neutral-on-background-weak")}
-            colors={[theme.color("brand-solid-strong")]}
-            progressBackgroundColor={theme.color("surface-background")}
-          />
-        ) : undefined
-      }
+      refreshControl={refreshControl}
       {...(keyboard && {
         keyboardShouldPersistTaps: "handled" as const,
         keyboardDismissMode:

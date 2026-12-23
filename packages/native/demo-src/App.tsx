@@ -27,6 +27,7 @@ import { Booking, Calendar } from "./Booking";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
 import { Colors } from "./Colors";
+import { Feed } from "./Feed";
 import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
 import { Inputs } from "./Inputs";
@@ -173,7 +174,8 @@ export function App({
     | "gallery"
     | "colors"
     | "reorder"
-    | "scopes";
+    | "scopes"
+    | "feed";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -204,6 +206,8 @@ export function App({
           <Photos open={screen === "photo-viewer"} />
         ) : screen === "scopes" ? (
           <Scopes />
+        ) : screen === "feed" ? (
+          <Feed />
         ) : screen === "reorder" ? (
           <Reorder />
         ) : screen === "colors" ? (
