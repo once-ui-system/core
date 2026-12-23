@@ -19,6 +19,11 @@ export interface SchemaProps {
   datePublished?: string;
   dateModified?: string;
   image?: string;
+  /**
+   * The organization's logo, as a path on `baseURL` or a full URL. Google shows
+   * it beside the name in search. Read only with `as="organization"`.
+   */
+  logo?: string;
   sameAs?: string[];
   author?: {
     name: string;
@@ -47,17 +52,19 @@ export function Schema({
   datePublished,
   dateModified,
   image,
+  logo,
   sameAs = [],
   author,
 }: SchemaProps) {
   const normalizedBaseURL = baseURL.endsWith("/") ? baseURL.slice(0, -1) : baseURL;
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
-  // An absolute image (a CDN) is used as is; only a path is put on baseURL.
+  // An absolute URL (a CDN) is used as is; only a path is put on baseURL.
+  const absolute = (src: string) =>
+    /^https?:\/\//.test(src) ? src : `${normalizedBaseURL}${src.startsWith("/") ? src : `/${src}`}`;
+
   const imageUrl = image
-    ? /^https?:\/\//.test(image)
-      ? image
-      : `${normalizedBaseURL}${image.startsWith("/") ? image : `/${image}`}`
+    ? absolute(image)
     : // The same default route Meta.generate uses; `/og` was never served.
       `${normalizedBaseURL}${buildOgRouteUrl(DEFAULT_OG_ROUTES.generate, { title })}`;
 
@@ -82,6 +89,7 @@ export function Schema({
     schema.name = title;
     schema.description = description;
     schema.image = imageUrl;
+    if (logo) schema.logo = absolute(logo);
   } else {
     schema.headline = title;
     schema.description = description;

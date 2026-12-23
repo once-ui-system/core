@@ -2040,8 +2040,9 @@ function stateIssues(source) {
   const has = (re) => re.test(source);
   // Next's request APIs (`await cookies()`, `await params`) read the request,
   // not data: a layout restoring the sidebar from its cookie has no states.
+  // Neither does a page that only waits for its language and its words.
   const awaitsData =
-    /\bawait\s+(?!(?:cookies|headers|draftMode)\(\)|(?:props\.)?(?:params|searchParams)\b)/.test(
+    /\bawait\s+(?!(?:cookies|headers|draftMode|connection|getLocale|requestLocale)\(\)|(?:getTranslations|getMessages)\(|(?:props\.)?(?:params|searchParams)\b)/.test(
       source,
     );
   const asyncData =

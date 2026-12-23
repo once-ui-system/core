@@ -237,4 +237,32 @@ describe("Table interaction", () => {
     );
     await expectNoAxeViolations(container);
   });
+
+  it("ticks a row without clicking it, beside the box too", async () => {
+    const onRowClick = vi.fn();
+    const onSelectedChange = vi.fn();
+    render(
+      <Table
+        rows={[{ id: "a", name: "Ana" }]}
+        columns={[{ key: "name", header: "Name" }]}
+        getRowId={(row) => row.id}
+        selectable
+        onSelectedChange={onSelectedChange}
+        onRowClick={onRowClick}
+      />,
+      { wrapper },
+    );
+    const box = screen.getByRole("checkbox", { name: "Select row" });
+    await userEvent.click(box);
+    expect(box).toBeChecked();
+    expect(onSelectedChange).toHaveBeenCalledTimes(1);
+    await userEvent.click(box.closest("td") as HTMLElement);
+    box.focus();
+    await userEvent.keyboard(" ");
+    expect(box).not.toBeChecked();
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByText("Ana"));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
 });

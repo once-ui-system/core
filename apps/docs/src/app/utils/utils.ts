@@ -23,6 +23,11 @@ interface Post {
     exportName?: string | false;
     /** Whether this can be installed today. Filled from npm, see product/published.ts. */
     status?: Availability;
+    /**
+     * Kept out of search and the sitemap: a page that only says where a
+     * merged component went. Its links are still followed.
+     */
+    noindex?: boolean;
   };
 }
 
@@ -89,6 +94,7 @@ export function getPages(customPath = ["src", "content"]): Post[] {
             updatedAt: attributes.updatedAt || '',
             image: attributes.image,
             exportName: attributes.export,
+            noindex: attributes.noindex === true,
             // Priority: 1. Frontmatter order, 2. meta.json order, 3. undefined
             order: attributes.order !== undefined ? Number(attributes.order) : (metaOrder !== undefined ? Number(metaOrder) : undefined),
           },

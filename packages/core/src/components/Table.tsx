@@ -1197,7 +1197,11 @@ function Table<T>({
         onClick={onRowClick ? () => onRowClick(entry.row, entry.index) : undefined}
       >
         {selectable && (
-          <td className={classNames(tableStyles.td, styles.selectCell)}>
+          // biome-ignore lint/a11y/useKeyWithClickEvents: stops a row click, it handles none itself
+          <td
+            className={classNames(tableStyles.td, styles.selectCell)}
+            onClick={(event) => event.stopPropagation()}
+          >
             <Checkbox
               aria-label={getRowLabel ? getRowLabel(entry.row) : text.selectRow}
               checked={isSelected}
