@@ -541,6 +541,10 @@ export function CartesianPlot({
   const valueTickAt = (t: number) => value(t);
   const gridH = horizontal ? centres : ticks.map(valueTickAt);
   const gridV = horizontal ? ticks.map(valueTickAt) : catTicks.map((t) => t.line);
+  // The vertical lines stop under a legend at the top, in the room kept clear
+  // for it, so they never run through its words.
+  const gridTop =
+    legend.display && legend.position.startsWith("top") ? plot.y + padTop : plot.y;
   const valueLabel = (t: number) => (format.axis ? format.axis(t) : String(t));
 
   // Thresholds: bands behind the data, lines over it, each labelled in the plot.
@@ -695,7 +699,7 @@ export function CartesianPlot({
           {(grid === "x" || grid === "both") &&
             gridV.map((x, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: grid lines have no id but their place.
-              <line key={`v${i}`} x1={x} x2={x} y1={plot.y} y2={plotBottom} />
+              <line key={`v${i}`} x1={x} x2={x} y1={gridTop} y2={plotBottom} />
             ))}
         </g>
         {bandLayer.length > 0 && <g clipPath={`url(#plot${id})`}>{bandLayer}</g>}
