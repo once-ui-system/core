@@ -93,20 +93,37 @@ export default function AppShellProof() {
     () =>
       typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
   );
-  const shown = useMemo<AppManifest>(
+  // ?theme=light|dark: the app.json's default theme, for screenshots of either.
+  const [theme] = useState(() =>
+    typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("theme"),
+  );
+  const chosen = useMemo<AppManifest>(
     () =>
       launcher && manifest.phone
         ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
         : logo
-        ? withChildren(manifest)
-        : bar && manifest.phone
-          ? {
-              ...manifest,
-              phone: { ...manifest.phone, topBar: ["help", "account"] },
-              slots: { ...manifest.slots, "main.header": "PhoneBar" },
-            }
-          : manifest,
+          ? withChildren(manifest)
+          : bar && manifest.phone
+            ? {
+                ...manifest,
+                phone: { ...manifest.phone, topBar: ["help", "account"] },
+                slots: { ...manifest.slots, "main.header": "PhoneBar" },
+              }
+            : manifest,
     [bar, logo, launcher],
+  );
+  const shown = useMemo<AppManifest>(
+    () =>
+      (theme === "light" || theme === "dark") && chosen.appearance?.theme
+        ? {
+            ...chosen,
+            appearance: {
+              ...chosen.appearance,
+              theme: { ...chosen.appearance.theme, default: theme },
+            },
+          }
+        : chosen,
+    [chosen, theme],
   );
   const page = resolveAppNav(manifest, { pathname, workspace: current, role }).items.find(
     (item) => item.selected,

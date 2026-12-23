@@ -26,7 +26,7 @@ function factsOf(slug: string): PageFacts | null {
 
 const hasThumb = (stem: string) => fs.existsSync(path.join(THUMBS, `${stem}-dark.jpg`));
 
-function Thumbnail({ slug, title }: { slug: string; title: string }) {
+function Thumbnail({ slug, title, sizes }: { slug: string; title: string; sizes: string }) {
   const stem = thumbStem(slug);
   if (!hasThumb(stem)) {
     return (
@@ -43,7 +43,7 @@ function Thumbnail({ slug, title }: { slug: string; title: string }) {
             src={`/images/docs/catalog/${stem}-${theme}.jpg`}
             alt={`${title} preview`}
             aspectRatio="16 / 10"
-            sizes="(max-width: 768px) 50vw, 320px"
+            sizes={sizes}
           />
         </Column>
       ))}
@@ -51,43 +51,62 @@ function Thumbnail({ slug, title }: { slug: string; title: string }) {
   );
 }
 
+/** One tile: the rendered preview, then the name, its tag and the blurb. */
+function Tile({ slug, blurb, sizes }: { slug: string; blurb: string; sizes: string }) {
+  const facts = factsOf(slug);
+  if (!facts) return null;
+  return (
+    <Card
+      href={`/${slug}`}
+      direction="column"
+      radius="l"
+      padding="4"
+      gap="4"
+      fillWidth
+      background="surface"
+      border
+    >
+      <Thumbnail slug={slug} title={facts.title} sizes={sizes} />
+      <Column fillWidth gap="2" paddingX="12" paddingTop="8" paddingBottom="12">
+        <Row gap="8" vertical="center">
+          <Text textVariant="label-strong-m" onBackground="neutral-strong">
+            {facts.title}
+          </Text>
+          {facts.navTag && facts.navTag !== "Update" && (
+            <Tag size="s" tone={facts.navTag === "Preview" ? "info" : "brand"}>
+              {facts.navTag}
+            </Tag>
+          )}
+        </Row>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
+          {blurb}
+        </Text>
+      </Column>
+    </Card>
+  );
+}
+
 function Group({ group }: { group: CatalogGroup }) {
+  if (group.featured) {
+    // The group that shows what ships: its lead across the row, the rest two
+    // to a row, from thumbnails rendered at twice the size.
+    const [lead, ...rest] = group.items;
+    return (
+      <Column fillWidth gap="12">
+        {lead && <Tile {...lead} sizes="(max-width: 768px) 100vw, 720px" />}
+        <Grid fillWidth columns="2" gap="12" s={{ columns: "1" }}>
+          {rest.map((item) => (
+            <Tile key={item.slug} {...item} sizes="(max-width: 768px) 100vw, 360px" />
+          ))}
+        </Grid>
+      </Column>
+    );
+  }
   return (
     <Grid fillWidth columns="3" gap="12" m={{ columns: "2" }} s={{ columns: "1" }}>
-      {group.items.map(({ slug, blurb }) => {
-        const facts = factsOf(slug);
-        if (!facts) return null;
-        return (
-          <Card
-            key={slug}
-            href={`/${slug}`}
-            direction="column"
-            radius="l"
-            padding="4"
-            gap="4"
-            fillWidth
-            background="surface"
-            border
-          >
-            <Thumbnail slug={slug} title={facts.title} />
-            <Column fillWidth gap="2" paddingX="12" paddingTop="8" paddingBottom="12">
-              <Row gap="8" vertical="center">
-                <Text textVariant="label-strong-m" onBackground="neutral-strong">
-                  {facts.title}
-                </Text>
-                {facts.navTag && facts.navTag !== "Update" && (
-                  <Tag size="s" tone={facts.navTag === "Preview" ? "info" : "brand"}>
-                    {facts.navTag}
-                  </Tag>
-                )}
-              </Row>
-              <Text textVariant="body-default-s" onBackground="neutral-weak">
-                {blurb}
-              </Text>
-            </Column>
-          </Card>
-        );
-      })}
+      {group.items.map((item) => (
+        <Tile key={item.slug} {...item} sizes="(max-width: 768px) 50vw, 320px" />
+      ))}
     </Grid>
   );
 }
