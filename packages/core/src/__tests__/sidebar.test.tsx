@@ -324,6 +324,24 @@ describe("Sidebar on a phone", () => {
     fireEvent.click(dashboard);
     expect(trigger.getAttribute("aria-expanded")).toBe("false");
   });
+
+  it("covers the screen with mobileSize full", async () => {
+    const user = userEvent.setup();
+    render(
+      <SidebarProvider>
+        <Sidebar aria-label="Workspace" mobileSize="full">
+          <SidebarHeader>Acme</SidebarHeader>
+        </Sidebar>
+        <SidebarTrigger />
+      </SidebarProvider>,
+      { wrapper: wrap },
+    );
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    expect(dialog.className).toMatch(/fullDrawer/);
+    expect(dialog.className).toMatch(/page-background/);
+    expect(dialog.className).not.toMatch(/radius-xl|shadow-xl|border-solid/);
+  });
 });
 
 describe("useSidebar", () => {

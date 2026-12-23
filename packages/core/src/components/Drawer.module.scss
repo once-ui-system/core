@@ -102,6 +102,12 @@
   outline: none;
 }
 
+/* A panel that runs under the notch pads its content; the close button is
+   placed from the panel's own edge, so it takes the same step. */
+.flushClose {
+  margin-top: var(--drawer-content-top, 0px);
+}
+
 /* Fade only: no travel across the screen for people who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .panel.panel {

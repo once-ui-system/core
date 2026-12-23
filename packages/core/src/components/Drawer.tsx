@@ -314,6 +314,7 @@ const Drawer = ({
                 zIndex={1}
                 radius="m"
                 background="overlay"
+                className={styles.flushClose}
               >
                 {closeButton}
               </Flex>

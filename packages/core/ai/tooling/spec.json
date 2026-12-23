@@ -7279,6 +7279,7 @@
     "railWidth": "number",
     "labels": "{ resize?: string; menu?: string }",
     "mobileSide": "\"left\" | \"bottom\"",
+    "mobileSize": "\"s\" | \"m\" | \"l\" | \"full\"",
     "defaultWidth": "number",
     "width": "number",
     "onWidthChange": "(width: number) => void",

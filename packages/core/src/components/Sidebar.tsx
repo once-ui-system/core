@@ -28,6 +28,14 @@ import { IconButton } from "./IconButton.js";
 import styles from "./Sidebar.module.scss";
 
 const SIDEBAR_LABELS = { resize: "Resize sidebar", menu: "Menu" };
+// The phone drawer at `mobileSize="full"`: a screen, not a floating sheet.
+const FULL_DRAWER = {
+  className: styles.fullDrawer,
+  background: "page",
+  border: undefined,
+  radius: undefined,
+  shadow: undefined,
+} as const;
 const TRIGGER_LABELS = {
   collapse: "Collapse sidebar",
   expand: "Expand sidebar",
@@ -263,6 +271,12 @@ interface SidebarProps
    * TabBarSidebarTrigger in a TabBar, so it rises from where it was opened.
    */
   mobileSide?: "left" | "bottom";
+  /**
+   * How large the drawer is on a phone: a `Drawer` size, or `"full"` to cover
+   * the screen edge to edge, for an app whose list is a screen of its own (a
+   * chat app's conversations). `"s"` by default, `"l"` for a bottom sheet.
+   */
+  mobileSize?: "s" | "m" | "l" | "full";
 }
 
 /**
@@ -323,6 +337,7 @@ function SidebarFrame({
   railWidth,
   labels,
   mobileSide = "left",
+  mobileSize,
   children,
   className,
   style,
@@ -472,9 +487,10 @@ function SidebarFrame({
         onClose={() => setMobileOpen(false)}
         swipeToClose
         side={mobileSide === "left" && rtlPage ? "right" : mobileSide}
-        size={mobileSide === "bottom" ? "l" : "s"}
+        size={mobileSize ?? (mobileSide === "bottom" ? "l" : "s")}
         title={menuLabel}
         flush
+        {...(mobileSize === "full" && FULL_DRAWER)}
       >
         <SidebarRailContext.Provider value={{ iconsOnly: false }}>
           <Column

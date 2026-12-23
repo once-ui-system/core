@@ -154,6 +154,7 @@ Mixins: CommonProps, LeafProps, TextProps.
 - railWidth, defaultWidth, width, minWidth, maxWidth?: number
 - labels?: { resize?: string; menu?: string }
 - mobileSide?: "left" | "bottom"
+- mobileSize?: "s" | "m" | "l" | "full"
 - onWidthChange?: (width: number) => void
 - onCollapsedChange?: (collapsed: boolean) => void
 - persist?: string
