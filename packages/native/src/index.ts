@@ -97,6 +97,7 @@ export {
   type Placement,
 } from "./components/DropdownWrapper";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
+export { type BaseColor, Fade, type FadeProps } from "./components/Fade";
 export { Feedback, type FeedbackProps } from "./components/Feedback";
 export {
   Field,
@@ -138,6 +139,11 @@ export {
   useIcons,
 } from "./components/Icon";
 export { IconButton, type IconButtonProps } from "./components/IconButton";
+export {
+  InfiniteScroll,
+  type InfiniteScrollLabels,
+  type InfiniteScrollProps,
+} from "./components/InfiniteScroll";
 export { InfoTip, type InfoTipProps } from "./components/InfoTip";
 export { InlineCode, type InlineCodeProps } from "./components/InlineCode";
 export {
