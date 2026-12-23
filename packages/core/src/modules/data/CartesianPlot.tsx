@@ -543,8 +543,7 @@ export function CartesianPlot({
   const gridV = horizontal ? ticks.map(valueTickAt) : catTicks.map((t) => t.line);
   // The vertical lines stop under a legend at the top, in the room kept clear
   // for it, so they never run through its words.
-  const gridTop =
-    legend.display && legend.position.startsWith("top") ? plot.y + padTop : plot.y;
+  const gridTop = legend.display && legend.position.startsWith("top") ? plot.y + padTop : plot.y;
   const valueLabel = (t: number) => (format.axis ? format.axis(t) : String(t));
 
   // Thresholds: bands behind the data, lines over it, each labelled in the plot.
