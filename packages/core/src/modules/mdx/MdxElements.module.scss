@@ -22,3 +22,9 @@
     opacity: 1;
   }
 }
+
+/* A quote in a chat message: a line on the side the text starts from. */
+.chatQuote {
+  padding-inline-start: var(--static-space-16);
+  border-inline-start: 2px solid var(--neutral-border-strong);
+}

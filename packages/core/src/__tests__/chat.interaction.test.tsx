@@ -309,6 +309,10 @@ describe("ChatMessageList interaction", () => {
     log.scrollTop = 100;
     fireEvent.scroll(log);
     const jump = screen.getByRole("button", { name: "Jump to latest" });
+    // The row has no height: aligned to its end the button keeps its own, and
+    // it is opaque over the messages.
+    expect(jump.closest('[aria-live="off"]')?.className).toMatch(/align-end/);
+    expect(jump.closest('[class*="neutral-background-weak"]')).not.toBeNull();
     await user.click(jump);
     expect(log.scrollTo).toHaveBeenCalledWith({ top: 1000, behavior: "smooth" });
     expect(screen.queryByRole("button", { name: "Jump to latest" })).toBeNull();

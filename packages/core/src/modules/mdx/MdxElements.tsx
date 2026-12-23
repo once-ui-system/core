@@ -25,6 +25,7 @@ import { SmartLink } from "../../components/SmartLink.js";
 import { Table } from "../../components/Table.js";
 import { Text } from "../../components/Text.js";
 import type { SpacingProps } from "../../interfaces.js";
+import cx from "../../utils/cx.js";
 import { CodeBlock } from "../code/CodeBlock.js";
 import styles from "./MdxElements.module.scss";
 import { MdxHeadingAnchor } from "./MdxHeadingAnchor.js";
@@ -236,7 +237,8 @@ export type MdxBlockQuoteProps = MdxElementProps<"blockquote"> & MdxSpacingProps
 
 /**
  * `> A quote` through `BlockQuote`. The quote's paragraphs stay `<p>`s, set in
- * the body text style rather than BlockQuote's heading style.
+ * the body text style rather than BlockQuote's heading style. At chat size it
+ * is a line down the side instead.
  */
 export function MdxBlockQuote(props: MdxBlockQuoteProps) {
   const size = props.size ?? "m";
@@ -261,6 +263,23 @@ export function MdxBlockQuote(props: MdxBlockQuoteProps) {
       child
     ),
   );
+
+  if (size === "s") {
+    // In a chat message a quote is an aside in the running text, not the
+    // article's centred pull quote.
+    return (
+      <Column
+        as="blockquote"
+        fillWidth
+        marginX="0"
+        className={cx(styles.chatQuote, rest.className)}
+        style={rest.style}
+        {...spacing}
+      >
+        {lines}
+      </Column>
+    );
+  }
 
   return (
     <BlockQuote className={rest.className} style={rest.style} {...spacing}>

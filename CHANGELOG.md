@@ -24,6 +24,7 @@ item (see `ROADMAP.md`, Week 4).
 - `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
 - `Schema` takes `logo` with `as="organization"`: the field Google reads for the logo beside a site's name. A path is put on `baseURL`.
 - `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.
+- `Sidebar` takes `mobileSize`: how large its drawer is on a phone. `"full"` covers the screen edge to edge, safe areas included, for an app whose list is a screen of its own.
 
 ### Changed
 
@@ -41,6 +42,8 @@ item (see `ROADMAP.md`, Week 4).
 - `once-ui-validate-ai-code` no longer asks for loading and error states on a server page that only awaits its locale or translations.
 - The typography docs say which variable sets body weight: `--font-body-weight-default`. `--font-weight-body-default` is a plain value no text class reads.
 - blocks: the Help and account menus in `AppShell` no longer draw a horizontal scrollbar on Windows, and stay readable beside a narrow rail.
+- `ChatMessageList`'s jump button sits above the bottom edge instead of being cut off by it, and has a background, so messages don't show through.
+- A quote in `Markdown` and `StreamingMarkdown` at chat size is a line down the side, not the article's centred pull quote with rules above and below.
 
 ## [3.8.0] - 2026-12-21
 
