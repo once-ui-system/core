@@ -35,7 +35,7 @@ import {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import classNames from "../internal/cx.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
@@ -755,15 +755,11 @@ export function AppShell({
             </SidebarHeader>
             <SidebarContent>
               <Nav density="compact" gap="4" tone="brand" aria-label={labels.nav}>
-                {nav.sections.map((section) =>
-                  section.label ? (
-                    <NavSection key={section.id} label={section.label}>
-                      {section.items.map(navRow)}
-                    </NavSection>
-                  ) : (
-                    <Fragment key={section.id}>{section.items.map(navRow)}</Fragment>
-                  ),
-                )}
+                {nav.sections.map((section) => (
+                  <NavSection key={section.id} label={section.label}>
+                    {section.items.map(navRow)}
+                  </NavSection>
+                ))}
               </Nav>
             </SidebarContent>
             <SidebarFooter>

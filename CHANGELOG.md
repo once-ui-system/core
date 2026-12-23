@@ -33,8 +33,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.
 - Breakpoint sizes (`m={{ maxWidth: "100%" }}`, `s={{ minHeight: "20rem" }}`, `aspectRatio`) are in the first paint. They were applied after hydration, so a phone drew the desktop size and then moved, in `HeroSection` and `CtaSection` too. `Flex` and `Grid` now write them as a class that reads the value inside the media query. Numbers and CSS lengths for spacing and offsets still wait for hydration; spacing tokens never did.
 - A `StyleScope` with its own `theme` keeps its `pageBackground`, `surfaceBackground` and seeds inside an app that sets them too. The app's rule used to win there.
+- `LineChart`, `BarChart` and `LineBarChart` with a legend at the top: the grid's vertical lines stop under the legend instead of running through its words.
+- `Table` with `selectable` and `onRowClick`: ticking a row no longer clicks it too, and neither does a press beside the box.
 - `once-ui-validate-ai-code` no longer asks for loading and error states on a server page that only awaits its locale or translations.
 - The typography docs say which variable sets body weight: `--font-body-weight-default`. `--font-weight-body-default` is a plain value no text class reads.
 - blocks: the Help and account menus in `AppShell` no longer draw a horizontal scrollbar on Windows, and stay readable beside a narrow rail.
