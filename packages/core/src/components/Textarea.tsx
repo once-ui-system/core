@@ -123,7 +123,6 @@ const Textarea = ({
   // As in Input: an xxs field has no room for a floating label.
   const compact = resolvedSize === "xxs";
   const shownPlaceholder = compact ? (placeholder ?? label) : placeholder;
-  const inset = compact ? "8" : "12";
   // `error` used to be accepted and ignored here. It now marks the field
   // invalid the way it does on `Input`, and so does an enclosing `Field`.
   const fieldInvalid = useFieldInvalid(id);
@@ -315,11 +314,7 @@ const Textarea = ({
           !grows && resize !== "none" && "radius-s-bottom-right",
         )}
       >
-        {prefix && (
-          <Row paddingLeft={inset} className={styles.prefix}>
-            {prefix}
-          </Row>
-        )}
+        {prefix && <Row className={styles.prefix}>{prefix}</Row>}
         <Column fillWidth padding="4">
           <textarea
             {...props}
@@ -396,11 +391,7 @@ const Textarea = ({
             </Row>
           )}
         </Column>
-        {suffix && (
-          <Row paddingRight={inset} className={styles.suffix}>
-            {suffix}
-          </Row>
-        )}
+        {suffix && <Row className={styles.suffix}>{suffix}</Row>}
       </Row>
       {showsErrorMessage && (
         <Row
