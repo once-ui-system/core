@@ -93,7 +93,7 @@ const OUTER: (keyof ViewStyle)[] = [
 ];
 
 /** A Flex style split between a scroll view and its content. */
-export function splitScrollStyle(style: ViewStyle) {
+export function splitScrollStyle(style: ViewStyle): { outer: ViewStyle; content: ViewStyle } {
   const outer: Writable<ViewStyle> = {};
   const content: Writable<ViewStyle> = {};
   for (const [key, value] of Object.entries(style)) {
@@ -131,8 +131,6 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
   if (hidden) return null;
 
   const { outer, content } = splitScrollStyle(style);
-  // A full-height column fills the view, so `vertical="center"` and empty states can center.
-  if (direction === "column") content.flexGrow = 1;
 
   return (
     <ScrollView
@@ -149,7 +147,8 @@ export const Scroller: RefComponent<ScrollerProps, ScrollerRef> = forwardRef<
       })}
       {...rest}
       style={[outer, userStyle]}
-      contentContainerStyle={content}
+      // A full-height column fills the view, so `vertical="center"` and empty states can center.
+      contentContainerStyle={horizontal ? content : [content, { flexGrow: 1 }]}
     >
       {wrapText(children)}
     </ScrollView>
