@@ -61,9 +61,7 @@ export function Schema({
 
   // An absolute URL (a CDN) is used as is; only a path is put on baseURL.
   const absolute = (src: string) =>
-    /^https?:\/\//.test(src)
-      ? src
-      : `${normalizedBaseURL}${src.startsWith("/") ? src : `/${src}`}`;
+    /^https?:\/\//.test(src) ? src : `${normalizedBaseURL}${src.startsWith("/") ? src : `/${src}`}`;
 
   const imageUrl = image
     ? absolute(image)
