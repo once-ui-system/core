@@ -58,6 +58,19 @@ describe("Schema", () => {
     expect(readSchema(container).json.image).toBe("https://cdn.example.com/cover.png");
   });
 
+  it("writes the logo of an organization, and only there", () => {
+    const { container, rerender } = render(
+      <Schema {...base} as="organization" logo="/trademarks/icon.png" />,
+    );
+    expect(readSchema(container).json.logo).toBe("https://site.com/trademarks/icon.png");
+    rerender(<Schema {...base} as="organization" logo="https://cdn.example.com/icon.png" />);
+    expect(readSchema(container).json.logo).toBe("https://cdn.example.com/icon.png");
+    rerender(<Schema {...base} as="organization" />);
+    expect(readSchema(container).json).not.toHaveProperty("logo");
+    rerender(<Schema {...base} as="website" logo="/trademarks/icon.png" />);
+    expect(readSchema(container).json).not.toHaveProperty("logo");
+  });
+
   it("adds author and drops empty sameAs entries", () => {
     const { container } = render(
       <Schema
