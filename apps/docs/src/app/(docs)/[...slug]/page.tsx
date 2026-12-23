@@ -34,6 +34,9 @@ const SEARCH_KIND: Record<string, string> = {
   modules: "React module",
   hooks: "React hook",
   contexts: "React provider",
+  // App building blocks moved here from components in Dec 2026; their titles
+  // keep the kind they ranked with.
+  apps: "React component",
 };
 
 export async function generateMetadata({
