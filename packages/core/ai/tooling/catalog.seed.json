@@ -1146,6 +1146,11 @@
     "tags": ["feedback", "layout"],
     "pairsWith": ["Column", "Spinner", "Table"]
   },
+  "QuoteShare": {
+    "purpose": "Toolbar over selected article text: copy or share it as a quote",
+    "tags": ["content", "action"],
+    "pairsWith": ["HeadingNav"]
+  },
   "Scroller": {
     "purpose": "Scrolling row with arrows and fades; track props make a carousel track, auto a marquee (2.x AutoScroll)",
     "tags": ["layout"],

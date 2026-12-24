@@ -10,6 +10,7 @@ import type { DatePickerLabels } from "../components/DatePicker.js";
 import type { OTPInputLabels } from "../components/OTPInput.js";
 import type { PaginationLabels } from "../components/Pagination.js";
 import type { PhotoViewerLabels } from "../components/PhotoViewer.js";
+import type { QuoteShareLabels } from "../components/QuoteShare.js";
 import type { SchematicLabels } from "../components/Schematic.js";
 import type { ScrollerLabels } from "../components/Scroller.js";
 import type { SelectLabels } from "../components/Select.js";
@@ -55,6 +56,7 @@ export interface LocaleLabels {
   /** Pagination, and the pager a Table draws. */
   pagination?: Partial<PaginationLabels>;
   photoViewer?: PhotoViewerLabels;
+  quoteShare?: QuoteShareLabels;
   richTextEditor?: Partial<RichTextEditorLabels>;
   /** Written out, as `map`: the scene's module reaches three, an optional peer. */
   scene?: { scene?: string; unavailable?: string };

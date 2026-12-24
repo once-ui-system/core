@@ -173,6 +173,14 @@ export const fr: LocaleLabels = {
     error: "Impossible de charger cette photo",
     retry: "Réessayer",
   },
+  quoteShare: {
+    toolbar: "Partager la citation",
+    copy: "Copier la citation",
+    share: "Partager la citation",
+    copied: "Citation copiée",
+    copyFailed: "Impossible de copier la citation",
+    hint: "Appuyez sur Tab pour partager le texte sélectionné",
+  },
   richTextEditor: {
     toolbar: "Mise en forme",
     bold: "Gras",
