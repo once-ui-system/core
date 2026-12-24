@@ -344,14 +344,11 @@ export function OAuthConsentNotice({
         // Feedback's own title is a level 2 heading, and this one is the page's.
         <Feedback tone="danger">
           <Column fillWidth gap="2">
-            <Heading
-              as="h1"
-              textVariant="heading-strong-xs"
-              onBackground="danger-medium"
-              paddingY="4"
-            >
-              {title}
-            </Heading>
+            <Row paddingY="4">
+              <Heading as="h1" textVariant="heading-strong-xs" onBackground="danger-medium">
+                {title}
+              </Heading>
+            </Row>
             {description && (
               <Text marginBottom="2" textVariant="body-default-s" onBackground="danger-strong">
                 {description}
