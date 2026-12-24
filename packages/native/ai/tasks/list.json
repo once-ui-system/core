@@ -15,7 +15,9 @@
     "Line",
     "Icon",
     "Button",
-    "Dialog"
+    "Dialog",
+    "EmptyState",
+    "InfiniteScroll"
   ],
   "example": "examples/list.tsx",
   "gotchas": [
@@ -33,7 +35,8 @@
     "rows": "Each row a Card direction=\"row\" with radius=\"none\" border=\"transparent\" background=\"transparent\", paddingX=\"20\" paddingY=\"12\": Avatar or icon, a Column flex={1} of a truncated label-strong-m and a body-default-s subline, the value and a size=\"s\" Tag at the end",
     "chrome": "Title, search and filter above the FlatList, not inside it, with a Line under them",
     "search": "Input type=\"search\" size=\"s\" with a search Icon as prefix; the filter a SegmentedControl of two to four options",
-    "empty": "ListEmptyComponent: an icon, one line of text and the action that fills or resets the list",
-    "refresh": "RefreshControl tinted with theme.color(\"neutral-on-background-weak\")"
+    "empty": "ListEmptyComponent is an EmptyState size=\"s\": an icon, a title and the action that fills or resets the list",
+    "refresh": "RefreshControl tinted with theme.color(\"neutral-on-background-weak\")",
+    "paging": "When the list comes from a server a page at a time, InfiniteScroll in place of FlatList: loadMore, onRefresh and ListEmptyComponent are its props"
   }
 }

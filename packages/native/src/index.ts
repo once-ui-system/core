@@ -127,6 +127,7 @@ export {
 export { Form, type FormColumns, type FormProps } from "./components/Form";
 export { useFormPending } from "./components/FormContext";
 export { Grid, type GridBreakpointProps, type GridProps, type GridSize } from "./components/Grid";
+export { HoverCard, type HoverCardProps } from "./components/HoverCard";
 export {
   type BuiltInIconName,
   Icon,

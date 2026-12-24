@@ -41,6 +41,7 @@
   "FormErrorSummary": {"purpose":"Every error in a form in one alert, after a failed submit."},
   "Grid": {"purpose":"Children in equal columns, `gap` apart both ways."},
   "Heading": {"purpose":"A heading, heading-strong-l by default and announced as a header"},
+  "HoverCard": {"purpose":"A profile or link preview beside its trigger."},
   "Icon": {"purpose":"One of the built-in icons, or one registered with `IconProvider`."},
   "IconButton": {"purpose":"A square button holding one icon."},
   "IconProvider": {"purpose":"Adds to or replaces the built-in icons, by name."},

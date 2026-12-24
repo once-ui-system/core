@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, Column, Fade, Heading, InfiniteScroll, Row, Tag, Text } from "../src";
+import { Avatar, Column, Fade, Heading, HoverCard, InfiniteScroll, Row, Tag, Text } from "../src";
 
 const GUESTS = ["Ingrid Moen", "Tom Reyes", "Aya Sato", "Noah Lind", "Clara Voss", "Eli Hart"];
 const page = (from: number) =>
@@ -40,7 +40,33 @@ export function Feed() {
               gap="12"
               vertical="center"
             >
-              <Avatar size="m" value={row.name[0]} />
+              <HoverCard
+                placement="bottom-start"
+                trigger={<Avatar size="m" value={row.name[0]} testID={`guest-${row.id}`} />}
+              >
+                <Column
+                  padding="16"
+                  gap="16"
+                  radius="l"
+                  background="page"
+                  border="neutral-alpha-medium"
+                  width={280}
+                >
+                  <Row gap="12" vertical="center">
+                    <Avatar size="l" value={row.name[0]} />
+                    <Column flex={1}>
+                      <Text textVariant="heading-strong-s">{row.name}</Text>
+                      <Text textVariant="body-default-s" onBackground="neutral-weak">
+                        Regular since 2024
+                      </Text>
+                    </Column>
+                  </Row>
+                  <Row gap="8" wrap>
+                    <Tag tone="neutral" label="Window table" />
+                    <Tag tone="neutral" label="No nuts" />
+                  </Row>
+                </Column>
+              </HoverCard>
               <Column flex={1}>
                 <Text textVariant="label-strong-m">{row.name}</Text>
                 <Text textVariant="body-default-s" onBackground="neutral-weak">

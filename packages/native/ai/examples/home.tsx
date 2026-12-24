@@ -17,13 +17,14 @@ import {
   type IconName,
   ProgressBar,
   Row,
+  Scroller,
   Skeleton,
+  StatTile,
   Tag,
   Text,
   useToast,
 } from "@once-ui-system/native";
 import { useState } from "react";
-import { ScrollView } from "react-native";
 
 const STAMPS_PER_REWARD = 10;
 
@@ -62,17 +63,6 @@ function StampCard({ stamps, onShowCode }: { stamps: number; onShowCode: () => v
   );
 }
 
-function StatTile({ label, value }: { label: string; value: string }) {
-  return (
-    <Column flex={1} background="surface" border radius="l" padding="16" gap="4">
-      <Text textVariant="label-default-s" onBackground="neutral-weak">
-        {label}
-      </Text>
-      <Text textVariant="display-strong-xs">{value}</Text>
-    </Column>
-  );
-}
-
 function HomeSkeleton() {
   return (
     <Column paddingX="20" paddingY="24" gap="24">
@@ -102,59 +92,57 @@ export function HomeScreen({ loading = false }: { loading?: boolean }) {
       {loading ? (
         <HomeSkeleton />
       ) : (
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-          <Column paddingX="20" paddingY="24" gap="24">
-            <Row gap="12" vertical="center">
-              <Avatar value="AK" size="l" />
-              <Column flex={1} gap="2">
-                <Text textVariant="body-default-s" onBackground="neutral-weak">
-                  Good morning
-                </Text>
-                <Heading textVariant="heading-strong-l">Anna</Heading>
-              </Column>
-              <IconButton icon="bell" variant="tertiary" aria-label="Notifications" />
-            </Row>
-
-            <StampCard stamps={stamps} onShowCode={() => setCodeOpen(true)} />
-
-            <Row gap="12">
-              <StatTile label="Visits this month" value="12" />
-              <StatTile label="Rewards earned" value="3" />
-            </Row>
-
-            <Column gap="12">
-              <Heading textVariant="heading-strong-m">For you</Heading>
-              {REWARDS.map((reward) => (
-                <Card
-                  key={reward.id}
-                  direction="row"
-                  padding="16"
-                  gap="12"
-                  vertical="center"
-                  onPress={() => addToast({ tone: "success", message: `${reward.title} saved` })}
-                >
-                  <Column width="40" height="40" radius="m" center background="brand-alpha-weak">
-                    <Icon name={reward.icon} onBackground="brand-strong" />
-                  </Column>
-                  <Column flex={1} gap="2">
-                    <Text textVariant="label-strong-m">{reward.title}</Text>
-                    <Text textVariant="body-default-s" onBackground="neutral-weak">
-                      {reward.detail}
-                    </Text>
-                  </Column>
-                  <Icon name="chevronRight" onBackground="neutral-weak" />
-                </Card>
-              ))}
-            </Column>
-
-            <Column gap="8">
-              <Text textVariant="label-default-s" onBackground="neutral-weak">
-                Gold status
+        <Scroller direction="column" flex={1} paddingX="20" paddingY="24" gap="24">
+          <Row gap="12" vertical="center">
+            <Avatar value="AK" size="l" />
+            <Column flex={1} gap="2">
+              <Text textVariant="body-default-s" onBackground="neutral-weak">
+                Good morning
               </Text>
-              <ProgressBar value={64} showLabel={false} />
+              <Heading textVariant="heading-strong-l">Anna</Heading>
             </Column>
+            <IconButton icon="bell" variant="tertiary" aria-label="Notifications" />
+          </Row>
+
+          <StampCard stamps={stamps} onShowCode={() => setCodeOpen(true)} />
+
+          <Row gap="12">
+            <StatTile flex={1} label="Visits this month" value="12" />
+            <StatTile flex={1} label="Rewards earned" value="3" />
+          </Row>
+
+          <Column gap="12">
+            <Heading textVariant="heading-strong-m">For you</Heading>
+            {REWARDS.map((reward) => (
+              <Card
+                key={reward.id}
+                direction="row"
+                padding="16"
+                gap="12"
+                vertical="center"
+                onPress={() => addToast({ tone: "success", message: `${reward.title} saved` })}
+              >
+                <Column width="40" height="40" radius="m" center background="brand-alpha-weak">
+                  <Icon name={reward.icon} onBackground="brand-strong" />
+                </Column>
+                <Column flex={1} gap="2">
+                  <Text textVariant="label-strong-m">{reward.title}</Text>
+                  <Text textVariant="body-default-s" onBackground="neutral-weak">
+                    {reward.detail}
+                  </Text>
+                </Column>
+                <Icon name="chevronRight" onBackground="neutral-weak" />
+              </Card>
+            ))}
           </Column>
-        </ScrollView>
+
+          <Column gap="8">
+            <Text textVariant="label-default-s" onBackground="neutral-weak">
+              Gold status
+            </Text>
+            <ProgressBar value={64} showLabel={false} />
+          </Column>
+        </Scroller>
       )}
 
       <Dialog
