@@ -1085,6 +1085,11 @@
     "tags": ["form", "settings"],
     "pairsWith": ["RadioButton", "Form", "Setting"]
   },
+  "ReadingProgress": {
+    "purpose": "Thin top bar that fills as an article is read",
+    "tags": ["navigation", "content"],
+    "pairsWith": ["HeadingNav"]
+  },
   "Reaction": {
     "purpose": "One emoji or image reaction with its own gesture (beat, nod…)",
     "tags": ["social", "effect"],

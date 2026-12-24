@@ -76,6 +76,7 @@ export * from "./ProgressBar.js";
 export * from "./PullToRefresh.js";
 export * from "./RadioButton.js";
 export * from "./RadioGroup.js";
+export * from "./ReadingProgress.js";
 export * from "./Row.js";
 export * from "./Schematic.js";
 export * from "./Scroller.js";

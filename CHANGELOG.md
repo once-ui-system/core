@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `ReadingProgress`: a thin bar along the top of the window that fills as an article is read. `target` (a ref or a selector) says what the article is, so comments and related posts below it don't count; without it the whole page does. It follows the reading direction and is hidden from screen readers.
 - `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
 - `Schema` takes `logo` with `as="organization"`: the field Google reads for the logo beside a site's name. A path is put on `baseURL`.
 - `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.

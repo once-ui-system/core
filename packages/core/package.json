@@ -377,6 +377,10 @@
       "types": "./dist/components/RadioGroup.d.ts",
       "default": "./dist/components/RadioGroup.js"
     },
+    "./components/ReadingProgress": {
+      "types": "./dist/components/ReadingProgress.d.ts",
+      "default": "./dist/components/ReadingProgress.js"
+    },
     "./components/Row": {
       "types": "./dist/components/Row.d.ts",
       "default": "./dist/components/Row.js"

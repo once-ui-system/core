@@ -78,6 +78,7 @@
   "./components/PullToRefresh": 28973,
   "./components/RadioButton": 46615,
   "./components/RadioGroup": 48128,
+  "./components/ReadingProgress": 8990,
   "./components/Row": 8174,
   "./components/Schematic": 3976,
   "./components/Scroller": 49411,
