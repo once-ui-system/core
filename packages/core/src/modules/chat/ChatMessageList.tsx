@@ -242,7 +242,14 @@ const ChatMessageList = ({
     >
       {stack ? stackMessages(children, stackWithin) : children}
       {showJump && away && (
-        <Row fillWidth horizontal="center" vertical="end" aria-live="off" data-chat-jump="" className={styles.jump}>
+        <Row
+          fillWidth
+          horizontal="center"
+          vertical="end"
+          aria-live="off"
+          data-chat-jump=""
+          className={styles.jump}
+        >
           {/* The secondary button is see-through, and messages scroll under it. */}
           <Column position="relative" background="neutral-weak" radius="m" shadow="m">
             <IconButton
