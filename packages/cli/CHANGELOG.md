@@ -6,12 +6,24 @@ Changes to `@once-ui-system/cli`. Releases are tagged `cli-vX.Y.Z`.
 
 ### Security
 
+- What the server or the registry sends is checked before it names a file, a URL or a
+  line of code: `brand new`'s candidate numbers, the version `migrate` downloads its
+  codemod for, and the seed `brand pull` writes into `once-ui.config`.
+
 - **tar 8.** The CLI's only dependency moves from tar 7, which has 19 high advisories,
   to tar 8.1. tar 8 needs Node 22, so the CLI now requires Node 22 or later. `create`
   now extracts the scaffold by passing the response stream to tar as `input`.
 
+### Fixed
+
+- `once-ui login` on Windows opens the whole link. `cmd` cut it at the first `&`, so
+  the page said the link had expired.
+
 ### Added
 
+- **`once-ui create --without newsletter`** leaves out a slice a surface brings by
+  default. The Stack builder already wrote it into the command it hands out, which the
+  CLI refused as an unknown option.
 - **`once-ui create --payments managed|direct`** picks how the billing slice sells:
   Stripe Managed Payments (the default, Stripe is the merchant of record and handles
   tax) or `direct`, your own Stripe account and your own tax.

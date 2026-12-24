@@ -41,6 +41,14 @@ interface NavGroupProps extends Omit<React.ComponentProps<typeof Row>, "title" |
   badge?: number | ReactNode;
   /** A dot at the end of the header, for unread with no number worth showing. */
   indicator?: boolean;
+  /**
+   * `accordion` expands the rows under the header; `flyout` opens them in a
+   * menu beside the row, which gets a chevron. Left out, the Nav's `groups`.
+   * A collapsed Nav always uses the menu.
+   */
+  display?: "accordion" | "flyout";
+  /** With `flyout`: `"click"` or `"hover"` (a tap on touch). Left out, the Nav's `groupsOpenOn`, else click. */
+  openOn?: "click" | "hover";
 }
 
 /**
@@ -74,9 +82,13 @@ const NavGroup = ({
   selected = false,
   badge,
   indicator,
+  display: ownDisplay,
+  openOn: ownOpenOn,
   ...row
 }: NavGroupProps) => {
-  const { variant, rail, sizes, collapsed, density, tone } = useNavStyle();
+  const { variant, rail, sizes, collapsed, density, tone, groups, groupsOpenOn } = useNavStyle();
+  const flyout = (ownDisplay ?? groups) === "flyout";
+  const openOn = ownOpenOn ?? groupsOpenOn ?? "click";
   const emphasis = variant !== "solid";
   const [openState, setOpen] = useControllableState({
     value: open,
@@ -100,7 +112,7 @@ const NavGroup = ({
     return () => el.removeEventListener("sortableopen", openForDrag);
   }, []);
 
-  if (collapsed) {
+  if (collapsed || flyout) {
     return (
       <Row ref={rootRef} fillWidth data-sortable-open="" {...row}>
         {/* fillWidth keeps the trigger to the rail's column, so its pill is
@@ -111,6 +123,7 @@ const NavGroup = ({
           placement="right-start"
           fillWidth
           minWidth={192}
+          openOn={collapsed ? "click" : openOn}
           trigger={
             <NavItem
               icon={icon}
@@ -118,6 +131,11 @@ const NavGroup = ({
               selected={selected}
               badge={badge}
               indicator={indicator}
+              suffix={
+                collapsed ? undefined : (
+                  <Icon name="chevronRight" size="xs" onBackground="neutral-weak" />
+                )
+              }
             />
           }
         >
@@ -130,7 +148,8 @@ const NavGroup = ({
               padding="4"
               aria-label={typeof label === "string" ? label : undefined}
             >
-              <NavSection label={label}>{children}</NavSection>
+              {/* Beside the rail the menu names its group; beside a labelled row it needn't. */}
+              {collapsed ? <NavSection label={label}>{children}</NavSection> : children}
             </Nav>
           </SidebarRailContext.Provider>
         </Dropdown>

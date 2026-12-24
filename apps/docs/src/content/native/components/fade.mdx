@@ -1,0 +1,51 @@
+---
+title: "Fade"
+summary: "A gradient from a background colour to clear for React Native: soften the edge of a scrolling list, or set text over a photo."
+updatedAt: "2026-12-23"
+docs: "once-ui/native/components/fade.mdx"
+github: "packages/native/src/components/Fade.tsx"
+navLabel: "Fade"
+navIcon: "components"
+status: "unreleased"
+---
+
+`Fade` paints a background colour that fades to clear. Lay it over the edge of a list so rows melt into the screen instead of being cut off, as with the [web Fade](/components/fade). Touches pass through it to whatever it covers.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, Fade, Scroller } from "@once-ui-system/native";
+
+export function Rows({ children }) {
+  return (
+    <Column flex={1} background="page">
+      <Scroller direction="column" flex={1} padding="16" gap="8">
+        {children}
+      </Scroller>
+      <Fade to="top" position="absolute" bottom="0" left="0" height={96} />
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Fade"
+  }
+]} />
+
+`to` names the clear end: a fade at the bottom of the screen goes `to="top"`. Set `base` to the background it sits on, for example `"surface"` inside a card.
+
+## With content
+
+Children sit on top of the gradient at full strength, so a heading or a button can live inside it. They still take touches.
+
+## API reference
+
+`Fade` takes every `Flex` prop, and fills the width by default.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `to` | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | Where it fades to. |
+| `base` | `BaseColor` | `"page"` | The solid end: `"page"`, `"surface"`, `"overlay"` or a color such as `"brand-weak"`. |
+| `pattern` | `{ display?: boolean; size?: SpacingToken }` | | A dot screen over the gradient. `size` is the space between dots, `"4"` by default. |
+
+The web's `blur` is not here: React Native has no backdrop blur of its own.

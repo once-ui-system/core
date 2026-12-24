@@ -18,7 +18,9 @@
   "onOpenChange": "(open: boolean) => void",
   "selected": "boolean = false",
   "badge": "number | ReactNode",
-  "indicator": "boolean"
+  "indicator": "boolean",
+  "display": "\"accordion\" | \"flyout\"",
+  "openOn": "\"click\" | \"hover\""
  },
  "tags": [
   "navigation"

@@ -388,6 +388,47 @@ const BREAKPOINT_SIZES = [
   ["maxHeight", "height"],
 ] as const;
 
+/** One breakpoint size as the value it writes, inline or in a custom property. */
+const breakpointSize = (value: unknown, axis: "width" | "height") =>
+  value === BELOW_HEADER ? BELOW_HEADER_VALUE : sizeValue(value, axis);
+
+const kebab = (property: string) => property.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+
+/**
+ * The sizes and `aspectRatio` of the breakpoint objects as CSS that needs no
+ * script: `m={{ maxWidth: "100%" }}` is `.m-set-max-width`, which reads the
+ * `--m-max-width` written beside it inside the media query. The client pass
+ * writes the same value inline, but only after hydration, so a phone painted
+ * the desktop size first and then moved.
+ *
+ * `steps` are the cascaded objects, widest first. A value a step only inherits
+ * is not repeated: the wider query still matches there. `xl` is the exception,
+ * a min-width query that no narrower width matches.
+ */
+export function breakpointSizes(
+  steps: readonly [breakpoint: string, props: object | undefined][],
+): { classes: string[]; style: Record<string, string> } {
+  const classes: string[] = [];
+  const style: Record<string, string> = {};
+  let wider: Record<string, string | undefined> = {};
+  for (const [breakpoint, step] of steps) {
+    if (!step) continue;
+    const props = step as Record<string, unknown>;
+    const values: Record<string, string | undefined> = {
+      aspectRatio: props.aspectRatio == null ? undefined : String(props.aspectRatio),
+    };
+    for (const [prop, axis] of BREAKPOINT_SIZES) values[prop] = breakpointSize(props[prop], axis);
+    for (const [prop, value] of Object.entries(values)) {
+      if (value === undefined || value === wider[prop]) continue;
+      const name = kebab(prop);
+      classes.push(`${breakpoint}-set-${name}`);
+      style[`--${breakpoint}-${name}`] = value;
+    }
+    wider = breakpoint === "xl" ? {} : values;
+  }
+  return { classes, style };
+}
+
 /**
  * The spacing props a breakpoint object writes inline when they are numbers,
  * and the properties each sets: the shorthand, then each side, then each axis
@@ -515,8 +556,7 @@ export function breakpointStyle(props: Record<string, unknown>): [string, unknow
   for (const [property, value] of breakpointBorderStyle(props)) add(property, value);
   add("aspectRatio", props.aspectRatio);
   for (const [prop, axis] of BREAKPOINT_SIZES) {
-    const value = props[prop];
-    add(prop, value === BELOW_HEADER ? BELOW_HEADER_VALUE : sizeValue(value, axis));
+    add(prop, breakpointSize(props[prop], axis));
   }
   for (const [prop, properties] of BREAKPOINT_SPACING) {
     const value = spacingValue(props[prop]);

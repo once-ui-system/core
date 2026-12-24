@@ -154,6 +154,7 @@ Mixins: CommonProps, LeafProps, TextProps.
 - railWidth, defaultWidth, width, minWidth, maxWidth?: number
 - labels?: { resize?: string; menu?: string }
 - mobileSide?: "left" | "bottom"
+- mobileSize?: "s" | "m" | "l" | "full"
 - onWidthChange?: (width: number) => void
 - onCollapsedChange?: (collapsed: boolean) => void
 - persist?: string
@@ -200,6 +201,8 @@ Mixins: CommonProps, LeafProps, TextProps.
 - rail?: boolean = true
 - collapsed, expandOnHover?: boolean = false
 - expandedWidth?: number | SpacingToken = 256
+- groups?: NavGroups
+- groupsOpenOn?: "click" | "hover"
 
 ### NavGroup
 - label, children: ReactNode
@@ -208,13 +211,15 @@ Mixins: CommonProps, LeafProps, TextProps.
 - defaultOpen, selected?: boolean = false
 - onOpenChange?: (open: boolean) => void
 - badge?: number | ReactNode
+- display?: "accordion" | "flyout"
+- openOn?: "click" | "hover"
 
 ### NavItem
 Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix?: ReactNode
+- prefix, suffix?: ReactNode
 - badge?: number | ReactNode
 - indicator?: boolean
 - truncate?: boolean = true
@@ -276,9 +281,13 @@ Mixins: LeafProps.
 - placeholder?: string
 - filter?: KbarFilter
 - labels?: KbarLabels
-- open?: boolean
+- open, tabs?: boolean
 - defaultOpen?: boolean = false
 - onOpenChange?: (open: boolean) => void
+- anchor?: "center" | "trigger" = center
+- shortcut?: boolean = true
+- queryItem?: (query: string) => KbarItem | null | undefined
+- preview?: (item: KbarItem) => ReactNode
 
 ### Dropdown
 - fillWidth, disabled, contents, closeAfterClick, handleArrowNavigation, open, nested, disableTriggerClick, alignSelected, sheet?: boolean
@@ -380,7 +389,7 @@ Mixins: LeafProps.
 - id: string
 - label, placeholder?: string
 - size?: FieldSize
-- error, focusRing, loading?: boolean = false
+- error, focusRing, glow, loading?: boolean = false
 - errorMessage, description, prefix, suffix?: ReactNode
 - corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"
 - variant?: "default" | "ghost" = default
@@ -569,7 +578,7 @@ type BorderStyle = "rounded" | "conservative" | "playful" | "sharp"
 type BreadcrumbItem = { label: ReactNode; href?: string; prefixIcon?: IconName }
 // type BuiltInIconName is one of these names, and only these:
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
-// type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
+// type ButtonHover is one of these strings: glow pulse pixel sweep rise shine
 // type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }
@@ -590,11 +599,12 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type KbarFilter = (items: KbarItem[], query: string) => KbarItem[]
-type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string }
-// type KbarLabels: optional strings dialog results noResults navigate goTo
+type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string; preview?: ReactNode }
+// type KbarLabels: optional strings dialog results noResults navigate goTo all tabs preview
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LogoSource = string | { light: string; dark: string; }
 type NavDensity = "normal" | "compact" | "spacious"
+type NavGroups = "accordion" | "flyout"
 type NavVariant = "solid" | "subtle" | "minimal"
 type NavigationLayout = "grid" | "row" | "column"
 // type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100

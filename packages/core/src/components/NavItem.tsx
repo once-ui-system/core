@@ -32,6 +32,8 @@ interface NavItemProps
   badge?: number | ReactNode;
   /** A dot at the end of the row, for unread with no number worth showing. */
   indicator?: boolean;
+  /** Any node at the very end of the row, after the badge: a chevron, a shortcut. Decorative. */
+  suffix?: ReactNode;
   /**
    * End a label too long for the row with an ellipsis, on one line. On by
    * default; `false` lets a long label overflow the row as before.
@@ -53,6 +55,7 @@ const NavItem = ({
   prefix,
   badge,
   indicator,
+  suffix,
   size,
   truncate = true,
   tone: ownTone,
@@ -62,7 +65,8 @@ const NavItem = ({
   const { variant, density, sizes, collapsed, tone: navTone } = useNavStyle();
   const tone = ownTone ?? navTone;
   // A number shows above 0, as it always did; any other badge shows unless empty.
-  const trailing = indicator || showsBadge(badge);
+  const hasSuffix = suffix !== undefined && suffix !== null && suffix !== false;
+  const trailing = indicator || showsBadge(badge) || hasSuffix;
   const selected = Boolean(toggle.selected);
   // `solid` keeps today's look: every row at full contrast, the current one
   // filled. The other two dim the rest and set the current row in strong.
@@ -138,7 +142,16 @@ const NavItem = ({
             label
           )}
         </Row>
-        {!collapsed && <NavTrailing badge={badge} indicator={indicator} />}
+        {!collapsed && (badge !== undefined || indicator || hasSuffix) && (
+          <Row gap="8" vertical="center">
+            <NavTrailing badge={badge} indicator={indicator} />
+            {hasSuffix && (
+              <Row vertical="center" aria-hidden="true">
+                {suffix}
+              </Row>
+            )}
+          </Row>
+        )}
       </Row>
     </ToggleButton>
   );

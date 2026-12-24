@@ -6,6 +6,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - collapseBelow?: Breakpoint | "always"
 - collapseAs?: "accordion" | "drill" = accordion
 - onClose?: () => void
+- panelTransition?: "scale" | "fade" | "slide" | "none"
 
 ## Types
 

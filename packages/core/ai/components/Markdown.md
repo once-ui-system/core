@@ -6,6 +6,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - caret?: boolean = true
 - breaks?: ParseMarkdownOptions["breaks"]
 - components?: Partial<MdxComponents>
+- allowImage?: (src: string) => boolean = isOwnPath
 - size?: ProseSize
 
 ## Types

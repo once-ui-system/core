@@ -86,13 +86,22 @@ function colorValue(value: string | undefined): string | null {
 const forTheme = (color: ThemeColor | undefined, theme: "light" | "dark") =>
   colorValue(typeof color === "string" ? color : color?.[theme]);
 
-const block = (selector: string, properties: Record<string, string>) => {
-  const body = Object.entries(properties)
+/**
+ * Declarations for custom properties. A name can come from a config's own keys
+ * (a font role, a scale's step), so it is checked as the values are: only
+ * plain `--name` properties are written.
+ */
+export const themeCssDeclarations = (properties: Record<string, unknown>): string =>
+  Object.entries(properties)
     .map(([property, value]) => {
-      const safe = themeCssValue(value);
+      const safe = /^--[\w-]+$/.test(property) ? themeCssValue(value) : null;
       return safe ? `${property}:${safe};` : "";
     })
     .join("");
+
+/** A rule holding {@link themeCssDeclarations}, or nothing when none is left. */
+export const themeCssBlock = (selector: string, properties: Record<string, unknown>): string => {
+  const body = themeCssDeclarations(properties);
   return body ? `${selector}{${body}}` : "";
 };
 
@@ -124,7 +133,10 @@ export function themeStyle({ seeds, scales, pageBackground, surfaceBackground }:
     const page = forTheme(pageBackground, theme);
     if (page) properties["--page-background"] = page;
     rules.push(
-      block(`html:root[data-theme="${theme}"],html:root ${themeSelector(theme)}`, properties),
+      themeCssBlock(
+        `html:root[data-theme="${theme}"],html:root ${themeSelector(theme)}`,
+        properties,
+      ),
     );
   }
 
@@ -134,7 +146,7 @@ export function themeStyle({ seeds, scales, pageBackground, surfaceBackground }:
     const surface = forTheme(surfaceBackground, theme);
     if (!surface) continue;
     rules.push(
-      block(
+      themeCssBlock(
         `html:root[data-surface="filled"][data-theme="${theme}"],html:root[data-surface="filled"] ${themeSelector(theme)}`,
         { "--surface-background": surface },
       ),
@@ -149,7 +161,7 @@ export function themeStyle({ seeds, scales, pageBackground, surfaceBackground }:
     for (const step of SCHEME_STEPS) {
       remap[`--function-${scheme}-${step}`] = `var(--scheme-${scheme}-${step})`;
     }
-    rules.push(block(`html:root[data-${scheme}="custom"] [data-theme]`, remap));
+    rules.push(themeCssBlock(`html:root[data-${scheme}="custom"] [data-theme]`, remap));
   }
 
   const schemes = (["brand", "accent", "neutral"] as const).filter(

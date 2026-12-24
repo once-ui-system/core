@@ -64,6 +64,11 @@ interface InputProps
    *  click too: `:focus-visible` always matches a field that takes keyboard
    *  input, however it was focused. */
   focusRing?: boolean;
+  /** A lit edge for the one field a page is about, such as a hero prompt: a
+   *  thin brand-to-accent light travels round the border, and on focus the
+   *  whole edge lights up, turns faster and blooms, in place of the darker
+   *  border. Quieter in light mode; still under reduced motion. */
+  glow?: boolean;
   characterCount?: boolean;
   cursor?: undefined | "interactive";
   /** Receives the field's text on every change, after the native `onChange`.
@@ -99,6 +104,7 @@ const Input = ({
   suffix,
   variant = "default",
   focusRing = false,
+  glow = false,
   characterCount,
   loading = false,
   // Consumed by `Form`, never rendered. Destructured so it cannot reach
@@ -130,7 +136,6 @@ const Input = ({
   // instead, unless the caller gave a placeholder of their own.
   const compact = resolvedSize === "xxs";
   const shownPlaceholder = compact ? (placeholder ?? label) : placeholder;
-  const inset = compact ? "8" : "12";
   // A `Field` around this input marks it invalid while its error shows, the
   // same as passing `error`; the message itself renders in the Field.
   const fieldInvalid = useFieldInvalid(id);
@@ -301,6 +306,7 @@ const Input = ({
           styles.base,
           variant === "ghost" && styles.ghost,
           focusRing && styles.focusRing,
+          glow && styles.glow,
           styles[resolvedSize],
           // Rounded like a Button of the same height: `radius-m` at xxs.
           corners === "none"
@@ -311,7 +317,7 @@ const Input = ({
         )}
       >
         {prefix && (
-          <Row paddingLeft={inset} className={styles.prefix} position="static">
+          <Row className={styles.prefix} position="static">
             {prefix}
           </Row>
         )}
@@ -355,7 +361,7 @@ const Input = ({
           {children}
         </Column>
         {characterCount && props.maxLength && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <Text
               textVariant="label-default-s"
               onBackground={
@@ -371,17 +377,17 @@ const Input = ({
           </Row>
         )}
         {loading && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <Spinner size="s" />
           </Row>
         )}
         {suffix && !loading && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             {suffix}
           </Row>
         )}
         {revealable && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <IconButton
               onClick={() => setRevealed((shown) => !shown)}
               variant="ghost"

@@ -42,6 +42,9 @@ export async function newBrand(
 
   const folder = await mkdtemp(join(tmpdir(), "once-ui-brand-"));
   for (const c of generation.candidates) {
+    // The number names the file, so nothing but a number may be in it.
+    if (!Number.isInteger(c.pick))
+      throw new CliError("once-ui.com sent a candidate it can't name.");
     await writeFile(join(folder, `candidate-${c.pick}.svg`), c.mark);
     if (c.wordmark) await writeFile(join(folder, `candidate-${c.pick}-wordmark.svg`), c.wordmark);
   }

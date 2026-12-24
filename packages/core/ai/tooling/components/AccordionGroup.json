@@ -11,11 +11,13 @@
  ],
  "props": {
   "items": "!AccordionItem[]",
-  "size": "CondensedTShirtSizes = m",
+  "variant": "\"split\" | \"cards\" | \"lines\" | \"outline\" = split",
+  "size": "CondensedTShirtSizes = variant === \"outline\" ? \"m\" : \"l\"",
   "autoCollapse": "boolean = true",
   "titleVariant": "TextVariant",
   "className": "string",
-  "style": "React.CSSProperties"
+  "style": "React.CSSProperties",
+  "textVariant": "TextVariant = variant === \"outline\" ? undefined : \"body-default-m\""
  },
  "tags": [
   "content",

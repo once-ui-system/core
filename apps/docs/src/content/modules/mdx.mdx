@@ -151,7 +151,7 @@ Ids are slugged from the text the same way Studio and this site do it: "Get star
 
 ## Markdown strings and AI answers
 
-`Markdown` renders a Markdown string through the same elements, with no parser to install: headings, paragraphs, lists, quotes, fenced code, GFM tables and strikethrough, links, images and bare URLs. It never renders raw HTML (tags stay text) and keeps only `http`, `https`, `mailto`, `tel` and relative link targets, so it is safe for text a model or a visitor wrote. Fenced code goes through `CodeBlock`, so install `prismjs` next to it (`npm install prismjs`); without it the page fails to build with "Can't resolve 'prismjs'".
+`Markdown` renders a Markdown string through the same elements, with no parser to install: headings, paragraphs, lists, quotes, fenced code, GFM tables and strikethrough, links, images and bare URLs. It never renders raw HTML (tags stay text) and keeps only `http`, `https`, `mailto`, `tel` and relative link targets, so it is safe for text a model or a visitor wrote. An image loads only from your own site: a path such as `/images/chart.png`, without a query. An image on another site becomes a link with its alt text, because a browser fetches images without a click, and text a model was talked into writing could send data out in an image's address. Pass `allowImage={(src) => src.startsWith("https://cdn.example.com/")}` for hosts you trust. A video or YouTube URL never plays. Fenced code goes through `CodeBlock`, so install `prismjs` next to it (`npm install prismjs`); without it the page fails to build with "Can't resolve 'prismjs'".
 
 In a chat, text should read like the messages around it. Inside a `ChatMessage`, `Markdown` uses the message's own size: body-s, the bubble's colour and line height, close spacing and short headings. Elsewhere, pass `size="s"` for the same, or `size="m"` to keep an article's look in a message.
 
@@ -198,7 +198,7 @@ Both take `components` to replace an element, as `createMdxComponents` does, and
     ["MdxComponents", "type", "-", "Tag keys typed against MDX's props; other keys are components used by name."],
     ["MdxElementProps", "type", "-", "The props MDX passes for an element: MdxElementProps<\"h2\">."],
     ["MdxHeading", "MdxHeadingProps", "-", "A heading with an id and an anchor link. Takes as: \"h1\" to \"h6\"."],
-    ["Markdown", "MarkdownProps", "-", "Renders a Markdown string: children, components, breaks, streaming, caret."],
+    ["Markdown", "MarkdownProps", "-", "Renders a Markdown string: children, components, allowImage, breaks, streaming, caret."],
     ["StreamingMarkdown", "StreamingMarkdownProps", "-", "Markdown with streaming on by default: safe half-written endings and an end caret."],
     ["parseMarkdown", "(source: string, options?: { partial?: boolean; breaks?: boolean }) => MarkdownBlock[]", "-", "The parser on its own, for a custom renderer."],
     ["safeHref", "(url: string) => string | null", "-", "The link check Markdown applies: null for javascript:, data: and other schemes."],

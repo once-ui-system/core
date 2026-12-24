@@ -63,6 +63,15 @@ const nextConfig = {
   },
   // Configure image optimization
   images: {
+    // Vercel bills every (source, width, format) the optimizer has not cached
+    // as a transformation plus a cache write. Next's default re-transforms
+    // each one after 4 hours and offers 15 widths. Our sources never change
+    // under the same URL (uploads get new names, public files ride a new
+    // deploy; a stale one can be cleared with `vercel cache invalidate
+    // --srcimg`), so a month-long cache and ten widths are safe, as on Aveiro.
+    minimumCacheTTL: 2678400, // 31 days
+    deviceSizes: [640, 828, 1200, 1920, 2560],
+    imageSizes: [32, 64, 128, 256, 384],
     ...(basePath && {
       loader: "custom",
       loaderFile: "./src/resources/imageLoader.js",

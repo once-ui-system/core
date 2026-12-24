@@ -9,6 +9,7 @@ import { Row } from "../../components/Row.js";
 import { Text } from "../../components/Text.js";
 import { ToggleButton } from "../../components/ToggleButton.js";
 import { useAdapters } from "../../contexts/AdapterProvider.js";
+import { useReducedMotion } from "../../hooks/useReducedMotion.js";
 import type { IconName } from "../../icons.js";
 import styles from "./MegaMenu.module.scss";
 import { MegaMenuAccordion } from "./MegaMenuAccordion.js";
@@ -59,6 +60,57 @@ export interface MegaMenuProps extends React.ComponentProps<typeof Flex> {
   collapseAs?: "accordion" | "drill";
   /** Called when a link in the collapsed menu is followed, to close the menu it sits in. */
   onClose?: () => void;
+  /**
+   * How the open panel changes when the pointer moves to another group.
+   * `"scale"` (the default) fades the new panel in from a little smaller once
+   * the old one has faded; `"fade"` crossfades the two at once; `"slide"`
+   * moves the content sideways in the direction you moved (the next group's
+   * slides in from the right, the previous one's from the left) while it
+   * crossfades; `"none"` swaps at once. Reduced motion always fades.
+   */
+  panelTransition?: "scale" | "fade" | "slide" | "none";
+}
+
+const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+
+/**
+ * One panel's style while the menu moves between groups. `offset` is where
+ * the panel sits relative to the open one: negative left of it, positive
+ * right, 0 for the open panel. `animate` is false when the menu first opens
+ * or closes, where only the surface animates.
+ */
+function panelMotion(
+  mode: NonNullable<MegaMenuProps["panelTransition"]>,
+  state: { active: boolean; exiting: boolean; offset: number; animate: boolean },
+): React.CSSProperties {
+  const { active, exiting, offset, animate } = state;
+  const opacity = active ? 1 : 0;
+  if (mode === "none" || !animate) {
+    return {
+      opacity,
+      transform: mode === "scale" && !active ? "scale(0.9)" : "none",
+      transition: mode === "none" ? "none" : "opacity 200ms ease",
+    };
+  }
+  if (mode === "fade") {
+    return { opacity, transform: "none", transition: `opacity 180ms ${EASE}` };
+  }
+  if (mode === "slide") {
+    const x = active ? 0 : Math.sign(offset) * 48;
+    return {
+      opacity,
+      transform: `translateX(${x}px)`,
+      transition: exiting
+        ? `opacity 140ms ${EASE}, transform 220ms ${EASE}`
+        : `opacity 200ms ${EASE}, transform 220ms ${EASE}`,
+    };
+  }
+  return {
+    opacity,
+    transform: active ? "scale(1)" : "scale(0.9)",
+    transition: "opacity 240ms ease, transform 240ms cubic-bezier(0.4, 0, 0.2, 1)",
+    transitionDelay: active ? "120ms" : "0ms",
+  };
 }
 
 /**
@@ -83,15 +135,21 @@ export const MegaMenu = ({
   collapseBelow,
   collapseAs = "accordion",
   onClose,
+  panelTransition,
   ...props
 }: MegaMenuProps) => {
   const Collapsed = collapseAs === "drill" ? MegaMenuDrill : MegaMenuAccordion;
-  if (collapseBelow === undefined) return <MegaMenuBar {...props} />;
+  if (collapseBelow === undefined)
+    return <MegaMenuBar panelTransition={panelTransition} {...props} />;
   if (collapseBelow === "always") return <Collapsed onClose={onClose} {...props} />;
   const own = props[collapseBelow];
   return (
     <>
-      <MegaMenuBar {...props} {...{ [collapseBelow]: { ...own, hide: true } }} />
+      <MegaMenuBar
+        panelTransition={panelTransition}
+        {...props}
+        {...{ [collapseBelow]: { ...own, hide: true } }}
+      />
       <Collapsed
         menuGroups={props.menuGroups}
         onClose={onClose}
@@ -107,8 +165,11 @@ MegaMenu.displayName = "MegaMenu";
 const MegaMenuBar = ({
   menuGroups,
   className,
+  panelTransition = "scale",
   ...rest
 }: Omit<MegaMenuProps, "collapseBelow" | "collapseAs" | "onClose">) => {
+  const { prefersReducedMotion } = useReducedMotion();
+  const motion = prefersReducedMotion && panelTransition !== "none" ? "fade" : panelTransition;
   const { usePathname } = useAdapters();
   const pathname = usePathname();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -313,6 +374,8 @@ const MegaMenuBar = ({
     () => menuGroups.filter((group) => group.sections || group.content),
     [menuGroups],
   );
+  // Where each panel sits relative to the open one, for `panelTransition="slide"`.
+  const activeIndex = dropdownGroups.findIndex((group) => group.id === activeDropdown);
 
   // Add click handler to close dropdown when clicking on links
   const handleLinkClick = useCallback(() => {
@@ -599,13 +662,13 @@ const MegaMenuBar = ({
                   }}
                   style={{
                     zIndex: isExiting ? 3 : isActive ? 2 : 1,
-                    transform: isActive ? "scale(1)" : "scale(0.9)",
-                    opacity: isActive ? 1 : isExiting ? 0 : 0,
                     pointerEvents: isActive ? "auto" : "none",
-                    transition: shouldAnimate
-                      ? "opacity 240ms ease, transform 240ms cubic-bezier(0.4, 0, 0.2, 1)"
-                      : "opacity 200ms ease",
-                    transitionDelay: shouldAnimate ? (isActive ? "120ms" : "0ms") : "0ms",
+                    ...panelMotion(motion, {
+                      active: isActive,
+                      exiting: isExiting,
+                      offset: groupIndex - activeIndex,
+                      animate: shouldAnimate,
+                    }),
                     visibility: isActive || isExiting ? "visible" : "hidden",
                   }}
                 >

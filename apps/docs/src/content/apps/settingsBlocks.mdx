@@ -1,6 +1,6 @@
 ---
 title: "Settings blocks"
-summary: "Profile, sign-in and security, and organization settings in one flow, for any auth provider."
+summary: "Account settings for React apps in one flow: profile, email, password, two-step verification, signed-in devices and the organization, on any auth provider."
 updatedAt: "2026-11-06"
 docs: "once-ui/apps/settingsBlocks.mdx"
 github: "blocks/src/settings"
@@ -61,7 +61,9 @@ are quick visits, so `SettingsDialog` keeps the person on their page: a
 searchable list of sections beside the open one, full screen on a phone with
 the list first and a back button. `useSettingsDialog()` keeps it in the URL,
 so `?settings=billing` opens Billing from a link, an email or an agent, and
-closing it takes the parameter away. Long admin forms (workspace, team,
+closing it takes the parameter away. In Next.js pass
+`useSettingsDialog({ searchParams: useSearchParams() })`, so a `<Link>` to
+`?settings=billing` opens it too, with no sync component of your own. Long admin forms (workspace, team,
 feature switches) stay on their own page in `SettingsLayout`.
 
 <CodeBlock

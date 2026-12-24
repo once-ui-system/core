@@ -14,7 +14,8 @@
   "className": "string",
   "collapseBelow": "Breakpoint | \"always\"",
   "collapseAs": "\"accordion\" | \"drill\" = accordion",
-  "onClose": "() => void"
+  "onClose": "() => void",
+  "panelTransition": "\"scale\" | \"fade\" | \"slide\" | \"none\""
  },
  "tags": [
   "navigation",

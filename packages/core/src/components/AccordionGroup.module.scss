@@ -1,0 +1,89 @@
+// The looks of AccordionGroup's rows. Every divider is the same colour as the
+// border around it: one hairline each, never two see-through ones stacked.
+
+.item {
+    transition: var(--transition-macro-medium);
+
+    // The title row takes the row's own corners, through Accordion's wrapper.
+    > *,
+    .header {
+        border-radius: inherit;
+    }
+
+    // An open row's title no longer lights up as a band across its own card.
+    &[data-open] .header {
+        background: transparent;
+    }
+}
+
+// Lines: no box and no fill. A closed title is a step quieter, and hover
+// brings it up instead of filling the row.
+.lines {
+    &:not(:last-child) {
+        border-bottom: 1px solid var(--neutral-alpha-weak);
+    }
+
+    .header {
+        color: var(--neutral-on-background-medium);
+
+        @media (hover: hover) {
+            &:hover {
+                color: var(--neutral-on-background-strong);
+                background: transparent;
+            }
+        }
+    }
+
+    &[data-open] .header {
+        color: var(--neutral-on-background-strong);
+    }
+}
+
+// Outline: the group itself is the box; the rows only draw the lines.
+.outline:not(:last-child) {
+    border-bottom: 1px solid var(--neutral-alpha-medium);
+}
+
+.cards,
+.split {
+    background: var(--surface-background);
+    border: 1px solid var(--neutral-alpha-weak);
+    border-radius: var(--radius-l);
+}
+
+.cards {
+    &:not(:first-child) {
+        margin-top: var(--static-space-8);
+    }
+
+    &[data-open] {
+        box-shadow: var(--shadow-floating);
+    }
+}
+
+// Split: closed rows are joined into one panel, and an open row slides apart
+// from its neighbours. A row joined to the one above gives up its own top
+// line, so a joint draws one hairline and nothing shifts when it opens.
+.split {
+    &:not(:first-child) {
+        margin-top: var(--static-space-8);
+    }
+
+    &[data-joined-top] {
+        margin-top: 0;
+        border-top-color: transparent;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    &[data-joined-bottom] {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item {
+        transition: none;
+    }
+}

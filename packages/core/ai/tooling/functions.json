@@ -15,7 +15,7 @@
   "useNavStyle": {
    "group": "components",
    "kind": "hook",
-   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 4 more...",
+   "signature": "() => { inNav: boolean; sizes: { readonly toggle: \"m\"; readonly text: \"s\"; readonly height: \"32\"; readonly gap: \"2\"; readonly iconGap: \"8\"; readonly section: \"xs\"; readonly group: { readonly size: \"s\"; readonly inset: \"12\"; readonly rail: \"8\"; readonly top: \"4\"; readonly bottom: \"8\"; }; } | { ...; } | { ...; }; ... 6 more...",
    "doc": "The look the nearest Nav set, or the defaults outside one."
   },
   "NOTIFICATION_PANEL_LABELS": {
@@ -2487,8 +2487,8 @@
   "Breakpoints": "Record<BreakpointKey, number>",
   "BuiltInIconName": "keyof typeof iconData",
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
@@ -3892,8 +3892,8 @@
    "{ recentSignIn: true; }"
   ],
   "Rect": {
-   "left": "!number",
-   "top": "!number",
+   "x": "!number",
+   "y": "!number",
    "width": "!number",
    "height": "!number"
   },
@@ -4194,8 +4194,8 @@
   },
   "SolidStyle": [
    "flat",
-   "plastic",
    "glow",
+   "plastic",
    "cartoon"
   ],
   "SolidType": [
@@ -4563,7 +4563,8 @@
    "disabled": "boolean"
   },
   "UseSettingsDialogOptions": {
-   "param": "string"
+   "param": "string",
+   "searchParams": "{ get(name: string): string | null; has(name: string): boolean } | null"
   },
   "UseTextStreamOptions": {
    "format": "TextStreamFormat",

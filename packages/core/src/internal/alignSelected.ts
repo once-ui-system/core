@@ -1,4 +1,4 @@
-import type { Middleware, MiddlewareState } from "@floating-ui/react-dom";
+import type { Middleware, MiddlewareState } from "./floating.js";
 
 /** Kept clear of the viewport's edges, as Floating UI's `shift` keeps a panel. */
 const EDGE = 8;

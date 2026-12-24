@@ -3,10 +3,9 @@ Animated grain gradient behind its children
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - colors?: string[]
 - speed?: Speed
-- grain?: number = 0.35
-- blur?: number = 0.6
-- angle?: number = -30
+- grain, blur, angle, beams, fade?: number
 - seed?: number = 0
+- preset?: "aurora"
 - reducedMotion?: boolean | "auto" = auto
 - children?: React.ReactNode
 

@@ -7,6 +7,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - caret?: boolean
 - breaks?: ParseMarkdownOptions["breaks"]
 - components?: Partial<MdxComponents>
+- allowImage?: (src: string) => boolean
 
 ## Types
 

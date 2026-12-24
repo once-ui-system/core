@@ -21,7 +21,9 @@ const over = (file: string, budget: number) => {
 };
 
 const BUNDLES: Record<string, number> = {
-  "app-shell": 44_300,
+  // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
+  // and NavItem `suffix`, the flyout groups Lorant asked for.
+  "app-shell": 44_700, // +150 (21 Dec): Kbar anchor, shortcut, tabs, queryItem, preview
   auth: 32_600,
   chat: 46_200,
   dashboard: 52_600,
@@ -40,7 +42,8 @@ const BUNDLES: Record<string, number> = {
   "map-app": 43_200,
   // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
   "marketing-hero": 45_400,
-  page: 39_600,
+  // 39,700 (24 Dec 2026): FillScreen and ChatScreen join the page index.
+  page: 39_700,
   pricing: 44_100,
   roadmap: 36_200,
   settings: 46_800,
@@ -105,10 +108,14 @@ const SLICE_MEDIAN = 800;
 // +2_400 (20 Dec 2026): CanvasGraph and CanvasPorts' slices (the node graph
 // for workflow builders: ports, edges, drag-to-connect).
 // +300 (19 Dec 2026): `emphasis` (soft or solid) on the style config, StyleScope and app.json.
+// +500 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`,
+// NavItem `suffix` (flyout groups), on top of the sections' `backdrop`,
+// `spacing` and `align` from the same day.
+// +500 (22 Dec 2026): AccordionGroup `variant` and `size`.
 // +1_100 (18 Dec 2026): ChatScreen's slice, ChatMessage `reactions` and the
 // `answer` variant, ChatMessageList `contentMaxWidth`.
 // +400 (21 Dec 2026): FillScreen's slice (split pages whose panes scroll alone).
-const SLICE_TOTAL = 364_000;
+const SLICE_TOTAL = 365_000;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

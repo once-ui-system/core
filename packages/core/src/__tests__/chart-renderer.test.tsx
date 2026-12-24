@@ -344,3 +344,22 @@ describe("interaction", () => {
     expect(drawn("Pears")).toHaveLength(1);
   });
 });
+
+describe("the grid under a legend", () => {
+  /** Where the grid's vertical lines start. */
+  const tops = (position: "top-left" | "bottom-left") => {
+    const { container } = render(
+      <Providers>
+        <LineChart data={months} series={{ key: "web" }} legend={{ position }} />
+      </Providers>,
+    );
+    return Array.from(container.querySelectorAll("svg line"))
+      .filter((l) => l.getAttribute("x1") === l.getAttribute("x2"))
+      .map((l) => Number(l.getAttribute("y1")));
+  };
+
+  it("keeps the vertical lines out of a top legend's room", () => {
+    expect(tops("top-left")).toContain(40);
+    expect(tops("bottom-left")).not.toContain(40);
+  });
+});

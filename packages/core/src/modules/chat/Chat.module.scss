@@ -130,7 +130,8 @@
 
 /* ChatMessageList's jump to the latest message: a zero-height row stuck to
  * the bottom of the scroll area, so it floats over the messages without
- * adding height that would move them. */
+ * adding height that would move them. The row aligns its button to the end:
+ * stretched, the button would take the row's zero height and hang below it. */
 .jump {
   position: sticky;
   bottom: 0;
@@ -142,7 +143,7 @@
 
   > * {
     pointer-events: auto;
-    transform: translateY(calc(-100% - var(--static-space-8)));
+    transform: translateY(calc(-1 * var(--static-space-8)));
   }
 }
 

@@ -14,8 +14,10 @@ import { Metadata } from "next";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImageUrl } from "@once-ui-system/core/next";
 import { ogSection } from "@/resources/og";
 
-// Release marks come from npm; see product/published.ts.
-export const revalidate = 3600;
+// Release marks come from npm; see product/published.ts. A day is enough:
+// a release also ships a new docs deploy, and each hourly re-render of every
+// crawled page was a billed ISR write (core-docs' second-largest Vercel cost).
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const docs = await getPages();
@@ -34,6 +36,9 @@ const SEARCH_KIND: Record<string, string> = {
   modules: "React module",
   hooks: "React hook",
   contexts: "React provider",
+  // App building blocks moved here from components in Dec 2026; their titles
+  // keep the kind they ranked with.
+  apps: "React component",
 };
 
 export async function generateMetadata({
@@ -95,7 +100,13 @@ export async function generateMetadata({
       };
 
   // Meta.generate writes a canonical only alongside language alternates.
-  return { ...metadata, openGraph, alternates: { canonical: metadata.openGraph.url } };
+  return {
+    ...metadata,
+    openGraph,
+    alternates: { canonical: metadata.openGraph.url },
+    // Set only when needed: the root layout already noindexes the v1 and v2 builds.
+    ...(doc.metadata.noindex ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function Docs({

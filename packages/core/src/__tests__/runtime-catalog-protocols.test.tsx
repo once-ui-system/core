@@ -6,6 +6,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   a2uiEventProp,
   a2uiPropName,
+  createOnceA2uiCatalog,
+  createOnceBasicCatalog,
   ONCE_A2UI_CATALOG_ID,
   onceA2uiCatalog,
   onceA2uiCatalogDocument,
@@ -14,6 +16,8 @@ import {
 import { RUNTIME_CATALOG } from "../modules/catalog/index.js";
 import {
   createOnceCatalog,
+  createOnceComponents,
+  createOnceRegistry,
   onceCatalog,
   onceComponentDefinitions,
   oncePrompt,
@@ -382,5 +386,61 @@ describe("A2UI: the basic catalog drawn with Once UI", () => {
     expect(getByRole("radio", { name: "Yearly" })).toBeChecked();
     await act(async () => getByRole("button", { name: "Send" }).click());
     expect(actions[0]).toMatchObject({ name: "send" });
+  });
+});
+
+describe("images on other sites, in each protocol", () => {
+  const remote = "https://cdn.example/a.png";
+  const accept = { allowImage: (src: string) => src.startsWith("https://cdn.example/") };
+  const basic = [
+    { id: "root", component: "Column", children: ["i", "a", "v", "s", "t"] },
+    { id: "i", component: "Image", url: remote },
+    { id: "a", component: "Image", url: remote, variant: "avatar" },
+    { id: "v", component: "Video", url: "https://cdn.example/v.mp4" },
+    { id: "s", component: "AudioPlayer", url: "https://cdn.example/s.mp3" },
+    { id: "t", component: "Text", text: "kept" },
+  ];
+  const once = [
+    { id: "root", component: "Column", children: ["m", "t"] },
+    { id: "m", component: "Media", src: remote, alt: "chart" },
+    { id: "t", component: "Text", text: "kept" },
+  ];
+  const drawA2ui = async (components: typeof basic, catalog: unknown) => {
+    const { surface } = surfaceFor(components, {}, [catalog as never]);
+    const { container } = render(
+      <AppProviders>
+        <A2uiSurface surface={surface as never} />
+      </AppProviders>,
+    );
+    await waitFor(() => expect(container.textContent).toContain("kept"));
+    return container.innerHTML;
+  };
+  const drawJson = (registry: typeof onceRegistry) => {
+    const spec = toSpec({ type: "Media", props: { src: remote, alt: "chart" } });
+    return render(
+      <AppProviders>
+        <JSONUIProvider registry={registry}>
+          <Renderer spec={spec as never} registry={registry} />
+        </JSONUIProvider>
+      </AppProviders>,
+    ).container.innerHTML;
+  };
+
+  it("json-render", () => {
+    expect(drawJson(onceRegistry)).not.toContain("cdn.example");
+    expect(drawJson(createOnceRegistry(onceCatalog, createOnceComponents(accept)))).toContain(
+      "cdn.example",
+    );
+  });
+
+  it("A2UI, Once UI's catalog", async () => {
+    expect(await drawA2ui(once as never, onceA2uiCatalog)).not.toContain("cdn.example");
+    expect(await drawA2ui(once as never, createOnceA2uiCatalog(accept))).toContain("cdn.example");
+  });
+
+  it("A2UI, the basic catalog: images, video and audio", async () => {
+    expect(await drawA2ui(basic, onceBasicCatalog)).not.toContain("cdn.example");
+    const html = await drawA2ui(basic, createOnceBasicCatalog(accept));
+    for (const file of ["a.png", "v.mp4", "s.mp3"]) expect(html).toContain(file);
   });
 });

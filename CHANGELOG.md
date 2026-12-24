@@ -13,15 +13,53 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
-## [3.8.0] - 2026-12-21
+### Security
 
-Core, blocks and fx drop `clsx` and `date-fns`, the first step to a dependency-free core. Canvas gets nodes and edges, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
+- `Markdown` and `StreamingMarkdown` load images only from the app's own site by default: a path without a query. An image on another site becomes a link with its alt text, and a video or YouTube URL never plays. Before, `![](https://any-host/a.mp4?d=…)` in text a model was talked into writing made the browser call that host with no click. Pass `allowImage` to allow the hosts you trust; an app that shows remote images in Markdown needs it.
+- The runtime catalog (`CatalogRenderer`, json-render and A2UI) loads images and videos only from the app's own site by default too, in Once UI's catalog and in A2UI's basic one, audio included. A refused one is reported to `onIssue`. `createOnceComponents`, `createOnceA2uiCatalog` and the new `createOnceBasicCatalog` take `allowImage`; an app whose agent shows images from a CDN needs it.
+- `StyleScope` and `ThemeInit` check the names they write into their stylesheet (font roles, scale steps) as they already checked the values, so a stored config cannot close the rule. `Logo` and `Kbar` pass `href` through the same check as every other link.
+
+### Added
+
+- `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
+- `Schema` takes `logo` with `as="organization"`: the field Google reads for the logo beside a site's name. A path is put on `baseURL`.
+- `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.
+- `Sidebar` takes `mobileSize`: how large its drawer is on a phone. `"full"` covers the screen edge to edge, safe areas included, for an app whose list is a screen of its own.
 
 ### Changed
 
-- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core's only dependency is `@floating-ui/react-dom`. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+- `AccordionGroup` looks different by default: the `split` variant, roomier rows (`size` defaults to `l`), and answers in `body-default-m` and a softer colour. Pass `variant="outline"` to keep the old box.
+- Menus hover with one highlight that slides to the row under the pointer, as SegmentedControl's pill slides, instead of each row fading its own fill in. It moves in 140 ms, appears in place when the pointer enters and leaves with it, turns red on a danger row, and only fades under reduced motion. Dropdown, Select, ContextMenu and Submenu lists get it from their panel; keyboard focus keeps the row's own fill and ring, and touch shows no hover.
+- Floating panels read by depth instead of a drawn line. Menus, selects, context menus, submenus and dialogs swap the solid grey border for a faint alpha hairline (`neutral-alpha-weak`) and the new `--shadow-floating` token: a lit top edge and a deep, soft shadow in dark mode, a soft lift in light mode. Menus had no shadow at all before. foundations adds `--shadow-floating` for each theme.
+
+### Fixed
+
+- `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.
+- Breakpoint sizes (`m={{ maxWidth: "100%" }}`, `s={{ minHeight: "20rem" }}`, `aspectRatio`) are in the first paint. They were applied after hydration, so a phone drew the desktop size and then moved, in `HeroSection` and `CtaSection` too. `Flex` and `Grid` now write them as a class that reads the value inside the media query. Numbers and CSS lengths for spacing and offsets still wait for hydration; spacing tokens never did.
+- A `StyleScope` with its own `theme` keeps its `pageBackground`, `surfaceBackground` and seeds inside an app that sets them too. The app's rule used to win there.
+- `LineChart`, `BarChart` and `LineBarChart` with a legend at the top: the grid's vertical lines stop under the legend instead of running through its words.
+- `Table` with `selectable` and `onRowClick`: ticking a row no longer clicks it too, and neither does a press beside the box.
+- `once-ui-validate-ai-code` no longer asks for loading and error states on a server page that only awaits its locale or translations.
+- The typography docs say which variable sets body weight: `--font-body-weight-default`. `--font-weight-body-default` is a plain value no text class reads.
+- blocks: the Help and account menus in `AppShell` no longer draw a horizontal scrollbar on Windows, and stay readable beside a narrow rail.
+- `ChatMessageList`'s jump button sits above the bottom edge instead of being cut off by it, and has a background, so messages don't show through.
+- A quote in `Markdown` and `StreamingMarkdown` at chat size is a line down the side, not the article's centred pull quote with rules above and below.
+- `Input`'s `prefix` and `suffix` count their 12px from the field's outer edge, so a small button inside a default field has the same space at the side as above and below. It was 1px wider at the side. In RTL they keep that space too, instead of touching the edge. `Textarea` the same.
+
+## [3.8.0] - 2026-12-21
+
+Core is dependency-free: it drops `clsx`, `date-fns` and `@floating-ui/react-dom` and positions its panels itself. Canvas gets nodes and edges, `Nav` gets flyout groups, fx `GradientFx` gets beams and an aurora preset, every blocks page section gets backdrops, spacing and alignment, apps get `tint` + `emphasis` looks, a glass `TabBar`, `EmptyState` kinds with the app's mascot, app.json `entry`, newsletter blocks, and softer light-mode shadows. Released with fx 3.8.0, foundations 3.8.0, blocks 3.8.0 and native 0.2.0-beta.3.
+
+### Changed
+
+- blocks: `PricingSection` cards are rounder and roomier: the highlighted plan sits on a slow brand glow with a stronger edge and lift, features have check tiles at body size, the period sits on the price's baseline, and the buttons are large.
+- Core, blocks and fx no longer install `clsx` or `date-fns`: class names and the charts' dates are written in the packages themselves, so core installs no dependencies at all. `date.format` reads the same date-fns patterns as before, in English, and `parseISO`-style ISO strings read the same way; a test checks both against date-fns in six time zones. An app that imported `clsx` or `date-fns` without listing them now has to add them to its own `package.json`.
+- Dropdown, Submenu and `Animation` place their panels with core's own positioning engine (`src/internal/floating.ts`, a port of Floating UI's `computePosition`, `offset`, `flip`, `shift`, `size` and `autoUpdate`, MIT notice kept), so core no longer depends on `@floating-ui/react-dom`. Placements are the same: 17,280 of 17,280 checks against Floating UI match in Chromium (`pnpm check:floating`), and screenshots of selects, submenus and tooltips at the screen's edges are identical on desktop and phone.
 
 ### Added
+- `Nav` takes `groups="flyout"`: each `NavGroup` is one flat row with a chevron and its rows open in a menu beside it, instead of an accordion under it; `groupsOpenOn` is `"click"` (default) or `"hover"`. A `NavGroup`'s own `display` and `openOn` win. `NavItem` takes `suffix`, any node at the end of the row after the badge.
+- fx `GradientFx` takes `beams` (long light sweeps along `angle`, each a sharp edge with a soft tail), `fade` (to the ground colour toward the bottom) and `preset="aurora"` (violet and electric-blue light over deep navy with a red glow at the far edge, beams and a fade; props you pass win). The CSS look draws beams and the fade too.
+- blocks: every page section takes `backdrop` (`panel`, `gradient` on a GradientFx in the brand colours, `aurora` on the dark aurora), `spacing` (`s`, `m`, `l`) and `align` (`auto`, `start`, `center`), offered in `sectionSchemas` too. The CTA's banner and split layouts drop their own frame on a backdrop.
 - **Nodes and edges on `Canvas`** (`@once-ui-system/core/canvas`): `<CanvasGraph nodes edges onConnect onDisconnect>` draws edges between node ports under the canvas items and handles drag-to-connect (snaps to the nearest open port within 24 px, follows zoom and rotation), and `<CanvasPorts node />` puts a node's ports on its edges as buttons. `canConnect` decides which ports may join (by default an out port to an in port of the same `type`, one edge per in port unless `multiple`), `route` picks `curve`, `step` or `straight`, and `GraphEdge.state` (`idle`, `active`, `error`) shows a running or failed edge. From the keyboard: Enter on a port starts a connection, arrows pick the target, Enter connects, Escape cancels; a focused edge is removed with Delete. Pure helpers (`portPoint`, `edgePath`, `routePath`, `graphBounds`, `edgeId`, `defaultCanConnect`) work without React. The agent bridge for graphs follows.
 
 - **`emphasis`** (`"soft" | "solid"`) in the style config, `StyleScope` and app.json `appearance`, written as `data-emphasis`: how selected and filled controls carry the `tint`. `soft` (the default) is today's faint tile; `solid` fills the SegmentedControl pill, the selected ToggleButton, the nav's current row and the TabBar's current item in the tint's solid colour with on-solid text (ink with no tint, matching primary buttons under `solid: "contrast"`), and bar charts without their own `variant` draw solid bars. Two strings (`tint`, `emphasis`) give an app a soft, coloured or bold look. The floating `TabBar` is now glass (core's glass surface, mostly page colour, opaque when people ask for less transparency).
@@ -37,6 +75,7 @@ Core, blocks and fx drop `clsx` and `date-fns`, the first step to a dependency-f
 
 ### Fixed
 
+- blocks `useSettingsDialog` takes `searchParams` (Next.js: `useSearchParams()`): a client-side link to `?settings=…` opens the dialog, and closing it no longer reopens it while the router still reports the old query for a render. Apps can drop their own `SettingsUrlSync`.
 - blocks `AppShell` on phones: with no `main.header`, the top bar shows the app's logo and name, as the rail does. With `phone.more: false` there is no More tab (before, it opened the rail as a drawer). Core `TabBar`'s floating bar is 92% opaque instead of 72%, so page text scrolling under it no longer reads through.
 - Charts keep a series in the theme's own hue readable. `color: "brand"` or `"accent"` now reads `--data-brand` / `--data-accent`: on a dark page a step too dark to see (a navy brand on a navy surface) is lightened to about 3:1 against the surface, and on a light page a step too pale (a yellow brand) is darkened. Brands that already read keep their colour; browsers without relative colours keep the plain step. A `StyleScope` with its own seed draws its own hue.
 - Light mode's shadows are softer. Each level keeps a faint hairline edge and puts its depth in a wide, light ambient blur instead of a dark contact shadow, so a `Dialog`, a dropdown or a `HoverCard` no longer sits on a hard grey band. Dark mode keeps its shadows, and a section with its own `data-theme` takes that theme's ladder.

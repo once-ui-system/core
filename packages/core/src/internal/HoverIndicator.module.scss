@@ -1,0 +1,35 @@
+// The sliding hover behind a menu's options (useHoverIndicator). The list is
+// its own stacking context, so the indicator sits under the rows without
+// lifting them.
+:global([data-hover-slide]) {
+    position: relative;
+    isolation: isolate;
+}
+
+.indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--neutral-alpha-weak);
+    transition:
+        transform 140ms cubic-bezier(0.2, 0, 0, 1),
+        height 140ms cubic-bezier(0.2, 0, 0, 1),
+        width 140ms cubic-bezier(0.2, 0, 0, 1),
+        background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+        opacity 80ms linear;
+
+    &[data-visible] {
+        opacity: 1;
+    }
+
+    &[data-danger] {
+        background: var(--danger-alpha-weak);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: opacity 80ms linear;
+    }
+}

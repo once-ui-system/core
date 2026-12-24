@@ -27,7 +27,8 @@ const screen =
   param === "gallery" ||
   param === "colors" ||
   param === "reorder" ||
-  param === "scopes"
+  param === "scopes" ||
+  param === "feed"
     ? param
     : "card";
 const root = document.getElementById("root");

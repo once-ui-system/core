@@ -207,7 +207,7 @@ Mixins: LeafProps.
 - id: string
 - label, placeholder?: string
 - size?: FieldSize
-- error, focusRing, loading?: boolean = false
+- error, focusRing, glow, loading?: boolean = false
 - errorMessage, description, prefix, suffix?: ReactNode
 - corners?: "none" | "top" | "right" | "bottom" | "left" | "top-left" | "top-right" | "bottom-right" | "bottom-left"
 - variant?: "default" | "ghost" = default
@@ -383,7 +383,7 @@ Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix?: ReactNode
+- prefix, suffix?: ReactNode
 - badge?: number | ReactNode
 - indicator?: boolean
 - truncate?: boolean = true
@@ -602,7 +602,7 @@ type Breakpoint = "s" | "xl" | "l" | "m" | "xs"
 type BreakpointKey = "s" | "xl" | "l" | "m" | "xs"
 // type BuiltInIconName is one of these names, and only these:
 // academicCap accessibility adjustments archive arrowDown arrowLeft arrowRight arrowUp arrowUpRight arrowsRightLeft aspectRatio at backward ball ban banknotes barChart beaker bell bolt book bookmark briefcase brush bug calendar camera candle car carabiner cart chat check checkBadge checkCircle checkbox chevronDoubleLeft chevronDoubleRight chevronDown chevronLeft chevronRight chevronUp chevronUpDown chevronsLeftRight clipboard close code coffee columns computer copy cpu crop cube danger dark dislike document door download drag dumbbell edit elevator enter externalLink eye eyeDropper eyeOff file filter fire flag folder food forward gift globe grid grip heading heart help hold home hourglass idCard image inbox info key language layers layout leaf lifebuoy light lightbulb like linearGauge link list lock lockOpen lockers logout mail map mapPin maximize medal megaphone menu message microphone minimize minus mobile moreHorizontal moreVertical mountains music newspaper opacity organization paperclip paragraph pause paw payment people person personAdd personRemove phone pieChart play plus presentation puzzle radialGauge redo refresh report return robot rocket ruler scent scissors screen search security send settings shoe shoppingBag sidebar skipBack skipForward smiley sofa sparkle stack stairs star starFill stop store swatch symbol table tablet tag terminal text thermometer ticket time toggle trash tree trend trendDown trendUp trophy truck tshirt tv undo upload video volume volumeOff warning washer weight wifi window wordmark world wrench zoomIn zoomOut
-// type ButtonHover is one of these strings: pulse glow pixel sweep rise shine
+// type ButtonHover is one of these strings: glow pulse pixel sweep rise shine
 // type ButtonVariant is one of these strings: link ghost subtle glass primary secondary tertiary
 type CSSUnit = `${number}px` | `${number}rem` | `${number}em` | `${number}ch` | `${number}%` | `${number}vh` | `${number}vw` | `${number}dvh` | `${number}dvw` | `${number}svh` | `${number}svw` | `${number}lvh` | `${number}lvw` | `${number}vmin` | `${number}vmax` | `${number}cqw` | `${number}cqh` | `calc(${string})` | `min(${string})` | `max(${string})` | `clamp(${string})` | `var(${string})`
 type ChangeDetails = { source: ChangeSource; event?: Event; cancel: () => void; canceled: boolean }

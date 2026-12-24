@@ -17,6 +17,7 @@
   "suffix": "ReactNode",
   "variant": "\"default\" | \"ghost\" = default",
   "focusRing": "boolean = false",
+  "glow": "boolean = false",
   "characterCount": "boolean",
   "cursor": "undefined | \"interactive\"",
   "onValueChange": "(value: string, details?: ChangeDetails) => void",

@@ -63,8 +63,8 @@
  "types": {
   "BuiltInIconName": "keyof typeof iconData",
   "ButtonHover": [
-   "pulse",
    "glow",
+   "pulse",
    "pixel",
    "sweep",
    "rise",
