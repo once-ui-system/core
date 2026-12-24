@@ -34,6 +34,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Dialog`, `Submenu` and `Kbar` opened inside a `StyleScope` (or a section with its own `data-theme`) keep its look. They are drawn in the page's body and came in the page's colours, as `Drawer` and `Dropdown` no longer did.
 - A `Mascot` inside a button or link no longer swallows the click. Its poke redrew the body on press, so pressing the face did nothing and only the edge of the button worked.
 - `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.
 - Breakpoint sizes (`m={{ maxWidth: "100%" }}`, `s={{ minHeight: "20rem" }}`, `aspectRatio`) are in the first paint. They were applied after hydration, so a phone drew the desktop size and then moved, in `HeroSection` and `CtaSection` too. `Flex` and `Grid` now write them as a class that reads the value inside the media query. Numbers and CSS lengths for spacing and offsets still wait for hydration; spacing tokens never did.

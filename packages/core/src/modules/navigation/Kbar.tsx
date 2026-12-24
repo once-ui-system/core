@@ -25,6 +25,7 @@ import type { IconName } from "../../icons.js";
 import { InsideControlContext } from "../../internal/InsideControlContext.js";
 import { KbdCap } from "../../internal/KbdCap.js";
 import { useLabels } from "../../internal/localeLabels.js";
+import { useScopeAttributes } from "../../internal/scopeAttributes.js";
 import { useControllableState } from "../../internal/useControllableState.js";
 import type { TShirtSizes } from "../../types.js";
 import { sanitizeHref } from "../../utils/safe-html.js";
@@ -790,6 +791,10 @@ export const Kbar = ({
   const pathname = usePathname();
 
   const triggerRef = useRef<HTMLDivElement>(null);
+  // Where Kbar sits in the tree, so the palette keeps the look of the
+  // StyleScope (or data-theme section) around it, with or without a trigger.
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const scope = useScopeAttributes(markerRef, open);
   // Set only when the trigger opened the palette; ⌘K leaves it centred.
   const [anchorAt, setAnchorAt] = useState<KbarAnchor | null>(null);
 
@@ -862,21 +867,24 @@ export const Kbar = ({
           <InsideControlContext.Provider value>{children}</InsideControlContext.Provider>
         </KbarTrigger>
       )}
+      {open && <span ref={markerRef} hidden data-kbar-anchor="" />}
       {open &&
         createPortal(
-          <KbarContent
-            open={open}
-            onClose={handleClose}
-            items={items}
-            placeholder={placeholder}
-            size={size}
-            filter={filter}
-            labels={labels}
-            anchor={anchorAt}
-            tabs={tabs}
-            queryItem={queryItem}
-            preview={preview}
-          />,
+          <div {...scope} style={{ display: "contents" }}>
+            <KbarContent
+              open={open}
+              onClose={handleClose}
+              items={items}
+              placeholder={placeholder}
+              size={size}
+              filter={filter}
+              labels={labels}
+              anchor={anchorAt}
+              tabs={tabs}
+              queryItem={queryItem}
+              preview={preview}
+            />
+          </div>,
           document.body,
         )}
     </>
