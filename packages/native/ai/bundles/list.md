@@ -42,18 +42,18 @@ export default function RootLayout() {
 
 ## Screens
 
-5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on the view that sits on the home indicator (a tab bar, a bottom action row).
-6. Content taller than the phone scrolls in React Native's `ScrollView`, with the Once UI layout inside it. Long or growing lists use `FlatList`, its `renderItem` returning Once UI rows. Pull to refresh is `RefreshControl` with `tintColor={theme.color("neutral-on-background-weak")}`.
+5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on a view that sits on the home indicator, such as a bottom action row (a `TabBar` does this itself).
+6. Content taller than the phone scrolls in `Scroller direction="column"`: its `padding` and `gap` lay out the content, and `onRefresh` is pull to refresh. A list fetched a page at a time is `InfiniteScroll`, another long list React Native's `FlatList`, both with a `renderItem` returning Once UI rows.
 
 ```tsx
 <Column fill background="page" safeArea={["top"]}>
-  <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-    <Column paddingX="20" paddingY="24" gap="24">…</Column>
-  </ScrollView>
+  <Scroller direction="column" flex={1} paddingX="20" paddingY="24" gap="24">
+    …
+  </Scroller>
 </Column>
 ```
 
-7. Forms sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}` so the keyboard does not cover the field being typed in.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -62,7 +62,7 @@ export default function RootLayout() {
 10. `gap`, `padding` and `margin` take spacing tokens: "0", "1", "2", "4", "8", "12", "16", "20", "24", "32", "40", "48", "56", "64", "72", "80", "104", "128", "160", or `xs`–`xl`. A screen's side padding is "20" (or "16"); gaps inside a section "8"–"16", between sections "24"–"32".
 11. A number on a size or offset prop is in points (`maxWidth={320}`, `height={48}`); tokens (`width="40"`) and `"50%"` work too. CSS lengths (`vh`, `calc()`) do not exist here.
 12. Breakpoint props (`xl`, `l`, `m`, `s`, `xs`) work on `Flex`, `Row`, `Column` and `Card` as on the web, by window width: use them for tablets (`m={{ direction: "column" }}`), not to tell phones apart.
-13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `ScrollView`.
+13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `Scroller`.
 14. `radius` does not clip children: add `overflow="hidden"` when an image or a filled child must follow the corners.
 
 ## Surfaces and color
@@ -77,12 +77,12 @@ export default function RootLayout() {
 
 ## Components
 
-19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
+19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`, `Setting`, `StatTile`, `EmptyState`, `TabBar`, `SmartLink`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
 20. Press handlers are `onPress` (React Native's); `onClick` works too, so web code moves over unchanged. Pressed states replace hover, and small controls take taps from 44pt around them on their own: never pad a control to make it tappable.
 21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`.
 22. Icons come from the Icons list in this file, by name: `<Icon name="star" />`, `prefixIcon="plus"`. Brand marks and other icons are added with `IconProvider`; never guess a name or cast one with `as IconName`.
 23. Only the components listed in `catalog.json` exist here. Core's web-only parts, such as its effects, have no import.
-24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. Empty lists show an icon, a line of text and the action that fills them.
+24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it.
 
 ## Before writing
 
@@ -248,6 +248,31 @@ Core's `Dialog`, shown as a bottom sheet by default: the shape phones use for a 
 - style?: ViewStyle
 - testID?: string — Finds the sheet in end-to-end tests while it is open.
 
+### EmptyState
+What a screen, panel or list shows before it has anything in it: a visual, a title, a line on what to do, and the action.
+Mixins: FlexProps, SpacingProps.
+Also takes React Native's ViewProps.
+- visual?: ReactNode — What sits above the title: a `Mascot`, an illustration.
+- icon?: IconName — A plain icon above the title, when there is no `visual`.
+- title: ReactNode — What is empty, said plainly: "No bookings yet".
+- description?: ReactNode — One sentence on what fills it, or what to do next.
+- action?: ReactNode — The one next step, usually the screen's primary button.
+- secondaryAction?: ReactNode — A second, quieter step.
+- size?: EmptyStateSize = "m" — `s` inside a list, `m` (default) in a card or panel, `l` for a whole screen.
+
+### InfiniteScroll
+It asks for the next page before the end is reached and draws only the rows near the screen, so a long feed stays light.
+Mixins: FlexProps, SpacingProps.
+Also takes React Native's FlatListProps and ViewProps.
+- items: readonly T[] — What has been loaded so far.
+- renderItem: (item: T, index: number) => ReactNode — How to render one.
+- loadMore: () => Promise<boolean> — Fetch the next page.
+- loading?: boolean — Whether a fetch you started yourself is in flight; nothing loads meanwhile.
+- threshold?: number — How far from the end, in points, to start loading.
+- onRefresh?: () => unknown — Pull to refresh, as `Scroller`'s.
+- refreshing?: boolean
+- labels?: Partial<InfiniteScrollLabels>
+
 ### IconButton
 A square button holding one icon.
 Also takes React Native's PressableProps.
@@ -343,12 +368,14 @@ type Colors = `${ColorScheme}-${ColorWeight}` | `${ColorScheme}-alpha-${ColorWei
 type ColorScheme = "neutral" | "brand" | "accent" | "info" | "danger" | "warning" | "success"
 type ColorWeight = "weak" | "medium" | "strong"
 type CondensedTShirtSizes = "s" | "m" | "l"
+type EmptyStateSize = "s" | "m" | "l"
 type FlexBreakpointProps = Pick< FlexProps, | "direction" | "horizontal" | "vertical" | "center" | "wrap" | "flex" | keyof SpacingProps | "top" | "right" | "bottom" | "left" | "width" | "height" | "maxWidth" | "minWidth" | "minHeight" | "maxHeight" | "fit" | "fitWidth" | "fitHeight" | "fill" | "fillWidth" | "fillHeight" | "aspectRatio" | "background" | "border" | "borderTop" | "borderRight" | "borderBottom" | "borderLeft" | "borderX" | "borderY" | "borderStyle" | "borderWidth" | "radius" | "topRadius" | "rightRadius" | "bottomRadius" | "leftRadius" | "topLeftRadius" | "topRightRadius" | "bottomLeftRadius" | "bottomRightRadius" | "shadow" | "opacity" | "zIndex" | "pointerEvents" | "dark" | "light" | "position" | "hide" | "overflow" | "style" >
 type FlexProps = Flex props
 type IconButtonProps = IconButton props
 type IconLibraryOverrides = {} (an app augments it to register its own icon names)
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type IconSlot = IconName | ReactNode
+type InfiniteScrollLabels = { loading: string; failed: string; retry: string }
 type InputType = "text" | "password" | "email" | "tel" | "url" | "number" | "search"
 type Length = `${number}px` | `${number}rem`
 type Opacity = 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100
@@ -378,13 +405,13 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 ## Gotchas
 
-- A list that can grow (orders, messages, customers) is a FlatList with keyExtractor and ItemSeparatorComponent={Line}, not items mapped inside a ScrollView.
-- There is no Table: records are rows in a FlatList (or a Column of rows for a short list), each a Row (a Card direction="row" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.
+- A list that can grow (orders, messages, customers) is never items mapped inside a Scroller. Loaded a page at a time it is an InfiniteScroll (items, renderItem, loadMore); held in full it is React Native's FlatList with keyExtractor and ItemSeparatorComponent={Line}.
+- Table is for a few short columns that are compared side by side. Records on a phone are usually rows instead: a FlatList or InfiniteScroll (a Column for a short list), each a Row (a Card direction="row" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.
 - Card is a Column by default (direction="column"), with an l radius and a neutral border: a row card needs direction="row", and a pressable list row also radius="none" border="transparent" background="transparent".
 - Badge and Chip are Tag: variant="announce" with arrow for the pill that leads somewhere; selected with onPress for a filter chip; onRemove adds a remove button.
 - State props are core 3.0's: checked/defaultChecked/onCheckedChange (Switch, Checkbox, RadioButton), value/defaultValue/onValueChange (Input, Select, SegmentedControl, RadioGroup, Tabs), open/defaultOpen/onOpenChange (Select, Accordion). onToggle, onChange and isChecked are older names and type errors.
 - Color is tone, look is variant: Button variant="secondary" tone="danger", Tag tone="success", Feedback tone="warning", addToast({ tone: "success", message }). variant="danger" was 2.x.
-- There is no Scroller: a screen scrolls in React Native's ScrollView (contentContainerStyle={{ flexGrow: 1 }}), a long list in FlatList; a row of chips that scrolls sideways is a horizontal ScrollView with showsHorizontalScrollIndicator={false}.
+- A screen scrolls in Scroller direction="column" flex={1}, whose padding and gap lay out the content; onRefresh adds pull to refresh and keyboard keeps a focused field in view. A row of chips that scrolls sideways is a Scroller as it is ("row" is the default).
 - Every string is in Text or Heading, with textVariant (not variant) for the preset and onBackground for the color. A number shown big is Text textVariant="display-strong-s".
 - Colors are semantic tokens ({scheme}-{weight}, -alpha- for a tint), never hex or rgb. On your own React Native view use theme.color("brand-solid-strong") from useTheme().
 
@@ -393,8 +420,9 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 - Each row a Card direction="row" with radius="none" border="transparent" background="transparent", paddingX="20" paddingY="12": Avatar or icon, a Column flex={1} of a truncated label-strong-m and a body-default-s subline, the value and a size="s" Tag at the end
 - Title, search and filter above the FlatList, not inside it, with a Line under them
 - Input type="search" size="s" with a search Icon as prefix; the filter a SegmentedControl of two to four options
-- ListEmptyComponent: an icon, one line of text and the action that fills or resets the list
+- ListEmptyComponent is an EmptyState size="s": an icon, a title and the action that fills or resets the list
 - RefreshControl tinted with theme.color("neutral-on-background-weak")
+- When the list comes from a server a page at a time, InfiniteScroll in place of FlatList: loadMore, onRefresh and ListEmptyComponent are its props
 
 ## Gold example (`examples/list.tsx`)
 
@@ -412,6 +440,7 @@ import {
   Card,
   Column,
   Dialog,
+  EmptyState,
   Heading,
   Icon,
   Input,
@@ -501,18 +530,6 @@ function OrderRow({ order, onPress }: { order: Order; onPress: () => void }) {
   );
 }
 
-function EmptyState({ onReset }: { onReset: () => void }) {
-  return (
-    <Column center gap="12" paddingX="20" paddingY="48">
-      <Icon name="search" size="l" onBackground="neutral-weak" />
-      <Text textVariant="body-default-m" onBackground="neutral-medium" align="center">
-        No orders match your search.
-      </Text>
-      <Button variant="secondary" size="s" label="Clear search" onPress={onReset} />
-    </Column>
-  );
-}
-
 export function OrdersScreen() {
   const theme = useTheme();
   const [query, setQuery] = useState("");
@@ -560,7 +577,21 @@ export function OrdersScreen() {
         keyExtractor={(order) => order.id}
         renderItem={({ item }) => <OrderRow order={item} onPress={() => setSelected(item)} />}
         ItemSeparatorComponent={Line}
-        ListEmptyComponent={<EmptyState onReset={() => setQuery("")} />}
+        ListEmptyComponent={
+          <EmptyState
+            size="s"
+            icon="search"
+            title="No orders match your search"
+            action={
+              <Button
+                variant="secondary"
+                size="s"
+                label="Clear search"
+                onPress={() => setQuery("")}
+              />
+            }
+          />
+        }
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

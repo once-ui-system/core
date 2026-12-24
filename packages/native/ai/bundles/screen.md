@@ -42,18 +42,18 @@ export default function RootLayout() {
 
 ## Screens
 
-5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on the view that sits on the home indicator (a tab bar, a bottom action row).
-6. Content taller than the phone scrolls in React Native's `ScrollView`, with the Once UI layout inside it. Long or growing lists use `FlatList`, its `renderItem` returning Once UI rows. Pull to refresh is `RefreshControl` with `tintColor={theme.color("neutral-on-background-weak")}`.
+5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on a view that sits on the home indicator, such as a bottom action row (a `TabBar` does this itself).
+6. Content taller than the phone scrolls in `Scroller direction="column"`: its `padding` and `gap` lay out the content, and `onRefresh` is pull to refresh. A list fetched a page at a time is `InfiniteScroll`, another long list React Native's `FlatList`, both with a `renderItem` returning Once UI rows.
 
 ```tsx
 <Column fill background="page" safeArea={["top"]}>
-  <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-    <Column paddingX="20" paddingY="24" gap="24">…</Column>
-  </ScrollView>
+  <Scroller direction="column" flex={1} paddingX="20" paddingY="24" gap="24">
+    …
+  </Scroller>
 </Column>
 ```
 
-7. Forms sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}` so the keyboard does not cover the field being typed in.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -62,7 +62,7 @@ export default function RootLayout() {
 10. `gap`, `padding` and `margin` take spacing tokens: "0", "1", "2", "4", "8", "12", "16", "20", "24", "32", "40", "48", "56", "64", "72", "80", "104", "128", "160", or `xs`–`xl`. A screen's side padding is "20" (or "16"); gaps inside a section "8"–"16", between sections "24"–"32".
 11. A number on a size or offset prop is in points (`maxWidth={320}`, `height={48}`); tokens (`width="40"`) and `"50%"` work too. CSS lengths (`vh`, `calc()`) do not exist here.
 12. Breakpoint props (`xl`, `l`, `m`, `s`, `xs`) work on `Flex`, `Row`, `Column` and `Card` as on the web, by window width: use them for tablets (`m={{ direction: "column" }}`), not to tell phones apart.
-13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `ScrollView`.
+13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `Scroller`.
 14. `radius` does not clip children: add `overflow="hidden"` when an image or a filled child must follow the corners.
 
 ## Surfaces and color
@@ -77,12 +77,12 @@ export default function RootLayout() {
 
 ## Components
 
-19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
+19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`, `Setting`, `StatTile`, `EmptyState`, `TabBar`, `SmartLink`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
 20. Press handlers are `onPress` (React Native's); `onClick` works too, so web code moves over unchanged. Pressed states replace hover, and small controls take taps from 44pt around them on their own: never pad a control to make it tappable.
 21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`.
 22. Icons come from the Icons list in this file, by name: `<Icon name="star" />`, `prefixIcon="plus"`. Brand marks and other icons are added with `IconProvider`; never guess a name or cast one with `as IconName`.
 23. Only the components listed in `catalog.json` exist here. Core's web-only parts, such as its effects, have no import.
-24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. Empty lists show an icon, a line of text and the action that fills them.
+24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it.
 
 ## Before writing
 
@@ -294,12 +294,12 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 ## Gotchas
 
-- There is no Form: fields go in a Column gap="16", and the submit Button reads their state. Two fields side by side are a Row gap="12" with flex={1} on a Column around each.
+- Fields go in a Form (density="spacious" keeps each field its own control; columns puts them side by side) with as="form", onSubmit and a SubmitButton, which shows its spinner while the promise onSubmit returns is pending. One or two fields in a Dialog need only a Column gap="16".
 - A settings row is core's Setting: label (and info for a tap-to-open explainer) on the left, one control as children on the right. Stack variant="pill" rows in a Column gap="8". A text label names the control for screen readers, so a Switch, Slider or Select inside needs no label or aria-label of its own (a Switch with its own label would read it twice). Setting control open groups sub-settings; Setting axes puts X and Y of one property in one row.
-- There is no Table: records are rows in a FlatList (or a Column of rows for a short list), each a Row (a Card direction="row" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.
-- There is no Nav or NavItem: a bottom tab bar is a Row safeArea={["bottom"]} under a Line on background="surface", outside the ScrollView, of one Card per tab (flex={1} center, border and background "transparent", accessibilityRole="tab") holding an Icon over a label-default-xs Text, brand-strong when selected and neutral-weak otherwise. With Expo Router it is the tabBar of its Tabs layout.
-- There is no Scroller: a screen scrolls in React Native's ScrollView (contentContainerStyle={{ flexGrow: 1 }}), a long list in FlatList; a row of chips that scrolls sideways is a horizontal ScrollView with showsHorizontalScrollIndicator={false}.
-- href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push("/rewards")}. There is no SmartLink; a link in a sentence is a Button variant="link" or a pressable Text from React Native.
+- Table is for a few short columns that are compared side by side. Records on a phone are usually rows instead: a FlatList or InfiniteScroll (a Column for a short list), each a Row (a Card direction="row" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.
+- A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer.
+- A screen scrolls in Scroller direction="column" flex={1}, whose padding and gap lay out the content; onRefresh adds pull to refresh and keyboard keeps a focused field in view. A row of chips that scrolls sideways is a Scroller as it is ("row" is the default).
+- href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push("/rewards")}. A text link is a SmartLink, which takes both.
 - One side of a border is borderTop, borderRight, borderBottom, borderLeft, borderX or borderY on Row, Column or Card, as on the web; a divider between list rows is a <Line />.
 - Card is for pressable surfaces (onPress or onClick). A static panel is a Column background="surface" border="neutral-alpha-weak" radius="l" padding="16".
 - radius does not clip children on React Native: add overflow="hidden" when an image or filled child must follow the corners. On iOS it also hides the view's shadow, so put shadow on a wrapper.
@@ -311,7 +311,7 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 - gap, padding and margin take spacing tokens ("0", "1", "2", "4", "8", "12", "16", "20", "24", "32", "40", "48", "56", "64", "72", "80", "104", "128", "160", or xs–xl). "6" and "10" are not tokens and are type errors.
 - Colors are semantic tokens ({scheme}-{weight}, -alpha- for a tint), never hex or rgb. On your own React Native view use theme.color("brand-solid-strong") from useTheme().
 - Icon names come from the Icons list in this file. Never guess a name or cast one with as IconName; an app adds others with IconProvider.
-- safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={["top"]} on a screen without a header, safeArea={["bottom"]} on the tab bar or a bottom action row. Never add the insets by hand.
-- A list that can grow (orders, messages, customers) is a FlatList with keyExtractor and ItemSeparatorComponent={Line}, not items mapped inside a ScrollView.
+- safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={["top"]} on a screen without a header, safeArea={["bottom"]} on a bottom action row (a TabBar does this itself). Never add the insets by hand.
+- A list that can grow (orders, messages, customers) is never items mapped inside a Scroller. Loaded a page at a time it is an InfiniteScroll (items, renderItem, loadMore); held in full it is React Native's FlatList with keyExtractor and ItemSeparatorComponent={Line}.
 - Dialog is a bottom sheet with open and onClose; actions go in footer as Buttons with fillWidth inside a Row gap="12". The back button and a tap on the backdrop call onClose.
 - Card is a Column by default (direction="column"), with an l radius and a neutral border: a row card needs direction="row", and a pressable list row also radius="none" border="transparent" background="transparent".

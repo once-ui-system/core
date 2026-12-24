@@ -11,6 +11,7 @@ import {
   Card,
   Column,
   Dialog,
+  EmptyState,
   Heading,
   Icon,
   Input,
@@ -100,18 +101,6 @@ function OrderRow({ order, onPress }: { order: Order; onPress: () => void }) {
   );
 }
 
-function EmptyState({ onReset }: { onReset: () => void }) {
-  return (
-    <Column center gap="12" paddingX="20" paddingY="48">
-      <Icon name="search" size="l" onBackground="neutral-weak" />
-      <Text textVariant="body-default-m" onBackground="neutral-medium" align="center">
-        No orders match your search.
-      </Text>
-      <Button variant="secondary" size="s" label="Clear search" onPress={onReset} />
-    </Column>
-  );
-}
-
 export function OrdersScreen() {
   const theme = useTheme();
   const [query, setQuery] = useState("");
@@ -159,7 +148,21 @@ export function OrdersScreen() {
         keyExtractor={(order) => order.id}
         renderItem={({ item }) => <OrderRow order={item} onPress={() => setSelected(item)} />}
         ItemSeparatorComponent={Line}
-        ListEmptyComponent={<EmptyState onReset={() => setQuery("")} />}
+        ListEmptyComponent={
+          <EmptyState
+            size="s"
+            icon="search"
+            title="No orders match your search"
+            action={
+              <Button
+                variant="secondary"
+                size="s"
+                label="Clear search"
+                onPress={() => setQuery("")}
+              />
+            }
+          />
+        }
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

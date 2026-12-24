@@ -42,18 +42,18 @@ export default function RootLayout() {
 
 ## Screens
 
-5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on the view that sits on the home indicator (a tab bar, a bottom action row).
-6. Content taller than the phone scrolls in React Native's `ScrollView`, with the Once UI layout inside it. Long or growing lists use `FlatList`, its `renderItem` returning Once UI rows. Pull to refresh is `RefreshControl` with `tintColor={theme.color("neutral-on-background-weak")}`.
+5. A screen is a `Column fill background="page"` with `safeArea` on the edges the screen touches: `safeArea={["top"]}` under no header, and the bottom edge on a view that sits on the home indicator, such as a bottom action row (a `TabBar` does this itself).
+6. Content taller than the phone scrolls in `Scroller direction="column"`: its `padding` and `gap` lay out the content, and `onRefresh` is pull to refresh. A list fetched a page at a time is `InfiniteScroll`, another long list React Native's `FlatList`, both with a `renderItem` returning Once UI rows.
 
 ```tsx
 <Column fill background="page" safeArea={["top"]}>
-  <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-    <Column paddingX="20" paddingY="24" gap="24">…</Column>
-  </ScrollView>
+  <Scroller direction="column" flex={1} paddingX="20" paddingY="24" gap="24">
+    …
+  </Scroller>
 </Column>
 ```
 
-7. Forms sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}` so the keyboard does not cover the field being typed in.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -62,7 +62,7 @@ export default function RootLayout() {
 10. `gap`, `padding` and `margin` take spacing tokens: "0", "1", "2", "4", "8", "12", "16", "20", "24", "32", "40", "48", "56", "64", "72", "80", "104", "128", "160", or `xs`–`xl`. A screen's side padding is "20" (or "16"); gaps inside a section "8"–"16", between sections "24"–"32".
 11. A number on a size or offset prop is in points (`maxWidth={320}`, `height={48}`); tokens (`width="40"`) and `"50%"` work too. CSS lengths (`vh`, `calc()`) do not exist here.
 12. Breakpoint props (`xl`, `l`, `m`, `s`, `xs`) work on `Flex`, `Row`, `Column` and `Card` as on the web, by window width: use them for tablets (`m={{ direction: "column" }}`), not to tell phones apart.
-13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `ScrollView`.
+13. Single-side borders work as on the web: `borderTop="neutral-alpha-weak"` on a tab bar, `borderBottom` on a header, `borderX`/`borderY` for two sides. A divider between rows of a list is `<Line />`. `position` is `relative`, `absolute` or `static`; there is no `fixed` or `sticky`, so a bar that stays put sits outside the `Scroller`.
 14. `radius` does not clip children: add `overflow="hidden"` when an image or a filled child must follow the corners.
 
 ## Surfaces and color
@@ -77,12 +77,12 @@ export default function RootLayout() {
 
 ## Components
 
-19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
+19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`, `Setting`, `StatTile`, `EmptyState`, `TabBar`, `SmartLink`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
 20. Press handlers are `onPress` (React Native's); `onClick` works too, so web code moves over unchanged. Pressed states replace hover, and small controls take taps from 44pt around them on their own: never pad a control to make it tappable.
 21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`.
 22. Icons come from the Icons list in this file, by name: `<Icon name="star" />`, `prefixIcon="plus"`. Brand marks and other icons are added with `IconProvider`; never guess a name or cast one with `as IconName`.
 23. Only the components listed in `catalog.json` exist here. Core's web-only parts, such as its effects, have no import.
-24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. Empty lists show an icon, a line of text and the action that fills them.
+24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it.
 
 ## Before writing
 
@@ -138,18 +138,6 @@ Mixins: SpacingProps, TextProps.
 Also takes React Native's TextProps.
 - textVariant?: TextVariant = "heading-strong-l" — The typography preset, `${family}-${weight}-${size}` (`"body-default-m"`, `"heading-strong-l"`), as in core 3.0 (2.x and the first native preview called it `variant`).
 
-### Text
-Body, label and display text with variant, weight and colour tokens
-Mixins: SpacingProps.
-Also takes React Native's TextProps.
-- textVariant?: TextVariant = "body-default-m" — The typography preset, `${family}-${weight}-${size}` (`"body-default-m"`, `"heading-strong-l"`), as in core 3.0 (2.x and the first native preview called it `variant`).
-- family?: TextType — Swaps the preset's family and keeps its size and weight, as in core.
-- weight?: TextWeight — Swaps the preset's weight and keeps the rest, as in core.
-- onBackground?, onSolid?: `${ColorScheme}-${ColorWeight}`
-- align?: "left" | "center" | "right" | "justify"
-- truncate?: boolean — One line, ending in an ellipsis.
-- style?: TextStyle | TextStyle[]
-
 ### IconButton
 A square button holding one icon.
 Also takes React Native's PressableProps.
@@ -169,33 +157,47 @@ Also takes React Native's PressableProps.
 - children?: ReactNode
 - style?: ViewStyle
 
-### Card
-Pressable surface (onPress), with every Flex prop; a static panel is a Column with background, border and radius instead
+### TabBar
+The phone's navigation, a bar along the bottom edge with the few places people go most.
+- aria-label: string — What the bar navigates, for a screen reader: "Main".
+- showBelow?: TabBarBreakpoint | false = false — Shown at and below this breakpoint's width, hidden above it.
+- children: ReactNode — Two to five TabBarItems; a TabBarMore as the last one.
+- testID?: string
+- style?: ViewStyle
+
+### TabBarItem
+One place in a TabBar, an icon over a short label.
+Also takes React Native's PressableProps.
+- icon: IconName
+- label: string — Short: one word fits best; a long one ends in an ellipsis.
+- selected?: boolean = false — The current screen.
+- badge?: number | boolean — A count on the icon (0 hides it, more than 9 prints 9+), or `true` for a dot.
+- onClick?: () => void — Core's name for `onPress`; both work.
+- href?: string — Opens a URL with `Linking`, as core's `href`.
+- style?: ViewStyle
+
+### Scroller
+Flex props lay out the content (`gap`, `padding`, `safeArea` for the home indicator), size props size the view.
 Mixins: FlexProps, SpacingProps.
 Also takes React Native's ViewProps.
 - children?: ReactNode
-- onPress?: () => void — Makes the card pressable.
-- onClick?: () => void — The action to perform when this `View` is clicked on by a non-touch click, eg.
-- href?: string — Makes the whole card a link, opened with `Linking`, as core's `href`.
-- selected?: boolean — Brand border and tint, for a picked item in a list or gallery.
+- direction?: "row" | "column" = "row" — The scroll axis, as core's `Scroller`: `"row"` by default, `"column"` for a screen.
+- onRefresh?: () => unknown — Pull to refresh, on a `"column"` scroller.
+- refreshing?: boolean
+- showScrollbar?: boolean = false — Shows the scroll bar.
+- keyboard?: boolean = false — Keeps a focused field above the keyboard, for a form on a `"column"` scroller: the content insets by the keyboard's height on iOS, a drag dismisses the keyboard, and a tap on a button works while it is open.
 
-### Icon
-One of the built-in icons, or one registered with `IconProvider`.
-- name: IconName
-- size?: TShirtSizes = "m"
+### Text
+Body, label and display text with variant, weight and colour tokens
+Mixins: SpacingProps.
+Also takes React Native's TextProps.
+- textVariant?: TextVariant = "body-default-m" — The typography preset, `${family}-${weight}-${size}` (`"body-default-m"`, `"heading-strong-l"`), as in core 3.0 (2.x and the first native preview called it `variant`).
+- family?: TextType — Swaps the preset's family and keeps its size and weight, as in core.
+- weight?: TextWeight — Swaps the preset's weight and keeps the rest, as in core.
 - onBackground?, onSolid?: `${ColorScheme}-${ColorWeight}`
-- color?: string — A colour, for an icon inside another component's label.
-- decorative?: boolean = true — Hidden from screen readers unless `false`, as in core.
-- aria-label?: string — The name of a non-decorative icon; its `name` by default, as in core.
-- style?: ViewStyle
-- testID?: string — Finds the icon in end-to-end tests.
-
-### Line
-A 1px divider in `neutral-alpha-medium`.
-- vert?: boolean — Vertical, filling the parent's height.
-- background?: Colors = "neutral-alpha-medium"
-- style?: ViewStyle
-- testID?: string — Finds the line in end-to-end tests.
+- align?: "left" | "center" | "right" | "justify"
+- truncate?: boolean — One line, ending in an ellipsis.
+- style?: TextStyle | TextStyle[]
 
 ### Button
 Action button with variants, sizes, prefix/suffix icons and a loading state; onPress runs it
@@ -218,6 +220,34 @@ Also takes React Native's PressableProps.
 - href?: string — Opens this URL with `Linking`, as core's `href` makes the button a link.
 - wrap?: boolean = false — Lets a long label wrap onto more lines instead of being cut off with an ellipsis; the button grows taller to fit.
 - style?: ViewStyle
+
+### Icon
+One of the built-in icons, or one registered with `IconProvider`.
+- name: IconName
+- size?: TShirtSizes = "m"
+- onBackground?, onSolid?: `${ColorScheme}-${ColorWeight}`
+- color?: string — A colour, for an icon inside another component's label.
+- decorative?: boolean = true — Hidden from screen readers unless `false`, as in core.
+- aria-label?: string — The name of a non-decorative icon; its `name` by default, as in core.
+- style?: ViewStyle
+- testID?: string — Finds the icon in end-to-end tests.
+
+### Line
+A 1px divider in `neutral-alpha-medium`.
+- vert?: boolean — Vertical, filling the parent's height.
+- background?: Colors = "neutral-alpha-medium"
+- style?: ViewStyle
+- testID?: string — Finds the line in end-to-end tests.
+
+### Card
+Pressable surface (onPress), with every Flex prop; a static panel is a Column with background, border and radius instead
+Mixins: FlexProps, SpacingProps.
+Also takes React Native's ViewProps.
+- children?: ReactNode
+- onPress?: () => void — Makes the card pressable.
+- onClick?: () => void — The action to perform when this `View` is clicked on by a non-touch click, eg.
+- href?: string — Makes the whole card a link, opened with `Linking`, as core's `href`.
+- selected?: boolean — Brand border and tint, for a picked item in a list or gallery.
 
 ### Skeleton
 A pulsing placeholder while content loads.
@@ -326,6 +356,7 @@ type SpacingToken = StaticSpacingToken | ResponsiveSpacingToken
 type SpacingValue = SpacingToken | number | Length
 type StaticSpacingToken = "0" | "1" | "2" | "4" | "8" | "12" | "16" | "20" | "24" | "32" | "40" | "48" | "56" | "64" | "72" | "80" | "104" | "128" | "160"
 type SurfaceStyle = "filled" | "translucent"
+type TabBarBreakpoint = "xs" | "s" | "m" | "l"
 type TextSize = TShirtSizes
 type TextType = "body" | "heading" | "display" | "label" | "code"
 type TextVariant = `${TextType}-${TextWeight}-${TextSize}`
@@ -342,11 +373,10 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 ## Gotchas
 
-- safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={["top"]} on a screen without a header, safeArea={["bottom"]} on the tab bar or a bottom action row. Never add the insets by hand.
-- There is no Nav or NavItem: a bottom tab bar is a Row safeArea={["bottom"]} under a Line on background="surface", outside the ScrollView, of one Card per tab (flex={1} center, border and background "transparent", accessibilityRole="tab") holding an Icon over a label-default-xs Text, brand-strong when selected and neutral-weak otherwise. With Expo Router it is the tabBar of its Tabs layout.
-- There is no Scroller: a screen scrolls in React Native's ScrollView (contentContainerStyle={{ flexGrow: 1 }}), a long list in FlatList; a row of chips that scrolls sideways is a horizontal ScrollView with showsHorizontalScrollIndicator={false}.
-- href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push("/rewards")}. There is no SmartLink; a link in a sentence is a Button variant="link" or a pressable Text from React Native.
-- One side of a border is borderTop, borderRight, borderBottom, borderLeft, borderX or borderY on Row, Column or Card, as on the web; a divider between list rows is a <Line />.
+- safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={["top"]} on a screen without a header, safeArea={["bottom"]} on a bottom action row (a TabBar does this itself). Never add the insets by hand.
+- A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer.
+- A screen scrolls in Scroller direction="column" flex={1}, whose padding and gap lay out the content; onRefresh adds pull to refresh and keyboard keeps a focused field in view. A row of chips that scrolls sideways is a Scroller as it is ("row" is the default).
+- href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push("/rewards")}. A text link is a SmartLink, which takes both.
 - Press handlers are onPress; onClick also works so web code moves over. Never wrap a Button or Card in a Pressable or TouchableOpacity to make it pressable, and never pad a small control to make it tappable: it already takes taps from 44pt around it.
 - Icon names come from the Icons list in this file. Never guess a name or cast one with as IconName; an app adds others with IconProvider.
 - Colors are semantic tokens ({scheme}-{weight}, -alpha- for a tint), never hex or rgb. On your own React Native view use theme.color("brand-solid-strong") from useTheme().
@@ -354,8 +384,8 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 ## Quality bar
 
 - SafeAreaProvider, then ThemeProvider insets={useSafeAreaInsets()} with the web app's style options, then ToastProvider: once, at the root
-- safeArea={["top"]} on the screen, safeArea={["bottom"]} on the tab bar; nothing pads for the notch by hand
-- Three to five tabs, each an Icon over a one-word label-default-xs Text in a Card with flex={1}, brand-strong for the current tab, on background="surface" under a Line
+- safeArea={["top"]} on the screen; the TabBar clears the home indicator itself, and nothing pads for the notch by hand
+- A TabBar of three to five TabBarItems, each an icon and a one-word label, selected on the current tab, as the last child of the screen
 - The screen title as Heading heading-strong-xl on the left, at most two IconButtons (variant="tertiary", aria-label) on the right
 
 ## Gold example (`examples/app-shell.tsx`)
@@ -373,20 +403,19 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
  */
 
 import {
-  Card,
   Column,
   Heading,
-  Icon,
   IconButton,
   type IconName,
-  Line,
   Row,
+  Scroller,
+  TabBar,
+  TabBarItem,
   Text,
   ThemeProvider,
   ToastProvider,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
-import { ScrollView } from "react-native";
 
 type TabId = "home" | "rewards" | "orders" | "account";
 
@@ -403,42 +432,6 @@ function Header({ title, action }: { title: string; action?: ReactNode }) {
       <Heading textVariant="heading-strong-xl">{title}</Heading>
       {action}
     </Row>
-  );
-}
-
-function TabBar({ value, onValueChange }: { value: TabId; onValueChange: (tab: TabId) => void }) {
-  return (
-    <Column background="surface">
-      <Line />
-      <Row paddingX="8" paddingTop="8" gap="4" safeArea={["bottom"]}>
-        {TABS.map((tab) => {
-          const selected = tab.id === value;
-          return (
-            <Card
-              key={tab.id}
-              flex={1}
-              center
-              gap="2"
-              paddingY="4"
-              radius="m"
-              border="transparent"
-              background="transparent"
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              onPress={() => onValueChange(tab.id)}
-            >
-              <Icon name={tab.icon} onBackground={selected ? "brand-strong" : "neutral-weak"} />
-              <Text
-                textVariant="label-default-xs"
-                onBackground={selected ? "brand-strong" : "neutral-weak"}
-              >
-                {tab.label}
-              </Text>
-            </Card>
-          );
-        })}
-      </Row>
-    </Column>
   );
 }
 
@@ -462,12 +455,20 @@ function Shell() {
         title={current.label}
         action={<IconButton icon="bell" variant="tertiary" aria-label="Notifications" />}
       />
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <Column paddingX="20" paddingY="16" gap="16">
-          <Placeholder text={`${current.label} screen`} />
-        </Column>
-      </ScrollView>
-      <TabBar value={tab} onValueChange={setTab} />
+      <Scroller direction="column" flex={1} paddingX="20" paddingY="16" gap="16">
+        <Placeholder text={`${current.label} screen`} />
+      </Scroller>
+      <TabBar aria-label="Main">
+        {TABS.map(({ id, label, icon }) => (
+          <TabBarItem
+            key={id}
+            icon={icon}
+            label={label}
+            selected={id === tab}
+            onPress={() => setTab(id)}
+          />
+        ))}
+      </TabBar>
     </Column>
   );
 }
