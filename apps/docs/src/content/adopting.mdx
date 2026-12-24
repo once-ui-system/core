@@ -1,0 +1,111 @@
+---
+title: "Coming from shadcn or Tailwind"
+docs: "once-ui/adopting.mdx"
+github: "packages/core/ai/migrate.md"
+navLabel: "From shadcn or Tailwind"
+updatedAt: "2026-12-24"
+summary: "Move an existing shadcn/ui or Tailwind CSS app to Once UI one screen at a time: install it next to Tailwind, carry your brand into the config, swap components with the table below, then remove what nothing uses."
+navIcon: "refresh"
+---
+
+You don't have to rewrite an app to adopt Once UI. It runs next to Tailwind CSS v4, so the app keeps building and looking the same while you move it over one screen at a time. Most apps take these steps, in this order. Coding agents have the same guide in [`ai/migrate.md`](https://github.com/once-ui-system/core/blob/main/packages/core/ai/migrate.md), which also ships inside the package.
+
+Everything on npm is free under the MIT license: `@once-ui-system/core`, `@once-ui-system/blocks` (AppShell, AuthFlow, settings and billing blocks, landing sections), `@once-ui-system/fx`, `@once-ui-system/native` and the CLI. [Once UI Pro](https://once-ui.com/pricing) is a separate subscription on once-ui.com, for its Pro effects, the Brand Kit generator, Film and Stack. Nothing on this page needs it.
+
+## 1. Take a baseline
+
+Commit, then take a screenshot of every route at desktop and phone widths, in light and in dark. You will compare against them at the end. Delete the shadcn files in `components/ui` that nothing imports, so you don't port them.
+
+## 2. Install next to Tailwind
+
+<CodeBlock compact marginBottom="32" marginTop="8"
+ codes={[
+  {
+    code: "npm install @once-ui-system/core @once-ui-system/blocks",
+    language: "bash"
+  }
+]} />
+
+Set up Once UI's stylesheets, config and providers as the [installation](/quick-start) shows, then add the [Tailwind adapter](/tailwind) above `@import "tailwindcss"`. Your Tailwind classes keep working, and Once UI's tokens become Tailwind classes too, such as `bg-brand-solid-strong` and `text-neutral-weak`.
+
+Read the adapter's notes before you go on. Two of them matter in every migration:
+
+- **`dark:` follows Once UI's theme.** With the adapter, `dark:` and `light:` read Once UI's `data-theme`, so your existing `dark:` classes agree with Once UI's theme switcher without any change.
+- **Breakpoints point the other way.** Once UI's `s`, `m` and `l` props are max-width steps (768, 1024 and 1440 px). Tailwind's `sm:`, `md:` and `lg:` are min-width. When you rewrite `md:flex-row`, it becomes `direction="row"` with `s={{ direction: "column" }}`.
+
+## 3. Carry your brand into the config
+
+Your brand lives in CSS variables today (`--primary`, `--background`, a font in `layout.tsx`). Move each one into `once-ui.config` instead of writing a new set of variables:
+
+| Today | In `once-ui.config` |
+|---|---|
+| `--primary` | `style.brand: "custom"`, `brandSeed: "<that colour>"` |
+| a second accent | `style.accent: "custom"`, `accentSeed` |
+| `--background`, `--card` | `style.pageBackground`, `style.surfaceBackground` |
+| `--radius` | `style.border` (`"rounded"`, `"playful"`, `"conservative"`) |
+| `next/font` headings and body | `fonts.heading`, `fonts.body`, `fonts.label`, `fonts.code` |
+| the default theme | `style.defaultTheme` |
+
+[Config](/config) and [Color](/basics/color) list every option. A one-off look on one section, such as a dark hero on a light page, is a [`StyleScope`](/basics/color), not a new block of variables.
+
+## 4. Move the providers
+
+Replace your theme provider (next-themes, or your own script) with `ThemeInit` and `ThemeProvider`, and sonner with `ToastProvider`: `toast("Saved")` becomes `addToast({ tone: "success", message: "Saved" })` from `useToast()`. If you used lucide, keep its icons by registering them with [`IconProvider`](/contexts/iconProvider), or switch to the icons Once UI ships. Carry a theme the visitor already saved (for example a `localStorage` key) across once, so returning visitors keep their choice.
+
+## 5. Swap components
+
+Swap one component at a time, starting with the most imported one (usually `Button`), and delete each shadcn file once nothing imports it.
+
+| shadcn/ui | Once UI |
+|---|---|
+| Button | [Button](/components/button), IconButton for an icon on its own |
+| Input, Label | [Input](/form-controls/input) with its `label` prop: no separate label |
+| Textarea | [Textarea](/form-controls/textarea) |
+| Form (react-hook-form) | [Form](/form-controls/form) and [useForm](/hooks/useForm), SubmitButton |
+| Select | [Select](/form-controls/select) |
+| Checkbox, Switch, RadioGroup | [Checkbox](/form-controls/checkbox), [Switch](/form-controls/switch), [RadioGroup](/form-controls/radioGroup) |
+| Slider | [Slider](/components/slider) |
+| ToggleGroup, Tabs used as a filter | [SegmentedControl](/components/segmentedControl) |
+| Tabs | [Tabs](/components/tabs) |
+| Dialog | [Dialog](/components/dialog) |
+| AlertDialog | [ConfirmButton](/components/confirmButton), or a Dialog |
+| Sheet, Drawer | [Drawer](/components/drawer) |
+| DropdownMenu, ContextMenu | [Dropdown](/components/dropdown) with Options (`openOn="contextmenu"` for a right-click menu) |
+| Popover, HoverCard | [HoverCard](/components/hoverCard), or a Dropdown |
+| Tooltip | [Tooltip](/components/tooltip) |
+| Command | [Kbar](/modules/kbar) |
+| Sonner | [ToastProvider and Toast](/components/toast) |
+| Card | a `Column` with `background="surface" border radius="l" padding="24"`; [Card](/components/card) only when the whole card is a link or a button |
+| Badge | [Tag](/components/tag), [StatusIndicator](/components/statusIndicator) for a dot |
+| Table, DataTable | [Table](/components/table) |
+| Accordion, Collapsible | [AccordionGroup](/components/accordionGroup), [Accordion](/components/accordion) |
+| Avatar | [Avatar](/components/avatar) |
+| Separator | [Line](/components/line) |
+| Skeleton | [Skeleton](/components/skeleton) |
+| Progress | [ProgressBar](/components/progressBar) |
+| Breadcrumb, Pagination | [Breadcrumbs](/components/breadcrumbs), [Pagination](/components/pagination) |
+| Calendar, DatePicker | [DatePicker](/form-controls/datePicker) |
+| InputOTP | [OTPInput](/form-controls/otpInput) |
+| Carousel | [Carousel](/components/carousel) |
+| ScrollArea | [Scroller](/components/scroller) |
+| Resizable | [SplitView](/components/splitView) |
+| NavigationMenu | [MegaMenu](/modules/megaMenu), [HeaderMenu](/components/headerMenu) |
+| Toggle | [ToggleButton](/components/toggleButton) |
+| Kbd, Spinner, Empty | [Kbd](/components/kbd), [Spinner](/components/spinner), [EmptyState](/components/emptyState) |
+| Chart (Recharts) | [BarChart](/data/barChart), [LineChart](/data/lineChart) and the rest of `@once-ui-system/core/data` |
+
+Hand-built pieces most apps have also ship: a stat tile is [StatTile](/components/statTile), an alert box is [Feedback](/components/feedback), a settings row is [Setting](/components/setting), a brand mark is [Logo](/components/logo).
+
+Layout `div`s become `Column`, `Row` and `Grid` with `gap`, `padding`, `background`, `border` and `radius`, and text becomes `Heading` and `Text` with `textVariant` and `onBackground`. Leave a `className` in place where nothing in Once UI says the same thing yet, and come back to it.
+
+## 6. Move the frame
+
+Rebuild the signed-in frame last among the shared parts, because every route sits in it: the sidebar, the phone tab bar, the account menu and the sign-in screens. [AppShell](/apps/appShell) draws all of it from one `app.json` and [AuthFlow](/apps/authFlow) draws every sign-in screen on any auth provider. Keep your own auth logic and route guards: only the screens change. If your frame is unusual, [Sidebar](/apps/sidebar) and [TabBar](/apps/tabBar) are the parts AppShell is built from.
+
+## 7. Keep what makes it yours
+
+Artwork and the one or two surfaces that carry your identity, such as an illustrated hero or a document view, can stay your own code. Give their classes names for what they draw and keep them in one sheet. Everything around them moves to components.
+
+## 8. Clean up
+
+When nothing imports them, remove `shadcn`, `components.json`, the Radix or Base UI packages, `class-variance-authority`, `clsx` or `cn`, `tailwind-merge`, `tw-animate-css`, sonner and next-themes. Keep Tailwind if you still like it for one-offs, or remove the adapter and Tailwind once no class uses them. Build, then compare every route with the screenshots from step 1.
