@@ -68,7 +68,11 @@ nextjs-portal, [data-nextjs-toast] { display: none !important; }
    WorkingIndicator swaps its verb on a timer, and the verb's width moves
    the spinner beside it, so the whole indicator goes. Their box stays;
    only the drawing is hidden. */
-canvas, [data-fx-particle], [data-working-cycling] { visibility: hidden !important; }`;
+canvas, [data-fx-particle], [data-working-cycling] { visibility: hidden !important; }
+/* GradientFx hides its CSS look once its canvas has drawn, so with the canvas
+   gone a shot showed the gradient or an empty box by timing. The CSS look
+   stays, and is what the shot compares. */
+[data-hidden="true"]:has(+ * > canvas) { visibility: visible !important; }`;
 
 const log = (...parts) => process.env.VISUAL_DEBUG && console.error(new Date().toISOString().slice(11, 19), ...parts);
 const sha = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
