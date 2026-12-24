@@ -341,7 +341,24 @@ export function OAuthConsentNotice({
           <Text onBackground="neutral-weak">{title}</Text>
         </Column>
       ) : danger ? (
-        <Feedback tone="danger" title={title} description={description} />
+        // Feedback's own title is a level 2 heading, and this one is the page's.
+        <Feedback tone="danger">
+          <Column fillWidth gap="2">
+            <Heading
+              as="h1"
+              textVariant="heading-strong-xs"
+              onBackground="danger-medium"
+              paddingY="4"
+            >
+              {title}
+            </Heading>
+            {description && (
+              <Text marginBottom="2" textVariant="body-default-s" onBackground="danger-strong">
+                {description}
+              </Text>
+            )}
+          </Column>
+        </Feedback>
       ) : (
         <Column fillWidth gap="8">
           <Heading as="h1" textVariant="heading-strong-l" wrap="balance">
