@@ -14,6 +14,31 @@
   }
 }
 
+// A page that fills the pane instead of scrolling it, such as core's
+// ChatScreen (it carries `data-fill-screen`): the pane stops scrolling and
+// hands its height down, so the page's own list scrolls and its composer
+// stays at the foot. On a phone the frame keeps the screen's height too,
+// winning over the page scroll above (same importance, more specific).
+.main:has([data-fill-screen]) {
+  overflow: hidden;
+
+  // Every wrapper between the pane and the page (the children's column, a
+  // pull-to-refresh) lets it shrink to the pane instead of its content.
+  :has([data-fill-screen]) {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .frame:has([data-fill-screen]) {
+    height: 100dvh !important;
+  }
+
+  .main:has([data-fill-screen]) {
+    overflow: hidden !important;
+  }
+}
+
 // With a tab bar, the surface runs on under it to the bottom of the page
 // instead of ending in a rounded edge with the bar on a strip of backdrop
 // below: the content scrolls under the bar, and the surface's own bottom
@@ -24,6 +49,8 @@
     border-bottom-right-radius: 0 !important;
     border-bottom-color: transparent !important;
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    // The bottom padding already clears the home indicator.
+    --app-safe-bottom: 0px;
   }
 
   .main.underBar.floatingBar {

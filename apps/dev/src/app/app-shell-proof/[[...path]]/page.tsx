@@ -11,6 +11,8 @@ import {
 import { Column, Grid, Heading, IconButton, Row, StatTile, Text } from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { ChatProof } from "../../chat-screen-proof/ChatProof";
+import { InboxProof } from "../../chat-screen-proof/InboxProof";
 
 // The worked app.json drawn by AppShell from fake adapters: the Aveiro 2.0
 // rail for the demo brand Fjell. Every href moves under /app-shell-proof so
@@ -112,6 +114,14 @@ export default function AppShellProof() {
             : manifest,
     [bar, logo, launcher],
   );
+  // ?chat=1: a ChatScreen as the page, to check the shell hands it its height.
+  const [chat] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("chat"),
+  );
+  // ?inbox=1: a FillScreen with a conversation list beside the chat.
+  const [inbox] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("inbox"),
+  );
   const shown = useMemo<AppManifest>(
     () =>
       (theme === "light" || theme === "dark") && chosen.appearance?.theme
@@ -179,26 +189,32 @@ export default function AppShellProof() {
           ),
         }}
       >
-        <Column maxWidth="l" paddingX="32" paddingY="40" gap="32">
-          <Heading textVariant="display-strong-xs">{page?.label ?? "Home"}</Heading>
-          <Grid columns="3" s={{ columns: "1" }} gap="16">
-            <StatTile label="Visitors" value="12,480" />
-            <StatTile label="Subscribers" value="3,912" />
-            <StatTile label="Posts this week" value="14" />
-          </Grid>
-          {bar
-            ? Array.from({ length: 12 }, (_, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: fixed filler rows
-                <StatTile key={i} label={`Row ${i + 1}`} value="—" />
-              ))
-            : null}
-          <Column background="page" border radius="l" padding="24" gap="8">
-            <Text textVariant="label-strong-m">The page is the app's own</Text>
-            <Text onBackground="neutral-weak">
-              Everything around this panel comes from app.json.
-            </Text>
+        {inbox ? (
+          <InboxProof />
+        ) : chat ? (
+          <ChatProof />
+        ) : (
+          <Column maxWidth="l" paddingX="32" paddingY="40" gap="32">
+            <Heading textVariant="display-strong-xs">{page?.label ?? "Home"}</Heading>
+            <Grid columns="3" s={{ columns: "1" }} gap="16">
+              <StatTile label="Visitors" value="12,480" />
+              <StatTile label="Subscribers" value="3,912" />
+              <StatTile label="Posts this week" value="14" />
+            </Grid>
+            {bar
+              ? Array.from({ length: 12 }, (_, i) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: fixed filler rows
+                  <StatTile key={i} label={`Row ${i + 1}`} value="—" />
+                ))
+              : null}
+            <Column background="page" border radius="l" padding="24" gap="8">
+              <Text textVariant="label-strong-m">The page is the app's own</Text>
+              <Text onBackground="neutral-weak">
+                Everything around this panel comes from app.json.
+              </Text>
+            </Column>
           </Column>
-        </Column>
+        )}
       </AppShell>
     </Column>
   );

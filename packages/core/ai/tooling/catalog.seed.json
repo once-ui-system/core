@@ -211,6 +211,11 @@
     "tags": ["chat"],
     "pairsWith": ["ChatMessage", "ChatComposer", "TypingIndicator"]
   },
+  "ChatScreen": {
+    "purpose": "A whole chat filling its pane: list opens at the newest, composer pinned, centred column, side panel a sheet on phones",
+    "tags": ["chat", "layout"],
+    "pairsWith": ["ChatMessage", "ChatComposer", "WorkingIndicator"]
+  },
   "Checkbox": {
     "purpose": "Checkbox with label and description, including an indeterminate state",
     "tags": ["form", "settings"],
@@ -412,6 +417,11 @@
     "purpose": "Titled form section: a real fieldset with legend and description, laying its fields out like a Form grid",
     "tags": ["form", "layout"],
     "pairsWith": ["Form", "Field", "Input"]
+  },
+  "FillScreen": {
+    "purpose": "Fills its pane; side-by-side panes, like an inbox, scroll on their own",
+    "tags": ["layout"],
+    "pairsWith": ["ChatScreen"]
   },
   "FocusTrap": {
     "purpose": "Keeps Tab focus inside a region while active, with Escape handling and focus restore on close",

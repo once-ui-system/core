@@ -12,18 +12,16 @@
  * functions, so a real API replaces their bodies and no screen changes.
  */
 import {
-  Background,
   Button,
   ChatComposer,
   type ChatComposerMessage,
   ChatMessage,
-  ChatMessageList,
   type ChatMessageStatus,
+  ChatScreen,
   Column,
   ConversationItem,
   Feedback,
   IconButton,
-  Line,
   Logo,
   Mascot,
   Row,
@@ -203,34 +201,37 @@ export function ChatExample() {
           ))}
       </Column>
 
-      <Column fill>
-        <Row paddingX="20" paddingY="12" gap="12" vertical="center" borderBottom>
-          {/* One Mascot per view: the welcome below has it while the chat is empty. */}
-          {!welcome && (
-            <Mascot
-              {...SOL}
-              size={64}
-              state={working ? "thinking" : "idle"}
-              color="brand"
-              aria-label="Sol"
-            />
-          )}
-          <Column>
-            <Text textVariant="label-strong-m">Sol</Text>
-            <Text textVariant="body-default-xs" onBackground="neutral-weak">
-              {working ? "Thinking…" : "Your assistant"}
-            </Text>
-          </Column>
-        </Row>
-
-        {thread.status === "loading" && (
-          <Column fill padding="24" gap="16">
-            <Skeleton shape="block" width={24} height={48} />
-            <Skeleton shape="block" width={32} height={64} style={{ alignSelf: "flex-end" }} />
-          </Column>
-        )}
-        {thread.status === "error" && (
-          <Column fill center padding="24">
+      {/* ChatScreen pins the composer, opens at the newest message, centres the
+          reading column and clears the phone's home indicator. `empty` takes the
+          list's place while there is nothing to read: loading, error, welcome. */}
+      <ChatScreen
+        header={
+          <>
+            {/* One Mascot per view: the welcome below has it while the chat is empty. */}
+            {!welcome && (
+              <Mascot
+                {...SOL}
+                size={40}
+                state={working ? "thinking" : "idle"}
+                color="brand"
+                aria-label="Sol"
+              />
+            )}
+            <Column>
+              <Text textVariant="label-strong-m">Sol</Text>
+              <Text textVariant="body-default-xs" onBackground="neutral-weak">
+                {working ? "Thinking…" : "Your assistant"}
+              </Text>
+            </Column>
+          </>
+        }
+        empty={
+          thread.status === "loading" ? (
+            <Column fillWidth gap="16">
+              <Skeleton shape="block" width={24} height={48} />
+              <Skeleton shape="block" width={32} height={64} style={{ alignSelf: "flex-end" }} />
+            </Column>
+          ) : thread.status === "error" ? (
             <Feedback
               tone="danger"
               title="This chat didn't load"
@@ -243,64 +244,27 @@ export function ChatExample() {
                 onClick={() => activeId && loadThread(activeId)}
               />
             </Feedback>
-          </Column>
-        )}
-        {welcome && (
-          // The empty state is the assistant's welcome: its face, one line, and a way to start.
-          <Column fill center gap="16" padding="24">
-            <Background
-              position="absolute"
-              top="0"
-              left="0"
-              fill
-              pointerEvents="none"
-              gradient={{
-                display: true,
-                colorStart: "brand-alpha-weak",
-                colorEnd: "static-transparent",
-                x: "50%",
-                y: "40%",
-                width: "80%",
-                height: "70%",
-              }}
-            />
-            <Mascot
-              {...SOL}
-              size="xl"
-              mood="happy"
-              color="brand"
-              poke
-              aria-label="Sol says hello"
-            />
-            <Text textVariant="heading-strong-m">What can I help with?</Text>
-            <Row gap="8" wrap horizontal="center">
-              {SUGGESTIONS.map((s) => (
-                <Tag key={s} label={s} onClick={() => send({ text: s, files: [] })} />
-              ))}
-            </Row>
-          </Column>
-        )}
-        {thread.status === "ready" && (messages.length > 0 || working) && (
-          <ChatMessageList fill paddingX="20" paddingY="16" aria-label="Messages">
-            {messages.map((m) => (
-              <ChatMessage
-                key={m.id}
-                from={m.from === "self" ? "self" : "other"}
-                time={m.sentAt}
-                status={m.status}
-                onRetry={
-                  m.status === "failed" ? () => send({ text: m.text, files: [] }, m.id) : undefined
-                }
-              >
-                {m.text}
-              </ChatMessage>
-            ))}
-            {working && <WorkingIndicator size="s" />}
-          </ChatMessageList>
-        )}
-
-        <Line />
-        <Column padding="16">
+          ) : welcome ? (
+            // The empty state is the assistant's welcome: its face, one line, and a way to start.
+            <Column center gap="16">
+              <Mascot
+                {...SOL}
+                size="xl"
+                mood="happy"
+                color="brand"
+                poke
+                aria-label="Sol says hello"
+              />
+              <Text textVariant="heading-strong-m">What can I help with?</Text>
+              <Row gap="8" wrap horizontal="center">
+                {SUGGESTIONS.map((s) => (
+                  <Tag key={s} label={s} onClick={() => send({ text: s, files: [] })} />
+                ))}
+              </Row>
+            </Column>
+          ) : undefined
+        }
+        composer={
           <ChatComposer
             onSend={(message) => send(message)}
             attach={{ accept: "image/*,.pdf" }}
@@ -308,8 +272,36 @@ export function ChatExample() {
             disabled={!activeId || thread.status !== "ready"}
             placeholder="Ask Sol anything"
           />
-        </Column>
-      </Column>
+        }
+      >
+        {messages.map((m) =>
+          m.from === "self" ? (
+            <ChatMessage
+              key={m.id}
+              from="self"
+              time={m.sentAt}
+              status={m.status}
+              onRetry={
+                m.status === "failed" ? () => send({ text: m.text, files: [] }, m.id) : undefined
+              }
+            >
+              {m.text}
+            </ChatMessage>
+          ) : (
+            // An answer takes the column's full width, its avatar small by the name.
+            <ChatMessage
+              key={m.id}
+              variant="answer"
+              name="Sol"
+              avatarProps={{ value: "S" }}
+              time={m.sentAt}
+            >
+              {m.text}
+            </ChatMessage>
+          ),
+        )}
+        {working && <WorkingIndicator size="s" />}
+      </ChatScreen>
     </Row>
   );
 }
