@@ -45,6 +45,7 @@ item (see `ROADMAP.md`, Week 4).
 - `ChatMessageList`'s jump button sits above the bottom edge instead of being cut off by it, and has a background, so messages don't show through.
 - A quote in `Markdown` and `StreamingMarkdown` at chat size is a line down the side, not the article's centred pull quote with rules above and below.
 - `Input`'s `prefix` and `suffix` count their 12px from the field's outer edge, so a small button inside a default field has the same space at the side as above and below. It was 1px wider at the side. In RTL they keep that space too, instead of touching the edge. `Textarea` the same.
+- blocks: `OAuthConsentNotice` with `danger` has a level-1 heading like its other states, so an app's OAuth error page has an h1.
 
 ## [3.8.0] - 2026-12-21
 
