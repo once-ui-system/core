@@ -225,6 +225,18 @@
    "type": "readonly string[]",
    "doc": "What `WorkingIndicator` cycles through by default."
   },
+  "CHAT_REACTIONS": {
+   "group": "modules",
+   "kind": "value",
+   "type": "string[]",
+   "doc": "The emoji a message can get when `reactions` names none, as in a team chat."
+  },
+  "useChatScreen": {
+   "group": "modules",
+   "kind": "hook",
+   "signature": "() => ChatScreenContextValue",
+   "doc": "The open state of the `ChatScreen` around it, for a button in its `header` or anywhere in the chat that shows the side panel."
+  },
   "createLayoutMetadata": {
    "group": "modules",
    "kind": "function",
@@ -2615,6 +2627,11 @@
    "outline",
    "gradient"
   ],
+  "ChatScreenContextValue": {
+   "asideOpen": "!boolean",
+   "setAsideOpen": "!(open: boolean) => void",
+   "compact": "!boolean"
+  },
   "CheckoutStart": [
    "{ clientSecret: string; }",
    "{ url: string; }",

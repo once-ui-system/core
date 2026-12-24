@@ -12,7 +12,8 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - retryLabel?: string = Retry
 - grouped?: boolean = false
 - stack?: "start" | "middle" | "end"
-- variant?: "bubble" | "plain" = bubble
+- variant?: "bubble" | "plain" | "answer" = bubble
+- reactions?: ChatMessageReactions
 - actionsPlacement?: "side" | "below" = side
 
 ## Types
@@ -20,6 +21,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 ```ts
 type AvatarProps = Avatar props
 type AwaitedReactNode = ReactNode
+type ChatMessageReactions = { counts: Record<string, number>; value?: string[]; onReact: (emoji: string, on: boolean) => void; options?: string[]; label?: string }
 type ChatMessageStatus = "sending" | "sent" | "delivered" | "read" | "failed"
 type ChatTime = ReactNode | Date
 type ChatTimeFormat = "relative" | "clock"

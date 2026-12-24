@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.8.0",
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -1512,6 +1512,14 @@
    "text": "!string",
    "files": "!File[]"
   },
+  "ChatMessageListProps": "ChatMessageList props",
+  "ChatMessageReactions": {
+   "counts": "!Record<string, number>",
+   "value": "string[]",
+   "onReact": "!(emoji: string, on: boolean) => void",
+   "options": "string[]",
+   "label": "string"
+  },
   "ChatMessageStatus": [
    "sending",
    "sent",
@@ -1519,6 +1527,11 @@
    "read",
    "failed"
   ],
+  "ChatScreenContextValue": {
+   "asideOpen": "!boolean",
+   "setAsideOpen": "!(open: boolean) => void",
+   "compact": "!boolean"
+  },
   "ChatTime": [
    "undefined",
    "null",
@@ -6291,6 +6304,21 @@
     "labels": "FileTreeLabels"
    }
   },
+  "FillScreen": {
+   "group": "components",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "scroll": "\"panes\" | \"none\" = panes",
+    "direction": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\" = row"
+   }
+  },
   "Flex": {
    "group": "components",
    "mixins": [
@@ -8332,7 +8360,8 @@
     "retryLabel": "string = Retry",
     "grouped": "boolean = false",
     "stack": "\"start\" | \"middle\" | \"end\"",
-    "variant": "\"bubble\" | \"plain\" = bubble",
+    "variant": "\"bubble\" | \"plain\" | \"answer\" = bubble",
+    "reactions": "ChatMessageReactions",
     "attachments": "ReactNode",
     "footer": "ReactNode",
     "actions": "ReactNode",
@@ -8356,7 +8385,35 @@
     "stack": "boolean = false",
     "stackWithin": "number = 5",
     "jumpToLatest": "boolean",
-    "jumpLabel": "string = Jump to latest"
+    "jumpLabel": "string = Jump to latest",
+    "contentMaxWidth": "string"
+   }
+  },
+  "ChatScreen": {
+   "group": "modules",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "children": "ReactNode",
+    "composer": "ReactNode",
+    "header": "ReactNode",
+    "footnote": "ReactNode",
+    "empty": "ReactNode",
+    "contentMaxWidth": "string = 48rem",
+    "listProps": "Omit<ChatMessageListProps, \"children\">",
+    "aside": "ReactNode",
+    "asideTitle": "ReactNode",
+    "asideWidth": "React.ComponentProps<typeof Column>[\"width\"] = 20rem",
+    "asideCollapseBelow": "BreakpointKey = m",
+    "asideOpen": "boolean",
+    "onAsideOpenChange": "(open: boolean) => void",
+    "asideCloseLabel": "string"
    }
   },
   "ConversationItem": {
@@ -11975,6 +12032,18 @@
    "kind": "value",
    "type": "readonly string[]",
    "doc": "What `WorkingIndicator` cycles through by default."
+  },
+  "CHAT_REACTIONS": {
+   "group": "modules",
+   "kind": "value",
+   "type": "string[]",
+   "doc": "The emoji a message can get when `reactions` names none, as in a team chat."
+  },
+  "useChatScreen": {
+   "group": "modules",
+   "kind": "hook",
+   "signature": "() => ChatScreenContextValue",
+   "doc": "The open state of the `ChatScreen` around it, for a button in its `header` or anywhere in the chat that shows the side panel."
   },
   "createLayoutMetadata": {
    "group": "modules",

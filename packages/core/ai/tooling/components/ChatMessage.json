@@ -22,7 +22,8 @@
   "retryLabel": "string = Retry",
   "grouped": "boolean = false",
   "stack": "\"start\" | \"middle\" | \"end\"",
-  "variant": "\"bubble\" | \"plain\" = bubble",
+  "variant": "\"bubble\" | \"plain\" | \"answer\" = bubble",
+  "reactions": "ChatMessageReactions",
   "attachments": "ReactNode",
   "footer": "ReactNode",
   "actions": "ReactNode",
@@ -168,6 +169,13 @@
    "ReactElement<unknown, string | JSXElementConstructor<any>>",
    "Iterable<ReactNode>"
   ],
+  "ChatMessageReactions": {
+   "counts": "!Record<string, number>",
+   "value": "string[]",
+   "onReact": "!(emoji: string, on: boolean) => void",
+   "options": "string[]",
+   "label": "string"
+  },
   "ChatMessageStatus": [
    "sending",
    "sent",

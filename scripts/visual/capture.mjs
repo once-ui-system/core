@@ -68,7 +68,11 @@ nextjs-portal, [data-nextjs-toast] { display: none !important; }
    WorkingIndicator swaps its verb on a timer, and the verb's width moves
    the spinner beside it, so the whole indicator goes. Their box stays;
    only the drawing is hidden. */
-canvas, [data-fx-particle], [data-working-cycling] { visibility: hidden !important; }`;
+canvas, [data-fx-particle], [data-working-cycling] { visibility: hidden !important; }
+/* GradientFx hides its CSS look once its canvas has drawn, so with the canvas
+   gone a shot showed the gradient or an empty box by timing. The CSS look
+   stays, and is what the shot compares. */
+[data-hidden="true"]:has(+ * > canvas) { visibility: visible !important; }`;
 
 const log = (...parts) => process.env.VISUAL_DEBUG && console.error(new Date().toISOString().slice(11, 19), ...parts);
 const sha = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
@@ -90,17 +94,45 @@ async function listPages(context) {
   return [...new Set([...pages, ...blocks])].filter((p) => !SKIP.test(p)).sort();
 }
 
+/**
+ * Waits for fonts and images. A failed image counts as `complete` too, so one of
+ * the site's own that the busy server refused is asked for once more; remote
+ * ones are blocked on purpose and stay broken.
+ */
 async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    const loaded = (img) =>
+      new Promise((r) => {
+        img.addEventListener("load", r, { once: true });
+        img.addEventListener("error", r, { once: true });
+        setTimeout(r, 10_000);
+      });
+    const own = (img) => {
+      const url = new URL(img.currentSrc || img.src, location.href);
+      return url.origin === location.origin && !/^https?:/.test(url.searchParams.get("url") ?? "");
+    };
     await Promise.all(
-      [...document.images]
-        .filter((img) => !img.complete)
-        .map((img) => new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 3000); })),
+      [...document.images].map(async (img) => {
+        if (!img.complete) await loaded(img);
+        if (img.complete && img.naturalWidth === 0 && img.src && own(img) && !img.dataset.visualRetried) {
+          img.dataset.visualRetried = "";
+          const again = loaded(img);
+          // biome-ignore lint/correctness/noSelfAssign: setting src again is what reloads the image
+          img.src = img.src;
+          await again;
+        }
+      }),
     );
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
 }
+
+/** Lazy images load only near the viewport, and a full-page shot has none for most of the page. */
+const loadLazyImages = (page) =>
+  page.evaluate(() => {
+    for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+  });
 
 /** Polls `probe` in the page until it returns the same value for `quietMs`. */
 async function waitForStable(page, probe, arg, { quietMs = 600, timeoutMs = 15_000 } = {}) {
@@ -173,8 +205,8 @@ async function captureTiles(context, route, shots) {
     // each one is still shot (pages that predate the switch ignore it).
     const page = await openPage(context, route, width, "?view=all");
     // Scroll through once so lazy and reveal-on-scroll sections render.
+    await loadLazyImages(page);
     await page.evaluate(async () => {
-      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
       for (let y = 0; y < document.body.scrollHeight; y += 400) {
         window.scrollTo(0, y);
         await new Promise((r) => setTimeout(r, 120));
@@ -185,6 +217,10 @@ async function captureTiles(context, route, shots) {
     await page.waitForLoadState("networkidle").catch(() => {});
     const height = await waitForStable(page, () => document.documentElement.scrollHeight);
     log("scrolled", route, width, height);
+    // Again for images that arrived since: the comments block adds its avatars
+    // on a timer, and one that landed after the scroll was shot as an empty
+    // circle or not, by timing.
+    await loadLazyImages(page);
     await settle(page);
     const options = { fullPage: true, animations: "disabled", caret: "hide", timeout: 60_000 };
     const full = PNG.sync.read(await page.screenshot(options));
