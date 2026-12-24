@@ -66,6 +66,7 @@
     "sortable": 62,
     "styleScope": 63,
     "fade": 64,
-    "infiniteScroll": 65
+    "infiniteScroll": 65,
+    "hoverCard": 66
   }
 }
