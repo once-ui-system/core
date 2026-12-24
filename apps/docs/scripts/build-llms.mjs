@@ -94,6 +94,7 @@ export function buildIndex(pages) {
     `- [Component catalog](${site}/ai/catalog.json): What each component is for, and what it pairs with`,
     `- [Task bundles](${site}/ai/tasks/index.json): Common tasks mapped to components and worked examples`,
     `- [AI harness manifest](${site}/ai/manifest.json): Index of all of the above`,
+    `- [Moving an existing app to Once UI](${site}/ai/migrate.md): From shadcn/ui or Tailwind CSS: order, traps and a component map ([for people](${site}/adopting))`,
   ];
   let section;
   for (const page of pages) {

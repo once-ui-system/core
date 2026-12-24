@@ -1467,6 +1467,7 @@ function emitArtifacts(spec, version, entryTypes, ts) {
       bundles: "bundles/",
       components: "components/",
       starters: "starters/app/",
+      migrate: "migrate.md (moving an existing shadcn/ui or Tailwind app to Once UI)",
       spec: "tooling/spec.json (the full machine spec, for tooling; agents read bundles and slices)",
       catalog: "tooling/catalog.json",
       tokens: "tooling/tokens.json",
