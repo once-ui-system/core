@@ -136,7 +136,6 @@ const Input = ({
   // instead, unless the caller gave a placeholder of their own.
   const compact = resolvedSize === "xxs";
   const shownPlaceholder = compact ? (placeholder ?? label) : placeholder;
-  const inset = compact ? "8" : "12";
   // A `Field` around this input marks it invalid while its error shows, the
   // same as passing `error`; the message itself renders in the Field.
   const fieldInvalid = useFieldInvalid(id);
@@ -318,7 +317,7 @@ const Input = ({
         )}
       >
         {prefix && (
-          <Row paddingLeft={inset} className={styles.prefix} position="static">
+          <Row className={styles.prefix} position="static">
             {prefix}
           </Row>
         )}
@@ -362,7 +361,7 @@ const Input = ({
           {children}
         </Column>
         {characterCount && props.maxLength && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <Text
               textVariant="label-default-s"
               onBackground={
@@ -378,17 +377,17 @@ const Input = ({
           </Row>
         )}
         {loading && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <Spinner size="s" />
           </Row>
         )}
         {suffix && !loading && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             {suffix}
           </Row>
         )}
         {revealable && (
-          <Row paddingRight={inset} className={styles.suffix} position="static">
+          <Row className={styles.suffix} position="static">
             <IconButton
               onClick={() => setRevealed((shown) => !shown)}
               variant="ghost"

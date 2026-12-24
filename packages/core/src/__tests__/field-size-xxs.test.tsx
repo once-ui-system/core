@@ -101,26 +101,28 @@ describe("Input size xxs", () => {
     expect(field.placeholder).toBe("Anyone");
   });
 
-  it("pulls the prefix and suffix in to 8px, where a small Button puts its icon", () => {
+  // The insets are in the stylesheet: 8px at xxs, where a small Button puts its
+  // icon, and 12px from the outer edge (so less the border) at the other sizes.
+  it("insets the prefix and suffix on logical sides, evenly with the space above", () => {
+    const scss = readFileSync(join(SRC, "Input.module.scss"), "utf8");
+    const flat = scss.replace(/\s+/g, " ");
+    expect(flat).toContain("&.xxs > .prefix { padding-inline-start: var(--static-space-8); }");
+    expect(flat).toContain("&.xxs > .suffix { padding-inline-end: var(--static-space-8); }");
+    const even = "calc(var(--static-space-12) - var(--fld-border))";
+    expect(flat).toContain(`> .prefix { padding-inline-start: ${even}; }`);
+    expect(flat).toContain(`&:last-child { padding-inline-end: ${even}; }`);
+    // No physical padding left on the elements, which RTL would put on the wrong side.
     const { container } = render(
       <Input
         id="q"
         placeholder="Search"
-        size="xxs"
-        prefix={<Icon name="search" size="xs" />}
+        prefix={<Icon name="search" />}
         suffix={<span>⌘K</span>}
       />,
     );
-    expect(container.querySelector(".padding-left-8")).not.toBeNull();
-    expect(container.querySelector(".padding-right-8")).not.toBeNull();
-    expect(container.querySelector(".padding-left-12")).toBeNull();
-  });
-
-  it("keeps a 12px prefix inset at the existing sizes", () => {
-    const { container } = render(
-      <Input id="q" placeholder="Search" size="xs" prefix={<Icon name="search" size="xs" />} />,
-    );
-    expect(container.querySelector(".padding-left-12")).not.toBeNull();
+    expect(
+      container.querySelector("[class*='padding-left-'], [class*='padding-right-']"),
+    ).toBeNull();
   });
 
   it("comes down from a Form, and the Form rounds its group to match", () => {
