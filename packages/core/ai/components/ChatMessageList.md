@@ -3,7 +3,7 @@ Scrolling log of ChatMessages that stays pinned to the newest message; onReachSt
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - stickToBottom?: boolean = true
 - onReachStart?: () => void
-- aria-label?: string
+- aria-label, contentMaxWidth?: string
 - stack?: boolean = false
 - stackWithin?: number = 5
 - jumpToLatest?: boolean

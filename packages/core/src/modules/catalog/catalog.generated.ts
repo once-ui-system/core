@@ -4873,7 +4873,8 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
             "type": "string",
             "enum": [
               "bubble",
-              "plain"
+              "plain",
+              "answer"
             ],
             "default": "bubble"
           },
