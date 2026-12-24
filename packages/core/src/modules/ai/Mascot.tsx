@@ -761,7 +761,15 @@ const FlatMascot = ({
       {...flex}
       onPointerDown={prod.onPointerDown}
     >
-      <svg viewBox="0 0 200 200" className={styles.svg} aria-hidden="true" focusable="false">
+      {/* A poke draws the body anew. With the drawing as the press target, that removes the pressed
+          shape before release and the browser never clicks, so a button around it stays silent. */}
+      <svg
+        viewBox="0 0 200 200"
+        className={styles.svg}
+        pointerEvents="none"
+        aria-hidden="true"
+        focusable="false"
+      >
         <defs>
           <radialGradient id={`${id}-light`} cx="34%" cy="26%" r="62%">
             <stop offset="0%" stopColor="#fff" stopOpacity="0.5" />

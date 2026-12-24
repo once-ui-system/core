@@ -201,6 +201,11 @@ describe("Mascot", () => {
     }
   });
 
+  it("leaves presses to its box, so a poke never removes the pressed shape inside a button", () => {
+    const { container } = render(<Mascot mood="happy" />);
+    expect(container.querySelector("svg")?.getAttribute("pointer-events")).toBe("none");
+  });
+
   it("takes a token-scale size and eye styles", () => {
     const { container } = render(<Mascot eyes="wide" size={64} />);
     const img = screen.getByRole("img");
