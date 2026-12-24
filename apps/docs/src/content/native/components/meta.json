@@ -64,6 +64,9 @@
     "carousel": 60,
     "photoViewer": 61,
     "sortable": 62,
-    "styleScope": 63
+    "styleScope": 63,
+    "fade": 64,
+    "infiniteScroll": 65,
+    "hoverCard": 66
   }
 }

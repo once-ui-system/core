@@ -93,8 +93,9 @@ describe("ai harness without spec.json", () => {
   // newsletter blocks to 39,171; the cap moves to 39,400. StateArtProvider
   // (the app mascot in EmptyState, 18 Dec 2026) moves it to 39,500.
   // CanvasGraph and CanvasPorts (the node graph, 20 Dec 2026): 39,800.
+  // FillScreen (21 Dec 2026): 40,000.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(39_800);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(40_000);
   });
 });
 

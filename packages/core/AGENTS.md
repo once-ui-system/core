@@ -11,7 +11,7 @@ Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`
 | `ai/bundles/pricing.md` | Pricing page | Background, MatrixFx, BlobFx, RevealFx, CountFx, SegmentedControl, Table, AccordionGroup | StyleScope, LogoCloud, Drawer |
 | `ai/bundles/settings.md` | Settings page | Tabs, TabList, Tab, TabPanel, Form, Select, Setting, Tooltip, Switch, Slider, NumberInput, Checkbox, MediaUpload, Table, NavItem | SegmentedControl, Textarea |
 | `ai/bundles/dashboard.md` | Analytics dashboard | Background, CountFx, StatTile, StatTiles, Table, SegmentedControl, LineChart, BarChart, ChartHeader, RevealFx, Line, Sidebar, SidebarTrigger, NavItem | Select, Drawer |
-| `ai/bundles/chat.md` | Chat UI | ChatMessageList, ChatMessage, ChatComposer, TypingIndicator, ConversationItem, SplitView, EmojiPicker, Fade, Kbd, User, Line, Mascot, WorkingIndicator | CodeBlock, Drawer, SegmentedControl, Setting, Switch |
+| `ai/bundles/chat.md` | Chat UI | ChatScreen, FillScreen, ChatMessageList, ChatMessage, ChatComposer, TypingIndicator, ConversationItem, SplitView, EmojiPicker, Fade, Kbd, User, Line, Mascot, WorkingIndicator | CodeBlock, Drawer, SegmentedControl, Setting, Switch |
 | `ai/bundles/auth.md` | Auth flow | OTPInput, Media, SmartLink, Line | Checkbox |
 | `ai/bundles/roadmap.md` | Product roadmap | Card, StatusIndicator, User, Scroller | Select, Drawer |
 | `ai/bundles/list-page.md` | List / table page | SegmentedControl, Select, Table, EmptyState, Dropdown, Option, Map, MapMarkers, MapPin, MapPopup | Breadcrumbs, Timeline, Drawer |
@@ -22,7 +22,7 @@ Paths are relative to this file (in an app: `node_modules/@once-ui-system/core/`
 | `ai/bundles/page.md` | Any other page, and the index of every component | Textarea, Switch, SegmentedControl, Select, Checkbox, Card, ProgressBar, Drawer | |
 <!-- tasks:end -->
 
-No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter in `ai/starters/app/` (frame, theme, providers): its `README.md` says how to copy it. Validate with `npx -p @once-ui-system/core once-ui-validate-ai-code <file.tsx>`.
+No row fits? `ai/bundles/page.md`. A new signed-in app starts from the starter in `ai/starters/app/` (frame, theme, providers): its `README.md` says how to copy it. Validate with `npx -p @once-ui-system/core once-ui-validate-ai-code <file.tsx>`. Moving an existing shadcn or Tailwind app? Read `ai/migrate.md` first.
 
 ## Build it to ship, even when the brief doesn't ask
 

@@ -1,0 +1,20 @@
+{
+ "name": "HoverCard",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A profile or link preview beside its trigger.",
+ "mixins": [],
+ "props": {
+  "trigger": "!ReactNode",
+  "children": "!ReactNode",
+  "placement": "Placement | \"cursor\" = \"top\"",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void",
+  "disabled": "boolean = false",
+  "style": "StyleProp<ViewStyle>",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "Placement": "\"top\" | \"right\" | \"bottom\" | \"left\" | `${\"top\" | \"right\" | \"bottom\" | \"left\"}-${\"start\" | \"end\"}`"
+ }
+}

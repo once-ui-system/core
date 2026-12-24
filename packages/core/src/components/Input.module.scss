@@ -163,8 +163,8 @@
    one line of body-s and nothing more, so it has no floating label: Input.tsx
    shows `label` as the placeholder and keeps it as a hidden <label>. The value
    is inset 12px, matching the text of a small Button (8px padding plus the
-   label's 4), and Input.tsx pulls the prefix and suffix in to 8px, where a
-   small Button puts its icon.
+   label's 4), and the prefix and suffix move in to 8px, where a small Button
+   puts its icon.
 
    No touch floor. xs and s gained one because they were drawn under the tap
    minimum by accident; this size is small on purpose, and a floor would make
@@ -424,6 +424,32 @@
 .prefix,
 .suffix {
   align-self: center;
+}
+
+/* The space beside a prefix or suffix. 12px counts from the field's outer edge,
+   as the space above and below a control does, so a small Button in a 56px
+   field has 12px all round. Logical sides, so it holds in RTL. */
+.base {
+  > .prefix {
+    padding-inline-start: calc(var(--static-space-12) - var(--fld-border));
+  }
+
+  > .suffix {
+    padding-inline-end: var(--static-space-12);
+
+    &:last-child {
+      padding-inline-end: calc(var(--static-space-12) - var(--fld-border));
+    }
+  }
+
+  /* 8px inside the border at xxs, where a small Button puts its icon. */
+  &.xxs > .prefix {
+    padding-inline-start: var(--static-space-8);
+  }
+
+  &.xxs > .suffix {
+    padding-inline-end: var(--static-space-8);
+  }
 }
 
 // A read-only combobox field (Select, a DatePicker's field) is a button that

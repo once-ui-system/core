@@ -1,0 +1,97 @@
+---
+title: "HoverCard"
+summary: "A profile or link preview beside its trigger for React Native, opened by press and hold, or by a tap when the trigger has no action of its own."
+updatedAt: "2026-12-24"
+docs: "once-ui/native/components/hoverCard.mdx"
+github: "packages/native/src/components/HoverCard.tsx"
+navLabel: "HoverCard"
+navIcon: "components"
+status: "unreleased"
+---
+
+`HoverCard` shows a card of rich content beside what it belongs to: who a guest is, where a link goes. A phone has no hover, so press and hold opens it. A tap opens it too, unless the trigger already does something when tapped. A tap outside or the back button closes it. For a sentence of plain text, use [InfoTip](/native/components/infoTip). See the [web HoverCard](/components/hoverCard) for the browser version.
+
+## Basic usage
+
+The card is drawn as you give it, so put its content in a surface.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Avatar, Column, HoverCard, Text } from "@once-ui-system/native";
+
+export function Guest() {
+  return (
+    <HoverCard placement="bottom-start" trigger={<Avatar value="I" />}>
+      <Column padding="16" gap="4" radius="l" background="page" border="neutral-alpha-medium">
+        <Text textVariant="heading-strong-s">Ingrid Moen</Text>
+        <Text textVariant="body-default-s" onBackground="neutral-weak">
+          Regular since 2024
+        </Text>
+      </Column>
+    </HoverCard>
+  );
+}`,
+    language: "tsx",
+    label: "Guest.tsx"
+  }
+]} />
+
+## Triggers with an action
+
+A trigger with `onPress`, `onClick` or `href` keeps its tap, and only press and hold opens the card.
+
+## Links in the card
+
+The card stays open when something in it is pressed. Close it yourself before you navigate, or it covers the next screen.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { Button, Column, HoverCard } from "@once-ui-system/native";
+
+export function Author({ openProfile }: { openProfile: () => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <HoverCard
+      open={open}
+      onOpenChange={setOpen}
+      trigger={<Button variant="tertiary" label="Ingrid" />}
+    >
+      <Column padding="16" radius="l" background="page" border="neutral-alpha-medium">
+        <Button
+          size="s"
+          label="Open profile"
+          onPress={() => {
+            setOpen(false);
+            openProfile();
+          }}
+        />
+      </Column>
+    </HoverCard>
+  );
+}`,
+    language: "tsx",
+    label: "Author.tsx"
+  }
+]} />
+
+## Differences from the web
+
+- `placement="cursor"` opens the card above the finger and it stays there. `placement="cover"` is not here: put the overlay inside the trigger with `position="absolute"`, since there is no hover to reveal it.
+- The card has no animation props. It fades in over the screen, so a parent's `overflow` cannot clip it. A card taller than the room beside its trigger scrolls.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `trigger` | `ReactNode` | | What the card belongs to. Required. |
+| `children` | `ReactNode` | | The card. Required. |
+| `placement` | `Placement \| "cursor"` | `"top"` | The side of the trigger it opens on. It takes the other side when it does not fit. |
+| `open` | `boolean` | | The open state, controlled. |
+| `onOpenChange` | `(open: boolean) => void` | | Called when the card opens or closes. |
+| `disabled` | `boolean` | `false` | Never opens the card. |
+| `style` | `StyleProp<ViewStyle>` | | Style for the region around the trigger. |

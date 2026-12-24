@@ -24,6 +24,7 @@ item (see `ROADMAP.md`, Week 4).
 - `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
 - `Schema` takes `logo` with `as="organization"`: the field Google reads for the logo beside a site's name. A path is put on `baseURL`.
 - `MegaMenu` takes `panelTransition`: how the open panel changes when the pointer moves to another group. `"scale"` (the default, as before) fades the new panel in from a little smaller, `"fade"` crossfades the two at once, `"slide"` moves the content sideways in the direction you moved while it crossfades, and `"none"` swaps at once. Reduced motion always fades.
+- `Sidebar` takes `mobileSize`: how large its drawer is on a phone. `"full"` covers the screen edge to edge, safe areas included, for an app whose list is a screen of its own.
 
 ### Changed
 
@@ -33,6 +34,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- A `Mascot` inside a button or link no longer swallows the click. Its poke redrew the body on press, so pressing the face did nothing and only the edge of the button worked.
 - `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.
 - Breakpoint sizes (`m={{ maxWidth: "100%" }}`, `s={{ minHeight: "20rem" }}`, `aspectRatio`) are in the first paint. They were applied after hydration, so a phone drew the desktop size and then moved, in `HeroSection` and `CtaSection` too. `Flex` and `Grid` now write them as a class that reads the value inside the media query. Numbers and CSS lengths for spacing and offsets still wait for hydration; spacing tokens never did.
 - A `StyleScope` with its own `theme` keeps its `pageBackground`, `surfaceBackground` and seeds inside an app that sets them too. The app's rule used to win there.
@@ -41,6 +43,10 @@ item (see `ROADMAP.md`, Week 4).
 - `once-ui-validate-ai-code` no longer asks for loading and error states on a server page that only awaits its locale or translations.
 - The typography docs say which variable sets body weight: `--font-body-weight-default`. `--font-weight-body-default` is a plain value no text class reads.
 - blocks: the Help and account menus in `AppShell` no longer draw a horizontal scrollbar on Windows, and stay readable beside a narrow rail.
+- `ChatMessageList`'s jump button sits above the bottom edge instead of being cut off by it, and has a background, so messages don't show through.
+- A quote in `Markdown` and `StreamingMarkdown` at chat size is a line down the side, not the article's centred pull quote with rules above and below.
+- `Input`'s `prefix` and `suffix` count their 12px from the field's outer edge, so a small button inside a default field has the same space at the side as above and below. It was 1px wider at the side. In RTL they keep that space too, instead of touching the edge. `Textarea` the same.
+- blocks: `OAuthConsentNotice` with `danger` has a level-1 heading like its other states, so an app's OAuth error page has an h1.
 
 ## [3.8.0] - 2026-12-21
 

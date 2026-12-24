@@ -10,6 +10,7 @@ import {
   consentClientAvatar,
   consentReturnHost,
   OAuthConsent,
+  OAuthConsentNotice,
 } from "../index.js";
 import { expectNoAxeViolations } from "../test/axe.js";
 
@@ -120,5 +121,14 @@ describe("consent helpers", () => {
     expect(consentReturnHost("https://claude.ai/api/mcp/auth_callback")).toBe("claude.ai");
     expect(consentReturnHost("cursor://anysphere/cb")).toBe("anysphere");
     expect(consentReturnHost("nope")).toBeNull();
+  });
+});
+
+describe("OAuthConsentNotice", () => {
+  it("heads the page in both its states", () => {
+    const { rerender } = render(<OAuthConsentNotice title="Nothing to approve" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Nothing to approve");
+    rerender(<OAuthConsentNotice danger title="This request expired" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("This request expired");
   });
 });

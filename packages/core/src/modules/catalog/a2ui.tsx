@@ -679,4 +679,6 @@ export function createOnceBasicCatalog({
  */
 export const onceBasicCatalog = createOnceBasicCatalog();
 
+export type { A2uiAction, A2uiAnswerProps } from "./a2uiAnswer.js";
+export { A2uiAnswer, a2uiReply } from "./a2uiAnswer.js";
 export type { CatalogIssue };

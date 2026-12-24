@@ -10,20 +10,19 @@
  */
 
 import {
-  Card,
   Column,
   Heading,
-  Icon,
   IconButton,
   type IconName,
-  Line,
   Row,
+  Scroller,
+  TabBar,
+  TabBarItem,
   Text,
   ThemeProvider,
   ToastProvider,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
-import { ScrollView } from "react-native";
 
 type TabId = "home" | "rewards" | "orders" | "account";
 
@@ -40,42 +39,6 @@ function Header({ title, action }: { title: string; action?: ReactNode }) {
       <Heading textVariant="heading-strong-xl">{title}</Heading>
       {action}
     </Row>
-  );
-}
-
-function TabBar({ value, onValueChange }: { value: TabId; onValueChange: (tab: TabId) => void }) {
-  return (
-    <Column background="surface">
-      <Line />
-      <Row paddingX="8" paddingTop="8" gap="4" safeArea={["bottom"]}>
-        {TABS.map((tab) => {
-          const selected = tab.id === value;
-          return (
-            <Card
-              key={tab.id}
-              flex={1}
-              center
-              gap="2"
-              paddingY="4"
-              radius="m"
-              border="transparent"
-              background="transparent"
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              onPress={() => onValueChange(tab.id)}
-            >
-              <Icon name={tab.icon} onBackground={selected ? "brand-strong" : "neutral-weak"} />
-              <Text
-                textVariant="label-default-xs"
-                onBackground={selected ? "brand-strong" : "neutral-weak"}
-              >
-                {tab.label}
-              </Text>
-            </Card>
-          );
-        })}
-      </Row>
-    </Column>
   );
 }
 
@@ -99,12 +62,20 @@ function Shell() {
         title={current.label}
         action={<IconButton icon="bell" variant="tertiary" aria-label="Notifications" />}
       />
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <Column paddingX="20" paddingY="16" gap="16">
-          <Placeholder text={`${current.label} screen`} />
-        </Column>
-      </ScrollView>
-      <TabBar value={tab} onValueChange={setTab} />
+      <Scroller direction="column" flex={1} paddingX="20" paddingY="16" gap="16">
+        <Placeholder text={`${current.label} screen`} />
+      </Scroller>
+      <TabBar aria-label="Main">
+        {TABS.map(({ id, label, icon }) => (
+          <TabBarItem
+            key={id}
+            icon={icon}
+            label={label}
+            selected={id === tab}
+            onPress={() => setTab(id)}
+          />
+        ))}
+      </TabBar>
     </Column>
   );
 }

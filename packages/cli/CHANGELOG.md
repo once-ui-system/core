@@ -21,6 +21,9 @@ Changes to `@once-ui-system/cli`. Releases are tagged `cli-vX.Y.Z`.
 
 ### Added
 
+- **`once-ui create --without newsletter`** leaves out a slice a surface brings by
+  default. The Stack builder already wrote it into the command it hands out, which the
+  CLI refused as an unknown option.
 - **`once-ui create --payments managed|direct`** picks how the billing slice sells:
   Stripe Managed Payments (the default, Stripe is the merchant of record and handles
   tax) or `direct`, your own Stripe account and your own tax.

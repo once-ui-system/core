@@ -14,6 +14,8 @@
     "Tag",
     "Icon",
     "ProgressBar",
+    "StatTile",
+    "Scroller",
     "Dialog",
     "Skeleton"
   ],
@@ -31,7 +33,7 @@
   ],
   "quality": {
     "hero": "One hero panel near the top, background=\"surface\" border radius=\"l\" padding=\"20\", holding the screen's main number or card and its one primary Button",
-    "tiles": "Stat tiles in a Row gap=\"12\", each a panel with flex={1}: a label-default-s label over a display-strong-xs value",
+    "tiles": "StatTiles in a Row gap=\"12\", each with flex={1}",
     "actions": "Next actions as Cards with direction=\"row\": an icon box, a title and a subline in a Column flex={1}, and a chevronRight",
     "loading": "Skeletons in the shape of the screen while it loads, never a lone Spinner",
     "rhythm": "paddingX=\"20\", gap=\"24\" between sections, \"12\" inside them"

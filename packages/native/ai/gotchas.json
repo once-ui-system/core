@@ -1,6 +1,6 @@
 {
   "web.form": {
-    "rule": "There is no Form: fields go in a Column gap=\"16\", and the submit Button reads their state. Two fields side by side are a Row gap=\"12\" with flex={1} on a Column around each.",
+    "rule": "Fields go in a Form (density=\"spacious\" keeps each field its own control; columns puts them side by side) with as=\"form\", onSubmit and a SubmitButton, which shows its spinner while the promise onSubmit returns is pending. One or two fields in a Dialog need only a Column gap=\"16\".",
     "components": ["Input", "Select"]
   },
   "web.setting": {
@@ -8,19 +8,19 @@
     "components": ["Switch", "Checkbox"]
   },
   "web.table": {
-    "rule": "There is no Table: records are rows in a FlatList (or a Column of rows for a short list), each a Row (a Card direction=\"row\" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.",
+    "rule": "Table is for a few short columns that are compared side by side. Records on a phone are usually rows instead: a FlatList or InfiniteScroll (a Column for a short list), each a Row (a Card direction=\"row\" when it opens something) with an Avatar or Icon, a Column flex={1} of two Texts, and a Tag or the value at the end, a Line between rows.",
     "components": ["Row", "Line"]
   },
   "web.nav": {
-    "rule": "There is no Nav or NavItem: a bottom tab bar is a Row safeArea={[\"bottom\"]} under a Line on background=\"surface\", outside the ScrollView, of one Card per tab (flex={1} center, border and background \"transparent\", accessibilityRole=\"tab\") holding an Icon over a label-default-xs Text, brand-strong when selected and neutral-weak otherwise. With Expo Router it is the tabBar of its Tabs layout.",
-    "components": ["Card", "Icon", "Line"]
+    "rule": "A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer.",
+    "components": ["Icon"]
   },
   "web.scroller": {
-    "rule": "There is no Scroller: a screen scrolls in React Native's ScrollView (contentContainerStyle={{ flexGrow: 1 }}), a long list in FlatList; a row of chips that scrolls sideways is a horizontal ScrollView with showsHorizontalScrollIndicator={false}.",
+    "rule": "A screen scrolls in Scroller direction=\"column\" flex={1}, whose padding and gap lay out the content; onRefresh adds pull to refresh and keyboard keeps a focused field in view. A row of chips that scrolls sideways is a Scroller as it is (\"row\" is the default).",
     "components": ["Column"]
   },
   "web.link": {
-    "rule": "href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push(\"/rewards\")}. There is no SmartLink; a link in a sentence is a Button variant=\"link\" or a pressable Text from React Native.",
+    "rule": "href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push(\"/rewards\")}. A text link is a SmartLink, which takes both.",
     "components": ["Button", "Card", "Tag"]
   },
   "border.side": {
@@ -68,11 +68,11 @@
     "components": ["Icon", "IconButton", "Button", "Tag", "ToggleButton"]
   },
   "safeArea.edges": {
-    "rule": "safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={[\"top\"]} on a screen without a header, safeArea={[\"bottom\"]} on the tab bar or a bottom action row. Never add the insets by hand.",
+    "rule": "safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={[\"top\"]} on a screen without a header, safeArea={[\"bottom\"]} on a bottom action row (a TabBar does this itself). Never add the insets by hand.",
     "components": ["Row", "Column"]
   },
   "list.flatlist": {
-    "rule": "A list that can grow (orders, messages, customers) is a FlatList with keyExtractor and ItemSeparatorComponent={Line}, not items mapped inside a ScrollView.",
+    "rule": "A list that can grow (orders, messages, customers) is never items mapped inside a Scroller. Loaded a page at a time it is an InfiniteScroll (items, renderItem, loadMore); held in full it is React Native's FlatList with keyExtractor and ItemSeparatorComponent={Line}.",
     "components": ["Row", "Line"]
   },
   "Dialog.sheet": {

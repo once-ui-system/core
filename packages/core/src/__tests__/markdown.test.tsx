@@ -203,6 +203,16 @@ describe("parseMarkdown while streaming", () => {
 });
 
 describe("Markdown sizes", () => {
+  it("draws a quote as an aside at chat size", () => {
+    const { container } = render(<Markdown size="s">{"> Ship small."}</Markdown>);
+    const quote = container.querySelector("blockquote") as HTMLElement;
+    expect(quote.className).toMatch(/chatQuote/);
+    // None of the article quote's rules above and below, and no centring.
+    expect(quote.parentElement?.querySelector('[role="separator"], hr')).toBeNull();
+    expect(quote.className).not.toMatch(/align-center/);
+    expect(quote.querySelector("p")?.textContent).toBe("Ship small.");
+  });
+
   const source = "## Plan\n\nA paragraph.\n\n- one\n- two\n";
   const classes = (el: Element | null) => el?.className ?? "";
 

@@ -97,6 +97,7 @@ export {
   type Placement,
 } from "./components/DropdownWrapper";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
+export { type BaseColor, Fade, type FadeProps } from "./components/Fade";
 export { Feedback, type FeedbackProps } from "./components/Feedback";
 export {
   Field,
@@ -126,6 +127,7 @@ export {
 export { Form, type FormColumns, type FormProps } from "./components/Form";
 export { useFormPending } from "./components/FormContext";
 export { Grid, type GridBreakpointProps, type GridProps, type GridSize } from "./components/Grid";
+export { HoverCard, type HoverCardProps } from "./components/HoverCard";
 export {
   type BuiltInIconName,
   Icon,
@@ -138,6 +140,11 @@ export {
   useIcons,
 } from "./components/Icon";
 export { IconButton, type IconButtonProps } from "./components/IconButton";
+export {
+  InfiniteScroll,
+  type InfiniteScrollLabels,
+  type InfiniteScrollProps,
+} from "./components/InfiniteScroll";
 export { InfoTip, type InfoTipProps } from "./components/InfoTip";
 export { InlineCode, type InlineCodeProps } from "./components/InlineCode";
 export {

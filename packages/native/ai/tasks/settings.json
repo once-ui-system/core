@@ -16,7 +16,8 @@
     "Input",
     "Line",
     "Feedback",
-    "Dialog"
+    "Dialog",
+    "Scroller"
   ],
   "example": "examples/settings.tsx",
   "gotchas": [

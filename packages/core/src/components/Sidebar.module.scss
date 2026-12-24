@@ -119,3 +119,18 @@
         box-shadow: 0 0 0 2px var(--brand-alpha-medium);
     }
 }
+
+/* The phone drawer edge to edge. It drops Drawer's insets, and the safe areas
+   move inside as padding so its background reaches under the notch. The class
+   is doubled to win over Drawer's own values whichever file loads first. */
+.fullDrawer.fullDrawer {
+    --drawer-inset-top: 0px;
+    --drawer-inset-right: 0px;
+    --drawer-inset-bottom: var(--drawer-viewport-bottom, 0px);
+    --drawer-inset-left: 0px;
+    --drawer-content-top: var(--safe-area-top, 0px);
+    padding-top: var(--safe-area-top, 0px);
+    padding-right: var(--safe-area-right, 0px);
+    padding-bottom: var(--safe-area-bottom, 0px);
+    padding-left: var(--safe-area-left, 0px);
+}

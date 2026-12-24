@@ -44,6 +44,16 @@ describe("native agent harness", () => {
     },
   );
 
+  it("never says a component is missing that native has", () => {
+    const rules = readFileSync(path.join(AI, "rules.md"), "utf8");
+    const denied = [rules, JSON.stringify(gotchas)].flatMap((text) =>
+      [...text.matchAll(/\bno ((?:`?[A-Z]\w+`?(?:, | or )?)+)/g)].flatMap(
+        (match) => match[1].match(/[A-Z]\w+/g) ?? [],
+      ),
+    );
+    expect(denied.filter((name) => catalog.components[name])).toEqual([]);
+  });
+
   it("never teaches a web-only import or a 2.x state name in the examples", () => {
     for (const file of readdirSync(path.join(AI, "examples"))) {
       const code = readFileSync(path.join(AI, "examples", file), "utf8");

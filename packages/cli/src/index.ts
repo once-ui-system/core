@@ -22,11 +22,13 @@ Usage
                                 the deployed site, so --targets needs --url.
                                 --locales sets the languages, default first; two or
                                 more add language URLs (/hu) and a switcher
+                [--without newsletter]
+                                Leave out a slice a surface brings by default
                 [--payments managed|direct]
                                 How billing sells: Stripe Managed Payments (default,
                                 Stripe handles tax) or your own Stripe account
                 [--brand "<description>" | --brand <brand id>] [--pick 0-3]
-                                Generate a brand (Pro and Indie) or use a saved one:
+                                Generate a brand (with Pro) or use a saved one:
                                 logo, icons, color and heading font go into the app
   once-ui add <block…> [--overwrite] [--no-install]
   once-ui update [block…] [--dry-run] [--force] [--no-install]
@@ -74,6 +76,7 @@ async function main(argv: string[]) {
       token: { type: "string" },
       surfaces: { type: "string" },
       slices: { type: "string" },
+      without: { type: "string" },
       name: { type: "string" },
       url: { type: "string" },
       targets: { type: "string" },

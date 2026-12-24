@@ -1,0 +1,74 @@
+---
+title: "InfiniteScroll"
+summary: "A list for React Native that loads the next page before you reach the end, draws only the rows near the screen, and offers a retry when a page fails."
+updatedAt: "2026-12-23"
+docs: "once-ui/native/components/infiniteScroll.mdx"
+github: "packages/native/src/components/InfiniteScroll.tsx"
+navLabel: "InfiniteScroll"
+navIcon: "components"
+status: "unreleased"
+---
+
+`InfiniteScroll` asks for the next page shortly before the end of the list comes into view. It takes the same props as the [web InfiniteScroll](/components/infiniteScroll) and is built on `FlatList`, so it draws only the rows near the screen.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { InfiniteScroll, Text } from "@once-ui-system/native";
+
+export function Bookings() {
+  const [items, setItems] = useState([]);
+
+  const loadMore = async () => {
+    const page = await fetchBookings({ after: items.at(-1)?.id });
+    setItems((now) => [...now, ...page.items]);
+    return page.hasMore;
+  };
+
+  return (
+    <InfiniteScroll
+      flex={1}
+      padding="16"
+      gap="8"
+      items={items}
+      loadMore={loadMore}
+      renderItem={(booking) => <Text>{booking.name}</Text>}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "InfiniteScroll"
+  }
+]} />
+
+`loadMore` resolves `true` while there is more to fetch and `false` at the end. It never runs twice at once. Start with an empty `items` and the first page is fetched for you.
+
+The list scrolls by itself, so give it the screen and don't put it inside a `Scroller`. Rows are keyed by `item.key` or `item.id`; pass `keyExtractor` for anything else.
+
+## When a page fails
+
+If `loadMore` rejects, the list ends with a short message and a "Try again" button that asks for the same page. Reword both with `labels`.
+
+## Pull to refresh
+
+`onRefresh` adds the platform's pull to refresh, and loading starts over after it. Replace `items` with the first page there. A page that was still loading no longer decides whether there is more, but your own `loadMore` should not append it.
+
+## API reference
+
+`InfiniteScroll` takes `Flex` props: size props set the list, `padding` and `gap` its content. Its `ref` is the `FlatList`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `T[]` | | What has been loaded so far. |
+| `renderItem` | `(item: T, index: number) => ReactNode` | | How to render one. |
+| `loadMore` | `() => Promise<boolean>` | | Fetches the next page. Resolve `false` when there is nothing left. |
+| `loading` | `boolean` | `false` | A fetch of your own is in flight: shows the spinner and holds `loadMore` back. |
+| `threshold` | `number` | `200` | How far from the end, in points, to start loading. |
+| `onRefresh` | `() => unknown` | | Pull to refresh. |
+| `refreshing` | `boolean` | | Drives the refresh spinner yourself. |
+| `labels` | `Partial<InfiniteScrollLabels>` | | `loading`, `failed` and `retry`. |
+| `keyExtractor` | `(item: T, index: number) => string` | | A row's key. |
+| `ListHeaderComponent` | `ComponentType \| ReactElement` | | Scrolls with the list, above it. |
+| `ListEmptyComponent` | `ComponentType \| ReactElement` | | Shown once nothing was found. |

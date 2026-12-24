@@ -14,6 +14,7 @@ import {
   Heading,
   Input,
   Row,
+  Scroller,
   Select,
   Setting,
   Switch,
@@ -22,7 +23,7 @@ import {
   useToast,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { KeyboardAvoidingView, Platform } from "react-native";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -47,73 +48,71 @@ export function SettingsScreen() {
 
   return (
     <Column fill background="page" safeArea={["top"]}>
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-        <Column paddingX="20" paddingY="24" gap="24">
-          <Heading textVariant="heading-strong-xl">Account</Heading>
+      <Scroller direction="column" flex={1} paddingX="20" paddingY="24" gap="24">
+        <Heading textVariant="heading-strong-xl">Account</Heading>
 
-          <Row gap="16" vertical="center">
-            <Avatar value="AK" size="l" />
-            <Column flex={1} gap="2">
-              <Text textVariant="heading-strong-s">{name}</Text>
-              <Text textVariant="body-default-s" onBackground="neutral-weak">
-                Member since March
-              </Text>
-            </Column>
-            <Button
-              variant="secondary"
-              size="s"
-              label="Edit"
-              onPress={() => {
-                setDraft(name);
-                setEditing(true);
-              }}
-            />
-          </Row>
-
-          <Section title="Notifications">
-            <Setting variant="pill" label="Push notifications" info="When your order is ready">
-              <Switch checked={push} onCheckedChange={setPush} />
-            </Setting>
-            <Setting variant="pill" label="Offers by email" info="At most one a week">
-              <Switch checked={email} onCheckedChange={setEmail} />
-            </Setting>
-          </Section>
-
-          <Section title="Preferences">
-            <Setting variant="pill" label="Appearance">
-              <ThemeSwitcher />
-            </Setting>
-            <Setting variant="pill" label="Language">
-              <Select
-                value={language}
-                onValueChange={(value) => setLanguage(value as string)}
-                options={[
-                  { value: "en", label: "English" },
-                  { value: "hu", label: "Magyar" },
-                  { value: "de", label: "Deutsch" },
-                ]}
-              />
-            </Setting>
-          </Section>
-
-          {!push && (
-            <Feedback
-              tone="warning"
-              title="Notifications are off"
-              description="You will not hear when an order is ready."
-            />
-          )}
-
+        <Row gap="16" vertical="center">
+          <Avatar value="AK" size="l" />
+          <Column flex={1} gap="2">
+            <Text textVariant="heading-strong-s">{name}</Text>
+            <Text textVariant="body-default-s" onBackground="neutral-weak">
+              Member since March
+            </Text>
+          </Column>
           <Button
             variant="secondary"
-            tone="danger"
-            label="Sign out"
-            prefixIcon="logout"
-            fillWidth
-            onPress={() => setSigningOut(true)}
+            size="s"
+            label="Edit"
+            onPress={() => {
+              setDraft(name);
+              setEditing(true);
+            }}
           />
-        </Column>
-      </ScrollView>
+        </Row>
+
+        <Section title="Notifications">
+          <Setting variant="pill" label="Push notifications" info="When your order is ready">
+            <Switch checked={push} onCheckedChange={setPush} />
+          </Setting>
+          <Setting variant="pill" label="Offers by email" info="At most one a week">
+            <Switch checked={email} onCheckedChange={setEmail} />
+          </Setting>
+        </Section>
+
+        <Section title="Preferences">
+          <Setting variant="pill" label="Appearance">
+            <ThemeSwitcher />
+          </Setting>
+          <Setting variant="pill" label="Language">
+            <Select
+              value={language}
+              onValueChange={(value) => setLanguage(value as string)}
+              options={[
+                { value: "en", label: "English" },
+                { value: "hu", label: "Magyar" },
+                { value: "de", label: "Deutsch" },
+              ]}
+            />
+          </Setting>
+        </Section>
+
+        {!push && (
+          <Feedback
+            tone="warning"
+            title="Notifications are off"
+            description="You will not hear when an order is ready."
+          />
+        )}
+
+        <Button
+          variant="secondary"
+          tone="danger"
+          label="Sign out"
+          prefixIcon="logout"
+          fillWidth
+          onPress={() => setSigningOut(true)}
+        />
+      </Scroller>
 
       <Dialog
         open={editing}

@@ -3,8 +3,11 @@
  * scroll to content that overflows on its start side, so the oldest messages
  * would be cut off once the list fills. An auto margin collapses instead. */
 .list {
+  position: relative;
   min-height: 0;
   overscroll-behavior: contain;
+  /* The list holds the reader's place itself (see ChatMessageList). */
+  overflow-anchor: none;
 
   > :first-child {
     margin-top: auto;
@@ -14,6 +17,14 @@
     outline: var(--static-space-2) solid var(--brand-border-strong);
     outline-offset: -2px;
   }
+}
+
+/* A reading column: the messages centre in it, while the list and its
+ * scrollbar keep the full width. */
+.column > * {
+  width: 100%;
+  max-width: var(--chat-content-max);
+  margin-inline: auto;
 }
 
 /* A follow-up in a stack sits 4px under the message above it, not a full gap. */
@@ -47,6 +58,12 @@
 .bubbleBody {
   flex: 0 1 auto;
   max-width: min(80%, 40rem);
+
+  /* A phone is narrow already: 80% of it, less the avatar, wraps a short
+   * reply onto three lines. */
+  @media (max-width: 768px) {
+    max-width: 88%;
+  }
 }
 
 .bubble {
@@ -113,7 +130,8 @@
 
 /* ChatMessageList's jump to the latest message: a zero-height row stuck to
  * the bottom of the scroll area, so it floats over the messages without
- * adding height that would move them. */
+ * adding height that would move them. The row aligns its button to the end:
+ * stretched, the button would take the row's zero height and hang below it. */
 .jump {
   position: sticky;
   bottom: 0;
@@ -125,7 +143,7 @@
 
   > * {
     pointer-events: auto;
-    transform: translateY(calc(-100% - var(--static-space-8)));
+    transform: translateY(calc(-1 * var(--static-space-8)));
   }
 }
 
@@ -283,4 +301,23 @@
   width: 0.5rem;
   height: 0.5rem;
   padding: 0;
+}
+
+/* ChatScreen: a chat that fills its pane. The composer's foot clears the
+ * phone's home indicator; a shell that already pads for it (blocks' AppShell
+ * over its tab bar) sets --app-safe-bottom to 0. */
+.screen {
+  overflow: hidden;
+}
+
+.screenColumn {
+  max-width: var(--chat-content-max);
+}
+
+.screenFoot {
+  padding-top: var(--static-space-8);
+  padding-bottom: max(
+    var(--static-space-16),
+    var(--app-safe-bottom, env(safe-area-inset-bottom))
+  );
 }
