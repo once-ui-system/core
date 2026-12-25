@@ -74,6 +74,7 @@ export * from "./PeerCursor.js";
 export * from "./PhotoViewer.js";
 export * from "./ProgressBar.js";
 export * from "./PullToRefresh.js";
+export * from "./QuoteShare.js";
 export * from "./RadioButton.js";
 export * from "./RadioGroup.js";
 export * from "./Row.js";

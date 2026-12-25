@@ -76,6 +76,7 @@
   "./components/PhotoViewer": 56208,
   "./components/ProgressBar": 9650,
   "./components/PullToRefresh": 28973,
+  "./components/QuoteShare": 45004,
   "./components/RadioButton": 46615,
   "./components/RadioGroup": 48128,
   "./components/Row": 8174,
