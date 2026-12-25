@@ -30,7 +30,11 @@
   "defaultCheckedIds": "string[]",
   "onCheckedIdsChange": "(checkedIds: string[], item: FileTreeItem) => void",
   "loadChildren": "(folder: FileTreeFolder) => Promise<FileTreeItem[]>",
-  "labels": "FileTreeLabels"
+  "labels": "FileTreeLabels",
+  "renderMenu": "(item: FileTreeItem) => React.ReactNode",
+  "onRename": "(item: FileTreeItem, name: string) => void",
+  "renamingId": "string | null",
+  "onRenamingIdChange": "(renamingId: string | null) => void"
  },
  "tags": [
   "navigation",

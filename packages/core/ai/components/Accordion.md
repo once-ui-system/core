@@ -15,6 +15,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - headerProps?: React.ComponentProps<typeof Row>
 - contentProps?: React.ComponentProps<typeof Column>
 - toggleOnHeaderClick?: boolean = true
+- action?: React.ReactNode
 
 ## Types
 

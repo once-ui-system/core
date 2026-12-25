@@ -1,13 +1,16 @@
 # NavItem
-One sidebar navigation row: label, icon, selected state, count badge or unread dot
+One sidebar navigation row: label, icon, selected state, badge or dot, menu, rename
 Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix, suffix?: ReactNode
+- prefix, suffix, menu?: ReactNode
 - badge?: number | ReactNode
-- indicator?: boolean
+- indicator, renaming?: boolean
 - truncate?: boolean = true
+- onRename?: (name: string) => void
+- renameValue?: string
+- onRenamingChange?: (renaming: boolean) => void
 
 ## ToggleButton
 Mixins: LeafProps.

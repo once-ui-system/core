@@ -20,7 +20,12 @@
   "badge": "number | ReactNode",
   "indicator": "boolean",
   "display": "\"accordion\" | \"flyout\"",
-  "openOn": "\"click\" | \"hover\""
+  "openOn": "\"click\" | \"hover\"",
+  "menu": "ReactNode",
+  "onRename": "(name: string) => void",
+  "renameValue": "string",
+  "renaming": "boolean",
+  "onRenamingChange": "(renaming: boolean) => void"
  },
  "tags": [
   "navigation"

@@ -1,5 +1,5 @@
 {
- "version": "3.8.0",
+ "version": "3.9.0",
  "generated": "2026-12-25",
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
  "components": {
@@ -36,7 +36,7 @@
   "Feedback": {"purpose":"Inline alert with variant colour, icon, title, description and optional close"},
   "Field": {"purpose":"Label, hint and error around one control, with the id and aria attributes wired for you"},
   "Fieldset": {"purpose":"Titled form section: a real fieldset with legend and description, laying its fields out like a Form grid"},
-  "FileTree": {"purpose":"Accessible hierarchical file and folder explorer with selection and expandable folders"},
+  "FileTree": {"purpose":"Accessible file and folder tree with selection, expandable folders, row menus and rename"},
   "FillScreen": {"purpose":"Fills its pane; side-by-side panes, like an inbox, scroll on their own"},
   "Flex": {"purpose":"Layout primitive every component builds on — use directly only when direction changes at breakpoints","avoid":"Static row/column layouts — use Row or Column instead"},
   "FocusTrap": {"purpose":"Keeps Tab focus inside a region while active, with Escape handling and focus restore on close"},
@@ -67,7 +67,7 @@
   "NavSection": {"purpose":"Titled block of sidebar rows with an optional heading action, such as Projects with an add button"},
   "NavGroup": {"purpose":"Collapsible group of NavItems in a sidebar, indented behind a rail"},
   "NavIcon": {"purpose":"Hamburger button that toggles to a close icon, for opening mobile navigation"},
-  "NavItem": {"purpose":"One sidebar navigation row: label, icon, selected state, count badge or unread dot"},
+  "NavItem": {"purpose":"One sidebar navigation row: label, icon, selected state, badge or dot, menu, rename"},
   "NotificationBell": {"purpose":"A header's bell with an unread dot that opens a NotificationPanel beside it, or as a swipe-down bottom sheet on a phone"},
   "NotificationPanel": {"purpose":"Notifications grouped by day with a header (count, Mark all as read), View all, and loading, empty and error states"},
   "NotificationRow": {"purpose":"One notification: tinted icon, title, time, unread dot, open, archive and in-place actions"},
