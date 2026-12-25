@@ -55,6 +55,8 @@
     "demo": "node scripts/demo.mjs",
     "sync:icons": "node scripts/sync-icons.mjs",
     "check:icons": "node scripts/sync-icons.mjs --check",
+    "sync:emoji": "node scripts/sync-emoji.mjs",
+    "check:emoji": "node scripts/sync-emoji.mjs --check",
     "test:native": "jest",
     "bundle:native": "node scripts/bundle-native.mjs",
     "generate:ai": "node scripts/generate-ai.cjs",

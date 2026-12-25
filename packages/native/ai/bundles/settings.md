@@ -53,7 +53,7 @@ export default function RootLayout() {
 </Column>
 ```
 
-7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. A `Dialog` lifts itself above the keyboard, so its fields need no wrapper. A list inside one takes `scrollable={false}` on the `Dialog`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -260,6 +260,7 @@ Core's `Dialog`, shown as a bottom sheet by default: the shape phones use for a 
 - minHeight?: number — The panel's minimum height, in points (px, as in core).
 - onHeightChange?: (height: number) => void — Called with the panel's height whenever it changes.
 - closeOnClickaway?: boolean = true — A tap on the backdrop closes the dialog.
+- scrollable?: boolean = true — The content scrolls when it is taller than the dialog.
 - flush?: boolean = false — Edge to edge, without the sheet's padding, as core's `flush`.
 - style?: ViewStyle
 - testID?: string — Finds the sheet in end-to-end tests while it is open.
@@ -450,7 +451,7 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 
 - A label-default-s section title over a Column gap="8" of Setting variant="pill" rows
 - One control per Setting row, passed as children with no label of its own; helper copy goes in info, not a description line
-- Editing happens in a Dialog sheet: fields in a Column gap="16" inside KeyboardAvoidingView, Cancel and Save in the footer
+- Editing happens in a Dialog sheet: fields in a Column gap="16", Cancel and Save in the footer
 - Sign out last, Button variant="secondary" tone="danger" fillWidth, confirmed in a Dialog
 
 ## Gold example (`examples/settings.tsx`)
@@ -481,7 +482,6 @@ import {
   useToast,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
-import { KeyboardAvoidingView, Platform } from "react-native";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -597,18 +597,16 @@ export function SettingsScreen() {
           </Row>
         }
       >
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-          <Column gap="16" paddingY="8">
-            <Input
-              label="Name"
-              value={draft}
-              onValueChange={setDraft}
-              error={!draft.trim()}
-              errorMessage="Enter your name"
-            />
-            <Input label="Email" type="email" defaultValue="anna@example.com" />
-          </Column>
-        </KeyboardAvoidingView>
+        <Column gap="16" paddingY="8">
+          <Input
+            label="Name"
+            value={draft}
+            onValueChange={setDraft}
+            error={!draft.trim()}
+            errorMessage="Enter your name"
+          />
+          <Input label="Email" type="email" defaultValue="anna@example.com" />
+        </Column>
       </Dialog>
 
       <Dialog

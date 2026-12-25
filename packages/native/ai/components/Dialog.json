@@ -16,6 +16,7 @@
   "minHeight": "number",
   "onHeightChange": "(height: number) => void",
   "closeOnClickaway": "boolean = true",
+  "scrollable": "boolean = true",
   "flush": "boolean = false",
   "style": "ViewStyle",
   "testID": "string"

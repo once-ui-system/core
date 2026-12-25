@@ -180,6 +180,10 @@ jobs:
       - name: Icon copy up to date
         run: pnpm --filter @once-ui-system/native check:icons
 
+      # src/data/emoji.ts is packed from core's emoji data.
+      - name: Emoji copy up to date
+        run: pnpm --filter @once-ui-system/native check:emoji
+
       - name: Lint
         run: pnpm --filter @once-ui-system/native lint
 

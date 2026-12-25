@@ -1,5 +1,13 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Animated, Modal, ScrollView, View, type ViewStyle } from "react-native";
+import {
+  Animated,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  ScrollView,
+  View,
+  type ViewStyle,
+} from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
 import { IconButton } from "./IconButton";
@@ -35,6 +43,11 @@ export interface DialogProps {
   onHeightChange?: (height: number) => void;
   /** A tap on the backdrop closes the dialog. Defaults to true, as in core. */
   closeOnClickaway?: boolean;
+  /**
+   * The content scrolls when it is taller than the dialog. `false` for content
+   * that scrolls itself, such as a `FlatList`, which cannot sit in a ScrollView.
+   */
+  scrollable?: boolean;
   /** Edge to edge, without the sheet's padding, as core's `flush`. */
   flush?: boolean;
   style?: ViewStyle;
@@ -61,6 +74,7 @@ export function Dialog({
   minHeight,
   onHeightChange,
   closeOnClickaway = true,
+  scrollable = true,
   flush = false,
   style,
   testID,
@@ -96,100 +110,118 @@ export function Dialog({
 
   return (
     <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose}>
-      <View
-        style={{
-          flex: 1,
-          justifyContent: sheet ? "flex-end" : "center",
-          padding: sheet ? 0 : theme.space("16"),
-        }}
+      {/* Lifts the panel above the keyboard. It has to fill the window: around a
+          field inside the panel it measures from the panel's own top and does nothing.
+          Android resizes the modal's window itself. */}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        style={{ flex: 1 }}
       >
         <Scrim theme={theme} progress={progress} onPress={closeOnClickaway ? onClose : undefined} />
         {backdrop}
-        <Animated.View
-          accessibilityViewIsModal
-          onLayout={(event) => {
-            setHeight(event.nativeEvent.layout.height);
-            onHeightChange?.(event.nativeEvent.layout.height);
+        <View
+          pointerEvents="box-none"
+          style={{
+            flex: 1,
+            justifyContent: sheet ? "flex-end" : "center",
+            padding: sheet ? 0 : theme.space("16"),
           }}
-          aria-modal
-          role="dialog"
-          testID={testID}
-          style={[
-            {
-              maxHeight: "90%",
-              minHeight,
-              backgroundColor: theme.color("page-background"),
-              borderColor: theme.color("neutral-border-medium"),
-              borderWidth: 1,
-              paddingTop: theme.space("8"),
-              // Clear the home indicator: the sheet sits on the screen's bottom edge.
-              paddingBottom: theme.insets.bottom,
-            },
-            sheet
-              ? {
-                  borderBottomWidth: 0,
-                  borderTopLeftRadius: theme.radius("xl"),
-                  borderTopRightRadius: theme.radius("xl"),
-                  transform: [{ translateY }],
-                }
-              : { borderRadius: theme.radius("xl"), ...theme.shadow("xl"), opacity: progress },
-            style,
-          ]}
         >
-          {/* The grabber, so the sheet reads as one on both platforms. */}
-          {sheet && (
-            <View
-              style={{
-                alignSelf: "center",
-                width: theme.space("40"),
-                height: theme.space("4"),
-                borderRadius: 9999,
-                backgroundColor: theme.color("neutral-alpha-medium"),
-              }}
-            />
-          )}
-          {(title || description || showClose) && (
-            <Row paddingX="24" paddingTop="16" gap="12" vertical="start">
-              <Column flex={1} gap="4">
-                {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
-                {description && (
-                  <Text textVariant="body-default-s" onBackground="neutral-weak">
-                    {description}
-                  </Text>
-                )}
-              </Column>
-              {showClose && (
-                <IconButton
-                  icon="close"
-                  size="m"
-                  variant="tertiary"
-                  tooltip="Close"
-                  onPress={onClose}
-                />
-              )}
-            </Row>
-          )}
-          <ScrollView
-            style={{ flexGrow: 0 }}
-            contentContainerStyle={{ padding: pad, paddingTop: flush ? 0 : theme.space("16") }}
+          <Animated.View
+            accessibilityViewIsModal
+            onLayout={(event) => {
+              setHeight(event.nativeEvent.layout.height);
+              onHeightChange?.(event.nativeEvent.layout.height);
+            }}
+            aria-modal
+            role="dialog"
+            testID={testID}
+            style={[
+              {
+                maxHeight: "90%",
+                minHeight,
+                backgroundColor: theme.color("page-background"),
+                borderColor: theme.color("neutral-border-medium"),
+                borderWidth: 1,
+                paddingTop: theme.space("8"),
+                // Clear the home indicator: the sheet sits on the screen's bottom edge.
+                paddingBottom: theme.insets.bottom,
+              },
+              sheet
+                ? {
+                    borderBottomWidth: 0,
+                    borderTopLeftRadius: theme.radius("xl"),
+                    borderTopRightRadius: theme.radius("xl"),
+                    transform: [{ translateY }],
+                  }
+                : { borderRadius: theme.radius("xl"), ...theme.shadow("xl"), opacity: progress },
+              style,
+            ]}
           >
-            {children}
-          </ScrollView>
-          {footer && (
-            <Row
-              paddingX="24"
-              paddingTop="16"
-              paddingBottom={sheet ? "32" : "24"}
-              gap="8"
-              horizontal="end"
-              style={{ borderTopWidth: 1, borderColor: theme.color("neutral-border-weak") }}
-            >
-              {footer}
-            </Row>
-          )}
-          {!footer && <View style={{ height: theme.space("16") }} />}
-        </Animated.View>
-      </View>
+            {/* The grabber, so the sheet reads as one on both platforms. */}
+            {sheet && (
+              <View
+                style={{
+                  alignSelf: "center",
+                  width: theme.space("40"),
+                  height: theme.space("4"),
+                  borderRadius: 9999,
+                  backgroundColor: theme.color("neutral-alpha-medium"),
+                }}
+              />
+            )}
+            {(title || description || showClose) && (
+              <Row paddingX="24" paddingTop="16" gap="12" vertical="start">
+                <Column flex={1} gap="4">
+                  {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
+                  {description && (
+                    <Text textVariant="body-default-s" onBackground="neutral-weak">
+                      {description}
+                    </Text>
+                  )}
+                </Column>
+                {showClose && (
+                  <IconButton
+                    icon="close"
+                    size="m"
+                    variant="tertiary"
+                    tooltip="Close"
+                    onPress={onClose}
+                  />
+                )}
+              </Row>
+            )}
+            {scrollable ? (
+              <ScrollView
+                style={{ flexGrow: 0 }}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{ padding: pad, paddingTop: flush ? 0 : theme.space("16") }}
+              >
+                {children}
+              </ScrollView>
+            ) : (
+              <View
+                style={{ flexShrink: 1, padding: pad, paddingTop: flush ? 0 : theme.space("16") }}
+              >
+                {children}
+              </View>
+            )}
+            {footer && (
+              <Row
+                paddingX="24"
+                paddingTop="16"
+                paddingBottom={sheet ? "32" : "24"}
+                gap="8"
+                horizontal="end"
+                style={{ borderTopWidth: 1, borderColor: theme.color("neutral-border-weak") }}
+              >
+                {footer}
+              </Row>
+            )}
+            {!footer && <View style={{ height: theme.space("16") }} />}
+          </Animated.View>
+        </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

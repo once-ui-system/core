@@ -23,7 +23,6 @@ import {
   useToast,
 } from "@once-ui-system/native";
 import { type ReactNode, useState } from "react";
-import { KeyboardAvoidingView, Platform } from "react-native";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -139,18 +138,16 @@ export function SettingsScreen() {
           </Row>
         }
       >
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-          <Column gap="16" paddingY="8">
-            <Input
-              label="Name"
-              value={draft}
-              onValueChange={setDraft}
-              error={!draft.trim()}
-              errorMessage="Enter your name"
-            />
-            <Input label="Email" type="email" defaultValue="anna@example.com" />
-          </Column>
-        </KeyboardAvoidingView>
+        <Column gap="16" paddingY="8">
+          <Input
+            label="Name"
+            value={draft}
+            onValueChange={setDraft}
+            error={!draft.trim()}
+            errorMessage="Enter your name"
+          />
+          <Input label="Email" type="email" defaultValue="anna@example.com" />
+        </Column>
       </Dialog>
 
       <Dialog

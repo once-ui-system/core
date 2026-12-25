@@ -28,7 +28,8 @@ const screen =
   param === "colors" ||
   param === "reorder" ||
   param === "scopes" ||
-  param === "feed"
+  param === "feed" ||
+  param === "emoji"
     ? param
     : "card";
 const root = document.getElementById("root");
