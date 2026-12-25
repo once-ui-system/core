@@ -128,11 +128,25 @@ async function settle(page) {
   });
 }
 
-/** Lazy images load only near the viewport, and a full-page shot has none for most of the page. */
+/**
+ * Lazy images load only near the viewport, and a full-page shot has none for most
+ * of the page. Ones added later count too: the comments block fills a box of a
+ * fixed height on a timer, so nothing else on the page tells that they came.
+ */
 const loadLazyImages = (page) =>
   page.evaluate(() => {
-    for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+    const load = () => {
+      for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+    };
+    load();
+    new MutationObserver(load).observe(document.body, { childList: true, subtree: true });
   });
+
+/** The page's elements and its images' states: what still changes while a block fills itself in. */
+const contentState = () =>
+  `${document.body.querySelectorAll("*").length}|${[...document.images]
+    .map((img) => `${img.currentSrc || img.src}:${img.complete}`)
+    .join()}`;
 
 /** Polls `probe` in the page until it returns the same value for `quietMs`. */
 async function waitForStable(page, probe, arg, { quietMs = 600, timeoutMs = 15_000 } = {}) {
@@ -217,10 +231,9 @@ async function captureTiles(context, route, shots) {
     await page.waitForLoadState("networkidle").catch(() => {});
     const height = await waitForStable(page, () => document.documentElement.scrollHeight);
     log("scrolled", route, width, height);
-    // Again for images that arrived since: the comments block adds its avatars
-    // on a timer, and one that landed after the scroll was shot as an empty
-    // circle or not, by timing.
-    await loadLazyImages(page);
+    // Content that arrives on a timer brings images of its own, which may only
+    // start loading now. A page that never holds still is shot after 15 s.
+    await waitForStable(page, contentState, undefined, { quietMs: 1500 });
     await settle(page);
     const options = { fullPage: true, animations: "disabled", caret: "hide", timeout: 60_000 };
     const full = PNG.sync.read(await page.screenshot(options));
