@@ -1076,7 +1076,7 @@
     "pairsWith": ["PieChart"]
   },
   "RadioButton": {
-    "purpose": "Radio button with label and description for one-of-many choices",
+    "purpose": "One-of-many choice with label and description",
     "tags": ["form", "settings"],
     "pairsWith": ["Column", "Form"]
   },
@@ -1084,6 +1084,11 @@
     "purpose": "One choice from a set of radios as one form field, with arrow keys, from options or RadioButtons",
     "tags": ["form", "settings"],
     "pairsWith": ["RadioButton", "Form", "Setting"]
+  },
+  "ReadingProgress": {
+    "purpose": "Top bar that fills as you read",
+    "tags": ["navigation", "content"],
+    "pairsWith": ["HeadingNav"]
   },
   "Reaction": {
     "purpose": "One emoji or image reaction with its own gesture (beat, nod…)",
@@ -1106,7 +1111,7 @@
     "pairsWith": ["Field", "Form", "Button"]
   },
   "Row": {
-    "purpose": "Horizontal flex layout — default direction row",
+    "purpose": "Horizontal flex layout",
     "tags": ["layout", "basics"],
     "preferOver": "Flex with direction=\"row\"",
     "pairsWith": ["Column", "Grid", "Text", "Button"]
@@ -1145,6 +1150,11 @@
     "purpose": "Pull a phone screen down from the top to reload its data; spinner holds until onRefresh settles",
     "tags": ["feedback", "layout"],
     "pairsWith": ["Column", "Spinner", "Table"]
+  },
+  "QuoteShare": {
+    "purpose": "Copy or share selected article text",
+    "tags": ["content", "action"],
+    "pairsWith": ["HeadingNav"]
   },
   "Scroller": {
     "purpose": "Scrolling row with arrows and fades; track props make a carousel track, auto a marquee (2.x AutoScroll)",

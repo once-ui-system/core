@@ -170,6 +170,14 @@ export const ar: LocaleLabels = {
     error: "تعذّر تحميل هذه الصورة",
     retry: "إعادة المحاولة",
   },
+  quoteShare: {
+    toolbar: "مشاركة الاقتباس",
+    copy: "نسخ الاقتباس",
+    share: "مشاركة الاقتباس",
+    copied: "تم نسخ الاقتباس",
+    copyFailed: "تعذّر نسخ الاقتباس",
+    hint: "اضغط Tab لمشاركة النص المحدد",
+  },
   richTextEditor: {
     toolbar: "التنسيق",
     bold: "غامق",

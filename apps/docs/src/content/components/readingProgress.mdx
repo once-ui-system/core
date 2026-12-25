@@ -1,0 +1,80 @@
+---
+title: "ReadingProgress"
+summary: "A thin bar along the top of the window that fills as an article is read."
+updatedAt: "2026-12-24"
+docs: "once-ui/components/readingProgress.mdx"
+github: "components/ReadingProgress.tsx"
+navLabel: "ReadingProgress"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`ReadingProgress` shows how much of a long page is left. Render it once, anywhere on the page:
+it draws itself along the top edge of the window, above a sticky header. This page has one, so
+scroll and watch the top edge.
+
+<ReadingProgress />
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`<ReadingProgress target="#article" />
+
+<Column as="article" id="article">
+  …
+</Column>`,
+      language: "tsx",
+      label: "ReadingProgress"
+    }
+  ]}
+/>
+
+## What counts as the article
+
+Pass `target` to say what is being read. The bar is full when the last line of that element comes
+into view, so share buttons, comments and related posts below it don't count. A selector works from
+a server component; in a client component you can pass a ref. Without `target`, the whole page
+counts.
+
+An article that fits on the screen has nothing to scroll, so its bar stays empty.
+
+## Look
+
+`tone` picks the colour: `brand`, `accent` or `neutral`. Other `Row` props go to the track, so
+`height="4"` makes the bar thicker and `top="64"` puts it under a header.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code: `<ReadingProgress target="#article" tone="accent" height="4" />`,
+      language: "tsx",
+      label: "Tone and height"
+    }
+  ]}
+/>
+
+## Accessibility
+
+The bar is decoration. It is hidden from screen readers, never takes a click, and fills from the
+right in right-to-left text. Under reduced motion it follows the scroll without easing. For the
+progress of a task, use [`ProgressBar`](/components/progressBar), which has a value and a name.
+
+## API reference
+
+<PropsTable
+  component="ReadingProgress"
+  describe={{
+    target: "What is being read: a ref or a CSS selector. The whole page without it.",
+    tone: "The bar's colour.",
+  }}
+  content={[
+    ["className"],
+    ["style"]
+  ]}
+/>

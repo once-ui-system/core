@@ -1,5 +1,5 @@
 # Row
-Horizontal flex layout — default direction row
+Horizontal flex layout
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 Use instead of Flex with direction="row".
 

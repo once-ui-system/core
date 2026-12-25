@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.8.0",
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -2811,6 +2811,7 @@
    "otpInput": "OTPInputLabels",
    "pagination": "Partial<PaginationLabels>",
    "photoViewer": "PhotoViewerLabels",
+   "quoteShare": "QuoteShareLabels",
    "richTextEditor": "Partial<RichTextEditorLabels>",
    "scene": "{ scene?: string; unavailable?: string }",
    "schematic": "Partial<SchematicLabels>",
@@ -3807,6 +3808,25 @@
   "PurchaseSummary": {
    "title": "ReactNode",
    "summary": "ReactNode"
+  },
+  "QuoteShareAction": {
+   "label": "!string",
+   "icon": "!IconName | ReactElement",
+   "href": "(quote: QuoteShareQuote) => string",
+   "onSelect": "(quote: QuoteShareQuote) => void"
+  },
+  "QuoteShareLabels": {
+   "toolbar": "string",
+   "copy": "string",
+   "share": "string",
+   "copied": "string",
+   "copyFailed": "string",
+   "hint": "string"
+  },
+  "QuoteShareQuote": {
+   "quote": "!string",
+   "text": "!string",
+   "url": "!string"
   },
   "RadioGroupOption": {
    "value": "!string",
@@ -7106,6 +7126,20 @@
     "children": "ReactNode"
    }
   },
+  "QuoteShare": {
+   "group": "components",
+   "props": {
+    "target": "!RefObject<HTMLElement | null> | string",
+    "author": "string",
+    "url": "string",
+    "actions": "QuoteShareAction[] = []",
+    "minLength": "number = 10",
+    "maxLength": "number = 600",
+    "className": "string",
+    "style": "React.CSSProperties",
+    "labels": "QuoteShareLabels"
+   }
+  },
   "RadioButton": {
    "group": "components",
    "mixins": [
@@ -7153,6 +7187,21 @@
     "disabled": "boolean = false",
     "orientation": "\"horizontal\" | \"vertical\" = vertical",
     "children": "ReactNode"
+   }
+  },
+  "ReadingProgress": {
+   "group": "components",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "target": "RefObject<HTMLElement | null> | string",
+    "tone": "\"brand\" | \"accent\" | \"neutral\" = brand"
    }
   },
   "Row": {

@@ -96,7 +96,7 @@ Mixins: FlexProps, SpacingProps.
 Also takes React Native's ViewProps.
 
 ### Row
-Horizontal flex layout — default direction row
+Horizontal flex layout
 Mixins: FlexProps, SpacingProps.
 Also takes React Native's ViewProps.
 

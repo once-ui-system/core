@@ -1,0 +1,46 @@
+{
+ "name": "QuoteShare",
+ "group": "components",
+ "props": {
+  "target": "!RefObject<HTMLElement | null> | string",
+  "author": "string",
+  "url": "string",
+  "actions": "QuoteShareAction[] = []",
+  "minLength": "number = 10",
+  "maxLength": "number = 600",
+  "className": "string",
+  "style": "React.CSSProperties",
+  "labels": "QuoteShareLabels"
+ },
+ "tags": [
+  "content",
+  "action"
+ ],
+ "pairsWith": [
+  "HeadingNav"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "BuiltInIconName": "keyof typeof iconData",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "QuoteShareAction": {
+   "label": "!string",
+   "icon": "!IconName | ReactElement",
+   "href": "(quote: QuoteShareQuote) => string",
+   "onSelect": "(quote: QuoteShareQuote) => void"
+  },
+  "QuoteShareLabels": {
+   "toolbar": "string",
+   "copy": "string",
+   "share": "string",
+   "copied": "string",
+   "copyFailed": "string",
+   "hint": "string"
+  },
+  "QuoteShareQuote": {
+   "quote": "!string",
+   "text": "!string",
+   "url": "!string"
+  }
+ }
+}

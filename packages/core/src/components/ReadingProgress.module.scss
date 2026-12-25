@@ -1,0 +1,23 @@
+// Below a notch or status bar in an app that draws under them. A margin, so it
+// adds to whatever `top` the page gives.
+.track {
+  margin-top: var(--safe-area-top);
+}
+
+// ReadingProgress writes the scale on every animation frame, and the origin with it.
+.bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 120ms linear;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@media print {
+  .track {
+    display: none;
+  }
+}

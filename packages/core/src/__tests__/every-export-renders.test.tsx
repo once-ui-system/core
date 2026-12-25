@@ -78,6 +78,7 @@ const fixtures: Record<string, Record<string, unknown>> = {
   PeerCursor: { name: "Mira Holt", x: 10, y: 10 },
   PeerCursors: { peers: [{ id: "1", name: "Mira Holt", x: 0.5, y: 0.5 }] },
   PhotoViewer: { items: [{ src: "/photo.jpg", alt: "A photo" }], onClose: noop },
+  QuoteShare: { target: "#article" },
   Reaction: { value: "❤️" },
   Reactions: { options: [{ value: "❤️" }], counts: { "❤️": 1 } },
   SegmentedControl: {

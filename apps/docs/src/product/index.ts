@@ -45,6 +45,7 @@ export * from "./ComponentGallery";
 export * from "./PaginationExamples";
 export * from "./PeerCursorExample";
 export * from "./PhotoViewerExamples";
+export * from "./QuoteShareExamples";
 export * from "./Products";
 export * from "./ProgressBarExample";
 export * from "./PromptLibrary";
