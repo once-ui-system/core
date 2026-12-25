@@ -1,7 +1,7 @@
 {
  "name": "Row",
  "importFrom": "@once-ui-system/native",
- "purpose": "Horizontal flex layout — default direction row",
+ "purpose": "Horizontal flex layout",
  "mixins": [
   "FlexProps",
   "SpacingProps"

@@ -2,18 +2,18 @@
 
 Use what ships before writing your own. Each has a slice at `ai/components/<Name>.md`; read the ones you need in one step. Every bundle already has Column, Row, Grid, Heading, Text, Button, IconButton, Icon, Input, Tag, Avatar, Dialog, Skeleton, VisuallyHidden, Logo, Feedback and ThemeSwitcher. Imports are from `@once-ui-system/core`, except: `(/data)` is `@once-ui-system/core/data` (likewise every `/path`), and `(fx)` and `(blocks)` are the packages `@once-ui-system/fx` and `@once-ui-system/blocks`.
 
-- **Layout**: AppShell (blocks), Card, Column, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
+- **Layout**: AppShell (blocks), Card, Column, FillScreen, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
 - **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea
 - **Overlays and menus**: Dialog, Drawer, Dropdown, HoverCard, Option, StyleOverlay (blocks), Submenu, Tooltip
-- **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, HelpMenu (blocks), Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, NotificationBell, PageTabs, Pagination, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
+- **Navigation**: Banner (blocks), Breadcrumbs, FileTree, HeaderMenu, HeadingLink, HeadingNav, HelpMenu (blocks), Kbar, MegaMenu, Nav, NavGroup, NavIcon, NavItem, NavSection, NotificationBell, PageTabs, Pagination, ReadingProgress, ScrollToTop (blocks), Sidebar, SmartLink, Tab, TabBar, TabList, TabPanel, Tabs, ThemeSwitcher, WorkspaceSwitcher
 - **Loading, empty and alerts**: AppSplash (blocks), EmptyState, Feedback, LogoLoader, LogoSpinner, MascotLoader, NotificationPanel, NotificationRow, PullToRefresh, Skeleton, Spinner, Toast
-- **Lists and disclosure**: Accordion, AccordionGroup, List, ListItem, Timeline
+- **Lists and disclosure**: Accordion, AccordionGroup, List, ListItem, QuoteShare, Timeline
 - **Images, media and brand marks**: Avatar, Book (blocks), Carousel, CompareImage (/media), Logo, Media, MediaAudioPlayer (/media), MediaLibrary (/media), MediaPicker (/media), MediaVideoPlayer (/media), OgCard, PhotoViewer, Scrubber (/media)
 - **People**: AvatarGroup, User
 - **Charts and data**: AlarmList, AlarmMark, Annunciator, BarChart (/data), BreakdownList (/data), ChartHeader (/data), ChartStatus (/data), ChartSummary (/data), DataTooltip (/data), DivergingBars (/data), Heatmap (/data), Legend (/data), LinearGauge (/data), LinearGradient (/data), LineBarChart (/data), LineChart (/data), PieChart (/data), ProgressBar, RadialGauge (/data), RadialGradient (/data), Schematic, Sortable, SortableItem, Sparkline (/data), StatTile, StatusIndicator, Swatch (/data), Table, Treemap (/data)
-- **Chat and assistants**: ActionCard, ChatComposer, ChatMessage, ChatMessageList, ConversationItem, Mascot, MascotPanel (blocks), TypingIndicator, VoiceVisualizer, WorkingIndicator, WorkspacePanel
+- **Chat and assistants**: ActionCard, ChatComposer, ChatMessage, ChatMessageList, ChatScreen, ConversationItem, Mascot, MascotPanel (blocks), TypingIndicator, VoiceVisualizer, WorkingIndicator, WorkspacePanel
 - **Maps** (from `/map`): Map, MapArea, MapCircle, MapMarker, MapMarkers, MapPin, MapPopup, MapRoute
 - **Dates** (from `/calendar`): Calendar
 - **Settings**: AccountSettings (blocks), AppAppearance (blocks), NewsletterSetting (blocks), OrganizationSettings (blocks), SecuritySettings (blocks), Setting, SettingsDialog (blocks), SettingsLayout (blocks), StylePanel (blocks)

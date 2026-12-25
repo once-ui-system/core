@@ -3,6 +3,7 @@
 import type React from "react";
 import { type ReactNode, useCallback, useEffect, useId, useRef } from "react";
 import ReactDOM from "react-dom";
+import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { OVERLAY_EXEMPT_ATTR, useOverlay } from "../internal/useOverlay.js";
 import classNames from "../utils/cx.js";
 import { tokenLength } from "../utils/layoutClasses.js";
@@ -160,7 +161,14 @@ const Dialog = ({
     }
   }, [isVisible, onClose, stack, base, closeOnClickaway, isInnermost]);
 
+  // Where the dialog sits in the tree, so the portal keeps the look of the
+  // StyleScope (or data-theme section) it was opened from.
+  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const scope = useScopeAttributes(markerRef, mounted && isVisible);
+
   if (!mounted || !isVisible) return null;
+
+  const marker = <span ref={markerRef} hidden data-dialog-anchor="" />;
 
   const descriptionNode = description && (
     <Text id={descriptionId} textVariant="body-default-s" onBackground="neutral-weak">
@@ -175,10 +183,11 @@ const Dialog = ({
   );
 
   if (sheet) {
-    return ReactDOM.createPortal(
+    const sheetPortal = ReactDOM.createPortal(
       <>
         <ScrollLock enabled={open} allowScrollInElement={contentRef} />
         <Row
+          {...scope}
           ref={overlayRef}
           fill
           horizontal="center"
@@ -256,12 +265,19 @@ const Dialog = ({
       </>,
       document.body,
     );
+    return (
+      <>
+        {marker}
+        {sheetPortal}
+      </>
+    );
   }
 
-  return ReactDOM.createPortal(
+  const portal = ReactDOM.createPortal(
     <>
       <ScrollLock enabled={open} allowScrollInElement={dialogRef} />
       <Flex
+        {...scope}
         ref={overlayRef}
         transition="macro-medium"
         background="overlay"
@@ -367,6 +383,13 @@ const Dialog = ({
       </Flex>
     </>,
     document.body,
+  );
+
+  return (
+    <>
+      {marker}
+      {portal}
+    </>
   );
 };
 

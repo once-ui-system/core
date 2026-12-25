@@ -23,6 +23,7 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "../internal/menuTree.js";
+import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { useFloating } from "../internal/useFloating.js";
 import type { CSSUnit } from "../types.js";
 import classNames from "../utils/cx.js";
@@ -114,6 +115,7 @@ const Submenu = ({
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const scope = useScopeAttributes(triggerRef, open);
   /** Which item to focus once the panel can take focus: set by the keys that open it. */
   const focusOnOpen = useRef<"first" | "last" | null>(null);
   /** Whether focus is in this panel, so closing it can hand focus back. */
@@ -361,6 +363,7 @@ const Submenu = ({
             <OptionRoleContext.Provider value={role === "none" ? "none" : "menuitem"}>
               <ScrollLock enabled={!!root?.scrollLocked} allowScrollInElement={panelRef} />
               <div
+                {...scope}
                 ref={setPanel}
                 id={panelId}
                 role="menu"

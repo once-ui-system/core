@@ -16,7 +16,8 @@
   "stack": "boolean = false",
   "stackWithin": "number = 5",
   "jumpToLatest": "boolean",
-  "jumpLabel": "string = Jump to latest"
+  "jumpLabel": "string = Jump to latest",
+  "contentMaxWidth": "string"
  },
  "tags": [
   "chat"

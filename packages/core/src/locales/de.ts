@@ -169,6 +169,14 @@ export const de: LocaleLabels = {
     error: "Dieses Foto konnte nicht geladen werden",
     retry: "Erneut versuchen",
   },
+  quoteShare: {
+    toolbar: "Zitat teilen",
+    copy: "Zitat kopieren",
+    share: "Zitat teilen",
+    copied: "Zitat kopiert",
+    copyFailed: "Das Zitat konnte nicht kopiert werden",
+    hint: "Tab drücken, um den markierten Text zu teilen",
+  },
   richTextEditor: {
     toolbar: "Formatierung",
     bold: "Fett",

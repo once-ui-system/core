@@ -169,6 +169,14 @@ export const hu: LocaleLabels = {
     error: "A fotó nem tölthető be",
     retry: "Újra",
   },
+  quoteShare: {
+    toolbar: "Idézet megosztása",
+    copy: "Idézet másolása",
+    share: "Idézet megosztása",
+    copied: "Idézet másolva",
+    copyFailed: "Az idézet nem másolható",
+    hint: "A kijelölt szöveg megosztásához nyomja meg a Tab billentyűt",
+  },
   richTextEditor: {
     toolbar: "Formázás",
     bold: "Félkövér",

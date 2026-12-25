@@ -1,0 +1,99 @@
+---
+title: "QuoteShare"
+summary: "Select a passage of an article and a small toolbar offers to copy it as a quote or share it."
+updatedAt: "2026-12-24"
+docs: "once-ui/components/quoteShare.mdx"
+github: "components/QuoteShare.tsx"
+navLabel: "QuoteShare"
+navIcon: "components"
+navTag: "New"
+navTagVariant: "success"
+---
+
+`QuoteShare` lets a reader pass on the sentence that stayed with them. They select it, and a
+toolbar appears over the selection with a button that copies it as a quote, with its author and a
+link to the page. Render it once, anywhere on the page. Select a sentence below to try it.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<QuoteShareExample />}
+  codes={[
+    {
+      code:
+`<Column as="article" id="article">
+  …
+</Column>
+
+<QuoteShare target="#article" author="Once UI" />`,
+      language: "tsx",
+      label: "QuoteShare"
+    }
+  ]}
+/>
+
+## What can be shared
+
+`target` is the article: a selector, which works from a server component, or a ref in a client
+component. Text selected outside it is left alone, and so are code blocks and form fields. A
+selection shorter than `minLength` or longer than `maxLength` doesn't open the toolbar.
+
+The link is the page's own address, without its query and hash. Pass `url` to use another one, such
+as the page's canonical address.
+
+## Actions
+
+The toolbar always has copy. In browsers with a share menu of their own, which is most phones, a
+second button opens it. `actions` adds buttons after those two, for the networks your readers use.
+Each `href` gets the quote and returns the address to open:
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  codes={[
+    {
+      code:
+`const actions: QuoteShareAction[] = [
+  {
+    label: "Share on Bluesky",
+    icon: "bluesky", // from your own icon library
+    href: ({ text, url }) =>
+      \`https://bsky.app/intent/compose?text=\${encodeURIComponent(\`\${text} \${url}\`)}\`,
+  },
+];
+
+<QuoteShare target="#article" author="Once UI" actions={actions} />`,
+      language: "tsx",
+      label: "Actions"
+    }
+  ]}
+/>
+
+`text` is the passage in quotation marks with the author, and `quote` is the bare passage. Use
+`onSelect` for a button that does something on the page instead, such as saving a highlight.
+`actions` hold functions, so define them in a client component.
+
+## Accessibility
+
+A selected passage is announced with a hint. Tab then moves into the toolbar, the arrow keys move
+between its buttons, and Escape closes it and returns focus. A copy is announced, and so is one the
+browser refused. On touch the toolbar opens below the selection, clear of the system's own menu.
+
+## API reference
+
+<PropsTable
+  component="QuoteShare"
+  describe={{
+    target: "The article: a ref or a CSS selector.",
+    author: "Who wrote it, added after the quote.",
+    url: "The link that goes with the quote. The page's own address without it.",
+    actions: "Buttons after copy and the device's share menu: { label, icon, href?, onSelect? }.",
+    minLength: "The shortest selection that opens the toolbar, in characters.",
+    maxLength: "The longest one.",
+    labels: "The toolbar's own words (toolbar, copy, share, copied, copyFailed, hint), for a translated interface.",
+  }}
+  content={[
+    ["className"],
+    ["style"]
+  ]}
+/>

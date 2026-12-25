@@ -24,7 +24,7 @@ export function useScopeAttributes(
   return attributes;
 }
 
-export function readScopeAttributes(node: HTMLElement | null): Record<string, string> {
+export function readScopeAttributes(node: Node | null): Record<string, string> {
   const out: Record<string, string> = {};
   // The nearest element that sets a look, below <body> (the page's own look
   // already reaches the portal). Theme and brand set further out still count.
@@ -35,7 +35,8 @@ export function readScopeAttributes(node: HTMLElement | null): Record<string, st
   ) {
     const scoped = element.hasAttribute("data-style-scope");
     for (const { name, value } of Array.from(element.attributes)) {
-      if (!name.startsWith("data-") || name in out) continue;
+      // A test id names the scope alone; copied, it would match twice.
+      if (!name.startsWith("data-") || name === "data-testid" || name in out) continue;
       if (scoped || name === "data-theme" || name === "data-brand" || name === "data-accent") {
         out[name] = value;
       }

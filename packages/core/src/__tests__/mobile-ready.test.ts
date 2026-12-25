@@ -136,6 +136,7 @@ describe("mobile-ready core", () => {
     const exempt: Record<string, string> = {
       "components/Cursor.tsx": "follows the pointer",
       "components/ContextMenu.tsx": "opens at the pointer",
+      "components/QuoteShare.tsx": "opens at the selected text",
       "components/Media.tsx": "a full-bleed backdrop behind the enlarged image",
     };
 
