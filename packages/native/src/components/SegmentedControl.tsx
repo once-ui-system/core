@@ -14,6 +14,8 @@ export interface SegmentedControlButton {
   prefixIcon?: IconSlot;
   suffixIcon?: IconSlot;
   disabled?: boolean;
+  /** Names a button that shows only an icon. */
+  "aria-label"?: string;
 }
 
 /** Core 3.0's name for one segment's props. */
@@ -92,6 +94,7 @@ export function SegmentedControl({
             key={b.value}
             accessibilityRole="tab"
             testID={testID && `${testID}-${b.value}`}
+            accessibilityLabel={b["aria-label"]}
             aria-selected={on}
             aria-disabled={off}
             disabled={off}
@@ -104,7 +107,8 @@ export function SegmentedControl({
               justifyContent: "center",
               gap: theme.space("8"),
               height,
-              paddingHorizontal: theme.space("12"),
+              // Icons alone need no side padding: eight of them still fit across a phone.
+              paddingHorizontal: b.label === undefined && fillWidth ? 0 : theme.space("12"),
               borderRadius: theme.radius(pill ? "full" : "m"),
               borderWidth: 1,
               borderColor:

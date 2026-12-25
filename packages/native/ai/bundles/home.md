@@ -53,7 +53,7 @@ export default function RootLayout() {
 </Column>
 ```
 
-7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. A `Dialog` lifts itself above the keyboard, so its fields need no wrapper. A list inside one takes `scrollable={false}` on the `Dialog`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -263,6 +263,7 @@ Core's `Dialog`, shown as a bottom sheet by default: the shape phones use for a 
 - minHeight?: number — The panel's minimum height, in points (px, as in core).
 - onHeightChange?: (height: number) => void — Called with the panel's height whenever it changes.
 - closeOnClickaway?: boolean = true — A tap on the backdrop closes the dialog.
+- scrollable?: boolean = true — The content scrolls when it is taller than the dialog.
 - flush?: boolean = false — Edge to edge, without the sheet's padding, as core's `flush`.
 - style?: ViewStyle
 - testID?: string — Finds the sheet in end-to-end tests while it is open.

@@ -31,6 +31,7 @@
   "Drawer": {"purpose":"A panel that slides in from one edge and floats a step in from it, clear of the notch and the home indicator."},
   "Dropdown": {"purpose":"The bordered surface a menu's Options sit on; DropdownWrapper places it under its trigger"},
   "DropdownWrapper": {"purpose":"A trigger that opens a menu of Options under it (or above when there is no room): row actions, an account menu"},
+  "EmojiPicker": {"purpose":"Search and pick an emoji."},
   "EmptyState": {"purpose":"What a screen, panel or list shows before it has anything in it: a visual, a title, a line on what to do, and the action."},
   "Fade": {"purpose":"A gradient from a background colour to clear, for the edge of a scrolling list or text over a photo."},
   "Feedback": {"purpose":"An inline alert tinted by its tone, announced when it appears."},

@@ -20,6 +20,6 @@
   "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
   "IconSlot": "IconName | ReactNode",
-  "SegmentedControlButton": "{ value: string; label?: ReactNode; prefixIcon?: IconSlot; suffixIcon?: IconSlot; disabled?: boolean }"
+  "SegmentedControlButton": "{ value: string; label?: ReactNode; prefixIcon?: IconSlot; suffixIcon?: IconSlot; disabled?: boolean; \"aria-label\"?: string }"
  }
 }

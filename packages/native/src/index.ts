@@ -96,6 +96,12 @@ export {
   type DropdownWrapperProps,
   type Placement,
 } from "./components/DropdownWrapper";
+export {
+  type EmojiCategory,
+  EmojiPicker,
+  type EmojiPickerLabels,
+  type EmojiPickerProps,
+} from "./components/EmojiPicker";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
 export { type BaseColor, Fade, type FadeProps } from "./components/Fade";
 export { Feedback, type FeedbackProps } from "./components/Feedback";

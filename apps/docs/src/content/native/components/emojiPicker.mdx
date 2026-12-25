@@ -1,0 +1,88 @@
+---
+title: "EmojiPicker"
+summary: "Search and pick an emoji in React Native, inline or in a sheet from a button."
+updatedAt: "2026-12-25"
+docs: "once-ui/native/components/emojiPicker.mdx"
+github: "packages/native/src/components/EmojiPicker.tsx"
+navLabel: "EmojiPicker"
+navIcon: "components"
+status: "unreleased"
+---
+
+`EmojiPicker` shows emoji by category, with a search over their names, short names and tags. Use it for an icon on a list or a status. For a quick reaction to a message, use [Reactions](/native/components/reactions). See the [web EmojiPicker](/components/emojiPicker) for the browser version.
+
+## Basic usage
+
+Give it a `trigger` and it opens in a sheet, then closes once an emoji is picked.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { useState } from "react";
+import { Button, EmojiPicker } from "@once-ui-system/native";
+
+export function ListIcon() {
+  const [icon, setIcon] = useState("🌲");
+  return (
+    <EmojiPicker
+      onSelect={setIcon}
+      trigger={<Button variant="secondary" label={icon} />}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "ListIcon.tsx"
+  }
+]} />
+
+## Inline
+
+Without a `trigger` it renders in place, 24rem tall. It scrolls on its own, so keep it out of a vertical `Scroller`.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<EmojiPicker onSelect={setIcon} height="20rem" padding="12" radius="l" border="neutral-alpha-weak" />`,
+    language: "tsx",
+    label: "Inline"
+  }
+]} />
+
+## Another language
+
+`labels` replaces the words on screen and the ones screen readers say for the tabs. The emoji names and the search stay in English.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<EmojiPicker
+  onSelect={setIcon}
+  labels={{ search: "Emoji keresése", empty: "Nincs találat" }}
+/>`,
+    language: "tsx",
+    label: "Labels"
+  }
+]} />
+
+## Differences from the web
+
+- With a `trigger` it opens in a [Dialog](/native/components/dialog) sheet, not a dropdown, so there is no `placement`, `dropdownProps` or `onClose`. Use `onOpenChange`.
+- `columns` is a number.
+
+## API reference
+
+Layout props such as `height`, `padding` and `background` go to the picker's column.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSelect` | `(emoji: string) => void` | | Called with the emoji picked. Required. |
+| `trigger` | `ReactNode` | | Opens the picker in a sheet. Without it the picker renders inline. |
+| `open` | `boolean` | | With `trigger`: the open state, controlled. |
+| `defaultOpen` | `boolean` | `false` | With `trigger`: open on first render. |
+| `onOpenChange` | `(open: boolean) => void` | | With `trigger`: called when the sheet opens or closes. |
+| `closeAfterClick` | `boolean` | `true` | With `trigger`: closes the sheet after a pick. |
+| `columns` | `number` | `8` | Emoji in a row. |
+| `labels` | `Partial<EmojiPickerLabels>` | | The words: `title`, `search`, `empty` and `categories`. |
