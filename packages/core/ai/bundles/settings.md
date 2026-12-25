@@ -383,10 +383,13 @@ Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix, suffix?: ReactNode
+- prefix, suffix, menu?: ReactNode
 - badge?: number | ReactNode
-- indicator?: boolean
+- indicator, renaming?: boolean
 - truncate?: boolean = true
+- onRename?: (name: string) => void
+- renameValue?: string
+- onRenamingChange?: (renaming: boolean) => void
 
 ### Grid
 Mixins: CommonProps, DisplayProps, GridProps, SizeProps, SpacingProps, StyleProps.

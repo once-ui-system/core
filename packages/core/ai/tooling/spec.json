@@ -1,6 +1,6 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.8.0",
+ "version": "3.9.0",
  "generated": "2026-12-25",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
@@ -2813,6 +2813,7 @@
    "photoViewer": "PhotoViewerLabels",
    "quoteShare": "QuoteShareLabels",
    "richTextEditor": "Partial<RichTextEditorLabels>",
+   "rowActions": "Partial<RowActionLabels>",
    "scene": "{ scene?: string; unavailable?: string }",
    "schematic": "Partial<SchematicLabels>",
    "scroller": "ScrollerLabels",
@@ -3980,6 +3981,11 @@
    "bulletList",
    "orderedList"
   ],
+  "RowActionLabels": {
+   "menu": "!(row?: string) => string",
+   "rename": "!string",
+   "field": "!(row?: string) => string"
+  },
   "SbError": [
    "null",
    "{ message: string; code?: string | undefined; status?: number | undefined; }"
@@ -5610,7 +5616,8 @@
     "style": "React.CSSProperties",
     "headerProps": "React.ComponentProps<typeof Row>",
     "contentProps": "React.ComponentProps<typeof Column>",
-    "toggleOnHeaderClick": "boolean = true"
+    "toggleOnHeaderClick": "boolean = true",
+    "action": "React.ReactNode"
    }
   },
   "AccordionGroup": {
@@ -6321,7 +6328,11 @@
     "defaultCheckedIds": "string[]",
     "onCheckedIdsChange": "(checkedIds: string[], item: FileTreeItem) => void",
     "loadChildren": "(folder: FileTreeFolder) => Promise<FileTreeItem[]>",
-    "labels": "FileTreeLabels"
+    "labels": "FileTreeLabels",
+    "renderMenu": "(item: FileTreeItem) => React.ReactNode",
+    "onRename": "(item: FileTreeItem, name: string) => void",
+    "renamingId": "string | null",
+    "onRenamingIdChange": "(renamingId: string | null) => void"
    }
   },
   "FillScreen": {
@@ -6822,7 +6833,12 @@
     "badge": "number | ReactNode",
     "indicator": "boolean",
     "display": "\"accordion\" | \"flyout\"",
-    "openOn": "\"click\" | \"hover\""
+    "openOn": "\"click\" | \"hover\"",
+    "menu": "ReactNode",
+    "onRename": "(name: string) => void",
+    "renameValue": "string",
+    "renaming": "boolean",
+    "onRenamingChange": "(renaming: boolean) => void"
    }
   },
   "NavIcon": {
@@ -6850,7 +6866,12 @@
     "badge": "number | ReactNode",
     "indicator": "boolean",
     "suffix": "ReactNode",
-    "truncate": "boolean = true"
+    "truncate": "boolean = true",
+    "menu": "ReactNode",
+    "onRename": "(name: string) => void",
+    "renameValue": "string",
+    "renaming": "boolean",
+    "onRenamingChange": "(renaming: boolean) => void"
    }
   },
   "NotificationBell": {

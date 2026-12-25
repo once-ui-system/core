@@ -24,7 +24,8 @@
   "style": "React.CSSProperties",
   "headerProps": "React.ComponentProps<typeof Row>",
   "contentProps": "React.ComponentProps<typeof Column>",
-  "toggleOnHeaderClick": "boolean = true"
+  "toggleOnHeaderClick": "boolean = true",
+  "action": "React.ReactNode"
  },
  "tags": [
   "content",

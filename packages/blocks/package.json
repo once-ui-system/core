@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/blocks",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "description": "Once UI blocks: Banner, Book, LogoCloud, ScrollToTop, StylePanel, StyleOverlay, page sections and the landing kit, compositions on top of @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -66,7 +66,7 @@
     "lint:gate": "node ../core/scripts/lint-gate.mjs --root ."
   },
   "peerDependencies": {
-    "@once-ui-system/core": "^3.8.0",
+    "@once-ui-system/core": "^3.9.0",
     "@once-ui-system/fx": "^3.4.0",
     "react": ">=19",
     "react-dom": ">=19"

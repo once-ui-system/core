@@ -151,6 +151,7 @@
    "photoViewer": "PhotoViewerLabels",
    "quoteShare": "QuoteShareLabels",
    "richTextEditor": "Partial<RichTextEditorLabels>",
+   "rowActions": "Partial<RowActionLabels>",
    "scene": "{ scene?: string; unavailable?: string }",
    "schematic": "Partial<SchematicLabels>",
    "scroller": "ScrollerLabels",
@@ -262,6 +263,11 @@
    "redo": "!string",
    "linkUrl": "!string",
    "apply": "!string"
+  },
+  "RowActionLabels": {
+   "menu": "!(row?: string) => string",
+   "rename": "!string",
+   "field": "!(row?: string) => string"
   },
   "SchematicLabels": {
    "state": "!Record<SchematicState, string>",

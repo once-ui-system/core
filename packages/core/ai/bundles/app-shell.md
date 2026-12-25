@@ -207,22 +207,29 @@ Mixins: CommonProps, LeafProps, TextProps.
 ### NavGroup
 - label, children: ReactNode
 - icon?: IconName
-- open, indicator?: boolean
+- open, indicator, renaming?: boolean
 - defaultOpen, selected?: boolean = false
 - onOpenChange?: (open: boolean) => void
 - badge?: number | ReactNode
 - display?: "accordion" | "flyout"
 - openOn?: "click" | "hover"
+- menu?: ReactNode
+- onRename?: (name: string) => void
+- renameValue?: string
+- onRenamingChange?: (renaming: boolean) => void
 
 ### NavItem
 Extends ToggleButton.
 Mixins: LeafProps.
 - label: ReactNode
 - icon?: IconName
-- prefix, suffix?: ReactNode
+- prefix, suffix, menu?: ReactNode
 - badge?: number | ReactNode
-- indicator?: boolean
+- indicator, renaming?: boolean
 - truncate?: boolean = true
+- onRename?: (name: string) => void
+- renameValue?: string
+- onRenamingChange?: (renaming: boolean) => void
 
 ### ToggleButton
 Mixins: LeafProps.
