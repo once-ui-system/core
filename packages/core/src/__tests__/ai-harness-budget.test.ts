@@ -116,7 +116,8 @@ const SLICE_MEDIAN = 800;
 // `answer` variant, ChatMessageList `contentMaxWidth`.
 // +400 (21 Dec 2026): FillScreen's slice (split pages whose panes scroll alone).
 // +1_000 (24 Dec 2026): QuoteShare's slice.
-const SLICE_TOTAL = 366_000;
+// +700 (24 Dec 2026): ReadingProgress' slice.
+const SLICE_TOTAL = 366_700;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
