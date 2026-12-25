@@ -48,6 +48,12 @@ interface AccordionProps extends Omit<React.ComponentProps<typeof Flex>, "title"
   headerProps?: React.ComponentProps<typeof Row>;
   contentProps?: React.ComponentProps<typeof Column>;
   toggleOnHeaderClick?: boolean;
+  /**
+   * A control of the header's own, such as a "…" menu. It sits over the
+   * header's end but outside its button, so a press on it does not toggle;
+   * place it with `inset-inline-end`, clear of the icon.
+   */
+  action?: React.ReactNode;
 }
 
 // Paddings per size; s, m and l are 2.x's.
@@ -71,6 +77,7 @@ const Accordion = ({
   headerProps,
   contentProps,
   toggleOnHeaderClick = true,
+  action,
   ...rest
 }: AccordionProps) => {
   const headerRef = useRef<HTMLDivElement>(null);
@@ -154,46 +161,57 @@ const Accordion = ({
   const headerPaddingX = PADDING_X[size];
   const contentPaddingX = PADDING_X[size];
 
+  const header = (
+    <Row
+      ref={setHeaderRef}
+      tabIndex={headerRest.tabIndex ?? 0}
+      className={classNames(styles.accordion, className, headerClassName)}
+      style={{ ...style, ...headerStyle }}
+      cursor="interactive"
+      transition="macro-medium"
+      paddingY={headerPaddingY}
+      paddingX={headerPaddingX}
+      vertical="center"
+      horizontal="between"
+      onClick={handleHeaderClick}
+      onKeyDown={handleHeaderKeyDown}
+      aria-expanded={isAccordionOpen}
+      aria-controls={contentId}
+      radius={radius}
+      role="button"
+      {...headerRest}
+    >
+      <Row fillWidth textVariant={titleVariant}>
+        {/* The header is the control: a Button in the title only decorates it. */}
+        <InsideControlContext.Provider value>{title}</InsideControlContext.Provider>
+      </Row>
+      <Icon
+        name={icon}
+        size={size === "s" || size === "xs" ? "xs" : "s"}
+        onBackground={isAccordionOpen ? "neutral-strong" : "neutral-weak"}
+        {...(ownMotion
+          ? { active: isAccordionOpen }
+          : {
+              style: {
+                display: "flex",
+                transform: isAccordionOpen ? `rotate(${iconRotation ?? 180}deg)` : "rotate(0deg)",
+                transition: "var(--transition-micro-medium)",
+              },
+            })}
+      />
+    </Row>
+  );
+
   return (
     <Column fillWidth>
-      <Row
-        ref={setHeaderRef}
-        tabIndex={headerRest.tabIndex ?? 0}
-        className={classNames(styles.accordion, className, headerClassName)}
-        style={{ ...style, ...headerStyle }}
-        cursor="interactive"
-        transition="macro-medium"
-        paddingY={headerPaddingY}
-        paddingX={headerPaddingX}
-        vertical="center"
-        horizontal="between"
-        onClick={handleHeaderClick}
-        onKeyDown={handleHeaderKeyDown}
-        aria-expanded={isAccordionOpen}
-        aria-controls={contentId}
-        radius={radius}
-        role="button"
-        {...headerRest}
-      >
-        <Row fillWidth textVariant={titleVariant}>
-          {/* The header is the control: a Button in the title only decorates it. */}
-          <InsideControlContext.Provider value>{title}</InsideControlContext.Provider>
-        </Row>
-        <Icon
-          name={icon}
-          size={size === "s" || size === "xs" ? "xs" : "s"}
-          onBackground={isAccordionOpen ? "neutral-strong" : "neutral-weak"}
-          {...(ownMotion
-            ? { active: isAccordionOpen }
-            : {
-                style: {
-                  display: "flex",
-                  transform: isAccordionOpen ? `rotate(${iconRotation ?? 180}deg)` : "rotate(0deg)",
-                  transition: "var(--transition-micro-medium)",
-                },
-              })}
-        />
-      </Row>
+      {action ? (
+        <Column fillWidth className={styles.withAction} data-row-host="">
+          {header}
+          {action}
+        </Column>
+      ) : (
+        header
+      )}
       <Grid
         ref={contentRef}
         id={contentId}

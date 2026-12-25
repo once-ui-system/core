@@ -3,6 +3,10 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import { RenameField } from "../internal/RenameField.js";
+import { RowMenu } from "../internal/RowMenu.js";
+import { fromRowActions, hasMenu, isMenuKey } from "../internal/rowActions.js";
+import { useControllableState } from "../internal/useControllableState.js";
 import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
 import styles from "./FileTree.module.scss";
@@ -122,6 +126,22 @@ export interface FileTreeProps
   loadChildren?: (folder: FileTreeFolder) => Promise<FileTreeItem[]>;
   /** The tree's own words, for another language. */
   labels?: FileTreeLabels;
+  /**
+   * A row's own actions, as Options: a "…" button at the end of the row opens
+   * them, and so do a right-click and Shift+F10. The button shows on hover and
+   * on the focused row, and always on touch. Return nothing for a row with none.
+   */
+  renderMenu?: (item: FileTreeItem) => React.ReactNode;
+  /**
+   * Lets people rename rows in place: a double-click, F2, or Rename in the
+   * row's menu. Enter saves, Escape cancels, clicking away saves. Called with
+   * the new name, trimmed; an empty or unchanged one is not reported.
+   */
+  onRename?: (item: FileTreeItem, name: string) => void;
+  /** The row whose name is being edited, when the host owns it: a new folder that opens ready to name. */
+  renamingId?: string | null;
+  /** Called with the row whose name is being edited, or null once it ends. */
+  onRenamingIdChange?: (renamingId: string | null) => void;
 }
 
 interface VisibleItem {
@@ -205,9 +225,19 @@ const FileTree = ({
   onCheckedIdsChange,
   loadChildren,
   labels: labelsProp,
+  renderMenu,
+  onRename,
+  renamingId,
+  onRenamingIdChange,
   onKeyDown,
   ...columnProps
 }: FileTreeProps) => {
+  const [editingId, setEditingId] = useControllableState<string | null>({
+    value: renamingId,
+    defaultValue: null,
+    onChange: onRenamingIdChange,
+  });
+  const [menuId, setMenuId] = useState<string | null>(null);
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const ariaLabel = ariaLabelProp ?? labels.tree;
   const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState(defaultSelectedId ?? null);
@@ -339,6 +369,17 @@ const FileTree = ({
     rowRefs.current.get(id)?.focus();
   };
 
+  // Back to the row once its name field is gone: focusing it any sooner
+  // would blur the field, which saves again.
+  const refocusId = useRef<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs as an edit ends
+  useEffect(() => {
+    if (editingId !== null || refocusId.current === null) return;
+    const id = refocusId.current;
+    refocusId.current = null;
+    focusItem(id);
+  }, [editingId]);
+
   const selectItem = (item: FileTreeItem) => {
     if (selectedId === undefined) setUncontrolledSelectedId(item.id);
     if (item.id !== currentSelectedId) onSelectedIdChange?.(item.id, item);
@@ -358,12 +399,25 @@ const FileTree = ({
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // A row's open menu and its name field keep their own keys.
+    if (fromRowActions(event)) return;
     onKeyDown?.(event);
     if (event.defaultPrevented || !currentActiveId) return;
     const index = visibleIds.indexOf(currentActiveId);
     const current = visibleItems[index];
     if (!current) return;
     let destination: string | undefined;
+
+    if (onRename && event.key === "F2") {
+      event.preventDefault();
+      setEditingId(current.item.id);
+      return;
+    }
+    if (isMenuKey(event) && (onRename || hasMenu(renderMenu?.(current.item)))) {
+      event.preventDefault();
+      setMenuId(current.item.id);
+      return;
+    }
 
     switch (event.key) {
       case "ArrowDown":
@@ -418,6 +472,9 @@ const FileTree = ({
       const check = checkable ? (checkState.get(item.id) ?? "unchecked") : undefined;
       const status = isFolder ? loadState[item.id] : undefined;
       const children = isFolder ? childrenOf(item) : [];
+      const editing = onRename !== undefined && editingId === item.id;
+      const menu = renderMenu?.(item);
+      const hasActions = !editing && (hasMenu(menu) || onRename !== undefined);
 
       return (
         // Keyboard input is handled once at the tree root for roving focus.
@@ -447,14 +504,33 @@ const FileTree = ({
             // Child rows sit inside their folder's row, so stop the click
             // here or the folder would also select and collapse.
             event.stopPropagation();
+            if (fromRowActions(event)) return;
             setActiveId(item.id);
             onItemClick?.(item);
             selectItem(item);
             if (item.type === "folder" && canOpen(item)) toggleFolder(item);
           }}
+          onDoubleClick={
+            onRename &&
+            ((event) => {
+              event.stopPropagation();
+              if (!fromRowActions(event)) setEditingId(item.id);
+            })
+          }
+          onContextMenu={
+            hasActions
+              ? (event) => {
+                  event.stopPropagation();
+                  if (fromRowActions(event)) return;
+                  event.preventDefault();
+                  focusItem(item.id);
+                  setMenuId(item.id);
+                }
+              : undefined
+          }
           style={{ "--tree-depth": depth } as React.CSSProperties}
         >
-          <span className={styles.itemContent}>
+          <span className={styles.itemContent} data-row-host="">
             {check && (
               // The row is the checkbox (`aria-checked`); this draws it.
               <Flex
@@ -487,11 +563,44 @@ const FileTree = ({
               size="xs"
               onBackground="neutral-weak"
             />
-            <span className={styles.label}>
-              {renderItem
-                ? renderItem(item, { selected: isSelected, expanded: Boolean(isExpanded), depth })
-                : item.name}
-            </span>
+            {editing ? (
+              <RenameField
+                value={item.name}
+                keepExtension={!isFolder}
+                onDone={(next, byKeyboard) => {
+                  if (next !== null) onRename(item, next);
+                  refocusId.current = byKeyboard ? item.id : null;
+                  setEditingId(null);
+                }}
+              />
+            ) : (
+              <span className={styles.label}>
+                {renderItem
+                  ? renderItem(item, { selected: isSelected, expanded: Boolean(isExpanded), depth })
+                  : item.name}
+              </span>
+            )}
+            {hasActions && (
+              <RowMenu
+                placement="inline"
+                name={item.name}
+                // Focus stays on the row, where the arrow keys work; the
+                // keyboard opens the menu with Shift+F10.
+                tabIndex={-1}
+                onRename={onRename && (() => setEditingId(item.id))}
+                open={menuId === item.id}
+                onOpenChange={(open) => setMenuId(open ? item.id : null)}
+                slotProps={{
+                  onMouseDown: (event) => {
+                    if (!event.currentTarget.contains(event.target as Node)) return;
+                    event.preventDefault();
+                    focusItem(item.id);
+                  },
+                }}
+              >
+                {menu}
+              </RowMenu>
+            )}
             {/* At the row's end, so every icon at a depth lines up whether or
                 not its row can open, and no row is indented for a chevron. */}
             {isExpandable && (

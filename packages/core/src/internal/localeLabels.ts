@@ -27,6 +27,7 @@ import type { KbarLabels } from "../modules/navigation/Kbar.js";
 import type { RichTextEditorLabels } from "../modules/richtext/types.js";
 import type { WorkspacePanelLabels } from "../modules/workspace/WorkspacePanel.js";
 import { mergeLabels } from "./labels.js";
+import type { RowActionLabels } from "./rowActions.js";
 import type { SortableLabels } from "./sortable.js";
 
 /**
@@ -58,6 +59,8 @@ export interface LocaleLabels {
   photoViewer?: PhotoViewerLabels;
   quoteShare?: QuoteShareLabels;
   richTextEditor?: Partial<RichTextEditorLabels>;
+  /** The "…" menu and the rename field of NavItem, NavGroup and FileTree rows. */
+  rowActions?: Partial<RowActionLabels>;
   /** Written out, as `map`: the scene's module reaches three, an optional peer. */
   scene?: { scene?: string; unavailable?: string };
   schematic?: Partial<SchematicLabels>;

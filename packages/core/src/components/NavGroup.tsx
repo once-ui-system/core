@@ -3,6 +3,10 @@
 import type React from "react";
 import { type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
 import type { IconName } from "../icons.js";
+import { RenameField } from "../internal/RenameField.js";
+import actions from "../internal/RowActions.module.scss";
+import { RowMenu } from "../internal/RowMenu.js";
+import { hasMenu, useRowRename } from "../internal/rowActions.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import classNames from "../utils/cx.js";
@@ -49,6 +53,23 @@ interface NavGroupProps extends Omit<React.ComponentProps<typeof Row>, "title" |
   display?: "accordion" | "flyout";
   /** With `flyout`: `"click"` or `"hover"` (a tap on touch). Left out, the Nav's `groupsOpenOn`, else click. */
   openOn?: "click" | "hover";
+  /**
+   * The group's own actions, as Options: a "…" button before the chevron
+   * opens them, as on a NavItem. Not drawn on a `flyout` group, whose row
+   * already opens a menu.
+   */
+  menu?: ReactNode;
+  /**
+   * Lets people rename the group in place: a double-click on the header, F2,
+   * or Rename in its menu. Works as NavItem's.
+   */
+  onRename?: (name: string) => void;
+  /** The name the field starts from, for a `label` that is not plain text. */
+  renameValue?: string;
+  /** Whether the name is being edited, when the host owns it. */
+  renaming?: boolean;
+  /** Called as editing starts and ends. */
+  onRenamingChange?: (renaming: boolean) => void;
 }
 
 /**
@@ -84,6 +105,11 @@ const NavGroup = ({
   indicator,
   display: ownDisplay,
   openOn: ownOpenOn,
+  menu,
+  onRename,
+  renameValue,
+  renaming: renamingProp,
+  onRenamingChange,
   ...row
 }: NavGroupProps) => {
   const { variant, rail, sizes, collapsed, density, tone, groups, groupsOpenOn } = useNavStyle();
@@ -97,6 +123,16 @@ const NavGroup = ({
   });
   // A collapsed nav shows the header's icon alone; the group reopens with the labels.
   const isOpen = openState && !collapsed;
+
+  const headerRef = useRef<HTMLDivElement>(null);
+  const rename = useRowRename({
+    rowRef: headerRef,
+    onRename,
+    renaming: renamingProp,
+    onRenamingChange,
+  });
+  const name = renameValue ?? (typeof label === "string" ? label : undefined);
+  const hasActions = hasMenu(menu) || onRename !== undefined;
 
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
@@ -157,6 +193,7 @@ const NavGroup = ({
     );
   }
 
+  const { renaming } = rename;
   return (
     <Row
       ref={rootRef}
@@ -174,7 +211,42 @@ const NavGroup = ({
         open={isOpen}
         onOpenChange={setOpen}
         size={sizes.group.size}
-        headerProps={{ paddingLeft: sizes.group.inset, gap: "8" }}
+        toggleOnHeaderClick={!renaming}
+        action={
+          hasActions && !renaming ? (
+            <RowMenu
+              placement="over"
+              name={name}
+              onRename={onRename && rename.start}
+              slotProps={{
+                className: density === "compact" ? styles.groupActionsCompact : styles.groupActions,
+              }}
+            >
+              {menu}
+            </RowMenu>
+          ) : undefined
+        }
+        headerProps={{
+          ref: headerRef,
+          paddingLeft: sizes.group.inset,
+          gap: "8",
+          // Around a text field the header is a plain box, not a button.
+          ...(renaming && {
+            role: undefined,
+            tabIndex: -1,
+            "aria-expanded": undefined,
+            "aria-controls": undefined,
+          }),
+          ...(onRename &&
+            !renaming && {
+              onDoubleClick: rename.start,
+              onKeyDown: (event: React.KeyboardEvent) => {
+                if (event.key !== "F2") return;
+                event.preventDefault();
+                rename.start();
+              },
+            }),
+        }}
         contentProps={{ paddingTop: sizes.group.top, paddingBottom: sizes.group.bottom }}
         style={{ height: `var(--static-space-${sizes.height})` }}
         title={
@@ -185,14 +257,27 @@ const NavGroup = ({
             horizontal={indicator || showsBadge(badge) ? "between" : "start"}
             textVariant={`label-${emphasis && selected ? "strong" : "default"}-${sizes.text}`}
             onBackground={emphasis ? (selected ? "neutral-strong" : "neutral-weak") : undefined}
+            className={hasActions && !renaming ? actions.room : undefined}
           >
-            <Row gap={sizes.iconGap} vertical="center" minWidth={0}>
+            <Row gap={sizes.iconGap} vertical="center" minWidth={0} fillWidth={renaming}>
               {icon && <Icon name={icon} onBackground="neutral-weak" size="xs" />}
-              <Row opacity={collapsed ? 0 : 100} transition="micro-medium">
-                {label}
-              </Row>
+              {renaming ? (
+                <RenameField value={name ?? ""} onDone={rename.done} />
+              ) : (
+                <Row opacity={collapsed ? 0 : 100} transition="micro-medium">
+                  {label}
+                </Row>
+              )}
             </Row>
-            {!collapsed && <NavTrailing badge={badge} indicator={indicator} />}
+            {!collapsed &&
+              !renaming &&
+              (hasActions ? (
+                <span className={actions.trailing}>
+                  <NavTrailing badge={badge} indicator={indicator} />
+                </span>
+              ) : (
+                <NavTrailing badge={badge} indicator={indicator} />
+              ))}
           </Row>
         }
       >

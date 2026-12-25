@@ -269,7 +269,8 @@ const SortableItem = ({
       return;
     }
     setOwnFocus(false);
-    if (disabled) return;
+    // A name being edited takes Space and the arrows as text.
+    if (disabled || inner.hasAttribute("data-row-rename")) return;
     const before = inner.getAttribute("aria-describedby");
     inner.setAttribute("aria-describedby", [before, instructionsId].filter(Boolean).join(" "));
     return () => {

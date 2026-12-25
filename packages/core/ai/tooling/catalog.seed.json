@@ -394,7 +394,7 @@
     "pairsWith": ["Form", "Dialog"]
   },
   "FileTree": {
-    "purpose": "Accessible hierarchical file and folder explorer with selection and expandable folders",
+    "purpose": "Accessible file and folder tree with selection, expandable folders, row menus and rename",
     "tags": ["navigation", "data", "a11y"],
     "pairsWith": ["Icon", "Column", "Text"]
   },
@@ -960,7 +960,7 @@
     "pairsWith": ["MegaMenu", "Button"]
   },
   "NavItem": {
-    "purpose": "One sidebar navigation row: label, icon, selected state, count badge or unread dot",
+    "purpose": "One sidebar navigation row: label, icon, selected state, badge or dot, menu, rename",
     "tags": ["navigation"],
     "pairsWith": ["Nav", "NavGroup"]
   },

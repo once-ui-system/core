@@ -1,0 +1,100 @@
+// A row's "…" button and its name field, shared by NavItem, NavGroup and
+// FileTree. The box the pointer rests on is marked `data-row-host`.
+
+// The row is being used: a mouse over it, the keyboard in it, its menu open,
+// or a touch screen, which has no hover to wait for.
+@mixin in-use {
+    @media (hover: hover) and (pointer: fine) {
+        :global([data-row-host]):hover & {
+            @content;
+        }
+    }
+
+    :global([data-row-host]):has(:focus-visible) &,
+    :focus-visible > :global([data-row-host]) &,
+    :global([data-row-host]):has(:global(.dropdown-trigger)[data-state="open"]) & {
+        @content;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+        @content;
+    }
+}
+
+.actions {
+    // A tap on the button stays inside its own row; 44px would take the next one's.
+    --touch-target: var(--static-space-32);
+
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    opacity: 0;
+    transition: opacity var(--transition-micro-short);
+
+    @include in-use {
+        opacity: 1;
+    }
+}
+
+// Beside the row's own control, over its end.
+.over {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+
+// Inside the row: takes its width only while it shows.
+.inline {
+    position: absolute;
+
+    @include in-use {
+        position: static;
+    }
+}
+
+// The label gives way to the button, so a long one ends before it.
+.room {
+    @include in-use {
+        padding-inline-end: var(--static-space-24);
+    }
+}
+
+// The badge steps aside for the button. A touch screen shows both.
+.trailing {
+    @media (hover: hover) and (pointer: fine) {
+        :global([data-row-host]):hover &,
+        :global([data-row-host]):has(:focus-visible) &,
+        :global([data-row-host]):has(:global(.dropdown-trigger)[data-state="open"]) & {
+            display: none;
+        }
+    }
+}
+
+// The row while its name is edited, in place of its link or button.
+.editing {
+    border: 1px solid var(--static-transparent);
+    background: var(--neutral-alpha-weak);
+}
+
+// The field sits where the text was: its padding hangs outside the text.
+.field {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: var(--static-space-24);
+    margin: 0 calc(-1 * var(--static-space-4));
+    padding: 0 var(--static-space-4);
+    border: none;
+    border-radius: var(--radius-s);
+    outline: 1px solid var(--brand-border-strong);
+    background: var(--page-background);
+    color: var(--neutral-on-background-strong);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: text;
+
+    // Below 16px, iOS zooms the page to the field.
+    @media (pointer: coarse) {
+        font-size: max(1em, 16px);
+    }
+}

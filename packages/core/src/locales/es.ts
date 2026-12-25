@@ -197,6 +197,11 @@ export const es: LocaleLabels = {
     linkUrl: "Dirección del enlace",
     apply: "Aplicar",
   },
+  rowActions: {
+    menu: (row) => (row ? `Más acciones para ${row}` : "Más acciones"),
+    rename: "Cambiar nombre",
+    field: (row) => (row ? `Cambiar el nombre de ${row}` : "Cambiar nombre"),
+  },
   scene: {
     scene: "Vista 3D",
     unavailable: "La vista 3D no se pudo cargar en este navegador.",

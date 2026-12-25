@@ -40,9 +40,12 @@ export function useHoverExpand<T extends HTMLElement = HTMLElement>(
 ) {
   const [expanded, setExpanded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** The pending close came from focus leaving, not from the pointer. */
+  const leftByFocus = useRef(false);
   const cancel = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
+    leftByFocus.current = false;
   }, []);
   const schedule = (next: boolean, delay: number) => {
     cancel();
@@ -65,10 +68,15 @@ export function useHoverExpand<T extends HTMLElement = HTMLElement>(
     },
     onPointerLeave: (event: PointerEvent<T>) => {
       own.onPointerLeave?.(event);
+      // A name being edited in the rail holds it open until the field is done.
+      if (event.currentTarget.querySelector("[data-row-rename]")) return;
       if (event.pointerType === "mouse") schedule(false, CLOSE_DELAY);
     },
     onFocus: (event: FocusEvent<T>) => {
       own.onFocus?.(event);
+      // Focus went into a menu opened from a row: it is drawn in the page's
+      // body, outside the rail for the DOM and inside it for React.
+      if (leftByFocus.current) cancel();
       if (isKeyboardFocus(event.target)) {
         cancel();
         setExpanded(true);
@@ -76,14 +84,20 @@ export function useHoverExpand<T extends HTMLElement = HTMLElement>(
     },
     onBlur: (event: FocusEvent<T>) => {
       own.onBlur?.(event);
-      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-        cancel();
+      if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+      cancel();
+      const menu = (event.relatedTarget as Element | null)?.closest?.(".dropdown-portal");
+      if (!menu) {
         setExpanded(false);
+        return;
       }
+      schedule(false, 0);
+      leftByFocus.current = true;
     },
     onKeyDown: (event: KeyboardEvent<T>) => {
       own.onKeyDown?.(event);
-      if (event.key === "Escape") {
+      // An Escape something inside already used (it closed a menu) is not the rail's.
+      if (event.key === "Escape" && !event.defaultPrevented) {
         cancel();
         setExpanded(false);
       }
