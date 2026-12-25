@@ -272,7 +272,15 @@ const context = await browser.newContext({
 await context.addInitScript(INIT_SCRIPT);
 await context.route("**/*", (route) => {
   const url = new URL(route.request().url());
-  return url.origin === new URL(BASE_URL).origin ? route.continue() : route.abort();
+  if (url.origin !== new URL(BASE_URL).origin) return route.abort();
+  // Chrome draws a larger copy of an image when one is already cached, on this
+  // page or another, so which copy a shot had went by loading order. Every
+  // request gets the same copy.
+  if (url.pathname === "/_next/image" && url.searchParams.has("w")) {
+    url.searchParams.set("w", "1920");
+    return route.continue({ url: url.href });
+  }
+  return route.continue();
 });
 
 await mkdir(OUT, { recursive: true });
