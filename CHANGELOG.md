@@ -39,6 +39,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `EmojiPicker` puts each emoji under the right tab. Animals held 13 and food 15, with dogs, pizza and most of the rest under objects; they now follow gemoji's own categories (151 and 133). People and hands sit with the smileys. Search also matches short names and tags, so "tada" and "happy" find something.
 - `Dialog`, `Submenu` and `Kbar` opened inside a `StyleScope` (or a section with its own `data-theme`) keep its look. They are drawn in the page's body and came in the page's colours, as `Drawer` and `Dropdown` no longer did.
 - A `Mascot` inside a button or link no longer swallows the click. Its poke redrew the body on press, so pressing the face did nothing and only the edge of the button worked.
 - `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.

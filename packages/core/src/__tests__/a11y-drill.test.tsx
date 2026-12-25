@@ -169,7 +169,8 @@ describe("accessibility drill", () => {
     const { container } = render(<EmojiPicker onSelect={() => {}} />, { wrapper: wrap });
     expect(screen.queryAllByRole("gridcell")).toHaveLength(0);
     await expectNoAxeViolations(container);
-  });
+    // axe reads all 517 smileys and people, about 19 s on a CI machine.
+  }, 60_000);
 
   it("interrupts only for problems: danger is an alert, info a polite status", () => {
     render(

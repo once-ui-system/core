@@ -128,6 +128,14 @@ export interface EmojiPickerProps extends Omit<React.ComponentProps<typeof Flex>
   style?: React.CSSProperties;
 }
 
+/** Whether a search finds an emoji: by its name, its short name ("thumbsup") or a tag ("happy"). */
+function matches(emoji: EmojiItem, query: string) {
+  const wanted = query.trim().toLowerCase();
+  return [emoji.description, ...(emoji.aliases ?? []), ...(emoji.tags ?? [])].some((text) =>
+    text.toLowerCase().includes(wanted),
+  );
+}
+
 // Memoized emoji button to prevent unnecessary re-renders
 interface EmojiButtonProps {
   emoji: EmojiItem;
@@ -222,7 +230,7 @@ const EmojiGrid = ({
       searchQuery
         ? Object.values(emojiData)
             .flat()
-            .filter((emoji: EmojiItem) => emoji.description.includes(searchQuery.toLowerCase()))
+            .filter((emoji: EmojiItem) => matches(emoji, searchQuery))
         : emojiData[activeCategory as keyof typeof emojiData] || [],
     [searchQuery, activeCategory],
   );
