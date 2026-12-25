@@ -149,6 +149,7 @@
    "otpInput": "OTPInputLabels",
    "pagination": "Partial<PaginationLabels>",
    "photoViewer": "PhotoViewerLabels",
+   "quoteShare": "QuoteShareLabels",
    "richTextEditor": "Partial<RichTextEditorLabels>",
    "scene": "{ scene?: string; unavailable?: string }",
    "schematic": "Partial<SchematicLabels>",
@@ -226,6 +227,14 @@
    "counter": "(current: number, total: number) => string",
    "error": "string",
    "retry": "string"
+  },
+  "QuoteShareLabels": {
+   "toolbar": "string",
+   "copy": "string",
+   "share": "string",
+   "copied": "string",
+   "copyFailed": "string",
+   "hint": "string"
   },
   "ResizeHandle": [
    "s",

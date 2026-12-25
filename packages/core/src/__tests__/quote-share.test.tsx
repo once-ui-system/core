@@ -54,6 +54,17 @@ afterEach(() => {
 });
 
 describe("QuoteShare", () => {
+  it("keeps the look of the section the passage is in", async () => {
+    render(
+      <div data-theme="dark" data-brand="emerald">
+        <Page />
+      </div>,
+    );
+    await select("passage");
+    expect(toolbar()).toHaveAttribute("data-theme", "dark");
+    expect(toolbar()).toHaveAttribute("data-brand", "emerald");
+  });
+
   it("opens over a passage selected in the article", async () => {
     render(<Page />);
     expect(toolbar()).toBeNull();

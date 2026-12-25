@@ -14,7 +14,7 @@ export interface ReadingProgressProps
    * What is being read: a ref, or a CSS selector such as `"#article"` when the
    * article is rendered on the server. The bar is full when its last line
    * comes into view, so comments and related posts below it don't count.
-   * Without it, the whole page counts.
+   * Without it, the whole page counts. While nothing matches, the bar is empty.
    */
   target?: RefObject<HTMLElement | null> | string;
   /** The bar's colour. Defaults to `"brand"`. */
@@ -47,16 +47,24 @@ const ReadingProgress = ({ target, tone = "brand", className, ...rest }: Reading
   useEffect(() => {
     const bar = barRef.current;
     if (!mounted || !bar) return;
-    const article =
+    const find = () =>
       typeof target === "string"
         ? document.querySelector<HTMLElement>(target)
         : (target?.current ?? null);
+    let article = find();
 
     // Written straight to the element, once per frame: scrolling never renders React.
     let frame = 0;
     const update = () => {
       frame = 0;
-      bar.style.transform = `scaleX(${readSoFar(article)})`;
+      // Rendered in a layout, the bar outlives the article: a client-side
+      // navigation swaps it, and one that streams in arrives after the bar.
+      if (target && !article?.isConnected) {
+        if (article) observer?.unobserve(article);
+        article = find();
+        if (article) observer?.observe(article);
+      }
+      bar.style.transform = `scaleX(${target && !article ? 0 : readSoFar(article)})`;
       // It fills the way the text is read. Not `:dir(rtl)` in CSS: some app
       // builds rewrite that to a list of languages, and `dir` alone stops working.
       bar.style.transformOrigin = isRtl(bar) ? "right center" : "left center";
@@ -65,12 +73,14 @@ const ReadingProgress = ({ target, tone = "brand", className, ...rest }: Reading
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     // Images and embeds that load in later change where the end is.
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
-    observer?.observe(article ?? document.body);
+    if (article) observer?.observe(article);
+    // The page's own height changes when an article is swapped or streams in.
+    observer?.observe(document.body);
+    update();
 
     return () => {
       cancelAnimationFrame(frame);

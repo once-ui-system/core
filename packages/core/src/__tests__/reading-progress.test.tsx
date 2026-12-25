@@ -79,6 +79,24 @@ describe("ReadingProgress", () => {
     expect(scale()).toBe(0.25);
   });
 
+  it("follows the article when a navigation swaps it", () => {
+    const Layout = ({ page }: { page: "first" | "second" | "none" }) => (
+      <>
+        <ReadingProgress target="#article" />
+        {page !== "none" && <article key={page} id="article" />}
+      </>
+    );
+    const { rerender } = render(<Layout page="first" />);
+    scrollTo(1000);
+    expect(scale()).toBe(0.5);
+    rerender(<Layout page="second" />);
+    scrollTo(500);
+    expect(scale()).toBe(0.25);
+    rerender(<Layout page="none" />);
+    scrollTo(1000);
+    expect(scale()).toBe(0);
+  });
+
   it("measures the whole page without a target", () => {
     render(<Article />);
     scrollTo(1000);

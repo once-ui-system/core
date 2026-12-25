@@ -24,7 +24,7 @@ export function useScopeAttributes(
   return attributes;
 }
 
-export function readScopeAttributes(node: HTMLElement | null): Record<string, string> {
+export function readScopeAttributes(node: Node | null): Record<string, string> {
   const out: Record<string, string> = {};
   // The nearest element that sets a look, below <body> (the page's own look
   // already reaches the portal). Theme and brand set further out still count.

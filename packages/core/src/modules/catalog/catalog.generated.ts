@@ -1083,7 +1083,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
       }
     },
     "Row": {
-      "description": "Horizontal flex layout — default direction row. Use s: { direction: \"column\" } to stack on phones.",
+      "description": "Horizontal flex layout. Use s: { direction: \"column\" } to stack on phones.",
       "group": "components",
       "props": {
         "type": "object",

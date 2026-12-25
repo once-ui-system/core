@@ -15,6 +15,7 @@ import type { IconName } from "../icons.js";
 import { copyText } from "../internal/copyText.js";
 import { readingKey } from "../internal/direction.js";
 import { useLabels } from "../internal/localeLabels.js";
+import { readScopeAttributes } from "../internal/scopeAttributes.js";
 import classNames from "../utils/cx.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./QuoteShare.module.scss";
@@ -107,6 +108,8 @@ interface Selected {
   top: number;
   left: number;
   below: boolean;
+  /** The look of the section the passage is in, which the portal would lose. */
+  scope: Record<string, string>;
 }
 
 function readSelection(
@@ -131,6 +134,7 @@ function readSelection(
     left: rect.left + rect.width / 2,
     top: below ? rect.bottom + (touch ? TOUCH_GAP : GAP) : rect.top - GAP,
     below,
+    scope: readScopeAttributes(range.startContainer),
   };
 }
 
@@ -360,6 +364,7 @@ const QuoteShare = ({
       </VisuallyHidden>
       {selected && (
         <Row
+          {...selected.scope}
           ref={toolbarRef}
           role="toolbar"
           aria-label={words.toolbar}

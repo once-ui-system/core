@@ -1076,7 +1076,7 @@
     "pairsWith": ["PieChart"]
   },
   "RadioButton": {
-    "purpose": "Radio button with label and description for one-of-many choices",
+    "purpose": "One-of-many choice with label and description",
     "tags": ["form", "settings"],
     "pairsWith": ["Column", "Form"]
   },
@@ -1086,7 +1086,7 @@
     "pairsWith": ["RadioButton", "Form", "Setting"]
   },
   "ReadingProgress": {
-    "purpose": "Thin top bar that fills as an article is read",
+    "purpose": "Top bar that fills as you read",
     "tags": ["navigation", "content"],
     "pairsWith": ["HeadingNav"]
   },
@@ -1111,7 +1111,7 @@
     "pairsWith": ["Field", "Form", "Button"]
   },
   "Row": {
-    "purpose": "Horizontal flex layout — default direction row",
+    "purpose": "Horizontal flex layout",
     "tags": ["layout", "basics"],
     "preferOver": "Flex with direction=\"row\"",
     "pairsWith": ["Column", "Grid", "Text", "Button"]
@@ -1152,7 +1152,7 @@
     "pairsWith": ["Column", "Spinner", "Table"]
   },
   "QuoteShare": {
-    "purpose": "Toolbar over selected article text: copy or share it as a quote",
+    "purpose": "Copy or share selected article text",
     "tags": ["content", "action"],
     "pairsWith": ["HeadingNav"]
   },

@@ -1,5 +1,5 @@
 # RadioButton
-Radio button with label and description for one-of-many choices
+One-of-many choice with label and description
 Mixins: LeafProps.
 - size?: TShirtSizes
 - error, auto, checked, disabled?: boolean
