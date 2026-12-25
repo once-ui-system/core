@@ -12,3 +12,16 @@
         background: var(--neutral-alpha-weak);
     }
 }
+
+// The header stays lit while the pointer is on its action or in its menu.
+.withAction {
+    @media (hover: hover) {
+        &:hover > .accordion {
+            background: var(--neutral-alpha-weak);
+        }
+    }
+
+    &:has(> * :global(.dropdown-trigger)[data-state="open"]) > .accordion {
+        background: var(--neutral-alpha-weak);
+    }
+}

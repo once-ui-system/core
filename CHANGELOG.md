@@ -21,6 +21,9 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `NavItem` and `NavGroup` take `menu`: the row's own actions as Options, behind a "…" button that shows on hover and keyboard focus, and always on touch. `FileTree` takes `renderMenu` for the same, which a right-click, Shift+F10 and the Menu key open too.
+- Rename in place: with `onRename` on `NavItem`, `NavGroup` or `FileTree`, a double-click, F2 or Rename in the menu turns the name into a field. Enter saves, Escape cancels; a file's extension is left out of the selection. `renaming` (`renamingId` on `FileTree`) starts it from your code. The words come with the locale packs, under `rowActions`.
+- `Accordion` takes `action`: a control beside the header but outside its button, so a press on it does not toggle.
 - `QuoteShare`: select a passage of an article and a small toolbar offers to copy it as a quote, with its author and link, or to open the device's share menu. `actions` adds your own buttons, such as a social network. Tab moves into it from the selection; code blocks and form fields are left alone.
 - `ReadingProgress`: a thin bar along the top of the window that fills as an article is read. `target` (a ref or a selector) says what the article is, so comments and related posts below it don't count; without it the whole page does. It follows the reading direction and is hidden from screen readers.
 - `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
@@ -36,6 +39,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `FileTree` with `checkable` draws its checkbox at 16px in every app. In some builds the 20px size of `Checkbox` won, depending on which stylesheet loaded last.
 - `EmojiPicker` puts each emoji under the right tab. Animals held 13 and food 15, with dogs, pizza and most of the rest under objects; they now follow gemoji's own categories (151 and 133). People and hands sit with the smileys. Search also matches short names and tags, so "tada" and "happy" find something.
 - `Dialog`, `Submenu` and `Kbar` opened inside a `StyleScope` (or a section with its own `data-theme`) keep its look. They are drawn in the page's body and came in the page's colours, as `Drawer` and `Dropdown` no longer did.
 - A `Mascot` inside a button or link no longer swallows the click. Its poke redrew the body on press, so pressing the face did nothing and only the edge of the button worked.

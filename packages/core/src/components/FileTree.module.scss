@@ -25,6 +25,7 @@
 }
 
 .itemContent {
+  position: relative;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -126,8 +127,9 @@
 }
 
 /* `checkable`: the checkbox before the icon, drawn as Checkbox draws its box
-   but a step smaller to sit in a 32px row. The row itself is the checkbox. */
-.check {
+   but a step smaller to sit in a 32px row. The row itself is the checkbox. Doubled so the size holds
+   whichever stylesheet loads last. */
+.check.check {
   position: relative;
   flex: 0 0 auto;
   width: var(--static-space-16);

@@ -696,6 +696,13 @@ const isField = (el: EventTarget | null) =>
   el instanceof HTMLElement &&
   (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 
+/**
+ * A row's "…" button, or something drawn in the page's body from inside the
+ * row (its open menu): a press there is not a press on the row.
+ */
+const isOwnControl = (el: EventTarget | null, item: HTMLElement) =>
+  el instanceof Element && (!item.contains(el) || el.closest("[data-row-actions]") !== null);
+
 /** Swallows the click a mouse drag ends with, so a dragged link does not navigate. */
 function swallowClick() {
   const stop = (event: Event) => {
@@ -713,6 +720,7 @@ function swallowClick() {
  */
 export function pointerDown(event: PointerEvent, item: HTMLElement) {
   if (session || event.button !== 0 || isField(event.target)) return;
+  if (isOwnControl(event.target, item)) return;
   const list = listOf(item);
   if (!list || list.disabled() || item.hasAttribute("data-sortable-disabled")) return;
   const fromHandle = (event.target as HTMLElement).closest?.("[data-sortable-handle]");
@@ -814,6 +822,7 @@ function step(s: Session, delta: number) {
 /** Space on a row (or its handle) picks it up; the keys after that are the engine's. */
 export function keyDown(event: KeyboardEvent, item: HTMLElement) {
   if (session || event.key !== " " || isField(event.target)) return false;
+  if (isOwnControl(event.target, item)) return false;
   const list = listOf(item);
   if (!list || list.disabled() || item.hasAttribute("data-sortable-disabled")) return false;
   const fromHandle = (event.target as HTMLElement).closest?.("[data-sortable-handle]");

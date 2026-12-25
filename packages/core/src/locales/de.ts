@@ -194,6 +194,11 @@ export const de: LocaleLabels = {
     linkUrl: "Linkadresse",
     apply: "Übernehmen",
   },
+  rowActions: {
+    menu: (row) => (row ? `Weitere Aktionen für ${row}` : "Weitere Aktionen"),
+    rename: "Umbenennen",
+    field: (row) => (row ? `${row} umbenennen` : "Umbenennen"),
+  },
   scene: {
     scene: "3D-Ansicht",
     unavailable: "Die 3D-Ansicht konnte in diesem Browser nicht geladen werden.",

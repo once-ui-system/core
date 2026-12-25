@@ -194,6 +194,11 @@ export const hu: LocaleLabels = {
     linkUrl: "Hivatkozás címe",
     apply: "Alkalmaz",
   },
+  rowActions: {
+    menu: (row) => (row ? `${row}: további műveletek` : "További műveletek"),
+    rename: "Átnevezés",
+    field: (row) => (row ? `${row} átnevezése` : "Átnevezés"),
+  },
   scene: {
     scene: "3D nézet",
     unavailable: "A 3D nézet nem tölthető be ebben a böngészőben.",

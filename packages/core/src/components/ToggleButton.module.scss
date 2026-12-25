@@ -31,7 +31,7 @@
     // A dropdown's trigger keeps its hover look while its menu is open, so
     // the row the menu came from stays marked once the pointer moves into
     // the menu (a sidebar's Help or account row, a header menu).
-    &[aria-expanded="true"]:not([data-disabled]) {
+    &:is([aria-expanded="true"], [data-held]):not([data-disabled]) {
         background: var(--neutral-alpha-weak);
         border-color: var(--neutral-alpha-weak);
     }
@@ -61,7 +61,7 @@
         }
     }
 
-    &.selected[aria-expanded="true"]:not([data-disabled]) {
+    &.selected:is([aria-expanded="true"], [data-held]):not([data-disabled]) {
         background-color: var(--tint-selected-hover, var(--neutral-alpha-strong));
         border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
     }
@@ -204,7 +204,7 @@
         }
     }
 
-    &[aria-expanded="true"]:not([data-disabled]) {
+    &:is([aria-expanded="true"], [data-held]):not([data-disabled]) {
         background: var(--neutral-alpha-weak);
         border-color: var(--static-transparent);
     }
@@ -264,8 +264,10 @@
         color: var(--toggle-tone-icon);
     }
 
+    // `data-held`: the pointer is on, or the menu open from, a button of the
+    // row's own that sits beside this one (NavItem's `menu`).
     @media (hover: hover) and (pointer: fine) {
-        &:hover {
+        &:is(:hover, [data-held]) {
             background: var(--toggle-tone-medium);
             border-color: var(--static-transparent);
         }

@@ -34,7 +34,7 @@
             }
         }
 
-        &[aria-expanded="true"]:not([data-disabled]) {
+        &:is([aria-expanded="true"], [data-held]):not([data-disabled]) {
             background: var(--neutral-background-medium);
             border-color: var(--static-transparent);
         }
@@ -47,7 +47,7 @@
 .group .row.row {
     @include in-theme(light) {
         @media (hover: hover) and (pointer: fine) {
-            &:hover:not([data-disabled]):not(.current) {
+            &:is(:hover, [data-held]):not([data-disabled]):not(.current) {
                 background: color-mix(in srgb, var(--neutral-background-strong) 50%, var(--neutral-background-medium));
             }
         }
@@ -60,12 +60,30 @@
         border-color: var(--tint-selected-border, var(--neutral-alpha-weak));
 
         @media (hover: hover) and (pointer: fine) {
-            &:hover:not([data-disabled]) {
+            &:is(:hover, [data-held]):not([data-disabled]) {
                 background: var(--tint-selected-hover, var(--neutral-background-weak));
                 border-color: var(--tint-selected-border, var(--neutral-alpha-medium));
             }
         }
     }
+}
+
+// Where a row's "…" sits: as far from the end as from the top.
+.actions {
+    inset-inline-end: var(--static-space-8);
+}
+
+.actionsCompact {
+    inset-inline-end: var(--static-space-4);
+}
+
+// In a NavGroup's header, before the chevron.
+.groupActions {
+    inset-inline-end: calc(var(--static-space-16) + var(--static-space-20) + var(--static-space-4));
+}
+
+.groupActionsCompact {
+    inset-inline-end: calc(var(--static-space-12) + var(--static-space-16) + var(--static-space-4));
 }
 
 // The current row's label and icon when no `tone` is set: strong grey, or
