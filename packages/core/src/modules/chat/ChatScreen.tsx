@@ -1,6 +1,5 @@
 "use client";
 
-import classNames from "clsx";
 import type React from "react";
 import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
 import { Column } from "../../components/Column.js";
@@ -8,6 +7,7 @@ import { Drawer } from "../../components/Drawer.js";
 import { FillScreen } from "../../components/FillScreen.js";
 import { Row } from "../../components/Row.js";
 import { type BreakpointKey, useLayout } from "../../contexts/LayoutProvider.js";
+import classNames from "../../utils/cx.js";
 import styles from "./Chat.module.scss";
 import { ChatMessageList, type ChatMessageListProps } from "./ChatMessageList.js";
 
