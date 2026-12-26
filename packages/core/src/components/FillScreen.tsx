@@ -1,5 +1,5 @@
-import classNames from "clsx";
 import type { FlexElementProps } from "../interfaces.js";
+import classNames from "../utils/cx.js";
 import styles from "./FillScreen.module.scss";
 import { Flex } from "./Flex.js";
 

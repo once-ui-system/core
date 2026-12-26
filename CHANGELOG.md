@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- `FillScreen` and `ChatScreen` no longer import `clsx`, which core doesn't install: an app without `clsx` of its own failed to build with 3.9.0 when it used either one.
+
 ## [3.9.0] - 2026-12-26
 
 A full chat screen: `ChatScreen` pins the composer, opens at the newest message and holds on phones, and `FillScreen` does the same for split pages such as an inbox. Rows in `Nav` and `FileTree` get menus and renaming in place, `Kbar` gets tabs and previews, articles get `QuoteShare` and `ReadingProgress`, and menus and dialogs read by depth instead of a drawn line. Released with foundations 3.9.0, blocks 3.9.0, cli 0.6.0 and native 0.2.0-beta.4; fx stays at 3.8.0.
