@@ -15,6 +15,8 @@ module.exports = {
     "node_modules/(?!(\\.pnpm|react-native|@react-native|react-native-svg|@testing-library)/)",
   ],
   moduleNameMapper: {
+    // ai/starters import the package by name, as an app does.
+    "^@once-ui-system/native$": "<rootDir>/src/index.ts",
     "^@once-ui-system/foundations/tokens.json$":
       "<rootDir>/../foundations/tokens/once-ui.tokens.json",
   },
