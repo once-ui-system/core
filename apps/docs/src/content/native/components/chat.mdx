@@ -1,7 +1,7 @@
 ---
 title: "Chat"
 summary: "Message lists, bubbles, a composer, typing dots and inbox rows for React Native."
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-26"
 docs: "once-ui/native/components/chat.mdx"
 github: "packages/native/src/components/ChatMessage.tsx"
 navLabel: "Chat"
@@ -9,39 +9,41 @@ navIcon: "components"
 status: "unreleased"
 ---
 
-The chat components build a conversation screen and its inbox with the same names and props as the [web chat module](/modules/chat): `ChatMessageList`, `ChatMessage`, `ChatComposer`, `TypingIndicator` and `ConversationItem`.
+The chat components build a conversation screen and its inbox with the same names and props as the [web chat module](/modules/chat): `ChatScreen`, `ChatMessageList`, `ChatMessage`, `ChatComposer`, `TypingIndicator` and `ConversationItem`.
 
 ## Conversation
+
+`ChatScreen` is the whole screen: the messages scroll, the composer stays at the foot and rises with the keyboard, and it opens at the newest message. It fills its parent and clears the home indicator itself, so it needs no `KeyboardAvoidingView`, under a navigation header or above a `TabBar` alike. With no navigation header above it, give it `safeArea={["top"]}`.
 
 <CodeBlock marginTop="8" marginBottom="24"
 codes={[
   {
     code:
 `import { useState } from "react";
-import { KeyboardAvoidingView, Platform } from "react-native";
-import { ChatComposer, ChatMessage, ChatMessageList, TypingIndicator } from "@once-ui-system/native";
+import { ChatComposer, ChatMessage, ChatScreen, TypingIndicator } from "@once-ui-system/native";
 
 type Message = { id: string; from: "self" | "other"; text: string; time: Date };
 
 export function Conversation({ initial }: { initial: Message[] }) {
   const [messages, setMessages] = useState(initial);
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <ChatMessageList stack>
-        {messages.map((m) => (
-          <ChatMessage key={m.id} from={m.from} name={m.from === "other" ? "Ana" : undefined} time={m.time}>
-            {m.text}
-          </ChatMessage>
-        ))}
-        <TypingIndicator label="Ana is typing" />
-      </ChatMessageList>
-      <ChatComposer
-        padding="12"
-        onSend={async ({ text }) => {
-          setMessages((list) => [...list, { id: String(Date.now()), from: "self", text, time: new Date() }]);
-        }}
-      />
-    </KeyboardAvoidingView>
+    <ChatScreen
+      listProps={{ stack: true }}
+      composer={
+        <ChatComposer
+          onSend={async ({ text }) => {
+            setMessages((list) => [...list, { id: String(Date.now()), from: "self", text, time: new Date() }]);
+          }}
+        />
+      }
+    >
+      {messages.map((m) => (
+        <ChatMessage key={m.id} from={m.from} name={m.from === "other" ? "Ana" : undefined} time={m.time}>
+          {m.text}
+        </ChatMessage>
+      ))}
+      <TypingIndicator label="Ana is typing" />
+    </ChatScreen>
   );
 }`,
     language: "tsx",
@@ -49,7 +51,35 @@ export function Conversation({ initial }: { initial: Message[] }) {
   }
 ]} />
 
-`ChatMessageList` starts at the newest message and follows new ones while the reader is at the bottom. Scrolled up, a jump button appears, with a dot when something new arrived. `stack` joins a quick run of messages from one author: the name and avatar show once, the time under the last one.
+The list follows new messages while the reader is at the bottom. Scrolled up, a jump button appears, with a dot when something new arrived, and older messages loaded through `onReachStart` don't move what they are reading. `stack` joins a quick run of messages from one author: the name and avatar show once, the time under the last one. For a layout of your own, use `ChatMessageList` and `ChatComposer` on their own, and keep the composer above the keyboard yourself.
+
+## Assistant answers
+
+`variant="answer"` sets a reply across the full width, with a small avatar beside the name. `Markdown` inside any message takes the message's own size.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<ChatMessage
+  variant="answer"
+  name="Fjell"
+  avatarProps={{ value: "F" }}
+  actionsPlacement="below"
+  reactions={{ counts, value: mine, onReact: (emoji, on) => save(emoji, on) }}
+>
+  <Markdown>{answer}</Markdown>
+</ChatMessage>`,
+    language: "tsx",
+    label: "Answer"
+  }
+]} />
+
+`reactions` works on every variant. The add button sits with the actions until someone reacts, then moves into the row of chips.
+
+## A side panel
+
+`aside` shows beside the chat on a tablet and as a bottom sheet on a phone. `useChatScreen()` gives a button in the `header` its open state: `setAsideOpen(true)`.
 
 ## Inbox
 
@@ -83,9 +113,25 @@ export function Inbox({ onOpen }: { onOpen: (id: string) => void }) {
 - A phone has no hover. `ChatMessage` `actions` with `actionsPlacement="side"` show while the message is long-pressed open; `"below"` keeps them in view. `onLongPress` replaces the toggle with a menu of your own.
 - `ChatComposer` does not pick files: `onAttach` opens your picker (`expo-image-picker`, `expo-document-picker`), and the picked files come back as `attachments` with `onRemoveAttachment`. `onSend` gets `{ text, attachments }`.
 - Return starts a new line, as phone chats do; `sendOnEnter` makes it the send key. The field grows up to `maxLines` (6).
-- Put the screen in a `KeyboardAvoidingView` (or the screen's own keyboard handling) so the composer stays above the keyboard.
+- `ChatScreen` hides its `footnote` while the keyboard is open, to leave room for the messages. `contentMaxWidth` takes a size such as `"48rem"` or a number of points.
 
 ## API reference
+
+### ChatScreen
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `composer` | `ReactNode` | | The input at the foot. |
+| `header` | `ReactNode` | | A row above the messages. |
+| `footnote` | `ReactNode` | | A quiet line under the composer. |
+| `empty` | `ReactNode` | | Shown in place of the messages. |
+| `contentMaxWidth` | `Size` | `"48rem"` | The width messages and composer share. |
+| `listProps` | `ChatMessageListProps` | | Props for the message list. |
+| `aside` | `ReactNode` | | A side panel. |
+| `asideTitle` | `ReactNode` | | Its title, and the sheet's heading. |
+| `asideWidth` | `Size` | `"20rem"` | Its width beside the chat. |
+| `asideCollapseBelow` | `"xs" \| "s" \| "m" \| "l"` | `"m"` | At or below this it is a bottom sheet. |
+| `asideOpen`, `onAsideOpenChange` | | | Its open state, controlled. |
 
 ### ChatMessage
 
@@ -101,7 +147,8 @@ export function Inbox({ onOpen }: { onOpen: (id: string) => void }) {
 | `onRetry` | `() => void` | | A retry button on a failed send. |
 | `grouped` | `boolean` | `false` | A follow-up from the same author. |
 | `stack` | `"start" \| "middle" \| "end"` | | Its place in a stack; the list sets it. |
-| `variant` | `"bubble" \| "plain"` | `"bubble"` | A bubble or a flat team-chat row. |
+| `variant` | `"bubble" \| "plain" \| "answer"` | `"bubble"` | A bubble, a flat team-chat row, or an assistant's full-width reply. |
+| `reactions` | `{ counts, value?, onReact, options?, label? }` | | Emoji reactions. `CHAT_REACTIONS` are the default `options`. |
 | `attachments` | `ReactNode` | | Content under the bubble. |
 | `footer` | `ReactNode` | | A row under that, such as `Reactions`. |
 | `actions` | `ReactNode` | | Reply, copy and the like. |
@@ -118,6 +165,7 @@ export function Inbox({ onOpen }: { onOpen: (id: string) => void }) {
 | `stackWithin` | `number` | `5` | Minutes between messages that still stack. |
 | `jumpToLatest` | `boolean` | `stickToBottom` | The jump button. |
 | `jumpLabel` | `string` | `"Jump to latest"` | Its accessible name. |
+| `contentMaxWidth` | `Size` | | A centred reading column. |
 | `gap`, `padding` | `SpacingToken` | `"16"` | Spacing. |
 | `...ScrollViewProps` | | | Passed to the `ScrollView`. |
 

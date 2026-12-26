@@ -1,5 +1,14 @@
-import { Fragment, forwardRef, type ReactNode, useMemo } from "react";
-import { Linking, type TextStyle } from "react-native";
+import {
+  cloneElement,
+  Fragment,
+  forwardRef,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useContext,
+  useMemo,
+} from "react";
+import { Linking, Text as RNText, type TextStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TextVariant } from "../types";
 import { CodeBlock } from "./CodeBlock";
@@ -8,6 +17,7 @@ import { InlineCode } from "./InlineCode";
 import { Line } from "./Line";
 import { List, ListItem } from "./List";
 import { Media } from "./Media";
+import { type ProseSize, ProseSizeContext } from "./proseSize";
 import type { RefComponent, ViewRef } from "./refs";
 import { Table } from "./Table";
 import { Text } from "./Text";
@@ -436,7 +446,39 @@ const HEADING_VARIANT: Record<number, TextVariant> = {
   6: "heading-strong-xs",
 };
 
-const BODY: TextVariant = "body-default-m";
+// In a chat message a heading is a short bold line, not a page title.
+const CHAT_HEADING_VARIANT: Record<number, TextVariant> = {
+  1: "heading-strong-m",
+  2: "heading-strong-s",
+  3: "heading-strong-xs",
+  4: "heading-strong-xs",
+  5: "heading-strong-xs",
+  6: "heading-strong-xs",
+};
+
+/** Text and spacing at each prose size, as core's MDX elements set them. */
+const PROSE = {
+  m: {
+    body: "body-default-m",
+    ink: "neutral-medium",
+    heading: HEADING_VARIANT,
+    headingMargin: ["24", "12"],
+    paragraph: ["8", "12"],
+    item: "4",
+    quote: ["16", "24"],
+    rule: "32",
+  },
+  s: {
+    body: "body-default-s",
+    ink: "neutral-strong",
+    heading: CHAT_HEADING_VARIANT,
+    headingMargin: ["12", "4"],
+    paragraph: ["4", "8"],
+    item: "2",
+    quote: ["8", "12"],
+    rule: "12",
+  },
+} as const;
 
 const plainText = (nodes: MarkdownInline[]): string =>
   nodes
@@ -463,6 +505,12 @@ export interface MarkdownProps extends Omit<FlexProps, "children"> {
    * hosts you trust. Images inlined as `data:image/…` always show.
    */
   allowImage?: (src: string) => boolean;
+  /**
+   * `"m"` for an article, `"s"` for a chat message: small text in the
+   * message's colour with close spacing. Left out, it is `"s"` inside a
+   * `ChatMessage` and `"m"` elsewhere.
+   */
+  size?: ProseSize;
 }
 
 /** An image whose bytes are in the text itself, so showing it calls no server. */
@@ -478,16 +526,20 @@ const isWebUrl = (src: string) => /^https?:\/\//i.test(src);
  * no dependencies; raw HTML and MDX tags are shown as text.
  */
 export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef, MarkdownProps>(
-  function Markdown({ children, onLinkPress, allowImage, ...column }, ref) {
+  function Markdown({ children, onLinkPress, allowImage, size: sizeProp, ...column }, ref) {
     const theme = useTheme();
     const blocks = useMemo(() => parseMarkdown(children ?? ""), [children]);
-    const bodyLine = theme.text(BODY).fontSize ?? 16;
+    const inherited = useContext(ProseSizeContext);
+    const size = sizeProp ?? inherited;
+    const prose = PROSE[size];
+    const bodyLine = theme.text(prose.body).fontSize ?? 16;
     const strong = { fontWeight: theme.text("body-strong-m").fontWeight };
     const open = (href: string) => {
       if (onLinkPress) onLinkPress(href);
       else Linking.openURL(href).catch(() => {});
     };
 
+    // Marks are plain nested text, so they keep the size and colour of the line they are in.
     const inline = (nodes: MarkdownInline[]): ReactNode =>
       nodes.map((node, n) => {
         const key = `${node.type}-${n}`;
@@ -500,25 +552,25 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
             return <InlineCode key={key}>{node.text}</InlineCode>;
           case "strong":
             return (
-              <Text key={key} style={strong as TextStyle}>
+              <RNText key={key} style={strong as TextStyle}>
                 {inline(node.children)}
-              </Text>
+              </RNText>
             );
           case "em":
             return (
-              <Text key={key} style={{ fontStyle: "italic" }}>
+              <RNText key={key} style={{ fontStyle: "italic" }}>
                 {inline(node.children)}
-              </Text>
+              </RNText>
             );
           case "del":
             return (
-              <Text key={key} style={{ textDecorationLine: "line-through" }}>
+              <RNText key={key} style={{ textDecorationLine: "line-through" }}>
                 {inline(node.children)}
-              </Text>
+              </RNText>
             );
           case "link":
             return (
-              <Text
+              <RNText
                 key={key}
                 accessibilityRole="link"
                 accessibilityHint={node.href}
@@ -529,7 +581,7 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
                 }}
               >
                 {inline(node.children)}
-              </Text>
+              </RNText>
             );
           case "image":
             // An image inside a sentence reads as its alt text.
@@ -541,11 +593,11 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
     const paragraph = (nodes: MarkdownInline[], key: string) => (
       <Text
         key={key}
-        textVariant={BODY}
-        onBackground="neutral-medium"
-        marginTop="8"
-        marginBottom="12"
-        style={{ lineHeight: bodyLine * 1.75 }}
+        textVariant={prose.body}
+        onBackground={prose.ink}
+        marginTop={prose.paragraph[0]}
+        marginBottom={prose.paragraph[1]}
+        style={size === "m" ? { lineHeight: bodyLine * 1.75 } : undefined}
       >
         {inline(nodes)}
       </Text>
@@ -565,11 +617,11 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
           return (
             <Text
               key={key}
-              textVariant={HEADING_VARIANT[node.level]}
+              textVariant={prose.heading[node.level]}
               accessibilityRole="header"
               aria-level={node.level}
-              marginTop="24"
-              marginBottom="12"
+              marginTop={prose.headingMargin[0]}
+              marginBottom={prose.headingMargin[1]}
             >
               {inline(node.children)}
             </Text>
@@ -577,7 +629,7 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
         case "paragraph":
           return tight ? (
             // In a list item, on the marker's line height.
-            <Text key={key} textVariant={BODY} onBackground="neutral-medium">
+            <Text key={key} textVariant={prose.body} onBackground={prose.ink}>
               {inline(node.children)}
             </Text>
           ) : (
@@ -624,8 +676,8 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
               accessibilityRole="summary"
               borderLeft="neutral-alpha-medium"
               paddingLeft="16"
-              marginTop="16"
-              marginBottom="24"
+              marginTop={prose.quote[0]}
+              marginBottom={prose.quote[1]}
             >
               {node.children.map((child, c) => block(child, `${key}-${c}`))}
             </Column>
@@ -645,15 +697,23 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
                 return only ? (
                   <ListItem
                     key={itemKey}
-                    onBackground="neutral-medium"
-                    marginTop="4"
-                    marginBottom="4"
+                    textVariant={prose.body}
+                    onBackground={prose.ink}
+                    marginTop={prose.item}
+                    marginBottom={prose.item}
                   >
                     {/* One `Text`, so the item stays one run of text around inline code and links. */}
-                    <Text onBackground="neutral-medium">{inline(only.children)}</Text>
+                    <Text textVariant={prose.body} onBackground={prose.ink}>
+                      {inline(only.children)}
+                    </Text>
                   </ListItem>
                 ) : (
-                  <ListItem key={itemKey} marginTop="4" marginBottom="4">
+                  <ListItem
+                    key={itemKey}
+                    textVariant={prose.body}
+                    marginTop={prose.item}
+                    marginBottom={prose.item}
+                  >
                     {item.map((child, c) => block(child, `${itemKey}-${c}`, true))}
                   </ListItem>
                 );
@@ -678,7 +738,12 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
           );
         case "hr":
           return (
-            <Column key={key} marginY="32" accessibilityRole="none">
+            <Column
+              key={key}
+              marginTop={prose.rule}
+              marginBottom={prose.rule}
+              accessibilityRole="none"
+            >
               <Line />
             </Column>
           );
@@ -688,7 +753,15 @@ export const Markdown: RefComponent<MarkdownProps, ViewRef> = forwardRef<ViewRef
 
     return (
       <Column ref={ref} fillWidth {...column}>
-        {blocks.map((node, n) => block(node, `block-${n}`))}
+        {blocks.map((node, n) => {
+          const element = block(node, `block-${n}`);
+          // The first and last block sit flush with what is around them.
+          const flush = {
+            ...(n === 0 && { marginTop: "0" }),
+            ...(n === blocks.length - 1 && { marginBottom: "0" }),
+          };
+          return isValidElement(element) ? cloneElement(element as ReactElement, flush) : element;
+        })}
       </Column>
     );
   },

@@ -1,10 +1,13 @@
 import { Children, type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
+import { useTheme } from "../theme/ThemeProvider";
 import { Avatar, type AvatarProps } from "./Avatar";
 import { Button } from "./Button";
 import { type ChatTime, type ChatTimeFormat, renderChatTime } from "./chatTime";
 import { Column, type FlexProps, Row } from "./Flex";
 import { Icon } from "./Icon";
+import { ProseSizeContext } from "./proseSize";
+import { Reactions } from "./Reactions";
 import { Text } from "./Text";
 
 export type ChatMessageStatus = "sending" | "sent" | "delivered" | "read" | "failed";
@@ -16,6 +19,22 @@ const STATUS_LABELS: Record<ChatMessageStatus, string> = {
   read: "Read",
   failed: "Not sent",
 };
+
+/** The emoji a message can get when `reactions` names none, as in a team chat. */
+export const CHAT_REACTIONS = ["👍", "❤️", "😂", "🎉", "👀", "✅"];
+
+export interface ChatMessageReactions {
+  /** How many people left each reaction, by emoji. */
+  counts: Record<string, number>;
+  /** The reactions the viewer left. */
+  value?: string[];
+  /** Called when the viewer adds (`on`) or takes back a reaction. */
+  onReact: (emoji: string, on: boolean) => void;
+  /** The emoji on offer, in the picker's order. Defaults to `CHAT_REACTIONS`. */
+  options?: string[];
+  /** The add button's name. Defaults to "React". */
+  label?: string;
+}
 
 export interface ChatMessageProps extends Omit<FlexProps, "children"> {
   /** The message body: text, or any content such as a `Media`. A string is set as body text. */
@@ -51,8 +70,10 @@ export interface ChatMessageProps extends Omit<FlexProps, "children"> {
    * `"end"` shows the time and status. `ChatMessageList` sets it with `stack`.
    */
   stack?: "start" | "middle" | "end";
-  /** `"bubble"` draws a tinted bubble; `"plain"` is a flat row, like a team chat. */
-  variant?: "bubble" | "plain";
+  /** `"bubble"` tinted bubble; `"plain"` flat row (team chat); `"answer"` an assistant's reply: full width, avatar small by the name. */
+  variant?: "bubble" | "plain" | "answer";
+  /** Emoji reactions, opt-in: an add button with the actions, then chips under the message. Save in `onReact`, pass counts back. */
+  reactions?: ChatMessageReactions;
   /** Content under the bubble: images, files, link previews. */
   attachments?: ReactNode;
   /** A row under the attachments, such as `Reactions`. */
@@ -93,10 +114,13 @@ export function ChatMessage({
   actions,
   actionsPlacement = "side",
   onLongPress,
+  reactions,
   ...flex
 }: ChatMessageProps) {
+  const theme = useTheme();
   const self = from === "self";
   const bubble = variant === "bubble";
+  const answer = variant === "answer";
   const labels = { ...STATUS_LABELS, ...statusLabels };
   const failed = status === "failed";
   const grouped = groupedProp || stack === "middle" || stack === "end";
@@ -107,12 +131,38 @@ export function ChatMessage({
 
   // A plain row reads like a team chat: the time sits next to the name.
   const timeInHeader = !bubble && name != null && !grouped;
+  // An answer's avatar sits in its header row, small; on a follow-up there is
+  // no header, and nothing keeps the space.
+  const headerAvatar = answer && avatarProps && !grouped;
   const timeText = time != null && (
     <Text textVariant="body-default-xs" onBackground="neutral-weak">
       {renderChatTime(time, false, timeFormat)}
     </Text>
   );
   const showTime = time != null && !timeInHeader;
+
+  const reacted = reactions ? Object.values(reactions.counts).some((count) => count > 0) : false;
+  const reactionChips = reactions && (
+    <Reactions
+      size="s"
+      multiple
+      picker
+      effect="burst"
+      options={(reactions.options ?? CHAT_REACTIONS).map((value) => ({ value }))}
+      counts={reactions.counts}
+      value={reactions.value ?? []}
+      addLabel={reactions.label ?? "React"}
+      aria-label={reactions.label ?? "React"}
+      onValueChange={(_, change) => reactions.onReact(change.option.value, change.selected)}
+    />
+  );
+  const allActions =
+    actions || (reactionChips && !reacted) ? (
+      <>
+        {!reacted && reactionChips}
+        {actions}
+      </>
+    ) : null;
 
   const meta = showMeta && (showTime || status) && (
     <Row gap="4" vertical="center" wrap>
@@ -150,23 +200,35 @@ export function ChatMessage({
   const text = Children.toArray(children).every(
     (child) => typeof child === "string" || typeof child === "number",
   );
-  const sideActions = actions && actionsPlacement === "side";
+  const sideActions = allActions && actionsPlacement === "side";
   const toggles = sideActions && !onLongPress;
 
   const pressable = onLongPress || toggles;
-  // A bubble takes at most 80% of the row, as on the web.
-  const width = bubble ? { flexShrink: 1, maxWidth: "80%" as const } : { flex: 1, minWidth: 0 };
+  // As on the web, a bubble takes at most 80% of the row, and a little more on a phone.
+  const width = bubble
+    ? {
+        flexShrink: 1,
+        maxWidth: theme.width <= theme.breakpoints.s ? ("88%" as const) : ("80%" as const),
+      }
+    : { flex: 1, minWidth: 0 };
   const body = (
     <Column
       gap="4"
       horizontal={self && bubble ? "end" : "start"}
       style={pressable ? { flexShrink: 1 } : width}
     >
-      {name && !grouped && (
+      {(name || headerAvatar) && !grouped && (
         <Row gap="8" vertical="center" wrap>
-          <Text textVariant="label-strong-s" onBackground="neutral-strong">
-            {name}
-          </Text>
+          {headerAvatar && (
+            <Decorative>
+              <Avatar size="xs" {...avatarProps} />
+            </Decorative>
+          )}
+          {name != null && (
+            <Text textVariant="label-strong-s" onBackground="neutral-strong">
+              {name}
+            </Text>
+          )}
           {timeInHeader && timeText}
         </Row>
       )}
@@ -184,16 +246,18 @@ export function ChatMessage({
               {children}
             </Text>
           ) : (
-            children
+            // Markdown in a message reads like the message's own text.
+            <ProseSizeContext.Provider value="s">{children}</ProseSizeContext.Provider>
           )}
         </Column>
       )}
       {attachments}
+      {reacted && reactionChips}
       {footer}
       {meta}
-      {actions && actionsPlacement === "below" && (
+      {allActions && actionsPlacement === "below" && (
         <Row gap="4" vertical="center">
-          {actions}
+          {allActions}
         </Row>
       )}
     </Column>
@@ -207,15 +271,10 @@ export function ChatMessage({
       direction={self && bubble ? "row-reverse" : "row"}
       {...flex}
     >
-      {avatarProps && (
-        // The name already says who wrote this, so the avatar is decorative.
-        <View
-          importantForAccessibility="no-hide-descendants"
-          accessibilityElementsHidden
-          style={grouped ? { opacity: 0 } : undefined}
-        >
+      {avatarProps && !answer && (
+        <Decorative hidden={grouped}>
           <Avatar size="m" {...avatarProps} />
-        </View>
+        </Decorative>
       )}
       {pressable ? (
         <Pressable
@@ -231,10 +290,23 @@ export function ChatMessage({
       )}
       {sideActions && open && (
         <Row gap="4" vertical="center" testID="chat-message-actions">
-          {actions}
+          {allActions}
         </Row>
       )}
     </Row>
+  );
+}
+
+/** The name already says who wrote a message, so its avatar is decorative. */
+function Decorative({ hidden = false, children }: { hidden?: boolean; children: ReactNode }) {
+  return (
+    <View
+      importantForAccessibility="no-hide-descendants"
+      accessibilityElementsHidden
+      style={hidden ? { opacity: 0 } : undefined}
+    >
+      {children}
+    </View>
   );
 }
 
