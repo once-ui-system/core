@@ -195,6 +195,11 @@ export const ar: LocaleLabels = {
     linkUrl: "عنوان الرابط",
     apply: "تطبيق",
   },
+  rowActions: {
+    menu: (row) => (row ? `المزيد من الإجراءات: ${row}` : "المزيد من الإجراءات"),
+    rename: "إعادة التسمية",
+    field: (row) => (row ? `إعادة تسمية ${row}` : "إعادة التسمية"),
+  },
   scene: {
     scene: "عرض ثلاثي الأبعاد",
     unavailable: "تعذّر تحميل العرض ثلاثي الأبعاد في هذا المتصفح.",

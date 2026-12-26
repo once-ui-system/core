@@ -27,6 +27,8 @@ import { Booking, Calendar } from "./Booking";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
 import { Colors } from "./Colors";
+import { Concierge } from "./Concierge";
+import { Emoji } from "./Emoji";
 import { Feed } from "./Feed";
 import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
@@ -175,7 +177,9 @@ export function App({
     | "colors"
     | "reorder"
     | "scopes"
-    | "feed";
+    | "feed"
+    | "emoji"
+    | "concierge";
 }) {
   return (
     <ThemeProvider theme={theme} brand="orange" accent="yellow" neutral="sand" solid="color">
@@ -208,6 +212,10 @@ export function App({
           <Scopes />
         ) : screen === "feed" ? (
           <Feed />
+        ) : screen === "emoji" ? (
+          <Emoji />
+        ) : screen === "concierge" ? (
+          <Concierge />
         ) : screen === "reorder" ? (
           <Reorder />
         ) : screen === "colors" ? (

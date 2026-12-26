@@ -1,6 +1,16 @@
 "use client";
 
-import { Avatar, Column, Nav, NavItem, Row, Text } from "@once-ui-system/core";
+import {
+  Avatar,
+  Column,
+  Icon,
+  Nav,
+  NavGroup,
+  NavItem,
+  Option,
+  Row,
+  Text,
+} from "@once-ui-system/core";
 import { useState } from "react";
 
 const people = [
@@ -24,6 +34,48 @@ export function NavItemAvatarExample() {
           onClick={() => setCurrent(person.id)}
         />
       ))}
+    </Column>
+  );
+}
+
+const startChats = [
+  { id: "launch", name: "Launch plan" },
+  { id: "pricing", name: "Pricing ideas" },
+  { id: "report", name: "Weekly report" },
+];
+
+/** Chats with a "…" menu on every row, renamed in place. */
+export function NavItemMenuExample() {
+  const [chats, setChats] = useState(startChats);
+  const [group, setGroup] = useState("Website");
+  const [current, setCurrent] = useState("launch");
+  const remove = (id: string) => setChats((all) => all.filter((chat) => chat.id !== id));
+  const rename = (id: string, name: string) =>
+    setChats((all) => all.map((chat) => (chat.id === id ? { ...chat, name } : chat)));
+  return (
+    <Column maxWidth="20rem" fillWidth padding="8" radius="l" border>
+      <Nav aria-label="Chats" density="compact">
+        <NavGroup label={group} icon="folder" defaultOpen onRename={setGroup}>
+          {chats.map((chat) => (
+            <NavItem
+              key={chat.id}
+              label={chat.name}
+              selected={chat.id === current}
+              onClick={() => setCurrent(chat.id)}
+              onRename={(name) => rename(chat.id, name)}
+              menu={
+                <Option
+                  value="delete"
+                  label="Delete"
+                  danger
+                  prefix={<Icon name="trash" size="xs" />}
+                  onClick={() => remove(chat.id)}
+                />
+              }
+            />
+          ))}
+        </NavGroup>
+      </Nav>
     </Column>
   );
 }

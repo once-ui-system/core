@@ -112,6 +112,7 @@ export function SortSheet() {
 - It is a bottom sheet, at most 90% of the screen's height, not a centred window.
 - It pads its bottom by the safe-area inset, so it clears the home indicator. Pass the insets to `ThemeProvider`, as shown on the [overview](/native/overview).
 - The Android back button closes it.
+- It moves up with the keyboard, so a field in it stays in view.
 - There is no `DialogProvider`, no stacked dialogs and no `base` or `stack` props.
 
 ## API reference
@@ -126,5 +127,6 @@ export function SortSheet() {
 | `footer` | `ReactNode` | | A row under the content, aligned to the end. |
 | `hideClose` | `boolean` | `false` | Hides the close button. The back button and the backdrop still close the sheet. |
 | `closeOnClickaway` | `boolean` | `true` | A tap on the backdrop closes the sheet. |
+| `scrollable` | `boolean` | `true` | Scrolls content taller than the sheet. Turn it off around content that scrolls itself, such as a `FlatList`. |
 | `flush` | `boolean` | `false` | Removes the padding around the content. |
 | `style` | `ViewStyle` | | Style for the sheet. |

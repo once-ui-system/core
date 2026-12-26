@@ -198,6 +198,11 @@ export const fr: LocaleLabels = {
     linkUrl: "Adresse du lien",
     apply: "Appliquer",
   },
+  rowActions: {
+    menu: (row) => (row ? `Plus d’actions pour ${row}` : "Plus d’actions"),
+    rename: "Renommer",
+    field: (row) => (row ? `Renommer ${row}` : "Renommer"),
+  },
   scene: {
     scene: "Vue 3D",
     unavailable: "La vue 3D n’a pas pu se charger dans ce navigateur.",

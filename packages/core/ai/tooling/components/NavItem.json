@@ -14,7 +14,12 @@
   "badge": "number | ReactNode",
   "indicator": "boolean",
   "suffix": "ReactNode",
-  "truncate": "boolean = true"
+  "truncate": "boolean = true",
+  "menu": "ReactNode",
+  "onRename": "(name: string) => void",
+  "renameValue": "string",
+  "renaming": "boolean",
+  "onRenamingChange": "(renaming: boolean) => void"
  },
  "tags": [
   "navigation"

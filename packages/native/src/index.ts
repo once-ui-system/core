@@ -28,14 +28,17 @@ export {
   type ChatComposerProps,
 } from "./components/ChatComposer";
 export {
+  CHAT_REACTIONS,
   ChatMessage,
   type ChatMessageProps,
+  type ChatMessageReactions,
   type ChatMessageStatus,
 } from "./components/ChatMessage";
 export {
   ChatMessageList,
   type ChatMessageListProps,
 } from "./components/ChatMessageList";
+export { ChatScreen, type ChatScreenProps, useChatScreen } from "./components/ChatScreen";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { CodeBlock, type CodeBlockProps, type CodeInstance } from "./components/CodeBlock";
 export {
@@ -96,6 +99,12 @@ export {
   type DropdownWrapperProps,
   type Placement,
 } from "./components/DropdownWrapper";
+export {
+  type EmojiCategory,
+  EmojiPicker,
+  type EmojiPickerLabels,
+  type EmojiPickerProps,
+} from "./components/EmojiPicker";
 export { EmptyState, type EmptyStateProps } from "./components/EmptyState";
 export { type BaseColor, Fade, type FadeProps } from "./components/Fade";
 export { Feedback, type FeedbackProps } from "./components/Feedback";

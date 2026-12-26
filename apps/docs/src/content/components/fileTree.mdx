@@ -1,7 +1,7 @@
 ---
 title: "FileTree"
 summary: "An accessible, keyboard-navigable tree of nested files and folders for React: arrow keys move, expand and collapse rows and select an item."
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-25"
 docs: "once-ui/components/fileTree.mdx"
 github: "components/FileTree.tsx"
 navLabel: "FileTree"
@@ -167,6 +167,24 @@ A folder marked `lazy` gets its children from `loadChildren` the first time it o
   ]}
 />
 
+## A menu and renaming
+
+`renderMenu` returns a row's actions as Options. A "…" button opens them on hover, on keyboard focus and on touch, and so does a right-click, Shift+F10 or the Menu key. Return nothing for a row without actions.
+
+`onRename` lets people rename a file or folder in place: double-click its name, press F2, or pick Rename in the menu. The field selects the name without its extension. Enter saves and Escape cancels.
+
+```tsx
+<FileTree
+  items={items}
+  onRename={(item, name) => renameFile(item.id, name)}
+  renderMenu={(item) => (
+    <Option value="delete" label="Delete" danger onClick={() => deleteFile(item.id)} />
+  )}
+/>
+```
+
+To start naming a file you just made, set `renamingId` to its id and follow `onRenamingIdChange`.
+
 `labels` sets the tree's own words (`tree`, `empty`, `loading`, `loadError`, `retry`) for another language.
 
 ## API reference
@@ -178,6 +196,7 @@ A folder marked `lazy` gets its children from `loadChildren` the first time it o
 - Up and Down move between visible rows; Home and End move to the first and last row.
 - Right opens a closed folder or focuses its first child.
 - Left closes an open folder or focuses its parent.
+- F2 renames the focused item with `onRename`; Shift+F10 or the Menu key opens its menu.
 - Enter selects the focused item. Space selects it too, or, with `checkable`, checks it.
 
 The component uses the ARIA tree pattern and exposes selection and expansion state to assistive technology.

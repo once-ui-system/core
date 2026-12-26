@@ -47,7 +47,7 @@ export default function RootLayout() {
 </Column>
 ```
 
-7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. A `Dialog` lifts itself above the keyboard, so its fields need no wrapper. A list inside one takes `scrollable={false}` on the `Dialog`. A conversation is a `ChatScreen` with a `ChatComposer` as its `composer`, which rises with the keyboard; an assistant's reply is a `ChatMessage variant="answer"` around `Markdown`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout

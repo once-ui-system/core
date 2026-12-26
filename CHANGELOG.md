@@ -13,6 +13,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-12-26
+
+A full chat screen: `ChatScreen` pins the composer, opens at the newest message and holds on phones, and `FillScreen` does the same for split pages such as an inbox. Rows in `Nav` and `FileTree` get menus and renaming in place, `Kbar` gets tabs and previews, articles get `QuoteShare` and `ReadingProgress`, and menus and dialogs read by depth instead of a drawn line. Released with foundations 3.9.0, blocks 3.9.0, cli 0.6.0 and native 0.2.0-beta.4; fx stays at 3.8.0.
+
+**Check when you upgrade:** `Markdown` and AI-built screens no longer load images from other sites unless you pass `allowImage`, and `AccordionGroup` has a new default look (`variant="outline"` keeps the old one).
+
 ### Security
 
 - `Markdown` and `StreamingMarkdown` load images only from the app's own site by default: a path without a query. An image on another site becomes a link with its alt text, and a video or YouTube URL never plays. Before, `![](https://any-host/a.mp4?d=…)` in text a model was talked into writing made the browser call that host with no click. Pass `allowImage` to allow the hosts you trust; an app that shows remote images in Markdown needs it.
@@ -21,6 +27,15 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `ChatScreen`: a whole chat page. The message list, a composer pinned above the safe area, a centred reading column (`contentMaxWidth`) and a side panel that becomes a bottom sheet on phones; `useChatScreen()` opens it from any button inside. `empty` and `footnote` fill the rest.
+- `FillScreen`: a page that fills its pane and never scrolls whole, while each pane in it scrolls alone, such as an inbox list beside its thread. blocks' `AppShell` fits both screens to the window, phones included.
+- `ChatMessage` takes `variant="answer"` (no bubble, full width, a small avatar beside the name) and `reactions`. `ChatMessageList` takes `contentMaxWidth`, opens at the newest message even when images settle late, and keeps your place when older messages load above.
+- `A2uiAnswer` and `a2uiReply` (`@once-ui-system/core/catalog/a2ui`): an interface an assistant built, drawn as its answer in a chat. A press in it comes back as the next message.
+- `Kbar` takes `anchor="trigger"` (it drops from its button like a menu), `tabs` (one per section), `queryItem` (an action made from what was typed), `preview` (a pane that draws the active item) and `shortcut={false}`.
+- `Input` takes `glow`: a brand-to-accent light around the border that brightens on focus, for a page's one key field. It holds still under reduced motion.
+- `NavItem` and `NavGroup` take `menu`: the row's own actions as Options, behind a "…" button that shows on hover and keyboard focus, and always on touch. `FileTree` takes `renderMenu` for the same, which a right-click, Shift+F10 and the Menu key open too.
+- Rename in place: with `onRename` on `NavItem`, `NavGroup` or `FileTree`, a double-click, F2 or Rename in the menu turns the name into a field. Enter saves, Escape cancels; a file's extension is left out of the selection. `renaming` (`renamingId` on `FileTree`) starts it from your code. The words come with the locale packs, under `rowActions`.
+- `Accordion` takes `action`: a control beside the header but outside its button, so a press on it does not toggle.
 - `QuoteShare`: select a passage of an article and a small toolbar offers to copy it as a quote, with its author and link, or to open the device's share menu. `actions` adds your own buttons, such as a social network. Tab moves into it from the selection; code blocks and form fields are left alone.
 - `ReadingProgress`: a thin bar along the top of the window that fills as an article is read. `target` (a ref or a selector) says what the article is, so comments and related posts below it don't count; without it the whole page does. It follows the reading direction and is hidden from screen readers.
 - `AccordionGroup` takes `variant`: `"split"` (the new default) is one joined panel whose open row slides apart from the rest, `"cards"` gives every row its own card and lifts the open one, `"lines"` has no box, only hairlines, and `"outline"` is the look it had before.
@@ -36,6 +51,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `FileTree` with `checkable` draws its checkbox at 16px in every app. In some builds the 20px size of `Checkbox` won, depending on which stylesheet loaded last.
+- `EmojiPicker` puts each emoji under the right tab. Animals held 13 and food 15, with dogs, pizza and most of the rest under objects; they now follow gemoji's own categories (151 and 133). People and hands sit with the smileys. Search also matches short names and tags, so "tada" and "happy" find something.
 - `Dialog`, `Submenu` and `Kbar` opened inside a `StyleScope` (or a section with its own `data-theme`) keep its look. They are drawn in the page's body and came in the page's colours, as `Drawer` and `Dropdown` no longer did.
 - A `Mascot` inside a button or link no longer swallows the click. Its poke redrew the body on press, so pressing the face did nothing and only the edge of the button worked.
 - `AppShell` (blocks): rows in a nav section without a label sit as close together as rows in a labelled one. They were 2px further apart.
@@ -50,6 +67,16 @@ item (see `ROADMAP.md`, Week 4).
 - A quote in `Markdown` and `StreamingMarkdown` at chat size is a line down the side, not the article's centred pull quote with rules above and below.
 - `Input`'s `prefix` and `suffix` count their 12px from the field's outer edge, so a small button inside a default field has the same space at the side as above and below. It was 1px wider at the side. In RTL they keep that space too, instead of touching the edge. `Textarea` the same.
 - blocks: `OAuthConsentNotice` with `danger` has a level-1 heading like its other states, so an app's OAuth error page has an h1.
+
+### Native 0.2.0-beta.4
+
+- **Security:** `Markdown` loads no remote image by default; one becomes a link with its alt text. `allowImage` opens the hosts an app trusts.
+- `ChatScreen` and `useChatScreen`: a whole chat page whose composer rises with the keyboard, with no `KeyboardAvoidingView`, and whose side panel becomes a bottom sheet on a phone.
+- `ChatMessage` takes `variant="answer"` and `reactions`. `ChatMessageList` takes `contentMaxWidth` and keeps your place when older messages load.
+- `Markdown` takes `size`, and bold, italic and links follow the size and colour of their line.
+- New components: `EmojiPicker`, `HoverCard` (press and hold, or tap), `Fade` and `InfiniteScroll`.
+- `Dialog` rises above the keyboard on iOS by itself, and takes `scrollable={false}` for content that scrolls on its own.
+- The agent rules and examples match today's components.
 
 ## [3.8.0] - 2026-12-21
 

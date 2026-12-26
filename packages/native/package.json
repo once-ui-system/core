@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/native",
-  "version": "0.2.0-beta.3",
+  "version": "0.2.0-beta.4",
   "description": "Once UI for React Native (preview): core components with the same props and design tokens as @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -55,6 +55,8 @@
     "demo": "node scripts/demo.mjs",
     "sync:icons": "node scripts/sync-icons.mjs",
     "check:icons": "node scripts/sync-icons.mjs --check",
+    "sync:emoji": "node scripts/sync-emoji.mjs",
+    "check:emoji": "node scripts/sync-emoji.mjs --check",
     "test:native": "jest",
     "bundle:native": "node scripts/bundle-native.mjs",
     "generate:ai": "node scripts/generate-ai.cjs",

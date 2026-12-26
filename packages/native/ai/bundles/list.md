@@ -53,7 +53,7 @@ export default function RootLayout() {
 </Column>
 ```
 
-7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. Fields in a `Dialog` sit in `KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}`.
+7. A screen with a form is a `Scroller direction="column" keyboard`, which keeps the field being typed in above the keyboard. The fields sit in a `Form` with a `SubmitButton`. A `Dialog` lifts itself above the keyboard, so its fields need no wrapper. A list inside one takes `scrollable={false}` on the `Dialog`. A conversation is a `ChatScreen` with a `ChatComposer` as its `composer`, which rises with the keyboard; an assistant's reply is a `ChatMessage variant="answer"` around `Markdown`.
 8. Navigation is the app's router (Expo Router or React Navigation). `href` on `Button`, `Card` and `Tag` opens a URL outside the app; a route inside it is `router.push("/orders")` in `onPress`.
 
 ## Layout
@@ -244,6 +244,7 @@ Core's `Dialog`, shown as a bottom sheet by default: the shape phones use for a 
 - minHeight?: number — The panel's minimum height, in points (px, as in core).
 - onHeightChange?: (height: number) => void — Called with the panel's height whenever it changes.
 - closeOnClickaway?: boolean = true — A tap on the backdrop closes the dialog.
+- scrollable?: boolean = true — The content scrolls when it is taller than the dialog.
 - flush?: boolean = false — Edge to edge, without the sheet's padding, as core's `flush`.
 - style?: ViewStyle
 - testID?: string — Finds the sheet in end-to-end tests while it is open.
@@ -302,6 +303,7 @@ Also takes React Native's ViewProps.
 
 ## Hooks
 
+- `useChatScreen`: `(): ChatScreenContextValue`
 - `useFormPending`: `(): boolean`
 - `useIcons`: `(): Record<string, NativeIcon>`
 - `useNavStyle`: `(): { inNav: boolean; sizes: { readonly height: "32"; readonly x: "8"; readonly gap: "2"; readonly iconGap: "8"; readonly text: "s"; readonly section: "xs"; readonly inset: "12"; } | { readonly height: "40"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; } | { readonly height: "48"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; }; density: NavDensity; variant: NavVariant; rail: boolean; tabs: boolean; }`
@@ -383,7 +385,7 @@ type RadiusSize = TShirtSizes | "full" | "none"
 type ResponsiveSpacingToken = TShirtSizes
 type SafeAreaEdge = "top" | "right" | "bottom" | "left"
 type Schemes = "blue" | "indigo" | "violet" | "magenta" | "pink" | "red" | "orange" | "yellow" | "moss" | "green" | "emerald" | "aqua" | "cyan"
-type SegmentedControlButton = { value: string; label?: ReactNode; prefixIcon?: IconSlot; suffixIcon?: IconSlot; disabled?: boolean }
+type SegmentedControlButton = { value: string; label?: ReactNode; prefixIcon?: IconSlot; suffixIcon?: IconSlot; disabled?: boolean; "aria-label"?: string }
 type ShadowSize = TShirtSizes
 type Size = number | SpacingToken | Length | `${number}%`
 type SpacingProps = the SpacingProps mixin above

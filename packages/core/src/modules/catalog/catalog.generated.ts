@@ -4,7 +4,7 @@ import type { RuntimeCatalog } from "./types.js";
 
 export const RUNTIME_CATALOG: RuntimeCatalog = {
   "name": "once-ui",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "$defs": {
     "ColorValue": {
       "type": "string",

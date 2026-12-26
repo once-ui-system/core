@@ -2,7 +2,7 @@
 title: "Nav, NavItem and NavGroup"
 export: "Nav"
 summary: "The rows a product sidebar is made of, one setting for their look, and the route matcher that decides which one is current."
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-25"
 docs: "once-ui/components/nav.mdx"
 github: "components/NavItem.tsx"
 navLabel: "Nav"
@@ -73,6 +73,55 @@ row's accessible name so the link reads as the label alone.
   ]}
 />
 
+## A menu and renaming
+
+Rows people make themselves, such as chats, projects or saved views, need actions
+of their own. Pass them as `menu` and the row gets a "…" button at its end. It
+shows on hover and on keyboard focus, and it is always there on a touch screen.
+Pressing it never follows the row's link.
+
+With `onRename` the name can be edited where it stands: double-click it, press F2,
+or pick Rename, which the menu lists first. Enter and clicking away save, Escape
+cancels, and an empty or unchanged name is not reported.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={<NavItemMenuExample />}
+  codes={[
+    {
+      code:
+`<NavGroup label={project.name} icon="folder" defaultOpen onRename={renameProject}>
+  {chats.map((chat) => (
+    <NavItem
+      key={chat.id}
+      href={\`/c/\${chat.id}\`}
+      label={chat.name}
+      onRename={(name) => renameChat(chat.id, name)}
+      menu={
+        <Option
+          value="delete"
+          label="Delete"
+          danger
+          prefix={<Icon name="trash" size="xs" />}
+          onClick={() => deleteChat(chat.id)}
+        />
+      }
+    />
+  ))}
+</NavGroup>`,
+      language: "tsx",
+      label: "Menu and rename"
+    }
+  ]}
+/>
+
+- Keep the new name in your state right away; the row shows whatever `label` says.
+- A new row can open ready to be named: pass `renaming` and clear it in
+  `onRenamingChange`.
+- The rows still drag inside a [Sortable](/components/sortable).
+- A collapsed rail shows neither, and a flyout group has no menu of its own.
+
 <PropsTable
   component="NavItem"
   describe={{
@@ -82,6 +131,11 @@ row's accessible name so the link reads as the label alone.
     badge: "A pill at the end of the row. A number is a count: above 9 it prints 9+, with the real number on the label for assistive tech. Text such as \"New\" prints as given.",
     indicator: "A dot at the end of the row, when there is no number worth showing.",
     suffix: "Any node at the very end of the row, after the badge: a chevron, a shortcut. Decorative.",
+    menu: "The row's own actions, as Options: a … button at its end opens them on hover, keyboard focus and touch.",
+    onRename: "Lets people rename the row in place. Called with the new name.",
+    renameValue: "The name the field starts from, for a label that is not plain text.",
+    renaming: "Whether the name is being edited, when the host owns it.",
+    onRenamingChange: "Called as editing starts and ends.",
   }}
 />
 
@@ -140,6 +194,11 @@ pill sits at the header's end, lined up with its items' badges.
     indicator: "A dot at the end of the header, for unread with no number worth showing.",
     display: "accordion expands the rows under the header; flyout opens them in a menu beside the row. Left out, the Nav's groups.",
     openOn: "With flyout: click or hover (a tap on touch). Left out, the Nav's groupsOpenOn, else click.",
+    menu: "The group's own actions, as Options: a … button before the chevron opens them on hover, keyboard focus and touch.",
+    onRename: "Lets people rename the group in place. Called with the new name.",
+    renameValue: "The name the field starts from, for a label that is not plain text.",
+    renaming: "Whether the name is being edited, when the host owns it.",
+    onRenamingChange: "Called as editing starts and ends.",
   }}
 />
 

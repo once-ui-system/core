@@ -1,8 +1,8 @@
 # FileTree
-Accessible hierarchical file and folder explorer with selection and expandable folders
+Accessible file and folder tree with selection, expandable folders, row menus and rename
 Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProps.
 - items: FileTreeItem[]
-- selectedId?: string | null
+- selectedId, renamingId?: string | null
 - defaultSelectedId, aria-label?: string
 - expandedIds, checkedIds, defaultCheckedIds?: string[]
 - defaultExpandedIds?: string[] = []
@@ -16,6 +16,9 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - onCheckedIdsChange?: (checkedIds: string[], item: FileTreeItem) => void
 - loadChildren?: (folder: FileTreeFolder) => Promise<FileTreeItem[]>
 - labels?: FileTreeLabels
+- renderMenu?: (item: FileTreeItem) => React.ReactNode
+- onRename?: (item: FileTreeItem, name: string) => void
+- onRenamingIdChange?: (renamingId: string | null) => void
 
 ## Types
 

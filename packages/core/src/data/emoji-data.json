@@ -166,6 +166,16 @@
       ]
     },
     {
+      "char": "🤩",
+      "description": "star-struck",
+      "aliases": [
+        "star_struck"
+      ],
+      "tags": [
+        "eyes"
+      ]
+    },
+    {
       "char": "😘",
       "description": "face blowing a kiss",
       "aliases": [
@@ -638,6 +648,17 @@
       "tags": []
     },
     {
+      "char": "🤯",
+      "description": "exploding head",
+      "aliases": [
+        "exploding_head"
+      ],
+      "tags": [
+        "mind",
+        "blown"
+      ]
+    },
+    {
       "char": "🤠",
       "description": "cowboy hat face",
       "aliases": [
@@ -1020,10 +1041,102 @@
       ]
     },
     {
+      "char": "💀",
+      "description": "skull",
+      "aliases": [
+        "skull"
+      ],
+      "tags": [
+        "dead",
+        "danger",
+        "poison"
+      ]
+    },
+    {
+      "char": "☠️",
+      "description": "skull and crossbones",
+      "aliases": [
+        "skull_and_crossbones"
+      ],
+      "tags": [
+        "danger",
+        "pirate"
+      ]
+    },
+    {
+      "char": "💩",
+      "description": "pile of poo",
+      "aliases": [
+        "hankey",
+        "poop",
+        "shit"
+      ],
+      "tags": [
+        "crap"
+      ]
+    },
+    {
       "char": "🤡",
       "description": "clown face",
       "aliases": [
         "clown_face"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👹",
+      "description": "ogre",
+      "aliases": [
+        "japanese_ogre"
+      ],
+      "tags": [
+        "monster"
+      ]
+    },
+    {
+      "char": "👺",
+      "description": "goblin",
+      "aliases": [
+        "japanese_goblin"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👻",
+      "description": "ghost",
+      "aliases": [
+        "ghost"
+      ],
+      "tags": [
+        "halloween"
+      ]
+    },
+    {
+      "char": "👽",
+      "description": "alien",
+      "aliases": [
+        "alien"
+      ],
+      "tags": [
+        "ufo"
+      ]
+    },
+    {
+      "char": "👾",
+      "description": "alien monster",
+      "aliases": [
+        "space_invader"
+      ],
+      "tags": [
+        "game",
+        "retro"
+      ]
+    },
+    {
+      "char": "🤖",
+      "description": "robot",
+      "aliases": [
+        "robot"
       ],
       "tags": []
     },
@@ -1044,6 +1157,14 @@
       "tags": []
     },
     {
+      "char": "😹",
+      "description": "cat with tears of joy",
+      "aliases": [
+        "joy_cat"
+      ],
+      "tags": []
+    },
+    {
       "char": "😻",
       "description": "smiling cat with heart-eyes",
       "aliases": [
@@ -1060,6 +1181,24 @@
       "tags": []
     },
     {
+      "char": "😽",
+      "description": "kissing cat",
+      "aliases": [
+        "kissing_cat"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🙀",
+      "description": "weary cat",
+      "aliases": [
+        "scream_cat"
+      ],
+      "tags": [
+        "horror"
+      ]
+    },
+    {
       "char": "😿",
       "description": "crying cat",
       "aliases": [
@@ -1068,6 +1207,49 @@
       "tags": [
         "sad",
         "tear"
+      ]
+    },
+    {
+      "char": "😾",
+      "description": "pouting cat",
+      "aliases": [
+        "pouting_cat"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🙈",
+      "description": "see-no-evil monkey",
+      "aliases": [
+        "see_no_evil"
+      ],
+      "tags": [
+        "monkey",
+        "blind",
+        "ignore"
+      ]
+    },
+    {
+      "char": "🙉",
+      "description": "hear-no-evil monkey",
+      "aliases": [
+        "hear_no_evil"
+      ],
+      "tags": [
+        "monkey",
+        "deaf"
+      ]
+    },
+    {
+      "char": "🙊",
+      "description": "speak-no-evil monkey",
+      "aliases": [
+        "speak_no_evil"
+      ],
+      "tags": [
+        "monkey",
+        "mute",
+        "hush"
       ]
     },
     {
@@ -1281,1859 +1463,6 @@
       "tags": []
     },
     {
-      "char": "💢",
-      "description": "anger symbol",
-      "aliases": [
-        "anger"
-      ],
-      "tags": [
-        "angry"
-      ]
-    },
-    {
-      "char": "🤟",
-      "description": "love-you gesture",
-      "aliases": [
-        "love_you_gesture"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👊",
-      "description": "oncoming fist",
-      "aliases": [
-        "fist_oncoming",
-        "facepunch",
-        "punch"
-      ],
-      "tags": [
-        "attack"
-      ]
-    },
-    {
-      "char": "🫶",
-      "description": "heart hands",
-      "aliases": [
-        "heart_hands"
-      ],
-      "tags": [
-        "love"
-      ]
-    },
-    {
-      "char": "🫀",
-      "description": "anatomical heart",
-      "aliases": [
-        "anatomical_heart"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑",
-      "description": "person",
-      "aliases": [
-        "adult"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👱",
-      "description": "person: blond hair",
-      "aliases": [
-        "blond_haired_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧔",
-      "description": "person: beard",
-      "aliases": [
-        "bearded_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦰",
-      "description": "person: red hair",
-      "aliases": [
-        "person_red_hair"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦱",
-      "description": "person: curly hair",
-      "aliases": [
-        "person_curly_hair"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦳",
-      "description": "person: white hair",
-      "aliases": [
-        "person_white_hair"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦲",
-      "description": "person: bald",
-      "aliases": [
-        "person_bald"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧓",
-      "description": "older person",
-      "aliases": [
-        "older_adult"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙍",
-      "description": "person frowning",
-      "aliases": [
-        "frowning_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙎",
-      "description": "person pouting",
-      "aliases": [
-        "pouting_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙅",
-      "description": "person gesturing NO",
-      "aliases": [
-        "no_good"
-      ],
-      "tags": [
-        "stop",
-        "halt",
-        "denied"
-      ]
-    },
-    {
-      "char": "🙆",
-      "description": "person gesturing OK",
-      "aliases": [
-        "ok_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💁",
-      "description": "person tipping hand",
-      "aliases": [
-        "tipping_hand_person",
-        "information_desk_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙋",
-      "description": "person raising hand",
-      "aliases": [
-        "raising_hand"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧏",
-      "description": "deaf person",
-      "aliases": [
-        "deaf_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙇",
-      "description": "person bowing",
-      "aliases": [
-        "bow"
-      ],
-      "tags": [
-        "respect",
-        "thanks"
-      ]
-    },
-    {
-      "char": "🤦",
-      "description": "person facepalming",
-      "aliases": [
-        "facepalm"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤦‍♂️",
-      "description": "man facepalming",
-      "aliases": [
-        "man_facepalming"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤦‍♀️",
-      "description": "woman facepalming",
-      "aliases": [
-        "woman_facepalming"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤷",
-      "description": "person shrugging",
-      "aliases": [
-        "shrug"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🫅",
-      "description": "person with crown",
-      "aliases": [
-        "person_with_crown"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👳",
-      "description": "person wearing turban",
-      "aliases": [
-        "person_with_turban"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👲",
-      "description": "person with skullcap",
-      "aliases": [
-        "man_with_gua_pi_mao"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤵",
-      "description": "person in tuxedo",
-      "aliases": [
-        "person_in_tuxedo"
-      ],
-      "tags": [
-        "groom",
-        "marriage",
-        "wedding"
-      ]
-    },
-    {
-      "char": "👰",
-      "description": "person with veil",
-      "aliases": [
-        "person_with_veil"
-      ],
-      "tags": [
-        "marriage",
-        "wedding"
-      ]
-    },
-    {
-      "char": "🫄",
-      "description": "pregnant person",
-      "aliases": [
-        "pregnant_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🍼",
-      "description": "person feeding baby",
-      "aliases": [
-        "person_feeding_baby"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧜",
-      "description": "merperson",
-      "aliases": [
-        "merperson"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💆",
-      "description": "person getting massage",
-      "aliases": [
-        "massage"
-      ],
-      "tags": [
-        "spa"
-      ]
-    },
-    {
-      "char": "💇",
-      "description": "person getting haircut",
-      "aliases": [
-        "haircut"
-      ],
-      "tags": [
-        "beauty"
-      ]
-    },
-    {
-      "char": "🚶",
-      "description": "person walking",
-      "aliases": [
-        "walking"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧍",
-      "description": "person standing",
-      "aliases": [
-        "standing_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧎",
-      "description": "person kneeling",
-      "aliases": [
-        "kneeling_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦯",
-      "description": "person with white cane",
-      "aliases": [
-        "person_with_probing_cane"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦼",
-      "description": "person in motorized wheelchair",
-      "aliases": [
-        "person_in_motorized_wheelchair"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧑‍🦽",
-      "description": "person in manual wheelchair",
-      "aliases": [
-        "person_in_manual_wheelchair"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏃",
-      "description": "person running",
-      "aliases": [
-        "runner",
-        "running"
-      ],
-      "tags": [
-        "exercise",
-        "workout",
-        "marathon"
-      ]
-    },
-    {
-      "char": "🕴️",
-      "description": "person in suit levitating",
-      "aliases": [
-        "business_suit_levitating"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧖",
-      "description": "person in steamy room",
-      "aliases": [
-        "sauna_person"
-      ],
-      "tags": [
-        "steamy"
-      ]
-    },
-    {
-      "char": "🧗",
-      "description": "person climbing",
-      "aliases": [
-        "climbing"
-      ],
-      "tags": [
-        "bouldering"
-      ]
-    },
-    {
-      "char": "🤺",
-      "description": "person fencing",
-      "aliases": [
-        "person_fencing"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏌️",
-      "description": "person golfing",
-      "aliases": [
-        "golfing"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏄",
-      "description": "person surfing",
-      "aliases": [
-        "surfer"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚣",
-      "description": "person rowing boat",
-      "aliases": [
-        "rowboat"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏊",
-      "description": "person swimming",
-      "aliases": [
-        "swimmer"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⛹️",
-      "description": "person bouncing ball",
-      "aliases": [
-        "bouncing_ball_person"
-      ],
-      "tags": [
-        "basketball"
-      ]
-    },
-    {
-      "char": "🏋️",
-      "description": "person lifting weights",
-      "aliases": [
-        "weight_lifting"
-      ],
-      "tags": [
-        "gym",
-        "workout"
-      ]
-    },
-    {
-      "char": "🚴",
-      "description": "person biking",
-      "aliases": [
-        "bicyclist"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚵",
-      "description": "person mountain biking",
-      "aliases": [
-        "mountain_bicyclist"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤸",
-      "description": "person cartwheeling",
-      "aliases": [
-        "cartwheeling"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤽",
-      "description": "person playing water polo",
-      "aliases": [
-        "water_polo"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤾",
-      "description": "person playing handball",
-      "aliases": [
-        "handball_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤹",
-      "description": "person juggling",
-      "aliases": [
-        "juggling_person"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧘",
-      "description": "person in lotus position",
-      "aliases": [
-        "lotus_position"
-      ],
-      "tags": [
-        "meditation"
-      ]
-    },
-    {
-      "char": "🛀",
-      "description": "person taking bath",
-      "aliases": [
-        "bath"
-      ],
-      "tags": [
-        "shower"
-      ]
-    },
-    {
-      "char": "🛌",
-      "description": "person in bed",
-      "aliases": [
-        "sleeping_bed"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💑",
-      "description": "couple with heart",
-      "aliases": [
-        "couple_with_heart"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👩‍❤️‍👨",
-      "description": "couple with heart: woman, man",
-      "aliases": [
-        "couple_with_heart_woman_man"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👨‍❤️‍👨",
-      "description": "couple with heart: man, man",
-      "aliases": [
-        "couple_with_heart_man_man"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👩‍❤️‍👩",
-      "description": "couple with heart: woman, woman",
-      "aliases": [
-        "couple_with_heart_woman_woman"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐵",
-      "description": "monkey face",
-      "aliases": [
-        "monkey_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐶",
-      "description": "dog face",
-      "aliases": [
-        "dog"
-      ],
-      "tags": [
-        "pet"
-      ]
-    },
-    {
-      "char": "🦊",
-      "description": "fox",
-      "aliases": [
-        "fox_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐱",
-      "description": "cat face",
-      "aliases": [
-        "cat"
-      ],
-      "tags": [
-        "pet"
-      ]
-    },
-    {
-      "char": "🐯",
-      "description": "tiger face",
-      "aliases": [
-        "tiger"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐴",
-      "description": "horse face",
-      "aliases": [
-        "horse"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐮",
-      "description": "cow face",
-      "aliases": [
-        "cow"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐷",
-      "description": "pig face",
-      "aliases": [
-        "pig"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐭",
-      "description": "mouse face",
-      "aliases": [
-        "mouse"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐰",
-      "description": "rabbit face",
-      "aliases": [
-        "rabbit"
-      ],
-      "tags": [
-        "bunny"
-      ]
-    },
-    {
-      "char": "🐼",
-      "description": "panda",
-      "aliases": [
-        "panda_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐲",
-      "description": "dragon face",
-      "aliases": [
-        "dragon_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🍀",
-      "description": "four leaf clover",
-      "aliases": [
-        "four_leaf_clover"
-      ],
-      "tags": [
-        "luck"
-      ]
-    },
-    {
-      "char": "🏩",
-      "description": "love hotel",
-      "aliases": [
-        "love_hotel"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🌚",
-      "description": "new moon face",
-      "aliases": [
-        "new_moon_with_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🌛",
-      "description": "first quarter moon face",
-      "aliases": [
-        "first_quarter_moon_with_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🌜",
-      "description": "last quarter moon face",
-      "aliases": [
-        "last_quarter_moon_with_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🌝",
-      "description": "full moon face",
-      "aliases": [
-        "full_moon_with_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🌞",
-      "description": "sun with face",
-      "aliases": [
-        "sun_with_face"
-      ],
-      "tags": [
-        "summer"
-      ]
-    },
-    {
-      "char": "🌬️",
-      "description": "wind face",
-      "aliases": [
-        "wind_face"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥊",
-      "description": "boxing glove",
-      "aliases": [
-        "boxing_glove"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♥️",
-      "description": "heart suit",
-      "aliases": [
-        "hearts"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧤",
-      "description": "gloves",
-      "aliases": [
-        "gloves"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🇸🇮",
-      "description": "flag: Slovenia",
-      "aliases": [
-        "slovenia"
-      ],
-      "tags": []
-    }
-  ],
-  "animals": [
-    {
-      "char": "🐹",
-      "description": "hamster",
-      "aliases": [
-        "hamster"
-      ],
-      "tags": [
-        "pet"
-      ]
-    },
-    {
-      "char": "🐦",
-      "description": "bird",
-      "aliases": [
-        "bird"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐦‍⬛",
-      "description": "black bird",
-      "aliases": [
-        "black_bird"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐟",
-      "description": "fish",
-      "aliases": [
-        "fish"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐠",
-      "description": "tropical fish",
-      "aliases": [
-        "tropical_fish"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐡",
-      "description": "blowfish",
-      "aliases": [
-        "blowfish"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪼",
-      "description": "jellyfish",
-      "aliases": [
-        "jellyfish"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐛",
-      "description": "bug",
-      "aliases": [
-        "bug"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🐞",
-      "description": "lady beetle",
-      "aliases": [
-        "lady_beetle"
-      ],
-      "tags": [
-        "bug"
-      ]
-    },
-    {
-      "char": "🍥",
-      "description": "fish cake with swirl",
-      "aliases": [
-        "fish_cake"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎣",
-      "description": "fishing pole",
-      "aliases": [
-        "fishing_pole_and_fish"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎺",
-      "description": "trumpet",
-      "aliases": [
-        "trumpet"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧫",
-      "description": "petri dish",
-      "aliases": [
-        "petri_dish"
-      ],
-      "tags": []
-    }
-  ],
-  "food": [
-    {
-      "char": "🍌",
-      "description": "banana",
-      "aliases": [
-        "banana"
-      ],
-      "tags": [
-        "fruit"
-      ]
-    },
-    {
-      "char": "🍏",
-      "description": "green apple",
-      "aliases": [
-        "green_apple"
-      ],
-      "tags": [
-        "fruit"
-      ]
-    },
-    {
-      "char": "🍒",
-      "description": "cherries",
-      "aliases": [
-        "cherries"
-      ],
-      "tags": [
-        "fruit"
-      ]
-    },
-    {
-      "char": "🍓",
-      "description": "strawberry",
-      "aliases": [
-        "strawberry"
-      ],
-      "tags": [
-        "fruit"
-      ]
-    },
-    {
-      "char": "🥝",
-      "description": "kiwi fruit",
-      "aliases": [
-        "kiwi_fruit"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🍳",
-      "description": "cooking",
-      "aliases": [
-        "fried_egg"
-      ],
-      "tags": [
-        "breakfast"
-      ]
-    },
-    {
-      "char": "🥘",
-      "description": "shallow pan of food",
-      "aliases": [
-        "shallow_pan_of_food"
-      ],
-      "tags": [
-        "paella",
-        "curry"
-      ]
-    },
-    {
-      "char": "🍲",
-      "description": "pot of food",
-      "aliases": [
-        "stew"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥫",
-      "description": "canned food",
-      "aliases": [
-        "canned_food"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🍵",
-      "description": "teacup without handle",
-      "aliases": [
-        "tea"
-      ],
-      "tags": [
-        "green",
-        "breakfast"
-      ]
-    },
-    {
-      "char": "🍸",
-      "description": "cocktail glass",
-      "aliases": [
-        "cocktail"
-      ],
-      "tags": [
-        "drink"
-      ]
-    },
-    {
-      "char": "🍹",
-      "description": "tropical drink",
-      "aliases": [
-        "tropical_drink"
-      ],
-      "tags": [
-        "summer",
-        "vacation"
-      ]
-    },
-    {
-      "char": "🍺",
-      "description": "beer mug",
-      "aliases": [
-        "beer"
-      ],
-      "tags": [
-        "drink"
-      ]
-    },
-    {
-      "char": "🍻",
-      "description": "clinking beer mugs",
-      "aliases": [
-        "beers"
-      ],
-      "tags": [
-        "drinks"
-      ]
-    },
-    {
-      "char": "🍽️",
-      "description": "fork and knife with plate",
-      "aliases": [
-        "plate_with_cutlery"
-      ],
-      "tags": [
-        "dining",
-        "dinner"
-      ]
-    }
-  ],
-  "activities": [
-    {
-      "char": "👾",
-      "description": "alien monster",
-      "aliases": [
-        "space_invader"
-      ],
-      "tags": [
-        "game",
-        "retro"
-      ]
-    },
-    {
-      "char": "🖐️",
-      "description": "hand with fingers splayed",
-      "aliases": [
-        "raised_hand_with_fingers_splayed"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏃‍♂️",
-      "description": "man running",
-      "aliases": [
-        "running_man"
-      ],
-      "tags": [
-        "exercise",
-        "workout",
-        "marathon"
-      ]
-    },
-    {
-      "char": "🏃‍♀️",
-      "description": "woman running",
-      "aliases": [
-        "running_woman"
-      ],
-      "tags": [
-        "exercise",
-        "workout",
-        "marathon"
-      ]
-    },
-    {
-      "char": "🤽‍♂️",
-      "description": "man playing water polo",
-      "aliases": [
-        "man_playing_water_polo"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤽‍♀️",
-      "description": "woman playing water polo",
-      "aliases": [
-        "woman_playing_water_polo"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤾‍♂️",
-      "description": "man playing handball",
-      "aliases": [
-        "man_playing_handball"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤾‍♀️",
-      "description": "woman playing handball",
-      "aliases": [
-        "woman_playing_handball"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛝",
-      "description": "playground slide",
-      "aliases": [
-        "playground_slide"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏅",
-      "description": "sports medal",
-      "aliases": [
-        "medal_sports"
-      ],
-      "tags": [
-        "gold",
-        "winner"
-      ]
-    },
-    {
-      "char": "⚽",
-      "description": "soccer ball",
-      "aliases": [
-        "soccer"
-      ],
-      "tags": [
-        "sports"
-      ]
-    },
-    {
-      "char": "⚾",
-      "description": "baseball",
-      "aliases": [
-        "baseball"
-      ],
-      "tags": [
-        "sports"
-      ]
-    },
-    {
-      "char": "🏀",
-      "description": "basketball",
-      "aliases": [
-        "basketball"
-      ],
-      "tags": [
-        "sports"
-      ]
-    },
-    {
-      "char": "🏈",
-      "description": "american football",
-      "aliases": [
-        "football"
-      ],
-      "tags": [
-        "sports"
-      ]
-    },
-    {
-      "char": "🎾",
-      "description": "tennis",
-      "aliases": [
-        "tennis"
-      ],
-      "tags": [
-        "sports"
-      ]
-    },
-    {
-      "char": "🏏",
-      "description": "cricket game",
-      "aliases": [
-        "cricket_game"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎮",
-      "description": "video game",
-      "aliases": [
-        "video_game"
-      ],
-      "tags": [
-        "play",
-        "controller",
-        "console"
-      ]
-    },
-    {
-      "char": "🎲",
-      "description": "game die",
-      "aliases": [
-        "game_die"
-      ],
-      "tags": [
-        "dice",
-        "gambling"
-      ]
-    },
-    {
-      "char": "🎴",
-      "description": "flower playing cards",
-      "aliases": [
-        "flower_playing_cards"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👟",
-      "description": "running shoe",
-      "aliases": [
-        "athletic_shoe"
-      ],
-      "tags": [
-        "sneaker",
-        "sport",
-        "running"
-      ]
-    },
-    {
-      "char": "🛂",
-      "description": "passport control",
-      "aliases": [
-        "passport_control"
-      ],
-      "tags": []
-    },
-    {
-      "char": "▶️",
-      "description": "play button",
-      "aliases": [
-        "arrow_forward"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⏯️",
-      "description": "play or pause button",
-      "aliases": [
-        "play_or_pause_button"
-      ],
-      "tags": []
-    }
-  ],
-  "travel": [
-    {
-      "char": "💅",
-      "description": "nail polish",
-      "aliases": [
-        "nail_care"
-      ],
-      "tags": [
-        "beauty",
-        "manicure"
-      ]
-    },
-    {
-      "char": "🧕",
-      "description": "woman with headscarf",
-      "aliases": [
-        "woman_with_headscarf"
-      ],
-      "tags": [
-        "hijab"
-      ]
-    },
-    {
-      "char": "🤸‍♂️",
-      "description": "man cartwheeling",
-      "aliases": [
-        "man_cartwheeling"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🤸‍♀️",
-      "description": "woman cartwheeling",
-      "aliases": [
-        "woman_cartwheeling"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥕",
-      "description": "carrot",
-      "aliases": [
-        "carrot"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🗺️",
-      "description": "world map",
-      "aliases": [
-        "world_map"
-      ],
-      "tags": [
-        "travel"
-      ]
-    },
-    {
-      "char": "🏛️",
-      "description": "classical building",
-      "aliases": [
-        "classical_building"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏗️",
-      "description": "building construction",
-      "aliases": [
-        "building_construction"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏢",
-      "description": "office building",
-      "aliases": [
-        "office"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎠",
-      "description": "carousel horse",
-      "aliases": [
-        "carousel_horse"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚃",
-      "description": "railway car",
-      "aliases": [
-        "railway_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚋",
-      "description": "tram car",
-      "aliases": [
-        "train"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚓",
-      "description": "police car",
-      "aliases": [
-        "police_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚔",
-      "description": "oncoming police car",
-      "aliases": [
-        "oncoming_police_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚗",
-      "description": "automobile",
-      "aliases": [
-        "car",
-        "red_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚙",
-      "description": "sport utility vehicle",
-      "aliases": [
-        "blue_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏎️",
-      "description": "racing car",
-      "aliases": [
-        "racing_car"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚨",
-      "description": "police car light",
-      "aliases": [
-        "rotating_light"
-      ],
-      "tags": [
-        "911",
-        "emergency"
-      ]
-    },
-    {
-      "char": "⚓",
-      "description": "anchor",
-      "aliases": [
-        "anchor"
-      ],
-      "tags": [
-        "ship"
-      ]
-    },
-    {
-      "char": "🚤",
-      "description": "speedboat",
-      "aliases": [
-        "speedboat"
-      ],
-      "tags": [
-        "ship"
-      ]
-    },
-    {
-      "char": "🛳️",
-      "description": "passenger ship",
-      "aliases": [
-        "passenger_ship"
-      ],
-      "tags": [
-        "cruise"
-      ]
-    },
-    {
-      "char": "🚢",
-      "description": "ship",
-      "aliases": [
-        "ship"
-      ],
-      "tags": []
-    },
-    {
-      "char": "✈️",
-      "description": "airplane",
-      "aliases": [
-        "airplane"
-      ],
-      "tags": [
-        "flight"
-      ]
-    },
-    {
-      "char": "🛩️",
-      "description": "small airplane",
-      "aliases": [
-        "small_airplane"
-      ],
-      "tags": [
-        "flight"
-      ]
-    },
-    {
-      "char": "🛫",
-      "description": "airplane departure",
-      "aliases": [
-        "flight_departure"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛬",
-      "description": "airplane arrival",
-      "aliases": [
-        "flight_arrival"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚀",
-      "description": "rocket",
-      "aliases": [
-        "rocket"
-      ],
-      "tags": [
-        "ship",
-        "launch"
-      ]
-    },
-    {
-      "char": "🪐",
-      "description": "ringed planet",
-      "aliases": [
-        "ringed_planet"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎏",
-      "description": "carp streamer",
-      "aliases": [
-        "flags"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥇",
-      "description": "1st place medal",
-      "aliases": [
-        "1st_place_medal"
-      ],
-      "tags": [
-        "gold"
-      ]
-    },
-    {
-      "char": "🥈",
-      "description": "2nd place medal",
-      "aliases": [
-        "2nd_place_medal"
-      ],
-      "tags": [
-        "silver"
-      ]
-    },
-    {
-      "char": "🥉",
-      "description": "3rd place medal",
-      "aliases": [
-        "3rd_place_medal"
-      ],
-      "tags": [
-        "bronze"
-      ]
-    },
-    {
-      "char": "🧣",
-      "description": "scarf",
-      "aliases": [
-        "scarf"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💳",
-      "description": "credit card",
-      "aliases": [
-        "credit_card"
-      ],
-      "tags": [
-        "subscription"
-      ]
-    },
-    {
-      "char": "📦",
-      "description": "package",
-      "aliases": [
-        "package"
-      ],
-      "tags": [
-        "shipping"
-      ]
-    },
-    {
-      "char": "🗂️",
-      "description": "card index dividers",
-      "aliases": [
-        "card_index_dividers"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📇",
-      "description": "card index",
-      "aliases": [
-        "card_index"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📌",
-      "description": "pushpin",
-      "aliases": [
-        "pushpin"
-      ],
-      "tags": [
-        "location"
-      ]
-    },
-    {
-      "char": "📍",
-      "description": "round pushpin",
-      "aliases": [
-        "round_pushpin"
-      ],
-      "tags": [
-        "location"
-      ]
-    },
-    {
-      "char": "🗃️",
-      "description": "card file box",
-      "aliases": [
-        "card_file_box"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪚",
-      "description": "carpentry saw",
-      "aliases": [
-        "carpentry_saw"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛒",
-      "description": "shopping cart",
-      "aliases": [
-        "shopping_cart"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪧",
-      "description": "placard",
-      "aliases": [
-        "placard"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪪",
-      "description": "identification card",
-      "aliases": [
-        "identification_card"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚮",
-      "description": "litter in bin sign",
-      "aliases": [
-        "put_litter_in_its_place"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛐",
-      "description": "place of worship",
-      "aliases": [
-        "place_of_worship"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🇧🇶",
-      "description": "flag: Caribbean Netherlands",
-      "aliases": [
-        "caribbean_netherlands"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🇲🇬",
-      "description": "flag: Madagascar",
-      "aliases": [
-        "madagascar"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🇳🇮",
-      "description": "flag: Nicaragua",
-      "aliases": [
-        "nicaragua"
-      ],
-      "tags": []
-    }
-  ],
-  "objects": [
-    {
-      "char": "🤩",
-      "description": "star-struck",
-      "aliases": [
-        "star_struck"
-      ],
-      "tags": [
-        "eyes"
-      ]
-    },
-    {
-      "char": "🤯",
-      "description": "exploding head",
-      "aliases": [
-        "exploding_head"
-      ],
-      "tags": [
-        "mind",
-        "blown"
-      ]
-    },
-    {
-      "char": "💀",
-      "description": "skull",
-      "aliases": [
-        "skull"
-      ],
-      "tags": [
-        "dead",
-        "danger",
-        "poison"
-      ]
-    },
-    {
-      "char": "☠️",
-      "description": "skull and crossbones",
-      "aliases": [
-        "skull_and_crossbones"
-      ],
-      "tags": [
-        "danger",
-        "pirate"
-      ]
-    },
-    {
-      "char": "💩",
-      "description": "pile of poo",
-      "aliases": [
-        "hankey",
-        "poop",
-        "shit"
-      ],
-      "tags": [
-        "crap"
-      ]
-    },
-    {
-      "char": "👹",
-      "description": "ogre",
-      "aliases": [
-        "japanese_ogre"
-      ],
-      "tags": [
-        "monster"
-      ]
-    },
-    {
-      "char": "👺",
-      "description": "goblin",
-      "aliases": [
-        "japanese_goblin"
-      ],
-      "tags": []
-    },
-    {
-      "char": "👻",
-      "description": "ghost",
-      "aliases": [
-        "ghost"
-      ],
-      "tags": [
-        "halloween"
-      ]
-    },
-    {
-      "char": "👽",
-      "description": "alien",
-      "aliases": [
-        "alien"
-      ],
-      "tags": [
-        "ufo"
-      ]
-    },
-    {
-      "char": "🤖",
-      "description": "robot",
-      "aliases": [
-        "robot"
-      ],
-      "tags": []
-    },
-    {
-      "char": "😹",
-      "description": "cat with tears of joy",
-      "aliases": [
-        "joy_cat"
-      ],
-      "tags": []
-    },
-    {
-      "char": "😽",
-      "description": "kissing cat",
-      "aliases": [
-        "kissing_cat"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙀",
-      "description": "weary cat",
-      "aliases": [
-        "scream_cat"
-      ],
-      "tags": [
-        "horror"
-      ]
-    },
-    {
-      "char": "😾",
-      "description": "pouting cat",
-      "aliases": [
-        "pouting_cat"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🙈",
-      "description": "see-no-evil monkey",
-      "aliases": [
-        "see_no_evil"
-      ],
-      "tags": [
-        "monkey",
-        "blind",
-        "ignore"
-      ]
-    },
-    {
-      "char": "🙉",
-      "description": "hear-no-evil monkey",
-      "aliases": [
-        "hear_no_evil"
-      ],
-      "tags": [
-        "monkey",
-        "deaf"
-      ]
-    },
-    {
-      "char": "🙊",
-      "description": "speak-no-evil monkey",
-      "aliases": [
-        "speak_no_evil"
-      ],
-      "tags": [
-        "monkey",
-        "mute",
-        "hush"
-      ]
-    },
-    {
       "char": "💋",
       "description": "kiss mark",
       "aliases": [
@@ -3152,6 +1481,16 @@
       "tags": [
         "score",
         "perfect"
+      ]
+    },
+    {
+      "char": "💢",
+      "description": "anger symbol",
+      "aliases": [
+        "anger"
+      ],
+      "tags": [
+        "angry"
       ]
     },
     {
@@ -3275,6 +1614,14 @@
       "description": "raised back of hand",
       "aliases": [
         "raised_back_of_hand"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🖐️",
+      "description": "hand with fingers splayed",
+      "aliases": [
+        "raised_hand_with_fingers_splayed"
       ],
       "tags": []
     },
@@ -3404,6 +1751,22 @@
       "tags": []
     },
     {
+      "char": "🤟",
+      "description": "love-you gesture",
+      "aliases": [
+        "love_you_gesture"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤘",
+      "description": "sign of the horns",
+      "aliases": [
+        "metal"
+      ],
+      "tags": []
+    },
+    {
       "char": "🤙",
       "description": "call me hand",
       "aliases": [
@@ -3504,6 +1867,18 @@
       ]
     },
     {
+      "char": "👊",
+      "description": "oncoming fist",
+      "aliases": [
+        "fist_oncoming",
+        "facepunch",
+        "punch"
+      ],
+      "tags": [
+        "attack"
+      ]
+    },
+    {
       "char": "🤛",
       "description": "left-facing fist",
       "aliases": [
@@ -3538,6 +1913,16 @@
       ],
       "tags": [
         "hooray"
+      ]
+    },
+    {
+      "char": "🫶",
+      "description": "heart hands",
+      "aliases": [
+        "heart_hands"
+      ],
+      "tags": [
+        "love"
       ]
     },
     {
@@ -3585,6 +1970,17 @@
         "writing_hand"
       ],
       "tags": []
+    },
+    {
+      "char": "💅",
+      "description": "nail polish",
+      "aliases": [
+        "nail_care"
+      ],
+      "tags": [
+        "beauty",
+        "manicure"
+      ]
     },
     {
       "char": "🤳",
@@ -3674,6 +2070,14 @@
       "description": "brain",
       "aliases": [
         "brain"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🫀",
+      "description": "anatomical heart",
+      "aliases": [
+        "anatomical_heart"
       ],
       "tags": []
     },
@@ -3789,6 +2193,22 @@
       ]
     },
     {
+      "char": "🧑",
+      "description": "person",
+      "aliases": [
+        "adult"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👱",
+      "description": "person: blond hair",
+      "aliases": [
+        "blond_haired_person"
+      ],
+      "tags": []
+    },
+    {
       "char": "👨",
       "description": "man",
       "aliases": [
@@ -3799,6 +2219,14 @@
         "father",
         "dad"
       ]
+    },
+    {
+      "char": "🧔",
+      "description": "person: beard",
+      "aliases": [
+        "bearded_person"
+      ],
+      "tags": []
     },
     {
       "char": "🧔‍♂️",
@@ -3867,10 +2295,26 @@
       "tags": []
     },
     {
+      "char": "🧑‍🦰",
+      "description": "person: red hair",
+      "aliases": [
+        "person_red_hair"
+      ],
+      "tags": []
+    },
+    {
       "char": "👩‍🦱",
       "description": "woman: curly hair",
       "aliases": [
         "curly_haired_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧑‍🦱",
+      "description": "person: curly hair",
+      "aliases": [
+        "person_curly_hair"
       ],
       "tags": []
     },
@@ -3883,10 +2327,26 @@
       "tags": []
     },
     {
+      "char": "🧑‍🦳",
+      "description": "person: white hair",
+      "aliases": [
+        "person_white_hair"
+      ],
+      "tags": []
+    },
+    {
       "char": "👩‍🦲",
       "description": "woman: bald",
       "aliases": [
         "bald_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧑‍🦲",
+      "description": "person: bald",
+      "aliases": [
+        "person_bald"
       ],
       "tags": []
     },
@@ -3908,6 +2368,14 @@
       "tags": []
     },
     {
+      "char": "🧓",
+      "description": "older person",
+      "aliases": [
+        "older_adult"
+      ],
+      "tags": []
+    },
+    {
       "char": "👴",
       "description": "old man",
       "aliases": [
@@ -3920,6 +2388,14 @@
       "description": "old woman",
       "aliases": [
         "older_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🙍",
+      "description": "person frowning",
+      "aliases": [
+        "frowning_person"
       ],
       "tags": []
     },
@@ -3940,6 +2416,14 @@
       "tags": []
     },
     {
+      "char": "🙎",
+      "description": "person pouting",
+      "aliases": [
+        "pouting_face"
+      ],
+      "tags": []
+    },
+    {
       "char": "🙎‍♂️",
       "description": "man pouting",
       "aliases": [
@@ -3954,6 +2438,18 @@
         "pouting_woman"
       ],
       "tags": []
+    },
+    {
+      "char": "🙅",
+      "description": "person gesturing NO",
+      "aliases": [
+        "no_good"
+      ],
+      "tags": [
+        "stop",
+        "halt",
+        "denied"
+      ]
     },
     {
       "char": "🙅‍♂️",
@@ -3982,6 +2478,14 @@
       ]
     },
     {
+      "char": "🙆",
+      "description": "person gesturing OK",
+      "aliases": [
+        "ok_person"
+      ],
+      "tags": []
+    },
+    {
       "char": "🙆‍♂️",
       "description": "man gesturing OK",
       "aliases": [
@@ -3994,6 +2498,15 @@
       "description": "woman gesturing OK",
       "aliases": [
         "ok_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "💁",
+      "description": "person tipping hand",
+      "aliases": [
+        "tipping_hand_person",
+        "information_desk_person"
       ],
       "tags": []
     },
@@ -4020,6 +2533,14 @@
       ]
     },
     {
+      "char": "🙋",
+      "description": "person raising hand",
+      "aliases": [
+        "raising_hand"
+      ],
+      "tags": []
+    },
+    {
       "char": "🙋‍♂️",
       "description": "man raising hand",
       "aliases": [
@@ -4032,6 +2553,14 @@
       "description": "woman raising hand",
       "aliases": [
         "raising_hand_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧏",
+      "description": "deaf person",
+      "aliases": [
+        "deaf_person"
       ],
       "tags": []
     },
@@ -4050,6 +2579,17 @@
         "deaf_woman"
       ],
       "tags": []
+    },
+    {
+      "char": "🙇",
+      "description": "person bowing",
+      "aliases": [
+        "bow"
+      ],
+      "tags": [
+        "respect",
+        "thanks"
+      ]
     },
     {
       "char": "🙇‍♂️",
@@ -4072,6 +2612,38 @@
         "respect",
         "thanks"
       ]
+    },
+    {
+      "char": "🤦",
+      "description": "person facepalming",
+      "aliases": [
+        "facepalm"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤦‍♂️",
+      "description": "man facepalming",
+      "aliases": [
+        "man_facepalming"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤦‍♀️",
+      "description": "woman facepalming",
+      "aliases": [
+        "woman_facepalming"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤷",
+      "description": "person shrugging",
+      "aliases": [
+        "shrug"
+      ],
+      "tags": []
     },
     {
       "char": "🤷‍♂️",
@@ -4647,6 +3219,14 @@
       ]
     },
     {
+      "char": "🫅",
+      "description": "person with crown",
+      "aliases": [
+        "person_with_crown"
+      ],
+      "tags": []
+    },
+    {
       "char": "🤴",
       "description": "prince",
       "aliases": [
@@ -4669,6 +3249,14 @@
       ]
     },
     {
+      "char": "👳",
+      "description": "person wearing turban",
+      "aliases": [
+        "person_with_turban"
+      ],
+      "tags": []
+    },
+    {
       "char": "👳‍♂️",
       "description": "man wearing turban",
       "aliases": [
@@ -4685,6 +3273,36 @@
       "tags": []
     },
     {
+      "char": "👲",
+      "description": "person with skullcap",
+      "aliases": [
+        "man_with_gua_pi_mao"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧕",
+      "description": "woman with headscarf",
+      "aliases": [
+        "woman_with_headscarf"
+      ],
+      "tags": [
+        "hijab"
+      ]
+    },
+    {
+      "char": "🤵",
+      "description": "person in tuxedo",
+      "aliases": [
+        "person_in_tuxedo"
+      ],
+      "tags": [
+        "groom",
+        "marriage",
+        "wedding"
+      ]
+    },
+    {
       "char": "🤵‍♂️",
       "description": "man in tuxedo",
       "aliases": [
@@ -4699,6 +3317,17 @@
         "woman_in_tuxedo"
       ],
       "tags": []
+    },
+    {
+      "char": "👰",
+      "description": "person with veil",
+      "aliases": [
+        "person_with_veil"
+      ],
+      "tags": [
+        "marriage",
+        "wedding"
+      ]
     },
     {
       "char": "👰‍♂️",
@@ -4734,6 +3363,14 @@
       "tags": []
     },
     {
+      "char": "🫄",
+      "description": "pregnant person",
+      "aliases": [
+        "pregnant_person"
+      ],
+      "tags": []
+    },
+    {
       "char": "🤱",
       "description": "breast-feeding",
       "aliases": [
@@ -4756,6 +3393,14 @@
       "description": "man feeding baby",
       "aliases": [
         "man_feeding_baby"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧑‍🍼",
+      "description": "person feeding baby",
+      "aliases": [
+        "person_feeding_baby"
       ],
       "tags": []
     },
@@ -4922,6 +3567,14 @@
       "tags": []
     },
     {
+      "char": "🧜",
+      "description": "merperson",
+      "aliases": [
+        "merperson"
+      ],
+      "tags": []
+    },
+    {
       "char": "🧜‍♂️",
       "description": "merman",
       "aliases": [
@@ -5018,6 +3671,16 @@
       "tags": []
     },
     {
+      "char": "💆",
+      "description": "person getting massage",
+      "aliases": [
+        "massage"
+      ],
+      "tags": [
+        "spa"
+      ]
+    },
+    {
       "char": "💆‍♂️",
       "description": "man getting massage",
       "aliases": [
@@ -5038,6 +3701,16 @@
       ]
     },
     {
+      "char": "💇",
+      "description": "person getting haircut",
+      "aliases": [
+        "haircut"
+      ],
+      "tags": [
+        "beauty"
+      ]
+    },
+    {
       "char": "💇‍♂️",
       "description": "man getting haircut",
       "aliases": [
@@ -5050,6 +3723,14 @@
       "description": "woman getting haircut",
       "aliases": [
         "haircut_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🚶",
+      "description": "person walking",
+      "aliases": [
+        "walking"
       ],
       "tags": []
     },
@@ -5070,6 +3751,14 @@
       "tags": []
     },
     {
+      "char": "🧍",
+      "description": "person standing",
+      "aliases": [
+        "standing_person"
+      ],
+      "tags": []
+    },
+    {
       "char": "🧍‍♂️",
       "description": "man standing",
       "aliases": [
@@ -5082,6 +3771,14 @@
       "description": "woman standing",
       "aliases": [
         "standing_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧎",
+      "description": "person kneeling",
+      "aliases": [
+        "kneeling_person"
       ],
       "tags": []
     },
@@ -5102,6 +3799,14 @@
       "tags": []
     },
     {
+      "char": "🧑‍🦯",
+      "description": "person with white cane",
+      "aliases": [
+        "person_with_probing_cane"
+      ],
+      "tags": []
+    },
+    {
       "char": "👨‍🦯",
       "description": "man with white cane",
       "aliases": [
@@ -5114,6 +3819,14 @@
       "description": "woman with white cane",
       "aliases": [
         "woman_with_probing_cane"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧑‍🦼",
+      "description": "person in motorized wheelchair",
+      "aliases": [
+        "person_in_motorized_wheelchair"
       ],
       "tags": []
     },
@@ -5134,6 +3847,14 @@
       "tags": []
     },
     {
+      "char": "🧑‍🦽",
+      "description": "person in manual wheelchair",
+      "aliases": [
+        "person_in_manual_wheelchair"
+      ],
+      "tags": []
+    },
+    {
       "char": "👨‍🦽",
       "description": "man in manual wheelchair",
       "aliases": [
@@ -5148,6 +3869,43 @@
         "woman_in_manual_wheelchair"
       ],
       "tags": []
+    },
+    {
+      "char": "🏃",
+      "description": "person running",
+      "aliases": [
+        "runner",
+        "running"
+      ],
+      "tags": [
+        "exercise",
+        "workout",
+        "marathon"
+      ]
+    },
+    {
+      "char": "🏃‍♂️",
+      "description": "man running",
+      "aliases": [
+        "running_man"
+      ],
+      "tags": [
+        "exercise",
+        "workout",
+        "marathon"
+      ]
+    },
+    {
+      "char": "🏃‍♀️",
+      "description": "woman running",
+      "aliases": [
+        "running_woman"
+      ],
+      "tags": [
+        "exercise",
+        "workout",
+        "marathon"
+      ]
     },
     {
       "char": "💃",
@@ -5169,6 +3927,14 @@
       "tags": [
         "dancer"
       ]
+    },
+    {
+      "char": "🕴️",
+      "description": "person in suit levitating",
+      "aliases": [
+        "business_suit_levitating"
+      ],
+      "tags": []
     },
     {
       "char": "👯",
@@ -5201,6 +3967,16 @@
       ]
     },
     {
+      "char": "🧖",
+      "description": "person in steamy room",
+      "aliases": [
+        "sauna_person"
+      ],
+      "tags": [
+        "steamy"
+      ]
+    },
+    {
       "char": "🧖‍♂️",
       "description": "man in steamy room",
       "aliases": [
@@ -5218,6 +3994,16 @@
       ],
       "tags": [
         "steamy"
+      ]
+    },
+    {
+      "char": "🧗",
+      "description": "person climbing",
+      "aliases": [
+        "climbing"
+      ],
+      "tags": [
+        "bouldering"
       ]
     },
     {
@@ -5239,6 +4025,14 @@
       "tags": [
         "bouldering"
       ]
+    },
+    {
+      "char": "🤺",
+      "description": "person fencing",
+      "aliases": [
+        "person_fencing"
+      ],
+      "tags": []
     },
     {
       "char": "🏇",
@@ -5265,6 +4059,14 @@
       "tags": []
     },
     {
+      "char": "🏌️",
+      "description": "person golfing",
+      "aliases": [
+        "golfing"
+      ],
+      "tags": []
+    },
+    {
       "char": "🏌️‍♂️",
       "description": "man golfing",
       "aliases": [
@@ -5277,6 +4079,14 @@
       "description": "woman golfing",
       "aliases": [
         "golfing_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏄",
+      "description": "person surfing",
+      "aliases": [
+        "surfer"
       ],
       "tags": []
     },
@@ -5297,6 +4107,14 @@
       "tags": []
     },
     {
+      "char": "🚣",
+      "description": "person rowing boat",
+      "aliases": [
+        "rowboat"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚣‍♂️",
       "description": "man rowing boat",
       "aliases": [
@@ -5309,6 +4127,14 @@
       "description": "woman rowing boat",
       "aliases": [
         "rowing_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏊",
+      "description": "person swimming",
+      "aliases": [
+        "swimmer"
       ],
       "tags": []
     },
@@ -5329,6 +4155,16 @@
       "tags": []
     },
     {
+      "char": "⛹️",
+      "description": "person bouncing ball",
+      "aliases": [
+        "bouncing_ball_person"
+      ],
+      "tags": [
+        "basketball"
+      ]
+    },
+    {
       "char": "⛹️‍♂️",
       "description": "man bouncing ball",
       "aliases": [
@@ -5345,6 +4181,17 @@
         "basketball_woman"
       ],
       "tags": []
+    },
+    {
+      "char": "🏋️",
+      "description": "person lifting weights",
+      "aliases": [
+        "weight_lifting"
+      ],
+      "tags": [
+        "gym",
+        "workout"
+      ]
     },
     {
       "char": "🏋️‍♂️",
@@ -5369,6 +4216,14 @@
       ]
     },
     {
+      "char": "🚴",
+      "description": "person biking",
+      "aliases": [
+        "bicyclist"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚴‍♂️",
       "description": "man biking",
       "aliases": [
@@ -5385,6 +4240,14 @@
       "tags": []
     },
     {
+      "char": "🚵",
+      "description": "person mountain biking",
+      "aliases": [
+        "mountain_bicyclist"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚵‍♂️",
       "description": "man mountain biking",
       "aliases": [
@@ -5397,6 +4260,30 @@
       "description": "woman mountain biking",
       "aliases": [
         "mountain_biking_woman"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤸",
+      "description": "person cartwheeling",
+      "aliases": [
+        "cartwheeling"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤸‍♂️",
+      "description": "man cartwheeling",
+      "aliases": [
+        "man_cartwheeling"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤸‍♀️",
+      "description": "woman cartwheeling",
+      "aliases": [
+        "woman_cartwheeling"
       ],
       "tags": []
     },
@@ -5425,6 +4312,62 @@
       "tags": []
     },
     {
+      "char": "🤽",
+      "description": "person playing water polo",
+      "aliases": [
+        "water_polo"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤽‍♂️",
+      "description": "man playing water polo",
+      "aliases": [
+        "man_playing_water_polo"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤽‍♀️",
+      "description": "woman playing water polo",
+      "aliases": [
+        "woman_playing_water_polo"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤾",
+      "description": "person playing handball",
+      "aliases": [
+        "handball_person"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤾‍♂️",
+      "description": "man playing handball",
+      "aliases": [
+        "man_playing_handball"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤾‍♀️",
+      "description": "woman playing handball",
+      "aliases": [
+        "woman_playing_handball"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤹",
+      "description": "person juggling",
+      "aliases": [
+        "juggling_person"
+      ],
+      "tags": []
+    },
+    {
       "char": "🤹‍♂️",
       "description": "man juggling",
       "aliases": [
@@ -5439,6 +4382,16 @@
         "woman_juggling"
       ],
       "tags": []
+    },
+    {
+      "char": "🧘",
+      "description": "person in lotus position",
+      "aliases": [
+        "lotus_position"
+      ],
+      "tags": [
+        "meditation"
+      ]
     },
     {
       "char": "🧘‍♂️",
@@ -5459,6 +4412,24 @@
       "tags": [
         "meditation"
       ]
+    },
+    {
+      "char": "🛀",
+      "description": "person taking bath",
+      "aliases": [
+        "bath"
+      ],
+      "tags": [
+        "shower"
+      ]
+    },
+    {
+      "char": "🛌",
+      "description": "person in bed",
+      "aliases": [
+        "sleeping_bed"
+      ],
+      "tags": []
     },
     {
       "char": "🧑‍🤝‍🧑",
@@ -5508,6 +4479,38 @@
       "description": "kiss",
       "aliases": [
         "couplekiss"
+      ],
+      "tags": []
+    },
+    {
+      "char": "💑",
+      "description": "couple with heart",
+      "aliases": [
+        "couple_with_heart"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👩‍❤️‍👨",
+      "description": "couple with heart: woman, man",
+      "aliases": [
+        "couple_with_heart_woman_man"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👨‍❤️‍👨",
+      "description": "couple with heart: man, man",
+      "aliases": [
+        "couple_with_heart_man_man"
+      ],
+      "tags": []
+    },
+    {
+      "char": "👩‍❤️‍👩",
+      "description": "couple with heart: woman, woman",
+      "aliases": [
+        "couple_with_heart_woman_woman"
       ],
       "tags": []
     },
@@ -5699,6 +4702,16 @@
         "feet",
         "tracks"
       ]
+    }
+  ],
+  "animals": [
+    {
+      "char": "🐵",
+      "description": "monkey face",
+      "aliases": [
+        "monkey_face"
+      ],
+      "tags": []
     },
     {
       "char": "🐒",
@@ -5723,6 +4736,16 @@
         "orangutan"
       ],
       "tags": []
+    },
+    {
+      "char": "🐶",
+      "description": "dog face",
+      "aliases": [
+        "dog"
+      ],
+      "tags": [
+        "pet"
+      ]
     },
     {
       "char": "🐕",
@@ -5767,12 +4790,30 @@
       "tags": []
     },
     {
+      "char": "🦊",
+      "description": "fox",
+      "aliases": [
+        "fox_face"
+      ],
+      "tags": []
+    },
+    {
       "char": "🦝",
       "description": "raccoon",
       "aliases": [
         "raccoon"
       ],
       "tags": []
+    },
+    {
+      "char": "🐱",
+      "description": "cat face",
+      "aliases": [
+        "cat"
+      ],
+      "tags": [
+        "pet"
+      ]
     },
     {
       "char": "🐈",
@@ -5799,6 +4840,14 @@
       "tags": []
     },
     {
+      "char": "🐯",
+      "description": "tiger face",
+      "aliases": [
+        "tiger"
+      ],
+      "tags": []
+    },
+    {
       "char": "🐅",
       "description": "tiger",
       "aliases": [
@@ -5811,6 +4860,14 @@
       "description": "leopard",
       "aliases": [
         "leopard"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐴",
+      "description": "horse face",
+      "aliases": [
+        "horse"
       ],
       "tags": []
     },
@@ -5877,6 +4934,14 @@
       "tags": []
     },
     {
+      "char": "🐮",
+      "description": "cow face",
+      "aliases": [
+        "cow"
+      ],
+      "tags": []
+    },
+    {
       "char": "🐂",
       "description": "ox",
       "aliases": [
@@ -5897,6 +4962,14 @@
       "description": "cow",
       "aliases": [
         "cow2"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐷",
+      "description": "pig face",
+      "aliases": [
+        "pig"
       ],
       "tags": []
     },
@@ -6015,6 +5088,14 @@
       "tags": []
     },
     {
+      "char": "🐭",
+      "description": "mouse face",
+      "aliases": [
+        "mouse"
+      ],
+      "tags": []
+    },
+    {
       "char": "🐁",
       "description": "mouse",
       "aliases": [
@@ -6029,6 +5110,26 @@
         "rat"
       ],
       "tags": []
+    },
+    {
+      "char": "🐹",
+      "description": "hamster",
+      "aliases": [
+        "hamster"
+      ],
+      "tags": [
+        "pet"
+      ]
+    },
+    {
+      "char": "🐰",
+      "description": "rabbit face",
+      "aliases": [
+        "rabbit"
+      ],
+      "tags": [
+        "bunny"
+      ]
     },
     {
       "char": "🐇",
@@ -6091,6 +5192,14 @@
       "description": "koala",
       "aliases": [
         "koala"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐼",
+      "description": "panda",
+      "aliases": [
+        "panda_face"
       ],
       "tags": []
     },
@@ -6190,6 +5299,14 @@
       "description": "front-facing baby chick",
       "aliases": [
         "hatched_chick"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐦",
+      "description": "bird",
+      "aliases": [
+        "bird"
       ],
       "tags": []
     },
@@ -6294,14 +5411,12 @@
       ]
     },
     {
-      "char": "🪿",
-      "description": "goose",
+      "char": "🐦‍⬛",
+      "description": "black bird",
       "aliases": [
-        "goose"
+        "black_bird"
       ],
-      "tags": [
-        "honk"
-      ]
+      "tags": []
     },
     {
       "char": "🐸",
@@ -6342,6 +5457,14 @@
       "description": "snake",
       "aliases": [
         "snake"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐲",
+      "description": "dragon face",
+      "aliases": [
+        "dragon_face"
       ],
       "tags": []
     },
@@ -6409,6 +5532,30 @@
       "tags": []
     },
     {
+      "char": "🐟",
+      "description": "fish",
+      "aliases": [
+        "fish"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐠",
+      "description": "tropical fish",
+      "aliases": [
+        "tropical_fish"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐡",
+      "description": "blowfish",
+      "aliases": [
+        "blowfish"
+      ],
+      "tags": []
+    },
+    {
       "char": "🦈",
       "description": "shark",
       "aliases": [
@@ -6444,6 +5591,14 @@
       "tags": []
     },
     {
+      "char": "🪼",
+      "description": "jellyfish",
+      "aliases": [
+        "jellyfish"
+      ],
+      "tags": []
+    },
+    {
       "char": "🐌",
       "description": "snail",
       "aliases": [
@@ -6458,6 +5613,14 @@
       "description": "butterfly",
       "aliases": [
         "butterfly"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🐛",
+      "description": "bug",
+      "aliases": [
+        "bug"
       ],
       "tags": []
     },
@@ -6485,6 +5648,16 @@
         "beetle"
       ],
       "tags": []
+    },
+    {
+      "char": "🐞",
+      "description": "lady beetle",
+      "aliases": [
+        "lady_beetle"
+      ],
+      "tags": [
+        "bug"
+      ]
     },
     {
       "char": "🦗",
@@ -6744,6 +5917,16 @@
       "tags": []
     },
     {
+      "char": "🍀",
+      "description": "four leaf clover",
+      "aliases": [
+        "four_leaf_clover"
+      ],
+      "tags": [
+        "luck"
+      ]
+    },
+    {
       "char": "🍁",
       "description": "maple leaf",
       "aliases": [
@@ -6798,7 +5981,9 @@
       "tags": [
         "fungus"
       ]
-    },
+    }
+  ],
+  "food": [
     {
       "char": "🍇",
       "description": "grapes",
@@ -6842,6 +6027,16 @@
       "tags": []
     },
     {
+      "char": "🍌",
+      "description": "banana",
+      "aliases": [
+        "banana"
+      ],
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
       "char": "🍍",
       "description": "pineapple",
       "aliases": [
@@ -6866,6 +6061,16 @@
       "tags": []
     },
     {
+      "char": "🍏",
+      "description": "green apple",
+      "aliases": [
+        "green_apple"
+      ],
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
       "char": "🍐",
       "description": "pear",
       "aliases": [
@@ -6882,10 +6087,38 @@
       "tags": []
     },
     {
+      "char": "🍒",
+      "description": "cherries",
+      "aliases": [
+        "cherries"
+      ],
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
+      "char": "🍓",
+      "description": "strawberry",
+      "aliases": [
+        "strawberry"
+      ],
+      "tags": [
+        "fruit"
+      ]
+    },
+    {
       "char": "🫐",
       "description": "blueberries",
       "aliases": [
         "blueberries"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥝",
+      "description": "kiwi fruit",
+      "aliases": [
+        "kiwi_fruit"
       ],
       "tags": []
     },
@@ -6936,6 +6169,14 @@
       "description": "potato",
       "aliases": [
         "potato"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥕",
+      "description": "carrot",
+      "aliases": [
+        "carrot"
       ],
       "tags": []
     },
@@ -7245,6 +6486,35 @@
       "tags": []
     },
     {
+      "char": "🍳",
+      "description": "cooking",
+      "aliases": [
+        "fried_egg"
+      ],
+      "tags": [
+        "breakfast"
+      ]
+    },
+    {
+      "char": "🥘",
+      "description": "shallow pan of food",
+      "aliases": [
+        "shallow_pan_of_food"
+      ],
+      "tags": [
+        "paella",
+        "curry"
+      ]
+    },
+    {
+      "char": "🍲",
+      "description": "pot of food",
+      "aliases": [
+        "stew"
+      ],
+      "tags": []
+    },
+    {
       "char": "🫕",
       "description": "fondue",
       "aliases": [
@@ -7289,6 +6559,14 @@
       "description": "salt",
       "aliases": [
         "salt"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥫",
+      "description": "canned food",
+      "aliases": [
+        "canned_food"
       ],
       "tags": []
     },
@@ -7385,6 +6663,14 @@
       "tags": [
         "tempura"
       ]
+    },
+    {
+      "char": "🍥",
+      "description": "fish cake with swirl",
+      "aliases": [
+        "fish_cake"
+      ],
+      "tags": []
     },
     {
       "char": "🥮",
@@ -7622,6 +6908,17 @@
       "tags": []
     },
     {
+      "char": "🍵",
+      "description": "teacup without handle",
+      "aliases": [
+        "tea"
+      ],
+      "tags": [
+        "green",
+        "breakfast"
+      ]
+    },
+    {
       "char": "🍶",
       "description": "sake",
       "aliases": [
@@ -7648,6 +6945,47 @@
         "wine_glass"
       ],
       "tags": []
+    },
+    {
+      "char": "🍸",
+      "description": "cocktail glass",
+      "aliases": [
+        "cocktail"
+      ],
+      "tags": [
+        "drink"
+      ]
+    },
+    {
+      "char": "🍹",
+      "description": "tropical drink",
+      "aliases": [
+        "tropical_drink"
+      ],
+      "tags": [
+        "summer",
+        "vacation"
+      ]
+    },
+    {
+      "char": "🍺",
+      "description": "beer mug",
+      "aliases": [
+        "beer"
+      ],
+      "tags": [
+        "drink"
+      ]
+    },
+    {
+      "char": "🍻",
+      "description": "clinking beer mugs",
+      "aliases": [
+        "beers"
+      ],
+      "tags": [
+        "drinks"
+      ]
     },
     {
       "char": "🥂",
@@ -7727,6 +7065,17 @@
       "tags": []
     },
     {
+      "char": "🍽️",
+      "description": "fork and knife with plate",
+      "aliases": [
+        "plate_with_cutlery"
+      ],
+      "tags": [
+        "dining",
+        "dinner"
+      ]
+    },
+    {
       "char": "🍴",
       "description": "fork and knife",
       "aliases": [
@@ -7771,6 +7120,818 @@
         "amphora"
       ],
       "tags": []
+    }
+  ],
+  "activities": [
+    {
+      "char": "🎃",
+      "description": "jack-o-lantern",
+      "aliases": [
+        "jack_o_lantern"
+      ],
+      "tags": [
+        "halloween"
+      ]
+    },
+    {
+      "char": "🎄",
+      "description": "Christmas tree",
+      "aliases": [
+        "christmas_tree"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎆",
+      "description": "fireworks",
+      "aliases": [
+        "fireworks"
+      ],
+      "tags": [
+        "festival",
+        "celebration"
+      ]
+    },
+    {
+      "char": "🎇",
+      "description": "sparkler",
+      "aliases": [
+        "sparkler"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧨",
+      "description": "firecracker",
+      "aliases": [
+        "firecracker"
+      ],
+      "tags": []
+    },
+    {
+      "char": "✨",
+      "description": "sparkles",
+      "aliases": [
+        "sparkles"
+      ],
+      "tags": [
+        "shiny"
+      ]
+    },
+    {
+      "char": "🎈",
+      "description": "balloon",
+      "aliases": [
+        "balloon"
+      ],
+      "tags": [
+        "party",
+        "birthday"
+      ]
+    },
+    {
+      "char": "🎉",
+      "description": "party popper",
+      "aliases": [
+        "tada"
+      ],
+      "tags": [
+        "hooray",
+        "party"
+      ]
+    },
+    {
+      "char": "🎊",
+      "description": "confetti ball",
+      "aliases": [
+        "confetti_ball"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎋",
+      "description": "tanabata tree",
+      "aliases": [
+        "tanabata_tree"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎍",
+      "description": "pine decoration",
+      "aliases": [
+        "bamboo"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎎",
+      "description": "Japanese dolls",
+      "aliases": [
+        "dolls"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎏",
+      "description": "carp streamer",
+      "aliases": [
+        "flags"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎐",
+      "description": "wind chime",
+      "aliases": [
+        "wind_chime"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎑",
+      "description": "moon viewing ceremony",
+      "aliases": [
+        "rice_scene"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧧",
+      "description": "red envelope",
+      "aliases": [
+        "red_envelope"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎀",
+      "description": "ribbon",
+      "aliases": [
+        "ribbon"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎁",
+      "description": "wrapped gift",
+      "aliases": [
+        "gift"
+      ],
+      "tags": [
+        "present",
+        "birthday",
+        "christmas"
+      ]
+    },
+    {
+      "char": "🎗️",
+      "description": "reminder ribbon",
+      "aliases": [
+        "reminder_ribbon"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎟️",
+      "description": "admission tickets",
+      "aliases": [
+        "tickets"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎫",
+      "description": "ticket",
+      "aliases": [
+        "ticket"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎖️",
+      "description": "military medal",
+      "aliases": [
+        "medal_military"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏆",
+      "description": "trophy",
+      "aliases": [
+        "trophy"
+      ],
+      "tags": [
+        "award",
+        "contest",
+        "winner"
+      ]
+    },
+    {
+      "char": "🏅",
+      "description": "sports medal",
+      "aliases": [
+        "medal_sports"
+      ],
+      "tags": [
+        "gold",
+        "winner"
+      ]
+    },
+    {
+      "char": "🥇",
+      "description": "1st place medal",
+      "aliases": [
+        "1st_place_medal"
+      ],
+      "tags": [
+        "gold"
+      ]
+    },
+    {
+      "char": "🥈",
+      "description": "2nd place medal",
+      "aliases": [
+        "2nd_place_medal"
+      ],
+      "tags": [
+        "silver"
+      ]
+    },
+    {
+      "char": "🥉",
+      "description": "3rd place medal",
+      "aliases": [
+        "3rd_place_medal"
+      ],
+      "tags": [
+        "bronze"
+      ]
+    },
+    {
+      "char": "⚽",
+      "description": "soccer ball",
+      "aliases": [
+        "soccer"
+      ],
+      "tags": [
+        "sports"
+      ]
+    },
+    {
+      "char": "⚾",
+      "description": "baseball",
+      "aliases": [
+        "baseball"
+      ],
+      "tags": [
+        "sports"
+      ]
+    },
+    {
+      "char": "🥎",
+      "description": "softball",
+      "aliases": [
+        "softball"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏀",
+      "description": "basketball",
+      "aliases": [
+        "basketball"
+      ],
+      "tags": [
+        "sports"
+      ]
+    },
+    {
+      "char": "🏐",
+      "description": "volleyball",
+      "aliases": [
+        "volleyball"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏈",
+      "description": "american football",
+      "aliases": [
+        "football"
+      ],
+      "tags": [
+        "sports"
+      ]
+    },
+    {
+      "char": "🏉",
+      "description": "rugby football",
+      "aliases": [
+        "rugby_football"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎾",
+      "description": "tennis",
+      "aliases": [
+        "tennis"
+      ],
+      "tags": [
+        "sports"
+      ]
+    },
+    {
+      "char": "🥏",
+      "description": "flying disc",
+      "aliases": [
+        "flying_disc"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎳",
+      "description": "bowling",
+      "aliases": [
+        "bowling"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏏",
+      "description": "cricket game",
+      "aliases": [
+        "cricket_game"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏑",
+      "description": "field hockey",
+      "aliases": [
+        "field_hockey"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏒",
+      "description": "ice hockey",
+      "aliases": [
+        "ice_hockey"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥍",
+      "description": "lacrosse",
+      "aliases": [
+        "lacrosse"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏓",
+      "description": "ping pong",
+      "aliases": [
+        "ping_pong"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏸",
+      "description": "badminton",
+      "aliases": [
+        "badminton"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥊",
+      "description": "boxing glove",
+      "aliases": [
+        "boxing_glove"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥋",
+      "description": "martial arts uniform",
+      "aliases": [
+        "martial_arts_uniform"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥅",
+      "description": "goal net",
+      "aliases": [
+        "goal_net"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⛳",
+      "description": "flag in hole",
+      "aliases": [
+        "golf"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⛸️",
+      "description": "ice skate",
+      "aliases": [
+        "ice_skate"
+      ],
+      "tags": [
+        "skating"
+      ]
+    },
+    {
+      "char": "🎣",
+      "description": "fishing pole",
+      "aliases": [
+        "fishing_pole_and_fish"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🤿",
+      "description": "diving mask",
+      "aliases": [
+        "diving_mask"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎽",
+      "description": "running shirt",
+      "aliases": [
+        "running_shirt_with_sash"
+      ],
+      "tags": [
+        "marathon"
+      ]
+    },
+    {
+      "char": "🎿",
+      "description": "skis",
+      "aliases": [
+        "ski"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🛷",
+      "description": "sled",
+      "aliases": [
+        "sled"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🥌",
+      "description": "curling stone",
+      "aliases": [
+        "curling_stone"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎯",
+      "description": "bullseye",
+      "aliases": [
+        "dart"
+      ],
+      "tags": [
+        "target"
+      ]
+    },
+    {
+      "char": "🪀",
+      "description": "yo-yo",
+      "aliases": [
+        "yo_yo"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪁",
+      "description": "kite",
+      "aliases": [
+        "kite"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔫",
+      "description": "water pistol",
+      "aliases": [
+        "gun"
+      ],
+      "tags": [
+        "shoot",
+        "weapon"
+      ]
+    },
+    {
+      "char": "🎱",
+      "description": "pool 8 ball",
+      "aliases": [
+        "8ball"
+      ],
+      "tags": [
+        "pool",
+        "billiards"
+      ]
+    },
+    {
+      "char": "🔮",
+      "description": "crystal ball",
+      "aliases": [
+        "crystal_ball"
+      ],
+      "tags": [
+        "fortune"
+      ]
+    },
+    {
+      "char": "🪄",
+      "description": "magic wand",
+      "aliases": [
+        "magic_wand"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎮",
+      "description": "video game",
+      "aliases": [
+        "video_game"
+      ],
+      "tags": [
+        "play",
+        "controller",
+        "console"
+      ]
+    },
+    {
+      "char": "🕹️",
+      "description": "joystick",
+      "aliases": [
+        "joystick"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎰",
+      "description": "slot machine",
+      "aliases": [
+        "slot_machine"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎲",
+      "description": "game die",
+      "aliases": [
+        "game_die"
+      ],
+      "tags": [
+        "dice",
+        "gambling"
+      ]
+    },
+    {
+      "char": "🧩",
+      "description": "puzzle piece",
+      "aliases": [
+        "jigsaw"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧸",
+      "description": "teddy bear",
+      "aliases": [
+        "teddy_bear"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪅",
+      "description": "piñata",
+      "aliases": [
+        "pinata"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪩",
+      "description": "mirror ball",
+      "aliases": [
+        "mirror_ball"
+      ],
+      "tags": [
+        "disco",
+        "party"
+      ]
+    },
+    {
+      "char": "🪆",
+      "description": "nesting dolls",
+      "aliases": [
+        "nesting_dolls"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♠️",
+      "description": "spade suit",
+      "aliases": [
+        "spades"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♥️",
+      "description": "heart suit",
+      "aliases": [
+        "hearts"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♦️",
+      "description": "diamond suit",
+      "aliases": [
+        "diamonds"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♣️",
+      "description": "club suit",
+      "aliases": [
+        "clubs"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♟️",
+      "description": "chess pawn",
+      "aliases": [
+        "chess_pawn"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🃏",
+      "description": "joker",
+      "aliases": [
+        "black_joker"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🀄",
+      "description": "mahjong red dragon",
+      "aliases": [
+        "mahjong"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎴",
+      "description": "flower playing cards",
+      "aliases": [
+        "flower_playing_cards"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎭",
+      "description": "performing arts",
+      "aliases": [
+        "performing_arts"
+      ],
+      "tags": [
+        "theater",
+        "drama"
+      ]
+    },
+    {
+      "char": "🖼️",
+      "description": "framed picture",
+      "aliases": [
+        "framed_picture"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🎨",
+      "description": "artist palette",
+      "aliases": [
+        "art"
+      ],
+      "tags": [
+        "design",
+        "paint"
+      ]
+    },
+    {
+      "char": "🧵",
+      "description": "thread",
+      "aliases": [
+        "thread"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪡",
+      "description": "sewing needle",
+      "aliases": [
+        "sewing_needle"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧶",
+      "description": "yarn",
+      "aliases": [
+        "yarn"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪢",
+      "description": "knot",
+      "aliases": [
+        "knot"
+      ],
+      "tags": []
+    }
+  ],
+  "travel": [
+    {
+      "char": "🌍",
+      "description": "globe showing Europe-Africa",
+      "aliases": [
+        "earth_africa"
+      ],
+      "tags": [
+        "globe",
+        "world",
+        "international"
+      ]
+    },
+    {
+      "char": "🌎",
+      "description": "globe showing Americas",
+      "aliases": [
+        "earth_americas"
+      ],
+      "tags": [
+        "globe",
+        "world",
+        "international"
+      ]
+    },
+    {
+      "char": "🌏",
+      "description": "globe showing Asia-Australia",
+      "aliases": [
+        "earth_asia"
+      ],
+      "tags": [
+        "globe",
+        "world",
+        "international"
+      ]
+    },
+    {
+      "char": "🌐",
+      "description": "globe with meridians",
+      "aliases": [
+        "globe_with_meridians"
+      ],
+      "tags": [
+        "world",
+        "global",
+        "international"
+      ]
+    },
+    {
+      "char": "🗺️",
+      "description": "world map",
+      "aliases": [
+        "world_map"
+      ],
+      "tags": [
+        "travel"
+      ]
     },
     {
       "char": "🗾",
@@ -7853,10 +8014,34 @@
       "tags": []
     },
     {
+      "char": "🏞️",
+      "description": "national park",
+      "aliases": [
+        "national_park"
+      ],
+      "tags": []
+    },
+    {
       "char": "🏟️",
       "description": "stadium",
       "aliases": [
         "stadium"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏛️",
+      "description": "classical building",
+      "aliases": [
+        "classical_building"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏗️",
+      "description": "building construction",
+      "aliases": [
+        "building_construction"
       ],
       "tags": []
     },
@@ -7925,6 +8110,14 @@
       "tags": []
     },
     {
+      "char": "🏢",
+      "description": "office building",
+      "aliases": [
+        "office"
+      ],
+      "tags": []
+    },
+    {
       "char": "🏣",
       "description": "Japanese post office",
       "aliases": [
@@ -7961,6 +8154,14 @@
       "description": "hotel",
       "aliases": [
         "hotel"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏩",
+      "description": "love hotel",
+      "aliases": [
+        "love_hotel"
       ],
       "tags": []
     },
@@ -8181,6 +8382,22 @@
       "tags": []
     },
     {
+      "char": "🎠",
+      "description": "carousel horse",
+      "aliases": [
+        "carousel_horse"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🛝",
+      "description": "playground slide",
+      "aliases": [
+        "playground_slide"
+      ],
+      "tags": []
+    },
+    {
       "char": "🎡",
       "description": "ferris wheel",
       "aliases": [
@@ -8221,6 +8438,14 @@
       "tags": [
         "train"
       ]
+    },
+    {
+      "char": "🚃",
+      "description": "railway car",
+      "aliases": [
+        "railway_car"
+      ],
+      "tags": []
     },
     {
       "char": "🚄",
@@ -8299,6 +8524,14 @@
       "tags": []
     },
     {
+      "char": "🚋",
+      "description": "tram car",
+      "aliases": [
+        "train"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚌",
       "description": "bus",
       "aliases": [
@@ -8347,6 +8580,22 @@
       "tags": []
     },
     {
+      "char": "🚓",
+      "description": "police car",
+      "aliases": [
+        "police_car"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🚔",
+      "description": "oncoming police car",
+      "aliases": [
+        "oncoming_police_car"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚕",
       "description": "taxi",
       "aliases": [
@@ -8363,10 +8612,27 @@
       "tags": []
     },
     {
+      "char": "🚗",
+      "description": "automobile",
+      "aliases": [
+        "car",
+        "red_car"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚘",
       "description": "oncoming automobile",
       "aliases": [
         "oncoming_automobile"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🚙",
+      "description": "sport utility vehicle",
+      "aliases": [
+        "blue_car"
       ],
       "tags": []
     },
@@ -8399,6 +8665,14 @@
       "description": "tractor",
       "aliases": [
         "tractor"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🏎️",
+      "description": "racing car",
+      "aliases": [
+        "racing_car"
       ],
       "tags": []
     },
@@ -8525,6 +8799,17 @@
       "tags": []
     },
     {
+      "char": "🚨",
+      "description": "police car light",
+      "aliases": [
+        "rotating_light"
+      ],
+      "tags": [
+        "911",
+        "emergency"
+      ]
+    },
+    {
       "char": "🚥",
       "description": "horizontal traffic light",
       "aliases": [
@@ -8543,6 +8828,14 @@
       ]
     },
     {
+      "char": "🛑",
+      "description": "stop sign",
+      "aliases": [
+        "stop_sign"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚧",
       "description": "construction",
       "aliases": [
@@ -8550,6 +8843,16 @@
       ],
       "tags": [
         "wip"
+      ]
+    },
+    {
+      "char": "⚓",
+      "description": "anchor",
+      "aliases": [
+        "anchor"
+      ],
+      "tags": [
+        "ship"
       ]
     },
     {
@@ -8580,6 +8883,26 @@
       "tags": []
     },
     {
+      "char": "🚤",
+      "description": "speedboat",
+      "aliases": [
+        "speedboat"
+      ],
+      "tags": [
+        "ship"
+      ]
+    },
+    {
+      "char": "🛳️",
+      "description": "passenger ship",
+      "aliases": [
+        "passenger_ship"
+      ],
+      "tags": [
+        "cruise"
+      ]
+    },
+    {
       "char": "⛴️",
       "description": "ferry",
       "aliases": [
@@ -8592,6 +8915,50 @@
       "description": "motor boat",
       "aliases": [
         "motor_boat"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🚢",
+      "description": "ship",
+      "aliases": [
+        "ship"
+      ],
+      "tags": []
+    },
+    {
+      "char": "✈️",
+      "description": "airplane",
+      "aliases": [
+        "airplane"
+      ],
+      "tags": [
+        "flight"
+      ]
+    },
+    {
+      "char": "🛩️",
+      "description": "small airplane",
+      "aliases": [
+        "small_airplane"
+      ],
+      "tags": [
+        "flight"
+      ]
+    },
+    {
+      "char": "🛫",
+      "description": "airplane departure",
+      "aliases": [
+        "flight_departure"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🛬",
+      "description": "airplane arrival",
+      "aliases": [
+        "flight_arrival"
       ],
       "tags": []
     },
@@ -8652,6 +9019,17 @@
       "tags": [
         "orbit",
         "space"
+      ]
+    },
+    {
+      "char": "🚀",
+      "description": "rocket",
+      "aliases": [
+        "rocket"
+      ],
+      "tags": [
+        "ship",
+        "launch"
       ]
     },
     {
@@ -9012,6 +9390,30 @@
       ]
     },
     {
+      "char": "🌚",
+      "description": "new moon face",
+      "aliases": [
+        "new_moon_with_face"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🌛",
+      "description": "first quarter moon face",
+      "aliases": [
+        "first_quarter_moon_with_face"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🌜",
+      "description": "last quarter moon face",
+      "aliases": [
+        "last_quarter_moon_with_face"
+      ],
+      "tags": []
+    },
+    {
       "char": "🌡️",
       "description": "thermometer",
       "aliases": [
@@ -9028,6 +9430,32 @@
       "tags": [
         "weather"
       ]
+    },
+    {
+      "char": "🌝",
+      "description": "full moon face",
+      "aliases": [
+        "full_moon_with_face"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🌞",
+      "description": "sun with face",
+      "aliases": [
+        "sun_with_face"
+      ],
+      "tags": [
+        "summer"
+      ]
+    },
+    {
+      "char": "🪐",
+      "description": "ringed planet",
+      "aliases": [
+        "ringed_planet"
+      ],
+      "tags": []
     },
     {
       "char": "⭐",
@@ -9149,6 +9577,14 @@
       "description": "fog",
       "aliases": [
         "fog"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🌬️",
+      "description": "wind face",
+      "aliases": [
+        "wind_face"
       ],
       "tags": []
     },
@@ -9291,576 +9727,9 @@
       "tags": [
         "sea"
       ]
-    },
-    {
-      "char": "🎃",
-      "description": "jack-o-lantern",
-      "aliases": [
-        "jack_o_lantern"
-      ],
-      "tags": [
-        "halloween"
-      ]
-    },
-    {
-      "char": "🎄",
-      "description": "Christmas tree",
-      "aliases": [
-        "christmas_tree"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎆",
-      "description": "fireworks",
-      "aliases": [
-        "fireworks"
-      ],
-      "tags": [
-        "festival",
-        "celebration"
-      ]
-    },
-    {
-      "char": "🎇",
-      "description": "sparkler",
-      "aliases": [
-        "sparkler"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧨",
-      "description": "firecracker",
-      "aliases": [
-        "firecracker"
-      ],
-      "tags": []
-    },
-    {
-      "char": "✨",
-      "description": "sparkles",
-      "aliases": [
-        "sparkles"
-      ],
-      "tags": [
-        "shiny"
-      ]
-    },
-    {
-      "char": "🎈",
-      "description": "balloon",
-      "aliases": [
-        "balloon"
-      ],
-      "tags": [
-        "party",
-        "birthday"
-      ]
-    },
-    {
-      "char": "🎉",
-      "description": "party popper",
-      "aliases": [
-        "tada"
-      ],
-      "tags": [
-        "hooray",
-        "party"
-      ]
-    },
-    {
-      "char": "🎊",
-      "description": "confetti ball",
-      "aliases": [
-        "confetti_ball"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎋",
-      "description": "tanabata tree",
-      "aliases": [
-        "tanabata_tree"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎍",
-      "description": "pine decoration",
-      "aliases": [
-        "bamboo"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎎",
-      "description": "Japanese dolls",
-      "aliases": [
-        "dolls"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎐",
-      "description": "wind chime",
-      "aliases": [
-        "wind_chime"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎑",
-      "description": "moon viewing ceremony",
-      "aliases": [
-        "rice_scene"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧧",
-      "description": "red envelope",
-      "aliases": [
-        "red_envelope"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎀",
-      "description": "ribbon",
-      "aliases": [
-        "ribbon"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎁",
-      "description": "wrapped gift",
-      "aliases": [
-        "gift"
-      ],
-      "tags": [
-        "present",
-        "birthday",
-        "christmas"
-      ]
-    },
-    {
-      "char": "🎗️",
-      "description": "reminder ribbon",
-      "aliases": [
-        "reminder_ribbon"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎟️",
-      "description": "admission tickets",
-      "aliases": [
-        "tickets"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎫",
-      "description": "ticket",
-      "aliases": [
-        "ticket"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎖️",
-      "description": "military medal",
-      "aliases": [
-        "medal_military"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏆",
-      "description": "trophy",
-      "aliases": [
-        "trophy"
-      ],
-      "tags": [
-        "award",
-        "contest",
-        "winner"
-      ]
-    },
-    {
-      "char": "🥎",
-      "description": "softball",
-      "aliases": [
-        "softball"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏐",
-      "description": "volleyball",
-      "aliases": [
-        "volleyball"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏉",
-      "description": "rugby football",
-      "aliases": [
-        "rugby_football"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥏",
-      "description": "flying disc",
-      "aliases": [
-        "flying_disc"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎳",
-      "description": "bowling",
-      "aliases": [
-        "bowling"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏑",
-      "description": "field hockey",
-      "aliases": [
-        "field_hockey"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏒",
-      "description": "ice hockey",
-      "aliases": [
-        "ice_hockey"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥍",
-      "description": "lacrosse",
-      "aliases": [
-        "lacrosse"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏓",
-      "description": "ping pong",
-      "aliases": [
-        "ping_pong"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏸",
-      "description": "badminton",
-      "aliases": [
-        "badminton"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥋",
-      "description": "martial arts uniform",
-      "aliases": [
-        "martial_arts_uniform"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥅",
-      "description": "goal net",
-      "aliases": [
-        "goal_net"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⛸️",
-      "description": "ice skate",
-      "aliases": [
-        "ice_skate"
-      ],
-      "tags": [
-        "skating"
-      ]
-    },
-    {
-      "char": "🤿",
-      "description": "diving mask",
-      "aliases": [
-        "diving_mask"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎽",
-      "description": "running shirt",
-      "aliases": [
-        "running_shirt_with_sash"
-      ],
-      "tags": [
-        "marathon"
-      ]
-    },
-    {
-      "char": "🎿",
-      "description": "skis",
-      "aliases": [
-        "ski"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛷",
-      "description": "sled",
-      "aliases": [
-        "sled"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🥌",
-      "description": "curling stone",
-      "aliases": [
-        "curling_stone"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎯",
-      "description": "bullseye",
-      "aliases": [
-        "dart"
-      ],
-      "tags": [
-        "target"
-      ]
-    },
-    {
-      "char": "🪀",
-      "description": "yo-yo",
-      "aliases": [
-        "yo_yo"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪁",
-      "description": "kite",
-      "aliases": [
-        "kite"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔫",
-      "description": "water pistol",
-      "aliases": [
-        "gun"
-      ],
-      "tags": [
-        "shoot",
-        "weapon"
-      ]
-    },
-    {
-      "char": "🎱",
-      "description": "pool 8 ball",
-      "aliases": [
-        "8ball"
-      ],
-      "tags": [
-        "pool",
-        "billiards"
-      ]
-    },
-    {
-      "char": "🔮",
-      "description": "crystal ball",
-      "aliases": [
-        "crystal_ball"
-      ],
-      "tags": [
-        "fortune"
-      ]
-    },
-    {
-      "char": "🪄",
-      "description": "magic wand",
-      "aliases": [
-        "magic_wand"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🕹️",
-      "description": "joystick",
-      "aliases": [
-        "joystick"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎰",
-      "description": "slot machine",
-      "aliases": [
-        "slot_machine"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧩",
-      "description": "puzzle piece",
-      "aliases": [
-        "jigsaw"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧸",
-      "description": "teddy bear",
-      "aliases": [
-        "teddy_bear"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪅",
-      "description": "piñata",
-      "aliases": [
-        "pinata"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪩",
-      "description": "mirror ball",
-      "aliases": [
-        "mirror_ball"
-      ],
-      "tags": [
-        "disco",
-        "party"
-      ]
-    },
-    {
-      "char": "🪆",
-      "description": "nesting dolls",
-      "aliases": [
-        "nesting_dolls"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♠️",
-      "description": "spade suit",
-      "aliases": [
-        "spades"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♦️",
-      "description": "diamond suit",
-      "aliases": [
-        "diamonds"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♣️",
-      "description": "club suit",
-      "aliases": [
-        "clubs"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♟️",
-      "description": "chess pawn",
-      "aliases": [
-        "chess_pawn"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🃏",
-      "description": "joker",
-      "aliases": [
-        "black_joker"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🀄",
-      "description": "mahjong red dragon",
-      "aliases": [
-        "mahjong"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎭",
-      "description": "performing arts",
-      "aliases": [
-        "performing_arts"
-      ],
-      "tags": [
-        "theater",
-        "drama"
-      ]
-    },
-    {
-      "char": "🖼️",
-      "description": "framed picture",
-      "aliases": [
-        "framed_picture"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧵",
-      "description": "thread",
-      "aliases": [
-        "thread"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪡",
-      "description": "sewing needle",
-      "aliases": [
-        "sewing_needle"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🧶",
-      "description": "yarn",
-      "aliases": [
-        "yarn"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🪢",
-      "description": "knot",
-      "aliases": [
-        "knot"
-      ],
-      "tags": []
-    },
+    }
+  ],
+  "objects": [
     {
       "char": "👓",
       "description": "glasses",
@@ -9932,6 +9801,22 @@
       "tags": [
         "pants"
       ]
+    },
+    {
+      "char": "🧣",
+      "description": "scarf",
+      "aliases": [
+        "scarf"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🧤",
+      "description": "gloves",
+      "aliases": [
+        "gloves"
+      ],
+      "tags": []
     },
     {
       "char": "🧥",
@@ -10087,6 +9972,18 @@
         "shoe"
       ],
       "tags": []
+    },
+    {
+      "char": "👟",
+      "description": "running shoe",
+      "aliases": [
+        "athletic_shoe"
+      ],
+      "tags": [
+        "sneaker",
+        "sport",
+        "running"
+      ]
     },
     {
       "char": "🥾",
@@ -10463,6 +10360,14 @@
       ]
     },
     {
+      "char": "🎺",
+      "description": "trumpet",
+      "aliases": [
+        "trumpet"
+      ],
+      "tags": []
+    },
+    {
       "char": "🎻",
       "description": "violin",
       "aliases": [
@@ -10523,6 +10428,17 @@
       "tags": [
         "smartphone",
         "mobile"
+      ]
+    },
+    {
+      "char": "📲",
+      "description": "mobile phone with arrow",
+      "aliases": [
+        "calling"
+      ],
+      "tags": [
+        "call",
+        "incoming"
       ]
     },
     {
@@ -11037,6 +10953,16 @@
       ]
     },
     {
+      "char": "💳",
+      "description": "credit card",
+      "aliases": [
+        "credit_card"
+      ],
+      "tags": [
+        "subscription"
+      ]
+    },
+    {
       "char": "🧾",
       "description": "receipt",
       "aliases": [
@@ -11081,6 +11007,14 @@
       "tags": []
     },
     {
+      "char": "📩",
+      "description": "envelope with arrow",
+      "aliases": [
+        "envelope_with_arrow"
+      ],
+      "tags": []
+    },
+    {
       "char": "📤",
       "description": "outbox tray",
       "aliases": [
@@ -11093,6 +11027,48 @@
       "description": "inbox tray",
       "aliases": [
         "inbox_tray"
+      ],
+      "tags": []
+    },
+    {
+      "char": "📦",
+      "description": "package",
+      "aliases": [
+        "package"
+      ],
+      "tags": [
+        "shipping"
+      ]
+    },
+    {
+      "char": "📫",
+      "description": "closed mailbox with raised flag",
+      "aliases": [
+        "mailbox"
+      ],
+      "tags": []
+    },
+    {
+      "char": "📪",
+      "description": "closed mailbox with lowered flag",
+      "aliases": [
+        "mailbox_closed"
+      ],
+      "tags": []
+    },
+    {
+      "char": "📬",
+      "description": "open mailbox with raised flag",
+      "aliases": [
+        "mailbox_with_mail"
+      ],
+      "tags": []
+    },
+    {
+      "char": "📭",
+      "description": "open mailbox with lowered flag",
+      "aliases": [
+        "mailbox_with_no_mail"
       ],
       "tags": []
     },
@@ -11201,6 +11177,14 @@
       "tags": []
     },
     {
+      "char": "🗂️",
+      "description": "card index dividers",
+      "aliases": [
+        "card_index_dividers"
+      ],
+      "tags": []
+    },
+    {
       "char": "📅",
       "description": "calendar",
       "aliases": [
@@ -11234,6 +11218,14 @@
       "description": "spiral calendar",
       "aliases": [
         "spiral_calendar"
+      ],
+      "tags": []
+    },
+    {
+      "char": "📇",
+      "description": "card index",
+      "aliases": [
+        "card_index"
       ],
       "tags": []
     },
@@ -11279,6 +11271,26 @@
       "tags": []
     },
     {
+      "char": "📌",
+      "description": "pushpin",
+      "aliases": [
+        "pushpin"
+      ],
+      "tags": [
+        "location"
+      ]
+    },
+    {
+      "char": "📍",
+      "description": "round pushpin",
+      "aliases": [
+        "round_pushpin"
+      ],
+      "tags": [
+        "location"
+      ]
+    },
+    {
       "char": "📎",
       "description": "paperclip",
       "aliases": [
@@ -11319,6 +11331,14 @@
       "tags": [
         "cut"
       ]
+    },
+    {
+      "char": "🗃️",
+      "description": "card file box",
+      "aliases": [
+        "card_file_box"
+      ],
+      "tags": []
     },
     {
       "char": "🗄️",
@@ -11473,10 +11493,28 @@
       "tags": []
     },
     {
+      "char": "🏹",
+      "description": "bow and arrow",
+      "aliases": [
+        "bow_and_arrow"
+      ],
+      "tags": [
+        "archery"
+      ]
+    },
+    {
       "char": "🛡️",
       "description": "shield",
       "aliases": [
         "shield"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪚",
+      "description": "carpentry saw",
+      "aliases": [
+        "carpentry_saw"
       ],
       "tags": []
     },
@@ -11603,6 +11641,14 @@
       "tags": []
     },
     {
+      "char": "🧫",
+      "description": "petri dish",
+      "aliases": [
+        "petri_dish"
+      ],
+      "tags": []
+    },
+    {
       "char": "🧬",
       "description": "dna",
       "aliases": [
@@ -11629,6 +11675,16 @@
         "telescope"
       ],
       "tags": []
+    },
+    {
+      "char": "📡",
+      "description": "satellite antenna",
+      "aliases": [
+        "satellite"
+      ],
+      "tags": [
+        "signal"
+      ]
     },
     {
       "char": "💉",
@@ -11892,6 +11948,14 @@
       "tags": []
     },
     {
+      "char": "🛒",
+      "description": "shopping cart",
+      "aliases": [
+        "shopping_cart"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚬",
       "description": "cigarette",
       "aliases": [
@@ -11954,12 +12018,56 @@
       ]
     },
     {
+      "char": "🪧",
+      "description": "placard",
+      "aliases": [
+        "placard"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🪪",
+      "description": "identification card",
+      "aliases": [
+        "identification_card"
+      ],
+      "tags": []
+    }
+  ],
+  "symbols": [
+    {
+      "char": "🏧",
+      "description": "ATM sign",
+      "aliases": [
+        "atm"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🚮",
+      "description": "litter in bin sign",
+      "aliases": [
+        "put_litter_in_its_place"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚰",
       "description": "potable water",
       "aliases": [
         "potable_water"
       ],
       "tags": []
+    },
+    {
+      "char": "♿",
+      "description": "wheelchair symbol",
+      "aliases": [
+        "wheelchair"
+      ],
+      "tags": [
+        "accessibility"
+      ]
     },
     {
       "char": "🚹",
@@ -11988,6 +12096,14 @@
       ]
     },
     {
+      "char": "🚼",
+      "description": "baby symbol",
+      "aliases": [
+        "baby_symbol"
+      ],
+      "tags": []
+    },
+    {
       "char": "🚾",
       "description": "water closet",
       "aliases": [
@@ -11997,6 +12113,14 @@
         "toilet",
         "restroom"
       ]
+    },
+    {
+      "char": "🛂",
+      "description": "passport control",
+      "aliases": [
+        "passport_control"
+      ],
+      "tags": []
     },
     {
       "char": "🛃",
@@ -12050,6 +12174,17 @@
       ],
       "tags": [
         "limit"
+      ]
+    },
+    {
+      "char": "🚫",
+      "description": "prohibited",
+      "aliases": [
+        "no_entry_sign"
+      ],
+      "tags": [
+        "block",
+        "forbidden"
       ]
     },
     {
@@ -12125,6 +12260,194 @@
       "tags": []
     },
     {
+      "char": "⬆️",
+      "description": "up arrow",
+      "aliases": [
+        "arrow_up"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↗️",
+      "description": "up-right arrow",
+      "aliases": [
+        "arrow_upper_right"
+      ],
+      "tags": []
+    },
+    {
+      "char": "➡️",
+      "description": "right arrow",
+      "aliases": [
+        "arrow_right"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↘️",
+      "description": "down-right arrow",
+      "aliases": [
+        "arrow_lower_right"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⬇️",
+      "description": "down arrow",
+      "aliases": [
+        "arrow_down"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↙️",
+      "description": "down-left arrow",
+      "aliases": [
+        "arrow_lower_left"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⬅️",
+      "description": "left arrow",
+      "aliases": [
+        "arrow_left"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↖️",
+      "description": "up-left arrow",
+      "aliases": [
+        "arrow_upper_left"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↕️",
+      "description": "up-down arrow",
+      "aliases": [
+        "arrow_up_down"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↔️",
+      "description": "left-right arrow",
+      "aliases": [
+        "left_right_arrow"
+      ],
+      "tags": []
+    },
+    {
+      "char": "↩️",
+      "description": "right arrow curving left",
+      "aliases": [
+        "leftwards_arrow_with_hook"
+      ],
+      "tags": [
+        "return"
+      ]
+    },
+    {
+      "char": "↪️",
+      "description": "left arrow curving right",
+      "aliases": [
+        "arrow_right_hook"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⤴️",
+      "description": "right arrow curving up",
+      "aliases": [
+        "arrow_heading_up"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⤵️",
+      "description": "right arrow curving down",
+      "aliases": [
+        "arrow_heading_down"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔃",
+      "description": "clockwise vertical arrows",
+      "aliases": [
+        "arrows_clockwise"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔄",
+      "description": "counterclockwise arrows button",
+      "aliases": [
+        "arrows_counterclockwise"
+      ],
+      "tags": [
+        "sync"
+      ]
+    },
+    {
+      "char": "🔙",
+      "description": "BACK arrow",
+      "aliases": [
+        "back"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔚",
+      "description": "END arrow",
+      "aliases": [
+        "end"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔛",
+      "description": "ON! arrow",
+      "aliases": [
+        "on"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔜",
+      "description": "SOON arrow",
+      "aliases": [
+        "soon"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔝",
+      "description": "TOP arrow",
+      "aliases": [
+        "top"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🛐",
+      "description": "place of worship",
+      "aliases": [
+        "place_of_worship"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⚛️",
+      "description": "atom symbol",
+      "aliases": [
+        "atom_symbol"
+      ],
+      "tags": []
+    },
+    {
       "char": "🕉️",
       "description": "om",
       "aliases": [
@@ -12177,6 +12500,14 @@
       "description": "star and crescent",
       "aliases": [
         "star_and_crescent"
+      ],
+      "tags": []
+    },
+    {
+      "char": "☮️",
+      "description": "peace symbol",
+      "aliases": [
+        "peace_symbol"
       ],
       "tags": []
     },
@@ -12309,6 +12640,16 @@
       "tags": []
     },
     {
+      "char": "🔀",
+      "description": "shuffle tracks button",
+      "aliases": [
+        "twisted_rightwards_arrows"
+      ],
+      "tags": [
+        "shuffle"
+      ]
+    },
+    {
       "char": "🔁",
       "description": "repeat button",
       "aliases": [
@@ -12323,6 +12664,14 @@
       "description": "repeat single button",
       "aliases": [
         "repeat_one"
+      ],
+      "tags": []
+    },
+    {
+      "char": "▶️",
+      "description": "play button",
+      "aliases": [
+        "arrow_forward"
       ],
       "tags": []
     },
@@ -12343,6 +12692,22 @@
       "tags": []
     },
     {
+      "char": "⏯️",
+      "description": "play or pause button",
+      "aliases": [
+        "play_or_pause_button"
+      ],
+      "tags": []
+    },
+    {
+      "char": "◀️",
+      "description": "reverse button",
+      "aliases": [
+        "arrow_backward"
+      ],
+      "tags": []
+    },
+    {
       "char": "⏪",
       "description": "fast reverse button",
       "aliases": [
@@ -12355,6 +12720,38 @@
       "description": "last track button",
       "aliases": [
         "previous_track_button"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔼",
+      "description": "upwards button",
+      "aliases": [
+        "arrow_up_small"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⏫",
+      "description": "fast up button",
+      "aliases": [
+        "arrow_double_up"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔽",
+      "description": "downwards button",
+      "aliases": [
+        "arrow_down_small"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⏬",
+      "description": "fast down button",
+      "aliases": [
+        "arrow_double_down"
       ],
       "tags": []
     },
@@ -12418,6 +12815,16 @@
       "tags": []
     },
     {
+      "char": "📶",
+      "description": "antenna bars",
+      "aliases": [
+        "signal_strength"
+      ],
+      "tags": [
+        "wifi"
+      ]
+    },
+    {
       "char": "🛜",
       "description": "wireless",
       "aliases": [
@@ -12447,10 +12854,66 @@
       ]
     },
     {
+      "char": "♀️",
+      "description": "female sign",
+      "aliases": [
+        "female_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♂️",
+      "description": "male sign",
+      "aliases": [
+        "male_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⚧️",
+      "description": "transgender symbol",
+      "aliases": [
+        "transgender_symbol"
+      ],
+      "tags": []
+    },
+    {
       "char": "✖️",
       "description": "multiply",
       "aliases": [
         "heavy_multiplication_x"
+      ],
+      "tags": []
+    },
+    {
+      "char": "➕",
+      "description": "plus",
+      "aliases": [
+        "heavy_plus_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "➖",
+      "description": "minus",
+      "aliases": [
+        "heavy_minus_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "➗",
+      "description": "divide",
+      "aliases": [
+        "heavy_division_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🟰",
+      "description": "heavy equals sign",
+      "aliases": [
+        "heavy_equals_sign"
       ],
       "tags": []
     },
@@ -12524,6 +12987,41 @@
       "tags": []
     },
     {
+      "char": "💱",
+      "description": "currency exchange",
+      "aliases": [
+        "currency_exchange"
+      ],
+      "tags": []
+    },
+    {
+      "char": "💲",
+      "description": "heavy dollar sign",
+      "aliases": [
+        "heavy_dollar_sign"
+      ],
+      "tags": []
+    },
+    {
+      "char": "⚕️",
+      "description": "medical symbol",
+      "aliases": [
+        "medical_symbol"
+      ],
+      "tags": []
+    },
+    {
+      "char": "♻️",
+      "description": "recycling symbol",
+      "aliases": [
+        "recycle"
+      ],
+      "tags": [
+        "environment",
+        "green"
+      ]
+    },
+    {
       "char": "⚜️",
       "description": "fleur-de-lis",
       "aliases": [
@@ -12544,6 +13042,14 @@
       "description": "name badge",
       "aliases": [
         "name_badge"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🔰",
+      "description": "Japanese symbol for beginner",
+      "aliases": [
+        "beginner"
       ],
       "tags": []
     },
@@ -12608,6 +13114,14 @@
       "description": "double curly loop",
       "aliases": [
         "loop"
+      ],
+      "tags": []
+    },
+    {
+      "char": "〽️",
+      "description": "part alternation mark",
+      "aliases": [
+        "part_alternation_mark"
       ],
       "tags": []
     },
@@ -12794,6 +13308,14 @@
       "tags": [
         "numbers"
       ]
+    },
+    {
+      "char": "🔣",
+      "description": "input symbols",
+      "aliases": [
+        "symbols"
+      ],
+      "tags": []
     },
     {
       "char": "🔤",
@@ -13325,6 +13847,14 @@
       "tags": []
     },
     {
+      "char": "💠",
+      "description": "diamond with a dot",
+      "aliases": [
+        "diamond_shape_with_a_dot_inside"
+      ],
+      "tags": []
+    },
+    {
       "char": "🔘",
       "description": "radio button",
       "aliases": [
@@ -13349,579 +13879,7 @@
       "tags": []
     }
   ],
-  "symbols": [
-    {
-      "char": "🤘",
-      "description": "sign of the horns",
-      "aliases": [
-        "metal"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🛑",
-      "description": "stop sign",
-      "aliases": [
-        "stop_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🎨",
-      "description": "artist palette",
-      "aliases": [
-        "art"
-      ],
-      "tags": [
-        "design",
-        "paint"
-      ]
-    },
-    {
-      "char": "📲",
-      "description": "mobile phone with arrow",
-      "aliases": [
-        "calling"
-      ],
-      "tags": [
-        "call",
-        "incoming"
-      ]
-    },
-    {
-      "char": "📩",
-      "description": "envelope with arrow",
-      "aliases": [
-        "envelope_with_arrow"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🏹",
-      "description": "bow and arrow",
-      "aliases": [
-        "bow_and_arrow"
-      ],
-      "tags": [
-        "archery"
-      ]
-    },
-    {
-      "char": "📡",
-      "description": "satellite antenna",
-      "aliases": [
-        "satellite"
-      ],
-      "tags": [
-        "signal"
-      ]
-    },
-    {
-      "char": "🏧",
-      "description": "ATM sign",
-      "aliases": [
-        "atm"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♿",
-      "description": "wheelchair symbol",
-      "aliases": [
-        "wheelchair"
-      ],
-      "tags": [
-        "accessibility"
-      ]
-    },
-    {
-      "char": "🚼",
-      "description": "baby symbol",
-      "aliases": [
-        "baby_symbol"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🚫",
-      "description": "prohibited",
-      "aliases": [
-        "no_entry_sign"
-      ],
-      "tags": [
-        "block",
-        "forbidden"
-      ]
-    },
-    {
-      "char": "⬆️",
-      "description": "up arrow",
-      "aliases": [
-        "arrow_up"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↗️",
-      "description": "up-right arrow",
-      "aliases": [
-        "arrow_upper_right"
-      ],
-      "tags": []
-    },
-    {
-      "char": "➡️",
-      "description": "right arrow",
-      "aliases": [
-        "arrow_right"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↘️",
-      "description": "down-right arrow",
-      "aliases": [
-        "arrow_lower_right"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⬇️",
-      "description": "down arrow",
-      "aliases": [
-        "arrow_down"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↙️",
-      "description": "down-left arrow",
-      "aliases": [
-        "arrow_lower_left"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⬅️",
-      "description": "left arrow",
-      "aliases": [
-        "arrow_left"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↖️",
-      "description": "up-left arrow",
-      "aliases": [
-        "arrow_upper_left"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↕️",
-      "description": "up-down arrow",
-      "aliases": [
-        "arrow_up_down"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↔️",
-      "description": "left-right arrow",
-      "aliases": [
-        "left_right_arrow"
-      ],
-      "tags": []
-    },
-    {
-      "char": "↩️",
-      "description": "right arrow curving left",
-      "aliases": [
-        "leftwards_arrow_with_hook"
-      ],
-      "tags": [
-        "return"
-      ]
-    },
-    {
-      "char": "↪️",
-      "description": "left arrow curving right",
-      "aliases": [
-        "arrow_right_hook"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⤴️",
-      "description": "right arrow curving up",
-      "aliases": [
-        "arrow_heading_up"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⤵️",
-      "description": "right arrow curving down",
-      "aliases": [
-        "arrow_heading_down"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔃",
-      "description": "clockwise vertical arrows",
-      "aliases": [
-        "arrows_clockwise"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔄",
-      "description": "counterclockwise arrows button",
-      "aliases": [
-        "arrows_counterclockwise"
-      ],
-      "tags": [
-        "sync"
-      ]
-    },
-    {
-      "char": "🔙",
-      "description": "BACK arrow",
-      "aliases": [
-        "back"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔚",
-      "description": "END arrow",
-      "aliases": [
-        "end"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔛",
-      "description": "ON! arrow",
-      "aliases": [
-        "on"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔜",
-      "description": "SOON arrow",
-      "aliases": [
-        "soon"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔝",
-      "description": "TOP arrow",
-      "aliases": [
-        "top"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⚛️",
-      "description": "atom symbol",
-      "aliases": [
-        "atom_symbol"
-      ],
-      "tags": []
-    },
-    {
-      "char": "☮️",
-      "description": "peace symbol",
-      "aliases": [
-        "peace_symbol"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔀",
-      "description": "shuffle tracks button",
-      "aliases": [
-        "twisted_rightwards_arrows"
-      ],
-      "tags": [
-        "shuffle"
-      ]
-    },
-    {
-      "char": "◀️",
-      "description": "reverse button",
-      "aliases": [
-        "arrow_backward"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔼",
-      "description": "upwards button",
-      "aliases": [
-        "arrow_up_small"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⏫",
-      "description": "fast up button",
-      "aliases": [
-        "arrow_double_up"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔽",
-      "description": "downwards button",
-      "aliases": [
-        "arrow_down_small"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⏬",
-      "description": "fast down button",
-      "aliases": [
-        "arrow_double_down"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📶",
-      "description": "antenna bars",
-      "aliases": [
-        "signal_strength"
-      ],
-      "tags": [
-        "wifi"
-      ]
-    },
-    {
-      "char": "♀️",
-      "description": "female sign",
-      "aliases": [
-        "female_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♂️",
-      "description": "male sign",
-      "aliases": [
-        "male_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⚧️",
-      "description": "transgender symbol",
-      "aliases": [
-        "transgender_symbol"
-      ],
-      "tags": []
-    },
-    {
-      "char": "➕",
-      "description": "plus",
-      "aliases": [
-        "heavy_plus_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "➖",
-      "description": "minus",
-      "aliases": [
-        "heavy_minus_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "➗",
-      "description": "divide",
-      "aliases": [
-        "heavy_division_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🟰",
-      "description": "heavy equals sign",
-      "aliases": [
-        "heavy_equals_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💱",
-      "description": "currency exchange",
-      "aliases": [
-        "currency_exchange"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💲",
-      "description": "heavy dollar sign",
-      "aliases": [
-        "heavy_dollar_sign"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⚕️",
-      "description": "medical symbol",
-      "aliases": [
-        "medical_symbol"
-      ],
-      "tags": []
-    },
-    {
-      "char": "♻️",
-      "description": "recycling symbol",
-      "aliases": [
-        "recycle"
-      ],
-      "tags": [
-        "environment",
-        "green"
-      ]
-    },
-    {
-      "char": "🔰",
-      "description": "Japanese symbol for beginner",
-      "aliases": [
-        "beginner"
-      ],
-      "tags": []
-    },
-    {
-      "char": "🔣",
-      "description": "input symbols",
-      "aliases": [
-        "symbols"
-      ],
-      "tags": []
-    },
-    {
-      "char": "💠",
-      "description": "diamond with a dot",
-      "aliases": [
-        "diamond_shape_with_a_dot_inside"
-      ],
-      "tags": []
-    }
-  ],
   "flags": [
-    {
-      "char": "🌍",
-      "description": "globe showing Europe-Africa",
-      "aliases": [
-        "earth_africa"
-      ],
-      "tags": [
-        "globe",
-        "world",
-        "international"
-      ]
-    },
-    {
-      "char": "🌎",
-      "description": "globe showing Americas",
-      "aliases": [
-        "earth_americas"
-      ],
-      "tags": [
-        "globe",
-        "world",
-        "international"
-      ]
-    },
-    {
-      "char": "🌏",
-      "description": "globe showing Asia-Australia",
-      "aliases": [
-        "earth_asia"
-      ],
-      "tags": [
-        "globe",
-        "world",
-        "international"
-      ]
-    },
-    {
-      "char": "🌐",
-      "description": "globe with meridians",
-      "aliases": [
-        "globe_with_meridians"
-      ],
-      "tags": [
-        "world",
-        "global",
-        "international"
-      ]
-    },
-    {
-      "char": "🏞️",
-      "description": "national park",
-      "aliases": [
-        "national_park"
-      ],
-      "tags": []
-    },
-    {
-      "char": "⛳",
-      "description": "flag in hole",
-      "aliases": [
-        "golf"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📫",
-      "description": "closed mailbox with raised flag",
-      "aliases": [
-        "mailbox"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📪",
-      "description": "closed mailbox with lowered flag",
-      "aliases": [
-        "mailbox_closed"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📬",
-      "description": "open mailbox with raised flag",
-      "aliases": [
-        "mailbox_with_mail"
-      ],
-      "tags": []
-    },
-    {
-      "char": "📭",
-      "description": "open mailbox with lowered flag",
-      "aliases": [
-        "mailbox_with_no_mail"
-      ],
-      "tags": []
-    },
-    {
-      "char": "〽️",
-      "description": "part alternation mark",
-      "aliases": [
-        "part_alternation_mark"
-      ],
-      "tags": []
-    },
     {
       "char": "🏁",
       "description": "chequered flag",
@@ -14228,6 +14186,14 @@
       "description": "flag: Bolivia",
       "aliases": [
         "bolivia"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🇧🇶",
+      "description": "flag: Caribbean Netherlands",
+      "aliases": [
+        "caribbean_netherlands"
       ],
       "tags": []
     },
@@ -15185,6 +15151,14 @@
       "tags": []
     },
     {
+      "char": "🇲🇬",
+      "description": "flag: Madagascar",
+      "aliases": [
+        "madagascar"
+      ],
+      "tags": []
+    },
+    {
       "char": "🇲🇭",
       "description": "flag: Marshall Islands",
       "aliases": [
@@ -15359,6 +15333,14 @@
       "description": "flag: Nigeria",
       "aliases": [
         "nigeria"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🇳🇮",
+      "description": "flag: Nicaragua",
+      "aliases": [
+        "nicaragua"
       ],
       "tags": []
     },
@@ -15633,6 +15615,14 @@
       "description": "flag: St. Helena",
       "aliases": [
         "st_helena"
+      ],
+      "tags": []
+    },
+    {
+      "char": "🇸🇮",
+      "description": "flag: Slovenia",
+      "aliases": [
+        "slovenia"
       ],
       "tags": []
     },

@@ -33,7 +33,7 @@
   "quality": {
     "sections": "A label-default-s section title over a Column gap=\"8\" of Setting variant=\"pill\" rows",
     "rows": "One control per Setting row, passed as children with no label of its own; helper copy goes in info, not a description line",
-    "editing": "Editing happens in a Dialog sheet: fields in a Column gap=\"16\" inside KeyboardAvoidingView, Cancel and Save in the footer",
+    "editing": "Editing happens in a Dialog sheet: fields in a Column gap=\"16\", Cancel and Save in the footer",
     "danger": "Sign out last, Button variant=\"secondary\" tone=\"danger\" fillWidth, confirmed in a Dialog"
   }
 }

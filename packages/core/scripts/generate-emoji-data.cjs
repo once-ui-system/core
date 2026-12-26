@@ -2,25 +2,21 @@ const fs = require("fs");
 const path = require("path");
 const https = require("https");
 
+/**
+ * gemoji's own category for each emoji, onto the picker's tabs. Guessing the
+ * tab from words in the description left 13 animals and 15 foods, and put
+ * dogs, pizza and most of the rest under objects.
+ */
 const categories = {
-  smileys: ["face", "emotion", "person", "smile", "laugh", "sad", "angry", "love", "heart"],
-  animals: ["animal", "creature", "pet", "bug", "insect", "bird", "fish", "reptile", "mammal"],
-  food: ["food", "drink", "fruit", "vegetable", "meal", "breakfast", "lunch", "dinner"],
-  activities: ["sport", "game", "hobby", "activity", "exercise", "play"],
-  travel: [
-    "travel",
-    "place",
-    "building",
-    "location",
-    "transport",
-    "vehicle",
-    "car",
-    "plane",
-    "ship",
-  ],
-  objects: ["object", "tool", "device", "book", "money", "office", "clothing"],
-  symbols: ["symbol", "sign", "arrow", "shape", "math", "punctuation", "currency", "religion"],
-  flags: ["flag", "country", "nation"],
+  "Smileys & Emotion": "smileys",
+  "People & Body": "smileys",
+  "Animals & Nature": "animals",
+  "Food & Drink": "food",
+  Activities: "activities",
+  "Travel & Places": "travel",
+  Objects: "objects",
+  Symbols: "symbols",
+  Flags: "flags",
 };
 
 function fetchEmojiData() {
@@ -46,28 +42,6 @@ function fetchEmojiData() {
   });
 }
 
-function categorizeEmoji(emoji) {
-  let bestCategory = "objects";
-  let bestScore = 0;
-
-  const textToCheck = [emoji.description || "", ...(emoji.aliases || []), ...(emoji.tags || [])]
-    .join(" ")
-    .toLowerCase();
-
-  for (const [category, keywords] of Object.entries(categories)) {
-    const score = keywords.reduce((count, keyword) => {
-      return count + (textToCheck.includes(keyword) ? 1 : 0);
-    }, 0);
-
-    if (score > bestScore) {
-      bestScore = score;
-      bestCategory = category;
-    }
-  }
-
-  return bestCategory;
-}
-
 async function generateEmojiData() {
   // The categorised data is committed and the build uses it as it is. This
   // ran on every build and fetched gemoji's moving `master`, so two builds
@@ -88,7 +62,7 @@ async function generateEmojiData() {
 
     const categorizedEmojis = {};
 
-    Object.keys(categories).forEach((category) => {
+    Object.values(categories).forEach((category) => {
       categorizedEmojis[category] = [];
     });
 
@@ -108,7 +82,9 @@ async function generateEmojiData() {
 
     rawEmojiData.forEach((emoji) => {
       if (emoji.emoji && isValidEmoji(emoji.emoji)) {
-        const category = categorizeEmoji(emoji);
+        const category = categories[emoji.category];
+        // A category gemoji adds later should get a tab on purpose, not by guess.
+        if (!category) throw new Error(`No tab for gemoji's "${emoji.category}"`);
         categorizedEmojis[category].push({
           char: emoji.emoji,
           description: emoji.description || "",
