@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import {
+  type LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   ScrollView,
@@ -19,7 +20,7 @@ import {
 import { useTheme } from "../theme/ThemeProvider";
 import type { SpacingToken } from "../types";
 import { ChatMessage, type ChatMessageProps } from "./ChatMessage";
-import { Column, Row } from "./Flex";
+import { type FlexProps, Row } from "./Flex";
 import { IconButton } from "./IconButton";
 
 export interface ChatMessageListProps
@@ -53,6 +54,11 @@ export interface ChatMessageListProps
   jumpToLatest?: boolean;
   /** The jump button's accessible name. */
   jumpLabel?: string;
+  /**
+   * The width of the reading column, such as `"48rem"`: the messages centre in
+   * it on a tablet while the list keeps the full width.
+   */
+  contentMaxWidth?: FlexProps["maxWidth"];
   /** Space between messages. Defaults to `"16"`. */
   gap?: SpacingToken;
   /** Space around the messages. Defaults to `"16"`. */
@@ -91,6 +97,11 @@ export function stackMessages(children: ReactNode, within: number, closeUp = 0):
   });
 }
 
+const isPercent = (value: unknown): value is `${number}%` =>
+  typeof value === "string" && value.endsWith("%");
+
+const HOLD_PLACE = { minIndexForVisible: 0 };
+
 /** How close to an edge, in points, still counts as being at it. */
 const EDGE = 48;
 
@@ -107,11 +118,13 @@ export function ChatMessageList({
   stackWithin = 5,
   jumpToLatest,
   jumpLabel = "Jump to latest",
+  contentMaxWidth,
   gap = "16",
   padding = "16",
   children,
   onScroll,
   onContentSizeChange,
+  onLayout,
   style,
   ...rest
 }: ChatMessageListProps) {
@@ -124,6 +137,7 @@ export function ChatMessageList({
   const [away, setAway] = useState(false);
   const [missed, setMissed] = useState(false);
   const gapPx = theme.space(gap);
+  const paddingPx = theme.space(padding);
 
   const handleScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -151,6 +165,12 @@ export function ChatMessageList({
     onContentSizeChange?.(w, h);
   };
 
+  // The list itself shrinks when the keyboard opens or the composer grows.
+  const handleLayout = (event: LayoutChangeEvent) => {
+    if (stickToBottom && pinned.current) scroll.current?.scrollToEnd({ animated: false });
+    onLayout?.(event);
+  };
+
   return (
     <View style={[{ flex: 1 }, style]}>
       <ScrollView
@@ -159,15 +179,32 @@ export function ChatMessageList({
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         scrollEventThrottle={32}
+        // Older messages loaded above keep what the reader is looking at in place.
+        maintainVisibleContentPosition={HOLD_PLACE}
+        // New messages are announced, as core's `log` region.
+        accessibilityLiveRegion="polite"
         {...rest}
+        onLayout={handleLayout}
         onScroll={handleScroll}
         onContentSizeChange={handleSize}
-        contentContainerStyle={{ padding: theme.space(padding), flexGrow: 1 }}
+        // The messages are the list's direct children, which is what
+        // maintainVisibleContentPosition follows.
+        contentContainerStyle={{
+          padding: paddingPx,
+          gap: gapPx,
+          flexGrow: 1,
+          justifyContent: "flex-end",
+          ...(contentMaxWidth !== undefined && {
+            width: "100%",
+            // The width is the messages' own, inside the list's padding.
+            maxWidth: isPercent(contentMaxWidth)
+              ? contentMaxWidth
+              : theme.space(contentMaxWidth) + 2 * paddingPx,
+            alignSelf: "center",
+          }),
+        }}
       >
-        {/* New messages are announced, as core's `log` region. */}
-        <Column fillWidth gap={gap} accessibilityLiveRegion="polite" style={{ marginTop: "auto" }}>
-          {stack ? stackMessages(children, stackWithin, gapPx - 4) : children}
-        </Column>
+        {stack ? stackMessages(children, stackWithin, gapPx - 4) : children}
       </ScrollView>
       {showJump && away && (
         <Row position="absolute" bottom="16" left="0" right="0" horizontal="center">

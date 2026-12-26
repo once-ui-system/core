@@ -12,7 +12,8 @@
  "props": {
   "children": "!string",
   "onLinkPress": "(href: string) => void",
-  "allowImage": "(src: string) => boolean"
+  "allowImage": "(src: string) => boolean",
+  "size": "ProseSize"
  },
  "resolvedMixins": {
   "FlexProps": {
@@ -104,6 +105,7 @@
   "FlexProps": "Flex props",
   "Length": "`${number}px` | `${number}rem`",
   "Opacity": "0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100",
+  "ProseSize": "\"m\" | \"s\"",
   "RadiusSize": "TShirtSizes | \"full\" | \"none\"",
   "ResponsiveSpacingToken": "TShirtSizes",
   "SafeAreaEdge": "\"top\" | \"right\" | \"bottom\" | \"left\"",

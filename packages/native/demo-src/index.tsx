@@ -29,7 +29,8 @@ const screen =
   param === "reorder" ||
   param === "scopes" ||
   param === "feed" ||
-  param === "emoji"
+  param === "emoji" ||
+  param === "concierge"
     ? param
     : "card";
 const root = document.getElementById("root");
