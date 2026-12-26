@@ -13,6 +13,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.9.1] - 2026-12-26
+
 ### Fixed
 
 - `FillScreen` and `ChatScreen` no longer import `clsx`, which core doesn't install: an app without `clsx` of its own failed to build with 3.9.0 when it used either one.
