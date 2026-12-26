@@ -71,6 +71,9 @@ A full chat screen: `ChatScreen` pins the composer, opens at the newest message 
 ### Native 0.2.0-beta.4
 
 - **Security:** `Markdown` loads no remote image by default; one becomes a link with its alt text. `allowImage` opens the hosts an app trusts.
+- `ChatScreen` and `useChatScreen`: a whole chat page whose composer rises with the keyboard, with no `KeyboardAvoidingView`, and whose side panel becomes a bottom sheet on a phone.
+- `ChatMessage` takes `variant="answer"` and `reactions`. `ChatMessageList` takes `contentMaxWidth` and keeps your place when older messages load.
+- `Markdown` takes `size`, and bold, italic and links follow the size and colour of their line.
 - New components: `EmojiPicker`, `HoverCard` (press and hold, or tap), `Fade` and `InfiniteScroll`.
 - `Dialog` rises above the keyboard on iOS by itself, and takes `scrollable={false}` for content that scrolls on its own.
 - The agent rules and examples match today's components.
