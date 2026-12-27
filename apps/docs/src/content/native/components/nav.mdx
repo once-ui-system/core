@@ -1,7 +1,7 @@
 ---
 title: "Nav"
 summary: "An app's navigation: a bottom tab bar, or a list of rows in a drawer or sidebar, for React Native."
-updatedAt: "2026-10-20"
+updatedAt: "2026-12-27"
 docs: "once-ui/native/components/nav.mdx"
 github: "packages/native/src/components/Nav.tsx"
 navLabel: "Nav"
@@ -97,7 +97,62 @@ export function Menu() {
   }
 ]} />
 
+## A menu and renaming
+
+Rows people make themselves, such as chats, projects or saved lists, need actions of their own. Pass them as `menu`: the row gets a "…" button at its end, and a long press on the row opens the same menu. With `onRename` the menu starts with Rename, which turns the name into a text field where it stands. The keyboard's done key and tapping away save; an empty or unchanged name is not reported.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Icon, Nav, NavGroup, NavItem, Option } from "@once-ui-system/native";
+
+type Chat = { id: string; name: string };
+
+export function Chats({
+  project,
+  chats,
+  rename,
+  remove,
+}: {
+  project: string;
+  chats: Chat[];
+  rename: (id: string, name: string) => void;
+  remove: (id: string) => void;
+}) {
+  return (
+    <Nav density="compact">
+      <NavGroup label={project} icon="folder" defaultOpen>
+        {chats.map((chat) => (
+          <NavItem
+            key={chat.id}
+            label={chat.name}
+            onRename={(name) => rename(chat.id, name)}
+            menu={
+              <Option
+                value="delete"
+                label="Delete"
+                danger
+                prefix={<Icon name="trash" size="xs" onBackground="danger-weak" />}
+                onPress={() => remove(chat.id)}
+              />
+            }
+          />
+        ))}
+      </NavGroup>
+    </Nav>
+  );
+}`,
+    language: "tsx",
+    label: "Chats.tsx"
+  }
+]} />
+
+Keep the new name in your state right away; the row shows whatever `label` says. A new row can open ready to be named: pass `renaming` and clear it in `onRenamingChange`.
+
 ## Differences from the web
+
+- **Row menus.** The "…" button always shows, and a long press opens the menu; there is no double-click to rename. Put a list of rows people rename in a `Scroller keyboard`, which keeps the field above the keyboard. The words come from `actionLabels` on `Nav`, where the web reads them from its `locale`.
 
 - **Tab bar.** A row `Nav` is a bottom tab bar on the phone. On the web a row `Nav` lays its rows side by side.
 - **No links.** A `NavItem` has no `href`: navigate in `onPress` (or core's `onClick`).
@@ -114,6 +169,7 @@ export function Menu() {
 | `density` | `"compact" \| "normal" \| "spacious"` | `"normal"` | Row height and text size. |
 | `variant` | `"solid" \| "subtle" \| "minimal"` | `"solid"` | How the current row stands out. |
 | `rail` | `boolean` | `true` | The line down an open `NavGroup`. |
+| `actionLabels` | `{ menu?, rename?, field? }` | English | The words of the rows' "…" button, Rename option and name field. `menu` and `field` are functions of the row's name. |
 
 `Nav` also takes every [`Flex`](/native/components/flex) prop.
 
@@ -126,6 +182,11 @@ export function Menu() {
 | `selected` | `boolean` | `false` | The current page or tab. |
 | `badge` | `number \| ReactNode` | | A count (0 hides it, above 9 prints 9+) or a short label. |
 | `indicator` | `boolean` | | A dot, for unread without a number. |
+| `prefix`, `suffix` | `ReactNode` | | A decorative node before the label, or at the end of the row. Not on a tab. |
+| `menu` | `ReactNode` | | The row's own actions, as `Option`s behind a "…" button. Not on a tab. |
+| `onRename` | `(name: string) => void` | | Lets people rename the row in place. Called with the new name. |
+| `renameValue` | `string` | | The name the field starts from, for a `label` that is not plain text. |
+| `renaming`, `onRenamingChange` | | | Whether the name is being edited, when you own it. |
 | `disabled` | `boolean` | `false` | Dims the item and ignores presses. |
 | `onPress` / `onClick` | `() => void` | | Called on a tap. |
 
@@ -146,3 +207,8 @@ export function Menu() {
 | `defaultOpen` | `boolean` | `false` | Starting state when the group owns it. |
 | `onOpenChange` | `(open: boolean) => void` | | Called with the next state. |
 | `selected` | `boolean` | `false` | Marks the header itself as current. |
+| `badge`, `indicator` | | | A pill or a dot before the chevron, as on `NavItem`. |
+| `menu` | `ReactNode` | | The group's own actions, as `Option`s behind a "…" button. |
+| `onRename` | `(name: string) => void` | | Lets people rename the group in place. Called with the new name. |
+| `renameValue` | `string` | | The name the field starts from, for a `label` that is not plain text. |
+| `renaming`, `onRenamingChange` | | | Whether the name is being edited, when you own it. |

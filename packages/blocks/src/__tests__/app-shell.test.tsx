@@ -1,5 +1,5 @@
 import { iconLibrary, LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as appEntry from "../app/index.js";
@@ -464,6 +464,47 @@ describe("AppShell", () => {
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
     m.phone.topBar = ["help", "avatar" as "account"];
     expect(checkAppManifest(m).errors.map((e) => e.path)).toContain("phone.topBar[1]");
+  });
+
+  it("puts the bell between Help and the avatar on phones, only where the app has one", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true, topBar: ["account", "notifications", "help"] };
+    m.slots = { ...m.slots, "main.header": "PhoneBar" };
+    const draw = (notifications?: { unread: number; panel?: React.ReactNode; href?: string }) => {
+      const view = render(
+        wrap(
+          <ToastProvider>
+            <AppShell
+              manifest={m}
+              pathname="/fjell/home"
+              adapters={{ onFeedback: () => {}, user: { name: "Maya Okafor" }, notifications }}
+              slots={{ PhoneBar: <span>Phone bar</span> }}
+            >
+              <p>Page</p>
+            </AppShell>
+          </ToastProvider>,
+        ),
+      );
+      const bar = screen.getByText("Phone bar").parentElement?.parentElement as HTMLElement;
+      return { ...view, bar };
+    };
+    const names = (bar: HTMLElement) =>
+      Array.from(bar.querySelectorAll("button, a")).map((b) => b.getAttribute("aria-label"));
+
+    const opened = draw({ unread: 2, panel: <p>Two new orders</p> });
+    expect(names(opened.bar)).toEqual(["Help", "Notifications (2)", "Maya Okafor"]);
+    fireEvent.click(within(opened.bar).getByRole("button", { name: "Notifications (2)" }));
+    expect(screen.getByText("Two new orders")).toBeTruthy();
+    opened.unmount();
+
+    const linked = draw({ unread: 0, href: "/fjell/notifications" });
+    expect(
+      within(linked.bar).getByRole("link", { name: "Notifications" }).getAttribute("href"),
+    ).toBe("/fjell/notifications");
+    linked.unmount();
+
+    expect(names(draw().bar)).toEqual(["Help", "Maya Okafor"]);
+    expect(checkAppManifest(m).errors).toEqual([]);
   });
 
   it("draws the nav sections, the selected entry and the foot from the manifest", () => {

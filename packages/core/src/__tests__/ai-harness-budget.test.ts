@@ -61,7 +61,9 @@ const BUNDLES: Record<string, number> = {
 // 7,900 (18 Dec 2026): AppShell's `stateArt` (the mascot in every EmptyState).
 // 8,000 (19 Dec 2026): `phone.more`'s three cases (sheet, rail, none).
 // 8,100 (19 Dec 2026): app.json `appearance.emphasis` (soft or solid) and its label.
-const SLICE_MAX = 8_100;
+// 8,250 (27 Dec 2026): app.json `app.wordmark`, the bell in `phone.topBar` and
+// the notifications adapter's `href`.
+const SLICE_MAX = 8_250;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -119,7 +121,8 @@ const SLICE_MEDIAN = 800;
 // +1_000 (24 Dec 2026): QuoteShare's slice.
 // +700 (24 Dec 2026): ReadingProgress' slice.
 // +300 (27 Dec 2026): InfiniteScroll `labels`, there and in LabelsProvider's.
-const SLICE_TOTAL = 367_000;
+// +200 (27 Dec 2026): app.json `app.wordmark` and the phone bell, see SLICE_MAX.
+const SLICE_TOTAL = 367_200;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

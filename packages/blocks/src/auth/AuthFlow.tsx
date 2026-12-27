@@ -34,6 +34,8 @@ import {
   useMemo,
   useState,
 } from "react";
+import type { AppIdentity } from "../app/manifest.js";
+import { identityLogo } from "../internal/identityLogo.js";
 import { mergeLabels } from "../internal/labels.js";
 import { type AuthLabels, defaultAuthLabels } from "./labels.js";
 import { providerMarks } from "./providerMarks.js";
@@ -61,7 +63,7 @@ export type AuthLabelsInput = {
 
 /** The parts of an app.json the flow reads: an `AppManifest` fits as is. */
 export interface AuthManifest {
-  app: { name: string; logo?: string; home: string };
+  app: AppIdentity;
   auth?: AuthSpec;
 }
 
@@ -336,11 +338,7 @@ export function AuthFlow({
       mascot(pose)
     );
   // The mark with the name beside it: a lone icon on the form loses the brand.
-  const logo = manifest.app.logo ? (
-    <Logo icon={manifest.app.logo} text={manifest.app.name} href={manifest.app.home} />
-  ) : (
-    <Logo text={manifest.app.name} monogram tone="brand" href={manifest.app.home} />
-  );
+  const logo = <Logo {...identityLogo(manifest.app)} tone="brand" href={manifest.app.home} />;
   const onFocusCapture = (event: FocusEvent) => setFocused(focusedOf(event.target));
   const onBlurCapture = (event: FocusEvent) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(null);
@@ -460,12 +458,7 @@ function AuthFrame({
             border={aside ? "neutral-alpha-weak" : "brand-alpha-weak"}
           >
             {/* Left out, the brand panel: the mark and the name, large. */}
-            {aside ??
-              (manifest.app.logo ? (
-                <Logo icon={manifest.app.logo} text={manifest.app.name} size="xl" />
-              ) : (
-                <Logo text={manifest.app.name} monogram tone="brand" size="xl" />
-              ))}
+            {aside ?? <Logo {...identityLogo(manifest.app)} tone="brand" size="xl" />}
           </Column>
         </Column>
       </Grid>

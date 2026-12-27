@@ -13,6 +13,7 @@
   "density": "NavDensity = \"normal\"",
   "variant": "NavVariant = \"solid\"",
   "rail": "boolean = true",
+  "actionLabels": "Partial<RowActionLabels>",
   "direction": "\"row\" | \"column\" | \"row-reverse\" | \"column-reverse\" = \"column\""
  },
  "resolvedMixins": {
@@ -109,6 +110,7 @@
   "Opacity": "0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100",
   "RadiusSize": "TShirtSizes | \"full\" | \"none\"",
   "ResponsiveSpacingToken": "TShirtSizes",
+  "RowActionLabels": "{ menu: (row?: string) => string; rename: string; field: (row?: string) => string }",
   "SafeAreaEdge": "\"top\" | \"right\" | \"bottom\" | \"left\"",
   "ShadowSize": "TShirtSizes",
   "Size": "number | SpacingToken | Length | `${number}%`",
