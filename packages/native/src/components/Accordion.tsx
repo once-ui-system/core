@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Animated, LayoutAnimation, Pressable, type ViewStyle } from "react-native";
+import { Animated, LayoutAnimation, Pressable, View, type ViewStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import type { CondensedTShirtSizes } from "../types";
 import { Column, type FlexProps, Row } from "./Flex";
@@ -38,6 +38,11 @@ export interface AccordionProps extends Omit<FlexProps, "radius"> {
   headerProps?: FlexProps;
   contentProps?: FlexProps;
   toggleOnHeaderClick?: boolean;
+  /**
+   * A control of the header's own, such as a "…" menu, drawn before the icon.
+   * It sits outside the header's button, so a press on it does not toggle.
+   */
+  action?: ReactNode;
   style?: ViewStyle;
   /** Finds the header a test taps in end-to-end tests; the content gets `${testID}-content`. */
   testID?: string;
@@ -62,6 +67,7 @@ export const Accordion: RefComponent<AccordionProps, AccordionHandle> = forwardR
     headerProps,
     contentProps,
     toggleOnHeaderClick = true,
+    action,
     testID,
     ...rest
   },
@@ -103,56 +109,87 @@ export const Accordion: RefComponent<AccordionProps, AccordionHandle> = forwardR
   const paddingX = size === "s" ? "12" : size === "m" ? "16" : "20";
   const { style: headerStyle, ...header } = headerProps ?? {};
 
+  // The action lies over the header, which leaves this much room for it.
+  const [actionWidth, setActionWidth] = useState(theme.space("24"));
+  const iconSize = size === "s" ? "xs" : "s";
+  const end = theme.space(header.paddingRight ?? header.paddingX ?? paddingX);
+  const iconRoom = end + theme.space(iconSize === "xs" ? "16" : "20") + theme.space("4");
+
+  const pressable = (
+    <Pressable
+      // A header that does not toggle is a plain box, so what is in it can be reached.
+      accessible={toggleOnHeaderClick}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: isOpen }}
+      aria-expanded={isOpen}
+      disabled={!toggleOnHeaderClick}
+      testID={testID}
+      onPress={toggle}
+      style={({ pressed }) => ({
+        borderRadius: theme.radius(radius),
+        backgroundColor: pressed ? theme.color("neutral-alpha-weak") : "transparent",
+      })}
+    >
+      <Row
+        paddingY={paddingY}
+        paddingX={paddingX}
+        vertical="center"
+        horizontal="between"
+        gap="8"
+        {...header}
+        style={[...(Array.isArray(headerStyle) ? headerStyle : [headerStyle ?? {}]), style ?? {}]}
+      >
+        <Row flex={1} style={action ? { marginRight: actionWidth } : {}}>
+          {typeof title === "string" || typeof title === "number" ? (
+            <Text textVariant="heading-strong-s">{title}</Text>
+          ) : (
+            title
+          )}
+        </Row>
+        <Animated.View
+          style={{
+            transform: [
+              {
+                rotate: turn.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ["0deg", `${iconRotation}deg`],
+                }),
+              },
+            ],
+          }}
+        >
+          <Icon
+            name={icon}
+            size={iconSize}
+            onBackground={isOpen ? "neutral-strong" : "neutral-weak"}
+          />
+        </Animated.View>
+      </Row>
+    </Pressable>
+  );
+
   return (
     <Column fillWidth>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: isOpen }}
-        aria-expanded={isOpen}
-        disabled={!toggleOnHeaderClick}
-        testID={testID}
-        onPress={toggle}
-        style={({ pressed }) => ({
-          borderRadius: theme.radius(radius),
-          backgroundColor: pressed ? theme.color("neutral-alpha-weak") : "transparent",
-        })}
-      >
-        <Row
-          paddingY={paddingY}
-          paddingX={paddingX}
-          vertical="center"
-          horizontal="between"
-          gap="8"
-          {...header}
-          style={[...(Array.isArray(headerStyle) ? headerStyle : [headerStyle ?? {}]), style ?? {}]}
-        >
-          <Row flex={1}>
-            {typeof title === "string" || typeof title === "number" ? (
-              <Text textVariant="heading-strong-s">{title}</Text>
-            ) : (
-              title
-            )}
-          </Row>
-          <Animated.View
+      {action ? (
+        <Row fillWidth>
+          <Column flex={1}>{pressable}</Column>
+          <View
             style={{
-              transform: [
-                {
-                  rotate: turn.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: ["0deg", `${iconRotation}deg`],
-                  }),
-                },
-              ],
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              right: iconRoom,
+              flexDirection: "row",
+              alignItems: "center",
             }}
+            onLayout={(e) => setActionWidth(e.nativeEvent.layout.width)}
           >
-            <Icon
-              name={icon}
-              size={size === "s" ? "xs" : "s"}
-              onBackground={isOpen ? "neutral-strong" : "neutral-weak"}
-            />
-          </Animated.View>
+            {action}
+          </View>
         </Row>
-      </Pressable>
+      ) : (
+        pressable
+      )}
       {/* Kept mounted while closed, as in core, so the content keeps its state. */}
       <Column
         fillWidth

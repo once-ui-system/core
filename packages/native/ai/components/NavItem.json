@@ -2,21 +2,33 @@
  "name": "NavItem",
  "importFrom": "@once-ui-system/native",
  "purpose": "One row of navigation that knows whether it is the current page.",
- "mixins": [],
+ "mixins": [
+  "RowActionProps"
+ ],
  "reactNative": [
   "PressableProps"
  ],
  "props": {
   "label": "!ReactNode",
   "icon": "IconName",
+  "prefix": "ReactNode",
   "selected": "boolean = false",
   "badge": "number | ReactNode",
   "indicator": "boolean",
+  "suffix": "ReactNode",
   "disabled": "boolean = false",
   "onClick": "() => void",
   "style": "ViewStyle"
  },
- "resolvedMixins": {},
+ "resolvedMixins": {
+  "RowActionProps": {
+   "menu": "ReactNode",
+   "onRename": "(name: string) => void",
+   "renameValue": "string",
+   "renaming": "boolean",
+   "onRenamingChange": "(renaming: boolean) => void"
+  }
+ },
  "types": {
   "BuiltInIconName": "one of the names listed under Icons",
   "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",

@@ -4,6 +4,7 @@
  "purpose": "A collapsible set of NavItems, indented behind a rail.",
  "mixins": [
   "FlexProps",
+  "RowActionProps",
   "SpacingProps"
  ],
  "reactNative": [
@@ -12,6 +13,8 @@
  "props": {
   "label": "!ReactNode",
   "icon": "IconName",
+  "badge": "number | ReactNode",
+  "indicator": "boolean",
   "children": "!ReactNode",
   "open": "boolean",
   "defaultOpen": "boolean = false",
@@ -79,6 +82,13 @@
    "xs": "FlexBreakpointProps",
    "radius": "RadiusSize",
    "style": "StyleProp<ViewStyle>"
+  },
+  "RowActionProps": {
+   "menu": "ReactNode",
+   "onRename": "(name: string) => void",
+   "renameValue": "string",
+   "renaming": "boolean",
+   "onRenamingChange": "(renaming: boolean) => void"
   },
   "SpacingProps": {
    "padding": "SpacingValue",

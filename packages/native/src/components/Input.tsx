@@ -327,6 +327,7 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
                     // The field's border already shows focus; a second ring around the
                     // text line (react-native-web draws the browser's) doubled it.
                     outlineWidth: 0,
+                    outlineStyle: "solid",
                   },
                   inputStyle,
                 ]}

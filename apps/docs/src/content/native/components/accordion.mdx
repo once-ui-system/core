@@ -1,7 +1,7 @@
 ---
 title: "Accordion"
 summary: "A header that shows and hides the content under it, with a short animation, for React Native."
-updatedAt: "2026-10-18"
+updatedAt: "2026-12-27"
 docs: "once-ui/native/components/accordion.mdx"
 github: "packages/native/src/components/Accordion.tsx"
 navLabel: "Accordion"
@@ -105,5 +105,6 @@ export function Help() {
 | `headerProps` | `FlexProps` | | Props for the header row. |
 | `contentProps` | `FlexProps` | | Props for the content column. |
 | `toggleOnHeaderClick` | `boolean` | `true` | Pressing the header toggles the content. Set `false` to open it only with the ref methods. |
+| `action` | `ReactNode` | | A control of the header's own, such as a "…" menu, drawn before the icon. A press on it does not toggle. |
 | `style` | `ViewStyle` | | Style for the header row. |
 | `ref` | `AccordionHandle` | | `toggle()`, `open()` and `close()`. |
