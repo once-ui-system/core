@@ -1,8 +1,7 @@
 "use client";
 
-import { type Ref, useEffect, useRef, useState } from "react";
+import { lazy, type Ref, Suspense, useEffect, useRef, useState } from "react";
 import { useLayout } from "../contexts/LayoutProvider.js";
-import { FloatingGlass } from "../internal/FloatingGlass.js";
 import { isCursorNode } from "../utils/cursor.js";
 import {
   applyBreakpointStyle,
@@ -13,6 +12,11 @@ import { Cursor } from "./Cursor.js";
 import { ServerFlex, type ServerFlexProps } from "./ServerFlex.js";
 
 type ClientFlexProps = ServerFlexProps;
+
+// Loaded only by a floating element, so no other layout pays for it.
+const FloatingGlass = lazy(() =>
+  import("../internal/FloatingGlass.js").then((module) => ({ default: module.FloatingGlass })),
+);
 
 const generateBackgroundClass = (
   type: "background" | "solid",
@@ -158,7 +162,11 @@ const ClientFlex = ({
         {...(follow && { "data-cursor-follow": "" })}
       />
       {follow && <Cursor cursor={cursor} elementRef={elementRef} />}
-      {props.background === "floating" && <FloatingGlass target={elementRef} />}
+      {props.background === "floating" && (
+        <Suspense fallback={null}>
+          <FloatingGlass target={elementRef} />
+        </Suspense>
+      )}
     </>
   );
 };
