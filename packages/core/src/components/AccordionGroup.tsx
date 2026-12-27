@@ -23,6 +23,8 @@ export interface AccordionGroupProps extends React.ComponentProps<typeof Flex> {
    * open row slides apart from the rest; `cards` gives every row its own card
    * and lifts the open one; `lines` has no box, only hairlines between rows;
    * `outline` is one bordered box with full lines, the look before 3.9.
+   * `split` spaces its own rows, so `gap` does nothing there. A `background` or
+   * `border` on the group is a tray behind the rows: give it `padding`.
    */
   variant?: "split" | "cards" | "lines" | "outline";
   /** Row height and padding. Defaults to `l`, or `m` with `variant="outline"`. */
@@ -44,6 +46,7 @@ const AccordionGroup = ({
   autoCollapse = true,
   titleVariant,
   textVariant = variant === "outline" ? undefined : "body-default-m",
+  gap,
   ...rest
 }: AccordionGroupProps) => {
   // The group owns which items are open: `split` shapes a row by its
@@ -83,7 +86,12 @@ const AccordionGroup = ({
             border: "neutral-alpha-medium" as const,
             overflow: "hidden" as const,
           }
-        : {})}
+        : flush
+          ? {}
+          : // A tray behind the rows follows their corners.
+            { radius: "l" as const })}
+      // Rows joined into one panel have no gap between them.
+      gap={variant === "split" ? undefined : gap}
       textVariant={textVariant}
       style={style}
       className={className || ""}

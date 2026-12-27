@@ -103,7 +103,7 @@ export type AppFootItem = (typeof appFootItems)[number];
 export const appMoreFootItems = ["workspace", "rail", ...appFootItems] as const;
 export type AppMoreFootItem = (typeof appMoreFootItems)[number];
 /** What the shell draws at the end of the phone's top bar, after the app's `main.header`. */
-export const appTopBarItems = ["help", "account"] as const;
+export const appTopBarItems = ["help", "notifications", "account"] as const;
 export type AppTopBarItem = (typeof appTopBarItems)[number];
 
 /** The regions an app can fill with its own React component. */
@@ -220,6 +220,12 @@ export interface AppIdentity {
   name: string;
   /** An image path for the mark; left out, the name's monogram. */
   logo?: string;
+  /**
+   * The name as the brand draws it, an image path or one per theme. It stands
+   * where the name would be set in the heading font: beside the mark in the
+   * shell and on the sign-in screens.
+   */
+  wordmark?: string | { light: string; dark: string };
   /** Where the logo and Home go. */
   home: string;
 }
@@ -284,9 +290,10 @@ export interface AppManifest {
     moreFoot?: AppMoreFootItem[];
     /**
      * What the shell puts at the end of the phone's top bar, after the app's
-     * `main.header`, always Help then the account: `["help"]` by default. With
-     * `"account"` the person's avatar opens the account menu there, so the
-     * app's own header leaves it out.
+     * `main.header`, always Help, the bell, then the account: `["help"]` by
+     * default. `"notifications"` draws the bell (with the `notifications`
+     * adapter) and `"account"` the person's avatar, which opens the account
+     * menu, so the app's own header leaves both out.
      */
     topBar?: AppTopBarItem[];
   };

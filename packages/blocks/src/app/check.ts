@@ -266,6 +266,17 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
   } else {
     label(m.app.name, "app.name");
     href(m.app.home, "app.home");
+    const { wordmark } = m.app;
+    if (
+      wordmark !== undefined &&
+      typeof wordmark !== "string" &&
+      !(
+        isObject(wordmark) &&
+        typeof wordmark.light === "string" &&
+        typeof wordmark.dark === "string"
+      )
+    )
+      error("type", "app.wordmark", "wordmark is an image path, or { light, dark } with one each.");
   }
 
   // roles

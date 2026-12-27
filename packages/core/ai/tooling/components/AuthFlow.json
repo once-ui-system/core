@@ -32,6 +32,12 @@
  ],
  "mixinsRef": [],
  "types": {
+  "AppIdentity": {
+   "name": "!string",
+   "logo": "string",
+   "wordmark": "string | { light: string; dark: string }",
+   "home": "!string"
+  },
   "AuthAdapter": {
    "password": "{ signIn(input: { email: string; password: string } & AuthNext): Promise<AuthResult>; signUp?( input: { email: string; password: string; name?: string } & AuthNext, ): Promise<AuthResult>; /** Emails a link back to the flow's `reset` view. */ requestReset?(input: { email: string }): Promise<void>; /** Sets the new password. `token` is the reset link's, for providers that put one in the URL. */ reset?(input: { password: string; token: string | null } & AuthNext): Promise<AuthResult>; }",
    "email": "{ send(input: { email: string; name?: string; createUser: boolean } & AuthNext): Promise<void>; /** Signs in with the code from that email. */ verifyCode?(input: { email: string; code: string } & AuthNext): Promise<AuthResult>; }",
@@ -124,7 +130,7 @@
    "fullBleed"
   ],
   "AuthManifest": {
-   "app": "!{ name: string; logo?: string; home: string }",
+   "app": "!AppIdentity",
    "auth": "AuthSpec"
   },
   "AuthMascotPose": {
