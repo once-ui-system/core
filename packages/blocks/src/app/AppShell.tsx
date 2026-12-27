@@ -5,6 +5,7 @@ import {
   Column,
   Dropdown,
   Icon,
+  IconButton,
   type IconName,
   Kbar,
   type KbarItem,
@@ -37,6 +38,7 @@ import {
 } from "@once-ui-system/core";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import classNames from "../internal/cx.js";
+import { identityLogo } from "../internal/identityLogo.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
 import type { SettingsDialogSection } from "../settings/types.js";
 import { useSettingsDialog } from "../settings/useSettingsDialog.js";
@@ -77,7 +79,8 @@ export interface AppShellAdapters {
   translate?: (key: string) => string;
   /** Counts beside nav entries, by the entry's `badge` key. */
   badges?: Record<string, number | undefined>;
-  notifications?: { unread: number; panel?: ReactNode };
+  /** The bell: `panel` opens under it; with `href` and no panel it links to that page. */
+  notifications?: { unread: number; panel?: ReactNode; href?: string };
   /** Opens the Chirio widget on its feedback form or its changelog. */
   onFeedback?: (view: "feedback" | "changelog") => void;
   /** There is changelog news this person hasn't opened: a dot on Help and What's new. */
@@ -490,6 +493,16 @@ export function AppShell({
   );
 
   const unread = adapters.notifications?.unread ?? 0;
+  const bellOn = manifest.notifications?.bell !== false;
+  // Without a panel, an app with a notifications page gets a bell that links to it.
+  const bellHref = adapters.notifications?.panel ? undefined : adapters.notifications?.href;
+  const bellPanel = adapters.notifications?.panel ?? (
+    <Column padding="16">
+      <Text textVariant="body-default-s" onBackground="neutral-weak">
+        {labels.noNotifications}
+      </Text>
+    </Column>
+  );
   const aboveFoot = slot("rail.aboveFoot");
   // The rail's foot; the More sheet passes what it repeats (`phone.moreFoot`).
   const footRowsOf = (show: (id: AppFootItem) => boolean, withAbove: boolean) => (
@@ -538,7 +551,14 @@ export function AppShell({
           ) : null}
         </>
       )}
-      {show("notifications") && manifest.notifications?.bell !== false ? (
+      {!show("notifications") || !bellOn ? null : bellHref ? (
+        <NavItem
+          icon="bell"
+          label={labels.notifications}
+          badge={unread || undefined}
+          href={bellHref}
+        />
+      ) : (
         <Dropdown
           fillWidth
           openOn="hover"
@@ -546,15 +566,9 @@ export function AppShell({
           minWidth="20rem"
           trigger={<NavItem icon="bell" label={labels.notifications} badge={unread || undefined} />}
         >
-          {adapters.notifications?.panel ?? (
-            <Column padding="16">
-              <Text textVariant="body-default-s" onBackground="neutral-weak">
-                {labels.noNotifications}
-              </Text>
-            </Column>
-          )}
+          {bellPanel}
         </Dropdown>
-      ) : null}
+      )}
       {show("settings") && sections.length > 0 ? (
         <NavItem icon="settings" label={labels.settings} onClick={() => settings.openSettings()} />
       ) : null}
@@ -609,9 +623,7 @@ export function AppShell({
     <Row paddingX="8" paddingY="4">
       <Logo
         size="s"
-        text={t(manifest.app.name)}
-        monogram
-        icon={manifest.app.logo}
+        {...identityLogo(manifest.app, t(manifest.app.name))}
         href={fill(manifest.app.home)}
       />
     </Row>
@@ -655,6 +667,44 @@ export function AppShell({
       />
     ) : null;
   const topBar = new Set<string>(manifest.phone?.topBar ?? ["help"]);
+  const phoneBellButton = (
+    <Row position="relative">
+      <IconButton
+        icon="bell"
+        size="m"
+        variant="ghost"
+        href={bellHref}
+        tooltip={labels.notifications}
+        tooltipPosition="bottom"
+        aria-label={unread ? `${labels.notifications} (${unread})` : labels.notifications}
+      />
+      {unread ? (
+        <Row
+          position="absolute"
+          top="4"
+          right="4"
+          width="8"
+          height="8"
+          radius="full"
+          solid="brand-strong"
+          pointerEvents="none"
+          aria-hidden
+        />
+      ) : null}
+    </Row>
+  );
+  const phoneBell =
+    !manifest.phone ||
+    !topBar.has("notifications") ||
+    !foot.has("notifications") ||
+    !adapters.notifications ||
+    !bellOn ? null : bellHref ? (
+      phoneBellButton
+    ) : (
+      <Dropdown placement="bottom-end" minWidth="20rem" trigger={phoneBellButton}>
+        {bellPanel}
+      </Dropdown>
+    );
   const phoneAccount =
     manifest.phone && topBar.has("account") && foot.has("account") ? (
       <Dropdown
@@ -685,9 +735,10 @@ export function AppShell({
       </Dropdown>
     ) : null;
   const phoneEnd =
-    (topBar.has("help") && phoneHelp) || phoneAccount ? (
+    (topBar.has("help") && phoneHelp) || phoneBell || phoneAccount ? (
       <>
         {topBar.has("help") ? phoneHelp : null}
+        {phoneBell}
         {phoneAccount}
       </>
     ) : null;
@@ -706,9 +757,7 @@ export function AppShell({
       >
         <Logo
           size="s"
-          text={t(manifest.app.name)}
-          monogram
-          icon={manifest.app.logo}
+          {...identityLogo(manifest.app, t(manifest.app.name))}
           href={fill(manifest.app.home)}
         />
       </Row>
@@ -789,7 +838,7 @@ export function AppShell({
                 ) : (
                   phoneBrand
                 )}
-                {/* Help (and the account with `phone.topBar`) are in the rail's
+                {/* Help (and the bell and account with `phone.topBar`) are in the rail's
                   foot on wider screens; on a phone they end the top bar, 4px
                   apart like the header's own icons, the avatar last. */}
                 {phoneEnd ? (
@@ -800,7 +849,10 @@ export function AppShell({
                     horizontal="end"
                     vertical="center"
                     gap="4"
-                    paddingRight="12"
+                    // With the bell, the header's last icon sits as far from Help
+                    // as the shell's own icons sit from each other.
+                    paddingLeft={phoneBell ? "4" : undefined}
+                    paddingRight={phoneAccount ? "8" : "12"}
                     paddingY="4"
                   >
                     {phoneEnd}

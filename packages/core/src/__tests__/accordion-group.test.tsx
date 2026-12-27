@@ -49,4 +49,17 @@ describe("AccordionGroup", () => {
     await user.click(header("Second"));
     expect(header("Second")).toHaveAttribute("aria-expanded", "false");
   });
+
+  it("keeps split rows joined when given a gap, and rounds a tray behind them", () => {
+    const { container, rerender } = render(
+      <AccordionGroup items={items} gap="8" background="surface" />,
+      { wrapper },
+    );
+    const group = () => container.querySelector(".surface-background") as HTMLElement;
+    expect(group().className).not.toContain("g-8");
+    expect(group().className).toContain("radius-l");
+
+    rerender(<AccordionGroup items={items} variant="cards" gap="8" background="surface" />);
+    expect(group().className).toContain("g-8");
+  });
 });

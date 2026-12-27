@@ -13,6 +13,19 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- blocks' `AppShell` can draw the notification bell on phones, between Help and the avatar: add `"notifications"` to `phone.topBar` and drop the bell from your own `main.header`. The `notifications` adapter takes `href` for an app whose bell opens a page instead of a `panel`, in the rail too.
+- `app.wordmark` in blocks' `app.json` (one path, or `{ light, dark }`): the shell and the sign-in screens show the drawn wordmark beside the mark instead of setting the name as text.
+
+### Changed
+
+- On phones the avatar in blocks' `AppShell` top bar ends in line with the page's cards; it sat 4px further in.
+
+### Fixed
+
+- `AccordionGroup` with a `background` or `border` in the `split` and `cards` looks follows the rows' rounded corners, and `gap` no longer pulls the joined rows of `split` apart.
+
 ## [3.9.1] - 2026-12-26
 
 ### Fixed
