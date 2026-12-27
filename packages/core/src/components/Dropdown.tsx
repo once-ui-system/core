@@ -730,7 +730,7 @@ const DropdownMenu = ({
         }
       }
     }
-  }, [isOpen, mounted, refs, update, resolveOpenIndex]);
+  }, [isOpen, mounted, update, resolveOpenIndex]);
 
   /**
    * `openOn="hover"`: a panel the pointer opened closes once the pointer has
