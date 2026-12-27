@@ -13,6 +13,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
+
+### Changed
+
+- A selected block in `Scrubber` is filled with a stronger step of its own soft colour, in both themes. It was near navy in dark mode, and paler than the blocks around it in light mode.
+
 ## [3.10.0] - 2026-12-27
 
 A third surface style: with `surface="glass"` everything that floats over the page turns into liquid glass. The app shell's phone header can end with Help, the bell and the avatar, apps can show their drawn wordmark, and the thin scrollbar shows only on hover. Released with foundations 3.10.0, blocks 3.10.0 and native 0.2.0-beta.5; fx stays at 3.8.0 and cli at 0.6.0.

@@ -654,9 +654,11 @@ const Scrubber = ({
                 })}
                 // Selection has to read at a glance on a dense track, so it
                 // moves both the fill and the border a full step rather
-                // than nudging one of them.
+                // than nudging one of them. The same alpha colour, stronger:
+                // the solid step came out navy in dark mode and paler than
+                // the other blocks in light mode.
                 background={
-                  isGap ? undefined : isSelected ? `${tone}-medium` : `${tone}-alpha-weak`
+                  isGap ? undefined : isSelected ? `${tone}-alpha-medium` : `${tone}-alpha-weak`
                 }
                 border={isGap ? undefined : isSelected ? `${tone}-strong` : `${tone}-alpha-medium`}
                 cursor={movable ? "grab" : "pointer"}
@@ -707,7 +709,7 @@ const Scrubber = ({
                 {block.label && (
                   <Text
                     textVariant="label-default-xs"
-                    onBackground={`${tone}-medium`}
+                    onBackground={isSelected && !isGap ? `${tone}-strong` : `${tone}-medium`}
                     truncate
                     style={{
                       userSelect: "none",

@@ -135,6 +135,7 @@ Use instead of Flex with direction="row".
 - defaultSplit?: number = 0.3
 - minSplit?: number = 0.2
 - maxSplit?: number = 0.8
+- divider?: "line" | "gap" = line
 
 ### Scrubber (from `@once-ui-system/core/media`)
 - duration, value: number

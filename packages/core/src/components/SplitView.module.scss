@@ -83,3 +83,39 @@
     height: 2px;
   }
 }
+
+// Between rounded cards: nothing drawn at rest, the whole gap is the grab
+// area, and a short grip in its middle in place of the full-length line.
+.gap {
+  background: transparent;
+
+  &::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+  }
+
+  &::after {
+    inset: 0;
+    margin: auto;
+    border-radius: var(--radius-full);
+  }
+
+  &.vertical {
+    width: var(--static-space-8);
+
+    &::after {
+      width: 4px;
+      height: 40px;
+    }
+  }
+
+  &.horizontal {
+    height: var(--static-space-8);
+
+    &::after {
+      width: 40px;
+      height: 4px;
+    }
+  }
+}

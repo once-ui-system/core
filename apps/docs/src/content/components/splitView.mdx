@@ -19,6 +19,7 @@ The `SplitView` component creates a resizable divider between two panels, allowi
   preview={
     <Row fillWidth>
       <SplitView 
+        divider="gap"
         defaultSplit={0.4}
         leftPanel={
           <Column fillWidth padding="20" gap="12" border="surface" background="surface" radius="l">
@@ -45,6 +46,7 @@ The `SplitView` component creates a resizable divider between two panels, allowi
       label: "SplitView",
       code:
 `<SplitView 
+    divider="gap"
     defaultSplit={0.4}
     leftPanel={
       <Column fillWidth padding="20" gap="12" border="surface" background="surface" radius="l">
@@ -77,6 +79,7 @@ SplitView also supports vertical orientation for top-bottom layouts.
   codeHeight="32rem"
   preview={
     <SplitView 
+      divider="gap"
       defaultSplit={0.3}
       direction="column"
       leftPanel={
@@ -103,6 +106,7 @@ SplitView also supports vertical orientation for top-bottom layouts.
       label: "Vertical SplitView",
       code:
 `<SplitView
+    divider="gap"
     defaultSplit={0.3}
     direction="column"
     leftPanel={
@@ -130,6 +134,7 @@ Set where the divider starts and how far it may move.
   codeHeight="32rem"
   preview={
     <SplitView 
+      divider="gap"
       defaultSplit={0.5}
       minSplit={0.2}
       maxSplit={0.8}
@@ -157,6 +162,7 @@ Set where the divider starts and how far it may move.
       label: "Customized SplitView",
       code:
 `<SplitView 
+    divider="gap"
     defaultSplit={0.5}
     minSplit={0.2}
     maxSplit={0.8}
@@ -187,6 +193,7 @@ Set where the divider starts and how far it may move.
     defaultSplit: "Starting position of the divider, as a fraction.",
     minSplit: "How far left the divider can go.",
     maxSplit: "How far right the divider can go.",
+    divider: "line draws a hairline between panels that touch. gap leaves 8px between rounded cards, with a short grip on hover.",
   }}
 />
 
@@ -216,4 +223,4 @@ the tabs are named, or `collapseBelow={false}` to keep the split at every size.
 - **Responsive**: collapses to tabs on small screens rather than shrinking two
   panes past usefulness
 - **Constraints**: Set min/max split ratios to prevent panels from becoming too small
-- **Divider**: a hairline between the panes, drawn like the Sidebar's resize edge: a 9px grab area, and a 2px line that shows on hover, on focus and while dragging. It follows the pointer with no easing
+- **Divider**: a hairline between the panes, drawn like the Sidebar's resize edge: a 9px grab area, and a 2px line that shows on hover, on focus and while dragging. It follows the pointer with no easing. For panels that are rounded cards, pass `divider="gap"`: an 8px gap with a short grip, so no line runs past their corners
