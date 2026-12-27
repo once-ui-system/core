@@ -229,6 +229,7 @@ export {
   Reactions,
   type ReactionsProps,
 } from "./components/Reactions";
+export type { RowActionLabels } from "./components/RowActions";
 export {
   type ReactionMotion,
   type ReactionOption,
