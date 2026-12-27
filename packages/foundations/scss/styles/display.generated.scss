@@ -73,9 +73,15 @@
 }
 
 .scrollbar-minimal::-webkit-scrollbar-thumb {
-  background: var(--neutral-alpha-medium);
+  background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
   transition: var(--transition-micro-medium);
   border-radius: var(--radius-full);
+}
+
+@media (hover: hover) {
+  .scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+    --scrollbar-thumb: var(--static-transparent);
+  }
 }
 
 .scrollbar-minimal::-webkit-scrollbar-thumb:hover {
@@ -286,9 +292,15 @@
   }
 
   .xl-scrollbar-minimal::-webkit-scrollbar-thumb {
-    background: var(--neutral-alpha-medium);
+    background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
     transition: var(--transition-micro-medium);
     border-radius: var(--radius-full);
+  }
+
+  @media (hover: hover) {
+    .xl-scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+      --scrollbar-thumb: var(--static-transparent);
+    }
   }
 
   .xl-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
@@ -500,9 +512,15 @@
   }
 
   .l-scrollbar-minimal::-webkit-scrollbar-thumb {
-    background: var(--neutral-alpha-medium);
+    background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
     transition: var(--transition-micro-medium);
     border-radius: var(--radius-full);
+  }
+
+  @media (hover: hover) {
+    .l-scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+      --scrollbar-thumb: var(--static-transparent);
+    }
   }
 
   .l-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
@@ -714,9 +732,15 @@
   }
 
   .m-scrollbar-minimal::-webkit-scrollbar-thumb {
-    background: var(--neutral-alpha-medium);
+    background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
     transition: var(--transition-micro-medium);
     border-radius: var(--radius-full);
+  }
+
+  @media (hover: hover) {
+    .m-scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+      --scrollbar-thumb: var(--static-transparent);
+    }
   }
 
   .m-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
@@ -928,9 +952,15 @@
   }
 
   .s-scrollbar-minimal::-webkit-scrollbar-thumb {
-    background: var(--neutral-alpha-medium);
+    background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
     transition: var(--transition-micro-medium);
     border-radius: var(--radius-full);
+  }
+
+  @media (hover: hover) {
+    .s-scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+      --scrollbar-thumb: var(--static-transparent);
+    }
   }
 
   .s-scrollbar-minimal::-webkit-scrollbar-thumb:hover {
@@ -1142,9 +1172,15 @@
   }
 
   .xs-scrollbar-minimal::-webkit-scrollbar-thumb {
-    background: var(--neutral-alpha-medium);
+    background: var(--scrollbar-thumb, var(--neutral-alpha-medium));
     transition: var(--transition-micro-medium);
     border-radius: var(--radius-full);
+  }
+
+  @media (hover: hover) {
+    .xs-scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible)) {
+      --scrollbar-thumb: var(--static-transparent);
+    }
   }
 
   .xs-scrollbar-minimal::-webkit-scrollbar-thumb:hover {

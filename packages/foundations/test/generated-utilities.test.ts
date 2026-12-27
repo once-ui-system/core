@@ -373,4 +373,18 @@ describe("generated utilities", () => {
     expect(OFFSET_TOKENS.every((t) => /^\d+$/.test(t))).toBe(true);
     expect(SPACING_TOKENS).toContain("m");
   });
+
+  it("hides the thin scrollbar's thumb only for a mouse that is elsewhere", () => {
+    const css = readFileSync(join(ROOT, "scss/styles/display.generated.scss"), "utf8");
+    for (const prefix of ["", "s-"]) {
+      const box = `.${prefix}scrollbar-minimal`;
+      // Inside `(hover: hover)`, so a touch screen keeps its thumb, and never
+      // while the keyboard focus is on the box or in it.
+      expect(css).toMatch(
+        new RegExp(
+          `@media \\(hover: hover\\) \\{\\s+\\${box}:not\\(:hover, :focus-visible, :has\\(:focus-visible\\)\\) \\{\\s+--scrollbar-thumb: var\\(--static-transparent\\);`,
+        ),
+      );
+    }
+  });
 });

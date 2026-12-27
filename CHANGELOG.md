@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 ### Changed
 
 - On phones the avatar in blocks' `AppShell` top bar ends in line with the page's cards; it sat 4px further in.
+- The thin scrollbar (`scrollbar="minimal"`, the default of every scrolling `Flex` and `Grid`, and of `Sidebar` and `Textarea`) shows only while the pointer is over the box, or while the keyboard focus is on or in it. Its room stays, so nothing shifts, and touch screens keep it visible. Firefox draws its own scrollbar as before.
 
 ### Fixed
 
