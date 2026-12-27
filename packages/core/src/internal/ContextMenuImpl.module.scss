@@ -1,6 +1,6 @@
 @keyframes fadeIn {
   from {
-    opacity: 0;
+    opacity: var(--floating-enter, 0);
     transform: scale(0.9);
   }
   to {

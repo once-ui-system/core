@@ -155,6 +155,7 @@
 .flex-show
 .flex-wrap
 .flex-wrap-reverse
+.floating-background
 .focus-ring
 .font-body
 .font-code

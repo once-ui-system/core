@@ -89,6 +89,16 @@
 --data-violet
 --data-yellow
 --default-border
+--floating-bend
+--floating-dim
+--floating-enter
+--floating-fade
+--floating-filter
+--floating-overlay
+--floating-shadow
+--floating-sheen
+--floating-surface
+--floating-tint
 --font-body
 --font-code
 --font-heading

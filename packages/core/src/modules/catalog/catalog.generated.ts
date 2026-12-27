@@ -4,7 +4,7 @@ import type { RuntimeCatalog } from "./types.js";
 
 export const RUNTIME_CATALOG: RuntimeCatalog = {
   "name": "once-ui",
-  "version": "3.9.1",
+  "version": "3.10.0",
   "$defs": {
     "ColorValue": {
       "type": "string",
@@ -693,6 +693,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
           "surface": {
             "type": "string",
             "enum": [
+              "glass",
               "filled",
               "translucent"
             ]
@@ -877,6 +878,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1234,6 +1236,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1555,6 +1558,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1861,6 +1865,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -2032,6 +2037,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",

@@ -194,6 +194,11 @@ export const de: LocaleLabels = {
     linkUrl: "Linkadresse",
     apply: "Übernehmen",
   },
+  infiniteScroll: {
+    loading: "Wird geladen",
+    failed: "Weitere Einträge konnten nicht geladen werden",
+    retry: "Erneut versuchen",
+  },
   rowActions: {
     menu: (row) => (row ? `Weitere Aktionen für ${row}` : "Weitere Aktionen"),
     rename: "Umbenennen",

@@ -13,5 +13,14 @@
 // deep soft shadow in dark mode, a soft lift in light (foundations
 // tokens/shadow.scss).
 .panel {
-    box-shadow: var(--shadow-floating);
+    // Under glass the panel fades itself, not the wrapper that places it; in
+    // the other surface styles this lasts no time.
+    animation: panelIn var(--floating-fade, 0s) var(--transition-eased);
+    box-shadow: var(--floating-shadow, var(--shadow-floating));
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+    }
 }

@@ -624,7 +624,7 @@ const MegaMenuBar = ({
           }}
         >
           <Row
-            background="surface"
+            background="floating"
             radius="l"
             border
             padding="12"

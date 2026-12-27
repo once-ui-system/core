@@ -108,7 +108,7 @@ Root provider: core's style options with core's defaults (theme, brand, neutral,
 - solid?: SolidType
 - solidStyle?: SolidStyle
 - border?: BorderStyle
-- surface?: SurfaceStyle
+- surface?: SurfaceStyle — `glass` looks like `translucent` here: native has no liquid glass panels.
 - scaling?: ScalingSize — Left out, `density` picks it: compact 95, normal 100, spacious 105.
 - density?: Density — The size Button, IconButton, Tag, Checkbox, Switch and RadioGroup take when given none: s when `"compact"`, m when `"normal"` (the default), l when `"spacious"`.
 - bodySize?: BodySize
@@ -262,7 +262,7 @@ Also takes React Native's ViewProps.
 - `useChatScreen`: `(): ChatScreenContextValue`
 - `useFormPending`: `(): boolean`
 - `useIcons`: `(): Record<string, NativeIcon>`
-- `useNavStyle`: `(): { inNav: boolean; sizes: { readonly height: "32"; readonly x: "8"; readonly gap: "2"; readonly iconGap: "8"; readonly text: "s"; readonly section: "xs"; readonly inset: "12"; } | { readonly height: "40"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; } | { readonly height: "48"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; }; density: NavDensity; variant: NavVariant; rail: boolean; tabs: boolean; }`
+- `useNavStyle`: `(): { inNav: boolean; sizes: { readonly height: "32"; readonly x: "8"; readonly gap: "2"; readonly iconGap: "8"; readonly text: "s"; readonly section: "xs"; readonly inset: "12"; } | { readonly height: "40"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; } | { readonly height: "48"; readonly x: "16"; readonly gap: "4"; readonly iconGap: "12"; readonly text: "m"; readonly section: "s"; readonly inset: "24"; }; density: NavDensity; variant: NavVariant; rail: boolean; tabs: boolean; actionLabels: RowActionLabels; }`
 - `useToast`: `(): ToastContextValue`
 - `useTheme`: `(): OnceTheme`
 - `useThemeChoice`: `(): ThemeChoice`
@@ -356,7 +356,7 @@ type SpacingProps = the SpacingProps mixin above
 type SpacingToken = StaticSpacingToken | ResponsiveSpacingToken
 type SpacingValue = SpacingToken | number | Length
 type StaticSpacingToken = "0" | "1" | "2" | "4" | "8" | "12" | "16" | "20" | "24" | "32" | "40" | "48" | "56" | "64" | "72" | "80" | "104" | "128" | "160"
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "filled" | "translucent" | "glass"
 type TabBarBreakpoint = "xs" | "s" | "m" | "l"
 type TextSize = TShirtSizes
 type TextType = "body" | "heading" | "display" | "label" | "code"
@@ -375,7 +375,7 @@ academicCap, accessibility, adjustments, archive, arrowDown, arrowLeft, arrowRig
 ## Gotchas
 
 - safeArea goes on the views at the screen's edges and needs ThemeProvider insets={useSafeAreaInsets()} at the root: safeArea={["top"]} on a screen without a header, safeArea={["bottom"]} on a bottom action row (a TabBar does this itself). Never add the insets by hand.
-- A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer.
+- A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer; rows people make themselves take menu (Options) and onRename.
 - A screen scrolls in Scroller direction="column" flex={1}, whose padding and gap lay out the content; onRefresh adds pull to refresh and keyboard keeps a focused field in view. A row of chips that scrolls sideways is a Scroller as it is ("row" is the default).
 - href opens a URL outside the app. Moving between screens is the router: onPress={() => router.push("/rewards")}. A text link is a SmartLink, which takes both.
 - Press handlers are onPress; onClick also works so web code moves over. Never wrap a Button or Card in a Pressable or TouchableOpacity to make it pressable, and never pad a small control to make it tappable: it already takes taps from 44pt around it.

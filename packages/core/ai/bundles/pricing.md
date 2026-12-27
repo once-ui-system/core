@@ -430,7 +430,7 @@ Mixins: LeafProps.
 
 ### StyleProps
 - textVariant?: TextVariant
-- background?: Colors | ColorAlpha | "surface" | "overlay" | "page" | "transparent" | "gradient" | `gradient/${number}`
+- background?: Colors | ColorAlpha | "surface" | "floating" | "overlay" | "page" | "transparent" | "gradient" | `gradient/${number}`
 - solid?: Colors | ColorAlpha
 - borderTop, borderRight, borderBottom, borderLeft, borderX, borderY, border?: Colors | ColorAlpha | "surface" | "transparent" | boolean
 - borderStyle?: "solid" | "dashed"
@@ -519,7 +519,7 @@ type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 type Speed = number | "medium" | "slow" | "fast"
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 type TableAction = { icon: string; label?: string; tooltip?: string; variant?: "primary" | "secondary" | "tertiary" | "ghost"; tone?: Tone; onClick: (row: unknown, index: number) => void; disabled?: (row: unknown, index: number) => boolean }
 type TableColumn = { key: string; header: ReactNode; cell?: (row: T, index: number) => ReactNode; sortable?: boolean; sort?: (a: T, b: T) => number; align?: "left" | "center" | "right"; width?: string; label?: string; filter?: TableColumnFilter<T>; hide?: ColumnHide; edit?: TableColumnEdit<T>; phone?: TablePhoneRole }

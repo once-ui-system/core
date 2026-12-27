@@ -15,6 +15,7 @@
   "loadMore": "!() => Promise<boolean>",
   "loading": "boolean = false",
   "threshold": "number = 200",
+  "labels": "Partial<InfiniteScrollLabels>",
   "className": "string"
  },
  "tags": [
@@ -111,7 +112,7 @@
   },
   "StyleProps": {
    "textVariant": "TextVariant",
-   "background": "Colors | ColorAlpha | \"surface\" | \"overlay\" | \"page\" | \"transparent\" | \"gradient\" | `gradient/${number}`",
+   "background": "Colors | ColorAlpha | \"surface\" | \"floating\" | \"overlay\" | \"page\" | \"transparent\" | \"gradient\" | `gradient/${number}`",
    "solid": "Colors | ColorAlpha",
    "borderTop": "Colors | ColorAlpha | \"surface\" | \"transparent\" | boolean",
    "borderRight": "Colors | ColorAlpha | \"surface\" | \"transparent\" | boolean",
@@ -141,6 +142,13 @@
    "themeSolid": "SolidType",
    "themeSurface": "SurfaceStyle",
    "radius": "RadiusSize | `${RadiusSize}-${RadiusNest}`"
+  }
+ },
+ "types": {
+  "InfiniteScrollLabels": {
+   "loading": "!string",
+   "failed": "!string",
+   "retry": "!string"
   }
  }
 }

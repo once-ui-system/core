@@ -206,6 +206,7 @@ export const ChatComposer: RefComponent<ChatComposerProps, TextInputRef> = forwa
         paddingVertical: theme.space("8"),
         textAlignVertical: "top",
         outlineWidth: 0,
+        outlineStyle: "solid",
       }}
     />
   );

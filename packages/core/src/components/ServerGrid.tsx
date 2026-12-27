@@ -195,7 +195,7 @@ const ServerGrid = ({
     // `alphaColorStyle` writes it inline.
     if (value.includes("/")) return undefined;
 
-    if (["surface", "page", "overlay", "gradient"].includes(value)) {
+    if (["surface", "floating", "page", "overlay", "gradient"].includes(value)) {
       return `${value}-${type}`;
     }
 

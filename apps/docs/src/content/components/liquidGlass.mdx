@@ -52,6 +52,10 @@ backdrop blur in px (1.5 where it bends, 12 elsewhere), `saturation` how vivid
 the colours behind it are (default 1.6), and `tint` how much of the page colour
 mixes into the glass (0 to 100; 22 on dark, 30 on light).
 
+`LiquidGlass` is glass in every app. For a header or a toolbar that follows the
+app's look instead, use a `Row` with `background="floating"`: it is the plain
+surface until the app sets [`surface="glass"`](/contexts/themeProvider).
+
 Glass only reads over something with detail: a photo, a map, a video, an
 effect. Over a flat page it is a plain translucent panel, so use a `Card` there.
 

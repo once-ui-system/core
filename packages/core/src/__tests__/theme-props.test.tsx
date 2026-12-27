@@ -23,7 +23,7 @@ const TOKENS = ["theme", "border"]
 const THEMES = ["light", "dark"] as const;
 const BORDERS: BorderStyle[] = ["rounded", "playful", "conservative"];
 const SOLIDS: SolidType[] = ["color", "contrast", "inverse"];
-const SURFACES: SurfaceStyle[] = ["filled", "translucent"];
+const SURFACES: SurfaceStyle[] = ["filled", "translucent", "glass"];
 
 const rootOf = (html: string) => html.slice(0, html.indexOf(">") + 1);
 

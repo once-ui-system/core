@@ -60,9 +60,9 @@
     }
 
     &[data-peek] {
-        background-color: var(--surface-background);
-        backdrop-filter: var(--backdrop-filter);
-        box-shadow: var(--shadow-l);
+        background-color: var(--floating-surface, var(--surface-background));
+        backdrop-filter: var(--floating-filter, var(--backdrop-filter));
+        box-shadow: var(--floating-shadow, var(--shadow-l));
     }
 }
 

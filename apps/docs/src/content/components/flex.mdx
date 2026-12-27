@@ -207,7 +207,7 @@ prop's own token at 40%, and `background="gradient"` draws brand to accent
 <PropsTable
   mixin="StyleProps"
   describe={{
-    background: "Surface colour. A token, or surface / page / overlay / transparent.",
+    background: "Surface colour. A token, or surface / floating / page / overlay / transparent. floating is for a header or toolbar over the page: the surface, and liquid glass under the glass surface style.",
     solid: "Solid fill, for a control that sits on top of a surface.",
     border: "Border colour on all four sides. true uses the neutral default.",
     borderStyle: "Solid or dashed.",
@@ -332,7 +332,7 @@ or hides an element depending on the theme around it.
     overflow: "auto, scroll, hidden, clip or visible. clip cuts the content off without making a scroll container, so sticky children keep working.",
     overflowX: "The same five values, horizontally.",
     overflowY: "The same five values, vertically. Pair with maxHeight for a scroll area.",
-    scrollbar: "\"minimal\" for a thin scrollbar inside a panel.",
+    scrollbar: "\"minimal\" (the default) is a thin scrollbar that shows while the pointer or the keyboard focus is in the box, and always on touch screens. \"default\" is the browser's own.",
     transition: "Named duration and easing for whatever changes.",
     opacity: "In steps of 10.",
     zIndex: "Stacking order.",

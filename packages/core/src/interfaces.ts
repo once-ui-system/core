@@ -262,6 +262,8 @@ export interface StyleProps {
   /**
    * A role colour (`"brand-medium"`, `"accent-alpha-weak"`), a named surface,
    * or `"gradient"` for brand to accent (turn it with `--gradient-angle`).
+   * `"floating"` is for what floats over the page, a header or a toolbar: the
+   * surface, and liquid glass when the app's surface style is `glass`.
    * Any of the colours takes an opacity after a slash: `"brand/12"`,
    * `"brand-strong/40"`, `"gradient/16"`.
    */
@@ -269,6 +271,7 @@ export interface StyleProps {
     | Colors
     | ColorAlpha
     | "surface"
+    | "floating"
     | "overlay"
     | "page"
     | "transparent"

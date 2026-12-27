@@ -66,7 +66,22 @@ export const appManifestSchema = {
       type: "object",
       required: ["name", "home"],
       additionalProperties: false,
-      properties: { name: label, logo: { type: "string" }, home: href },
+      properties: {
+        name: label,
+        logo: { type: "string" },
+        wordmark: {
+          anyOf: [
+            { type: "string" },
+            {
+              type: "object",
+              required: ["light", "dark"],
+              additionalProperties: false,
+              properties: { light: { type: "string" }, dark: { type: "string" } },
+            },
+          ],
+        },
+        home: href,
+      },
     },
     appearance: {
       type: "object",

@@ -527,7 +527,7 @@ export const KbarContent = ({
           ref={containerRef}
           fitHeight
           maxWidth={hasPreview ? "m" : "xs"}
-          background="surface"
+          background="floating"
           radius="l-4"
           border="neutral-alpha-medium"
           overflow="hidden"

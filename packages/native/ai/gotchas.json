@@ -12,7 +12,7 @@
     "components": ["Row", "Line"]
   },
   "web.nav": {
-    "rule": "A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer.",
+    "rule": "A phone app's main navigation is a TabBar with two to five TabBarItems (icon, a one-word label, selected, onPress), outside the Scroller: it sits over the home indicator on its own. With Expo Router it is the tabBar of its Tabs layout. A longer list of places is a Nav of NavItems in a Drawer; rows people make themselves take menu (Options) and onRename.",
     "components": ["Icon"]
   },
   "web.scroller": {

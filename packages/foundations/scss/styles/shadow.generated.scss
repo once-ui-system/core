@@ -21,3 +21,23 @@
 .shadow-xl {
   box-shadow: var(--shadow-xl);
 }
+
+.floating-background.shadow-xs {
+  box-shadow: var(--floating-shadow, var(--shadow-xs));
+}
+
+.floating-background.shadow-s {
+  box-shadow: var(--floating-shadow, var(--shadow-s));
+}
+
+.floating-background.shadow-m {
+  box-shadow: var(--floating-shadow, var(--shadow-m));
+}
+
+.floating-background.shadow-l {
+  box-shadow: var(--floating-shadow, var(--shadow-l));
+}
+
+.floating-background.shadow-xl {
+  box-shadow: var(--floating-shadow, var(--shadow-xl));
+}

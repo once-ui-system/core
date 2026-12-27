@@ -157,17 +157,30 @@ describe("InfiniteScroll", () => {
     expect(live()).toHaveLength(0);
   });
 
-  it("logs and stops asking when loadMore rejects", async () => {
+  it("offers another try when loadMore rejects, and waits for it", async () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    const loadMore = vi.fn(async () => {
-      throw new Error("offline");
-    });
-    render(<Feed loadMore={loadMore} />, { wrapper });
+    const loadMore = vi
+      .fn(async (add: () => void) => {
+        add();
+        return true;
+      })
+      .mockRejectedValueOnce(new Error("offline"));
+    const { container } = render(<Feed loadMore={loadMore} />, { wrapper });
     await reachEnd();
     await waitFor(() => expect(error).toHaveBeenCalled());
+    expect(screen.getByRole("status")).toHaveTextContent("Couldn't load more");
+    await expectNoAxeViolations(container);
+    // Still in view, but the next try is the reader's.
     await reachEnd();
     expect(loadMore).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    await act(async () => screen.getByRole("button", { name: "Try again" }).click());
+    expect(loadMore).toHaveBeenCalledTimes(2);
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+    await reachEnd();
+    expect(loadMore).toHaveBeenCalledTimes(3);
+    error.mockRestore();
   });
 
   it("shows the spinner and does not observe while the host says it is loading", () => {
