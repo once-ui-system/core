@@ -24,7 +24,7 @@ import {
   useTypeahead,
 } from "../internal/menuTree.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
-import { useFloating } from "../internal/useFloating.js";
+import { floatingPosition, useFloating } from "../internal/useFloating.js";
 import type { CSSUnit } from "../types.js";
 import classNames from "../utils/cx.js";
 import { cssLength, withTokenLengths } from "../utils/layoutClasses.js";
@@ -373,15 +373,11 @@ const Submenu = ({
                 data-menu-tree={root?.treeId}
                 className={classNames(dropdownStyles.fadeIn, className)}
                 style={withTokenLengths({
-                  position: strategy,
-                  top: y ?? 0,
-                  left: x ?? 0,
+                  ...floatingPosition({ x, y, strategy, isPositioned }),
                   zIndex: 10,
                   display: "flex",
                   minWidth: cssLength(minWidth),
                   maxWidth: maxWidth ? cssLength(maxWidth) : undefined,
-                  // Hidden, not unmounted, until measured: see Dropdown.
-                  visibility: isPositioned ? "visible" : "hidden",
                   transformOrigin: rtl ? "right top" : "left top",
                 })}
                 onPointerMove={onPointerMove}

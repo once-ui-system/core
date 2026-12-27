@@ -8,7 +8,15 @@
  * except that the position is computed synchronously.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   computePosition,
   type Middleware,
@@ -182,4 +190,24 @@ export function useFloating(options: UseFloatingOptions = {}) {
   );
 
   return useMemo(() => ({ ...data, update, refs, elements }), [data, update, refs, elements]);
+}
+
+/**
+ * Where a portalled panel sits: at its coordinates once placed, and hidden
+ * until then. It has to be in the document to be measured, and a hidden box
+ * still counts towards how far the page scrolls: at the end of `<body>` it hung
+ * below a page that fits its window, so the page's scrollbar showed for a frame
+ * on every open, and took its width from the measurement. Until it is placed the
+ * panel therefore sits on the bottom edge and grows upwards, which adds nothing
+ * to scroll to.
+ */
+export function floatingPosition({
+  x,
+  y,
+  strategy,
+  isPositioned,
+}: Pick<FloatingData, "x" | "y" | "strategy" | "isPositioned">): CSSProperties {
+  return isPositioned
+    ? { position: strategy, top: y, left: x, visibility: "visible" }
+    : { position: strategy, bottom: 0, left: 0, visibility: "hidden" };
 }
