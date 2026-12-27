@@ -41,6 +41,13 @@ describe("SplitView", () => {
     expect(sep).not.toHaveAttribute("data-dragging");
   });
 
+  it("separates rounded panels with a gap instead of a line", () => {
+    const { rerender } = render(<SplitView {...panels} />, { wrapper: wrap });
+    expect(screen.getByRole("separator").className).not.toMatch(/gap/);
+    rerender(<SplitView {...panels} divider="gap" />);
+    expect(screen.getByRole("separator").className).toMatch(/gap/);
+  });
+
   it("honours defaultSplit, minSplit and maxSplit", () => {
     // These three props were accepted and then ignored: the hook hardcoded
     // 0.3 / 0.2 / 0.8 regardless of what was passed.

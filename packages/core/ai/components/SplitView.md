@@ -8,6 +8,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - defaultSplit?: number = 0.3
 - minSplit?: number = 0.2
 - maxSplit?: number = 0.8
+- divider?: "line" | "gap" = line
 
 ## Types
 
