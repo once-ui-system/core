@@ -123,6 +123,11 @@
    "thisMonth": "string",
    "lastMonth": "string"
   },
+  "InfiniteScrollLabels": {
+   "loading": "!string",
+   "failed": "!string",
+   "retry": "!string"
+  },
   "KbarLabels": {
    "dialog": "string",
    "results": "string",
@@ -142,6 +147,7 @@
    "combobox": "ComboboxLabels",
    "confirmButton": "Partial<ConfirmButtonLabels>",
    "datePicker": "DatePickerLabels",
+   "infiniteScroll": "Partial<InfiniteScrollLabels>",
    "kbar": "KbarLabels",
    "map": "{ map?: string; zoomIn?: string; zoomOut?: string; unavailable?: string }",
    "mediaLibrary": "Partial<MediaLibraryLabels>",

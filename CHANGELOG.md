@@ -23,10 +23,12 @@ item (see `ROADMAP.md`, Week 4).
 ### Changed
 
 - On phones the avatar in blocks' `AppShell` top bar ends in line with the page's cards; it sat 4px further in.
+- The thin scrollbar (`scrollbar="minimal"`, the default of every scrolling `Flex` and `Grid`, and of `Sidebar` and `Textarea`) shows only while the pointer is over the box, or while the keyboard focus is on or in it. Its room stays, so nothing shifts, and touch screens keep it visible. Firefox draws its own scrollbar as before.
 
 ### Fixed
 
 - `AccordionGroup` with a `background` or `border` in the `split` and `cards` looks follows the rows' rounded corners, and `gap` no longer pulls the joined rows of `split` apart.
+- `InfiniteScroll` no longer ends the list for good when a page fails to load: it says so and shows a "Try again" button. Its words are `labels`, and follow `locale`.
 
 ## [3.9.1] - 2026-12-26
 

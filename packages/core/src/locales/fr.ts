@@ -198,6 +198,11 @@ export const fr: LocaleLabels = {
     linkUrl: "Adresse du lien",
     apply: "Appliquer",
   },
+  infiniteScroll: {
+    loading: "Chargement",
+    failed: "Impossible de charger la suite",
+    retry: "Réessayer",
+  },
   rowActions: {
     menu: (row) => (row ? `Plus d’actions pour ${row}` : "Plus d’actions"),
     rename: "Renommer",
