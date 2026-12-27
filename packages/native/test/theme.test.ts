@@ -12,6 +12,19 @@ describe("theme", () => {
     expect(base["brand-solid-strong"]).toBe(base["scheme-gray-1000"]);
   });
 
+  it("draws glass as translucent", () => {
+    for (const theme of ["dark", "light"] as const) {
+      const surfaceTokens = (surface: "filled" | "translucent" | "glass") =>
+        Object.fromEntries(
+          Object.entries(resolveTokens({ ...dark, theme, surface }, 390)).filter(
+            ([name]) => !name.startsWith("floating-"),
+          ),
+        );
+      expect(surfaceTokens("glass")).toEqual(surfaceTokens("translucent"));
+      expect(surfaceTokens("glass")).not.toEqual(surfaceTokens("filled"));
+    }
+  });
+
   it("resolves translucent references: light alphas are step 400, dark step 600", () => {
     const light = resolveTokens({ ...defaultSettings, theme: "light" }, 400);
     const dark = resolveTokens({ ...defaultSettings, theme: "dark" }, 400);

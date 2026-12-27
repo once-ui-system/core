@@ -78,7 +78,7 @@ export type NeutralColor = "sand" | "gray" | "slate" | "rose" | "mint" | "dusk";
 export type SolidType = "color" | "contrast" | "inverse";
 export type SolidStyle = "flat" | "plastic" | "glow" | "cartoon";
 export type BorderStyle = "rounded" | "playful" | "conservative" | "sharp";
-export type SurfaceStyle = "filled" | "translucent";
+export type SurfaceStyle = "filled" | "translucent" | "glass";
 export type ScalingSize = "90" | "95" | "100" | "105" | "110";
 /** As core's: how roomy the controls are. */
 export type Density = "compact" | "normal" | "spacious";

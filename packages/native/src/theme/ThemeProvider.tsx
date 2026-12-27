@@ -68,6 +68,7 @@ export interface ThemeProviderProps {
   solid?: SolidType;
   solidStyle?: SolidStyle;
   border?: BorderStyle;
+  /** `glass` looks like `translucent` here: native has no liquid glass panels. */
   surface?: SurfaceStyle;
   /** Left out, `density` picks it: compact 95, normal 100, spacious 105. */
   scaling?: ScalingSize;
