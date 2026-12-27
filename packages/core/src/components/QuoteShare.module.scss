@@ -4,7 +4,7 @@
 .toolbar {
   width: max-content;
   transform: translate(-50%, -100%);
-  box-shadow: var(--shadow-floating);
+  box-shadow: var(--floating-shadow, var(--shadow-floating));
   animation: quoteShareIn 150ms ease-out both;
 
   @media (prefers-reduced-motion: reduce) {

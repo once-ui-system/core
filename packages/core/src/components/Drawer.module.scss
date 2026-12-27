@@ -5,7 +5,16 @@
  * module cannot disagree about it.
  */
 .overlay {
-  opacity: 0;
+  opacity: var(--floating-enter, 0);
+
+  /* Glass keeps the overlay opaque, so its colour fades instead. */
+  > [data-drawer-overlay] {
+    transition: background-color var(--transition-duration-macro-medium) var(--transition-eased);
+  }
+
+  &:not(.open) > [data-drawer-overlay] {
+    background-color: var(--floating-dim, var(--backdrop));
+  }
 
   &.open {
     opacity: 1;
@@ -13,6 +22,9 @@
 }
 
 .panel {
+  /* Opaque outside the glass surface style. */
+  --floating-fill: var(--neutral-background-weak);
+  --floating-blur: none;
   --drawer-inset: var(--static-space-8);
   --drawer-size: 28rem;
   /* Each edge's inset, pushed out to the device's safe area where that is

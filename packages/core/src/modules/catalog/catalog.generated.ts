@@ -693,6 +693,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
           "surface": {
             "type": "string",
             "enum": [
+              "glass",
               "filled",
               "translucent"
             ]
@@ -877,6 +878,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1234,6 +1236,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1555,6 +1558,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -1861,6 +1865,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",
@@ -2032,6 +2037,7 @@ export const RUNTIME_CATALOG: RuntimeCatalog = {
                 "type": "string",
                 "enum": [
                   "surface",
+                  "floating",
                   "overlay",
                   "page",
                   "transparent",

@@ -32,7 +32,7 @@ type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SolidType = "color" | "contrast" | "inverse"
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type TextVariant = `${"body" | "code" | "label" | "display" | "heading"}-${"strong" | "default" | "normal" | "medium"}-${"xl" | "xs" | "s" | "l" | "m"}`
 ```
 

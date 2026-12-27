@@ -108,7 +108,7 @@ Root provider: core's style options with core's defaults (theme, brand, neutral,
 - solid?: SolidType
 - solidStyle?: SolidStyle
 - border?: BorderStyle
-- surface?: SurfaceStyle
+- surface?: SurfaceStyle — `glass` looks like `translucent` here: native has no liquid glass panels.
 - scaling?: ScalingSize — Left out, `density` picks it: compact 95, normal 100, spacious 105.
 - density?: Density — The size Button, IconButton, Tag, Checkbox, Switch and RadioGroup take when given none: s when `"compact"`, m when `"normal"` (the default), l when `"spacious"`.
 - bodySize?: BodySize
@@ -356,7 +356,7 @@ type SpacingProps = the SpacingProps mixin above
 type SpacingToken = StaticSpacingToken | ResponsiveSpacingToken
 type SpacingValue = SpacingToken | number | Length
 type StaticSpacingToken = "0" | "1" | "2" | "4" | "8" | "12" | "16" | "20" | "24" | "32" | "40" | "48" | "56" | "64" | "72" | "80" | "104" | "128" | "160"
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "filled" | "translucent" | "glass"
 type TabBarBreakpoint = "xs" | "s" | "m" | "l"
 type TextSize = TShirtSizes
 type TextType = "body" | "heading" | "display" | "label" | "code"

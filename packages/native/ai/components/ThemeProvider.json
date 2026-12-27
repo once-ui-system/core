@@ -48,7 +48,7 @@
   "SchemeScale": "Partial< Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string> >",
   "SolidStyle": "\"flat\" | \"plastic\" | \"glow\" | \"cartoon\"",
   "SolidType": "\"color\" | \"contrast\" | \"inverse\"",
-  "SurfaceStyle": "\"filled\" | \"translucent\"",
+  "SurfaceStyle": "\"filled\" | \"translucent\" | \"glass\"",
   "Theme": "\"dark\" | \"light\" | \"system\""
  }
 }

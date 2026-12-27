@@ -44,7 +44,7 @@ type SolidStyle = "flat" | "glow" | "plastic" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
 type StylePersistence = "local" | "none" | StylePersistenceAdapter
 type StylePersistenceAdapter = { get?: (key: string) => string | null; set: (key: string, value: string) => void | Promise<void>; remove?: (key: string) => void | Promise<void> }
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }
 type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string>> | SchemeScaleByTheme

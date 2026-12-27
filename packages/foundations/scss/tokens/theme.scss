@@ -777,14 +777,39 @@
     --transition-macro-long:             var(--transition-property-all) var(--transition-duration-macro-long) var(--transition-eased);
 }
 
-[data-surface="translucent"] {
+[data-surface="translucent"],
+[data-surface="glass"] {
     --backdrop-filter: blur(1rem);
+}
+
+/* Glass: cards and panels as translucent draws them, and liquid glass on what
+   floats over the page (`background="floating"`: menus, dialogs, a header of
+   your own). Each `--floating-*` falls back to the panel's own look where it
+   is unset, so the other two styles draw floating panels as before, and one
+   of them nested in glass takes its panels back. `--floating-bend` is how far
+   the rim bends the backdrop; core reads it and Chromium paints it. */
+[data-surface="filled"],
+[data-surface="translucent"] {
+    --floating-surface: initial;
+    --floating-sheen:   initial;
+    --floating-filter:  initial;
+    --floating-overlay: initial;
+    --floating-shadow:  initial;
+    --floating-bend:    initial;
+    --floating-enter:   initial;
+    --floating-dim:     initial;
+    --floating-fade:    initial;
+    --floating-tint:    initial;
 }
 
 [data-surface="translucent"][data-theme="light"],
 [data-surface="translucent"] [data-theme="light"],
 [data-surface="translucent"][data-theme="light"] [data-neutral]:not([data-theme], [data-surface]),
-[data-surface="translucent"] [data-theme="light"] [data-neutral]:not([data-theme], [data-surface]) {
+[data-surface="translucent"] [data-theme="light"] [data-neutral]:not([data-theme], [data-surface]),
+[data-surface="glass"][data-theme="light"],
+[data-surface="glass"] [data-theme="light"],
+[data-surface="glass"][data-theme="light"] [data-neutral]:not([data-theme], [data-surface]),
+[data-surface="glass"] [data-theme="light"] [data-neutral]:not([data-theme], [data-surface]) {
     --surface-background:    var(--static-white-medium);
     --surface-border:        var(--neutral-alpha-medium);
 }
@@ -792,9 +817,64 @@
 [data-surface="translucent"][data-theme="dark"],
 [data-surface="translucent"] [data-theme="dark"],
 [data-surface="translucent"][data-theme="dark"] [data-neutral]:not([data-theme], [data-surface]),
-[data-surface="translucent"] [data-theme="dark"] [data-neutral]:not([data-theme], [data-surface]) {
+[data-surface="translucent"] [data-theme="dark"] [data-neutral]:not([data-theme], [data-surface]),
+[data-surface="glass"][data-theme="dark"],
+[data-surface="glass"] [data-theme="dark"],
+[data-surface="glass"][data-theme="dark"] [data-neutral]:not([data-theme], [data-surface]),
+[data-surface="glass"] [data-theme="dark"] [data-neutral]:not([data-theme], [data-surface]) {
     --surface-background:    var(--static-black-medium);
     --surface-border:        var(--neutral-alpha-medium);
+}
+
+/* Mostly page colour, so a menu's words stay readable over anything: at 84%
+   in light and 80% in dark the weakest text keeps 4.5:1 with solid black or
+   solid white behind the glass. The lit rim and the sheen say it floats. */
+[data-surface="glass"],
+[data-surface="glass"] :is([data-theme], [data-neutral], [data-style-scope]):not([data-surface]) {
+    --floating-surface: color-mix(in srgb, var(--page-background) var(--floating-tint, 80%), transparent);
+    --floating-filter:  blur(0.75rem) saturate(1.6);
+    --floating-overlay: none;
+    --floating-bend:    0.5;
+    /* Entrances. An ancestor at opacity below 1 cuts the panel off from the
+       page behind it, so while an overlay or a menu's wrapper faded in, the
+       glass was clear and frosted over only at the end. In glass the wrapper
+       stays opaque: the overlay fades its colour, the panel its own opacity. */
+    --floating-enter:   1;
+    --floating-dim:     transparent;
+    --floating-fade:    0.2s;
+}
+
+[data-surface="glass"][data-theme="light"],
+[data-surface="glass"] [data-theme="light"]:not([data-surface]),
+[data-theme="light"] [data-surface="glass"]:not([data-theme]) {
+    --floating-tint:   84%;
+    --floating-sheen:  linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 6rem);
+    --floating-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.9), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.4), 0px 2px 6px rgba(0, 0, 0, 0.06), 0px 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-surface="glass"][data-theme="dark"],
+[data-surface="glass"] [data-theme="dark"]:not([data-surface]),
+[data-theme="dark"] [data-surface="glass"]:not([data-theme]) {
+    --floating-tint:   80%;
+    --floating-sheen:  linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 6rem);
+    --floating-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.24), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.05), 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Asked for less transparency or more contrast: solid panels. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    [data-surface="glass"],
+    [data-surface="glass"] :is([data-theme], [data-neutral], [data-style-scope]):not([data-surface]) {
+        --floating-surface: var(--neutral-background-weak);
+        --floating-filter:  none;
+        --floating-bend:    initial;
+    }
+
+    [data-surface="glass"][data-theme],
+    [data-surface="glass"] [data-theme]:not([data-surface]),
+    [data-theme] [data-surface="glass"]:not([data-theme]) {
+        --floating-sheen:  none;
+        --floating-shadow: initial;
+    }
 }
 
 [data-surface="filled"][data-theme="light"],

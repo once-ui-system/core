@@ -197,6 +197,9 @@ function layers(css) {
   const visit = (list, media) => {
     for (const { prelude, body } of list) {
       if (prelude.startsWith("@media")) {
+        // What a person asked their device for (less transparency): an answer
+        // for the browser at runtime, not a value to export.
+        if (prelude.includes("(prefers-")) continue;
         visit(blocks(body), maxWidth(prelude));
         continue;
       }

@@ -39,7 +39,7 @@ type StylePanelSwatchLabels = { shape?: (name: string) => string; scheme?: (name
 type StylePanelSwatchLayout = "wrap" | "scroll"
 // type StylePanelTileLabels: optional strings sample
 type StylePanelValue = { theme?: Theme; border?: BorderStyle; brand?: Schemes | "custom"; accent?: Schemes | "custom"; neutral?: NeutralColor | "custom"; solid?: SolidType; solidStyle?: SolidStyle; surface?: SurfaceStyle; tint?: TintStyle; scaling?: ScalingSize; density?: Density; transition?: TransitionStyle; bodySize?: BodySize; bodyLineHeight?: BodyLineHeight; chartMode?: ChartMode; brandSeed?: string; accentSeed?: string; neutralSeed?: string }
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
 // type ThemeSwitcherLabels: optional strings system dark light
 type TintStyle = "neutral" | "brand" | "accent"

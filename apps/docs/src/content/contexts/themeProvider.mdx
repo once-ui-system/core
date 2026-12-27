@@ -31,7 +31,7 @@ Wrap your app with `ThemeProvider` and pass the style configuration as props.
     solid="contrast" // color | contrast
     solidStyle="flat" // flat | plastic | glow | cartoon
     border="playful" // rounded | playful | conservative | sharp
-    surface="translucent" // filled | translucent
+    surface="translucent" // filled | translucent | glass
     transition="all" // all | micro | macro
     scaling="100" // 90 | 95 | 100 | 105 | 110
     density="normal" // compact | normal | spacious
@@ -92,7 +92,7 @@ export const { style, dataStyle } = defineConfig({
     solid: "contrast", // color | contrast | inverse
     solidStyle: "flat", // flat | plastic | glow | cartoon
     border: "playful", // rounded | playful | conservative | sharp
-    surface: "translucent", // filled | translucent
+    surface: "translucent", // filled | translucent | glass
     transition: "all", // all | micro | macro | none
     scaling: "100", // 90 | 95 | 100 | 105 | 110
     density: "normal", // compact | normal | spacious
@@ -146,6 +146,8 @@ The quickest way to a custom palette is one colour. Give `brandSeed`, `accentSee
 `ThemeInit` generates the scheme on the server and renders it into a `<style>` next to its script, so the page paints with the custom brand colour from the first frame. `ThemeProvider` applies the same values on the client, which is what lets a seed change at runtime, for example in an editor previewing a colour. A seed that cannot be parsed is ignored, and the scheme keeps its default rather than pointing at nothing.
 
 A ramp tuned for a light page often reads wrong on a dark one. Give a scale per theme as `{ light: { … }, dark: { … } }`; a theme you leave out uses the other's, and a seed still fills missing steps. `ThemeInit` renders both, keyed off `data-theme`, so the first paint is right in either theme and a `theme="dark"` section on a light page gets the dark ramp.
+
+`surface` picks the material. `filled` draws opaque surfaces and `translucent` blurs what is behind them. `glass` keeps translucent cards and turns what floats over the page into liquid glass: menus, selects, dialogs, drawers, toasts, `Kbar`, `MegaMenu` and anything of yours with `background="floating"`, such as a header. The rim bends the page behind it in Chromium; other browsers show the same glass without the bend, and people who ask for less transparency or more contrast get solid panels.
 
 The page background and the filled surface (cards, menus, dialogs) take a token or any CSS colour through `pageBackground` and `surfaceBackground`, once for both themes or `{ light, dark }`. A theme you leave out keeps the default: in light mode an off-white page under white surfaces.
 
@@ -420,7 +422,7 @@ and `remove` may return a promise; nothing waits on them.
     ["solid", ["color", "contrast", "inverse"], "contrast"],
     ["solidStyle", ["flat", "plastic", "glow", "cartoon"], "flat"],
     ["border", ["rounded", "playful", "conservative", "sharp"], "playful"],
-    ["surface", ["filled", "translucent"], "filled"],
+    ["surface", ["filled", "translucent", "glass"], "filled"],
     ["tint", ["neutral", "brand", "accent"], "-", "The colour of selected and filled controls. Left out, they stay grey; a control's own tone wins."],
     ["transition", ["all", "micro", "macro", "none"], "all"],
     ["scaling", ["90", "95", "100", "105", "110"], "100", "Left out, density picks it: 95, 100 or 105."],

@@ -1,6 +1,8 @@
+/* Under glass the page stays sharp behind the overlay: the panel bends it, and
+   an overlay with a filter of its own would hide the page from the panel. */
 .overlay {
   animation: fadeIn 0.2s ease-out forwards;
-  backdrop-filter: var(--backdrop-filter);
+  backdrop-filter: var(--floating-overlay, var(--backdrop-filter));
   /* The panel is centred in what is left after the device's safe areas. */
   padding: var(--safe-area-top, 0px) var(--safe-area-right, 0px) var(--safe-area-bottom, 0px)
     var(--safe-area-left, 0px);
@@ -56,22 +58,24 @@
 
 @keyframes fadeIn {
   from {
-    opacity: 0;
+    opacity: var(--floating-enter, 0);
+    background-color: var(--floating-dim, var(--backdrop));
     backdrop-filter: blur(0);
   }
   to {
     opacity: 1;
-    backdrop-filter: var(--backdrop-filter);
+    backdrop-filter: var(--floating-overlay, var(--backdrop-filter));
   }
 }
 
 @keyframes fadeOut {
   from {
     opacity: 1;
-    backdrop-filter: var(--backdrop-filter);
+    backdrop-filter: var(--floating-overlay, var(--backdrop-filter));
   }
   to {
-    opacity: 0;
+    opacity: var(--floating-enter, 0);
+    background-color: var(--floating-dim, var(--backdrop));
     backdrop-filter: blur(0);
   }
 }

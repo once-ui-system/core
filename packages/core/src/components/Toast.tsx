@@ -86,7 +86,7 @@ const Toast = ({
     <Flex
       ref={ref}
       fillWidth
-      background="surface"
+      background="floating"
       radius="l"
       paddingY="12"
       paddingX="20"

@@ -19,8 +19,8 @@ import {
   BORDER_SIDES,
   BORDER_STYLES,
   BORDER_WIDTHS,
-  BREAKPOINTS,
   BREAKPOINT_SIZE_PROPERTIES,
+  BREAKPOINTS,
   BREAKPOINTS_CASCADE,
   belowHeaderValue,
   CURSORS,
@@ -33,8 +33,6 @@ import {
   FONT_SIZES,
   FONT_TYPES,
   FONT_WEIGHTS,
-  TEXT_ALIGNS,
-  TEXT_WRAPS,
   GRID_AUTO_FIT,
   GRID_COLUMNS,
   GRID_ROWS,
@@ -62,6 +60,8 @@ import {
   SPACING_FAMILIES,
   SPACING_TOKENS,
   spacingVar,
+  TEXT_ALIGNS,
+  TEXT_WRAPS,
   TRANSITIONS,
   USER_SELECT,
   WEIGHTS,
@@ -339,6 +339,17 @@ function background() {
       "background-color: var(--surface-background);",
       "backdrop-filter: var(--backdrop-filter);",
     ]),
+    // A panel that floats over the page: the surface, until the surface style
+    // is glass (tokens/theme.scss). `--floating-fill` and `--floating-blur` are
+    // a panel's own look in the other styles. The lit rim has no specificity,
+    // so any shadow of the element's own wins; `shadow` has a rule below that
+    // gives way to it.
+    rule(".floating-background", [
+      "background-color: var(--floating-surface, var(--floating-fill, var(--surface-background)));",
+      "background-image: var(--floating-sheen, none);",
+      "backdrop-filter: var(--floating-filter, var(--floating-blur, var(--backdrop-filter)));",
+    ]),
+    rule(":where(.floating-background)", ["box-shadow: var(--floating-shadow, none);"]),
     rule(".overlay-background", ["background-color: var(--backdrop);"]),
     // `background="transparent"` and `solid="transparent"` are in the prop
     // types and had no class to resolve to, so they fell through to
@@ -501,9 +512,18 @@ function color() {
 }
 
 function shadow() {
-  return SHADOW_SIZES.map((size) =>
+  const out = SHADOW_SIZES.map((size) =>
     rule(`.shadow-${size}`, [`box-shadow: var(--shadow-${size});`]),
-  ).join("\n");
+  );
+  // On a floating panel the glass's lit rim and depth replace it.
+  for (const size of SHADOW_SIZES) {
+    out.push(
+      rule(`.floating-background.shadow-${size}`, [
+        `box-shadow: var(--floating-shadow, var(--shadow-${size}));`,
+      ]),
+    );
+  }
+  return out.join("\n");
 }
 
 function size() {

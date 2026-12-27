@@ -126,7 +126,7 @@
   },
   "StyleProps": {
    "textVariant": "TextVariant",
-   "background": "Colors | ColorAlpha | \"surface\" | \"overlay\" | \"page\" | \"transparent\" | \"gradient\" | `gradient/${number}`",
+   "background": "Colors | ColorAlpha | \"surface\" | \"floating\" | \"overlay\" | \"page\" | \"transparent\" | \"gradient\" | `gradient/${number}`",
    "solid": "Colors | ColorAlpha",
    "borderTop": "Colors | ColorAlpha | \"surface\" | \"transparent\" | boolean",
    "borderRight": "Colors | ColorAlpha | \"surface\" | \"transparent\" | boolean",

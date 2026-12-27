@@ -417,7 +417,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
   options: {
     solid: { color: "Color", inverse: "Inverse", contrast: "Contrast" },
     effect: { flat: "Flat", plastic: "Plastic", glow: "Glow", cartoon: "Cartoon" },
-    surface: { filled: "Filled", translucent: "Translucent" },
+    surface: { filled: "Filled", translucent: "Translucent", glass: "Glass" },
     tint: { neutral: "Neutral", brand: "Brand", accent: "Accent" },
     transition: { all: "All", micro: "Micro", macro: "Macro", none: "None" },
     dataStyle: { categorical: "Categorical", divergent: "Divergent", sequential: "Sequential" },
@@ -461,7 +461,7 @@ const DEFAULT_LABELS: ResolvedLabels = {
     tint: "The colour of selected buttons, the current nav row and slider fills.",
     solid: "What fills a solid button: the colour, its inverse or high contrast.",
     effect: "The finish of solid buttons: flat, plastic, glow or cartoon.",
-    surface: "Filled surfaces, or translucent ones that blur what is behind.",
+    surface: "Filled surfaces, translucent ones that blur what is behind, or glass on what floats.",
     density: "How much room controls and lists take.",
     scaling: "Makes all text and spacing a little smaller or larger.",
     transition: "Which animations play.",
@@ -1522,6 +1522,7 @@ const SurfaceRow = segmentedRow(
   ({ options: { surface } }) => [
     { label: surface.filled, value: "filled" },
     { label: surface.translucent, value: "translucent" },
+    { label: surface.glass, value: "glass" },
   ],
   "filled",
 );

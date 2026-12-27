@@ -3,7 +3,7 @@
    0.96 keeps the sense of where the panel came from at a third of the travel. */
 @keyframes fadeIn {
   from {
-      opacity: 0;
+      opacity: var(--floating-enter, 0);
       transform: scale(0.96);
   }
   to {
@@ -45,10 +45,11 @@
   max-height: 85dvh !important;
   flex-direction: column;
   padding-top: var(--static-space-20);
-  background: var(--neutral-background-weak);
+  background: var(--floating-sheen, none) var(--floating-surface, var(--neutral-background-weak));
+  backdrop-filter: var(--floating-filter, none);
   border: 1px solid var(--neutral-border-medium);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--floating-shadow, var(--shadow-xl));
   animation: sheetIn 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   overscroll-behavior: contain;
 
@@ -58,7 +59,10 @@
       border: none;
       border-radius: 0;
       background: transparent;
+      /* The bend is inline (FloatingGlass); the sheet is the glass here. */
+      backdrop-filter: none !important;
       box-shadow: none;
+      animation: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

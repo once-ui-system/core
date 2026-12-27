@@ -1,6 +1,6 @@
 "use client";
 
-import { type Ref, useEffect, useRef, useState } from "react";
+import { lazy, type Ref, Suspense, useEffect, useRef, useState } from "react";
 import { useLayout } from "../contexts/LayoutProvider.js";
 import { isCursorNode } from "../utils/cursor.js";
 import {
@@ -13,12 +13,17 @@ import { ServerFlex, type ServerFlexProps } from "./ServerFlex.js";
 
 type ClientFlexProps = ServerFlexProps;
 
+// Loaded only by a floating element, so no other layout pays for it.
+const FloatingGlass = lazy(() =>
+  import("../internal/FloatingGlass.js").then((module) => ({ default: module.FloatingGlass })),
+);
+
 const generateBackgroundClass = (
   type: "background" | "solid",
   value: string,
 ): string | undefined => {
   if (value === "transparent") return `transparent-${type}`;
-  if (["surface", "page", "overlay"].includes(value)) return `${value}-${type}`;
+  if (["surface", "floating", "page", "overlay"].includes(value)) return `${value}-${type}`;
   const parts = value.split("-");
   if (parts.includes("alpha")) {
     const [scheme, , weight] = parts;
@@ -157,6 +162,11 @@ const ClientFlex = ({
         {...(follow && { "data-cursor-follow": "" })}
       />
       {follow && <Cursor cursor={cursor} elementRef={elementRef} />}
+      {props.background === "floating" && (
+        <Suspense fallback={null}>
+          <FloatingGlass target={elementRef} />
+        </Suspense>
+      )}
     </>
   );
 };

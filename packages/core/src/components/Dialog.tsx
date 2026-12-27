@@ -321,7 +321,7 @@ const Dialog = ({
             radius="xl"
             topRadius={flush ? "none" : undefined}
             border="neutral-alpha-weak"
-            background="neutral-weak"
+            background="floating"
             {...rest}
           >
             <FocusTrap active={open} restoreFocus={false} className={styles.trap}>
