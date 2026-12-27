@@ -28,7 +28,7 @@ import {
   useTypeahead,
 } from "../internal/menuTree.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
-import { useFloating } from "../internal/useFloating.js";
+import { floatingPosition, useFloating } from "../internal/useFloating.js";
 import { useIsPhone } from "../internal/usePhoneSheet.js";
 import { useSwipeToClose } from "../internal/useSwipeToClose.js";
 import type { CSSUnit, Placement } from "../types.js";
@@ -473,6 +473,16 @@ const DropdownMenu = ({
     whileElementsMounted: autoUpdate,
   });
 
+  // Registered as it mounts, so it is placed before it first paints, and let go
+  // as it unmounts: the next open was placed from the last, removed panel.
+  const setPanel = useCallback(
+    (node: HTMLDivElement | null) => {
+      dropdownRef.current = node;
+      refs.setFloating(node);
+    },
+    [refs],
+  );
+
   /**
    * Where the open animation grows from. The panel scales 0.96 -> 1, so the
    * corner this names stays put while the opposite one travels by 4% of the
@@ -647,7 +657,6 @@ const DropdownMenu = ({
 
       requestAnimationFrame(() => {
         if (dropdownRef.current) {
-          refs.setFloating(dropdownRef.current);
           update();
 
           // A combobox keeps focus in its field and reports its own active
@@ -1299,17 +1308,14 @@ const DropdownMenu = ({
                         zIndex={9}
                         className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
                         minWidth={minWidth}
-                        ref={dropdownRef}
+                        ref={setPanel}
                         style={{
-                          position: strategy,
-                          top: y ?? 0,
-                          left: x ?? 0,
-                          // Floating UI reports 0,0 until it has measured, so the
-                          // panel would otherwise paint once at the edge of the
-                          // positioning context before jumping to the trigger.
-                          // Hidden rather than unmounted: it has to be in the DOM
-                          // to be measured at all.
-                          visibility: isPositioned || asSheet ? "visible" : "hidden",
+                          ...floatingPosition({
+                            x,
+                            y,
+                            strategy,
+                            isPositioned: isPositioned || asSheet,
+                          }),
                           transformOrigin,
                         }}
                         data-role="dropdown-portal"
@@ -1447,14 +1453,14 @@ const DropdownMenu = ({
                       zIndex={9}
                       className={`${asSheet ? styles.sheet : styles.fadeIn} dropdown-portal`}
                       minWidth={minWidth}
-                      ref={dropdownRef}
+                      ref={setPanel}
                       style={{
-                        position: strategy,
-                        top: y ?? 0,
-                        left: x ?? 0,
-                        // See the portal above: hidden until Floating UI has
-                        // measured, so it cannot paint at 0,0 first.
-                        visibility: isPositioned || asSheet ? "visible" : "hidden",
+                        ...floatingPosition({
+                          x,
+                          y,
+                          strategy,
+                          isPositioned: isPositioned || asSheet,
+                        }),
                         transformOrigin,
                       }}
                       data-role="dropdown-portal"

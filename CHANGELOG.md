@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- Opening a `Dropdown` no longer flashes the page's scrollbar for a frame where scrollbars take up room (Chrome on Windows). The panel is placed before it first paints, and a panel still waiting for its place no longer makes the page scrollable. A dropdown opened again after another one could also show for a frame in the wrong place.
+
 ## [3.10.0] - 2026-12-27
 
 A third surface style: with `surface="glass"` everything that floats over the page turns into liquid glass. The app shell's phone header can end with Help, the bell and the avatar, apps can show their drawn wordmark, and the thin scrollbar shows only on hover. Released with foundations 3.10.0, blocks 3.10.0 and native 0.2.0-beta.5; fx stays at 3.8.0 and cli at 0.6.0.
