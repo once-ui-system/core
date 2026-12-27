@@ -2482,6 +2482,11 @@
    "detail": "string | null",
    "connectedAt": "string | null"
   },
+  "InfiniteScrollLabels": {
+   "loading": "!string",
+   "failed": "!string",
+   "retry": "!string"
+  },
   "InteractiveCursor": [
    "default",
    "pointer"
@@ -2806,6 +2811,7 @@
    "combobox": "ComboboxLabels",
    "confirmButton": "Partial<ConfirmButtonLabels>",
    "datePicker": "DatePickerLabels",
+   "infiniteScroll": "Partial<InfiniteScrollLabels>",
    "kbar": "KbarLabels",
    "map": "{ map?: string; zoomIn?: string; zoomOut?: string; unavailable?: string }",
    "mediaLibrary": "Partial<MediaLibraryLabels>",
@@ -6546,6 +6552,7 @@
     "loadMore": "!() => Promise<boolean>",
     "loading": "boolean = false",
     "threshold": "number = 200",
+    "labels": "Partial<InfiniteScrollLabels>",
     "className": "string"
    }
   },

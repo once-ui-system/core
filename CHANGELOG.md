@@ -25,6 +25,7 @@ item (see `ROADMAP.md`, Week 4).
 ### Fixed
 
 - `AccordionGroup` with a `background` or `border` in the `split` and `cards` looks follows the rows' rounded corners, and `gap` no longer pulls the joined rows of `split` apart.
+- `InfiniteScroll` no longer ends the list for good when a page fails to load: it says so and shows a "Try again" button. Its words are `labels`, and follow `locale`.
 
 ## [3.9.1] - 2026-12-26
 

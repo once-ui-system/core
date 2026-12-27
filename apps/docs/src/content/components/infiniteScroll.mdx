@@ -1,7 +1,7 @@
 ---
 title: "InfiniteScroll"
 summary: "The InfiniteScroll component progressively loads content as the visitor scrolls."
-updatedAt: "2025-05-08"
+updatedAt: "2026-12-27"
 docs: "once-ui/components/infiniteScroll.mdx"
 github: "components/InfiniteScroll.tsx"
 navLabel: "InfiniteScroll"
@@ -61,6 +61,10 @@ function InfiniteScrollExample() {
   ]}
 />
 
+## When a page fails
+
+If `loadMore` rejects, the list ends in a short message and a **Try again** button. Nothing loads again until it is pressed, so a server that is down is not asked over and over. Pass `labels` for your own words.
+
 ## API Reference
 
 <PropsTable
@@ -68,9 +72,10 @@ function InfiniteScrollExample() {
   describe={{
     items: "What has been loaded so far.",
     renderItem: "How to render one.",
-    loadMore: "Fetch the next page. Resolve false when there is nothing left.",
+    loadMore: "Fetch the next page. Resolve false when there is nothing left; a rejection shows Try again.",
     loading: "Whether a fetch is in flight.",
     threshold: "How many pixels from the bottom to start loading.",
+    labels: "The words it shows: loading, failed and retry.",
   }}
   content={[
     ["className"],

@@ -120,8 +120,9 @@ const SLICE_MEDIAN = 800;
 // +400 (21 Dec 2026): FillScreen's slice (split pages whose panes scroll alone).
 // +1_000 (24 Dec 2026): QuoteShare's slice.
 // +700 (24 Dec 2026): ReadingProgress' slice.
+// +300 (27 Dec 2026): InfiniteScroll `labels`, there and in LabelsProvider's.
 // +200 (27 Dec 2026): app.json `app.wordmark` and the phone bell, see SLICE_MAX.
-const SLICE_TOTAL = 366_900;
+const SLICE_TOTAL = 367_200;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

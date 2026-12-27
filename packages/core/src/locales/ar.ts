@@ -195,6 +195,11 @@ export const ar: LocaleLabels = {
     linkUrl: "عنوان الرابط",
     apply: "تطبيق",
   },
+  infiniteScroll: {
+    loading: "جارٍ التحميل",
+    failed: "تعذّر تحميل المزيد",
+    retry: "إعادة المحاولة",
+  },
   rowActions: {
     menu: (row) => (row ? `المزيد من الإجراءات: ${row}` : "المزيد من الإجراءات"),
     rename: "إعادة التسمية",
