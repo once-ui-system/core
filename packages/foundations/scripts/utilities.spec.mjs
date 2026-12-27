@@ -315,6 +315,12 @@ export const OVERFLOW_RULES = [
  * The minimal scrollbar, WebKit only — pseudo-elements with no matrix to them,
  * so they are stated rather than looped. They stay in this file because they
  * are what `scrollbar="minimal"` reaches for, alongside the overflow classes.
+ *
+ * With a mouse the thumb shows only while the pointer is over the box, or while
+ * the keyboard focus is on or in it; its room stays, so nothing shifts. The
+ * colour goes through a property on the box because Chromium does not repaint a
+ * thumb whose own rule starts matching on `:hover`. A browser without `:has()`
+ * drops the rule and keeps the thumb visible.
  */
 export const SCROLLBAR_RULES = [
   {
@@ -332,10 +338,15 @@ export const SCROLLBAR_RULES = [
   {
     selector: ".scrollbar-minimal::-webkit-scrollbar-thumb",
     decls: [
-      "background: var(--neutral-alpha-medium);",
+      "background: var(--scrollbar-thumb, var(--neutral-alpha-medium));",
       "transition: var(--transition-micro-medium);",
       "border-radius: var(--radius-full);",
     ],
+  },
+  {
+    media: "(hover: hover)",
+    selector: ".scrollbar-minimal:not(:hover, :focus-visible, :has(:focus-visible))",
+    decls: ["--scrollbar-thumb: var(--static-transparent);"],
   },
   {
     selector: ".scrollbar-minimal::-webkit-scrollbar-thumb:hover",
