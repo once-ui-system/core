@@ -598,6 +598,7 @@
   "AppIdentity": {
    "name": "!string",
    "logo": "string",
+   "wordmark": "string | { light: string; dark: string }",
    "home": "!string"
   },
   "AppIssue": {
@@ -618,7 +619,7 @@
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
    "entry": "AppEntrySpec",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
-   "phone": "{ tabBar: string[]; /** More: `true` a sheet, unset the rail, `false` none. */ more?: boolean; /** * How More opens: `sheet` (default), a bottom sheet of small tiles, or * `launcher`, a page of big tiles with coloured icons and a search field * over the bar. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help then the account: `[\"help\"]` by default. With * `\"account\"` the person's avatar opens the account menu there, so the * app's own header leaves it out. */ topBar?: AppTopBarItem[]; }",
+   "phone": "{ tabBar: string[]; /** More: `true` a sheet, unset the rail, `false` none. */ more?: boolean; /** * How More opens: `sheet` (default), a bottom sheet of small tiles, or * `launcher`, a page of big tiles with coloured icons and a search field * over the bar. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** The rail parts More repeats; all by default. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`, always Help, the bell, then the account: `[\"help\"]` by * default. `\"notifications\"` draws the bell (with the `notifications` * adapter) and `\"account\"` the person's avatar, which opens the account * menu, so the app's own header leaves both out. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
    "billing": "{ /** The plans page (account menu, trial banner). */ plans: string; /** A banner while on a trial or past due. */ banner?: \"trial\" | false; }",
@@ -704,7 +705,7 @@
    "role": "string",
    "translate": "(key: string) => string",
    "badges": "Record<string, number | undefined>",
-   "notifications": "{ unread: number; panel?: ReactNode }",
+   "notifications": "{ unread: number; panel?: ReactNode; href?: string }",
    "onFeedback": "(view: \"feedback\" | \"changelog\") => void",
    "feedbackUnread": "boolean",
    "onSignOut": "() => void",
@@ -771,6 +772,7 @@
   ],
   "AppTopBarItem": [
    "help",
+   "notifications",
    "account"
   ],
   "ArrayBufferLike": [
@@ -946,7 +948,7 @@
    "fullBleed"
   ],
   "AuthManifest": {
-   "app": "!{ name: string; logo?: string; home: string }",
+   "app": "!AppIdentity",
    "auth": "AuthSpec"
   },
   "AuthMascotPose": {
@@ -13021,7 +13023,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "readonly [\"help\", \"account\"]",
+   "type": "readonly [\"help\", \"notifications\", \"account\"]",
    "doc": "What the shell draws at the end of the phone's top bar, after the app's `main.header`."
   },
   "appSlotNames": {

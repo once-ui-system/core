@@ -81,8 +81,8 @@ export default function AppShellProof() {
     () => appSettingsSections({ account: createDemoAccountAdapter({ latency: 0 }) }),
     [],
   );
-  // ?bar=1: an app's own phone top bar (a title and two icons) with the
-  // shell's Help and avatar at its end, on a page that scrolls the window.
+  // ?bar=1: an app's own phone top bar (a title and an icon) with the
+  // shell's Help, bell and avatar at its end, on a page that scrolls the window.
   const [bar] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bar"),
   );
@@ -108,7 +108,7 @@ export default function AppShellProof() {
           : bar && manifest.phone
             ? {
                 ...manifest,
-                phone: { ...manifest.phone, topBar: ["help", "account"] },
+                phone: { ...manifest.phone, topBar: ["help", "notifications", "account"] },
                 slots: { ...manifest.slots, "main.header": "PhoneBar" },
               }
             : manifest,
@@ -177,7 +177,6 @@ export default function AppShellProof() {
                 <Text textVariant="label-strong-m">Fjell</Text>
               </Row>
               <IconButton icon="sparkle" size="m" variant="ghost" tooltip="Assistant" />
-              <IconButton icon="bell" size="m" variant="ghost" tooltip="Notifications" />
             </Row>
           ),
           StorageMeter: (

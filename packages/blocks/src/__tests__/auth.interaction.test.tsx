@@ -40,6 +40,32 @@ const fill = async (label: string, value: string) => {
 afterEach(() => window.history.replaceState(null, "", "/"));
 
 describe("AuthFlow", () => {
+  it("draws the app's wordmark in place of its set name", () => {
+    const m = manifest();
+    m.app = { ...m.app, logo: "/icon.svg", wordmark: { light: "/w-l.svg", dark: "/w-d.svg" } };
+    const { container } = render(<AuthFlow manifest={m} adapter={createDemoAuthAdapter()} />);
+    const brand = screen.getByRole("link", { name: "Halden" });
+    expect(brand.textContent).toBe("");
+    expect([...brand.querySelectorAll("img")].map((img) => img.getAttribute("src"))).toEqual([
+      "/icon.svg",
+      "/w-l.svg",
+      "/w-d.svg",
+    ]);
+    expect(container).not.toBeEmptyDOMElement();
+  });
+
+  it("checks the wordmark in app.json", () => {
+    const errors = (wordmark: unknown) =>
+      checkAppManifest({
+        version: 1,
+        app: { name: "Halden", home: "/home", wordmark },
+        nav: [],
+      }).errors.map((e) => e.path);
+    expect(errors("/w.svg")).not.toContain("app.wordmark");
+    expect(errors({ light: "/l.svg", dark: "/d.svg" })).not.toContain("app.wordmark");
+    expect(errors({ light: "/l.svg" })).toContain("app.wordmark");
+  });
+
   it("signs in with a password, asks for the two-step code, then goes to next", async () => {
     const onSignedIn = vi.fn();
     window.history.replaceState(null, "", "/auth?next=/projects");

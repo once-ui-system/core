@@ -6,6 +6,14 @@ import { Accordion } from "./Accordion";
 import { Column, type FlexProps, Row } from "./Flex";
 import { Icon, type IconName } from "./Icon";
 import { Line } from "./Line";
+import {
+  DEFAULT_ROW_ACTION_LABELS,
+  RenameField,
+  type RowActionLabels,
+  type RowActionProps,
+  RowMenu,
+  useRowActions,
+} from "./RowActions";
 import { Text } from "./Text";
 import { touchSlop } from "./touch";
 
@@ -43,9 +51,16 @@ interface NavStyle {
   variant: NavVariant;
   rail: boolean;
   tabs: boolean;
+  actionLabels: RowActionLabels;
 }
 
-const OUTSIDE: NavStyle = { density: "normal", variant: "solid", rail: true, tabs: false };
+const OUTSIDE: NavStyle = {
+  density: "normal",
+  variant: "solid",
+  rail: true,
+  tabs: false,
+  actionLabels: DEFAULT_ROW_ACTION_LABELS,
+};
 const NavContext = createContext<NavStyle>(OUTSIDE);
 
 /** The look the nearest Nav set, or the defaults outside one. */
@@ -64,6 +79,11 @@ export interface NavProps extends FlexProps {
   variant?: NavVariant;
   /** The vertical line down an open NavGroup. */
   rail?: boolean;
+  /**
+   * The words of the rows' "…" button, Rename option and name field, for
+   * another language. Core takes them from its `locale`.
+   */
+  actionLabels?: Partial<RowActionLabels>;
 }
 
 /**
@@ -77,13 +97,22 @@ export function Nav({
   variant = "solid",
   rail = true,
   direction = "column",
+  actionLabels,
   children,
   ...flex
 }: NavProps) {
   const tabs = direction === "row" || direction === "row-reverse";
   const sizes = DENSITY[density];
   return (
-    <NavContext.Provider value={{ density, variant, rail, tabs }}>
+    <NavContext.Provider
+      value={{
+        density,
+        variant,
+        rail,
+        tabs,
+        actionLabels: { ...DEFAULT_ROW_ACTION_LABELS, ...actionLabels },
+      }}
+    >
       {tabs ? (
         <Row
           role="tablist"
@@ -148,19 +177,32 @@ export function NavSection({ label, action, children, ...column }: NavSectionPro
   );
 }
 
-export interface NavItemProps extends Omit<PressableProps, "children" | "style"> {
+export interface NavItemProps extends Omit<PressableProps, "children" | "style">, RowActionProps {
   label: ReactNode;
   icon?: IconName;
+  /** Any node before the label, after the icon, such as an `Avatar`. Decorative; not drawn on a tab. */
+  prefix?: ReactNode;
   /** The current page (or tab). */
   selected?: boolean;
   /** A pill at the end of the row, or on a tab's icon. A number is a count: 0 hides it, above 9 prints 9+. */
   badge?: number | ReactNode;
   /** A dot, for unread with no number worth showing. */
   indicator?: boolean;
+  /** Any node at the end of the row, after the badge. Decorative; not drawn on a tab. */
+  suffix?: ReactNode;
   disabled?: boolean;
   /** Core's name for `onPress`; both work. */
   onClick?: () => void;
   style?: ViewStyle;
+}
+
+/** A node beside the label that a screen reader skips, so the label alone names the row. */
+function Decorative({ children }: { children: ReactNode }) {
+  return (
+    <Row vertical="center" aria-hidden importantForAccessibility="no-hide-descendants">
+      {children}
+    </Row>
+  );
 }
 
 function Badge({ badge, indicator }: Pick<NavItemProps, "badge" | "indicator">) {
@@ -200,21 +242,37 @@ function Badge({ badge, indicator }: Pick<NavItemProps, "badge" | "indicator">) 
  * Core's `NavItem`: one row of navigation that knows whether it is the
  * current page. Inside a row `Nav` it is a tab: icon over label, the current
  * one in the brand colour.
+ *
+ * `menu` and `onRename` give a row its own actions and a name people can edit
+ * in place. A long press on the row opens the menu too.
  */
 export function NavItem({
   label,
   icon,
+  prefix,
   selected = false,
   badge,
   indicator,
+  suffix,
   disabled = false,
+  menu,
+  onRename,
+  renameValue,
+  renaming,
+  onRenamingChange,
   onPress,
   onClick,
+  onLongPress,
   style,
   ...rest
 }: NavItemProps) {
   const theme = useTheme();
-  const { variant, sizes, tabs } = useNavStyle();
+  const { variant, sizes, tabs, actionLabels } = useNavStyle();
+  const row = useRowActions(
+    { menu, onRename, renameValue, renaming, onRenamingChange },
+    label,
+    actionLabels,
+  );
   const emphasis = variant !== "solid";
   const press = onPress ?? (onClick ? () => onClick() : undefined);
 
@@ -227,6 +285,7 @@ export function NavItem({
         aria-disabled={disabled}
         disabled={disabled}
         onPress={press}
+        onLongPress={onLongPress}
         {...rest}
         style={({ pressed }) => [
           {
@@ -268,7 +327,39 @@ export function NavItem({
 
   const height = theme.space(sizes.height);
   const textTone = emphasis ? (selected ? "neutral-strong" : "neutral-weak") : "neutral-strong";
-  return (
+  const textVariant = `label-${emphasis && selected ? "strong" : "default"}-${sizes.text}` as const;
+  const showsActions = row.hasActions && !disabled;
+  const leading = (
+    <>
+      {icon && (
+        <Icon
+          name={icon}
+          size="xs"
+          onBackground={emphasis && selected ? "neutral-strong" : "neutral-weak"}
+        />
+      )}
+      {prefix && <Decorative>{prefix}</Decorative>}
+    </>
+  );
+
+  if (row.renaming && showsActions) {
+    return (
+      <Row
+        fillWidth
+        minHeight={sizes.height}
+        paddingX={sizes.x}
+        gap={sizes.iconGap}
+        vertical="center"
+        radius="m"
+        background="neutral-alpha-weak"
+      >
+        {leading}
+        <RenameField row={row} textVariant={textVariant} />
+      </Row>
+    );
+  }
+
+  const link = (
     <Pressable
       accessibilityRole="link"
       aria-current={selected ? "page" : undefined}
@@ -277,6 +368,7 @@ export function NavItem({
       disabled={disabled}
       hitSlop={touchSlop(theme, height, Number.POSITIVE_INFINITY)}
       onPress={press}
+      onLongPress={onLongPress ?? (showsActions ? () => row.setMenuOpen(true) : undefined)}
       {...rest}
       style={({ pressed }) => [
         {
@@ -291,24 +383,20 @@ export function NavItem({
           backgroundColor:
             selected && variant !== "minimal"
               ? theme.color("neutral-alpha-medium")
-              : pressed
+              : pressed || row.menuOpen
                 ? theme.color("neutral-alpha-weak")
                 : "transparent",
         } satisfies ViewStyle,
+        // The label and the badge end before the "…" button.
+        showsActions && { flex: 1, paddingRight: theme.space("32") },
         style,
       ]}
     >
       <Row gap={sizes.iconGap} vertical="center" flex={1}>
-        {icon && (
-          <Icon
-            name={icon}
-            size="xs"
-            onBackground={emphasis && selected ? "neutral-strong" : "neutral-weak"}
-          />
-        )}
+        {leading}
         {typeof label === "string" ? (
           <Text
-            textVariant={`label-${emphasis && selected ? "strong" : "default"}-${sizes.text}`}
+            textVariant={textVariant}
             onBackground={textTone}
             numberOfLines={1}
             style={{ flexShrink: 1 }}
@@ -320,13 +408,28 @@ export function NavItem({
         )}
       </Row>
       <Badge badge={badge} indicator={indicator} />
+      {suffix && <Decorative>{suffix}</Decorative>}
     </Pressable>
+  );
+  if (!showsActions) return link;
+  // The menu's button sits beside the row's own, never inside it.
+  return (
+    <Row fillWidth vertical="center">
+      {link}
+      <Row position="absolute" style={{ right: theme.space("4") }}>
+        <RowMenu row={row} />
+      </Row>
+    </Row>
   );
 }
 
-export interface NavGroupProps extends Omit<FlexProps, "children"> {
+export interface NavGroupProps extends Omit<FlexProps, "children">, RowActionProps {
   label: ReactNode;
   icon?: IconName;
+  /** A pill before the chevron, as on a `NavItem`. */
+  badge?: number | ReactNode;
+  /** A dot, for unread with no number worth showing. */
+  indicator?: boolean;
   children: ReactNode;
   /** Open state, when the host owns it. */
   open?: boolean;
@@ -343,15 +446,27 @@ export interface NavGroupProps extends Omit<FlexProps, "children"> {
 export function NavGroup({
   label,
   icon,
+  badge,
+  indicator,
+  menu,
+  onRename,
+  renameValue,
+  renaming,
+  onRenamingChange,
   children,
   open,
   defaultOpen = false,
   onOpenChange,
   selected = false,
   testID,
-  ...row
+  ...flex
 }: NavGroupProps) {
-  const { variant, rail, sizes } = useNavStyle();
+  const { variant, rail, sizes, actionLabels } = useNavStyle();
+  const row = useRowActions(
+    { menu, onRename, renameValue, renaming, onRenamingChange },
+    label,
+    actionLabels,
+  );
   const emphasis = variant !== "solid";
   const [own, setOwn] = useState(defaultOpen);
   const isOpen = open ?? own;
@@ -359,33 +474,44 @@ export function NavGroup({
     if (open === undefined) setOwn(!isOpen);
     onOpenChange?.(!isOpen);
   };
+  const textVariant = `label-${emphasis && selected ? "strong" : "default"}-${sizes.text}` as const;
   return (
     <Row
       fillWidth
       radius="m"
       background={(isOpen || selected) && variant !== "minimal" ? "neutral-alpha-weak" : undefined}
-      {...row}
+      {...flex}
     >
       <Accordion
         open={isOpen}
         onOpenChange={toggle}
         testID={testID}
+        toggleOnHeaderClick={!row.renaming}
+        action={row.hasActions && !row.renaming ? <RowMenu row={row} /> : undefined}
         size={sizes.text === "s" ? "s" : "m"}
         headerProps={{ paddingLeft: sizes.x, minHeight: sizes.height }}
         contentProps={{ paddingTop: "4", paddingBottom: "8" }}
         title={
           <Row fillWidth gap={sizes.iconGap} vertical="center">
             {icon && <Icon name={icon} onBackground="neutral-weak" size="xs" />}
-            {typeof label === "string" ? (
-              <Text
-                textVariant={`label-${emphasis && selected ? "strong" : "default"}-${sizes.text}`}
-                onBackground={emphasis && !selected ? "neutral-weak" : "neutral-strong"}
-              >
-                {label}
-              </Text>
+            {row.renaming ? (
+              <RenameField row={row} textVariant={textVariant} />
             ) : (
-              label
+              <Row flex={1}>
+                {typeof label === "string" ? (
+                  <Text
+                    textVariant={textVariant}
+                    onBackground={emphasis && !selected ? "neutral-weak" : "neutral-strong"}
+                    numberOfLines={1}
+                  >
+                    {label}
+                  </Text>
+                ) : (
+                  label
+                )}
+              </Row>
             )}
+            {!row.renaming && <Badge badge={badge} indicator={indicator} />}
           </Row>
         }
       >

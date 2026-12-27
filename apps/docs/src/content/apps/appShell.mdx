@@ -68,7 +68,7 @@ versioned (`"version": 1`) and a newer major is refused rather than misread.
 `once-ui app example` prints a complete one (Aveiro's rail for the demo brand
 Fjell) to start from.
 
-- `app`: `name`, `logo` (an image path; left out, the name's monogram) and `home`.
+- `app`: `name`, `logo` (an image path; left out, the name's monogram), `wordmark` (the name as artwork, shown beside the mark on the shell and the sign-in screens: one path, or `{ light, dark }`; left out, the name is set as text) and `home`.
 - `roles`: Roles from lowest to highest, for `role` on nav rows.
 - `workspaces`: `route`, the path segment the switcher swaps (`/{workspace}`), and `create`, where people make a new one.
 - `auth`: `signIn`, `protect` (routes that need a session) and `onboarding`, plus the sign-in flow [AuthFlow](/apps/authFlow) draws.
@@ -110,7 +110,7 @@ into the person's language.
 - `onScroll`: Scrolling down: `shrink` (default), `hide` or `none`.
 - `pullToRefresh`: Pull down to reload: the `onRefresh` adapter (`router.refresh`), else the page.
 - `moreFoot`: What More repeats under its tiles from the rail (`workspace`, `rail`, `nav.foot` items); everything by default.
-- `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`: `["help"]` by default, `["help", "account"]` for Help then the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
+- `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`: `["help"]` by default, always in the order Help, bell, avatar. Add `"notifications"` for the bell, which opens the `notifications` adapter's `panel` or, without one, links to its `href`, and `"account"` for the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the bell and the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
 
 ## Appearance
 

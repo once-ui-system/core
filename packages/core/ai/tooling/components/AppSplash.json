@@ -29,6 +29,7 @@
   "AppIdentity": {
    "name": "!string",
    "logo": "string",
+   "wordmark": "string | { light: string; dark: string }",
    "home": "!string"
   },
   "AppSplashKind": [

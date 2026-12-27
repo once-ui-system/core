@@ -17,6 +17,16 @@ item (see `ROADMAP.md`, Week 4).
 
 - `surface="glass"`: a third surface style beside `filled` and `translucent`. Cards and panels look as they do with `translucent`; what floats over the page turns into liquid glass: Dropdown, Select, ContextMenu, Submenu, Dialog, Drawer, Toast, Kbar, MegaMenu, QuoteShare and a hovered Sidebar or Nav rail. Chromium bends the page at the rim; Safari and Firefox show the same glass without the bend. The tint keeps text at 4.5:1 whatever is behind, and people who ask for less transparency or more contrast get solid panels. The other two styles look as before. StylePanel's Surface row has the option.
 - `background="floating"` on Flex, Row, Column and Grid: for a header or toolbar of your own that floats over the page. It is the plain surface, and glass when the app's surface style is `glass`.
+- blocks' `AppShell` can draw the notification bell on phones, between Help and the avatar: add `"notifications"` to `phone.topBar` and drop the bell from your own `main.header`. The `notifications` adapter takes `href` for an app whose bell opens a page instead of a `panel`, in the rail too.
+- `app.wordmark` in blocks' `app.json` (one path, or `{ light, dark }`): the shell and the sign-in screens show the drawn wordmark beside the mark instead of setting the name as text.
+
+### Changed
+
+- On phones the avatar in blocks' `AppShell` top bar ends in line with the page's cards; it sat 4px further in.
+
+### Fixed
+
+- `AccordionGroup` with a `background` or `border` in the `split` and `cards` looks follows the rows' rounded corners, and `gap` no longer pulls the joined rows of `split` apart.
 
 ## [3.9.1] - 2026-12-26
 

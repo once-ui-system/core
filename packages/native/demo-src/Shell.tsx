@@ -7,11 +7,13 @@ import {
   Column,
   Drawer,
   Heading,
+  Icon,
   IconButton,
   Nav,
   NavGroup,
   NavItem,
   NavSection,
+  Option,
   Row,
   Tag,
   Text,
@@ -32,6 +34,40 @@ const BOOKINGS = [
   { time: "13:00", name: "Bence Szabó", party: 4, status: "Pending" },
   { time: "19:30", name: "Dóra Nagy", party: 6, status: "Pending" },
 ];
+
+const LISTS = [
+  { id: "vip", name: "Regulars", count: 12 },
+  { id: "window", name: "Window tables on Friday evening", count: 0 },
+];
+
+/** Saved lists people name themselves: a "…" menu on every row, renamed in place. */
+function Lists() {
+  const [group, setGroup] = useState("Guest lists");
+  const [lists, setLists] = useState(LISTS);
+  return (
+    <NavGroup icon="folder" label={group} defaultOpen onRename={setGroup}>
+      {lists.map((list) => (
+        <NavItem
+          key={list.id}
+          label={list.name}
+          badge={list.count}
+          onRename={(name) =>
+            setLists((all) => all.map((l) => (l.id === list.id ? { ...l, name } : l)))
+          }
+          menu={
+            <Option
+              value="delete"
+              label="Delete"
+              danger
+              prefix={<Icon name="trash" size="xs" onBackground="danger-weak" />}
+              onPress={() => setLists((all) => all.filter((l) => l.id !== list.id))}
+            />
+          }
+        />
+      ))}
+    </NavGroup>
+  );
+}
 
 /** An app shell: a header, a drawer menu and a bottom tab bar, from Nav and Drawer. */
 export function Shell({ drawer = false }: { drawer?: boolean }) {
@@ -112,6 +148,7 @@ export function Shell({ drawer = false }: { drawer?: boolean }) {
             <NavItem icon="inbox" label="Messages" indicator />
           </NavSection>
           <NavSection label="Settings">
+            <Lists />
             <NavGroup icon="settings" label="Venue settings" defaultOpen>
               <NavItem label="Opening hours" />
               <NavItem label="Tables" />
