@@ -13,6 +13,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
+
+### Changed
+
+- A selected block in `Scrubber` is filled with a stronger step of its own soft colour, in both themes. It was near navy in dark mode, and paler than the blocks around it in light mode.
+
 ### Fixed
 
 - Opening a `Dropdown` no longer flashes the page's scrollbar for a frame where scrollbars take up room (Chrome on Windows). The panel is placed before it first paints, and a panel still waiting for its place no longer makes the page scrollable. A dropdown opened again after another one could also show for a frame in the wrong place.
