@@ -13,6 +13,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-27
+
+A third surface style: with `surface="glass"` everything that floats over the page turns into liquid glass. The app shell's phone header can end with Help, the bell and the avatar, apps can show their drawn wordmark, and the thin scrollbar shows only on hover. Released with foundations 3.10.0, blocks 3.10.0 and native 0.2.0-beta.5; fx stays at 3.8.0 and cli at 0.6.0.
+
+**Check when you upgrade:** scrolling boxes show their thin scrollbar only on hover or keyboard focus. `scrollbar="default"` gives a box the browser's own.
+
 ### Added
 
 - `surface="glass"`: a third surface style beside `filled` and `translucent`. Cards and panels look as they do with `translucent`; what floats over the page turns into liquid glass: Dropdown, Select, ContextMenu, Submenu, Dialog, Drawer, Toast, Kbar, MegaMenu, QuoteShare and a hovered Sidebar or Nav rail. Chromium bends the page at the rim; Safari and Firefox show the same glass without the bend. The tint keeps text at 4.5:1 whatever is behind, and people who ask for less transparency or more contrast get solid panels. The other two styles look as before. StylePanel's Surface row has the option.
@@ -29,6 +35,13 @@ item (see `ROADMAP.md`, Week 4).
 
 - `AccordionGroup` with a `background` or `border` in the `split` and `cards` looks follows the rows' rounded corners, and `gap` no longer pulls the joined rows of `split` apart.
 - `InfiniteScroll` no longer ends the list for good when a page fails to load: it says so and shows a "Try again" button. Its words are `labels`, and follow `locale`.
+
+### Native 0.2.0-beta.5
+
+- `NavItem` and `NavGroup` take `menu` and rename in place (`onRename`, `renameValue`, `renaming`, `onRenamingChange`), as on the web: a "…" button on the row, and a long press on an item. `Nav` takes `actionLabels` for the words.
+- `Accordion` takes `action`, `NavItem` takes `prefix` and `suffix`, `NavGroup` takes `badge` and `indicator`.
+- `surface="glass"` is accepted and drawn as `translucent`.
+- `Input` and `ChatComposer` no longer show Chrome's focus ring inside their own border on react-native-web.
 
 ## [3.9.1] - 2026-12-26
 
