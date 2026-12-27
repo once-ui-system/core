@@ -6,6 +6,13 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 - loadMore: () => Promise<boolean>
 - loading?: boolean = false
 - threshold?: number = 200
+- labels?: Partial<InfiniteScrollLabels>
 - className?: string
+
+## Types
+
+```ts
+type InfiniteScrollLabels = { loading: string; failed: string; retry: string }
+```
 
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

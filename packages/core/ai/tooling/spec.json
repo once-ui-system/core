@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
  "version": "3.9.1",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -2480,6 +2480,11 @@
    "detail": "string | null",
    "connectedAt": "string | null"
   },
+  "InfiniteScrollLabels": {
+   "loading": "!string",
+   "failed": "!string",
+   "retry": "!string"
+  },
   "InteractiveCursor": [
    "default",
    "pointer"
@@ -2804,6 +2809,7 @@
    "combobox": "ComboboxLabels",
    "confirmButton": "Partial<ConfirmButtonLabels>",
    "datePicker": "DatePickerLabels",
+   "infiniteScroll": "Partial<InfiniteScrollLabels>",
    "kbar": "KbarLabels",
    "map": "{ map?: string; zoomIn?: string; zoomOut?: string; unavailable?: string }",
    "mediaLibrary": "Partial<MediaLibraryLabels>",
@@ -6544,6 +6550,7 @@
     "loadMore": "!() => Promise<boolean>",
     "loading": "boolean = false",
     "threshold": "number = 200",
+    "labels": "Partial<InfiniteScrollLabels>",
     "className": "string"
    }
   },

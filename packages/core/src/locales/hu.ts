@@ -194,6 +194,11 @@ export const hu: LocaleLabels = {
     linkUrl: "Hivatkozás címe",
     apply: "Alkalmaz",
   },
+  infiniteScroll: {
+    loading: "Betöltés",
+    failed: "A továbbiak betöltése nem sikerült",
+    retry: "Újra",
+  },
   rowActions: {
     menu: (row) => (row ? `${row}: további műveletek` : "További műveletek"),
     rename: "Átnevezés",

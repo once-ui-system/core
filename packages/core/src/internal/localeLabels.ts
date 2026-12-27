@@ -7,6 +7,7 @@ import type { ColorPickerLabels } from "../components/ColorPicker.js";
 import type { ComboboxLabels } from "../components/Combobox.js";
 import type { ConfirmButtonLabels } from "../components/ConfirmButton.js";
 import type { DatePickerLabels } from "../components/DatePicker.js";
+import type { InfiniteScrollLabels } from "../components/InfiniteScroll.js";
 import type { OTPInputLabels } from "../components/OTPInput.js";
 import type { PaginationLabels } from "../components/Pagination.js";
 import type { PhotoViewerLabels } from "../components/PhotoViewer.js";
@@ -48,6 +49,7 @@ export interface LocaleLabels {
   confirmButton?: Partial<ConfirmButtonLabels>;
   /** DatePicker, and DateInput and DateRangeInput through it. */
   datePicker?: DatePickerLabels;
+  infiniteScroll?: Partial<InfiniteScrollLabels>;
   kbar?: KbarLabels;
   /** Written out, not imported: the map's module reaches maplibre-gl, an optional peer. */
   map?: { map?: string; zoomIn?: string; zoomOut?: string; unavailable?: string };
