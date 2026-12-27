@@ -614,12 +614,12 @@ longer needs to.
 takes `@once-ui-system/core` (and React 19) as a peer and depends on nothing
 core does not already bring (`clsx`), and core no longer carries their code, so
 an app that renders no effect ships none of it. Add the ones your app imports
-from, at core's version (3.0 ships on the `next` tag first):
+from, at core's version:
 
 ```sh
-npm install @once-ui-system/core@next @once-ui-system/fx@next @once-ui-system/blocks@next
+npm install @once-ui-system/core@latest @once-ui-system/fx@latest @once-ui-system/blocks@latest
 # or
-pnpm add @once-ui-system/core@next @once-ui-system/fx@next @once-ui-system/blocks@next
+pnpm add @once-ui-system/core@latest @once-ui-system/fx@latest @once-ui-system/blocks@latest
 ```
 
 fx and blocks take `@once-ui-system/core` `^3.0.0-0` as a peer, which a 3.0
