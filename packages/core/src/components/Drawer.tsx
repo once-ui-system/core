@@ -239,7 +239,7 @@ const Drawer = ({
           aria-labelledby={title !== undefined ? titleId : undefined}
           aria-describedby={description !== undefined ? descriptionId : undefined}
           position="fixed"
-          background="neutral-weak"
+          background="floating"
           border="neutral-medium"
           radius="xl"
           shadow="xl"

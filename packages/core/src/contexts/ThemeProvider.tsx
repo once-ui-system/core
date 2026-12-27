@@ -28,7 +28,12 @@ export type SolidType = "color" | "contrast" | "inverse";
 export type SolidStyle = "flat" | "plastic" | "glow" | "cartoon";
 /** Every corner style tokens.css ships a `[data-border]` mapping for. */
 export type BorderStyle = "rounded" | "playful" | "conservative" | "sharp";
-export type SurfaceStyle = "filled" | "translucent";
+/**
+ * `"filled"` draws opaque surfaces, `"translucent"` blurs what is behind them.
+ * `"glass"` keeps translucent cards and turns what floats (menus, dialogs,
+ * drawers, toasts, `background="floating"`) into liquid glass.
+ */
+export type SurfaceStyle = "filled" | "translucent" | "glass";
 /**
  * The colour selected and filled controls take: `data-tint`. `"neutral"` is
  * the grey every control has without one.

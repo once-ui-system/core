@@ -11,6 +11,16 @@
   backdrop-filter: var(--backdrop-filter);
 }
 
+.floating-background {
+  background-color: var(--floating-surface, var(--floating-fill, var(--surface-background)));
+  background-image: var(--floating-sheen, none);
+  backdrop-filter: var(--floating-filter, var(--floating-blur, var(--backdrop-filter)));
+}
+
+:where(.floating-background) {
+  box-shadow: var(--floating-shadow, none);
+}
+
 .overlay-background {
   background-color: var(--backdrop);
 }

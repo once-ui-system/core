@@ -43,7 +43,7 @@ type StylePanelSwatchLabels = { shape?: (name: string) => string; scheme?: (name
 type StylePanelSwatchLayout = "wrap" | "scroll"
 // type StylePanelTileLabels: optional strings sample
 type StylePanelVisibility = { page?: { section?: boolean; theme?: boolean; shape?: boolean }; color?: { section?: boolean; brand?: boolean; accent?: boolean; neutral?: boolean; tint?: boolean; }; solidStyle?: { section?: boolean; solid?: boolean; effect?: boolean }; bodyText?: { section?: boolean; size?: boolean; lineHeight?: boolean }; advanced?: { section?: boolean; surface?: boolean; density?: boolean; scaling?: boolean; dataStyle?: boolean; transition?: boolean; } }
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 // type ThemeSwitcherLabels: optional strings system dark light
 type TintStyle = "neutral" | "brand" | "accent"
 type TransitionStyle = "none" | "all" | "micro" | "macro"

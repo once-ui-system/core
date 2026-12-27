@@ -432,7 +432,7 @@ Mixins: LeafProps.
 
 ### StyleProps
 - textVariant?: TextVariant
-- background?: Colors | ColorAlpha | "surface" | "overlay" | "page" | "transparent" | "gradient" | `gradient/${number}`
+- background?: Colors | ColorAlpha | "surface" | "floating" | "overlay" | "page" | "transparent" | "gradient" | `gradient/${number}`
 - solid?: Colors | ColorAlpha
 - borderTop, borderRight, borderBottom, borderLeft, borderX, borderY, border?: Colors | ColorAlpha | "surface" | "transparent" | boolean
 - borderStyle?: "solid" | "dashed"
@@ -526,7 +526,7 @@ type Speed = number | "medium" | "slow" | "fast"
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
 type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
 type TextBreakpointHide = { hide?: boolean }
 type TextType = "body" | "code" | "label" | "display" | "heading"

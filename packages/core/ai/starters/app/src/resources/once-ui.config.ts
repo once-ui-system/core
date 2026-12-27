@@ -12,7 +12,7 @@ export const style: OnceUIStyleConfig = {
   solid: "contrast", // primary buttons: color = brand colour, contrast = black/white whatever the brand, inverse
   solidStyle: "flat", // flat | plastic
   border: "playful", // rounded | playful | conservative
-  surface: "filled", // filled | translucent
+  surface: "filled", // filled | translucent | glass
   transition: "all", // all | micro | macro
   scaling: "100", // 90 | 95 | 100 | 105 | 110
 };

@@ -2,6 +2,7 @@
 
 import { type Ref, useEffect, useRef, useState } from "react";
 import { useLayout } from "../contexts/LayoutProvider.js";
+import { FloatingGlass } from "../internal/FloatingGlass.js";
 import { isCursorNode } from "../utils/cursor.js";
 import {
   applyBreakpointStyle,
@@ -18,7 +19,7 @@ const generateBackgroundClass = (
   value: string,
 ): string | undefined => {
   if (value === "transparent") return `transparent-${type}`;
-  if (["surface", "page", "overlay"].includes(value)) return `${value}-${type}`;
+  if (["surface", "floating", "page", "overlay"].includes(value)) return `${value}-${type}`;
   const parts = value.split("-");
   if (parts.includes("alpha")) {
     const [scheme, , weight] = parts;
@@ -157,6 +158,7 @@ const ClientFlex = ({
         {...(follow && { "data-cursor-follow": "" })}
       />
       {follow && <Cursor cursor={cursor} elementRef={elementRef} />}
+      {props.background === "floating" && <FloatingGlass target={elementRef} />}
     </>
   );
 };

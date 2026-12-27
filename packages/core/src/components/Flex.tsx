@@ -30,6 +30,9 @@ const FlexImpl = ({
     // rather than after an effect.
     if ([xl, l, m, s, xs].some((bp) => bp && !isClassExpressible(bp))) return true;
 
+    // Floating: under the glass surface style its rim bends the backdrop.
+    if (rest.background === "floating") return true;
+
     // Dynamic styles require client-side
     if (style && typeof style === "object" && Object.keys(style as Record<string, any>).length > 0)
       return true;

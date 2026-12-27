@@ -4412,6 +4412,7 @@
    "callback": "string"
   },
   "SurfaceStyle": [
+   "glass",
    "filled",
    "translucent"
   ],

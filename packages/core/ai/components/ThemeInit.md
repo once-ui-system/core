@@ -24,7 +24,7 @@ type SchemeScaleByTheme = { light?: SchemeScale; dark?: SchemeScale }
 // type Schemes is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan
 type SolidStyle = "flat" | "glow" | "plastic" | "cartoon"
 type SolidType = "color" | "contrast" | "inverse"
-type SurfaceStyle = "filled" | "translucent"
+type SurfaceStyle = "glass" | "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }
 type ThemeInitAttributeConfig = { theme: string; brand: string; accent: string; neutral: string; solid: string; "solid-style": string; border: string; surface: string; transition: string; scaling: string; "viz-style": string }

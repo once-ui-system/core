@@ -157,6 +157,7 @@
    "inverse"
   ],
   "SurfaceStyle": [
+   "glass",
    "filled",
    "translucent"
   ],

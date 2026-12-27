@@ -2379,6 +2379,14 @@
     },
     {
       "when": {
+        "surface": "glass"
+      },
+      "tokens": {
+        "backdrop-filter": "blur(1rem)"
+      }
+    },
+    {
+      "when": {
         "surface": "translucent",
         "theme": "light"
       },
@@ -2390,6 +2398,26 @@
     {
       "when": {
         "surface": "translucent",
+        "theme": "light"
+      },
+      "tokens": {
+        "surface-background": "{static-white-medium}",
+        "surface-border": "{neutral-alpha-medium}"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
+        "theme": "light"
+      },
+      "tokens": {
+        "surface-background": "{static-white-medium}",
+        "surface-border": "{neutral-alpha-medium}"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
         "theme": "light"
       },
       "tokens": {
@@ -2415,6 +2443,62 @@
       "tokens": {
         "surface-background": "{static-black-medium}",
         "surface-border": "{neutral-alpha-medium}"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
+        "theme": "dark"
+      },
+      "tokens": {
+        "surface-background": "{static-black-medium}",
+        "surface-border": "{neutral-alpha-medium}"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
+        "theme": "dark"
+      },
+      "tokens": {
+        "surface-background": "{static-black-medium}",
+        "surface-border": "{neutral-alpha-medium}"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass"
+      },
+      "tokens": {
+        "floating-surface": "color-mix(in srgb, var(--page-background) var(--floating-tint, 80%), transparent)",
+        "floating-filter": "blur(0.75rem) saturate(1.6)",
+        "floating-overlay": "none",
+        "floating-bend": 0.5,
+        "floating-enter": 1,
+        "floating-dim": "transparent",
+        "floating-fade": "0.2s"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
+        "theme": "light"
+      },
+      "tokens": {
+        "floating-tint": "84%",
+        "floating-sheen": "linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 6rem)",
+        "floating-shadow": "inset 0px 1px 0px rgba(255, 255, 255, 0.9), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.4), 0px 2px 6px rgba(0, 0, 0, 0.06), 0px 12px 32px rgba(0, 0, 0, 0.12)"
+      }
+    },
+    {
+      "when": {
+        "surface": "glass",
+        "theme": "dark"
+      },
+      "tokens": {
+        "floating-tint": "80%",
+        "floating-sheen": "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 6rem)",
+        "floating-shadow": "inset 0px 1px 0px rgba(255, 255, 255, 0.24), inset 0px 0px 0px 1px rgba(255, 255, 255, 0.05), 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 12px 32px rgba(0, 0, 0, 0.45)"
       }
     },
     {

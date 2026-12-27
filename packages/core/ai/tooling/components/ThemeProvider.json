@@ -162,6 +162,7 @@
    "remove": "(key: string) => void | Promise<void>"
   },
   "SurfaceStyle": [
+   "glass",
    "filled",
    "translucent"
   ],
