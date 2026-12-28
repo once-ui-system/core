@@ -1,0 +1,32 @@
+{
+ "name": "NotificationRow",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A tinted icon, what happened, when, and whether it is still unread.",
+ "mixins": [],
+ "props": {
+  "icon": "!IconName",
+  "tone": "NotificationTone = \"neutral\"",
+  "title": "!ReactNode",
+  "description": "ReactNode",
+  "time": "!ReactNode",
+  "timeTitle": "string",
+  "unread": "boolean = false",
+  "status": "ReactNode",
+  "actions": "ReactNode",
+  "onOpen": "() => void",
+  "href": "string",
+  "onArchive": "() => void",
+  "onRestore": "() => void",
+  "divided": "boolean = false",
+  "labels": "Partial<NotificationRowLabels>",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "NotificationRowLabels": "{ archive: string; restore: string; unread: string }",
+  "NotificationTone": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\""
+ }
+}

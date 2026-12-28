@@ -5,6 +5,7 @@
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
  "components": {
   "Accordion": {"purpose":"A header that shows and hides the content under it."},
+  "AccordionGroup": {"purpose":"Questions and answers, or any rows that open one at a time."},
   "Avatar": {"purpose":"An image, or initials on a neutral circle."},
   "AvatarGroup": {"purpose":"Overlapping stack of avatars with a limit and an overflow count"},
   "Banner": {"purpose":"A full-width strip on the brand's solid colour, for a notice above a screen."},
@@ -65,6 +66,9 @@
   "NavGroup": {"purpose":"A collapsible set of NavItems, indented behind a rail."},
   "NavItem": {"purpose":"One row of navigation that knows whether it is the current page."},
   "NavSection": {"purpose":"A titled block of rows, its heading small and dim."},
+  "NotificationBell": {"purpose":"A header's bell with an unread dot."},
+  "NotificationPanel": {"purpose":"Notifications grouped by day, with loading, empty and error states, a header (title, unread count, Mark all as read) and a footer (View all)."},
+  "NotificationRow": {"purpose":"A tinted icon, what happened, when, and whether it is still unread."},
   "NumberInput": {"purpose":"An `Input` for a number, with − and + buttons that step it by `step` within `min` and `max`."},
   "OTPInput": {"purpose":"One field per digit of a one-time code."},
   "Option": {"purpose":"One row of a list to pick from."},

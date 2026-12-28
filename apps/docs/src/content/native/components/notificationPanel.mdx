@@ -1,0 +1,163 @@
+---
+title: "NotificationPanel"
+summary: "A notification center for React Native: a bell that opens a bottom sheet, a list grouped by day, and rows to open, answer or archive."
+updatedAt: "2026-12-28"
+docs: "once-ui/native/components/notificationPanel.mdx"
+github: "packages/native/src/components/NotificationPanel.tsx"
+navLabel: "NotificationPanel"
+navIcon: "components"
+status: "unreleased"
+---
+
+Three components make a notification center. `NotificationBell` is the header's bell with an unread dot, and opens its panel as a bottom sheet. `NotificationPanel` is the list with its header, day groups, footer, and loading, empty and error states. `NotificationRow` is one notification. The names and props are the ones [on the web](/apps/notificationCenter).
+
+## In a header
+
+Give the panel your entries. Each has an `id`, a `date` for its day group, and the row's own props. The time is yours to word.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { NotificationBell, NotificationPanel, Row, Heading } from "@once-ui-system/native";
+
+export function Header({ notifications, markAllRead, open }) {
+  const unread = notifications?.filter((n) => !n.readAt).length ?? 0;
+  return (
+    <Row fillWidth horizontal="between" vertical="center">
+      <Heading textVariant="heading-strong-xl">Today</Heading>
+      <NotificationBell unreadCount={unread} ring={unread}>
+        <NotificationPanel
+          entries={
+            notifications?.map((n) => ({
+              id: n.id,
+              date: n.createdAt,
+              icon: "message",
+              title: n.title,
+              time: n.ago,
+              unread: !n.readAt,
+              onOpen: () => open(n),
+            })) ?? null
+          }
+          unreadCount={unread}
+          onMarkAllRead={markAllRead}
+        />
+      </NotificationBell>
+    </Row>
+  );
+}`,
+    language: "tsx",
+    label: "Header.tsx"
+  }
+]} />
+
+The sheet closes before a row's `onOpen` or the panel's `onViewAll` runs, so the screen they open is in view. The bell rings when `ring` changes, and holds still when the device reduces motion.
+
+## On a screen
+
+Without a bell the panel has no close button and no height limit. Put it in a [Scroller](/native/components/scroller).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { NotificationPanel, Scroller } from "@once-ui-system/native";
+
+export function Notifications({ entries, error, reload }) {
+  return (
+    <Scroller direction="column">
+      <NotificationPanel entries={entries} error={error} onRetry={reload} header={false} />
+    </Scroller>
+  );
+}`,
+    language: "tsx",
+    label: "Notifications.tsx"
+  }
+]} />
+
+`entries` is `null` while loading and `[]` when there is nothing. `empty` takes an icon, a title, or a `visual` such as your mascot.
+
+## Answering in place
+
+`actions` holds buttons under the row, and `status` says how it was settled.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Button, NotificationRow, Tag } from "@once-ui-system/native";
+
+export function Invite({ accepted, accept, decline }) {
+  return (
+    <NotificationRow
+      icon="person"
+      tone="brand"
+      title="Ingrid Moen invited you to Fjell Climbing"
+      time="5 min ago"
+      unread={!accepted}
+      status={accepted && <Tag tone="success" size="s" label="Accepted" />}
+      actions={
+        !accepted && (
+          <>
+            <Button size="s" label="Accept" onPress={accept} />
+            <Button size="s" variant="secondary" label="Decline" onPress={decline} />
+          </>
+        )
+      }
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Invite.tsx"
+  }
+]} />
+
+## Differences from the web
+
+- The bell always opens a bottom sheet, so it has no `placement` or `width`. The default header gets a close button in it.
+- `href` and `viewAllHref` open a URL outside the app. A screen of yours goes in `onOpen` and `onViewAll`.
+- `timeTitle` is what a screen reader says in place of `time`, since a phone has no hover.
+
+## API reference
+
+### NotificationBell
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | | What opens: a NotificationPanel. Required. |
+| `unreadCount` | `number` | `0` | Shows the dot, and is read out after the label. |
+| `label` | `string` | `"Notifications"` | The bell's name. |
+| `unreadLabel` | `(count: number) => string` | `"3 unread"` | How the count is read out. |
+| `ring` | `number \| string` | | The bell rings when this changes. |
+| `variant` | `"secondary" \| "tertiary" \| "ghost"` | `"secondary"` | The button's look. |
+| `open`, `onOpenChange` | `boolean`, `(open: boolean) => void` | | The open state, controlled. |
+
+### NotificationPanel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `entries` | `NotificationEntry[] \| null` | | The list, or `null` while loading. Required. |
+| `error`, `onRetry` | `string \| null`, `() => void` | | The error state and its Retry button. |
+| `header` | `ReactNode \| false` | | Replaces the default header; `false` draws none. |
+| `unreadCount`, `onMarkAllRead` | `number`, `() => void` | `0` | The default header's count and button. |
+| `footer` | `ReactNode` | | Replaces the default footer. |
+| `onViewAll`, `viewAllHref` | `() => void`, `string` | | Either draws a View all button. |
+| `grouped` | `boolean` | `true` | Groups under Today, Yesterday, This week and Earlier. |
+| `maxHeight` | `number \| "20rem"` | | Caps the list, which then scrolls on its own. 60% of the screen in a bell. |
+| `skeletonRows` | `number` | `3` | Placeholder rows while loading. |
+| `empty` | `{ icon, visual, title }` | | The empty state. |
+| `labels` | `Partial<NotificationPanelLabels>` | English | Every word the panel and its rows say. |
+
+### NotificationRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | `IconName` | | Required. |
+| `tone` | `"neutral" \| "brand" \| "success" \| "warning" \| "danger"` | `"neutral"` | The icon's tint. |
+| `title`, `time` | `ReactNode` | | What happened, and when. Required. |
+| `description` | `ReactNode` | | One line of detail. |
+| `unread` | `boolean` | `false` | A dot and a stronger title. |
+| `status`, `actions` | `ReactNode` | | How it was settled, and buttons that answer it. |
+| `onOpen`, `href` | `() => void`, `string` | | Makes the whole row pressable. |
+| `onArchive`, `onRestore` | `() => void` | | A button at the row's end. |
+| `divided` | `boolean` | `false` | A line above the row. |

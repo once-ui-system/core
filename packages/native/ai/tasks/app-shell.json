@@ -28,6 +28,6 @@
     "providers": "SafeAreaProvider, then ThemeProvider insets={useSafeAreaInsets()} with the web app's style options, then ToastProvider: once, at the root",
     "edges": "safeArea={[\"top\"]} on the screen; the TabBar clears the home indicator itself, and nothing pads for the notch by hand",
     "tabBar": "A TabBar of three to five TabBarItems, each an icon and a one-word label, selected on the current tab, as the last child of the screen",
-    "header": "The screen title as Heading heading-strong-xl on the left, at most two IconButtons (variant=\"tertiary\", aria-label) on the right"
+    "header": "The screen title as Heading heading-strong-xl on the left, at most two IconButtons (variant=\"tertiary\", aria-label) on the right; notifications are a NotificationBell around a NotificationPanel"
   }
 }

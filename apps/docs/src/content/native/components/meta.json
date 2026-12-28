@@ -68,6 +68,8 @@
     "fade": 64,
     "infiniteScroll": 65,
     "hoverCard": 66,
-    "emojiPicker": 67
+    "emojiPicker": 67,
+    "accordionGroup": 68,
+    "notificationPanel": 69
   }
 }

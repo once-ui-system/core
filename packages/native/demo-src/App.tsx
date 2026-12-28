@@ -29,6 +29,7 @@ import { Code } from "./Code";
 import { Colors } from "./Colors";
 import { Concierge } from "./Concierge";
 import { Emoji } from "./Emoji";
+import { Faq } from "./Faq";
 import { Feed } from "./Feed";
 import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
@@ -42,6 +43,7 @@ import { Scopes } from "./Scopes";
 import { Settings } from "./Settings";
 import { Shell } from "./Shell";
 import { Stats } from "./Stats";
+import { Updates } from "./Updates";
 import { Workspaces } from "./Workspaces";
 
 /** A loyalty-card screen built only from the preview components. */
@@ -179,6 +181,9 @@ export function App({
     | "scopes"
     | "feed"
     | "emoji"
+    | "updates"
+    | "updates-open"
+    | "faq"
     | "concierge";
 }) {
   return (
@@ -212,6 +217,10 @@ export function App({
           <Scopes />
         ) : screen === "feed" ? (
           <Feed />
+        ) : screen === "updates" || screen === "updates-open" ? (
+          <Updates open={screen === "updates-open"} />
+        ) : screen === "faq" ? (
+          <Faq />
         ) : screen === "emoji" ? (
           <Emoji />
         ) : screen === "concierge" ? (
