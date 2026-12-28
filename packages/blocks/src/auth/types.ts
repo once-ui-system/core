@@ -25,6 +25,16 @@ export interface AuthSignUpSpec {
   fields?: "name"[];
 }
 
+/** A plan a visitor can pick before they have an account. */
+export interface AuthPlan {
+  /** As the pricing page calls it: `Pro`. */
+  name: string;
+  /** As the pricing page words it: `$128 a year`. Left out for a free plan. */
+  price?: string;
+  /** Where the plan goes on after signing in, when the link has no `next`: the checkout. */
+  next?: string;
+}
+
 /**
  * The sign-in flow an app declares, in the `auth` section of its app.json
  * beside `signIn` and `protect`. Every key is optional: left out, the flow
@@ -48,6 +58,11 @@ export interface AuthSpec {
    * invitation, so nobody hits a dead end.
    */
   access?: { href: string; label?: string };
+  /**
+   * The plans a pricing page links from, by the id in `?plan=`. The flow names the picked
+   * plan and its price above the form, and goes on to its `next`.
+   */
+  plans?: Record<string, AuthPlan>;
   /** The terms and privacy pages a new account agrees to. */
   legal?: { terms?: string; privacy?: string };
   /** Default `centered`. */
@@ -56,10 +71,8 @@ export interface AuthSpec {
   fields?: AuthFieldStyle;
   /** The two-step code screen after a password, for accounts that turned it on. Default `true`. */
   twoFactor?: boolean;
-  password?: {
-    /** Default 8: what both Supabase and Better Auth ask for out of the box. */
-    minLength?: number;
-  };
+  /** `minLength`: default 8, what both Supabase and Better Auth ask for out of the box. */
+  password?: { minLength?: number };
 }
 
 /** The views of the flow, as they appear in `?view=`. */
@@ -168,6 +181,7 @@ export interface ResolvedAuthSpec {
   providers: string[];
   signUp: false | Required<AuthSignUpSpec>;
   access?: { href: string; label?: string };
+  plans: Record<string, AuthPlan>;
   legal: { terms?: string; privacy?: string };
   layout: AuthLayout;
   fields: AuthFieldStyle;
@@ -188,6 +202,7 @@ export function resolveAuthSpec(spec: AuthSpec = {}, home = "/"): ResolvedAuthSp
         ? false
         : { consent: spec.signUp?.consent ?? "notice", fields: spec.signUp?.fields ?? [] },
     access: spec.access,
+    plans: spec.plans ?? {},
     legal: spec.legal ?? {},
     layout: spec.layout ?? "centered",
     fields: spec.fields ?? "separate",
@@ -208,24 +223,68 @@ export function safeAuthNext(value: string | null | undefined, fallback: string)
   return value;
 }
 
+/** Other spellings of a view, from older links and other sign-in pages. */
+const VIEW_ALIASES: Record<string, AuthView> = {
+  signup: "sign-up",
+  register: "sign-up",
+  signin: "sign-in",
+  login: "sign-in",
+  "forgot-password": "forgot",
+};
+
 /** The view in a `?view=` value, or `null` for anything the flow does not have. `signup` and `register` mean `sign-up`. */
 export function parseAuthView(value: string | null | undefined): AuthView | null {
-  if (value === "signup" || value === "register") return "sign-up";
+  if (value && Object.hasOwn(VIEW_ALIASES, value)) return VIEW_ALIASES[value];
   return (authViews as readonly string[]).includes(value ?? "") ? (value as AuthView) : null;
+}
+
+/** A page's query: the browser's, or the `searchParams` a Next.js page gets. */
+export type AuthSearch = URLSearchParams | Record<string, string | string[] | undefined>;
+
+function readSearch(search: AuthSearch, key: string): string | null {
+  if (search instanceof URLSearchParams) return search.get(key);
+  const value = Object.hasOwn(search, key) ? search[key] : undefined;
+  return (Array.isArray(value) ? value[0] : value) ?? null;
+}
+
+/**
+ * The view a link asks for, or `null` when it names none: the one rule for every app, so a
+ * sign-up link never opens the sign-in form. Reads `?view=`, the older `?state=` and
+ * `?mode=`, and `?signup` with or without a value. Use it on the server for the page's
+ * title.
+ */
+export function authViewFrom(search: AuthSearch): AuthView | null {
+  for (const key of ["view", "state", "mode"]) {
+    const view = parseAuthView(readSearch(search, key));
+    if (view) return view;
+  }
+  return readSearch(search, "signup") === null ? null : "sign-up";
+}
+
+/** The plan a link names in `?plan=`, or `null` when the app has no such plan. */
+export function authPlanFrom(
+  search: AuthSearch,
+  plans: Record<string, AuthPlan> = {},
+): AuthPlan | null {
+  const id = readSearch(search, "plan");
+  return id && Object.hasOwn(plans, id) ? plans[id] : null;
 }
 
 /**
  * The link to one view of the flow, for every CTA outside it: a header's Sign up or Get
  * started goes to `authHref(spec, "sign-up")` (`/auth?view=sign-up`), never to the bare
- * sign-in page. `next` is where to land afterwards.
+ * sign-in page. `next` is where to land afterwards. A pricing card names its `plan`, an id
+ * from `auth.plans`.
  */
 export function authHref(
   spec: { signIn?: string } = {},
   view: AuthView = "sign-in",
   next?: string,
+  plan?: string,
 ): string {
   const params = new URLSearchParams();
   if (view !== "sign-in") params.set("view", view);
+  if (plan) params.set("plan", plan);
   if (next) params.set("next", next);
   const query = params.toString();
   return `${spec.signIn ?? "/auth"}${query ? `?${query}` : ""}`;

@@ -1296,11 +1296,25 @@
    "signature": "(value: string | null | undefined) => AuthView | null",
    "doc": "The view in a `?view=` value, or `null` for anything the flow does not have."
   },
+  "authViewFrom": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(search: AuthSearch) => AuthView | null",
+   "doc": "The view a link asks for, or `null` when it names none: the one rule for every app, so a sign-up link never opens the sign-in form."
+  },
+  "authPlanFrom": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(search: AuthSearch, plans?: Record<string, AuthPlan>) => AuthPlan | null",
+   "doc": "The plan a link names in `?plan=`, or `null` when the app has no such plan."
+  },
   "authHref": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(spec?: { signIn?: string }, view?: AuthView, next?: string) => string",
+   "signature": "(spec?: { signIn?: string }, view?: AuthView, next?: string, plan?: string) => string",
    "doc": "The link to one view of the flow, for every CTA outside it: a header's Sign up or Get started goes to `authHref(spec, \"sign-up\")` (`/auth?view=sign-up`), never to the bare sign-in page."
   },
   "authMethods": {
@@ -2267,6 +2281,7 @@
    "signUpClosed": "!string",
    "requestAccess": "!string",
    "askForInvite": "!string",
+   "plan": "!(plan: { name: string; price?: string; checkout: boolean }) => string",
    "hasAccount": "!string",
    "signInLink": "!string",
    "backToSignIn": "!string",
@@ -2315,11 +2330,20 @@
   "AuthNext": {
    "next": "!string"
   },
+  "AuthPlan": {
+   "name": "!string",
+   "price": "string",
+   "next": "string"
+  },
   "AuthResult": [
    "{ status: \"signedIn\"; }",
    "{ status: \"verifyEmail\"; email: string; }",
    "{ status: \"twoFactor\"; }",
    "{ status: \"passwordChanged\"; }"
+  ],
+  "AuthSearch": [
+   "URLSearchParams",
+   "Record<string, string | string[] | undefined>"
   ],
   "AuthSignUpSpec": {
    "consent": "AuthConsent",
@@ -2332,11 +2356,12 @@
    "providers": "string[]",
    "signUp": "false | AuthSignUpSpec",
    "access": "{ href: string; label?: string }",
+   "plans": "Record<string, AuthPlan>",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
    "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
-   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+   "password": "{ minLength?: number }"
   },
   "AuthView": [
    "sign-in",
@@ -3929,6 +3954,7 @@
    "providers": "!string[]",
    "signUp": "!false | Required<AuthSignUpSpec>",
    "access": "{ href: string; label?: string }",
+   "plans": "!Record<string, AuthPlan>",
    "legal": "!{ terms?: string; privacy?: string }",
    "layout": "!AuthLayout",
    "fields": "!AuthFieldStyle",

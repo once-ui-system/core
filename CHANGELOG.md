@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- blocks' `AuthFlow` names the plan a visitor picked. Declare `auth.plans` in app.json, link with `authHref(spec, "sign-up", next, "pro")`, and the sign-up says "You picked Pro, $128 a year. Checkout comes next." and goes on to the plan's page.
+- `authViewFrom(searchParams)` in blocks: the view a sign-in link asks for. `?signup` with or without a value, `?state=signup` and `?mode=signup` all open sign-up. Pass the page's query to `AuthFlow` as `search` and the server draws the right form at once.
+
 ### Fixed
 
 - A menu highlights one item at a time, shared by mouse and keyboard. The arrow keys go on from the item the mouse points at and its hover goes away, Enter picks what is highlighted, and the mouse takes over again when it moves, not when the list scrolls under it. The outline shows for the keyboard only. `Dropdown`, `Submenu`, context menus, `Select`, `Combobox` and `Kbar`.

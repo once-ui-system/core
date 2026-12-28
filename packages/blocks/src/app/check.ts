@@ -83,6 +83,7 @@ const AUTH_KEYS = new Set([
   "providers",
   "signUp",
   "access",
+  "plans",
   "legal",
   "layout",
   "fields",
@@ -139,6 +140,23 @@ function checkAuthFlow(
   if (auth.access !== undefined) {
     if (!isObject(auth.access)) error("type", "auth.access", "access is { href, label }.");
     else href(auth.access.href, "auth.access.href");
+  }
+  if (auth.plans !== undefined) {
+    if (!isObject(auth.plans))
+      error("type", "auth.plans", "plans is { id: { name, price, next } }.");
+    else
+      for (const [id, plan] of Object.entries(auth.plans)) {
+        const at = `auth.plans.${id}`;
+        if (!isObject(plan) || typeof plan.name !== "string" || !plan.name)
+          error("missing", `${at}.name`, "Give the plan its name.");
+        else {
+          if (plan.price !== undefined && typeof plan.price !== "string")
+            error("type", `${at}.price`, 'price is words, as on the pricing page: "$128 a year".');
+          if (typeof plan.next === "string" && /^https?:/.test(plan.next))
+            error("href", `${at}.next`, "Signing in only goes on to a page of this app.");
+          else if (plan.next !== undefined) href(plan.next, `${at}.next`);
+        }
+      }
   }
   if (auth.signUp === false && auth.access === undefined)
     warn(
