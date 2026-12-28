@@ -73,7 +73,7 @@ The proxy route answers `GET /api/og/proxy?url=…` with the image itself, sent 
 Failures are JSON, `{ "error": "…" }`, and never cached:
 
 - **400**: missing or malformed `url`, or a URL that is not allowed (a private address, a blocked domain, not HTTPS)
-- **403**: a cross-origin caller, when `sameOrigin` is on
+- **403**: a router or browser prefetching a link, or a cross-origin caller when `sameOrigin` is on
 - **413**: the image is larger than `maxBytes` (proxy)
 - **415**: not an HTML page (fetch), or not an allowed image type (proxy)
 - **502**: the upstream failed (an error status, too many redirects, a dropped connection); the proxy forwards an upstream 4xx or 5xx as is

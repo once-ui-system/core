@@ -16,14 +16,18 @@ item (see `ROADMAP.md`, Week 4).
 ### Added
 
 - `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
+- `createOgImageRoute` takes `baseURL`, the app's own address. Logo and `image=` paths resolve against it instead of the request's host. Set it when you host the app yourself.
 
 ### Changed
 
+- Links in `Markdown`, `StreamingMarkdown` and the runtime catalog are no longer prefetched by Next.js: they load when someone presses them. Your own `SmartLink`, `Button` and MDX links prefetch as before.
+- The handlers behind `createOgFetchRoute` and `createOgProxyRoute` answer 403 to a router's or browser's prefetch.
 - A selected block in `Scrubber` is filled with a stronger step of its own soft colour, in both themes. It was near navy in dark mode, and paler than the blocks around it in light mode.
 
 ### Fixed
 
 - Opening a `Dropdown` no longer flashes the page's scrollbar for a frame where scrollbars take up room (Chrome on Windows). The panel is placed before it first paints, and a panel still waiting for its place no longer makes the page scrollable. A dropdown opened again after another one could also show for a frame in the wrong place.
+- `QuoteShare` checks the address an action's `href` returns the way every other link does, and opens nothing for a scheme such as `javascript:`.
 
 ## [3.10.0] - 2026-12-27
 

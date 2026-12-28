@@ -131,6 +131,18 @@ describe("OG image cards", () => {
     expect(calls[0].options).toMatchObject({ width: 1200, height: 630 });
   });
 
+  it("resolves paths against baseURL instead of the request's host", async () => {
+    const { GET } = createOgImageRoute({
+      skin: { ...skin, mark: "/og/mark.svg" },
+      baseURL: "https://fjell.example/",
+    });
+    const image = encodeURIComponent("https://other.example/a.jpg");
+    await GET(new Request(`https://other.example/api/og/generate?title=Hello&image=${image}`));
+    const html = renderToStaticMarkup(calls[0].element as React.ReactElement);
+    expect(html).toContain("https://fjell.example/og/mark.svg");
+    expect(html).not.toContain("other.example");
+  });
+
   it("still draws when a font can't be fetched", async () => {
     const fetchMock = vi.fn(async () => {
       throw new Error("offline");

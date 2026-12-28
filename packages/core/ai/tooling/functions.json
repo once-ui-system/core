@@ -3596,6 +3596,7 @@
   "OgImageRouteOptions": {
    "skin": "!OgSkin",
    "fallbackTitle": "string",
+   "baseURL": "string",
    "headers": "Record<string, string>"
   },
   "OgLayout": [
