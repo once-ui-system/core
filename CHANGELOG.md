@@ -15,6 +15,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- blocks' `AuthFlow` names the plan a visitor picked. Declare `auth.plans` in app.json, link with `authHref(spec, "sign-up", next, "pro")`, and the sign-up says "You picked Pro, $128 a year. Checkout comes next." and goes on to the plan's page.
+- `authViewFrom(searchParams)` in blocks: the view a sign-in link asks for. `?signup` with or without a value, `?state=signup` and `?mode=signup` all open sign-up. Pass the page's query to `AuthFlow` as `search` and the server draws the right form at once.
 - `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
 - `createOgImageRoute` takes `baseURL`, the app's own address. Logo and `image=` paths resolve against it instead of the request's host. Set it when you host the app yourself.
 

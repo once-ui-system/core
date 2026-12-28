@@ -2,6 +2,7 @@ import { LayoutProvider, ToastProvider } from "@once-ui-system/core";
 import { render as rtlRender, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type React from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type AuthAdapter,
@@ -10,6 +11,7 @@ import {
   type AuthManifest,
   authHref,
   authLabelsHu,
+  authViewFrom,
   betterAuthAdapter,
   checkAppManifest,
   createDemoAuthAdapter,
@@ -229,12 +231,113 @@ describe("AuthFlow", () => {
     }
   });
 
+  it("reads the view a link asks for, in every spelling", () => {
+    const view = (query: string) => authViewFrom(new URLSearchParams(query));
+    for (const query of [
+      "view=sign-up",
+      "view=register",
+      "signup",
+      "signup=1",
+      "signup=owner",
+      "state=signup",
+      "mode=signup",
+    ])
+      expect(view(query)).toBe("sign-up");
+    expect(view("state=forgot-password")).toBe("forgot");
+    expect(view("view=sign-in&signup")).toBe("sign-in");
+    expect(view("state=9f3c&next=/app")).toBeNull();
+    expect(view("view=toString")).toBeNull();
+    // What a Next.js page gets: a bare `?signup` is an empty string.
+    expect(authViewFrom({ signup: "" })).toBe("sign-up");
+    expect(authViewFrom({ view: ["sign-up", "sign-in"] })).toBe("sign-up");
+    expect(authViewFrom({ next: "/app" })).toBeNull();
+  });
+
+  it("draws sign-up on the server when the page says so", () => {
+    const html = renderToString(
+      <Wrapper>
+        <AuthFlow
+          manifest={manifest({ plans: { pro: { name: "Pro" } } })}
+          adapter={createDemoAuthAdapter()}
+          search={{ signup: "", plan: "pro" }}
+        />
+      </Wrapper>,
+    );
+    expect(html).toContain("Create your account");
+    expect(html).toContain("You picked Pro.");
+    expect(html).not.toContain("Sign in to Halden");
+  });
+
+  const plans = {
+    pro: { name: "Pro", price: "$128 a year", next: "/pricing?checkout=pro" },
+    free: { name: "Free" },
+  };
+
+  it("names the plan a visitor picked, keeps it, and goes on to its checkout", async () => {
+    const onSignedIn = vi.fn();
+    window.history.replaceState(null, "", authHref({}, "sign-up", undefined, "pro"));
+    render(
+      <AuthFlow
+        manifest={manifest({ plans, twoFactor: false })}
+        adapter={createDemoAuthAdapter({ latency: 0, twoFactor: false })}
+        onSignedIn={onSignedIn}
+      />,
+    );
+    const line = "You picked Pro, $128 a year. Checkout comes next.";
+    expect(await screen.findByText(line)).toBeInTheDocument();
+    // Someone with an account keeps the plan while they switch forms.
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(screen.getByText(line)).toBeInTheDocument();
+    expect(window.location.search).toContain("plan=pro");
+    await fill("Email", "demo@example.com");
+    await fill("Password", "password123");
+    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith("/pricing?checkout=pro"));
+  });
+
+  it("says no more about a plan than the app declared", async () => {
+    for (const [query, text] of [
+      ["?signup&plan=free", "You picked Free."],
+      ["?signup&plan=constructor", null],
+      ["?signup&plan=Gold", null],
+    ] as const) {
+      window.history.replaceState(null, "", `/auth${query}`);
+      const { unmount } = render(
+        <AuthFlow manifest={manifest({ plans })} adapter={createDemoAuthAdapter()} />,
+      );
+      await screen.findByRole("heading", { name: "Create your account" });
+      if (text) expect(screen.getByText(text)).toBeInTheDocument();
+      else expect(screen.queryByText(/You picked/)).toBeNull();
+      unmount();
+    }
+  });
+
+  it("checks the plans in app.json", () => {
+    const errors = (value: unknown) =>
+      checkAppManifest({
+        version: 1,
+        app: { name: "Halden", home: "/home" },
+        auth: { signIn: "/auth", plans: value },
+        nav: [],
+      })
+        .errors.map((e) => e.path)
+        .filter((path) => path.startsWith("auth.plans"));
+    expect(errors(plans)).toEqual([]);
+    expect(errors({ pro: { price: "$1" } })).toContain("auth.plans.pro.name");
+    expect(errors({ pro: { name: "Pro", price: 128 } })).toContain("auth.plans.pro.price");
+    expect(errors({ pro: { name: "Pro", next: "pricing" } })).toContain("auth.plans.pro.next");
+    expect(errors({ pro: { name: "Pro", next: "https://pay.example" } })).toContain(
+      "auth.plans.pro.next",
+    );
+  });
+
   it("builds CTA links to a view", () => {
     expect(authHref({}, "sign-up")).toBe("/auth?view=sign-up");
     expect(authHref({ signIn: "/login" }, "sign-up", "/app")).toBe(
       "/login?view=sign-up&next=%2Fapp",
     );
     expect(authHref({ signIn: "/login" })).toBe("/login");
+    expect(authHref({}, "sign-up", "/app", "pro")).toBe("/auth?view=sign-up&plan=pro&next=%2Fapp");
   });
 
   it("sends a link with a code, and signs in with the code", async () => {

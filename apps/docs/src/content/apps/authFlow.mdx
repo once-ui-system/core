@@ -1,7 +1,7 @@
 ---
 title: "AuthFlow"
 summary: "Every sign-in screen from one app.json: sign in, sign up, password reset, check your email and the two-step code, on Supabase, Better Auth or any provider."
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-28"
 docs: "once-ui/apps/authFlow.mdx"
 github: "blocks/src/auth"
 navLabel: "AuthFlow"
@@ -52,6 +52,7 @@ left out, it offers a password sign-in, sign-up and reset, centred on the page.
 - `providers`: Social sign-in, in the order shown.
 - `signUp`: `{ consent, fields }`, or `false` while sign-up is closed (invite only). `consent: "checkbox"` asks for a tick; the default `notice` is a line under the button.
 - `access`: With sign-up closed: `{ href, label }`, where someone without an invitation goes (a request form, a waitlist).
+- `plans`: The plans a pricing page links from, by id: `{ name, price, next }`. See below.
 - `legal`: The terms and privacy pages a new account agrees to.
 - `layout`: `centered` (default), `split` or `fullBleed`.
 - `twoFactor`: The code screen after a password, for accounts that turned it on. Default `true`.
@@ -88,18 +89,55 @@ import { authHref } from "@once-ui-system/blocks";
 // "/auth?view=sign-up"
 ```
 
-`?view=signup`, `?view=register` and a bare `?signup` open sign-up too. When
+`?view=signup`, `?view=register`, `?signup` with or without a value, and the
+older `?state=signup` and `?mode=signup` open sign-up too. `authViewFrom` is that
+rule on its own, for the page's title. Pass the page's query as `search` too, so
+a sign-up link never shows the sign-in form for a moment:
+
+```tsx
+const search = await searchParams;
+const view = authViewFrom(search); // "sign-up", or null for a plain /auth
+
+<AuthFlow manifest={manifest} adapter={adapter} search={search} />
+```
+
+When
 sign-up is closed, a sign-up link lands on sign-in with a note that says so
 and points to `access.href`, or tells people to ask for an invitation, so
 nobody hits a dead end. `once-ui app check` warns when sign-up is closed and
 `access` is missing.
+
+## The plan a visitor picked
+
+Declare the plans your pricing page links from, and name one in the link. The
+flow says which plan was picked and what it costs, keeps it while the person
+switches between signing up and signing in, and goes on to its `next`.
+
+```json
+"auth": {
+  "plans": {
+    "free": { "name": "Free" },
+    "pro": { "name": "Pro", "price": "$128 a year", "next": "/pricing?checkout=pro" }
+  }
+}
+```
+
+```tsx
+<Button href={authHref(manifest.auth, "sign-up", undefined, "pro")} label="Get Pro" />
+// "/auth?view=sign-up&plan=pro": "You picked Pro, $128 a year. Checkout comes next."
+```
+
+A `?next=` in the link wins over the plan's own. An id you did not declare shows
+nothing. For prices that are translated or read live, pass `plans` to `AuthFlow`.
 
 ## Props
 
 - `manifest`: `{ app, auth }`: an app.json fits as is.
 - `adapter`: The provider, as above.
 - `view`, `onViewChange`: Control the view. Left out, it follows `?view=` and keeps it in the URL.
-- `next`: Where to go after signing in. Left out: `?next=`, then `auth.after`, then `app.home`. Only paths on this site are followed.
+- `search`: The page's query (`await searchParams`), so the server draws the form and the plan the link asks for.
+- `plans`: The plans `?plan=` can name. Left out: `auth.plans`.
+- `next`: Where to go after signing in. Left out: `?next=`, then the picked plan's, then `auth.after`, then `app.home`. Only paths on this site are followed.
 - `onSignedIn`: Default: a full page load of `next`, so the server sees the new session cookie.
 - `error`: An error code to show on arrival (`expired_link` from a callback). Left out: `?error=`.
 - `labels`: Replace any of its words; `authLabelsHu` is the Hungarian set.

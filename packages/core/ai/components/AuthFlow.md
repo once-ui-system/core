@@ -3,11 +3,13 @@ Whole sign-in flow (password, link, code, reset, 2FA) from app.json's auth
 - manifest: AuthManifest
 - adapter: AuthAdapter
 - view?: AuthView
+- search?: AuthSearch
 - onViewChange?: (view: AuthView) => void
 - next?: string
 - onSignedIn?: (next: string) => void
 - error?: AuthErrorCode | null
 - labels?: AuthLabelsInput
+- plans?: Record<string, AuthPlan>
 - aside, backdrop, notice, signUpExtra, footer?: ReactNode
 - providerIcons?: Record<string, IconName>
 - mascot?: boolean | ((pose: AuthMascotPose) => ReactNode)
@@ -22,15 +24,17 @@ type AuthAdapter = { password?: { signIn(input: { email: string; password: strin
 type AuthConsent = "checkbox" | "notice"
 type AuthErrorCode = "invalid_credentials" | "email_not_verified" | "user_exists" | "weak_password" | "signup_closed" | "invalid_code" | "expired_link" | "rate_limited" | "provider_error" | "network" | unknown
 type AuthFieldStyle = "separate" | "fused"
-// type AuthLabelsInput is one of these strings: titles methods email password newPassword name signIn createAccount sendLink sendCode sendReset savePassword forgotLink or continueWith providers noAccount signUpLink signUpClosed requestAccess askForInvite hasAccount signInLink backToSignIn terms privacy agree agreeNotice and sentLink sentCode sentReset sentConfirm code verifyCode resend resendIn otherEmail twoFactorCode useBackupCode useAuthenticator backupCode trustDevice otherAccount verify resendVerification verificationSent passwordSaved emailRequired emailInvalid passwordRequired passwordShort consentRequired resetLinkMissing errors
+// type AuthLabelsInput is one of these strings: titles methods email password newPassword name signIn createAccount sendLink sendCode sendReset savePassword forgotLink or continueWith providers noAccount signUpLink signUpClosed requestAccess askForInvite plan hasAccount signInLink backToSignIn terms privacy agree agreeNotice and sentLink sentCode sentReset sentConfirm code verifyCode resend resendIn otherEmail twoFactorCode useBackupCode useAuthenticator backupCode trustDevice otherAccount verify resendVerification verificationSent passwordSaved emailRequired emailInvalid passwordRequired passwordShort consentRequired resetLinkMissing errors
 type AuthLayout = "centered" | "split" | "fullBleed"
 type AuthManifest = { app: AppIdentity; auth?: AuthSpec }
 type AuthMascotPose = { mood: MascotMood; state: MascotState; lookAt: "pointer" | "center" | { x: number; y: number } }
 type AuthMethod = "password" | "magicLink" | "emailCode"
 type AuthNext = { next: string }
+type AuthPlan = { name: string; price?: string; next?: string }
 type AuthResult = { status: "signedIn"; } | { status: "verifyEmail"; email: string; } | { status: "twoFactor"; } | { status: "passwordChanged"; }
+type AuthSearch = URLSearchParams | Record<string, string | string[] | undefined>
 type AuthSignUpSpec = { consent?: AuthConsent; fields?: "name"[] }
-type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; fields?: AuthFieldStyle; twoFactor?: boolean; password?: { /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; } }
+type AuthSpec = { signIn?: string; after?: string; methods?: AuthMethod[]; providers?: string[]; signUp?: false | AuthSignUpSpec; access?: { href: string; label?: string }; plans?: Record<string, AuthPlan>; legal?: { terms?: string; privacy?: string }; layout?: AuthLayout; fields?: AuthFieldStyle; twoFactor?: boolean; password?: { minLength?: number } }
 type AuthView = "forgot" | "reset" | `sign-${"in" | "up"}` | "check-email" | "two-factor"
 // type BuiltInIconName: the icon names listed under Types in every bundle
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
