@@ -13,6 +13,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.11.0] - 2026-12-28
+
+Links in Markdown and in interfaces an agent composes load on press only, dropdowns no longer flash the page's scrollbar, and `SplitView` gets a gap divider for rounded panels. Core only: foundations and blocks stay at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
+
+**Check when you upgrade:** on Next.js, take `LayoutProvider` from `@once-ui-system/core/next`, or use `nextAdapters`, rather than a `Link` adapter of your own.
+
 ### Added
 
 - `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
