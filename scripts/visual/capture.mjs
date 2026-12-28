@@ -96,8 +96,8 @@ async function listPages(context) {
 
 /**
  * Waits for fonts and images. A failed image counts as `complete` too, so one of
- * the site's own that the busy server refused is asked for once more; remote
- * ones are blocked on purpose and stay broken.
+ * the site's own that the busy server refused is asked for again, up to three times
+ * with a longer pause each time; remote ones are blocked on purpose and stay broken.
  */
 async function settle(page) {
   await page.evaluate(async () => {
@@ -115,8 +115,10 @@ async function settle(page) {
     await Promise.all(
       [...document.images].map(async (img) => {
         if (!img.complete) await loaded(img);
-        if (img.complete && img.naturalWidth === 0 && img.src && own(img) && !img.dataset.visualRetried) {
+        if (img.dataset.visualRetried !== undefined) return;
+        for (let n = 1; n <= 3 && img.naturalWidth === 0 && img.src && own(img); n += 1) {
           img.dataset.visualRetried = "";
+          await new Promise((r) => setTimeout(r, n * 1000));
           const again = loaded(img);
           // biome-ignore lint/correctness/noSelfAssign: setting src again is what reloads the image
           img.src = img.src;
