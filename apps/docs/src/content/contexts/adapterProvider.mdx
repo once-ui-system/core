@@ -92,6 +92,10 @@ import { Link, useLocation, useNavigate } from "react-router";
 Because providers merge rather than replace, nesting one inside another is a
 legitimate way to override a single adapter for one subtree.
 
+A `Link` of your own around `next/link` prefetches every link it draws. Keep
+`nextAdapters.Link` where an app shows [`Markdown`](/modules/mdx) or the runtime
+catalog: it leaves the links in them alone until someone presses them.
+
 ## Why detection is not attempted
 
 The obvious wish is for core to notice Next.js and wire itself up. It cannot,

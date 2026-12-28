@@ -114,6 +114,7 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:3300/sitemap.xml > /dev/null && break; sleep 2; done
           node tools/scripts/visual/capture.mjs --url http://localhost:3300 --out "shots/${{ matrix.side }}"
           node tools/scripts/visual/capture.mjs --url http://localhost:3300 --out "shots/${{ matrix.side }}-2"
+          echo "::group::What the docs server logged"; tail -n 200 "$RUNNER_TEMP/next.log"; echo "::endgroup::"
 
       - uses: actions/upload-artifact@v4
         with:
