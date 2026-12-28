@@ -123,6 +123,10 @@ export async function generateMetadata() {
 
 Fonts from disk are the safest choice: a card renders on the first crawl of a page, and a Google Fonts outage would otherwise draw it in the fallback face.
 
+## Hosting it yourself
+
+The logo, the mark and `image=` paths resolve against the request's own address. On a server that accepts any host name, pass yours: `createOgImageRoute({ skin: ogSkin, baseURL: "https://example.com" })`.
+
 ## Caching
 
 Cards are served with `Cache-Control: public, max-age=31536000, immutable`, so a CDN draws each one once. When you change the skin, change `v` in your URLs.

@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Fragment } from "react";
+import { QuietLinksContext } from "../../internal/QuietLinksContext.js";
 import { isOwnPath } from "../../utils/mediaUrl.js";
 import { RUNTIME_CATALOG } from "./catalog.generated.js";
 import { isAllowedChild, isCatalogComponent, sanitizeProps } from "./schema.js";
@@ -96,9 +97,11 @@ export function CatalogElement({
   const missing = component.props.required?.some((key) => !Object.hasOwn(data, key));
   if (!checked.ok || missing) return null;
   return (
-    <View props={data} emit={emit} bound={bound} setValue={setValue}>
-      {component.children === "many" ? children : undefined}
-    </View>
+    <QuietLinksContext.Provider value={true}>
+      <View props={data} emit={emit} bound={bound} setValue={setValue}>
+        {component.children === "many" ? children : undefined}
+      </View>
+    </QuietLinksContext.Provider>
   );
 }
 
