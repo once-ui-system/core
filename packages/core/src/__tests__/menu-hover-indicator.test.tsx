@@ -34,10 +34,10 @@ describe("menu hover indicator", () => {
 
   it("shows under the hovered row, turns red on a danger row and hides on leave", () => {
     const { list, rows, indicator } = setup();
-    fireEvent.pointerOver(rows[0]);
+    fireEvent.pointerMove(rows[0], { clientX: 10, clientY: 10 });
     expect(indicator.hasAttribute("data-visible")).toBe(true);
     expect(indicator.hasAttribute("data-danger")).toBe(false);
-    fireEvent.pointerOver(rows[1]);
+    fireEvent.pointerMove(rows[1], { clientX: 10, clientY: 40 });
     expect(indicator.hasAttribute("data-danger")).toBe(true);
     fireEvent.pointerLeave(list);
     expect(indicator.hasAttribute("data-visible")).toBe(false);
@@ -45,7 +45,18 @@ describe("menu hover indicator", () => {
 
   it("stays hidden for touch", () => {
     const { rows, indicator } = setup();
-    fireEvent.pointerOver(rows[0], { pointerType: "touch" });
+    fireEvent.pointerMove(rows[0], { pointerType: "touch" });
+    expect(indicator.hasAttribute("data-visible")).toBe(false);
+  });
+
+  it("ignores a list that moves under a resting mouse", () => {
+    const { rows, indicator } = setup();
+    fireEvent.pointerOver(rows[0]);
+    expect(indicator.hasAttribute("data-visible")).toBe(false);
+    fireEvent.pointerMove(rows[0], { clientX: 10, clientY: 10 });
+    fireEvent.keyDown(document.body, { key: "ArrowDown" });
+    // The browser's own move after a scroll: same place, another row.
+    fireEvent.pointerMove(rows[1], { clientX: 10, clientY: 10 });
     expect(indicator.hasAttribute("data-visible")).toBe(false);
   });
 });

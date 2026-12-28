@@ -1,14 +1,14 @@
 ---
 title: "Accordion"
 summary: "A header that shows and hides the content under it, with a short animation, for React Native."
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-28"
 docs: "once-ui/native/components/accordion.mdx"
 github: "packages/native/src/components/Accordion.tsx"
 navLabel: "Accordion"
 navIcon: "components"
 ---
 
-`Accordion` is a header that opens and closes the content under it. The content's height eases open and the icon turns. Closed content stays mounted, so it keeps its state. See the [web Accordion](/components/accordion) for the same component in the browser.
+`Accordion` is a header that opens and closes the content under it. The content's height eases open and the icon turns. Closed content stays mounted, so it keeps its state. For several rows that open one at a time, use [AccordionGroup](/native/components/accordionGroup). See the [web Accordion](/components/accordion) for the same component in the browser.
 
 ## Uncontrolled
 
@@ -93,7 +93,7 @@ export function Help() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` | | The header. A string is drawn as `heading-strong-s`. Required. |
+| `title` | `ReactNode` | | The header. A string is drawn in `titleVariant`. Required. |
 | `children` | `ReactNode` | | The content that opens and closes. Required. |
 | `open` | `boolean` | | The state. With `onOpenChange` the caller owns it; without it, only the first state. |
 | `defaultOpen` | `boolean` | `false` | Core 3.0's name for the first state when the accordion owns it. |
@@ -101,6 +101,7 @@ export function Help() {
 | `icon` | `IconName` | `"chevronDown"` | The icon at the end of the header. |
 | `iconRotation` | `number` | `180` | Degrees the icon turns while open. |
 | `size` | `"s" \| "m" \| "l"` | `"m"` | Padding of the header and content. |
+| `titleVariant` | `TextVariant` | `"heading-strong-s"` | Text style of a title given as a string. |
 | `radius` | `"xs" \| "s" \| "m" \| "l" \| "xl" \| "full"` | `"m"` | Corner radius of the pressed header. |
 | `headerProps` | `FlexProps` | | Props for the header row. |
 | `contentProps` | `FlexProps` | | Props for the content column. |

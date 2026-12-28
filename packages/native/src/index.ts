@@ -3,6 +3,11 @@ export {
   type AccordionHandle,
   type AccordionProps,
 } from "./components/Accordion";
+export {
+  AccordionGroup,
+  type AccordionGroupProps,
+  type AccordionItem,
+} from "./components/AccordionGroup";
 export { Avatar, type AvatarProps } from "./components/Avatar";
 export { AvatarGroup, type AvatarGroupProps } from "./components/AvatarGroup";
 export { Banner, type BannerProps } from "./components/Banner";
@@ -203,6 +208,21 @@ export {
   type NavVariant,
   useNavStyle,
 } from "./components/Nav";
+export { NotificationBell, type NotificationBellProps } from "./components/NotificationBell";
+export {
+  NOTIFICATION_PANEL_LABELS,
+  type NotificationEntry,
+  NotificationPanel,
+  type NotificationPanelLabels,
+  type NotificationPanelProps,
+} from "./components/NotificationPanel";
+export {
+  NOTIFICATION_ROW_LABELS,
+  NotificationRow,
+  type NotificationRowLabels,
+  type NotificationRowProps,
+  type NotificationTone,
+} from "./components/NotificationRow";
 export { NumberInput, type NumberInputProps } from "./components/NumberInput";
 export { OTPInput, type OTPInputProps } from "./components/OTPInput";
 export { Pagination, type PaginationLabels, type PaginationProps } from "./components/Pagination";

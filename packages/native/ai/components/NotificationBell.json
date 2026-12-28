@@ -1,0 +1,19 @@
+{
+ "name": "NotificationBell",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A header's bell with an unread dot.",
+ "mixins": [],
+ "props": {
+  "unreadCount": "number = 0",
+  "children": "!ReactNode",
+  "label": "string = \"Notifications\"",
+  "unreadLabel": "(count: number) => string = (count) => `${count} unread`",
+  "ring": "number | string",
+  "variant": "\"secondary\" | \"tertiary\" | \"ghost\" = \"secondary\"",
+  "open": "boolean",
+  "onOpenChange": "(open: boolean) => void",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {}
+}

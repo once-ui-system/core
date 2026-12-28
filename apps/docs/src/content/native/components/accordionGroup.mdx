@@ -1,0 +1,72 @@
+---
+title: "AccordionGroup"
+summary: "Rows that open one at a time, in four looks, for React Native."
+updatedAt: "2026-12-28"
+docs: "once-ui/native/components/accordionGroup.mdx"
+github: "packages/native/src/components/AccordionGroup.tsx"
+navLabel: "AccordionGroup"
+navIcon: "components"
+status: "unreleased"
+---
+
+`AccordionGroup` draws a list of [Accordions](/native/components/accordion) as one piece. Opening a row closes the others. See the [web AccordionGroup](/components/accordionGroup) for the same component in the browser.
+
+## Basic usage
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { AccordionGroup } from "@once-ui-system/native";
+
+export function Faq() {
+  return (
+    <AccordionGroup
+      items={[
+        { title: "Is there parking?", content: "Twelve spaces behind the hall.", defaultOpen: true },
+        { title: "Do you rent shoes?", content: "Every size from 34 to 48." },
+      ]}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Faq.tsx"
+  }
+]} />
+
+Set `autoCollapse={false}` to let several rows stay open.
+
+## Looks
+
+`split` is one joined panel whose open row slides apart. `cards` gives every row its own card and lifts the open one. `lines` has only hairlines between rows, and `outline` is one bordered box.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { AccordionGroup, type AccordionItem, Column } from "@once-ui-system/native";
+
+export function Looks({ items }: { items: AccordionItem[] }) {
+  return (
+    <Column gap="24">
+      <AccordionGroup items={items} variant="cards" />
+      <AccordionGroup items={items} variant="lines" />
+      <AccordionGroup items={items} variant="outline" />
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Looks.tsx"
+  }
+]} />
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ title, content, defaultOpen? }[]` | | The rows. Required. |
+| `variant` | `"split" \| "cards" \| "lines" \| "outline"` | `"split"` | How the rows sit together. |
+| `size` | `"s" \| "m" \| "l"` | `"l"` | Row height and padding. `"m"` with `outline`. |
+| `autoCollapse` | `boolean` | `true` | Opening a row closes the others. |
+| `titleVariant` | `TextVariant` | `"heading-strong-s"` | Text style of the titles. |
+| `...flex` | `FlexProps` | | Layout of the group, such as `padding` and `background` for a tray. |

@@ -60,6 +60,23 @@ export const MENU_ITEM_SELECTOR =
 export const isEnabledItem = (el: Element) =>
   !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true";
 
+/**
+ * Whether pointing at an item moves focus to it, so that the arrow keys go on
+ * from there and Enter picks what is highlighted. Only when focus is already in
+ * the menu, on one of its panels or an element around one: a menu the pointer
+ * opened leaves focus on its trigger, and a search field keeps its caret.
+ */
+export function focusFollowsPointer(treeId: string | undefined) {
+  const active = document.activeElement;
+  if (!treeId || !active || active === document.body) return false;
+  if (active.matches('input, textarea, select, [contenteditable="true"]')) return false;
+  return Array.from(document.querySelectorAll("[data-menu-tree]")).some(
+    (panel) =>
+      panel.getAttribute("data-menu-tree") === treeId &&
+      (panel.contains(active) || active.contains(panel)),
+  );
+}
+
 /** Ray casting: whether `p` is inside `polygon`. */
 export function pointInPolygon(p: Point, polygon: Point[]) {
   let inside = false;

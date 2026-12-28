@@ -24,6 +24,7 @@ import { useAdapters } from "../../contexts/AdapterProvider.js";
 import type { IconName } from "../../icons.js";
 import { InsideControlContext } from "../../internal/InsideControlContext.js";
 import { KbdCap } from "../../internal/KbdCap.js";
+import { useListInput } from "../../internal/listInput.js";
 import { useLabels } from "../../internal/localeLabels.js";
 import { useScopeAttributes } from "../../internal/scopeAttributes.js";
 import { useControllableState } from "../../internal/useControllableState.js";
@@ -247,6 +248,9 @@ export const KbarContent = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // One highlight for mouse and keyboard: see useListInput.
+  const listRef = useRef<HTMLDivElement>(null);
+  useListInput(listRef, undefined, open);
   const { useNavigate } = useAdapters();
   const navigate = useNavigate();
   const [isClosing, setIsClosing] = useState(false);
@@ -589,6 +593,7 @@ export const KbarContent = ({
           )}
           <Row fillWidth vertical="start">
             <Column
+              ref={listRef}
               maxHeight="32rem"
               fillWidth
               padding="4"
@@ -623,7 +628,13 @@ export const KbarContent = ({
                         aria-selected={index === active}
                         highlighted={index === active}
                         tabIndex={-1}
-                        onMouseEnter={() => setActiveIndex(index)}
+                        // Moved, not entered: the arrow keys also scroll the
+                        // list under a resting mouse.
+                        onPointerMove={(event: React.PointerEvent<HTMLDivElement>) => {
+                          if (event.pointerType !== "touch" && index !== active) {
+                            setActiveIndex(index);
+                          }
+                        }}
                         label={option.label}
                         value={option.value}
                         prefix={option.prefix}

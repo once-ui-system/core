@@ -3,8 +3,11 @@
 // the path from the item into the panel stays visible as the pointer and
 // focus move on into the panel.
 .trigger {
+    // Under the pointer the menu's sliding hover draws it, so the fill is for
+    // every other time, a mouse resting on the item included.
     &[data-open] > .row:not(:hover),
-    &[data-highlighted="true"] > .row:not(:hover) {
+    :global([data-hover-slide]:not([data-nav="pointer"])) &[data-open] > .row,
+    :global([data-hover-slide]:not([data-nav="pointer"])) &[data-highlighted="true"] > .row {
         background: var(--neutral-alpha-weak);
         border-color: var(--neutral-alpha-medium);
     }
