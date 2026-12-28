@@ -130,6 +130,29 @@ async function settle(page) {
   });
 }
 
+/** Prints the site's own images a shot is about to miss, with what the server says about each. */
+async function reportLostImages(page, route, width) {
+  const lost = await page.evaluate(() =>
+    Promise.all(
+      [...document.images]
+        .filter((img) => {
+          const url = new URL(img.currentSrc || img.src, location.href);
+          const remote = /^https?:/.test(url.searchParams.get("url") ?? "");
+          return img.src && url.origin === location.origin && !remote && !(img.complete && img.naturalWidth);
+        })
+        .map(async (img) => {
+          const url = img.currentSrc || img.src;
+          const answer = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20_000) }).then(
+            async (res) => `${res.status}, ${(await res.arrayBuffer()).byteLength} bytes`,
+            (error) => String(error),
+          );
+          return `${url} complete=${img.complete} server: ${answer}`;
+        }),
+    ),
+  );
+  for (const line of new Set(lost)) console.log(`Lost image on ${route} at ${width}px: ${line}`);
+}
+
 /**
  * Lazy images load only near the viewport, and a full-page shot has none for most
  * of the page. Ones added later count too: the comments block fills a box of a
@@ -237,6 +260,7 @@ async function captureTiles(context, route, shots) {
     // start loading now. A page that never holds still is shot after 15 s.
     await waitForStable(page, contentState, undefined, { quietMs: 1500 });
     await settle(page);
+    await reportLostImages(page, route, width);
     const options = { fullPage: true, animations: "disabled", caret: "hide", timeout: 60_000 };
     const full = PNG.sync.read(await page.screenshot(options));
     await page.waitForTimeout(ANIMATION_PROBE_MS);
