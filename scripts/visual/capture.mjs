@@ -55,6 +55,13 @@ const INIT_SCRIPT = `(() => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   try { localStorage.setItem("data-theme", "dark"); } catch {}
+  // next/image asks for asynchronous decoding, and a screenshot does not wait
+  // for it: a full-page shot repaints everything and leaves out the images that
+  // are not decoded yet, the same ones each time on a slow machine. This has to
+  // happen before an image's first paint; switched later, some still go missing.
+  new MutationObserver(() => {
+    for (const img of document.querySelectorAll('img:not([decoding="sync"])')) img.decoding = "sync";
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["decoding"] });
 })();`;
 const FREEZE_CSS = `*, *::before, *::after {
   animation-delay: 0s !important; animation-duration: 0s !important;
@@ -96,8 +103,8 @@ async function listPages(context) {
 
 /**
  * Waits for fonts and images. A failed image counts as `complete` too, so one of
- * the site's own that the busy server refused is asked for again, up to three times
- * with a longer pause each time; remote ones are blocked on purpose and stay broken.
+ * the site's own that the busy server refused is asked for once more; remote
+ * ones are blocked on purpose and stay broken.
  */
 async function settle(page) {
   await page.evaluate(async () => {
@@ -115,10 +122,8 @@ async function settle(page) {
     await Promise.all(
       [...document.images].map(async (img) => {
         if (!img.complete) await loaded(img);
-        if (img.dataset.visualRetried !== undefined) return;
-        for (let n = 1; n <= 3 && img.naturalWidth === 0 && img.src && own(img); n += 1) {
+        if (img.complete && img.naturalWidth === 0 && img.src && own(img) && !img.dataset.visualRetried) {
           img.dataset.visualRetried = "";
-          await new Promise((r) => setTimeout(r, n * 1000));
           const again = loaded(img);
           // biome-ignore lint/correctness/noSelfAssign: setting src again is what reloads the image
           img.src = img.src;
