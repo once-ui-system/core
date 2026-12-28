@@ -55,6 +55,13 @@ const INIT_SCRIPT = `(() => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   try { localStorage.setItem("data-theme", "dark"); } catch {}
+  // next/image asks for asynchronous decoding, and a screenshot does not wait
+  // for it: a full-page shot repaints everything and leaves out the images that
+  // are not decoded yet, the same ones each time on a slow machine. This has to
+  // happen before an image's first paint; switched later, some still go missing.
+  new MutationObserver(() => {
+    for (const img of document.querySelectorAll('img:not([decoding="sync"])')) img.decoding = "sync";
+  }).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["decoding"] });
 })();`;
 const FREEZE_CSS = `*, *::before, *::after {
   animation-delay: 0s !important; animation-duration: 0s !important;
@@ -126,6 +133,29 @@ async function settle(page) {
     );
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   });
+}
+
+/** Prints the site's own images a shot is about to miss, with what the server says about each. */
+async function reportLostImages(page, route, width) {
+  const lost = await page.evaluate(() =>
+    Promise.all(
+      [...document.images]
+        .filter((img) => {
+          const url = new URL(img.currentSrc || img.src, location.href);
+          const remote = /^https?:/.test(url.searchParams.get("url") ?? "");
+          return img.src && url.origin === location.origin && !remote && !(img.complete && img.naturalWidth);
+        })
+        .map(async (img) => {
+          const url = img.currentSrc || img.src;
+          const answer = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20_000) }).then(
+            async (res) => `${res.status}, ${(await res.arrayBuffer()).byteLength} bytes`,
+            (error) => String(error),
+          );
+          return `${url} complete=${img.complete} server: ${answer}`;
+        }),
+    ),
+  );
+  for (const line of new Set(lost)) console.log(`Lost image on ${route} at ${width}px: ${line}`);
 }
 
 /**
@@ -235,6 +265,7 @@ async function captureTiles(context, route, shots) {
     // start loading now. A page that never holds still is shot after 15 s.
     await waitForStable(page, contentState, undefined, { quietMs: 1500 });
     await settle(page);
+    await reportLostImages(page, route, width);
     const options = { fullPage: true, animations: "disabled", caret: "hide", timeout: 60_000 };
     const full = PNG.sync.read(await page.screenshot(options));
     await page.waitForTimeout(ANIMATION_PROBE_MS);
