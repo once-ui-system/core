@@ -43,7 +43,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "tar": "^8.1.12"
+    "tar": "^8.2.3"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.6",
