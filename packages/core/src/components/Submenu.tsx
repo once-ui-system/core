@@ -16,6 +16,7 @@ import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { isRtl } from "../internal/direction.js";
 import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
 import {
+  focusFollowsPointer,
   isEnabledItem,
   MENU_ITEM_SELECTOR,
   MenuLevelContext,
@@ -391,7 +392,18 @@ const Submenu = ({
                   if (!next || !e.currentTarget.contains(next)) focusInside.current = false;
                 }}
               >
-                <DropdownPanel fillWidth radius="l" padding="0" role="none">
+                <DropdownPanel
+                  fillWidth
+                  radius="l"
+                  padding="0"
+                  role="none"
+                  onPointerItem={(item) => {
+                    if (item === document.activeElement || !focusFollowsPointer(root?.treeId)) {
+                      return;
+                    }
+                    item.focus({ preventScroll: true });
+                  }}
+                >
                   <Column padding="4" gap="2">
                     {children}
                   </Column>

@@ -179,6 +179,11 @@
     color: var(--neutral-on-background-weak);
     border: none;
 }
+
+// One highlight, shared by mouse and keyboard. A list says which of the two
+// moved last in `data-nav` (internal/listInput): `pointer`, `rest` once the
+// mouse has left, `keys`. None yet means the list has just opened.
+
 // In a menu with a sliding hover (useHoverIndicator: Dropdown, ContextMenu,
 // Submenu), one highlight slides under the pointer, so the row draws no
 // hover fill of its own and nothing fades: the indicator is the one thing
@@ -190,5 +195,60 @@
         &:hover:not(:focus) {
             background: var(--static-transparent);
         }
+    }
+}
+
+@media (hover: hover) {
+    // The same in a list that draws its own hover (Kbar): none for a mouse
+    // that rests while the keys move the highlight.
+    :global([data-nav="keys"]) .option:hover:not(:focus) {
+        background: var(--static-transparent);
+    }
+
+    // The mouse is not pointing, but may rest on a row: the current and the
+    // selected row keep their fill under it.
+    :global([data-hover-slide]:not([data-nav="pointer"])),
+    :global([data-nav="keys"]) {
+        .option.option:is(.highlighted, .selected):hover {
+            background: var(--neutral-alpha-weak);
+        }
+
+        .option.option.toned:hover {
+            background: var(--option-tone-weak);
+            border-color: var(--static-transparent);
+        }
+
+        :focus-visible > .option.option:hover {
+            background: var(--neutral-alpha-weak);
+
+            &.danger {
+                background: var(--danger-alpha-weak);
+            }
+        }
+    }
+}
+
+// The mouse points: the row under it has focus, and the indicator draws it.
+:global([data-hover-slide][data-nav="pointer"]) {
+    .option.option[data-hover-option].highlighted:not(.selected),
+    :focus > .option.option[data-hover-option] {
+        background: var(--static-transparent);
+    }
+}
+
+// The mouse has left: the row it last pointed at is still the one Enter picks.
+:global([data-nav="rest"]) :focus > .option.option:not(.toned) {
+    @include active;
+
+    &.danger {
+        @include danger-active;
+    }
+}
+
+// The ring is the keyboard's.
+:global([data-nav="pointer"]),
+:global([data-nav="rest"]) {
+    :focus-visible > .option.option {
+        outline: none;
     }
 }

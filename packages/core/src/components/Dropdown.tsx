@@ -21,6 +21,7 @@ import { ContextMenuImpl } from "../internal/ContextMenuImpl.js";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
 import {
+  focusFollowsPointer,
   MenuLevelContext,
   type MenuRoot,
   MenuRootContext,
@@ -144,16 +145,23 @@ const isEnabledOption = (el: Element) =>
   !el.hasAttribute("disabled") && el.getAttribute("aria-disabled") !== "true";
 
 /**
- * Typeahead for the list ArrowNavigation drives: a printable key moves to the
- * next item whose text starts with what was typed. Inside ArrowNavigation, so
+ * What moves the list ArrowNavigation drives besides the arrow keys: the
+ * mouse, which makes the item it points at the current one, and typeahead, a
+ * printable key that moves to the next item whose text starts with what was
+ * typed. Inside ArrowNavigation, so
  * it moves the list's own focused index and the arrow keys carry on from
  * there. Listens on the panel natively, so keys from a Submenu's panel (in the
  * React tree, not the DOM) stay with that panel.
  */
-const RootTypeahead = ({
+const RootListInput = ({
   containerRef,
+  treeId,
+  pointToRef,
 }: {
   containerRef: React.RefObject<HTMLDivElement | null>;
+  treeId: string;
+  /** Set to what the panel calls with the item under the mouse. */
+  pointToRef: React.RefObject<((item: HTMLElement) => void) | null>;
 }) => {
   const navigation = useArrowNavigationContext();
   const navigationRef = useRef(navigation);
@@ -176,6 +184,22 @@ const RootTypeahead = ({
     panel.addEventListener("keydown", onKeyDown);
     return () => panel.removeEventListener("keydown", onKeyDown);
   }, [containerRef, typeahead]);
+
+  useEffect(() => {
+    pointToRef.current = (item) => {
+      const list = containerRef.current?.parentElement;
+      if (!list || item === document.activeElement || !focusFollowsPointer(treeId)) return;
+      const index = Array.from(list.querySelectorAll(ITEM_SELECTOR)).indexOf(item);
+      const { focusedIndex, setFocusedIndex } = navigationRef.current;
+      if (index < 0) return;
+      if (index !== focusedIndex) setFocusedIndex(index);
+      // Back from a Submenu's panel, onto the item that opened it.
+      else item.focus({ preventScroll: true });
+    };
+    return () => {
+      pointToRef.current = null;
+    };
+  }, [containerRef, treeId, pointToRef]);
 
   return null;
 };
@@ -248,6 +272,8 @@ const DropdownMenu = ({
    *  both of those levels are focusable and get focused by this component
    *  when the panel opens, so containment has to be tested from the top. */
   const portalRef = useRef<HTMLDivElement>(null);
+  /** Makes the item under the mouse the list's current one: see RootListInput. */
+  const pointToRef = useRef<((item: HTMLElement) => void) | null>(null);
 
   const isControlled = controlledIsOpen !== undefined;
   const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
@@ -945,6 +971,9 @@ const DropdownMenu = ({
     if (!isOpen || !isPositioned) return;
 
     const bring = () => {
+      // What the mouse points at is in view. Scrolling a half-shown row in
+      // would put the next one under the mouse, and creep on from there.
+      if (dropdownRef.current?.querySelector('[data-nav="pointer"]')) return;
       const options = getOptions();
       if (focusedIndex >= 0 && focusedIndex < options.length) {
         scrollOptionIntoView(options[focusedIndex]);
@@ -961,31 +990,6 @@ const DropdownMenu = ({
     if (option) observer.observe(option);
     return () => observer.disconnect();
   }, [isOpen, isPositioned, focusedIndex, getOptions, scrollOptionIntoView, findScroller]);
-
-  // Track hover on options to sync with keyboard navigation
-  useEffect(() => {
-    if (!isOpen || !dropdownRef.current) return;
-
-    const handleOptionHover = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const option = target.closest(ITEM_SELECTOR) as HTMLElement;
-
-      if (option && dropdownRef.current?.contains(option)) {
-        const options = getOptions();
-        const index = options.indexOf(option);
-        if (index >= 0 && index !== focusedIndex) {
-          setFocusedIndex(index);
-        }
-      }
-    };
-
-    const dropdown = dropdownRef.current;
-    dropdown.addEventListener("mouseover", handleOptionHover);
-
-    return () => {
-      dropdown.removeEventListener("mouseover", handleOptionHover);
-    };
-  }, [isOpen, focusedIndex, getOptions]);
 
   /**
    * Names the open list after the trigger (see `triggerId`). The list's
@@ -1387,6 +1391,7 @@ const DropdownMenu = ({
                           // listbox role here nested a listbox in a listbox.
                           // "none": a plain box, like any other in between.
                           role="none"
+                          onPointerItem={(item) => pointToRef.current?.(item)}
                           selectedOption={selectedOption}
                           onSelect={(value) => {
                             onSelect?.(value);
@@ -1396,7 +1401,11 @@ const DropdownMenu = ({
                             }
                           }}
                         >
-                          <RootTypeahead containerRef={dropdownRef} />
+                          <RootListInput
+                            containerRef={dropdownRef}
+                            treeId={dropdownId.current}
+                            pointToRef={pointToRef}
+                          />
                           {React.Children.map(dropdown, (child) => {
                             if (React.isValidElement(child)) {
                               // Only add onClick handler to elements that have data-value or are interactive

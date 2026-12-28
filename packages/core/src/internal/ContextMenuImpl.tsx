@@ -18,6 +18,7 @@ import type { CSSUnit, Placement } from "../types.js";
 import styles from "./ContextMenuImpl.module.scss";
 import { DropdownPanel } from "./DropdownPanel.js";
 import {
+  focusFollowsPointer,
   MenuLevelContext,
   type MenuRoot,
   MenuRootContext,
@@ -274,12 +275,12 @@ const ContextMenuImpl = ({
   );
 
   /** Move focus and the highlight to one item. */
-  const focusItem = useCallback((items: HTMLElement[], index: number) => {
+  const focusItem = useCallback((items: HTMLElement[], index: number, scroll = true) => {
     setFocusedIndex(index);
     dropdownRef.current?.querySelectorAll(ITEM_SELECTOR).forEach((item) => {
       item.classList.toggle("highlighted", item === items[index]);
     });
-    items[index]?.scrollIntoView?.({ block: "nearest" });
+    if (scroll) items[index]?.scrollIntoView?.({ block: "nearest" });
     items[index]?.focus({ preventScroll: true });
   }, []);
 
@@ -501,6 +502,12 @@ const ContextMenuImpl = ({
                 minHeight={minHeight}
                 radius="l"
                 role="group"
+                onPointerItem={(item) => {
+                  if (item === document.activeElement || !focusFollowsPointer(treeId)) return;
+                  const items = enabledItems();
+                  // Already under the pointer: scrolling would move it away.
+                  if (items.includes(item)) focusItem(items, items.indexOf(item), false);
+                }}
                 onSelect={(value) => {
                   onSelect?.(value);
                   if (closeAfterClick) {
