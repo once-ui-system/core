@@ -37,6 +37,13 @@ interface SplitViewProps extends React.ComponentProps<typeof Row> {
   defaultSplit?: number;
   minSplit?: number;
   maxSplit?: number;
+  /**
+   * What separates the panels. `"line"` (the default) is a hairline over their
+   * whole length, for panels that touch. `"gap"` is an 8px gap with a short
+   * grip that shows on hover, on focus and while dragging, for panels that are
+   * rounded cards: a line would run past their corners.
+   */
+  divider?: "line" | "gap";
 }
 
 /**
@@ -112,6 +119,7 @@ function SplitView({
   defaultSplit = 0.3,
   minSplit = 0.2,
   maxSplit = 0.8,
+  divider = "line",
   ...flex
 }: SplitViewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -199,7 +207,11 @@ function SplitView({
       <Row
         fillHeight={isHorizontal}
         fillWidth={!isHorizontal}
-        className={classNames(styles.handle, isHorizontal ? styles.vertical : styles.horizontal)}
+        className={classNames(
+          styles.handle,
+          isHorizontal ? styles.vertical : styles.horizontal,
+          divider === "gap" && styles.gap,
+        )}
         data-dragging={isDragging ? "" : undefined}
         // Keyboard-operable: a pointer-only divider is unreachable without one.
         role="separator"

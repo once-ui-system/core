@@ -17,6 +17,7 @@ import { readingKey } from "../internal/direction.js";
 import { useLabels } from "../internal/localeLabels.js";
 import { readScopeAttributes } from "../internal/scopeAttributes.js";
 import classNames from "../utils/cx.js";
+import { sanitizeHref } from "../utils/safe-html.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./QuoteShare.module.scss";
 import { Row } from "./Row.js";
@@ -315,7 +316,7 @@ const QuoteShare = ({
       icon: action.icon,
       run: (q) => {
         action.onSelect?.(q);
-        const href = action.href?.(q);
+        const href = sanitizeHref(action.href?.(q));
         // A mail link in a new tab would leave an empty one behind.
         if (href && /^https?:/i.test(href)) window.open(href, "_blank", "noopener,noreferrer");
         else if (href) window.location.assign(href);

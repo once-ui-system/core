@@ -72,6 +72,12 @@ downstream (Studio, Aveiro/Magic, Chirio) key off these files.
    waiting run in the `npm-latest` environment.
 5. **After publish:** create the GitHub release from the changelog entry, and notify
    downstream projects that pin the package (see cross-project notes in `ROADMAP.md`).
+6. **Blog post.** Every minor and major gets a post on blog.once-ui.com, written the day it
+   is on npm and saved as an unpublished draft at `/once-ui/once-ui-<major>-<minor>`. A patch
+   gets its own `## x.y.z` section in its minor's draft; one that follows an already
+   published post is added there as a draft change. Open with what people can now do, show
+   two or three pictures of the most visual parts, link the docs page, and name what to
+   check when upgrading. The maintainer publishes it.
 
 ## Pre-releases
 

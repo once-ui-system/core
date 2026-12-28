@@ -527,6 +527,24 @@ describe("route factories from @once-ui-system/core/next", () => {
     expect(proxyResponse.status).toBe(400);
   });
 
+  it.each<Record<string, string>>([
+    { "next-router-prefetch": "1" },
+    { rsc: "1" },
+    { purpose: "prefetch" },
+    { "sec-purpose": "prefetch;prerender" },
+  ])("requests nothing for a link loaded ahead of a click: %o", async (headers) => {
+    const responses = [
+      await call(createOgFetchRoute({ allowHttp: true }), `${origin}/page`, headers),
+      await call(createOgProxyRoute({ allowHttp: true }), `${origin}/image.png`, headers),
+    ];
+
+    for (const response of responses) {
+      expect(response.status).toBe(403);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+    }
+    expect(seen).toEqual([]);
+  });
+
   it("reads its options once, when the route is created", async () => {
     const options: OGFetchOptions = { allowHttp: true };
     const route = createOgFetchRoute(options);

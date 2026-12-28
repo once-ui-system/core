@@ -9,6 +9,7 @@ import {
   useMemo,
 } from "react";
 import { Column } from "../../components/Column.js";
+import { QuietLinksContext } from "../../internal/QuietLinksContext.js";
 import classNames from "../../utils/cx.js";
 import { isOwnPath, isVideoUrl, youTubeId } from "../../utils/mediaUrl.js";
 import styles from "./Markdown.module.scss";
@@ -240,8 +241,8 @@ function renderBlocks(
  * Markdown rendered with Once UI: headings, paragraphs, lists, quotes, code
  * blocks with copy, GFM tables, links and images, through the same element
  * map as MDX content. It never renders raw HTML and drops unsafe link targets,
- * and loads images only from the app's own site unless `allowImage` says
- * otherwise, so it is safe for text a model or a person wrote. No parser to install.
+ * never prefetches a link, and loads images only from the app's own site unless
+ * `allowImage` says otherwise, so it is safe for text a model or a person wrote. No parser to install.
  *
  * ```tsx
  * <Markdown>{post.body}</Markdown>
@@ -283,7 +284,9 @@ export const Markdown = memo(function Markdown({
         aria-busy={streaming || undefined}
         {...flex}
       >
-        {renderBlocks(blocks, render, showCaret)}
+        <QuietLinksContext.Provider value={true}>
+          {renderBlocks(blocks, render, showCaret)}
+        </QuietLinksContext.Provider>
         {showCaret && blocks.length === 0 ? <Caret /> : null}
       </Column>
     </ProseSizeContext.Provider>

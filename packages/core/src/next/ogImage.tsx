@@ -938,6 +938,12 @@ export interface OgImageRouteOptions {
   skin: OgSkin;
   /** The title when a request names none. The skin's name by default. */
   fallbackTitle?: string;
+  /**
+   * The app's own address, e.g. `"https://example.com"`. Paths for the logo and
+   * `image=` resolve against it. Without it the request's host is used, so set
+   * it when you host the app yourself behind a server that takes any host.
+   */
+  baseURL?: string;
   /** Response headers. Cards are cached for a year by default; change `v=` to refresh one. */
   headers?: Record<string, string>;
 }
@@ -953,7 +959,10 @@ export function createOgImageRoute(options: OgImageRouteOptions): {
   const { skin } = options;
   return {
     GET: async (request: Request) => {
-      const url = new URL(request.url);
+      const requested = new URL(request.url);
+      const url = options.baseURL
+        ? new URL(`${new URL(options.baseURL).origin}${requested.pathname}${requested.search}`)
+        : requested;
       const card = readOgCard(url, skin, options.fallbackTitle);
       const [element, fonts] = await Promise.all([
         renderOgCard(skin, card, { origin: url.origin }),

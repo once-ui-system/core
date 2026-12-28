@@ -183,6 +183,20 @@ describe("QuoteShare", () => {
     openWindow.mockRestore();
   });
 
+  it("does not open a link that would run a script", async () => {
+    const openWindow = vi.spyOn(window, "open").mockReturnValue(null);
+    const before = window.location.href;
+    render(
+      <Page actions={[{ label: "Bad", icon: "send", href: () => "javascript:window.ran=true" }]} />,
+    );
+    await select("passage");
+    fireEvent.click(screen.getByRole("button", { name: "Bad" }));
+    expect(openWindow).not.toHaveBeenCalled();
+    expect(window.location.href).toBe(before);
+    expect("ran" in window).toBe(false);
+    openWindow.mockRestore();
+  });
+
   it("is reached with Tab, moved through with the arrows and closed with Escape", async () => {
     render(<Page actions={[{ label: "Save", icon: "check" }]} />);
     await select("passage");

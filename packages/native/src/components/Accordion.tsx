@@ -13,7 +13,7 @@ import { Column, type FlexProps, Row } from "./Flex";
 import { Icon, type IconName } from "./Icon";
 import { nativeDriver } from "./motion";
 import type { RefComponent } from "./refs";
-import { Text } from "./Text";
+import { Text, type TextProps } from "./Text";
 
 export interface AccordionHandle {
   toggle: () => void;
@@ -28,6 +28,8 @@ export interface AccordionProps extends Omit<FlexProps, "radius"> {
   /** Degrees the icon turns while open. */
   iconRotation?: number;
   size?: CondensedTShirtSizes;
+  /** Text style of a title given as a string. Defaults to `heading-strong-s`. */
+  titleVariant?: TextProps["textVariant"];
   radius?: "xs" | "s" | "m" | "l" | "xl" | "full";
   /** With `onOpenChange` the caller owns the state; without it, only the first state. */
   open?: boolean;
@@ -63,6 +65,7 @@ export const Accordion: RefComponent<AccordionProps, AccordionHandle> = forwardR
     radius = "m",
     icon = "chevronDown",
     size = "m",
+    titleVariant = "heading-strong-s",
     style,
     headerProps,
     contentProps,
@@ -141,7 +144,7 @@ export const Accordion: RefComponent<AccordionProps, AccordionHandle> = forwardR
       >
         <Row flex={1} style={action ? { marginRight: actionWidth } : {}}>
           {typeof title === "string" || typeof title === "number" ? (
-            <Text textVariant="heading-strong-s">{title}</Text>
+            <Text textVariant={titleVariant}>{title}</Text>
           ) : (
             title
           )}

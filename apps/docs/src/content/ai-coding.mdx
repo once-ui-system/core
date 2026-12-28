@@ -65,13 +65,13 @@ Add it to your agent's MCP config (`.mcp.json` for Claude Code, `.cursor/mcp.jso
   "mcpServers": {
     "once-ui": {
       "command": "npx",
-      "args": ["-y", "-p", "@once-ui-system/core@next", "once-ui-mcp"]
+      "args": ["-y", "-p", "@once-ui-system/core", "once-ui-mcp"]
     }
   }
 }
 ```
 
-Drop `@next` once 3.0 is the `latest` release. In a project that already has the package installed, `"command": "npx", "args": ["once-ui-mcp"]` uses that copy.
+In a project that already has the package installed, `"command": "npx", "args": ["once-ui-mcp"]` uses that copy.
 
 | Tool | What it returns |
 | --- | --- |

@@ -30,6 +30,9 @@ const screen =
   param === "scopes" ||
   param === "feed" ||
   param === "emoji" ||
+  param === "updates" ||
+  param === "updates-open" ||
+  param === "faq" ||
   param === "concierge"
     ? param
     : "card";

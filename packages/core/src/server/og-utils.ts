@@ -342,9 +342,22 @@ function isCrossOrigin(request: Request): boolean {
   return !ownHosts.includes(sourceHost);
 }
 
+/** A router or browser loading a link ahead of a click. No image or data request sends these. */
+function isPrefetch({ headers }: Request) {
+  return (
+    headers.has("rsc") ||
+    headers.has("next-router-prefetch") ||
+    /\bprefetch\b/i.test(`${headers.get("purpose")} ${headers.get("sec-purpose")}`)
+  );
+}
+
 type Handled = { target: string } | { response: Response };
 
 function readTarget(request: Request, options: OGRequestOptions): Handled {
+  if (isPrefetch(request)) {
+    return { response: jsonError(403, "Forbidden") };
+  }
+
   if (options.sameOrigin && isCrossOrigin(request)) {
     return { response: jsonError(403, "Forbidden", { Vary: "Origin" }) };
   }

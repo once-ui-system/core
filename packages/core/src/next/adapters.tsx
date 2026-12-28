@@ -4,7 +4,7 @@ import NextImageModule from "next/image.js";
 import NextLinkModule from "next/link.js";
 import { usePathname, useRouter } from "next/navigation.js";
 import type React from "react";
-import { useCallback } from "react";
+import { useCallback, useContext } from "react";
 import {
   type AdapterImageProps,
   type AdapterLinkProps,
@@ -12,6 +12,7 @@ import {
   type OnceUIAdapters,
 } from "../contexts/AdapterProvider.js";
 import { LayoutProvider as BaseLayoutProvider } from "../contexts/LayoutProvider.js";
+import { QuietLinksContext } from "../internal/QuietLinksContext.js";
 
 /**
  * Next.js adapter bindings — the ONLY runtime `next/*` imports in core
@@ -41,11 +42,14 @@ const NextAdapterLink = ({
   href,
   children,
   ...props
-}: AdapterLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => (
-  <NextLink href={href} ref={ref} {...props}>
-    {children}
-  </NextLink>
-);
+}: AdapterLinkProps & { ref?: React.Ref<HTMLAnchorElement> }) => {
+  const quiet = useContext(QuietLinksContext);
+  return (
+    <NextLink href={href} ref={ref} {...props} {...(quiet && { prefetch: false })}>
+      {children}
+    </NextLink>
+  );
+};
 NextAdapterLink.displayName = "NextAdapterLink";
 
 // `priority` becomes `loading="eager"` plus `fetchPriority="high"`, as the

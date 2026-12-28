@@ -1,0 +1,31 @@
+{
+ "name": "NotificationPanel",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "Notifications grouped by day, with loading, empty and error states, a header (title, unread count, Mark all as read) and a footer (View all).",
+ "mixins": [],
+ "props": {
+  "entries": "!NotificationEntry[] | null",
+  "error": "string | null",
+  "onRetry": "() => void",
+  "header": "ReactNode | false",
+  "unreadCount": "number = 0",
+  "onMarkAllRead": "() => void",
+  "footer": "ReactNode",
+  "viewAllHref": "string",
+  "onViewAll": "() => void",
+  "skeletonRows": "number = 3",
+  "maxHeight": "number | `${number}rem`",
+  "grouped": "boolean = true",
+  "empty": "{ icon?: IconName; visual?: ReactNode; title?: ReactNode; }",
+  "labels": "Partial<NotificationPanelLabels>",
+  "testID": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "BuiltInIconName": "one of the names listed under Icons",
+  "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
+  "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
+  "NotificationEntry": "{ id: string; date: string }",
+  "NotificationPanelLabels": "{ title: string; markAllRead: string; close: string; viewAll: string; retry: string; today: string; yesterday: string; thisWeek: string; earlier: string; empty: string }"
+ }
+}

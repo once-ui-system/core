@@ -1,8 +1,9 @@
 "use client";
 
-import React, {
-  CSSProperties,
-  ReactNode,
+import type React from "react";
+import {
+  type CSSProperties,
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
@@ -15,7 +16,7 @@ import { autoUpdate, flip, shift } from "../internal/floating.js";
 import { getFocusableElements } from "../internal/focusable.js";
 import { lastInputWasKeyboard, trackInputModality } from "../internal/inputModality.js";
 import { cannotHover } from "../internal/pointer.js";
-import { useFloating } from "../internal/useFloating.js";
+import { floatingPosition, useFloating } from "../internal/useFloating.js";
 import type { CSSUnit, Placement, SpacingToken } from "../types.js";
 import { tokenLength } from "../utils/layoutClasses.js";
 import { Flex } from "./Flex.js";
@@ -419,7 +420,7 @@ const Animation = ({
     const shouldAnimate = reverse ? !effectiveActive : effectiveActive;
 
     // Combine styles from multiple animations
-    let combinedStyle: React.CSSProperties = { ...baseStyle };
+    const combinedStyle: React.CSSProperties = { ...baseStyle };
     const transforms: string[] = [];
 
     if (fade !== undefined) {
@@ -522,11 +523,8 @@ const Animation = ({
                 paddingLeft={finalPlacement.includes("right") ? offsetDistance : undefined}
                 paddingRight={finalPlacement.includes("left") ? offsetDistance : undefined}
                 style={{
-                  position: strategy,
-                  top: y ?? 0,
-                  left: x ?? 0,
                   ...animationStyle,
-                  visibility: isPositioned ? "visible" : "hidden",
+                  ...floatingPosition({ x, y, strategy, isPositioned }),
                   pointerEvents: isActive ? "auto" : "none",
                 }}
                 onMouseEnter={triggerType === "hover" ? handleMouseEnter : undefined}
