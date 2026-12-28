@@ -13,6 +13,8 @@ interface DropdownPanelProps extends Omit<React.ComponentProps<typeof Row>, "onS
   onEscape?: () => void;
   onSelect?: (event: string) => void;
   disabled?: boolean;
+  /** The enabled item under the mouse, on every move over the list. */
+  onPointerItem?: (item: HTMLElement) => void;
 }
 
 /**
@@ -33,11 +35,12 @@ const DropdownPanel = ({
   disabled = false,
   onKeyDown,
   onClickCapture,
+  onPointerItem,
   ...flex
 }: DropdownPanelProps) => {
   // One highlight slides to the option under the pointer.
   const listRef = useRef<HTMLDivElement | null>(null);
-  const hover = useHoverIndicator(listRef);
+  const hover = useHoverIndicator(listRef, onPointerItem);
   const handleSelect = (event: SyntheticEvent<HTMLDivElement>) => {
     if (disabled) return;
 

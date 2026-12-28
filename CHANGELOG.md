@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- A menu highlights one item at a time, shared by mouse and keyboard. The arrow keys go on from the item the mouse points at and its hover goes away, Enter picks what is highlighted, and the mouse takes over again when it moves, not when the list scrolls under it. The outline shows for the keyboard only. `Dropdown`, `Submenu`, context menus, `Select`, `Combobox` and `Kbar`.
+
 ## [3.11.0] - 2026-12-28
 
 Links in Markdown and in interfaces an agent composes load on press only, dropdowns no longer flash the page's scrollbar, and `SplitView` gets a gap divider for rounded panels. Core only: foundations and blocks stay at 3.10.0, fx at 3.8.0 and cli at 0.6.0.

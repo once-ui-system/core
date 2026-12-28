@@ -2,6 +2,8 @@
 
 import React, { type RefObject, useCallback, useEffect, useRef } from "react";
 import styles from "./HoverIndicator.module.scss";
+import { useListInput } from "./listInput.js";
+import { isEnabledItem, MENU_ITEM_SELECTOR } from "./menuTree.js";
 
 /**
  * The option a hover indicator can sit under: an `Option`'s row marks itself
@@ -14,13 +16,19 @@ const OPTION_SELECTOR = "[data-hover-option]";
  * One highlight behind a menu's options that slides to the row under the
  * pointer, as SegmentedControl's pill slides to the selected one, instead of
  * each row fading its own fill in. Quick (140 ms), still under reduced
- * motion, and pointer only: the keyboard keeps the focused row's own fill
- * and ring, and touch keeps no hover at all.
+ * motion, and pointer only: a key press hides it until the mouse moves
+ * again (useListInput), the keyboard keeps the focused row's own fill and
+ * ring, and touch keeps no hover at all.
  *
  * `listRef` is the scrolling list the options sit in; the indicator is its
  * child, placed in the list's content box so it scrolls with the rows.
+ * `onPointerItem` gets the enabled item under the mouse on every move, for
+ * the menu to make it the current one.
  */
-function useHoverIndicator(listRef: RefObject<HTMLElement | null>) {
+function useHoverIndicator(
+  listRef: RefObject<HTMLElement | null>,
+  onPointerItem?: (item: HTMLElement) => void,
+) {
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const currentRef = useRef<HTMLElement | null>(null);
 
@@ -57,25 +65,22 @@ function useHoverIndicator(listRef: RefObject<HTMLElement | null>) {
     [listRef],
   );
 
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const onPointerOver = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      const row = (event.target as Element | null)?.closest<HTMLElement>(OPTION_SELECTOR);
+  useListInput(listRef, {
+    onPointer: (target) => {
+      const list = listRef.current;
+      const item = target.closest<HTMLElement>(MENU_ITEM_SELECTOR);
       // Between rows (the 2px gap), on a header or a disabled row: stay put
       // until the pointer reaches another row or leaves the list.
-      if (!row || !list.contains(row)) return;
-      if (row !== currentRef.current) moveTo(row);
-    };
-    const onPointerLeave = () => hide();
-    list.addEventListener("pointerover", onPointerOver);
-    list.addEventListener("pointerleave", onPointerLeave);
-    return () => {
-      list.removeEventListener("pointerover", onPointerOver);
-      list.removeEventListener("pointerleave", onPointerLeave);
-    };
-  }, [listRef, moveTo, hide]);
+      if (!list || !item || !list.contains(item) || !isEnabledItem(item)) return;
+      const row = target.closest<HTMLElement>(OPTION_SELECTOR);
+      // An item without a row of ours (a toned option) draws its own hover.
+      if (!row) hide();
+      else if (row !== currentRef.current) moveTo(row);
+      onPointerItem?.(item);
+    },
+    onLeave: hide,
+    onKeys: hide,
+  });
 
   // A row that leaves (a filtered list, a closing section) takes the
   // indicator with it.

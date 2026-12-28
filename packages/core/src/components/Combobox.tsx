@@ -293,8 +293,10 @@ const Combobox = ({
                 selected={optionText(option) === text}
                 // Keeps focus in the field: a pick must not blur it first.
                 onMouseDown={(event: React.MouseEvent<HTMLDivElement>) => event.preventDefault()}
-                onMouseEnter={() => {
-                  if (!option.disabled) setActiveIndex(index);
+                // Moved, not entered: the list also scrolls under a resting mouse.
+                onPointerMove={(event: React.PointerEvent<HTMLDivElement>) => {
+                  if (event.pointerType === "touch" || option.disabled) return;
+                  if (index !== active) setActiveIndex(index);
                 }}
                 onClick={() => pick(index)}
               />

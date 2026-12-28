@@ -83,7 +83,12 @@ const Option = ({
               element.getAttribute("data-highlighted") === "true";
 
             // If highlighted class was just added but element is being hovered, remove it immediately
-            if (hasHighlighted && element.matches(":hover")) {
+            // A menu's list decides between mouse and keyboard itself (useListInput).
+            if (
+              hasHighlighted &&
+              element.matches(":hover") &&
+              !element.closest("[data-hover-slide]")
+            ) {
               element.classList.remove("highlighted");
               element.removeAttribute("data-highlighted");
               setIsHighlightedByClass(false);
@@ -106,7 +111,11 @@ const Option = ({
       elementRef.current.getAttribute("data-highlighted") === "true";
 
     // Check if element is being hovered on initial check too
-    if (hasHighlighted && elementRef.current.matches(":hover")) {
+    if (
+      hasHighlighted &&
+      elementRef.current.matches(":hover") &&
+      !elementRef.current.closest("[data-hover-slide]")
+    ) {
       elementRef.current.classList.remove("highlighted");
       elementRef.current.removeAttribute("data-highlighted");
       setIsHighlightedByClass(false);
@@ -121,7 +130,12 @@ const Option = ({
   const handleMouseEnter = () => {
     if (!disabled) {
       // Remove highlighted class from ALL options (including self) to let CSS :hover take over
-      if (role !== "none" && elementRef.current?.parentElement) {
+      // (not in a list that tells mouse from keyboard itself: useListInput)
+      if (
+        role !== "none" &&
+        elementRef.current?.parentElement &&
+        !elementRef.current.closest("[data-hover-slide], [data-nav]")
+      ) {
         const allOptions = elementRef.current.parentElement.querySelectorAll(`[role="${role}"]`);
         allOptions.forEach((option) => {
           option.classList.remove("highlighted");
