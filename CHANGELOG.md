@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- blocks' `AuthFlow` names the plan a visitor picked. Declare `auth.plans` in app.json, link with `authHref(spec, "sign-up", next, "pro")`, and the sign-up says "You picked Pro, $128 a year. Checkout comes next." and goes on to the plan's page.
+- `authViewFrom(searchParams)` in blocks: the view a sign-in link asks for. `?signup` with or without a value, `?state=signup` and `?mode=signup` all open sign-up. Pass the page's query to `AuthFlow` as `search` and the server draws the right form at once.
+
 ## [3.11.0] - 2026-12-28
 
 Links in Markdown and in interfaces an agent composes load on press only, dropdowns no longer flash the page's scrollbar, and `SplitView` gets a gap divider for rounded panels. Core only: foundations and blocks stay at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
@@ -21,8 +26,6 @@ Links in Markdown and in interfaces an agent composes load on press only, dropdo
 
 ### Added
 
-- blocks' `AuthFlow` names the plan a visitor picked. Declare `auth.plans` in app.json, link with `authHref(spec, "sign-up", next, "pro")`, and the sign-up says "You picked Pro, $128 a year. Checkout comes next." and goes on to the plan's page.
-- `authViewFrom(searchParams)` in blocks: the view a sign-in link asks for. `?signup` with or without a value, `?state=signup` and `?mode=signup` all open sign-up. Pass the page's query to `AuthFlow` as `search` and the server draws the right form at once.
 - `SplitView` takes `divider="gap"`: an 8px gap with a short grip on hover, focus and drag, for panels that are rounded cards. The default hairline runs their full length, past the corners.
 - `createOgImageRoute` takes `baseURL`, the app's own address. Logo and `image=` paths resolve against it instead of the request's host. Set it when you host the app yourself.
 
