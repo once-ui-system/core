@@ -85,6 +85,23 @@ describe("Nav collapsed", () => {
     expect(nav().getAttribute("data-collapsed")).toBe("collapsed");
   });
 
+  it("keeps focus on a group while the rail opens around it", async () => {
+    const user = userEvent.setup();
+    render(
+      <Nav aria-label="Editor" collapsed expandOnHover>
+        <NavGroup icon="sparkle" label="Presets" defaultOpen>
+          <NavItem label="Saved" />
+        </NavGroup>
+      </Nav>,
+      { wrapper: wrap },
+    );
+    // The group's row is swapped for an open header as the rail expands.
+    await user.tab();
+    expect(nav().getAttribute("data-collapsed")).toBe("expanded");
+    expect(screen.getByRole("button", { name: "Saved" })).toBeDefined();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Presets" }));
+  });
+
   it("stays put without expandOnHover", () => {
     vi.useFakeTimers();
     render(rail({ expandOnHover: false }), { wrapper: wrap });

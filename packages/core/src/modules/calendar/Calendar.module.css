@@ -53,8 +53,10 @@
   cursor: pointer;
 }
 
-.monthDay[data-outside="true"] {
-  background: var(--neutral-alpha-weak);
+/* A day of the month before or after: a quieter number, on the same ground. */
+.monthDay[data-outside="true"] .dayNumber {
+  color: var(--neutral-on-background-weak);
+  opacity: 0.6;
 }
 
 .monthDay:focus-visible {

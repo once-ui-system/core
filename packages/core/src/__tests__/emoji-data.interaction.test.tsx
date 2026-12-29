@@ -33,7 +33,10 @@ describe("the generated emoji", () => {
     const onSelect = vi.fn();
     render(<EmojiPicker onSelect={onSelect} />, { wrapper: LayoutProvider });
     await userEvent.type(screen.getByRole("textbox", { name: "Search emojis" }), "Tada");
-    const party = await waitFor(() => screen.getByRole("button", { name: "party popper" }));
+    // The whole emoji list is in the page: a role query over it is slow on a busy machine.
+    const party = await waitFor(() => screen.getByRole("button", { name: "party popper" }), {
+      timeout: 10_000,
+    });
     await userEvent.click(party);
     expect(onSelect).toHaveBeenCalledWith("🎉");
   });

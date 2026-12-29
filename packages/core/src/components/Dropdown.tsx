@@ -20,6 +20,8 @@ import { type AlignSelectedData, alignSelected, unlessAligned } from "../interna
 import { ContextMenuImpl } from "../internal/ContextMenuImpl.js";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
+import { getFocusableElements } from "../internal/focusable.js";
+import { focusFirst, focusPath, setPanelOpener, trackFocus } from "../internal/focusReturn.js";
 import {
   focusFollowsPointer,
   MenuLevelContext,
@@ -439,6 +441,7 @@ const DropdownMenu = ({
   const [isBrowser, setIsBrowser] = useState(false);
 
   useEffect(() => {
+    trackFocus();
     setIsBrowser(true);
   }, []);
 
@@ -515,6 +518,10 @@ const DropdownMenu = ({
     (node: HTMLDivElement | null) => {
       dropdownRef.current = node;
       refs.setFloating(node);
+      setPanelOpener(node, () => {
+        const trigger = triggerRef.current;
+        return trigger && (getFocusableElements(trigger)[0] ?? trigger);
+      });
     },
     [refs],
   );
@@ -764,6 +771,12 @@ const DropdownMenu = ({
         ) {
           (previouslyFocusedElement.current as HTMLElement).focus({ preventScroll: true });
         }
+      } else {
+        // A panel the pointer opened remembers nothing, but focus may have
+        // been in it since (a dialog it opened gave it back): it was removed
+        // with the panel, so it goes to the trigger.
+        const [lost, ...rest] = focusPath();
+        if (lost && !lost.isConnected) focusFirst(rest);
       }
     }
   }, [isOpen, mounted, update, resolveOpenIndex]);

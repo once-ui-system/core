@@ -265,6 +265,10 @@
      be read directly off the value. */
   transform-origin: left top;
 
+  &:dir(rtl) {
+    transform-origin: right top;
+  }
+
   &.floating {
     transform: scale(var(--fld-label-scale));
   }
