@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- Opening a date field, `Select`, color field or any other `Dropdown` closes the one that was open, also when it opens through its `open` prop. Two calendars could stay open side by side. A panel stays open under the ones inside it, such as a calendar under its month list, or a `Dropdown` with another in its panel, which used to close.
 - A long web address or token in `Feedback` wraps inside its box.
 - Long text in a tooltip or a hover card no longer runs across the window and off both sides. A `tooltip` on `IconButton` and `Icon` wraps at 18rem and a `HoverCard` at 32rem (`maxWidth` changes it), and both stay 8px inside the window. A card opened to the left or right goes above or below when neither side has the room, and `placement="cursor"` stays in the window and starts at the pointer, not in the corner.
 
