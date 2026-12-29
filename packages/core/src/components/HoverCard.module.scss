@@ -1,0 +1,6 @@
+// The card's own width decides, up to a readable line and never past the
+// window. A `maxWidth` on the card or in it still wins.
+.card {
+  width: max-content;
+  max-width: min(32rem, calc(100% - 1rem));
+}
