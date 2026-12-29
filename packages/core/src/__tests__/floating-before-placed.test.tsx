@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { Button } from "../components/Button.js";
 import { Dropdown } from "../components/Dropdown.js";
+import { HoverCard } from "../components/HoverCard.js";
 import { Option } from "../components/Option.js";
 import { LayoutProvider } from "../contexts/LayoutProvider.js";
 import { floatingPosition } from "../internal/useFloating.js";
@@ -49,5 +50,28 @@ describe("a floating panel before it is placed", () => {
     await settle();
     observer.disconnect();
     expect(added).toEqual(['visible, bottom ""', 'visible, bottom ""']);
+  });
+
+  it("lifts a waiting hover card by its height, as its slide starts below the edge", async () => {
+    render(
+      <LayoutProvider>
+        <HoverCard trigger={<Button>More</Button>}>
+          <span data-testid="card">Details</span>
+        </HoverCard>
+      </LayoutProvider>,
+    );
+    // The inline style of the card at each change, from the moment it is added.
+    const seen: string[] = [];
+    const observer = new MutationObserver(() => {
+      const card = screen.queryByTestId("card")?.parentElement;
+      if (!card) return;
+      const now = `${card.style.visibility}, translate "${card.style.translate}"`;
+      if (seen.at(-1) !== now) seen.push(now);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+    await userEvent.hover(screen.getByRole("button", { name: "More" }));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 120)));
+    observer.disconnect();
+    expect(seen).toEqual(['hidden, translate "0 -100%"', 'visible, translate ""']);
   });
 });

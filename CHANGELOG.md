@@ -21,6 +21,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- Hovering a button with a `tooltip`, or any `HoverCard` trigger, no longer flashes the browser's scrollbar on a page that fits its window. The card waited to be placed 6px below the page's edge for a frame or two, which also moved the page by the scrollbar's width.
 - While a dialog, drawer or dropdown locks page scroll, a field outside it types spaces and moves its caret again. A support chat or a comment open over a dialog lost those keys, also from its own shadow DOM. Everything inside a `data-overlay-exempt` element keeps its keys.
 - Opening a date field, `Select`, color field or any other `Dropdown` closes the one that was open, also when it opens through its `open` prop. Two calendars could stay open side by side. A panel stays open under the ones inside it, such as a calendar under its month list, or a `Dropdown` with another in its panel, which used to close.
 - A long web address or token in `Feedback` wraps inside its box.
