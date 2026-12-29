@@ -52,7 +52,8 @@ describe("one floating panel at a time", () => {
     await userEvent.click(field("Start"));
     await settle();
     act(() => field("Due").focus());
-    await userEvent.keyboard("{ArrowDown}");
+    // Not an arrow key: the open calendar locks scrolling, which takes those.
+    await userEvent.keyboard("{Enter}");
     await settle();
     expect(isOpen("Due")).toBe(true);
     expect(isOpen("Start")).toBe(false);
