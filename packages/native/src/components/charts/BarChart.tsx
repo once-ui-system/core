@@ -12,11 +12,11 @@ import {
   extent,
   filterByDate,
   formatLabel,
-  formatNumber,
   linearScale,
   niceTicks,
   resolveSeries,
 } from "./scale";
+import { chartFormatter } from "./valueFormat";
 
 export interface BarChartProps extends ChartProps {
   /** `xs` 12, `s` 16, `m` 24, `l` 40, `xl` 64 points, a number, or `fill` for the whole slot. */
@@ -47,10 +47,13 @@ export function BarChart({
   variant = "gradient",
   barWidth = "l",
   hover = false,
+  valueFormat,
+  locale,
   "data-viz-style": mode,
   ...flex
 }: BarChartProps) {
   const theme = useTheme();
+  const write = chartFormatter(valueFormat, locale);
   const toColor = useDataColor(mode);
   const gradientId = useGradientId("bar");
   const [selected, setSelected] = useState<number | null>(null);
@@ -80,7 +83,7 @@ export function BarChart({
       {...flex}
     >
       {({ width, height }) => {
-        const rect = plotRect(width, height, axis, ticks.map(formatNumber));
+        const rect = plotRect(width, height, axis, ticks.map(write));
         const y = linearScale(
           [ticks[0], ticks[ticks.length - 1]],
           [rect.top + rect.height, rect.top],
@@ -117,7 +120,7 @@ export function BarChart({
                 rect={rect}
                 axis={axis}
                 grid={grid}
-                yTicks={ticks.map((t) => ({ y: y(t), label: formatNumber(t) }))}
+                yTicks={ticks.map((t) => ({ y: y(t), label: write(t) }))}
                 xTicks={xs.map((x, i) => ({ x, label: labels[i] }))}
               />
               {rows.map((row, i) =>
@@ -153,7 +156,7 @@ export function BarChart({
                 xs={xs}
                 labels={rows.map(
                   (row, i) =>
-                    `${labels[i]}: ${bars.map((b) => `${b.key} ${describeValue(row[b.key])}`).join(", ")}`,
+                    `${labels[i]}: ${bars.map((b) => `${b.key} ${describeValue(row[b.key], write)}`).join(", ")}`,
                 )}
                 selected={selected !== null && selected < rows.length ? selected : null}
                 onSelect={setSelected}
@@ -161,6 +164,7 @@ export function BarChart({
                   selected !== null &&
                   rows[selected] && (
                     <DataTooltip
+                      formatValue={write}
                       label={labels[selected]}
                       variant={variant}
                       payload={bars.map((b) => ({

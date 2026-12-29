@@ -1,0 +1,61 @@
+---
+title: "PieChart"
+summary: "Parts of a whole as a pie or a ring, with a tap-to-show tooltip, for React Native."
+updatedAt: "2026-12-29"
+docs: "once-ui/native/data/pieChart.mdx"
+github: "packages/native/src/components/charts/PieChart.tsx"
+navLabel: "PieChart"
+navIcon: "pieChart"
+status: "unreleased"
+---
+
+`PieChart` draws a slice per row of `data` on the same card as the other charts. Use it for two to five parts of one whole, and a [BreakdownList](/native/data/breakdownList) for more. It takes the props of the [web PieChart](/data/pieChart).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { PieChart } from "@once-ui-system/native";
+
+export function Spending() {
+  return (
+    <PieChart
+      title="Spending"
+      data={[
+        { name: "Rent", value: 420 },
+        { name: "Staff", value: 610, color: "emerald" },
+        { name: "Coffee", value: 260 },
+      ]}
+      ring={{ inner: 55, outer: 90 }}
+      valueFormat={{ style: "currency", currency: "EUR" }}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Spending.tsx"
+  }
+]} />
+
+Tap a slice for its value, and again to hide it. A screen reader hears every slice with its value and share.
+
+## Differences from the web
+
+- The legend sits under the plot, not over it, and tapping an entry does not hide its slice.
+- There is no date range picker. `date.start` and `date.end` still filter rows by their `date`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `T[]` | | One row per slice, with an optional `color`. Required. |
+| `dataKey`, `nameKey` | `keyof T` | `"value"`, `"name"` | The keys that size and name a slice. |
+| `ring` | `{ inner, outer }` | `{ inner: 0, outer: 80 }` | The radii, in percent of the largest circle that fits. |
+| `gap`, `cornerRadius` | `number` | `2`, `4` | Room between a ring's slices and their corners, in points. |
+| `origo` | `{ x, y }` | `{ x: 50, y: 50 }` | The middle, in percent of the plot. |
+| `variant` | `"gradient" \| "flat" \| "outline"` | `"gradient"` | How slices are filled. |
+| `legend` | `LegendConfig` | `{ position: "bottom-center" }` | Where the legend sits, or `display: false`. |
+| `tooltip` | `boolean` | `true` | Shows a slice's value on a tap. |
+| `valueFormat`, `locale` | `ValueFormat`, `string` | `"number"`, `"en-US"` | How numbers are written. |
+| `title`, `description` | `ReactNode` | | The card's header. |
+| `loading`, `error` | `boolean` | `false` | Show a spinner, or `errorState`. |
+| `emptyState`, `errorState` | `ReactNode` | | Shown with no rows, or on an error. |

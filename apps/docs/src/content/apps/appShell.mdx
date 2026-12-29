@@ -73,7 +73,7 @@ Fjell) to start from.
 - `workspaces`: `route`, the path segment the switcher swaps (`/{workspace}`), and `create`, where people make a new one.
 - `auth`: `signIn`, `protect` (routes that need a session) and `onboarding`, plus the sign-in flow [AuthFlow](/apps/authFlow) draws.
 - `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections`, `customize` and the rail's `foot`.
-- `phone`: The tab bar and More sheet on phones (below).
+- `phone`: The tab bar and More on phones (below).
 - `commands`: ⌘K: `shortcut` (`mod+k`) and its `sources`: `nav`, `workspaces`, `settings` or a source of the app's own.
 - `settings`: The settings dialog's `account` and `workspace` sections, in order.
 - `billing`: `plans` (the plans page) and `banner: "trial"`.
@@ -130,10 +130,11 @@ into the person's language.
 ![The same app on a phone: a floating tab bar with Home, Sites, Social, Inbox and More](/images/docs/app-shell/app-shell-phone.jpg)
 
 - `tabBar`: Top-level nav ids along the bottom edge, at most four; More holds the rest.
-- `more`: A More tab whose sheet holds every other row, grouped under the nav's section labels, and ends with the workspace switcher and the account (3.6.1). Without it, the tab bar gets a button that opens the rail as a drawer.
+- `more`: A More tab whose page holds every other row as a big tile, two to a row, grouped under the nav's section labels, and ends with the workspace switcher and the account (3.6.1). Without it, the tab bar gets a button that opens the rail as a drawer.
 - `style`: `floating` (default, a pill) or `docked`.
 - `onScroll`: Scrolling down: `shrink` (default), `hide` or `none`.
 - `pullToRefresh`: Pull down to reload: the `onRefresh` adapter (`router.refresh`), else the page.
+- `moreLook`: `launcher` (default), that page of tiles with a search field, or `sheet`, a bottom sheet of small ones. A nav item's `hue` picks its icon's colour.
 - `moreFoot`: What More repeats under its tiles from the rail (`workspace`, `rail`, `nav.foot` items); everything by default.
 - `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`, always in the order Help, bell, avatar. All three by default in an app without its own `main.header`, else `["help"]`, as that header may hold its account already. Add `"notifications"` for the bell, which opens the `notifications` adapter's `panel` or, without one, links to its `href`, and `"account"` for the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the bell and the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
 

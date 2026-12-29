@@ -68,6 +68,7 @@ export {
   type ConversationItemProps,
 } from "./components/ConversationItem";
 export { BarChart, type BarChartProps } from "./components/charts/BarChart";
+export { BreakdownList, type BreakdownListProps } from "./components/charts/BreakdownList";
 export type {
   BarWidth,
   ChartMode,
@@ -79,8 +80,16 @@ export type {
   DateConfig,
   LegendConfig,
   SeriesConfig,
+  SeriesKey,
+  ValueFormat,
 } from "./components/charts/interfaces";
 export { LineChart, type LineChartProps } from "./components/charts/LineChart";
+export { PieChart, type PieChartProps } from "./components/charts/PieChart";
+export {
+  Sparkline,
+  type SparklineCurve,
+  type SparklineProps,
+} from "./components/charts/Sparkline";
 export {
   type ChatTime,
   type ChatTimeFormat,

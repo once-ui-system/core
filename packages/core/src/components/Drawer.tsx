@@ -326,6 +326,7 @@ const Drawer = ({
               paddingX={flush ? undefined : "24"}
               paddingTop={flush || showHeader ? undefined : "24"}
               paddingBottom={flush ? undefined : "24"}
+              className={showHeader ? styles.body : undefined}
             >
               {children}
             </Column>

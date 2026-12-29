@@ -22,8 +22,8 @@
    "corners": "ButtonCorners",
    "tone": "Tone",
    "rounded": "boolean",
-   "icon": "IconName",
    "tooltip": "ReactNode",
+   "icon": "IconName",
    "tooltipPosition": "\"top\" | \"bottom\" | \"left\" | \"right\""
   }
  },

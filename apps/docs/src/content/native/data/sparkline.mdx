@@ -1,0 +1,49 @@
+---
+title: "Sparkline"
+summary: "A tiny trend line, area or bar strip for stat tiles and list rows in React Native."
+updatedAt: "2026-12-29"
+docs: "once-ui/native/data/sparkline.mdx"
+github: "packages/native/src/components/charts/Sparkline.tsx"
+navLabel: "Sparkline"
+navIcon: "sparkline"
+status: "unreleased"
+---
+
+`Sparkline` draws the shape of a series in the space of a line of text, with no axes, legend or card. It takes the props of the [web Sparkline](/data/sparkline), and fills its parent's width unless you set one.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Sparkline, StatTile } from "@once-ui-system/native";
+
+export function Visits() {
+  return (
+    <StatTile
+      label="Visits"
+      value="340"
+      chart={<Sparkline data={[120, 180, 160, 240, 360, 340]} variant="area" showLast />}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "Visits.tsx"
+  }
+]} />
+
+A screen reader hears one image with a summary, such as "Trend from 120 to 340, high 360". Set `aria-label` to say something better.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `number[] \| T[]` | | The values, oldest first. Required. |
+| `valueKey` | `keyof T` | | The key to read when `data` holds objects. The first number by default. |
+| `variant` | `"line" \| "area" \| "bar"` | `"line"` | What is drawn. |
+| `color` | `string` | `"blue"` | A data color, a token or a raw color. |
+| `width` | `number \| "50%"` | `"100%"` | In points, or a share of the parent. |
+| `height` | `number` | `32` | In points. |
+| `curve` | `"linear" \| "natural" \| "monotone" \| "step"` | `"monotone"` | How the points join. |
+| `showLast` | `boolean` | `false` | Marks the last value. |
+| `min`, `max` | `number` | the data's range | The values at the bottom and top edges. |
+| `valueFormat`, `locale` | `ValueFormat`, `string` | `"number"`, `"en-US"` | How numbers are written. |

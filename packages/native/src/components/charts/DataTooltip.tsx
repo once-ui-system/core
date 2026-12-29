@@ -11,6 +11,8 @@ export interface DataTooltipProps extends FlexProps {
   payload?: readonly { name: string; color: string; value?: string | number | Date }[];
   showSwatches?: boolean;
   variant?: ChartVariant;
+  /** Writes the numbers. Grouped digits by default. */
+  formatValue?: (value: number) => string;
 }
 
 /** Core's `DataTooltip`: the label of a tapped row and each series' value in it. */
@@ -19,6 +21,7 @@ export function DataTooltip({
   payload,
   showSwatches = true,
   variant = "gradient",
+  formatValue = formatNumber,
   ...flex
 }: DataTooltipProps) {
   if (!payload || payload.length === 0) return null;
@@ -51,7 +54,7 @@ export function DataTooltip({
             </Row>
             <Text textVariant="label-default-s" onBackground="neutral-strong">
               {typeof entry.value === "number"
-                ? formatNumber(entry.value)
+                ? formatValue(entry.value)
                 : entry.value instanceof Date
                   ? entry.value.toDateString()
                   : (entry.value ?? "–")}

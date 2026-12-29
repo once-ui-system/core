@@ -19,12 +19,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- `TabBarMore`, and so More on phones in blocks' `AppShell`, opens the page of big tiles, two to a row with coloured icons and a search field, instead of the bottom sheet. `look="sheet"`, app.json `phone.moreLook: "sheet"`, or `columns` of 3 or 4 keep the sheet. The page takes keyboard focus, and closes when a link in the bar is tapped or the bar goes away.
 - `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
 - blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
 - In development, a tooltip whose label is longer than 60 characters logs a warning that points to `<Tooltip content>`.
 
 ### Fixed
 
+- `Dialog` and `Drawer` with a title no longer cut the focus ring off the top of their first field.
 - Hovering a button with a `tooltip`, or any `HoverCard` trigger, no longer flashes the browser's scrollbar on a page that fits its window. The card waited to be placed 6px below the page's edge for a frame or two, which also moved the page by the scrollbar's width.
 - While a dialog, drawer or dropdown locks page scroll, a field outside it types spaces and moves its caret again. A support chat or a comment open over a dialog lost those keys, also from its own shadow DOM. Everything inside a `data-overlay-exempt` element keeps its keys.
 - Opening a date field, `Select`, color field or any other `Dropdown` closes the one that was open, also when it opens through its `open` prop. Two calendars could stay open side by side. A panel stays open under the ones inside it, such as a calendar under its month list, or a `Dropdown` with another in its panel, which used to close.
