@@ -14,6 +14,7 @@ import {
 import { createPortal } from "react-dom";
 import { autoUpdate, flip, shift } from "../internal/floating.js";
 import { getFocusableElements } from "../internal/focusable.js";
+import { setPanelOpener } from "../internal/focusReturn.js";
 import { lastInputWasKeyboard, trackInputModality } from "../internal/inputModality.js";
 import { cannotHover } from "../internal/pointer.js";
 import { floatingPosition, useFloating } from "../internal/useFloating.js";
@@ -189,12 +190,19 @@ const Animation = ({
     }
   }, [portal, floatingRefs, mounted]);
 
+  /** The trigger's last tab stop: where Shift+Tab from the card goes back to. */
+  const triggerStop = useCallback(() => {
+    const stops = wrapperRef.current ? getFocusableElements(wrapperRef.current) : [];
+    return stops[stops.length - 1] ?? null;
+  }, []);
+
   useEffect(() => {
     if (portal && isActive && mounted) {
       setIsPositioned(false);
       const timeoutId = setTimeout(() => {
         if (floatingRef.current) {
           floatingRefs.setFloating(floatingRef.current);
+          setPanelOpener(floatingRef.current, triggerStop);
           // Mark as positioned after setting the floating element
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -207,7 +215,7 @@ const Animation = ({
     } else {
       setIsPositioned(false);
     }
-  }, [portal, isActive, mounted, floatingRefs]);
+  }, [portal, isActive, mounted, floatingRefs, triggerStop]);
 
   const handleMouseEnter = useCallback(() => {
     if (triggerType === "hover") {
@@ -221,6 +229,15 @@ const Animation = ({
     }
   }, [triggerType, delay]);
 
+  /** Focus inside a card that closes would go down with it: it goes to the trigger. */
+  const focusOutOfCard = useCallback(() => {
+    if (!floatingRef.current?.contains(document.activeElement)) return;
+    // Not the keyboard coming to the trigger, which would open the card again.
+    pressedRef.current = true;
+    triggerStop()?.focus({ preventScroll: true });
+    pressedRef.current = false;
+  }, [triggerStop]);
+
   const handleMouseLeave = useCallback(() => {
     if (triggerType === "hover") {
       if (timeoutRef.current) {
@@ -228,9 +245,10 @@ const Animation = ({
         timeoutRef.current = null;
       }
       pressedRef.current = false;
+      focusOutOfCard();
       setInternalActive(false);
     }
-  }, [triggerType]);
+  }, [triggerType, focusOutOfCard]);
 
   const handleFocus = useCallback(() => {
     // Keyboard focus opens the card, where `:focus-visible` would show a
@@ -260,12 +278,6 @@ const Animation = ({
     },
     [triggerType, handleMouseLeave],
   );
-
-  /** The trigger's last tab stop: where Shift+Tab from the card goes back to. */
-  const triggerStop = () => {
-    const stops = wrapperRef.current ? getFocusableElements(wrapperRef.current) : [];
-    return stops[stops.length - 1] ?? null;
-  };
 
   /**
    * A card in a portal sits at the end of the page, so Tab from its trigger
@@ -354,14 +366,13 @@ const Animation = ({
         clearTimeout(timeoutRef.current);
         timeoutRef.current = null;
       }
-      // Focus inside the card would go down with it: it goes back to the trigger.
-      if (floatingRef.current?.contains(document.activeElement)) triggerStop()?.focus();
+      focusOutOfCard();
       setInternalActive(false);
     };
 
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
-  }, [triggerType, isControlled, internalActive]);
+  }, [triggerType, isControlled, internalActive, focusOutOfCard]);
 
   // The trigger says what the card is to it. A card with something to act
   // on is a disclosure the trigger expands (`aria-expanded`,

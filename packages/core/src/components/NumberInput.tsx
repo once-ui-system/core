@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import type React from "react";
+import { useState } from "react";
 import { type ChangeDetails, reportChange } from "../internal/changeDetails.js";
 import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
@@ -152,18 +153,15 @@ const NumberInput = ({
                 less the suffix's own 8px. */}
             <Flex position="static" minWidth="3.25rem"></Flex>
             <Row
-              className={styles.steppersRow}
+              className={classNames(styles.steppers, styles.steppersRow)}
               position="absolute"
-              right="0"
               top="0"
-              borderLeft="neutral-medium"
               fillHeight
               background="neutral-alpha-weak"
             >
               <Flex
                 fillHeight
                 position="static"
-                borderRight="neutral-medium"
                 transition="micro-medium"
                 vertical="center"
                 paddingX="4"
@@ -201,10 +199,9 @@ const NumberInput = ({
           <>
             <Flex position="static" minWidth="1.25rem"></Flex>
             <Column
+              className={styles.steppers}
               position="absolute"
-              right="0"
               top="0"
-              borderLeft="neutral-medium"
               fillHeight
               background="neutral-alpha-weak"
             >

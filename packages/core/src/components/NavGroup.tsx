@@ -1,8 +1,17 @@
 "use client";
 
 import type React from "react";
-import { type ReactNode, useEffect, useImperativeHandle, useRef } from "react";
+import {
+  type ReactNode,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import type { IconName } from "../icons.js";
+import { getFocusableElements } from "../internal/focusable.js";
+import { focusFirst, focusPath, trackFocus } from "../internal/focusReturn.js";
 import { RenameField } from "../internal/RenameField.js";
 import actions from "../internal/RowActions.module.scss";
 import { RowMenu } from "../internal/RowMenu.js";
@@ -20,6 +29,9 @@ import styles from "./Nav.module.scss";
 import { NavItem } from "./NavItem.js";
 import { NavTrailing, showsBadge } from "./NavTrailing.js";
 import { Row } from "./Row.js";
+
+// Layout effects warn during a server render; this one only matters in the browser.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 interface NavGroupProps extends Omit<React.ComponentProps<typeof Row>, "title" | "onToggle"> {
   /** The group's own text. */
@@ -134,6 +146,22 @@ const NavGroup = ({
   const name = renameValue ?? (typeof label === "string" ? label : undefined);
   const hasActions = hasMenu(menu) || onRename !== undefined;
 
+  const asMenu = collapsed || flyout;
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!asMenu) setMenuOpen(false);
+  }, [asMenu]);
+  // Picking a row closes the menu, as in any menu: a page may keep its sidebar
+  // mounted while it changes. Not a row that opens more (a group in the menu,
+  // a row's own actions), nor a link opened in a new tab.
+  const closeOnPick = (event: React.MouseEvent<HTMLElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const picked = (event.target as Element).closest("a[href], button");
+    if (!picked || !event.currentTarget.contains(picked)) return;
+    if (picked.hasAttribute("aria-expanded") || picked.hasAttribute("aria-haspopup")) return;
+    setMenuOpen(false);
+  };
+
   const rootRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
   const latest = useRef({ isOpen, setOpen });
@@ -144,11 +172,28 @@ const NavGroup = ({
     const openForDrag = () => {
       if (!latest.current.isOpen) latest.current.setOpen(true);
     };
+    const noteFocus = (event: FocusEvent) => {
+      focused.current = event.target;
+    };
+    trackFocus();
     el.addEventListener("sortableopen", openForDrag);
-    return () => el.removeEventListener("sortableopen", openForDrag);
+    el.addEventListener("focusin", noteFocus);
+    return () => {
+      el.removeEventListener("sortableopen", openForDrag);
+      el.removeEventListener("focusin", noteFocus);
+    };
   }, []);
 
-  if (collapsed || flyout) {
+  // A folded rail unfolds as the keyboard reaches it, which swaps this row's
+  // menu for its open header: focus goes on to the header, not to the page.
+  const focused = useRef<EventTarget | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    const [lost] = focusPath();
+    if (!lost || lost.isConnected || lost !== focused.current || !rootRef.current) return;
+    focusFirst(getFocusableElements(rootRef.current).slice(0, 1));
+  }, [asMenu]);
+
+  if (asMenu) {
     return (
       <Row ref={rootRef} fillWidth data-sortable-open="" {...row}>
         {/* fillWidth keeps the trigger to the rail's column, so its pill is
@@ -160,6 +205,8 @@ const NavGroup = ({
           fillWidth
           minWidth={192}
           openOn={collapsed ? "click" : openOn}
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
           trigger={
             <NavItem
               icon={icon}
@@ -182,6 +229,7 @@ const NavGroup = ({
               variant={variant}
               tone={tone}
               padding="4"
+              onClick={closeOnPick}
               aria-label={typeof label === "string" ? label : undefined}
             >
               {/* Beside the rail the menu names its group; beside a labelled row it needn't. */}

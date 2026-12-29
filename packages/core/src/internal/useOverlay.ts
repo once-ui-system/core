@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { focusFirst, focusPath, trackFocus } from "./focusReturn.js";
 
 // Layout effects warn during a server render; these only matter in the browser.
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -52,7 +53,8 @@ export interface OverlayState {
  *   overlay over another one (a stacked Dialog, a Dialog from a Drawer) leaves
  *   the one beneath as it found it;
  * - focus handed back on close, and on unmount while open, to the element that
- *   had it (or `returnFocusRef`), after the page is interactive again;
+ *   had it (or `returnFocusRef`), after the page is interactive again. When a
+ *   menu item had it and the menu has closed, to the menu's trigger;
  * - Escape, on the document, answered only by the innermost open overlay and
  *   never when something inside already handled it (`defaultPrevented`);
  *   `isInnermost` lets a component do the same for clicks outside.
@@ -71,12 +73,15 @@ export function useOverlay({
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(open);
   const [entered, setEntered] = useState(false);
-  const returnFocusTo = useRef<HTMLElement | null>(null);
+  const returnFocusTo = useRef<HTMLElement[]>([]);
   const wasOpen = useRef(false);
 
   // `document` exists only after mount; an overlay rendered open on the server
   // appears on the first client pass instead of throwing.
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    trackFocus();
+    setMounted(true);
+  }, []);
 
   // Mount, then enter once the closed state has been drawn; leave, then unmount.
   useEffect(() => {
@@ -134,17 +139,17 @@ export function useOverlay({
   useIsomorphicLayoutEffect(() => {
     if (open) {
       wasOpen.current = true;
-      const active = document.activeElement;
-      if (active instanceof HTMLElement && !overlayRef.current?.contains(active)) {
-        returnFocusTo.current = active;
+      // Already inside: opened with focus placed there, and the path is the
+      // one remembered before.
+      if (!overlayRef.current?.contains(document.activeElement)) {
+        returnFocusTo.current = focusPath();
       }
       return;
     }
     if (!wasOpen.current) return;
     wasOpen.current = false;
-    const target = returnFocusRef?.current ?? returnFocusTo.current;
-    returnFocusTo.current = null;
-    target?.focus({ preventScroll: true });
+    focusFirst([returnFocusRef?.current, ...returnFocusTo.current]);
+    returnFocusTo.current = [];
   }, [open, returnFocusRef]);
 
   // Unmounted while open: still give focus back. A layout effect, so it
@@ -156,9 +161,7 @@ export function useOverlay({
   useIsomorphicLayoutEffect(
     () => () => {
       if (!wasOpen.current) return;
-      (latestReturnFocusRef.current?.current ?? returnFocusTo.current)?.focus({
-        preventScroll: true,
-      });
+      focusFirst([latestReturnFocusRef.current?.current, ...returnFocusTo.current]);
     },
     [],
   );

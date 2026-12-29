@@ -19,6 +19,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- `Calendar`'s month view shows the days outside the month with a quieter number instead of a grey fill.
 - `TabBarMore`, and so More on phones in blocks' `AppShell`, opens the page of big tiles, two to a row with coloured icons and a search field, instead of the bottom sheet. `look="sheet"`, app.json `phone.moreLook: "sheet"`, or `columns` of 3 or 4 keep the sheet. The page takes keyboard focus, and closes when a link in the bar is tapped or the bar goes away.
 - `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
 - blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
@@ -26,6 +27,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `wrap` in a breakpoint object works: `<Row s={{ wrap: true }}>` wraps on phones, and `wrap: false` stops a wrapping row. It wrote a class that does not exist.
+- Closing a `Dialog` or `Drawer` that was opened from a menu, a submenu, a context menu or a hover card puts keyboard focus back on the button that opened the menu. It was lost with the menu.
+- A folded sidebar's `NavGroup` menu closes when you pick a row, and keyboard focus stays on the group when the rail opens.
+- Right-to-left pages: `NumberInput`'s steppers no longer cover the value, `ColorInput` shows its code in order and under its label, menu labels and floating field labels start on the right, and the arrow keys and chevrons of `FileTree` follow the reading direction.
 - `Dialog` and `Drawer` with a title no longer cut the focus ring off the top of their first field.
 - Hovering a button with a `tooltip`, or any `HoverCard` trigger, no longer flashes the browser's scrollbar on a page that fits its window. The card waited to be placed 6px below the page's edge for a frame or two, which also moved the page by the scrollbar's width.
 - While a dialog, drawer or dropdown locks page scroll, a field outside it types spaces and moves its caret again. A support chat or a comment open over a dialog lost those keys, also from its own shadow DOM. Everything inside a `data-overlay-exempt` element keeps its keys.

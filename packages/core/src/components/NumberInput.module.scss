@@ -10,6 +10,16 @@
   }
 }
 
+// At the field's end, which is its left in right-to-left text.
+.steppers {
+  inset-inline-end: 0;
+  border-inline-start: 1px solid var(--neutral-border-medium);
+}
+
+.steppersRow > .stepper:first-child {
+  border-inline-end: 1px solid var(--neutral-border-medium);
+}
+
 .stepper {
   pointer-events: visibleFill;
   @media (hover: hover) {

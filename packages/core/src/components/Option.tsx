@@ -210,7 +210,7 @@ const Option = ({
         {...flex}
       >
         {prefix && <Row className={styles.prefix}>{prefix}</Row>}
-        <Column fillWidth align="left">
+        <Column fillWidth align="start">
           <Text
             onBackground={danger || toned ? undefined : "neutral-strong"}
             textVariant="label-default-s"
