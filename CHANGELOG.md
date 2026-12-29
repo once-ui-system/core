@@ -25,6 +25,7 @@ A menu highlights one item at a time, whether you use the mouse or the keyboard.
 ### Fixed
 
 - A menu highlights one item at a time, shared by mouse and keyboard. The arrow keys go on from the item the mouse points at and its hover goes away, Enter picks what is highlighted, and the mouse takes over again when it moves, not when the list scrolls under it. The outline shows for the keyboard only. `Dropdown`, `Submenu`, context menus, `Select`, `Combobox` and `Kbar`.
+- Typing fast on a slow machine no longer throws "Maximum update depth exceeded" and drops letters. `Input` and `Textarea`, and every field built on them: `ColorInput`, `Combobox`, `ChatComposer`.
 
 ### Native 0.2.0-beta.6
 
