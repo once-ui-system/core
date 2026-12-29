@@ -158,13 +158,7 @@ function TabSlots({ tabs, pages, onChange, labels }: TabSlotsProps) {
     <>
       <Column fillWidth gap="4">
         <ListLabel>{labels.tabBar}</ListLabel>
-        <Row
-          fillWidth
-          padding="4"
-          radius="l"
-          border="neutral-alpha-medium"
-          background="surface"
-        >
+        <Row fillWidth padding="4" radius="l" border="neutral-alpha-medium" background="surface">
           {tabs.length ? (
             <Sortable
               direction="row"
