@@ -273,6 +273,50 @@ describe("ScrollLock", () => {
     expect(event.defaultPrevented).toBe(false);
   });
 
+  describe("scroll keys outside the allowed element", () => {
+    const press = (target: Element, key: string) => {
+      const event = new KeyboardEvent("keydown", {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+        key,
+      });
+      target.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const outside = (html: string, inner: string) => {
+      const host = document.createElement("div");
+      host.innerHTML = html;
+      document.body.append(host);
+      return { host, target: host.querySelector(inner) as Element };
+    };
+
+    it.each([
+      ["a text area", "<textarea></textarea>", "textarea"],
+      ["an input", "<input />", "input"],
+      ["an element in an editable one", '<div contenteditable="true"><b>Hi</b></div>', "b"],
+      ["an overlay that opted out", "<div data-overlay-exempt><ul><li></li></ul></div>", "li"],
+    ])("leaves them to %s", (_name, html, inner) => {
+      render(<ScrollLock enabled />);
+      const { host, target } = outside(html, inner);
+      for (const key of [" ", "ArrowUp", "ArrowDown", "Home", "End", "PageDown"]) {
+        expect(press(target, key)).toBe(false);
+      }
+      host.remove();
+    });
+
+    it("leaves them to a field in a widget's shadow DOM", () => {
+      render(<ScrollLock enabled />);
+      const host = document.createElement("div");
+      document.body.append(host);
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = "<textarea></textarea><p></p>";
+      expect(press(root.querySelector("textarea") as Element, " ")).toBe(false);
+      expect(press(root.querySelector("p") as Element, " ")).toBe(true);
+      host.remove();
+    });
+  });
+
   it("removes all event listeners on unmount", () => {
     const addSpy = vi.spyOn(window, "addEventListener");
     const removeSpy = vi.spyOn(window, "removeEventListener");

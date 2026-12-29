@@ -1,6 +1,7 @@
 "use client";
 
-import { RefObject, useLayoutEffect, useRef } from "react";
+import { type RefObject, useLayoutEffect, useRef } from "react";
+import { OVERLAY_EXEMPT_ATTR } from "../internal/useOverlay.js";
 
 interface ScrollLockProps {
   enabled: boolean;
@@ -21,6 +22,22 @@ const getAllowedScrollElements = (): HTMLElement[] => {
     }
   }
   return elements;
+};
+
+/**
+ * Whether the focused element does something of its own with a scroll key: a
+ * field types a space and moves its caret, and an overlay that opted out of
+ * dialogs handles all its keys. Taking them broke a chat or a note open over a
+ * dialog.
+ * Read from the composed path: a widget in shadow DOM shows up here as its host.
+ */
+const FIELDS =
+  "input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox']";
+const usesKeyItself = (event: KeyboardEvent): boolean => {
+  const path = event.composedPath().filter((node): node is Element => node instanceof Element);
+  if (path.some((node) => node.hasAttribute(OVERLAY_EXEMPT_ATTR))) return true;
+  // The caret can be in an element inside the editable one.
+  return path.some((node) => node.matches(FIELDS));
 };
 
 export const ScrollLock = ({ enabled, allowScrollInElement }: ScrollLockProps) => {
@@ -125,7 +142,7 @@ export const ScrollLock = ({ enabled, allowScrollInElement }: ScrollLockProps) =
     // Prevent keyboard scrolling
     const preventKeyScroll = (e: KeyboardEvent) => {
       const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-      if (scrollKeys.includes(e.key)) {
+      if (scrollKeys.includes(e.key) && !usesKeyItself(e)) {
         const target = e.target as HTMLElement;
         for (const allowed of getAllowedScrollElements()) {
           if (allowed.contains(target)) {
