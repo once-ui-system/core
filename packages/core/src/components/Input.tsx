@@ -223,12 +223,17 @@ const Input = ({
     if (onBlur) onBlur(event);
   };
 
+  // On the turn from empty to filled and back, not on every keystroke: an
+  // effect that sets state after each key leaves React work it never gets to
+  // while someone types on a slow machine, and after 50 keys it throws
+  // "Maximum update depth exceeded" and drops the letter.
+  const hasValue = props.value === undefined ? undefined : !!props.value;
   useEffect(() => {
     // Only a controlled field's `value` is authoritative. Uncontrolled it is
     // `undefined` forever, and syncing to it clobbered the seed back to false.
-    if (props.value === undefined) return;
-    setIsFilled(!!props.value);
-  }, [props.value]);
+    if (hasValue === undefined) return;
+    setIsFilled(hasValue);
+  }, [hasValue]);
 
   const validateInput = useCallback(() => {
     if (!debouncedValue) {

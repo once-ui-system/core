@@ -1,8 +1,8 @@
 "use client";
 
 import React, {
-  ReactNode,
-  TextareaHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
   useCallback,
   useEffect,
   useId,
@@ -249,12 +249,17 @@ const Textarea = ({
     validateInput();
   }, [debouncedValue, validateInput]);
 
+  // On the turn from empty to filled and back, not on every keystroke: an
+  // effect that sets state after each key leaves React work it never gets to
+  // while someone types on a slow machine, and after 50 keys it throws
+  // "Maximum update depth exceeded" and drops the letter.
+  const hasValue = props.value === undefined ? undefined : !!props.value;
   useEffect(() => {
     // Only a controlled field's `value` is authoritative. Uncontrolled it is
     // `undefined` forever, and syncing to it clobbered the seed back to false.
-    if (props.value === undefined) return;
-    setIsFilled(!!props.value);
-  }, [props.value]);
+    if (hasValue === undefined) return;
+    setIsFilled(hasValue);
+  }, [hasValue]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: adjustHeight reads the node and these values
   useEffect(() => {
