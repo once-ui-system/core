@@ -666,7 +666,11 @@ export function AppShell({
         labels={labels}
       />
     ) : null;
-  const topBar = new Set<string>(manifest.phone?.topBar ?? ["help"]);
+  const topBar = new Set<string>(
+    // An app's own header may hold its account already, so only a bar the shell
+    // draws alone gets the avatar unasked.
+    manifest.phone?.topBar ?? (mainHeader ? ["help"] : ["help", "notifications", "account"]),
+  );
   const phoneBellButton = (
     <Row position="relative">
       <IconButton

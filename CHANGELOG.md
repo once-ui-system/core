@@ -13,6 +13,16 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
+- In development, a tooltip whose label is longer than 60 characters logs a warning that points to `<Tooltip content>`.
+
+### Fixed
+
+- A long web address or token in `Feedback` wraps inside its box.
+- Long text in a tooltip or a hover card no longer runs across the window and off both sides. A `tooltip` on `IconButton` and `Icon` wraps at 18rem and a `HoverCard` at 32rem (`maxWidth` changes it), and both stay 8px inside the window. A card opened to the left or right goes above or below when neither side has the room, and `placement="cursor"` stays in the window and starts at the pointer, not in the corner.
+
 ## [3.11.1] - 2026-12-29
 
 A menu highlights one item at a time, whether you use the mouse or the keyboard. Released with blocks 3.11.0, which gives every sign-up link one rule, and native 0.2.0-beta.6. The additions below are in blocks; foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import type React from "react";
 import { createRef } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Kbd } from "../components/Kbd";
 import { Tooltip } from "../components/Tooltip";
 import { LayoutProvider } from "../contexts/LayoutProvider";
@@ -63,7 +63,21 @@ describe("Tooltip", () => {
     expect(screen.getByRole("button", { name: "Share" })).toHaveAccessibleDescription("Copy link");
   });
 
-  it("keeps the label on one line, and lets the caller's style win", () => {
+  it("warns about a sentence as a label, in development, and not about a name", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(<Tooltip label="Copy link" />, { wrapper });
+    expect(warn).not.toHaveBeenCalled();
+    render(
+      <Tooltip label="Shared lines, such as plans and seats, are split by each product's usage." />,
+      { wrapper },
+    );
+    expect(warn.mock.calls.flat().join(" ")).toContain("<Tooltip content=");
+    warn.mockRestore();
+    vi.unstubAllEnvs();
+  });
+
+  it("lets a long label wrap, and the caller's style win", () => {
     render(<Tooltip label="Copy link" style={{ whiteSpace: "normal", maxWidth: "10rem" }} />, {
       wrapper,
     });

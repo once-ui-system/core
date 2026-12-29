@@ -172,7 +172,14 @@ const Animation = ({
   } = useFloating({
     placement,
     open: isActive,
-    middleware: [flip(), shift()],
+    // A side panel only leaves its side when neither side has the room, and then
+    // opens above or below. Off the edges by 8px in every case.
+    middleware: [
+      /^(left|right)/.test(placement)
+        ? flip({ crossAxis: false, fallbackAxisSideDirection: "start" })
+        : flip(),
+      shift({ padding: 8 }),
+    ],
     whileElementsMounted: portal ? autoUpdate : undefined,
   });
 

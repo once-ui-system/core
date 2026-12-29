@@ -17,4 +17,8 @@ type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type Placement = "top" | "right" | "bottom" | "left" | `${"top" | "right" | "bottom" | "left"}-${"end" | "start"}`
 ```
 
+## Gotchas
+
+- tooltip= names a control briefly, not on phones. A sentence is <Tooltip content={hint} />; more, a HoverCard.
+
 Mixin props are listed under Mixins in every bundle (`ai/bundles/page.md` when you have none).

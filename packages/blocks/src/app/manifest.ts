@@ -290,10 +290,9 @@ export interface AppManifest {
     moreFoot?: AppMoreFootItem[];
     /**
      * What the shell puts at the end of the phone's top bar, after the app's
-     * `main.header`, always Help, the bell, then the account: `["help"]` by
-     * default. `"notifications"` draws the bell (with the `notifications`
-     * adapter) and `"account"` the person's avatar, which opens the account
-     * menu, so the app's own header leaves both out.
+     * `main.header`: Help, the bell (`notifications` adapter), the avatar with
+     * the account menu, in that order. All three by default, `["help"]` with
+     * an own `main.header`, which leaves out what is here.
      */
     topBar?: AppTopBarItem[];
   };
