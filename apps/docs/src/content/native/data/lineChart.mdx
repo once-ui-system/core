@@ -1,7 +1,7 @@
 ---
 title: "LineChart"
 summary: "A line chart for showing trends over time, with a filled area and a tap-to-show tooltip, for React Native."
-updatedAt: "2026-10-18"
+updatedAt: "2026-12-29"
 docs: "once-ui/native/data/lineChart.mdx"
 github: "packages/native/src/components/charts/LineChart.tsx"
 navLabel: "LineChart"
@@ -200,6 +200,7 @@ The chart fills its parent's width, measured with `onLayout`, so the plot redraw
 | `date` | `{ start?, end?, format? }` | | Filters date rows and formats date labels. |
 | `loading` | `boolean` | `false` | Shows a spinner instead of the plot. |
 | `error` | `boolean` | `false` | Shows `errorState` instead of the plot. |
+| `valueFormat`, `locale` | `ValueFormat`, `string` | `"number"`, `"en-US"` | How numbers are written. |
 | `emptyState` | `ReactNode` | `"No data available for the selected period"` | Shown when there are no rows. |
 | `errorState` | `ReactNode` | `"An error occurred while fetching data"` | Shown when `error` is set. |
 | `data-viz-style` | `"categorical" \| "divergent" \| "sequential"` | `"categorical"` | The color mode. `sequential` draws in brand shades. |
