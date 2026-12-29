@@ -63,7 +63,9 @@ const BUNDLES: Record<string, number> = {
 // 8,100 (19 Dec 2026): app.json `appearance.emphasis` (soft or solid) and its label.
 // 8,250 (27 Dec 2026): app.json `app.wordmark`, the bell in `phone.topBar` and
 // the notifications adapter's `href`.
-const SLICE_MAX = 8_250;
+// 8,650 (29 Dec 2026): app.json `nav.customize`, the nav item `more` and the
+// words of the Customize sidebar dialog.
+const SLICE_MAX = 8_650;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -123,7 +125,8 @@ const SLICE_MEDIAN = 800;
 // +300 (27 Dec 2026): InfiniteScroll `labels`, there and in LabelsProvider's.
 // +200 (27 Dec 2026): app.json `app.wordmark` and the phone bell, see SLICE_MAX.
 // +200 (28 Dec 2026): app.json `auth.plans`, AuthFlow `plans` and `search`.
-const SLICE_TOTAL = 367_400;
+// +700 (29 Dec 2026): app.json `nav.customize`, see SLICE_MAX.
+const SLICE_TOTAL = 368_100;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

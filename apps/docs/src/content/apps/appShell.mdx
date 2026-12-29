@@ -72,7 +72,7 @@ Fjell) to start from.
 - `roles`: Roles from lowest to highest, for `role` on nav rows.
 - `workspaces`: `route`, the path segment the switcher swaps (`/{workspace}`), and `create`, where people make a new one.
 - `auth`: `signIn`, `protect` (routes that need a session) and `onboarding`, plus the sign-in flow [AuthFlow](/apps/authFlow) draws.
-- `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections` and the rail's `foot`.
+- `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections`, `customize` and the rail's `foot`.
 - `phone`: The tab bar and More on phones (below).
 - `commands`: ⌘K: `shortcut` (`mod+k`) and its `sources`: `nav`, `workspaces`, `settings` or a source of the app's own.
 - `settings`: The settings dialog's `account` and `workspace` sections, in order.
@@ -96,6 +96,31 @@ and `feature` (a feature switch key; `!key` shows the row only while the
 feature is off). `badge` names a count from the `badges` adapter, or `"new"`
 for a New tag. The server still guards every route: hiding a row is not access
 control.
+
+### More and Customize sidebar
+
+`"more": true` on a row starts it under **More**, a group at the end of the
+first section that has such rows. Use it for pages few people open: they stay
+one click away and in ⌘K. The page someone is on shows in the rail while they
+are there, and More gets a dot when a page in it has a count.
+
+`"customize": true` on `nav` lets each person arrange the rest. **Customize
+sidebar** opens from the end of More, the account menu, ⌘K, or a right-click on
+any row, which can also move that row to More directly. Rows are dragged
+within their own section, a switch sends one to More, and on phones the same
+dialog picks two to four tabs. The home row always stays. It never shows a row
+the person may not see, and a page you add later appears in its own place.
+
+Only what a person changed is kept, in a cookie. Read it on the server so the
+first paint is already theirs:
+
+```tsx
+import { appNavCookieName, parseAppNavLayout } from "@once-ui-system/blocks/app";
+
+const store = await cookies();
+const savedNav = parseAppNavLayout(store.get(appNavCookieName(manifest))?.value);
+// <AppShell savedNav={savedNav} … />
+```
 
 A label is plain words, or `"t:key"` for a key the `translate` adapter turns
 into the person's language.

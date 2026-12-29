@@ -28,6 +28,18 @@ export interface AppShellLabels {
   pages: string;
   workspaces: string;
   newTag: string;
+  /** The Customize dialog, its menu entry and its ⌘K row. */
+  customize: string;
+  sidebar: string;
+  phoneTabs: string;
+  tabBar: string;
+  alwaysShown: string;
+  resetNav: string;
+  done: string;
+  close: string;
+  moveToMore: string;
+  keepInSidebar: string;
+  openInNewTab: string;
   values: Record<string, string>;
 }
 
@@ -60,6 +72,17 @@ export const defaultAppShellLabels: AppShellLabels = {
   pages: "Pages",
   workspaces: "Workspaces",
   newTag: "New",
+  customize: "Customize sidebar",
+  sidebar: "Sidebar",
+  phoneTabs: "Phone tabs",
+  tabBar: "Tab bar",
+  alwaysShown: "Always shown",
+  resetNav: "Reset to default",
+  done: "Done",
+  close: "Close",
+  moveToMore: "Move to More",
+  keepInSidebar: "Keep in sidebar",
+  openInNewTab: "Open in new tab",
   values: {
     dark: "Dark",
     light: "Light",
@@ -116,6 +139,17 @@ export const appShellLabelsHu: AppShellLabels = {
   pages: "Oldalak",
   workspaces: "Munkaterületek",
   newTag: "Új",
+  customize: "Oldalsáv testreszabása",
+  sidebar: "Oldalsáv",
+  phoneTabs: "Telefonos fülek",
+  tabBar: "Alsó sáv",
+  alwaysShown: "Mindig látszik",
+  resetNav: "Alaphelyzet",
+  done: "Kész",
+  close: "Bezárás",
+  moveToMore: "Áthelyezés a Továbbiak alá",
+  keepInSidebar: "Maradjon az oldalsávban",
+  openInNewTab: "Megnyitás új lapon",
   values: {
     dark: "Sötét",
     light: "Világos",
