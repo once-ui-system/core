@@ -10,7 +10,7 @@
   "title": "ReactNode",
   "footer": "ReactNode",
   "columns": "2 | 3 | 4",
-  "look": "\"sheet\" | \"launcher\" = sheet",
+  "look": "\"sheet\" | \"launcher\"",
   "searchLabel": "string = Search",
   "open": "boolean",
   "onOpenChange": "(open: boolean) => void",

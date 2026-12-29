@@ -922,7 +922,7 @@ export function AppShell({
             {manifest.phone.more ? (
               <TabBarMore
                 label={labels.more}
-                look={manifest.phone.moreLook ?? "sheet"}
+                look={manifest.phone.moreLook ?? "launcher"}
                 searchLabel={labels.search}
                 places={rest.map((item) => ({
                   href: item.href,
