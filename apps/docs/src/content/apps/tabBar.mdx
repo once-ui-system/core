@@ -64,7 +64,7 @@ Each `TabBarItem` fills its share of the bar, its icon centred over a short labe
 
 ## More
 
-An app with no Sidebar drawer ends the bar with `TabBarMore`. It opens a page with a big tile for each place that did not fit, two to a row (with badges and the current page marked), a search field over the bar that filters them, then a `footer` slot for the workspace switcher and the account. Tapping a tile or another item of the bar closes it, and the More item is selected while it is open or the current page is one of its places. Each icon takes a colour in turn; `hue` on a place picks one.
+An app with no Sidebar drawer ends the bar with `TabBarMore`. It opens a page with a big tile for each place that did not fit, two to a row (with badges and the current page marked), a search field over the bar that filters them, then a `footer` slot for the workspace switcher and the account. `header` goes above the tiles, for the one link people open More for. Tapping a tile or another item of the bar closes it, and the More item is selected while it is open or the current page is one of its places. Each icon takes a colour in turn; `hue` on a place picks one.
 
 `look="sheet"` opens a bottom sheet of small tiles instead, three to a row.
 
@@ -168,6 +168,7 @@ The bar is a `nav`; give it an `aria-label`. The current item carries `aria-curr
     title: "The sheet's heading, and the page's name for screen readers. Defaults to label.",
     look: "launcher (default), a page of big tiles, or sheet, a bottom sheet of small ones.",
     searchLabel: "The search field's placeholder. Default Search.",
+    header: "Above the tiles: one link, such as the live site.",
     footer: "Under the tiles: the workspace, the account, Help.",
     columns: "Tiles per row. Default 2, or 3 in the sheet.",
     open: "Control it from outside, with onOpenChange.",

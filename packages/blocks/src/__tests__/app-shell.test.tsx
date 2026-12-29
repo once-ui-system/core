@@ -408,6 +408,28 @@ describe("AppShell", () => {
     expect(screen.queryByRole("button", { name: "More" })).toBeNull();
   });
 
+  it("puts the phone.moreHeader slot above More's tiles", () => {
+    const m = clone();
+    m.phone = { tabBar: ["home"], more: true };
+    m.slots = { ...m.slots, "phone.moreHeader": "Site" };
+    render(
+      wrap(
+        <ToastProvider>
+          <AppShell
+            manifest={m}
+            pathname="/fjell/home"
+            slots={{ Site: <span>fjell.example</span> }}
+          >
+            <p>Page</p>
+          </AppShell>
+        </ToastProvider>,
+      ),
+    );
+    expect(screen.queryByText("fjell.example")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^More/ }));
+    expect(screen.getByRole("dialog").contains(screen.getByText("fjell.example"))).toBe(true);
+  });
+
   it("puts Help in the phone's top bar, beside the app's own header, and not in More", () => {
     const m = clone();
     m.phone = { tabBar: ["home"], more: true };

@@ -119,6 +119,7 @@ export const appSlotNames = [
   "account.menu",
   "main.banner",
   "main.header",
+  "phone.moreHeader",
   "dock",
 ] as const;
 export type AppSlotName = (typeof appSlotNames)[number];

@@ -760,6 +760,8 @@
    "sidebar": "!string",
    "phoneTabs": "!string",
    "tabBar": "!string",
+   "swapTab": "!string",
+   "addTab": "!string",
    "alwaysShown": "!string",
    "resetNav": "!string",
    "done": "!string",
@@ -776,6 +778,7 @@
    "account.menu",
    "main.banner",
    "main.header",
+   "phone.moreHeader",
    "dock"
   ],
   "AppSplashKind": [
@@ -7821,6 +7824,7 @@
     "label": "string",
     "icon": "IconName = moreHorizontal",
     "title": "ReactNode",
+    "header": "ReactNode",
     "footer": "ReactNode",
     "columns": "2 | 3 | 4",
     "look": "\"sheet\" | \"launcher\"",
@@ -13112,7 +13116,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "readonly [\"rail.header\", \"rail.aboveFoot\", \"workspace.footer\", \"account.menu\", \"main.banner\", \"main.header\", \"dock\"]",
+   "type": "readonly [\"rail.header\", \"rail.aboveFoot\", \"workspace.footer\", \"account.menu\", \"main.banner\", \"main.header\", \"phone.moreHeader\", \"dock\"]",
    "doc": "The regions an app can fill with its own React component."
   },
   "appAccountSections": {

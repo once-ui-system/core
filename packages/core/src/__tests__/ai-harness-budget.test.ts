@@ -126,7 +126,9 @@ const SLICE_MEDIAN = 800;
 // +200 (27 Dec 2026): app.json `app.wordmark` and the phone bell, see SLICE_MAX.
 // +200 (28 Dec 2026): app.json `auth.plans`, AuthFlow `plans` and `search`.
 // +700 (29 Dec 2026): app.json `nav.customize`, see SLICE_MAX.
-const SLICE_TOTAL = 368_100;
+// +100 (29 Dec 2026): TabBarMore `header` and its AppShell slot, and the two
+// words of the phone slots in Customize sidebar.
+const SLICE_TOTAL = 368_200;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

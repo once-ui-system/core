@@ -3,7 +3,7 @@ Last TabBar item (More): a bottom sheet of tiles for the other places, plus a fo
 - places: readonly TabBarMorePlace[]
 - label, className?: string
 - icon?: IconName = moreHorizontal
-- title, footer?: ReactNode
+- title, header, footer?: ReactNode
 - columns?: 2 | 3 | 4
 - look?: "sheet" | "launcher"
 - searchLabel?: string = Search

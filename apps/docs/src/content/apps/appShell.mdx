@@ -105,10 +105,11 @@ one click away and in ⌘K. The page someone is on shows in the rail while they
 are there, and More gets a dot when a page in it has a count.
 
 `"customize": true` on `nav` lets each person arrange the rest. **Customize
-sidebar** opens from the end of More, the account menu, ⌘K, or a right-click on
-any row, which can also move that row to More directly. Rows are dragged
-within their own section, a switch sends one to More, and on phones the same
-dialog picks two to four tabs. The home row always stays. It never shows a row
+sidebar** is the sidebar's last row, and sits under More's tiles on phones. ⌘K
+and a right-click on any row open it too, and the right-click can also move
+that row to More directly. Rows are dragged within their own section, and a
+switch sends one to More. For phones the same dialog shows the tab bar: tap one
+of its slots, then the page to put there, or drag the slots into another order. The home row always stays. It never shows a row
 the person may not see, and a page you add later appears in its own place.
 
 Only what a person changed is kept, in a cookie. Read it on the server so the
@@ -220,7 +221,8 @@ add sections of your own beside them by name.
 
 `slots` names regions the app fills with its own component: `rail.header`,
 `rail.aboveFoot` (a storage meter), `workspace.footer`, `account.menu`,
-`main.banner`, `main.header` and `dock`. In `app.json` a slot maps to a name;
+`main.banner`, `main.header`, `phone.moreHeader` (above the tiles on the
+phone's More page) and `dock`. In `app.json` a slot maps to a name;
 pass the component under that name in `slots`.
 
 ## The CLI
