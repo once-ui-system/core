@@ -72,10 +72,15 @@ export interface AppNavItem {
   badge?: string;
   /** Rows inside, shown as a group that opens. */
   items?: AppNavChild[];
+  /**
+   * Starts under More at the end of the rail instead of in it: for the pages
+   * few people open. With `nav.customize`, each person can take it out.
+   */
+  more?: boolean;
 }
 
 /** A row inside a group: no icon, no further level. */
-export type AppNavChild = Omit<AppNavItem, "icon" | "items">;
+export type AppNavChild = Omit<AppNavItem, "icon" | "items" | "more">;
 
 /** A labelled group of rows. The first section may leave its label out. */
 export interface AppNavSection {
@@ -266,6 +271,11 @@ export interface AppManifest {
     /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
+    /**
+     * People may reorder the rows, move them under More and pick their phone
+     * tabs. Kept in this browser; pass `savedNav` for the first paint.
+     */
+    customize?: boolean;
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };

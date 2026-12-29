@@ -210,6 +210,10 @@ export const appManifestSchema = {
                     },
                     href,
                     ...gate,
+                    more: {
+                      type: "boolean",
+                      description: "Starts under More at the end of the rail.",
+                    },
                     items: {
                       type: "array",
                       minItems: 1,
@@ -225,6 +229,10 @@ export const appManifestSchema = {
               },
             },
           },
+        },
+        customize: {
+          type: "boolean",
+          description: "People may reorder rows, move them under More and pick phone tabs.",
         },
         foot: { type: "array", items: { enum: [...appFootItems] }, uniqueItems: true },
       },

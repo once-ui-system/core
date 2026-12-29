@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- blocks' `AppShell`: people can arrange their own sidebar. With `nav.customize` in app.json, Customize sidebar reorders rows, moves them under More and picks the phone's tabs. `"more": true` on a row starts it under More for everyone. The choices are kept in a cookie; pass `savedNav={parseAppNavLayout(…)}` so the first paint has them. Both are off until an app sets them.
+
 ### Changed
 
 - `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
