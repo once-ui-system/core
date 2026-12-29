@@ -47,7 +47,7 @@ export interface AppNavItem {
   /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
   icon: string;
   /**
-   * The icon's colour on the phone's launcher (`phone.moreLook: "launcher"`):
+   * The icon's colour on the phone's More page:
    * a hue such as `yellow` or `blue`. Left out, the rows take turns.
    */
   hue?: AppHue;
@@ -269,15 +269,14 @@ export interface AppManifest {
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };
-  /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
+  /** Phones: these nav ids along the bottom edge, and More for the rest. */
   phone?: {
     tabBar: string[];
-    /** More: `true` a sheet, unset the rail, `false` none. */
+    /** More: `true` a page of the rest, unset the rail, `false` none. */
     more?: boolean;
     /**
-     * How More opens: `sheet` (default), a bottom sheet of small tiles, or
-     * `launcher`, a page of big tiles with coloured icons and a search field
-     * over the bar.
+     * How More opens: `launcher` (default), a page of big tiles, two a
+     * row, and a search field, or `sheet`, a bottom sheet of small ones.
      */
     moreLook?: "sheet" | "launcher";
     /** `floating` (default, a pill) or `docked`. */

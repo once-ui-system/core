@@ -90,10 +90,10 @@ export default function AppShellProof() {
   const [logo] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("logo"),
   );
-  // ?launcher=1: More opens the launcher page instead of the sheet.
-  const [launcher] = useState(
+  // ?sheet=1: More opens the bottom sheet instead of the page of tiles.
+  const [sheet] = useState(
     () =>
-      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sheet"),
   );
   // ?theme=light|dark: the app.json's default theme, for screenshots of either.
   const [theme] = useState(() =>
@@ -101,8 +101,8 @@ export default function AppShellProof() {
   );
   const chosen = useMemo<AppManifest>(
     () =>
-      launcher && manifest.phone
-        ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
+      sheet && manifest.phone
+        ? { ...manifest, phone: { ...manifest.phone, moreLook: "sheet" } }
         : logo
           ? withChildren(manifest)
           : bar && manifest.phone
@@ -112,7 +112,7 @@ export default function AppShellProof() {
                 slots: { ...manifest.slots, "main.header": "PhoneBar" },
               }
             : manifest,
-    [bar, logo, launcher],
+    [bar, logo, sheet],
   );
   // ?chat=1: a ChatScreen as the page, to check the shell hands it its height.
   const [chat] = useState(

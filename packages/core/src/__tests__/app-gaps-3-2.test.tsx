@@ -107,7 +107,7 @@ describe("TabBarMore", () => {
     { href: "/settings", icon: "settings" as const, label: "Settings", badge: 2 },
   ];
 
-  it("opens a sheet of tiles and closes it when a tile is tapped", () => {
+  it("opens a page of tiles, two to a row, and closes it when a tile is tapped", () => {
     render(
       <TabBar aria-label="Product" showBelow={false} spacer={false}>
         <TabBarItem href="/" icon="home" label="Home" selected />
@@ -121,6 +121,9 @@ describe("TabBarMore", () => {
     expect(more.getAttribute("aria-expanded")).toBe("true");
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toContain("Account");
+    expect(dialog.querySelector("ul")?.className).toMatch(/grid-columns-2/);
+    // The keyboard and a screen reader land on the page, not in its search field.
+    expect(document.activeElement).toBe(dialog);
     const tile = screen.getByRole("link", { name: /Settings/ });
     expect(tile.getAttribute("href")).toBe("/settings");
     expect(tile.textContent).toContain("2 unread");
@@ -165,11 +168,41 @@ describe("TabBarMore", () => {
     expect(lists).toEqual([["/help"], ["/clients", "/projects"], ["/settings"]]);
   });
 
-  it("draws the launcher look as big tiles and filters them by search", () => {
+  it("closes the page when another item of the bar is tapped", () => {
+    render(
+      <TabBar aria-label="Product" showBelow={false} spacer={false}>
+        <TabBarItem href="/" icon="home" label="Home" />
+        <TabBarMore places={places} />
+      </TabBar>,
+      { wrapper },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /More/ }));
+    const home = screen.getByRole("link", { name: "Home" });
+    home.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(home);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("keeps the bottom sheet with look=sheet, and with three or four columns", () => {
+    for (const props of [{ look: "sheet" as const }, { columns: 3 as const }]) {
+      const { unmount } = render(
+        <TabBar aria-label="Product" showBelow={false} spacer={false}>
+          <TabBarMore places={places} {...props} />
+        </TabBar>,
+        { wrapper },
+      );
+      fireEvent.click(screen.getByRole("button", { name: /More/ }));
+      const dialog = screen.getByRole("dialog");
+      expect(dialog.querySelector("ul")?.className).toMatch(/grid-columns-3/);
+      expect(screen.queryByPlaceholderText("Search")).toBeNull();
+      unmount();
+    }
+  });
+
+  it("filters the tiles by search", () => {
     render(
       <TabBar aria-label="Product" showBelow={false} spacer={false}>
         <TabBarMore
-          look="launcher"
           searchLabel="Find"
           places={[...places, { href: "/sites", icon: "grid", label: "Sites", hue: "orange" }]}
           footer={<span>Account</span>}
@@ -188,6 +221,7 @@ describe("TabBarMore", () => {
     expect(dialog.textContent).not.toContain("Account");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /More/ }));
   });
 });
 
