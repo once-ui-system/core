@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
 - blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
 - In development, a tooltip whose label is longer than 60 characters logs a warning that points to `<Tooltip content>`.
 
