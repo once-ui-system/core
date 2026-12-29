@@ -532,6 +532,11 @@ const Animation = ({
                 style={{
                   ...animationStyle,
                   ...floatingPosition({ x, y, strategy, isPositioned }),
+                  // The waiting card sits on the page's bottom edge already in
+                  // its first animation step, and a slide up starts lower: past
+                  // the edge, where it showed the page's scrollbar for a frame.
+                  // Lifted by its own height it stays inside.
+                  translate: isPositioned ? undefined : "0 -100%",
                   pointerEvents: isActive ? "auto" : "none",
                 }}
                 onMouseEnter={triggerType === "hover" ? handleMouseEnter : undefined}
