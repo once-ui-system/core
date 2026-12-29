@@ -39,6 +39,8 @@ export interface AuthLabels {
   requestAccess: string;
   /** While sign-up is closed and the app gave no `access` page. */
   askForInvite: string;
+  /** The plan the visitor picked. `checkout`: it has a price and a page to pay on next. */
+  plan: (plan: { name: string; price?: string; checkout: boolean }) => string;
   hasAccount: string;
   signInLink: string;
   backToSignIn: string;
@@ -104,6 +106,8 @@ export const defaultAuthLabels: AuthLabels = {
   signUpClosed: "Sign-up is by invitation for now.",
   requestAccess: "Request access",
   askForInvite: "Ask your team for an invitation.",
+  plan: ({ name, price, checkout }) =>
+    `You picked ${name}${price ? `, ${price}` : ""}.${checkout ? " Checkout comes next." : ""}`,
   hasAccount: "Already have an account?",
   signInLink: "Sign in",
   backToSignIn: "Back to sign in",
@@ -181,6 +185,8 @@ export const authLabelsHu: AuthLabels = {
   signUpClosed: "A regisztráció most csak meghívóval lehetséges.",
   requestAccess: "Hozzáférés kérése",
   askForInvite: "Kérj meghívót a csapatodtól.",
+  plan: ({ name, price, checkout }) =>
+    `A választott csomag: ${name}${price ? `, ${price}` : ""}.${checkout ? " A fizetés a következő lépés." : ""}`,
   hasAccount: "Van már fiókod?",
   signInLink: "Belépés",
   backToSignIn: "Vissza a belépéshez",

@@ -43,9 +43,13 @@ import {
   type AuthAdapter,
   AuthError,
   type AuthErrorCode,
+  type AuthPlan,
   type AuthResult,
+  type AuthSearch,
   type AuthSpec,
   type AuthView,
+  authPlanFrom,
+  authViewFrom,
   parseAuthView,
   type ResolvedAuthSpec,
   resolveAuthSpec,
@@ -72,14 +76,22 @@ export interface AuthFlowProps {
   adapter: AuthAdapter;
   /** The view to show. Left out, the flow follows `?view=` and keeps it in the URL. */
   view?: AuthView;
+  /**
+   * The page's query for the first draw: `await searchParams` in Next.js. With it the server
+   * draws the form and the plan the link asks for; without it they appear once the page has
+   * loaded. The URL decides after that.
+   */
+  search?: AuthSearch;
   onViewChange?: (view: AuthView) => void;
-  /** Where to go after signing in. Left out: `?next=`, then `auth.after`, then `app.home`. */
+  /** Where to go after signing in. Left out: `?next=`, then the picked plan's, then `auth.after`, then `app.home`. */
   next?: string;
   /** Called once the person is signed in. Default: a full page load of `next`, so the server sees the new session cookie. */
   onSignedIn?: (next: string) => void;
   /** An error code to show on arrival (`expired_link` from a callback). Left out: `?error=`. */
   error?: AuthErrorCode | null;
   labels?: AuthLabelsInput;
+  /** The plans `?plan=` can name, for prices that are translated or read live. Left out: `auth.plans`. */
+  plans?: Record<string, AuthPlan>;
   /** The image side of `layout: "split"`. Left out, a brand panel with the logo. */
   aside?: ReactNode;
   /** Behind the form (an effect, a mesh), on `centered` and `fullBleed`. */
@@ -202,11 +214,13 @@ export function AuthFlow({
   manifest,
   adapter,
   view: viewProp,
+  search,
   onViewChange,
   next: nextProp,
   onSignedIn,
   error: errorProp,
   labels: labelsInput,
+  plans,
   aside,
   backdrop,
   notice,
@@ -224,8 +238,12 @@ export function AuthFlow({
     [manifest.auth, manifest.app.home],
   );
 
-  const [ownView, setOwnView] = useState<AuthView>("sign-in");
+  const [ownView, setOwnView] = useState<AuthView>(() => {
+    const first = search && authViewFrom(search);
+    return first && first !== "check-email" ? first : "sign-in";
+  });
   const [urlNext, setUrlNext] = useState<string | null>(null);
+  const [query, setQuery] = useState<AuthSearch>(search ?? {});
   const [token, setToken] = useState<string | null>(null);
   const [arrival, setArrival] = useState<Shown | null>(errorProp ? { code: errorProp } : null);
   const [sent, setSent] = useState<Sent | null>(null);
@@ -235,11 +253,11 @@ export function AuthFlow({
   useEffect(() => {
     const params = readParams();
     if (!params) return;
-    // `?signup` (any value) is a sign-up link too, so a hand-written CTA can't miss.
-    const fromUrl = parseAuthView(params.get("view")) ?? (params.has("signup") ? "sign-up" : null);
+    const fromUrl = authViewFrom(params);
     // `check-email` needs the address it was sent to: on a fresh load it falls back.
     if (fromUrl && fromUrl !== "check-email") setOwnView(fromUrl);
     setUrlNext(params.get("next"));
+    setQuery(params);
     setToken(params.get("token"));
     const code = params.get("error");
     if (code && errorProp === undefined)
@@ -247,7 +265,8 @@ export function AuthFlow({
   }, [errorProp]);
 
   const view = viewProp ?? ownView;
-  const next = safeAuthNext(nextProp ?? urlNext, spec.after);
+  const plan = authPlanFrom(query, plans ?? spec.plans);
+  const next = safeAuthNext(nextProp ?? urlNext, safeAuthNext(plan?.next, spec.after));
 
   const go = useCallback(
     (to: AuthView) => {
@@ -260,6 +279,9 @@ export function AuthFlow({
           if (to === "sign-in") url.searchParams.delete("view");
           else url.searchParams.set("view", to);
           url.searchParams.delete("signup");
+          // An older link's `?state=signup` would win over the view on a reload.
+          for (const key of ["state", "mode"])
+            if (parseAuthView(url.searchParams.get(key))) url.searchParams.delete(key);
           url.searchParams.delete("error");
           window.history.replaceState(window.history.state, "", url);
         }
@@ -364,6 +386,16 @@ export function AuthFlow({
         >
           {title}
         </Heading>
+        {plan && !closedSignUp && (shown === "sign-in" || shown === "sign-up") && (
+          <Text
+            align={split ? "left" : "center"}
+            textVariant="body-default-m"
+            onBackground="neutral-weak"
+            wrap="balance"
+          >
+            {labels.plan({ ...plan, checkout: Boolean(plan.price && plan.next) })}
+          </Text>
+        )}
       </Column>
       {notice}
       {closedSignUp && !arrival && (

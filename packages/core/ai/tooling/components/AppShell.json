@@ -272,6 +272,11 @@
    "magicLink",
    "emailCode"
   ],
+  "AuthPlan": {
+   "name": "!string",
+   "price": "string",
+   "next": "string"
+  },
   "AuthSignUpSpec": {
    "consent": "AuthConsent",
    "fields": "\"name\"[]"
@@ -283,11 +288,12 @@
    "providers": "string[]",
    "signUp": "false | AuthSignUpSpec",
    "access": "{ href: string; label?: string }",
+   "plans": "Record<string, AuthPlan>",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
    "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
-   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+   "password": "{ minLength?: number }"
   },
   "BuiltInIconName": "keyof typeof iconData",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",

@@ -6,11 +6,13 @@
   "manifest": "!AuthManifest",
   "adapter": "!AuthAdapter",
   "view": "AuthView",
+  "search": "AuthSearch",
   "onViewChange": "(view: AuthView) => void",
   "next": "string",
   "onSignedIn": "(next: string) => void",
   "error": "AuthErrorCode | null",
   "labels": "AuthLabelsInput",
+  "plans": "Record<string, AuthPlan>",
   "aside": "ReactNode",
   "backdrop": "ReactNode",
   "notice": "ReactNode",
@@ -89,6 +91,7 @@
    "signUpClosed",
    "requestAccess",
    "askForInvite",
+   "plan",
    "hasAccount",
    "signInLink",
    "backToSignIn",
@@ -146,11 +149,20 @@
   "AuthNext": {
    "next": "!string"
   },
+  "AuthPlan": {
+   "name": "!string",
+   "price": "string",
+   "next": "string"
+  },
   "AuthResult": [
    "{ status: \"signedIn\"; }",
    "{ status: \"verifyEmail\"; email: string; }",
    "{ status: \"twoFactor\"; }",
    "{ status: \"passwordChanged\"; }"
+  ],
+  "AuthSearch": [
+   "URLSearchParams",
+   "Record<string, string | string[] | undefined>"
   ],
   "AuthSignUpSpec": {
    "consent": "AuthConsent",
@@ -163,11 +175,12 @@
    "providers": "string[]",
    "signUp": "false | AuthSignUpSpec",
    "access": "{ href: string; label?: string }",
+   "plans": "Record<string, AuthPlan>",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
    "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
-   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+   "password": "{ minLength?: number }"
   },
   "AuthView": [
    "sign-in",

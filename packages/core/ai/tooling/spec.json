@@ -1,7 +1,7 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.11.0",
- "generated": "2026-12-28",
+ "version": "3.11.1",
+ "generated": "2026-12-29",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
@@ -850,6 +850,7 @@
    "signUpClosed": "!string",
    "requestAccess": "!string",
    "askForInvite": "!string",
+   "plan": "!(plan: { name: string; price?: string; checkout: boolean }) => string",
    "hasAccount": "!string",
    "signInLink": "!string",
    "backToSignIn": "!string",
@@ -907,6 +908,7 @@
    "signUpClosed",
    "requestAccess",
    "askForInvite",
+   "plan",
    "hasAccount",
    "signInLink",
    "backToSignIn",
@@ -964,11 +966,20 @@
   "AuthNext": {
    "next": "!string"
   },
+  "AuthPlan": {
+   "name": "!string",
+   "price": "string",
+   "next": "string"
+  },
   "AuthResult": [
    "{ status: \"signedIn\"; }",
    "{ status: \"verifyEmail\"; email: string; }",
    "{ status: \"twoFactor\"; }",
    "{ status: \"passwordChanged\"; }"
+  ],
+  "AuthSearch": [
+   "URLSearchParams",
+   "Record<string, string | string[] | undefined>"
   ],
   "AuthSignUpSpec": {
    "consent": "AuthConsent",
@@ -981,11 +992,12 @@
    "providers": "string[]",
    "signUp": "false | AuthSignUpSpec",
    "access": "{ href: string; label?: string }",
+   "plans": "Record<string, AuthPlan>",
    "legal": "{ terms?: string; privacy?: string }",
    "layout": "AuthLayout",
    "fields": "AuthFieldStyle",
    "twoFactor": "boolean",
-   "password": "{ /** Default 8: what both Supabase and Better Auth ask for out of the box. */ minLength?: number; }"
+   "password": "{ minLength?: number }"
   },
   "AuthView": [
    "sign-in",
@@ -3923,6 +3935,7 @@
    "providers": "!string[]",
    "signUp": "!false | Required<AuthSignUpSpec>",
    "access": "{ href: string; label?: string }",
+   "plans": "!Record<string, AuthPlan>",
    "legal": "!{ terms?: string; privacy?: string }",
    "layout": "!AuthLayout",
    "fields": "!AuthFieldStyle",
@@ -10508,11 +10521,13 @@
     "manifest": "!AuthManifest",
     "adapter": "!AuthAdapter",
     "view": "AuthView",
+    "search": "AuthSearch",
     "onViewChange": "(view: AuthView) => void",
     "next": "string",
     "onSignedIn": "(next: string) => void",
     "error": "AuthErrorCode | null",
     "labels": "AuthLabelsInput",
+    "plans": "Record<string, AuthPlan>",
     "aside": "ReactNode",
     "backdrop": "ReactNode",
     "notice": "ReactNode",
@@ -13186,11 +13201,25 @@
    "signature": "(value: string | null | undefined) => AuthView | null",
    "doc": "The view in a `?view=` value, or `null` for anything the flow does not have."
   },
+  "authViewFrom": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(search: AuthSearch) => AuthView | null",
+   "doc": "The view a link asks for, or `null` when it names none: the one rule for every app, so a sign-up link never opens the sign-in form."
+  },
+  "authPlanFrom": {
+   "group": "blocks",
+   "importFrom": "@once-ui-system/blocks",
+   "kind": "function",
+   "signature": "(search: AuthSearch, plans?: Record<string, AuthPlan>) => AuthPlan | null",
+   "doc": "The plan a link names in `?plan=`, or `null` when the app has no such plan."
+  },
   "authHref": {
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "function",
-   "signature": "(spec?: { signIn?: string }, view?: AuthView, next?: string) => string",
+   "signature": "(spec?: { signIn?: string }, view?: AuthView, next?: string, plan?: string) => string",
    "doc": "The link to one view of the flow, for every CTA outside it: a header's Sign up or Get started goes to `authHref(spec, \"sign-up\")` (`/auth?view=sign-up`), never to the bare sign-in page."
   },
   "authMethods": {

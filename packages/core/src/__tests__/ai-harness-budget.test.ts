@@ -122,7 +122,8 @@ const SLICE_MEDIAN = 800;
 // +700 (24 Dec 2026): ReadingProgress' slice.
 // +300 (27 Dec 2026): InfiniteScroll `labels`, there and in LabelsProvider's.
 // +200 (27 Dec 2026): app.json `app.wordmark` and the phone bell, see SLICE_MAX.
-const SLICE_TOTAL = 367_200;
+// +200 (28 Dec 2026): app.json `auth.plans`, AuthFlow `plans` and `search`.
+const SLICE_TOTAL = 367_400;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {

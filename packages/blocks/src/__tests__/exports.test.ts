@@ -210,6 +210,8 @@ const AUTH = [
   "authLabelsHu",
   "authLayouts",
   "authMethods",
+  "authPlanFrom",
+  "authViewFrom",
   "authViews",
   "betterAuthAdapter",
   "createDemoAuthAdapter",

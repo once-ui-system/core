@@ -12,7 +12,7 @@ import { Suspense, useMemo } from "react";
 
 // The sign-in flow drawn from an app.json's auth section on the in-memory
 // adapter, for the demo brand Fjell. ?layout=split|fullBleed, ?lang=hu,
-// ?view=sign-up|forgot|reset|two-factor, ?closed=1 (invite-only), ?mascot=1.
+// ?view=sign-up|forgot|reset|two-factor, ?closed=1 (invite-only), ?mascot=1, ?plan=pro|free.
 // demo@example.com / password123 signs in; every code is 123456.
 
 function Proof() {
@@ -26,6 +26,10 @@ function Proof() {
         methods: ["password", "magicLink", "emailCode"],
         providers: ["google", "github"],
         signUp: params.get("closed") ? false : { consent: "checkbox", fields: ["name"] },
+        plans: {
+          free: { name: "Free" },
+          pro: { name: "Pro", price: "$12 a month", next: "/auth-flow-proof?paid=1" },
+        },
         legal: { terms: "/terms-of-use", privacy: "/privacy-policy" },
         layout,
       },
