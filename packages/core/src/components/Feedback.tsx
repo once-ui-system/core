@@ -1,10 +1,12 @@
 "use client";
 
-import React, { ReactNode } from "react";
+import type React from "react";
+import type { ReactNode } from "react";
 import { useIcons } from "../contexts/IconProvider.js";
 import type { IconName } from "../icons.js";
 import type { Tone } from "../types.js";
 import { Column } from "./Column.js";
+import styles from "./Feedback.module.scss";
 import { Flex } from "./Flex.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
@@ -79,7 +81,7 @@ const Feedback = ({
       )}
       {/* Children (a list, an action) belong to the heading above them: a
           small gap keeps them read as one alert rather than two blocks. */}
-      <Column fillWidth padding="16" gap="12" vertical="center">
+      <Column fillWidth padding="16" gap="12" vertical="center" className={styles.words}>
         {(title || description) && (
           <Column fillWidth gap="2">
             {title && (

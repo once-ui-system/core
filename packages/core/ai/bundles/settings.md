@@ -685,6 +685,7 @@ type VirtualAlign = "center" | "end" | "auto" | "start"
 - Tag is a div by default; inside a sentence (<Text as="p">, <p>) give it as="span".
 - A Button in a form that should submit it needs type="submit": with neither onClick, href nor type it renders <button type="button">, which unlike a native <button> never submits.
 - Built-in icons move with CSS: check, checkbox, bell, plus, the chevrons, the arrows, refresh, eye, heart, trash and menu (others ignore animate). A state icon follows active: <Icon name="chevronDown" active={open} />, <Icon name="heart" active={liked} />, <Icon name="plus" active={adding} /> (turns into a cross). Never rotate an icon with style transform. Button, IconButton and ToggleButton already move their bell, trash, refresh, eye and arrow icons on hover, and ToggleButton passes selected to heart and plus. Timing follows the theme's border; reduced motion stays still.
+- tooltip= names a control briefly, not on phones. A sentence is <Tooltip content={hint} />; more, a HoverCard.
 
 ## Quality bar
 

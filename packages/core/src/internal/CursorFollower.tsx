@@ -38,6 +38,14 @@ export interface CursorFollowerProps extends React.ComponentProps<typeof Flex> {
   style?: React.CSSProperties;
 }
 
+/**
+ * Where the card starts on one axis: before, after or centred on the pointer,
+ * kept 8px inside the window. In CSS, where 100% is the card's own size, so
+ * nothing has to be measured.
+ */
+const alongPointer = (at: number, before: boolean, after: boolean, room: number) =>
+  `clamp(8px, ${at}px${before ? " - 100%" : after ? "" : " - 50%"}, max(8px, ${room - 8}px - 100%))`;
+
 const CursorFollower = ({
   ref,
   trigger,
@@ -106,7 +114,11 @@ const CursorFollower = ({
       {trigger && (
         <Flex
           ref={triggerRef}
-          onMouseEnter={() => !isTouchDevice && setIsHovering(true)}
+          onMouseEnter={(event) => {
+            if (isTouchDevice) return;
+            setMousePosition({ x: event.clientX, y: event.clientY });
+            setIsHovering(true);
+          }}
           onMouseLeave={() => !isTouchDevice && setIsHovering(false)}
         >
           {trigger}
@@ -129,7 +141,7 @@ const CursorFollower = ({
               // The cursor position, then a translate prop on top of it,
               // which this transform used to replace.
               transform: composeTransform(
-                `translate(calc(${mousePosition.x}px ${placement.includes("left") ? "- 100%" : placement.includes("right") ? "" : "- 50%"}), calc(${mousePosition.y}px ${placement.includes("top") ? "- 100%" : placement.includes("bottom") ? "" : "- 50%"}))`,
+                `translate(${alongPointer(mousePosition.x, placement.includes("left"), placement.includes("right"), document.documentElement.clientWidth)}, ${alongPointer(mousePosition.y, placement.includes("top"), placement.includes("bottom"), document.documentElement.clientHeight)})`,
                 translateTransform(translateX, translateY),
               ),
               ...style,

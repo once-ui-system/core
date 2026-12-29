@@ -301,5 +301,9 @@
   "LabelsProvider.locale": {
     "rule": "One <LabelsProvider labels={hu}> translates every component; packs: @once-ui-system/core/locales/{hu,de,fr,es,ar}. RTL: dir=\"rtl\" on <html>.",
     "components": ["LabelsProvider"]
+  },
+  "Tooltip.length": {
+    "rule": "tooltip= names a control briefly, not on phones. A sentence is <Tooltip content={hint} />; more, a HoverCard.",
+    "components": ["Tooltip", "IconButton"]
   }
 }

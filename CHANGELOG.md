@@ -16,6 +16,13 @@ item (see `ROADMAP.md`, Week 4).
 ### Changed
 
 - `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
+- blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
+- In development, a tooltip whose label is longer than 60 characters logs a warning that points to `<Tooltip content>`.
+
+### Fixed
+
+- A long web address or token in `Feedback` wraps inside its box.
+- Long text in a tooltip or a hover card no longer runs across the window and off both sides. A `tooltip` on `IconButton` and `Icon` wraps at 18rem and a `HoverCard` at 32rem (`maxWidth` changes it), and both stay 8px inside the window. A card opened to the left or right goes above or below when neither side has the room, and `placement="cursor"` stays in the window and starts at the pointer, not in the corner.
 
 ## [3.11.1] - 2026-12-29
 
