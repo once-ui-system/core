@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.11.1] - 2026-12-29
+
+A menu highlights one item at a time, whether you use the mouse or the keyboard. Released with blocks 3.11.0, which gives every sign-up link one rule, and native 0.2.0-beta.6. The additions below are in blocks; foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
+
 ### Added
 
 - blocks' `AuthFlow` names the plan a visitor picked. Declare `auth.plans` in app.json, link with `authHref(spec, "sign-up", next, "pro")`, and the sign-up says "You picked Pro, $128 a year. Checkout comes next." and goes on to the plan's page.
@@ -21,6 +25,11 @@ item (see `ROADMAP.md`, Week 4).
 ### Fixed
 
 - A menu highlights one item at a time, shared by mouse and keyboard. The arrow keys go on from the item the mouse points at and its hover goes away, Enter picks what is highlighted, and the mouse takes over again when it moves, not when the list scrolls under it. The outline shows for the keyboard only. `Dropdown`, `Submenu`, context menus, `Select`, `Combobox` and `Kbar`.
+
+### Native 0.2.0-beta.6
+
+- `NotificationBell`, `NotificationPanel` and `NotificationRow`: the bell opens a bottom sheet.
+- `AccordionGroup` in the web's four looks, and `titleVariant` on `Accordion`.
 
 ## [3.11.0] - 2026-12-28
 
