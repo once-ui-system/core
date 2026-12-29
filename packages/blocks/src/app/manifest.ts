@@ -271,10 +271,7 @@ export interface AppManifest {
     /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
-    /**
-     * People may reorder the rows, move them under More and pick their phone
-     * tabs. Kept in this browser; pass `savedNav` for the first paint.
-     */
+    /** People may arrange the rows and phone tabs; pass `savedNav`. */
     customize?: boolean;
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
