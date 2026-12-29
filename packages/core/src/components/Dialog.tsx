@@ -355,6 +355,7 @@ const Dialog = ({
                 paddingBottom={flush ? undefined : "24"}
                 flex={1}
                 overflowY="auto"
+                className={flush ? undefined : styles.body}
               >
                 {flush && showClose && (
                   <Flex
