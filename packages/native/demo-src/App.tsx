@@ -24,6 +24,7 @@ import {
 } from "../src";
 import { Assistant } from "./Assistant";
 import { Booking, Calendar } from "./Booking";
+import { Charts } from "./Charts";
 import { Chat } from "./Chat";
 import { Code } from "./Code";
 import { Colors } from "./Colors";
@@ -181,6 +182,7 @@ export function App({
     | "scopes"
     | "feed"
     | "emoji"
+    | "charts"
     | "updates"
     | "updates-open"
     | "faq"
@@ -219,6 +221,8 @@ export function App({
           <Feed />
         ) : screen === "updates" || screen === "updates-open" ? (
           <Updates open={screen === "updates-open"} />
+        ) : screen === "charts" ? (
+          <Charts />
         ) : screen === "faq" ? (
           <Faq />
         ) : screen === "emoji" ? (

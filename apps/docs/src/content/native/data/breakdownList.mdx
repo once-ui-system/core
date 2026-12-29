@@ -1,0 +1,56 @@
+---
+title: "BreakdownList"
+summary: "Ranked rows with a share bar behind each, for React Native: top pages, referrers, spend by category."
+updatedAt: "2026-12-29"
+docs: "once-ui/native/data/breakdownList.mdx"
+github: "packages/native/src/components/charts/BreakdownList.tsx"
+navLabel: "BreakdownList"
+navIcon: "barChart"
+status: "unreleased"
+---
+
+`BreakdownList` shows the parts of a whole as a ranked list. Each row is a name and an amount, with a bar behind it as long as its share. It takes the props of the [web BreakdownList](/data/breakdownList).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { BreakdownList } from "@once-ui-system/native";
+
+export function TopPages({ pages, open }) {
+  return (
+    <BreakdownList
+      title="Top pages"
+      headings={["Page", "Visitors"]}
+      data={pages}
+      nameKey="path"
+      dataKey="visitors"
+      limit={5}
+      showShare
+      onRowPress={open}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "TopPages.tsx"
+  }
+]} />
+
+`limit` folds the rest into one row named "Other". `onRowPress` is native's own: it hands the row back, so you can open a screen of yours. `href` opens a URL outside the app.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `T[]` | | One row per item. Required. |
+| `dataKey`, `nameKey` | `keyof T` | `"value"`, `"label"` | The keys of the amount and the name. |
+| `title`, `headings` | `ReactNode`, `[ReactNode, ReactNode]` | | A title, and headings over the two columns. |
+| `scale` | `"max" \| "total"` | `"max"` | What a bar is measured against. |
+| `showShare` | `boolean` | `false` | Writes each share of the total. |
+| `sort` | `boolean` | `true` | Largest first. |
+| `limit`, `otherLabel` | `number`, `string` | `"Other"` for the name | How many rows to show, and the name of the rest. |
+| `color` | `string` | brand tint | The bars' color. |
+| `prefix` | `(row) => ReactNode` | | An icon or a flag before the name. |
+| `onRowPress`, `href` | `(row) => void`, `(row) => string` | | What a press does. |
+| `valueFormat`, `locale` | `ValueFormat`, `string` | `"number"`, `"en-US"` | How numbers are written. |
+| `loading`, `emptyState` | `boolean`, `ReactNode` | `false`, `"No data yet"` | The loading and empty states. |

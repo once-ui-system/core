@@ -30,6 +30,7 @@ const screen =
   param === "scopes" ||
   param === "feed" ||
   param === "emoji" ||
+  param === "charts" ||
   param === "updates" ||
   param === "updates-open" ||
   param === "faq" ||

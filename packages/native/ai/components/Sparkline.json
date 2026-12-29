@@ -1,0 +1,30 @@
+{
+ "name": "Sparkline",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "A tiny trend line for a StatTile's `chart` or a list row, with no axes, legend or card.",
+ "mixins": [],
+ "reactNative": [
+  "ViewProps"
+ ],
+ "props": {
+  "data": "!readonly number[] | readonly T[]",
+  "valueKey": "SeriesKey<T>",
+  "variant": "\"line\" | \"area\" | \"bar\" = \"line\"",
+  "color": "string = \"blue\"",
+  "width": "number | `${number}%` = \"100%\"",
+  "height": "number = 32",
+  "curve": "SparklineCurve = \"monotone\"",
+  "showLast": "boolean = false",
+  "min": "number",
+  "max": "number",
+  "valueFormat": "ValueFormat",
+  "locale": "string",
+  "aria-label": "string"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "SeriesKey": "Extract<keyof T, string>",
+  "SparklineCurve": "\"linear\" | \"natural\" | \"monotone\" | \"step\"",
+  "ValueFormat": "\"number\" | \"compact\" | \"percent\" | Intl.NumberFormatOptions | ((value: number) => string)"
+ }
+}
