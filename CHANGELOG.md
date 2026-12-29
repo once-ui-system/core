@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
+
 ## [3.11.1] - 2026-12-29
 
 A menu highlights one item at a time, whether you use the mouse or the keyboard. Released with blocks 3.11.0, which gives every sign-up link one rule, and native 0.2.0-beta.6. The additions below are in blocks; foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
