@@ -75,7 +75,9 @@ const ElementType = ({
   const isControl = explicitControl || implicitButton;
   // An `onClick` and no `type`: a native button, so in a form it submits, and Enter in a field
   // presses the first of those. "Forgot password?" above "Sign in" once took every Enter.
-  const untypedAction = Boolean(decorationOf && onClick && !type && !safeHref);
+  const untypedAction =
+    process.env.NODE_ENV === "development" &&
+    Boolean(decorationOf && onClick && !type && !safeHref);
 
   const decoration = useRef<HTMLElement | null>(null);
   const decorationRef = useCallback(
