@@ -101,6 +101,7 @@ describe("AuthFlow", () => {
       );
       for (const form of container.querySelectorAll("form")) {
         forms++;
+        expect(form.method, view).toBe("post");
         expect(form.querySelectorAll("button:not([type=button])").length, view).toBe(1);
       }
       unmount();

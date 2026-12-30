@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `Form` takes a `method`. With an `onSubmit` and no `action` it is `post` by default; blocks' `AuthFlow` uses it too.
 - native: `RadialGauge` and `LinearGauge` with core's props.
 - native: bottom sheets (`Dialog`, and `Drawer` with `side="bottom"`) close when pulled down by the bar or header, and a bottom `Drawer` shows that bar.
 

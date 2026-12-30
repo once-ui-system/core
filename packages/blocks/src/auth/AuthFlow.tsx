@@ -720,7 +720,7 @@ function PasswordSignIn({
           )}
         </ErrorNote>
       )}
-      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+      <Form as="form" method="post" noValidate onSubmit={form.handleSubmit}>
         {/* The reset link belongs to the password, so it sits on the field, away from Sign in. */}
         <Column fillWidth gap="4" paddingBottom="8">
           <Column fillWidth gap={fused ? "-1" : "12"}>
@@ -804,7 +804,7 @@ function EmailSignIn({
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+      <Form as="form" method="post" noValidate onSubmit={form.handleSubmit}>
         <Column fillWidth gap={fused ? "-1" : "12"}>
           {withName && (
             <Input
@@ -919,7 +919,7 @@ function SignUpView({
       {byPassword ? (
         <>
           {problem && <ErrorNote shown={problem} labels={labels} />}
-          <Form as="form" noValidate onSubmit={form.handleSubmit}>
+          <Form as="form" method="post" noValidate onSubmit={form.handleSubmit}>
             <Column fillWidth gap={fused ? "-1" : "12"}>
               {withName && (
                 <Input
@@ -1001,7 +1001,7 @@ function ForgotView({ ctx, onSent }: { ctx: ViewContext; onSent: (sent: Sent) =>
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+      <Form as="form" method="post" noValidate onSubmit={form.handleSubmit}>
         <Column fillWidth gap={fused ? "-1" : "12"}>
           <Input
             label={labels.email}
@@ -1044,7 +1044,7 @@ function ResetView({ ctx, token }: { ctx: ViewContext; token: string | null }) {
   return (
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
-      <Form as="form" noValidate onSubmit={form.handleSubmit}>
+      <Form as="form" method="post" noValidate onSubmit={form.handleSubmit}>
         <Column fillWidth gap={fused ? "-1" : "12"}>
           <Input
             label={labels.newPassword}
@@ -1220,7 +1220,7 @@ function TwoFactorView({
     <Column fillWidth gap="16">
       {problem && <ErrorNote shown={problem} labels={labels} />}
       {backup ? (
-        <Form as="form" noValidate onSubmit={backupForm.handleSubmit}>
+        <Form as="form" method="post" noValidate onSubmit={backupForm.handleSubmit}>
           <Column fillWidth gap={fused ? "-1" : "12"}>
             <Input
               label={labels.backupCode}

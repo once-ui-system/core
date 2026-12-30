@@ -154,4 +154,17 @@ describe("Form: interaction", () => {
       screen.getByRole("textbox", { name }).closest("[data-surface='field']") as HTMLElement;
     expect(surface("Big").className).not.toBe(surface("Small").className);
   });
+
+  it("names its method: post with an onSubmit, the caller's own, none beside an action", () => {
+    const { container } = render(
+      <LayoutProvider>
+        <Form as="form" onSubmit={() => {}} />
+        <Form as="form" onSubmit={() => {}} method="get" />
+        <Form as="form" onSubmit={() => {}} {...{ action: "/search" }} />
+        <Form as="form" />
+      </LayoutProvider>,
+    );
+    const methods = [...container.querySelectorAll("form")].map((f) => f.getAttribute("method"));
+    expect(methods).toEqual(["post", "get", null, null]);
+  });
 });
