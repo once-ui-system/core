@@ -12,9 +12,11 @@ import {
 } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
+import { Grabber } from "./Grabber";
 import { IconButton } from "./IconButton";
 import { nativeDriver } from "./motion";
 import { Scrim } from "./Scrim";
+import { clamp, settleOpen, slideTo, useSheetDrag } from "./sheetMotion";
 import { Heading, Text } from "./Text";
 import { useReduceMotion } from "./useReduceMotion";
 
@@ -40,7 +42,8 @@ export interface DrawerProps {
   edgeWidth?: number;
   /**
    * Dragging the open panel towards its edge closes it. On by default for a
-   * drawer with `swipeFromEdge`.
+   * drawer with `swipeFromEdge`, and for a `bottom` one, which is pulled down
+   * by the bar and the header at its top. Its content scrolls as usual.
    */
   swipeToClose?: boolean;
   /** The edge the drawer slides in from. */
@@ -69,27 +72,6 @@ export interface DrawerProps {
 }
 
 const SIZES = { s: 20, m: 28, l: 40 } as const;
-
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
-
-/** Slides `progress` to `value`, at once when motion is reduced. */
-function slideTo(progress: Animated.Value, value: number, reduce: boolean, done?: () => void) {
-  Animated.timing(progress, {
-    toValue: value,
-    duration: reduce ? 0 : 200,
-    useNativeDriver: nativeDriver,
-  }).start(done);
-}
-
-/**
- * Where a released drag settles: a flick decides by its direction, a slow
- * release by whether the panel is more than half in. `velocity` is in points
- * per millisecond, positive towards open.
- */
-export function settleOpen(progress: number, velocity: number): boolean {
-  if (Math.abs(velocity) > 0.5) return velocity > 0;
-  return progress > 0.5;
-}
 
 /**
  * Core's `Drawer`: a panel that slides in from one edge and floats a step in
@@ -164,6 +146,9 @@ export function Drawer({
   // Swipes. `toward` is the sign of a finger moving the panel in.
   const swipes = horizontal && swipeFromEdge;
   const closes = horizontal && (swipeToClose ?? swipeFromEdge);
+  // A drawer with no close button and no backdrop tap is not one to swipe away by accident.
+  const pulls = side === "bottom" && (swipeToClose ?? (showClose || closeOnClickaway));
+  const pull = useSheetDrag({ progress, distance, open, onClose: requestClose, reduceMotion });
   const toward = side === "left" ? 1 : -1;
   const latest = useRef({ distance, open, onOpenChange, requestClose, reduceMotion });
   latest.current = { distance, open, onOpenChange, requestClose, reduceMotion };
@@ -229,10 +214,21 @@ export function Drawer({
   };
   const showHeader = !flush && !!(title || description || showClose);
   const onClosePress = () => requestClose();
-  const content = (
+  const header = (
     <>
+      {pulls && (
+        <Column fillWidth paddingTop="8" paddingBottom={showHeader ? "4" : "12"}>
+          <Grabber />
+        </Column>
+      )}
       {showHeader && (
-        <Row paddingX="24" paddingTop="20" paddingBottom="12" gap="12" vertical="start">
+        <Row
+          paddingX="24"
+          paddingTop={pulls ? "8" : "20"}
+          paddingBottom="12"
+          gap="12"
+          vertical="start"
+        >
           <Column flex={1} gap="4">
             {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
             {description && (
@@ -246,6 +242,17 @@ export function Drawer({
           )}
         </Row>
       )}
+    </>
+  );
+  const content = (
+    <>
+      {pulls ? (
+        <View testID={testID && `${testID}-grab`} {...pull}>
+          {header}
+        </View>
+      ) : (
+        header
+      )}
       <ScrollView
         style={{ flexGrow: horizontal || size === "full" ? 1 : 0 }}
         contentContainerStyle={
@@ -253,7 +260,7 @@ export function Drawer({
             ? undefined
             : {
                 paddingHorizontal: theme.space("24"),
-                paddingTop: showHeader ? 0 : theme.space("24"),
+                paddingTop: showHeader || pulls ? 0 : theme.space("24"),
                 paddingBottom: theme.space("24"),
               }
         }

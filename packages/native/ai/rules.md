@@ -76,7 +76,7 @@ export default function RootLayout() {
 21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`.
 22. Icons come from the Icons list in this file, by name: `<Icon name="star" />`, `prefixIcon="plus"`. Brand marks and other icons are added with `IconProvider`; never guess a name or cast one with `as IconName`.
 23. Only the components listed in `catalog.json` exist here. Core's web-only parts, such as its effects, have no import.
-24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it. A trend in a tile is a `Sparkline` in `StatTile`'s `chart`; a ranking is a `BreakdownList`.
+24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it. A trend in a tile is a `Sparkline` in `StatTile`'s `chart`; a ranking is a `BreakdownList`; one value from 0 to 100 is a `RadialGauge` or a `LinearGauge`.
 
 ## Before writing
 
