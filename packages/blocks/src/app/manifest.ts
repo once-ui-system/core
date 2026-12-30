@@ -293,11 +293,7 @@ export interface AppManifest {
     onScroll?: "shrink" | "hide" | "none";
     /** Pull down to reload: `onRefresh`, else the page. */
     pullToRefresh?: boolean;
-    /**
-     * The rail parts More repeats. By default all but what the phone's top
-     * bar already shows: the bell, the avatar, and the app's logo in an app
-     * without workspaces.
-     */
+    /** Rail parts under More; default: what topBar lacks. */
     moreFoot?: AppMoreFootItem[];
     /**
      * What the shell puts at the end of the phone's top bar, after the app's
