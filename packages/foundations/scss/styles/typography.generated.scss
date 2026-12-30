@@ -69,6 +69,10 @@ h1, h2, h3, h4, h5, h6, p {
   text-wrap: stable;
 }
 
+:where(:is(span, a, label, strong, em, small, code, time).text-measure) {
+  display: inline-block;
+}
+
 .font-default {
   font-weight: var(--font-weight-display-default);
 }
@@ -85,83 +89,163 @@ h1, h2, h3, h4, h5, h6, p {
   font-weight: var(--font-weight-display-strong);
 }
 
-:where(.font-heading).font-default,
+:where(.font-display) > .font-default {
+  font-weight: var(--font-display-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-display) > .font-normal {
+  font-weight: var(--font-display-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-display) > .font-medium {
+  font-weight: var(--font-display-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-display) > .font-strong {
+  font-weight: var(--font-display-weight-strong, var(--font-weight-display-strong));
+}
+
 :where(.font-heading) > .font-default {
   font-weight: var(--font-heading-weight-default, var(--font-weight-display-default));
 }
 
-:where(.font-heading).font-normal,
 :where(.font-heading) > .font-normal {
   font-weight: var(--font-heading-weight-normal, var(--font-weight-display-normal));
 }
 
-:where(.font-heading).font-medium,
 :where(.font-heading) > .font-medium {
   font-weight: var(--font-heading-weight-medium, var(--font-weight-display-medium));
 }
 
-:where(.font-heading).font-strong,
 :where(.font-heading) > .font-strong {
   font-weight: var(--font-heading-weight-strong, var(--font-weight-display-strong));
 }
 
-:where(.font-body).font-default,
 :where(.font-body) > .font-default {
   font-weight: var(--font-body-weight-default, var(--font-weight-display-default));
 }
 
-:where(.font-body).font-normal,
 :where(.font-body) > .font-normal {
   font-weight: var(--font-body-weight-normal, var(--font-weight-display-normal));
 }
 
-:where(.font-body).font-medium,
 :where(.font-body) > .font-medium {
   font-weight: var(--font-body-weight-medium, var(--font-weight-display-medium));
 }
 
-:where(.font-body).font-strong,
 :where(.font-body) > .font-strong {
   font-weight: var(--font-body-weight-strong, var(--font-weight-display-strong));
 }
 
-:where(.font-label).font-default,
 :where(.font-label) > .font-default {
   font-weight: var(--font-label-weight-default, var(--font-weight-display-default));
 }
 
-:where(.font-label).font-normal,
 :where(.font-label) > .font-normal {
   font-weight: var(--font-label-weight-normal, var(--font-weight-display-normal));
 }
 
-:where(.font-label).font-medium,
 :where(.font-label) > .font-medium {
   font-weight: var(--font-label-weight-medium, var(--font-weight-display-medium));
 }
 
-:where(.font-label).font-strong,
 :where(.font-label) > .font-strong {
   font-weight: var(--font-label-weight-strong, var(--font-weight-display-strong));
 }
 
-:where(.font-code).font-default,
 :where(.font-code) > .font-default {
   font-weight: var(--font-code-weight-default, var(--font-weight-display-default));
 }
 
-:where(.font-code).font-normal,
 :where(.font-code) > .font-normal {
   font-weight: var(--font-code-weight-normal, var(--font-weight-display-normal));
 }
 
-:where(.font-code).font-medium,
 :where(.font-code) > .font-medium {
   font-weight: var(--font-code-weight-medium, var(--font-weight-display-medium));
 }
 
-:where(.font-code).font-strong,
 :where(.font-code) > .font-strong {
+  font-weight: var(--font-code-weight-strong, var(--font-weight-display-strong));
+}
+
+:where(.font-display).font-default {
+  font-weight: var(--font-display-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-display).font-normal {
+  font-weight: var(--font-display-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-display).font-medium {
+  font-weight: var(--font-display-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-display).font-strong {
+  font-weight: var(--font-display-weight-strong, var(--font-weight-display-strong));
+}
+
+:where(.font-heading).font-default {
+  font-weight: var(--font-heading-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-heading).font-normal {
+  font-weight: var(--font-heading-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-heading).font-medium {
+  font-weight: var(--font-heading-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-heading).font-strong {
+  font-weight: var(--font-heading-weight-strong, var(--font-weight-display-strong));
+}
+
+:where(.font-body).font-default {
+  font-weight: var(--font-body-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-body).font-normal {
+  font-weight: var(--font-body-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-body).font-medium {
+  font-weight: var(--font-body-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-body).font-strong {
+  font-weight: var(--font-body-weight-strong, var(--font-weight-display-strong));
+}
+
+:where(.font-label).font-default {
+  font-weight: var(--font-label-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-label).font-normal {
+  font-weight: var(--font-label-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-label).font-medium {
+  font-weight: var(--font-label-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-label).font-strong {
+  font-weight: var(--font-label-weight-strong, var(--font-weight-display-strong));
+}
+
+:where(.font-code).font-default {
+  font-weight: var(--font-code-weight-default, var(--font-weight-display-default));
+}
+
+:where(.font-code).font-normal {
+  font-weight: var(--font-code-weight-normal, var(--font-weight-display-normal));
+}
+
+:where(.font-code).font-medium {
+  font-weight: var(--font-code-weight-medium, var(--font-weight-display-medium));
+}
+
+:where(.font-code).font-strong {
   font-weight: var(--font-code-weight-strong, var(--font-weight-display-strong));
 }
 
@@ -172,28 +256,24 @@ h1, h2, h3, h4, h5, h6, p {
 .font-display.font-xl,
 .font-display > .font-xl {
   font-size: calc(var(--font-size-display-xl) * var(--font-size-display-multiplier));
-  letter-spacing: -0.05em;
   line-height: calc(var(--line-height-display-xl) * var(--line-height-display-multiplier));
 }
 
 .font-display.font-l,
 .font-display > .font-l {
   font-size: calc(var(--font-size-display-l) * var(--font-size-display-multiplier));
-  letter-spacing: -0.04em;
   line-height: calc(var(--line-height-display-l) * var(--line-height-display-multiplier));
 }
 
 .font-display.font-m,
 .font-display > .font-m {
   font-size: calc(var(--font-size-display-m) * var(--font-size-display-multiplier));
-  letter-spacing: -0.03em;
   line-height: calc(var(--line-height-display-m) * var(--line-height-display-multiplier));
 }
 
 .font-display.font-s,
 .font-display > .font-s {
   font-size: calc(var(--font-size-display-s) * var(--font-size-display-multiplier));
-  letter-spacing: -0.02em;
   line-height: calc(var(--line-height-display-s) * var(--line-height-display-multiplier));
 }
 
@@ -311,32 +391,132 @@ h1, h2, h3, h4, h5, h6, p {
 
 .font-code.font-xl,
 .font-code > .font-xl {
-  font-size: calc(var(--font-size-label-xl) * var(--font-size-label-multiplier));
-  line-height: calc(var(--line-height-label-xl) * var(--line-height-label-multiplier));
+  font-size: calc(var(--font-size-code-xl, var(--font-size-label-xl)) * var(--font-size-label-multiplier));
+  line-height: calc(var(--line-height-code-xl, var(--line-height-label-xl)) * var(--line-height-label-multiplier));
 }
 
 .font-code.font-l,
 .font-code > .font-l {
-  font-size: calc(var(--font-size-label-l) * var(--font-size-label-multiplier));
-  line-height: calc(var(--line-height-label-l) * var(--line-height-label-multiplier));
+  font-size: calc(var(--font-size-code-l, var(--font-size-label-l)) * var(--font-size-label-multiplier));
+  line-height: calc(var(--line-height-code-l, var(--line-height-label-l)) * var(--line-height-label-multiplier));
 }
 
 .font-code.font-m,
 .font-code > .font-m {
-  font-size: calc(var(--font-size-label-m) * var(--font-size-label-multiplier));
-  line-height: calc(var(--line-height-label-m) * var(--line-height-label-multiplier));
+  font-size: calc(var(--font-size-code-m, var(--font-size-label-m)) * var(--font-size-label-multiplier));
+  line-height: calc(var(--line-height-code-m, var(--line-height-label-m)) * var(--line-height-label-multiplier));
 }
 
 .font-code.font-s,
 .font-code > .font-s {
-  font-size: calc(var(--font-size-label-s) * var(--font-size-label-multiplier));
-  line-height: calc(var(--line-height-label-s) * var(--line-height-label-multiplier));
+  font-size: calc(var(--font-size-code-s, var(--font-size-label-s)) * var(--font-size-label-multiplier));
+  line-height: calc(var(--line-height-code-s, var(--line-height-label-s)) * var(--line-height-label-multiplier));
 }
 
 .font-code.font-xs,
 .font-code > .font-xs {
-  font-size: calc(var(--font-size-label-xs) * var(--font-size-label-multiplier));
-  line-height: calc(var(--line-height-label-xs) * var(--line-height-label-multiplier));
+  font-size: calc(var(--font-size-code-xs, var(--font-size-label-xs)) * var(--font-size-label-multiplier));
+  line-height: calc(var(--line-height-code-xs, var(--line-height-label-xs)) * var(--line-height-label-multiplier));
+}
+
+:where(.font-heading.font-xl, .font-heading > .font-xl) {
+  letter-spacing: var(--letter-spacing-heading-xl, inherit);
+}
+
+:where(.font-heading.font-l, .font-heading > .font-l) {
+  letter-spacing: var(--letter-spacing-heading-l, inherit);
+}
+
+:where(.font-heading.font-m, .font-heading > .font-m) {
+  letter-spacing: var(--letter-spacing-heading-m, inherit);
+}
+
+:where(.font-heading.font-s, .font-heading > .font-s) {
+  letter-spacing: var(--letter-spacing-heading-s, inherit);
+}
+
+:where(.font-heading.font-xs, .font-heading > .font-xs) {
+  letter-spacing: var(--letter-spacing-heading-xs, inherit);
+}
+
+:where(.font-body.font-xl, .font-body > .font-xl) {
+  letter-spacing: var(--letter-spacing-body-xl, inherit);
+}
+
+:where(.font-body.font-l, .font-body > .font-l) {
+  letter-spacing: var(--letter-spacing-body-l, inherit);
+}
+
+:where(.font-body.font-m, .font-body > .font-m) {
+  letter-spacing: var(--letter-spacing-body-m, inherit);
+}
+
+:where(.font-body.font-s, .font-body > .font-s) {
+  letter-spacing: var(--letter-spacing-body-s, inherit);
+}
+
+:where(.font-body.font-xs, .font-body > .font-xs) {
+  letter-spacing: var(--letter-spacing-body-xs, inherit);
+}
+
+:where(.font-label.font-xl, .font-label > .font-xl) {
+  letter-spacing: var(--letter-spacing-label-xl, inherit);
+}
+
+:where(.font-label.font-l, .font-label > .font-l) {
+  letter-spacing: var(--letter-spacing-label-l, inherit);
+}
+
+:where(.font-label.font-m, .font-label > .font-m) {
+  letter-spacing: var(--letter-spacing-label-m, inherit);
+}
+
+:where(.font-label.font-s, .font-label > .font-s) {
+  letter-spacing: var(--letter-spacing-label-s, inherit);
+}
+
+:where(.font-label.font-xs, .font-label > .font-xs) {
+  letter-spacing: var(--letter-spacing-label-xs, inherit);
+}
+
+:where(.font-code.font-xl, .font-code > .font-xl) {
+  letter-spacing: var(--letter-spacing-code-xl, inherit);
+}
+
+:where(.font-code.font-l, .font-code > .font-l) {
+  letter-spacing: var(--letter-spacing-code-l, inherit);
+}
+
+:where(.font-code.font-m, .font-code > .font-m) {
+  letter-spacing: var(--letter-spacing-code-m, inherit);
+}
+
+:where(.font-code.font-s, .font-code > .font-s) {
+  letter-spacing: var(--letter-spacing-code-s, inherit);
+}
+
+:where(.font-code.font-xs, .font-code > .font-xs) {
+  letter-spacing: var(--letter-spacing-code-xs, inherit);
+}
+
+:where(.font-display.font-xl, .font-display > .font-xl) {
+  letter-spacing: var(--letter-spacing-display-xl, inherit);
+}
+
+:where(.font-display.font-l, .font-display > .font-l) {
+  letter-spacing: var(--letter-spacing-display-l, inherit);
+}
+
+:where(.font-display.font-m, .font-display > .font-m) {
+  letter-spacing: var(--letter-spacing-display-m, inherit);
+}
+
+:where(.font-display.font-s, .font-display > .font-s) {
+  letter-spacing: var(--letter-spacing-display-s, inherit);
+}
+
+:where(.font-display.font-xs, .font-display > .font-xs) {
+  letter-spacing: var(--letter-spacing-display-xs, inherit);
 }
 
 .font-family-display {

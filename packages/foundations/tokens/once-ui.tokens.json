@@ -1606,7 +1606,17 @@
         "line-height-label-l": "1.25rem",
         "line-height-label-m": "1.25rem",
         "line-height-label-s": "1rem",
-        "line-height-label-xs": "0.875rem"
+        "line-height-label-xs": "0.875rem",
+        "letter-spacing-tighter": "-0.05em",
+        "letter-spacing-tight": "-0.025em",
+        "letter-spacing-normal": "0em",
+        "letter-spacing-wide": "0.025em",
+        "letter-spacing-wider": "0.05em",
+        "letter-spacing-widest": "0.1em",
+        "letter-spacing-display-xl": "-0.05em",
+        "letter-spacing-display-l": "-0.04em",
+        "letter-spacing-display-m": "-0.03em",
+        "letter-spacing-display-s": "-0.02em"
       }
     },
     {

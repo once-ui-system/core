@@ -9,6 +9,7 @@ import {
   type ThemedSchemeScale,
 } from "../utils/colorScheme.js";
 import { type ThemeColor, themeCssBlock, themeCssValue, themeSelector } from "../utils/themeCss.js";
+import { typographyCss } from "../utils/typography.js";
 import { Flex } from "./Flex.js";
 
 /** A font per role, as a CSS `font-family` value or a `var(--…)` from next/font. */
@@ -16,7 +17,7 @@ export type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "cod
 
 /**
  * The part of `once-ui.config`'s `style` that a subtree can take on its own:
- * colours, theme, solids, border and surface. Root-only settings (scaling,
+ * colours, theme, solids, border, surface and type scale. Root-only settings (scaling,
  * device font sizes, transitions) stay with the page.
  */
 export type StyleScopeConfig = Pick<
@@ -36,6 +37,7 @@ export type StyleScopeConfig = Pick<
   | "neutralScale"
   | "pageBackground"
   | "surfaceBackground"
+  | "typography"
 > & {
   /**
    * `"light"` or `"dark"` pins the subtree's theme; `"invert"` takes the
@@ -195,6 +197,7 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
     }
     rules.push(themeCssBlock(`${scope} [data-theme]`, remap));
   }
+  rules.push(typographyCss(scope, config.typography));
   const css = rules.join("");
 
   return (

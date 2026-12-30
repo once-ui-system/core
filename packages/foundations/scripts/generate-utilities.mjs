@@ -571,39 +571,71 @@ function typography() {
   for (const a of TEXT_ALIGNS) out.push(rule(`.text-align-${a}`, [`text-align: ${a};`]));
   for (const w of TEXT_WRAPS) out.push(rule(`.text-wrap-${w}`, [`text-wrap: ${w};`]));
 
+  // Text and Heading with a `maxWidth`: an inline element has no width to limit.
+  // Zero specificity, so a `hide` class still hides it.
+  out.push(
+    rule(":where(:is(span, a, label, strong, em, small, code, time).text-measure)", [
+      "display: inline-block;",
+    ]),
+  );
+
   // All four weights read the display ramp, whatever family they land on.
   for (const w of FONT_WEIGHTS) {
     out.push(rule(`.font-${w}`, [`font-weight: var(--font-weight-display-${w});`]));
   }
   // Each family can take its own weight, `--font-<family>-weight-<weight>`,
   // which falls back to the display ramp: unset, nothing changes, and setting
-  // `--font-body-weight-strong` leaves display and label text alone. `:where`
+  // `--font-body-weight-strong` leaves display and label text alone. Display
+  // has one too, since the ramp itself moves every family. `:where`
   // keeps these at the single class's specificity, so whatever overrode
   // `.font-strong` before still does.
-  for (const { name } of FONT_TYPES) {
-    if (name === "display") continue;
-    for (const w of FONT_WEIGHTS) {
-      out.push(
-        rule(`:where(.font-${name}).font-${w},\n:where(.font-${name}) > .font-${w}`, [
-          `font-weight: var(--font-${name}-weight-${w}, var(--font-weight-display-${w}));`,
-        ]),
-      );
+  // The child selectors come first: an element's own family outranks the one
+  // it sits in.
+  for (const selector of [
+    (name, w) => `:where(.font-${name}) > .font-${w}`,
+    (name, w) => `:where(.font-${name}).font-${w}`,
+  ]) {
+    for (const { name } of FONT_TYPES) {
+      for (const w of FONT_WEIGHTS) {
+        out.push(
+          rule(selector(name, w), [
+            `font-weight: var(--font-${name}-weight-${w}, var(--font-weight-display-${w}));`,
+          ]),
+        );
+      }
     }
   }
 
-  for (const { name, family, scale, tracking } of FONT_TYPES) {
+  // `code` measures against the label scale until it is given a size of its own.
+  const measure = (property, name, scale, size) =>
+    name === scale
+      ? `var(--${property}-${scale}-${size})`
+      : `var(--${property}-${name}-${size}, var(--${property}-${scale}-${size}))`;
+  for (const { name, family, scale } of FONT_TYPES) {
     out.push(rule(`.font-${name}`, [`font-family: var(--font-${family});`]));
     for (const size of FONT_SIZES) {
       const decls = [
-        `font-size: calc(var(--font-size-${scale}-${size}) * var(--font-size-${scale}-multiplier));`,
+        `font-size: calc(${measure("font-size", name, scale, size)} * var(--font-size-${scale}-multiplier));`,
+        `line-height: calc(${measure("line-height", name, scale, size)} * var(--line-height-${scale}-multiplier));`,
       ];
-      if (tracking?.[size]) decls.push(`letter-spacing: ${tracking[size]};`);
-      decls.push(
-        `line-height: calc(var(--line-height-${scale}-${size}) * var(--line-height-${scale}-multiplier));`,
-      );
       // Both a combined and a descendant selector, so the size can sit on the
       // same element as the family or on a child of it.
       out.push(rule(`.font-${name}.font-${size},\n.font-${name} > .font-${size}`, decls));
+    }
+  }
+
+  // Letter spacing, at zero specificity: a component that spaces its own
+  // letters (an Avatar's initials) keeps doing so whatever text style it is set
+  // in. Order decides between them, so `display`, the one family with a spacing
+  // by default, comes last and the others cannot undo it.
+  const spaced = [...FONT_TYPES.filter((t) => t.name !== "display"), { name: "display" }];
+  for (const { name } of spaced) {
+    for (const size of FONT_SIZES) {
+      out.push(
+        rule(`:where(.font-${name}.font-${size}, .font-${name} > .font-${size})`, [
+          `letter-spacing: var(--letter-spacing-${name}-${size}, inherit);`,
+        ]),
+      );
     }
   }
 

@@ -175,6 +175,8 @@ The page background and the filled surface (cards, menus, dialogs) take a token 
   ]}
 />
 
+The type scale is `typography`: weights, sizes, line heights and letter spacing per text style, also rendered by `ThemeInit`. See [Your own type scale](/basics/typography#your-own-type-scale).
+
 To hand-pick every step instead, set the scheme to `custom` and supply the `--scheme-*` variables yourself. You can generate palettes using the [Once UI customize page](https://once-ui.com/customize).
 
 <CodeBlock
@@ -442,6 +444,7 @@ and `remove` may return a promise; nothing waits on them.
     ["neutralScale", "ThemedSchemeScale", "-", "As brandScale, for the neutral scheme."],
     ["pageBackground", "ThemeColor", "-", "The page background: a token or CSS colour, once or { light, dark }."],
     ["surfaceBackground", "ThemeColor", "-", "The filled surface's background, as pageBackground."],
+    ["typography", "TypographyConfig", "-", "The type scale: weight, size, line height and letter spacing per text style. See Typography."],
     ["persistence", "\"local\" | \"none\" | StylePersistenceAdapter", "\"local\""],
   ]}
 />

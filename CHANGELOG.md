@@ -13,6 +13,18 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+Your own type scale from the config, and three new props on `Text` and `Heading`. Nothing changes by default.
+
+### Added
+
+- `style.typography` in the config, and in a `StyleScope`'s `config`: weight, size, line height and letter spacing per text style (`display.xl`, `body.m`), with `m` and `s` for narrower screens. `ThemeInit` renders it on the server.
+- `Text` and `Heading` take `letterSpacing` (a step such as `"wide"`, or a length), `uppercase` and `maxWidth` (`"65ch"`).
+- foundations: letter spacing is a variable, `--letter-spacing-<family>-<size>`, with six named steps. `--font-display-weight-<weight>` changes display type alone; `--font-weight-display-<weight>` stays every family's fallback. `code` can have its own `--font-size-code-<size>` and `--line-height-code-<size>`.
+
+### Changed
+
+- foundations: the display styles' letter spacing sits at zero specificity, so any `letter-spacing` of your own on the same element wins.
+
 ## [3.12.1] - 2026-12-31
 
 Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.

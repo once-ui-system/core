@@ -102,7 +102,8 @@
    "accentScale": "ThemedSchemeScale",
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
-   "surfaceBackground": "ThemeColor"
+   "surfaceBackground": "ThemeColor",
+   "typography": "TypographyConfig"
   },
   "ScalingSize": [
    "90",
@@ -201,6 +202,42 @@
    "all",
    "micro",
    "macro"
+  ],
+  "TypographyConfig": "Partial<Record<TypographyFamily, TypographyFamilyConfig>>",
+  "TypographyFamily": [
+   "body",
+   "code",
+   "label",
+   "display",
+   "heading"
+  ],
+  "TypographyFamilyConfig": {
+   "xl": "TypographyStyle",
+   "l": "TypographyStyle",
+   "m": "TypographyStyle",
+   "s": "TypographyStyle",
+   "xs": "TypographyStyle",
+   "weight": "Partial<Record<TypographyWeight, number | string>>",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyMeasures": {
+   "size": "number | string",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyStyle": {
+   "m": "TypographyMeasures",
+   "s": "TypographyMeasures",
+   "size": "number | string",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyWeight": [
+   "strong",
+   "default",
+   "normal",
+   "medium"
   ]
  }
 }

@@ -122,7 +122,7 @@ describe.each([
         {/* @ts-expect-error */}
         <Component translateX={1}>x</Component>
         {/* @ts-expect-error */}
-        <Component maxWidth={320}>x</Component>
+        <Component minWidth={320}>x</Component>
       </>
     );
     expect(elements).toBeTruthy();

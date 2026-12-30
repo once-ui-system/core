@@ -177,6 +177,28 @@ export function textClasses(
   };
 }
 
+/**
+ * `letterSpacing`, `uppercase` and `maxWidth` of Text and Heading. An inline
+ * element has no width to limit: `text-measure` gives it an inline block, at
+ * zero specificity, so the breakpoint `hide` classes still win.
+ */
+export function textFormat(
+  letterSpacing: string | undefined,
+  uppercase: boolean | undefined,
+  maxWidth: unknown,
+): CSSProperties {
+  const style: CSSProperties = {};
+  if (letterSpacing) {
+    // A bare word is a step; a length starts with a digit, a sign or `calc(`.
+    style.letterSpacing = /^[a-z]+$/.test(letterSpacing)
+      ? `var(--letter-spacing-${letterSpacing})`
+      : letterSpacing;
+  }
+  if (uppercase) style.textTransform = "uppercase";
+  if (maxWidth !== undefined) style.maxWidth = sizeValue(maxWidth, "width");
+  return withTokenLengths(style);
+}
+
 /** A number on the token scale ({@link tokenLength}), a string as written. */
 export function cssLength<T extends string | undefined>(value: number | T): string | T {
   return typeof value === "number" ? tokenLength(value) : value;
