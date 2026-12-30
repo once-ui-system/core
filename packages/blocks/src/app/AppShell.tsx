@@ -341,6 +341,7 @@ export function AppShell({
   const arranged = useMemo(() => arrangeAppNav(manifest, nav, layout), [manifest, nav, layout]);
   // `undefined` until the dialog is first opened, so its code loads only then.
   const [customizing, setCustomizing] = useState<boolean>();
+  const [moreOpen, setMoreOpen] = useState(false);
   // The row a right-click landed on, and the page it links to.
   const [rowMenu, setRowMenu] = useState<{ id?: string; href?: string }>({});
 
@@ -495,12 +496,12 @@ export function AppShell({
       />
     );
 
-  // More: the rows this person (or app.json) tucked away, by name, and the way to the editor.
+  // More: the rows this person (or app.json) tucked away, by name.
   const waiting = arranged.more.some(
     (item) => count(item.badge) || item.items?.some((child) => count(child.badge)),
   );
   const moreRow =
-    arranged.more.length > 0 || customize ? (
+    arranged.more.length > 0 ? (
       <MoreGroup key="more" label={labels.more} waiting={waiting}>
         {arranged.more.map((item) =>
           item.items ? (
@@ -529,9 +530,6 @@ export function AppShell({
             />
           ),
         )}
-        {customize ? (
-          <NavItem label={labels.customize} onClick={() => setCustomizing(true)} />
-        ) : null}
       </MoreGroup>
     ) : null;
   const navSections = arranged.sections.map((section) => (
@@ -540,6 +538,17 @@ export function AppShell({
       {section.hasMore ? moreRow : null}
     </NavSection>
   ));
+  // The way to the editor: last in the rail, and last under More's tiles on phones.
+  const customizeRow = customize ? (
+    <NavItem
+      icon="adjustments"
+      label={labels.customize}
+      onClick={() => {
+        setMoreOpen(false);
+        setCustomizing(true);
+      }}
+    />
+  ) : null;
   const pressed = arranged.rows
     .flatMap((section) => section.rows)
     .find((row) => row.item.id === rowMenu.id);
@@ -566,6 +575,7 @@ export function AppShell({
           }}
         >
           {navSections}
+          {customizeRow}
         </Column>
       }
     >
@@ -668,14 +678,6 @@ export function AppShell({
           label={labels.settings}
           prefix={<Icon name="settings" size="s" onBackground="neutral-weak" />}
           onClick={() => settings.openSettings()}
-        />
-      ) : null}
-      {customize ? (
-        <Option
-          value="customize-nav"
-          label={labels.customize}
-          prefix={<Icon name="adjustments" size="s" onBackground="neutral-weak" />}
-          onClick={() => setCustomizing(true)}
         />
       ) : null}
       {manifest.billing ? (
@@ -975,6 +977,11 @@ export function AppShell({
   const scrolled = usePageScrolled(!!(manifest.phone && phoneBar));
   const phoneFoot = (
     <Column fillWidth gap="8">
+      {customizeRow ? (
+        <Nav density="compact" aria-label={labels.customize}>
+          {customizeRow}
+        </Nav>
+      ) : null}
       {inMore("workspace") ? header : null}
       {footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail"))}
     </Column>
@@ -1134,6 +1141,9 @@ export function AppShell({
                   hue: item.hue,
                   badge: count(item.badge),
                 }))}
+                open={moreOpen}
+                onOpenChange={setMoreOpen}
+                header={slot("phone.moreHeader")}
                 footer={phoneFoot}
               />
             ) : manifest.phone.more === false ? null : (

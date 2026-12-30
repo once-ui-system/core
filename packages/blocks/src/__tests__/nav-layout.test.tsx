@@ -238,17 +238,26 @@ describe("AppShell", () => {
     expect(document.cookie).not.toContain("once-ui-nav");
   });
 
-  it("limits the phone's tabs to two to four", async () => {
-    shell(make(), { tabs: ["home", "a"] });
-    fireEvent.contextMenu(within(nav()).getByRole("link", { name: "A" }));
-    fireEvent.click(await screen.findByRole("menuitem", { name: "Customize sidebar" }));
+  it("opens the editor from the sidebar's own last row", async () => {
+    shell();
+    fireEvent.click(within(nav()).getByRole("button", { name: "Customize sidebar" }));
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+  });
+
+  it("puts a page in the phone slot that is picked, empty slots first", async () => {
+    shell(make(), { tabs: ["home", "a", "b"] });
+    fireEvent.click(within(nav()).getByRole("button", { name: "Customize sidebar" }));
     const dialog = await screen.findByRole("dialog");
     fireEvent.click(within(dialog).getByRole("tab", { name: "Phone tabs" }));
-    const sw = (name: string) => within(dialog).getByRole("switch", { name });
-    expect(sw("A").matches(":disabled, [aria-disabled=true]")).toBe(true);
-    fireEvent.click(sw("B"));
-    fireEvent.click(sw("C"));
-    expect(sw("A").matches(":disabled, [aria-disabled=true]")).toBe(false);
-    expect(sw("X").matches(":disabled, [aria-disabled=true]")).toBe(true);
+    const button = (name: string) => within(dialog).getByRole("button", { name });
+    expect(button("Pick a page").getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(button("C"));
+    expect(document.cookie).toContain(encodeURIComponent('"tabs":["home","a","b","c"]'));
+    fireEvent.click(button("A"));
+    expect(within(dialog).getByText("Swap A with")).toBeTruthy();
+    fireEvent.click(button("X"));
+    expect(document.cookie).toContain(encodeURIComponent('"tabs":["home","x","b","c"]'));
+    expect(button("X").getAttribute("aria-pressed")).toBe("true");
+    expect(within(dialog).getByText("Swap X with")).toBeTruthy();
   });
 });

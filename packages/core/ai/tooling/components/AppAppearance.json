@@ -95,6 +95,8 @@
    "sidebar": "!string",
    "phoneTabs": "!string",
    "tabBar": "!string",
+   "swapTab": "!string",
+   "addTab": "!string",
    "alwaysShown": "!string",
    "resetNav": "!string",
    "done": "!string",

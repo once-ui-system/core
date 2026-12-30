@@ -28,11 +28,14 @@ export interface AppShellLabels {
   pages: string;
   workspaces: string;
   newTag: string;
-  /** The Customize dialog, its menu entry and its ⌘K row. */
+  /** The Customize dialog, its row in the sidebar and its ⌘K row. */
   customize: string;
   sidebar: string;
   phoneTabs: string;
   tabBar: string;
+  /** Above the pages that can take the picked slot; `{name}` is the page in it. */
+  swapTab: string;
+  addTab: string;
   alwaysShown: string;
   resetNav: string;
   done: string;
@@ -76,6 +79,8 @@ export const defaultAppShellLabels: AppShellLabels = {
   sidebar: "Sidebar",
   phoneTabs: "Phone tabs",
   tabBar: "Tab bar",
+  swapTab: "Swap {name} with",
+  addTab: "Pick a page",
   alwaysShown: "Always shown",
   resetNav: "Reset to default",
   done: "Done",
@@ -143,6 +148,8 @@ export const appShellLabelsHu: AppShellLabels = {
   sidebar: "Oldalsáv",
   phoneTabs: "Telefonos fülek",
   tabBar: "Alsó sáv",
+  swapTab: "{name} helyett",
+  addTab: "Válassz egy oldalt",
   alwaysShown: "Mindig látszik",
   resetNav: "Alaphelyzet",
   done: "Kész",

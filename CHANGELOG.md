@@ -15,7 +15,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
-- blocks' `AppShell`: people can arrange their own sidebar. With `nav.customize` in app.json, Customize sidebar reorders rows, moves them under More and picks the phone's tabs. `"more": true` on a row starts it under More for everyone. The choices are kept in a cookie; pass `savedNav={parseAppNavLayout(…)}` so the first paint has them. Both are off until an app sets them.
+- blocks' `AppShell`: people can arrange their own sidebar. With `nav.customize` in app.json, Customize sidebar, the sidebar's last row, reorders rows, moves them under More and fills the phone tab bar's slots. `"more": true` on a row starts it under More for everyone. The choices are kept in a cookie; pass `savedNav={parseAppNavLayout(…)}` so the first paint has them. Both are off until an app sets them.
+- `TabBarMore` takes a `header` above its tiles, and blocks' `AppShell` a slot for it, `phone.moreHeader`: the one link people open More for, such as their live site.
 
 ### Changed
 

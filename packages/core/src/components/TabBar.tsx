@@ -397,6 +397,8 @@ interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "ic
   icon?: IconName;
   /** The sheet's heading, and the page's name for screen readers. Defaults to `label`. */
   title?: ReactNode;
+  /** Above the tiles: the one link people open More for, such as their live site. */
+  header?: ReactNode;
   /**
    * Under the tiles: the workspace switcher, the account, Help and Feedback,
    * whatever the Sidebar keeps at its foot.
@@ -430,6 +432,7 @@ function TabBarMore({
   label: labelProp,
   icon = "moreHorizontal",
   title,
+  header,
   footer,
   columns: columnsProp,
   look: lookProp,
@@ -543,6 +546,7 @@ function TabBarMore({
             aria-label={typeof title === "string" ? title : label}
           >
             <Column fillWidth gap="20" className={styles.launcherBody}>
+              {!needle && header}
               {groups.map((group) => (
                 <Column key={group.name ?? ""} fillWidth gap="12">
                   {group.name && (
@@ -624,6 +628,7 @@ function TabBarMore({
           footer={footer}
         >
           <Column fillWidth gap="20">
+            {header}
             {groups.map((group) => (
               <Column key={group.name ?? ""} fillWidth gap="8">
                 {group.name && (

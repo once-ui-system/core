@@ -134,6 +134,19 @@ describe("TabBarMore", () => {
     expect(more.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it.each(["launcher", "sheet"] as const)("puts the header above the tiles (%s)", (look) => {
+    render(
+      <TabBar aria-label="Product" showBelow={false} spacer={false}>
+        <TabBarMore places={places} look={look} header={<span>fjell.example</span>} />
+      </TabBar>,
+      { wrapper },
+    );
+    fireEvent.click(screen.getByRole("button", { name: /More/ }));
+    const header = screen.getByText("fjell.example");
+    const tile = screen.getByRole("link", { name: /Clients/ });
+    expect(header.compareDocumentPosition(tile)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("is selected when the current page is one of its places", () => {
     render(
       <TabBar aria-label="Product" showBelow={false} spacer={false}>

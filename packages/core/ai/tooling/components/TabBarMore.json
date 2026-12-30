@@ -8,6 +8,7 @@
   "label": "string",
   "icon": "IconName = moreHorizontal",
   "title": "ReactNode",
+  "header": "ReactNode",
   "footer": "ReactNode",
   "columns": "2 | 3 | 4",
   "look": "\"sheet\" | \"launcher\"",
