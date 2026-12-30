@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.12.1] - 2026-12-31
+
+Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.
+
 ### Added
 
 - `Form` takes a `method`. With an `onSubmit` and no `action` it is `post` by default; blocks' `AuthFlow` uses it too.
