@@ -183,8 +183,12 @@ export function sortPages(pages: Post[], sortType: SortType = 'order'): Post[] {
 // Function to get adjacent pages based on the current slug
 export function getAdjacentPages(currentSlug: string, sortType: SortType = 'section') {
   try {
-    // Get all pages
-    const allPages = getPages();
+    // Get all pages. Noindexed stubs (a merged component's old page) are left
+    // out of the previous/next cards, so indexed pages don't link to them; a
+    // stub itself still gets its neighbours.
+    const allPages = getPages().filter(
+      (page) => page.slug === currentSlug || !page.metadata.noindex,
+    );
     
     // First, create a flattened array that represents the exact order of the sidebar
     const sidebarOrderedPages: Post[] = [];
