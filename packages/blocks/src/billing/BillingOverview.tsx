@@ -49,6 +49,7 @@ export function BillingOverview({ plansHref, onChangePlan }: BillingOverviewProp
   const manage =
     canManage && openPortal ? (
       <Button
+        type="button"
         size="s"
         variant="secondary"
         suffixIcon="externalLink"
@@ -100,7 +101,13 @@ export function BillingOverview({ plansHref, onChangePlan }: BillingOverviewProp
         >
           {openPortal && canManage && (
             <Row paddingTop="8">
-              <Button size="s" tone="danger" onClick={openPortal} loading={portalBusy}>
+              <Button
+                type="button"
+                size="s"
+                tone="danger"
+                onClick={openPortal}
+                loading={portalBusy}
+              >
                 {labels.overview.updatePayment}
               </Button>
             </Row>
@@ -152,6 +159,7 @@ export function BillingOverview({ plansHref, onChangePlan }: BillingOverviewProp
               </Text>
               {canManage && subscription.cancelAtPeriodEnd && adapter.resume && (
                 <Button
+                  type="button"
                   size="s"
                   variant="secondary"
                   loading={busy}
@@ -162,6 +170,7 @@ export function BillingOverview({ plansHref, onChangePlan }: BillingOverviewProp
               )}
               {canManage && !subscription.cancelAtPeriodEnd && adapter.cancel && !failed && (
                 <Button
+                  type="button"
                   size="s"
                   variant="secondary"
                   onClick={() =>
@@ -192,6 +201,7 @@ export function BillingOverview({ plansHref, onChangePlan }: BillingOverviewProp
           {canManage && adapter.resume && (
             <Row paddingTop="8">
               <Button
+                type="button"
                 size="s"
                 variant="secondary"
                 loading={busy}

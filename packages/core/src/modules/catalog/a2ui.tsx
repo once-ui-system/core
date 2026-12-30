@@ -605,6 +605,7 @@ const basicViews: Record<string, BasicView> = {
   Divider: ({ props }) => <Line vert={props.axis === "vertical"} />,
   Button: ({ props, buildChild }) => (
     <Button
+      type="button"
       variant={
         props.variant === "primary"
           ? "primary"

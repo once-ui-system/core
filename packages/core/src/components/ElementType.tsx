@@ -73,6 +73,11 @@ const ElementType = ({
   const hidden = props["aria-hidden"] === true || props["aria-hidden"] === "true";
   const implicitButton = Boolean(decorationOf) && !explicitControl && !insideControl && !hidden;
   const isControl = explicitControl || implicitButton;
+  // An `onClick` and no `type`: a native button, so in a form it submits, and Enter in a field
+  // presses the first of those. "Forgot password?" above "Sign in" once took every Enter.
+  const untypedAction =
+    process.env.NODE_ENV === "development" &&
+    Boolean(decorationOf && onClick && !type && !safeHref);
 
   const decoration = useRef<HTMLElement | null>(null);
   const decorationRef = useCallback(
@@ -84,9 +89,18 @@ const ElementType = ({
     [ref],
   );
   useEffect(() => {
-    if (!implicitButton || process.env.NODE_ENV !== "development") return;
+    if (process.env.NODE_ENV !== "development") return;
+    if (!implicitButton && !untypedAction) return;
     const node = decoration.current;
     if (!node) return;
+    if (untypedAction) {
+      if (node.closest("form"))
+        dev.warn(
+          `${decorationOf} inside a <form> has an onClick and no type, so it also submits the form, and Enter in a field may press it. Pass type="button", or type="submit" if it should submit.`,
+          node,
+        );
+      return;
+    }
     if (node.parentElement?.closest(INTERACTIVE)) {
       dev.warn(
         `${decorationOf} has no onClick, href or type and sits inside another clickable element, so it renders a <button> nested in that control. Make the outer element a core Card, SmartLink or Button, wrap this Button in <InsideControl> (it then renders a plain div that decorates the outer control), or give it its own onClick or href.`,
@@ -99,7 +113,7 @@ const ElementType = ({
         node,
       );
     }
-  }, [decorationOf, implicitButton]);
+  }, [decorationOf, implicitButton, untypedAction]);
 
   // A real link or button is itself the interactive element, so a Button
   // inside it must not answer to a dropdown trigger above: it stays the
@@ -158,7 +172,7 @@ const ElementType = ({
     return (
       <button
         ref={
-          implicitButton
+          implicitButton || untypedAction
             ? (decorationRef as React.Ref<HTMLButtonElement>)
             : (ref as React.Ref<HTMLButtonElement>)
         }

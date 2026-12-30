@@ -327,7 +327,7 @@ const RichTextEditorImpl = ({
                 }
               }}
             />
-            <Button size="s" variant="secondary" onClick={applyLink}>
+            <Button type="button" size="s" variant="secondary" onClick={applyLink}>
               {text.apply}
             </Button>
           </Row>

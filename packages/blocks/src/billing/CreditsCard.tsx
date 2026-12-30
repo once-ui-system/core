@@ -113,6 +113,7 @@ export function CreditsCard({ title }: CreditsCardProps) {
                     {amount}
                   </Text>
                   <Button
+                    type="button"
                     size="s"
                     variant="secondary"
                     disabled={busy}

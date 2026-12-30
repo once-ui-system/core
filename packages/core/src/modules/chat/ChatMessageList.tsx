@@ -253,6 +253,7 @@ const ChatMessageList = ({
           {/* The secondary button is see-through, and messages scroll under it. */}
           <Column position="relative" background="neutral-weak" radius="m" shadow="m">
             <IconButton
+              type="button"
               icon="arrowDown"
               variant="secondary"
               tooltip={jumpLabel}

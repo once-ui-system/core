@@ -261,11 +261,15 @@ export const catalogViews: Record<string, CatalogView> = {
     return <SmartLink {...rest}>{text(props)}</SmartLink>;
   },
 
-  Button: (view) => <Button {...(view.props as Loose)} onClick={() => view.emit("press")} />,
+  Button: (view) => (
+    <Button type="button" {...(view.props as Loose)} onClick={() => view.emit("press")} />
+  ),
   IconButton: (view) => {
     // The catalog requires a tooltip: it is the button's only name.
     const { tooltip, ...rest } = view.props as Loose;
-    return <IconButton {...rest} tooltip={tooltip} onClick={() => view.emit("press")} />;
+    return (
+      <IconButton type="button" {...rest} tooltip={tooltip} onClick={() => view.emit("press")} />
+    );
   },
 
   Tag: ({ props }) => <Tag {...(props as Loose)} />,

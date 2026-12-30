@@ -260,13 +260,14 @@ export default function CustomizeNav({
       footer={
         <Row fillWidth horizontal="between" gap="8">
           <Button
+            type="button"
             variant="tertiary"
             size="m"
             label={labels.resetNav}
             disabled={!changed}
             onClick={() => onChange({})}
           />
-          <Button size="m" label={labels.done} onClick={onClose} />
+          <Button type="button" size="m" label={labels.done} onClick={onClose} />
         </Row>
       }
     >

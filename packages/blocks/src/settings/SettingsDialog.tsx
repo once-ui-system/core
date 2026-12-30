@@ -163,6 +163,7 @@ function SettingsDialogPanel({
           {heading}
         </Heading>
         <IconButton
+          type="button"
           icon="close"
           variant="tertiary"
           tooltip={labels.common.close}
@@ -253,6 +254,7 @@ function SettingsDialogPanel({
           {phone && active && (
             <Row vertical="center" gap="8" paddingX="4">
               <IconButton
+                type="button"
                 icon="chevronLeft"
                 variant="tertiary"
                 tooltip={labels.common.back}

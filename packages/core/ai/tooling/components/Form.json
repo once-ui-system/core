@@ -8,6 +8,7 @@
   "as": "\"div\" | \"form\" = div",
   "onSubmit": "(event: React.FormEvent<HTMLFormElement>) => unknown",
   "noValidate": "boolean",
+  "method": "\"get\" | \"post\" | \"dialog\"",
   "pending": "boolean",
   "className": "string",
   "style": "React.CSSProperties",

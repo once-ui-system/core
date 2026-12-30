@@ -102,4 +102,31 @@ describe("CountFx roll", () => {
     act(() => frames.step(12));
     expect(wheelDigits(container)).toEqual([5, 9]);
   });
+
+  it("keeps one wheel per digit when the value changes before the roll lands", () => {
+    const frames = controlAnimationFrames();
+    const { container, rerender } = render(<CountFx value={10} effect="roll" duration={260} />, {
+      wrapper,
+    });
+    for (const value of [37, 64, 12, 58, 41]) {
+      rerender(<CountFx value={value} effect="roll" duration={260} />);
+      expect(wheelDigits(container)).toHaveLength(2);
+      act(() => frames.step(2));
+    }
+    act(() => frames.step(24));
+    expect(wheelDigits(container)).toEqual([4, 1]);
+  });
+
+  it("keeps the decimals of the numbers it runs between when cut short", () => {
+    const frames = controlAnimationFrames();
+    const { container, rerender } = render(<CountFx value={9.99} effect="roll" duration={260} />, {
+      wrapper,
+    });
+    rerender(<CountFx value={8.33} effect="roll" duration={260} />);
+    act(() => frames.step(4));
+    rerender(<CountFx value={9.99} effect="roll" duration={260} />);
+    expect(wheelDigits(container)).toHaveLength(3);
+    act(() => frames.step(24));
+    expect(wheelDigits(container)).toEqual([9, 9, 9]);
+  });
 });

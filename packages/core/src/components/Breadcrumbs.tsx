@@ -119,6 +119,7 @@ const Breadcrumbs = ({
             <Row as="li" key="collapsed" gap="8" vertical="center" onBackground="neutral-weak">
               {separatorNode}
               <IconButton
+                type="button"
                 icon="moreHorizontal"
                 size="s"
                 variant="tertiary"

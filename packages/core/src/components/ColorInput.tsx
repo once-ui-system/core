@@ -324,6 +324,7 @@ const ColorInput = ({
                 </Dropdown>
               )}{" "}
               <IconButton
+                type="button"
                 onClick={handleReset}
                 variant="secondary"
                 tooltip={text.remove}

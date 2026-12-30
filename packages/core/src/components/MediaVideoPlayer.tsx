@@ -345,6 +345,7 @@ const MediaVideoPlayer = ({
               style={{ width: "4rem", height: "4rem" }}
             >
               <IconButton
+                type="button"
                 variant="ghost"
                 icon="play"
                 tooltip="Play"
@@ -399,6 +400,7 @@ const MediaVideoPlayer = ({
           <Row fillWidth vertical="center" horizontal="between" gap="8">
             <Row vertical="center" gap="4">
               <IconButton
+                type="button"
                 variant="ghost"
                 icon={isPlaying ? "pause" : "play"}
                 tooltip={isPlaying ? "Pause" : "Play"}
@@ -416,6 +418,7 @@ const MediaVideoPlayer = ({
 
             <Row vertical="center" gap="4">
               <IconButton
+                type="button"
                 variant="ghost"
                 icon={isMuted ? "volumeOff" : "volume"}
                 tooltip={isMuted ? "Unmute" : "Mute"}
@@ -427,6 +430,7 @@ const MediaVideoPlayer = ({
               />
 
               <IconButton
+                type="button"
                 variant="ghost"
                 icon={isFullscreen ? "minimize" : "maximize"}
                 tooltip={isFullscreen ? "Exit fullscreen" : "Fullscreen"}

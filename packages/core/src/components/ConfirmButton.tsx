@@ -143,6 +143,7 @@ const ConfirmButton = ({
   return (
     <>
       <Button
+        type="button"
         ref={ref}
         {...rest}
         label={shown}

@@ -13,6 +13,22 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- `Form` takes a `method`. With an `onSubmit` and no `action` it is `post` by default; blocks' `AuthFlow` uses it too.
+- native: `RadialGauge` and `LinearGauge` with core's props.
+- native: bottom sheets (`Dialog`, and `Drawer` with `side="bottom"`) close when pulled down by the bar or header, and a bottom `Drawer` shows that bar.
+
+### Changed
+
+- blocks' `AppShell`: More on phones no longer repeats the bell and the avatar when the top bar shows them, nor the app's logo in an app without workspaces. `phone.moreFoot` still puts any of them back.
+
+### Fixed
+
+- blocks' `AuthFlow`: Enter in the password field signs in. It opened "Forgot password?" instead.
+- Buttons that components draw themselves no longer submit the form around them: `NumberInput`'s steppers, `DatePicker`'s arrows, the clear buttons in `Select` and `ColorInput`, the close button of a `Dialog`, and the rest. Your own `Button` or `IconButton` with an `onClick` and no `type` still submits, like a native button, and now warns about it in development.
+- fx' `CountFx` with `effect="roll"` keeps its digits when `value` changes before the roll has finished. The run cut short was laid out with all its decimals, so 37 could show as 36.4443….
+
 ## [3.12.0] - 2026-12-30
 
 People can arrange their own sidebar, and More on phones opens a page of tiles. Also many fixes to tooltips, menus, dialogs and right-to-left pages. Released with blocks 3.12.0, which needs core 3.12, and native 0.2.0-beta.7. It includes everything listed under 3.11.1, which was not published to npm; neither were blocks 3.11.0 and native 0.2.0-beta.6. foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.

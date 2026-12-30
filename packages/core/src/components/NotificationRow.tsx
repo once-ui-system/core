@@ -156,6 +156,7 @@ export function NotificationRow({
           )}
           {onRestore ? (
             <IconButton
+              type="button"
               icon="refresh"
               size="s"
               variant="ghost"
@@ -164,6 +165,7 @@ export function NotificationRow({
             />
           ) : onArchive ? (
             <IconButton
+              type="button"
               icon="close"
               size="s"
               variant="ghost"

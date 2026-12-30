@@ -127,7 +127,13 @@ export function NotificationPanel({
       <Column fillWidth padding="12">
         <Feedback tone="danger" description={error}>
           {onRetry && (
-            <Button size="s" variant="secondary" label={labels.retry} onClick={onRetry} />
+            <Button
+              type="button"
+              size="s"
+              variant="secondary"
+              label={labels.retry}
+              onClick={onRetry}
+            />
           )}
         </Feedback>
       </Column>
@@ -225,6 +231,7 @@ export function NotificationPanel({
             </Row>
             {onMarkAllRead && unreadCount > 0 && (
               <Button
+                type="button"
                 size="s"
                 variant="tertiary"
                 label={labels.markAllRead}

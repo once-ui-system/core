@@ -941,6 +941,7 @@ const MediaLibrary = ({
     <Feedback tone="danger" title={labels.loadFailed}>
       <Row paddingTop="8">
         <Button
+          type="button"
           size="s"
           variant="secondary"
           prefixIcon="refresh"
@@ -977,7 +978,7 @@ const MediaLibrary = ({
         titleAs="h3"
         action={
           canUpload ? (
-            <Button prefixIcon="upload" label={labels.upload} onClick={openPicker} />
+            <Button type="button" prefixIcon="upload" label={labels.upload} onClick={openPicker} />
           ) : undefined
         }
       />
@@ -1018,6 +1019,7 @@ const MediaLibrary = ({
         )}
         {canRemove && (
           <Button
+            type="button"
             size="s"
             variant="tertiary"
             tone="danger"
@@ -1027,6 +1029,7 @@ const MediaLibrary = ({
           />
         )}
         <IconButton
+          type="button"
           icon="close"
           size="s"
           variant="ghost"
@@ -1116,6 +1119,7 @@ const MediaLibrary = ({
             </Text>
             {canWrite && adapter.createFolder && (
               <IconButton
+                type="button"
                 icon="plus"
                 size="s"
                 variant="ghost"
@@ -1183,6 +1187,7 @@ const MediaLibrary = ({
             ))}
             {canWrite && adapter.createFolder && (
               <IconButton
+                type="button"
                 icon="plus"
                 size="s"
                 variant="ghost"
@@ -1225,6 +1230,7 @@ const MediaLibrary = ({
               <>
                 <Row s={{ hide: true }}>
                   <Button
+                    type="button"
                     prefixIcon="upload"
                     label={labels.upload}
                     onClick={openPicker}
@@ -1234,6 +1240,7 @@ const MediaLibrary = ({
                 {/* On phones the search takes the row; Upload is its icon. */}
                 <Row hide s={{ hide: false }}>
                   <IconButton
+                    type="button"
                     icon="upload"
                     size="l"
                     variant="primary"
@@ -1306,8 +1313,9 @@ const MediaLibrary = ({
         }
         footer={
           <Row gap="8" horizontal="end" fillWidth>
-            <Button variant="secondary" label={labels.cancel} onClick={closeDialog} />
+            <Button type="button" variant="secondary" label={labels.cancel} onClick={closeDialog} />
             <Button
+              type="button"
               label={dialog?.type === "createFolder" ? labels.create : labels.save}
               loading={dialogBusy}
               disabled={!dialogName.trim()}
@@ -1343,8 +1351,9 @@ const MediaLibrary = ({
         }
         footer={
           <Row gap="8" horizontal="end" fillWidth>
-            <Button variant="secondary" label={labels.cancel} onClick={closeDialog} />
+            <Button type="button" variant="secondary" label={labels.cancel} onClick={closeDialog} />
             <Button
+              type="button"
               tone="danger"
               label={labels.delete}
               loading={dialogBusy}

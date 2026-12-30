@@ -336,6 +336,7 @@ const SnapCarousel = ({
                   >
                     <Flex radius="m" background="surface">
                       <IconButton
+                        type="button"
                         ref={prevButtonRef}
                         onClick={handlePrevClick}
                         variant="secondary"
@@ -360,6 +361,7 @@ const SnapCarousel = ({
                   >
                     <Flex radius="m" background="surface">
                       <IconButton
+                        type="button"
                         ref={nextButtonRef}
                         onClick={handleNextClick}
                         variant="secondary"

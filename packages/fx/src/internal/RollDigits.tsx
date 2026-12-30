@@ -92,6 +92,8 @@ interface RollDigitsProps {
   /** Where the current run starts and ends; the columns are laid out for both. */
   from: number;
   to: number;
+  /** `from` as it is printed: rounded when the run before was cut short. */
+  fromShown: number;
   format: (value: number) => string;
   /** The run's curve, applied per wheel. */
   ease: (progress: number) => number;
@@ -105,13 +107,14 @@ interface RollDigitsProps {
 export function RollDigits({
   from,
   to,
+  fromShown,
   format,
   ease,
   motionBlur,
   direction: forced,
   ref,
 }: RollDigitsProps) {
-  const fromText = format(from);
+  const fromText = format(fromShown);
   const toText = format(to);
   const tokens = useMemo(() => buildRollTokens(fromText, toText), [fromText, toText]);
   const filterBase = useId().replace(/:/g, "");

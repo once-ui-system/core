@@ -580,6 +580,7 @@ export function Canvas({
             >
               {controlsStart}
               <IconButton
+                type="button"
                 icon="minus"
                 size="s"
                 variant="ghost"
@@ -587,6 +588,7 @@ export function Canvas({
                 onClick={() => api.zoomBy(1 / 1.25)}
               />
               <Button
+                type="button"
                 size="xs"
                 variant="ghost"
                 className={styles.zoomLabel}
@@ -596,6 +598,7 @@ export function Canvas({
                 {Math.round(view.zoom * 100)}%
               </Button>
               <IconButton
+                type="button"
                 icon="plus"
                 size="s"
                 variant="ghost"
@@ -604,6 +607,7 @@ export function Canvas({
               />
               {fit && (
                 <IconButton
+                  type="button"
                   icon="maximize"
                   size="s"
                   variant="ghost"

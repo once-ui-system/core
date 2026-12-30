@@ -1814,6 +1814,7 @@ function FontsRow({
         {more && (
           <Flex>
             <Button
+              type="button"
               size="s"
               variant="tertiary"
               weight="default"

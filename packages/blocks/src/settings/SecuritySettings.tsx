@@ -106,7 +106,14 @@ function DialogFooter({
         {start}
       </Text>
       <Row gap="8">
-        <Button size="s" variant="tertiary" weight="default" onClick={onCancel} disabled={busy}>
+        <Button
+          type="button"
+          size="s"
+          variant="tertiary"
+          weight="default"
+          onClick={onCancel}
+          disabled={busy}
+        >
           {labels.common.cancel}
         </Button>
         {children}
@@ -152,7 +159,7 @@ function PasswordSetting({
   return (
     <>
       <Setting label={labels.password.row} description={labels.password.rowDescription(changedAt)}>
-        <Button size="s" variant="secondary" onClick={() => setOpen(true)}>
+        <Button type="button" size="s" variant="secondary" onClick={() => setOpen(true)}>
           {account.hasPassword === false ? labels.password.set : labels.password.change}
         </Button>
       </Setting>
@@ -164,6 +171,7 @@ function PasswordSetting({
         footer={
           <DialogFooter onCancel={close} busy={busy}>
             <Button
+              type="button"
               size="s"
               loading={busy}
               disabled={next.length < 8 || !reauth.ready}
@@ -291,11 +299,17 @@ function TwoFactorSetting({ account, adapter }: { account: Account; adapter: Acc
         footer={
           <DialogFooter onCancel={close} busy={busy} start={footerStep(1)}>
             {enrollment ? (
-              <Button size="s" onClick={() => setStep("code")}>
+              <Button type="button" size="s" onClick={() => setStep("code")}>
                 {labels.common.next}
               </Button>
             ) : (
-              <Button size="s" loading={busy} disabled={!reauth.ready} onClick={() => void start()}>
+              <Button
+                type="button"
+                size="s"
+                loading={busy}
+                disabled={!reauth.ready}
+                onClick={() => void start()}
+              >
                 {labels.common.next}
               </Button>
             )}
@@ -351,6 +365,7 @@ function TwoFactorSetting({ account, adapter }: { account: Account; adapter: Acc
         footer={
           <DialogFooter onCancel={close} busy={busy} start={disabling ? undefined : footerStep(2)}>
             <Button
+              type="button"
               size="s"
               tone={disabling ? "danger" : undefined}
               loading={busy}
@@ -390,7 +405,7 @@ function TwoFactorSetting({ account, adapter }: { account: Account; adapter: Acc
             <Text textVariant="label-default-xs" onBackground="neutral-weak">
               {footerStep(3)}
             </Text>
-            <Button size="s" onClick={close}>
+            <Button type="button" size="s" onClick={close}>
               {labels.twoFactor.done}
             </Button>
           </Row>
@@ -446,6 +461,7 @@ function TwoFactorSetting({ account, adapter }: { account: Account; adapter: Acc
           <Skeleton shape="line" width={64} />
         ) : (
           <Button
+            type="button"
             size="s"
             variant="secondary"
             onClick={() => setStep(enabled ? "disable" : "scan")}
@@ -464,6 +480,7 @@ function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <Button
+      type="button"
       size="s"
       variant="secondary"
       prefixIcon={copied ? "check" : "copy"}
@@ -551,6 +568,7 @@ function IdentitiesGroup({ account, adapter }: { account: Account; adapter: Acco
             {linked !== null &&
               (identity ? (
                 <Button
+                  type="button"
                   size="s"
                   variant="secondary"
                   disabled={busy || onlyWayIn}
@@ -566,6 +584,7 @@ function IdentitiesGroup({ account, adapter }: { account: Account; adapter: Acco
                 </Button>
               ) : (
                 <Button
+                  type="button"
                   size="s"
                   variant="secondary"
                   disabled={busy}
@@ -622,6 +641,7 @@ function SessionsGroup({ adapter }: { adapter: AccountAdapter }) {
             </Row>
           ) : sessions.revoke ? (
             <Button
+              type="button"
               size="s"
               variant="secondary"
               disabled={busy}
@@ -643,6 +663,7 @@ function SessionsGroup({ adapter }: { adapter: AccountAdapter }) {
           description={labels.sessions.signOutOthersDescription}
         >
           <Button
+            type="button"
             size="s"
             variant="secondary"
             loading={busy}
@@ -679,7 +700,13 @@ function DeleteAccountGroup({ account, adapter }: { account: Account; adapter: A
         border="danger-alpha-medium"
         background="danger-alpha-weak"
       >
-        <Button size="s" variant="secondary" tone="danger" onClick={() => setOpen(true)}>
+        <Button
+          type="button"
+          size="s"
+          variant="secondary"
+          tone="danger"
+          onClick={() => setOpen(true)}
+        >
           {labels.danger.deleteAccount}
         </Button>
       </Setting>
@@ -691,6 +718,7 @@ function DeleteAccountGroup({ account, adapter }: { account: Account; adapter: A
         footer={
           <DialogFooter onCancel={close} busy={busy}>
             <Button
+              type="button"
               size="s"
               tone="danger"
               loading={busy}

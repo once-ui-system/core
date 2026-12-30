@@ -56,6 +56,7 @@ export function BannerClose({ dismissKey, label }: BannerCloseProps) {
 
   return (
     <IconButton
+      type="button"
       ref={ref}
       className={styles.close}
       icon="close"

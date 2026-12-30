@@ -186,6 +186,7 @@ const ThemeSwitcher = ({
         suppressHydrationWarning
       >
         <IconButton
+          type="button"
           icon={icon}
           variant={active ? "primary" : "tertiary"}
           // Neutral by default: a theme picker sits in a top bar, where a
