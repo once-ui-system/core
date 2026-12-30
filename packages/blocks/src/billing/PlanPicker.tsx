@@ -274,6 +274,7 @@ function PlanCard({
           </Button>
         ) : action ? (
           <Button
+            type="button"
             fillWidth
             variant={higher || !subscription ? "primary" : "secondary"}
             onClick={action.onClick}

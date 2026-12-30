@@ -24,6 +24,8 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- blocks' `AuthFlow`: Enter in the password field signs in. It opened "Forgot password?" instead.
+- Buttons that components draw themselves no longer submit the form around them: `NumberInput`'s steppers, `DatePicker`'s arrows, the clear buttons in `Select` and `ColorInput`, the close button of a `Dialog`, and the rest. Your own `Button` or `IconButton` with an `onClick` and no `type` still submits, like a native button, and now warns about it in development.
 - fx' `CountFx` with `effect="roll"` keeps its digits when `value` changes before the roll has finished. The run cut short was laid out with all its decimals, so 37 could show as 36.4443….
 
 ## [3.12.0] - 2026-12-30

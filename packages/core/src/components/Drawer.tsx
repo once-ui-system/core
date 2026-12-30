@@ -203,7 +203,14 @@ const Drawer = ({
     );
 
   const closeButton = showClose && (
-    <IconButton icon="close" size="m" variant="tertiary" tooltip={closeLabel} onClick={onClose} />
+    <IconButton
+      type="button"
+      icon="close"
+      size="m"
+      variant="tertiary"
+      tooltip={closeLabel}
+      onClick={onClose}
+    />
   );
 
   const showHeader = !flush && (title !== undefined || description !== undefined || showClose);

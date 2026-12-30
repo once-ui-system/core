@@ -117,7 +117,7 @@ function InfiniteScroll<T>({
           <Text role="status" textVariant="body-default-s" onBackground="neutral-weak">
             {labels.failed}
           </Text>
-          <Button size="s" variant="secondary" onClick={handleLoadMore}>
+          <Button type="button" size="s" variant="secondary" onClick={handleLoadMore}>
             {labels.retry}
           </Button>
         </Column>

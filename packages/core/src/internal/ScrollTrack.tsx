@@ -435,6 +435,7 @@ const ScrollTrack = ({
   const controls = (
     <Row fillWidth gap="8" horizontal={getHorizontalAlignment(controlPlacement)}>
       <IconButton
+        type="button"
         icon="chevronLeft"
         aria-label="Previous"
         onClick={() => go(-step)}
@@ -442,6 +443,7 @@ const ScrollTrack = ({
         style={{ border: "none" }}
       />
       <IconButton
+        type="button"
         icon="chevronRight"
         aria-label="Next"
         onClick={() => go(step)}

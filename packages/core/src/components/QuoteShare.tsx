@@ -384,6 +384,7 @@ const QuoteShare = ({
         >
           {buttons.map((button, index) => (
             <IconButton
+              type="button"
               key={button.label}
               size="s"
               variant="tertiary"

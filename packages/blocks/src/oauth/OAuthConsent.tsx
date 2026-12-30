@@ -533,6 +533,7 @@ export function OAuthConsent({
         )}
         <Row fillWidth gap="8">
           <Button
+            type="button"
             fillWidth
             variant="secondary"
             label={denyLabel}
@@ -541,6 +542,7 @@ export function OAuthConsent({
             onClick={onDeny}
           />
           <Button
+            type="button"
             fillWidth
             label={approveLabel}
             loading={pending === "approve"}

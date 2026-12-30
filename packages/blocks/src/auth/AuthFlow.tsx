@@ -593,6 +593,7 @@ function ProviderButtons({ ctx, onError }: { ctx: ViewContext; onError: (s: Show
           const icon = providerIcons?.[id] ?? (isIconName(id, withMarks) ? id : undefined);
           return (
             <Button
+              type="button"
               key={id}
               fillWidth
               variant="secondary"
@@ -713,7 +714,7 @@ function PasswordSignIn({
       {problem && (
         <ErrorNote shown={problem} labels={labels}>
           {problem.code === "email_not_verified" && adapter.resendVerification && (
-            <Button size="s" variant="secondary" onClick={() => void resend()}>
+            <Button type="button" size="s" variant="secondary" onClick={() => void resend()}>
               {labels.resendVerification}
             </Button>
           )}
@@ -743,7 +744,7 @@ function PasswordSignIn({
           <GroupErrors fused={fused} fields={[form.field("email"), form.field("password")]} />
           {adapter.password?.requestReset && (
             <Row fillWidth horizontal="end">
-              <Button size="s" variant="tertiary" onClick={() => go("forgot")}>
+              <Button type="button" size="s" variant="tertiary" onClick={() => go("forgot")}>
                 {labels.forgotLink}
               </Button>
             </Row>
@@ -1150,6 +1151,7 @@ function CheckEmailView({ ctx, sent }: { ctx: ViewContext; sent: Sent }) {
       )}
       {canResend && (
         <Button
+          type="button"
           fillWidth
           variant="secondary"
           loading={busy && !withCode}
@@ -1161,6 +1163,7 @@ function CheckEmailView({ ctx, sent }: { ctx: ViewContext; sent: Sent }) {
       )}
       {sent.kind !== "confirm" && (
         <Button
+          type="button"
           size="s"
           variant="tertiary"
           onClick={() => go(sent.kind === "reset" ? "forgot" : "sign-in")}
@@ -1254,6 +1257,7 @@ function TwoFactorView({
       <Column fillWidth gap="4" horizontal="center">
         {twoFactor.verifyBackupCode && (
           <Button
+            type="button"
             size="s"
             variant="tertiary"
             onClick={() => {
@@ -1265,7 +1269,7 @@ function TwoFactorView({
           </Button>
         )}
         {adapter.signOut && (
-          <Button size="s" variant="tertiary" onClick={() => void otherAccount()}>
+          <Button type="button" size="s" variant="tertiary" onClick={() => void otherAccount()}>
             {labels.otherAccount}
           </Button>
         )}
@@ -1301,7 +1305,7 @@ function FlowFooter({
     switcher = (
       <>
         <Text onBackground="neutral-weak">{labels.noAccount}</Text>
-        <Button size="s" variant="tertiary" onClick={() => go("sign-up")}>
+        <Button type="button" size="s" variant="tertiary" onClick={() => go("sign-up")}>
           {labels.signUpLink}
         </Button>
       </>
@@ -1310,14 +1314,20 @@ function FlowFooter({
     switcher = (
       <>
         <Text onBackground="neutral-weak">{labels.hasAccount}</Text>
-        <Button size="s" variant="tertiary" onClick={() => go("sign-in")}>
+        <Button type="button" size="s" variant="tertiary" onClick={() => go("sign-in")}>
           {labels.signInLink}
         </Button>
       </>
     );
   } else if (view !== "two-factor" && view !== "check-email") {
     switcher = (
-      <Button size="s" variant="tertiary" prefixIcon="arrowLeft" onClick={() => go("sign-in")}>
+      <Button
+        type="button"
+        size="s"
+        variant="tertiary"
+        prefixIcon="arrowLeft"
+        onClick={() => go("sign-in")}
+      >
         {labels.backToSignIn}
       </Button>
     );

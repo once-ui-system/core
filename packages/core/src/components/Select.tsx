@@ -148,6 +148,7 @@ const SearchInput = ({
     suffix={
       searchQuery ? (
         <IconButton
+          type="button"
           tooltip={names.clear}
           tooltipPosition="left"
           icon="close"

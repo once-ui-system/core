@@ -156,7 +156,7 @@ export function PayoutAccountCard({ adapter, onSetUp }: PayoutAccountCardProps) 
       {(canSetUp || account.dashboardUrl) && (
         <Row gap="8" wrap>
           {canSetUp && (
-            <Button size="s" onClick={() => void setUp()} loading={opening}>
+            <Button type="button" size="s" onClick={() => void setUp()} loading={opening}>
               {account.status === "none" ? labels.payouts.setUp : labels.payouts.continueSetUp}
             </Button>
           )}

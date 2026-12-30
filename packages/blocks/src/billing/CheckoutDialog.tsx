@@ -51,7 +51,9 @@ export function CheckoutDialog({
       footer={
         status === "complete" ? (
           <Row fillWidth horizontal="end">
-            <Button onClick={onClose}>{labels.common.done}</Button>
+            <Button type="button" onClick={onClose}>
+              {labels.common.done}
+            </Button>
           </Row>
         ) : (
           <Row fillWidth gap="8" vertical="center">
@@ -89,7 +91,7 @@ export function CheckoutDialog({
           >
             {onRetry && (
               <Row paddingTop="8">
-                <Button size="s" variant="secondary" onClick={onRetry}>
+                <Button type="button" size="s" variant="secondary" onClick={onRetry}>
                   {labels.common.retry}
                 </Button>
               </Row>

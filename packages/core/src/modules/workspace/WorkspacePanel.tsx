@@ -198,6 +198,7 @@ export function WorkspacePanel<T>({
               {/* Out of the tab order and the accessibility tree: Delete closes a tab from the keyboard. */}
               <Row paddingRight="2" aria-hidden="true">
                 <IconButton
+                  type="button"
                   size="s"
                   icon="close"
                   variant="ghost"
@@ -251,6 +252,7 @@ export function WorkspacePanel<T>({
             s={expandToggle === "phone" ? { hide: false } : undefined}
           >
             <IconButton
+              type="button"
               size="m"
               variant="tertiary"
               icon={state.expanded ? "minimize" : "maximize"}

@@ -244,6 +244,7 @@ const Dialog = ({
                     zIndex={2}
                   >
                     <IconButton
+                      type="button"
                       icon="close"
                       onClick={onClose}
                       tooltip={closeLabel}
@@ -338,6 +339,7 @@ const Dialog = ({
                     )}
                     {showClose && (
                       <IconButton
+                        type="button"
                         icon="close"
                         size="m"
                         variant="tertiary"
@@ -367,6 +369,7 @@ const Dialog = ({
                     background="overlay"
                   >
                     <IconButton
+                      type="button"
                       icon="close"
                       size="m"
                       variant="tertiary"

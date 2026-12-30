@@ -150,6 +150,7 @@ const MediaAudioPlayer = ({
       </audio>
       <Row fillWidth gap="12" vertical="center">
         <IconButton
+          type="button"
           variant="secondary"
           icon={playing ? "pause" : "play"}
           aria-label={playing ? "Pause" : "Play"}

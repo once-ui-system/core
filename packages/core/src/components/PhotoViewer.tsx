@@ -248,6 +248,7 @@ function Photo({
           {errorLabel}
         </Text>
         <Button
+          type="button"
           size="s"
           variant="secondary"
           onClick={() => {
@@ -1260,6 +1261,7 @@ export function PhotoViewer({
           <Row position="absolute" className={styles.top}>
             <Row background="page" border="neutral-alpha-weak" radius="m-4" shadow="l" padding="4">
               <IconButton
+                type="button"
                 icon="close"
                 variant="tertiary"
                 aria-label={text.close}
@@ -1281,6 +1283,7 @@ export function PhotoViewer({
             >
               {total > 1 && (
                 <IconButton
+                  type="button"
                   ref={prevButtonRef}
                   icon="chevronLeft"
                   className={dirStyles.mirror}
@@ -1307,6 +1310,7 @@ export function PhotoViewer({
               </Column>
               {total > 1 && (
                 <IconButton
+                  type="button"
                   ref={nextButtonRef}
                   icon="chevronRight"
                   className={dirStyles.mirror}

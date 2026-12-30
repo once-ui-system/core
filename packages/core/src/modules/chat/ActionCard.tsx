@@ -72,6 +72,7 @@ export function ActionCard({
         {meta}
         {onPreview ? (
           <IconButton
+            type="button"
             size="s"
             variant="ghost"
             icon="eye"

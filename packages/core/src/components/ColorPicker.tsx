@@ -405,6 +405,7 @@ const ColorPicker = ({
         </Column>
         {eyeDropper && hasEyeDropper && (
           <IconButton
+            type="button"
             icon="eyeDropper"
             variant="secondary"
             size="m"

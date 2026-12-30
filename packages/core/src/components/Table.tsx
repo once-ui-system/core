@@ -1236,6 +1236,7 @@ function Table<T>({
             <Row gap="8" horizontal="start" vertical="center" onClick={(e) => e.stopPropagation()}>
               {actions?.map((action, actionIndex) => (
                 <IconButton
+                  type="button"
                   key={actionIndex}
                   icon={action.icon as React.ComponentProps<typeof IconButton>["icon"]}
                   size="l"
@@ -1320,7 +1321,7 @@ function Table<T>({
                 title={text.noResults}
                 description={text.noResultsHint}
                 action={
-                  <Button size="s" variant="secondary" onClick={clearQuery}>
+                  <Button type="button" size="s" variant="secondary" onClick={clearQuery}>
                     {text.clearFilters}
                   </Button>
                 }

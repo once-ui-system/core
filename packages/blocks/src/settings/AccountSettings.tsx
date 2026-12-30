@@ -155,6 +155,7 @@ function PhotoSetting({
     >
       {account.avatarUrl && remove && (
         <Button
+          type="button"
           size="s"
           variant="tertiary"
           weight="default"
@@ -214,6 +215,7 @@ function EmailSetting({
         {status}
         {account.pendingEmail && adapter.cancelEmailChange ? (
           <Button
+            type="button"
             size="s"
             variant="tertiary"
             weight="default"
@@ -229,7 +231,7 @@ function EmailSetting({
           </Button>
         ) : null}
         {adapter.changeEmail && (
-          <Button size="s" variant="secondary" onClick={() => setOpen(true)}>
+          <Button type="button" size="s" variant="secondary" onClick={() => setOpen(true)}>
             {labels.profile.change}
           </Button>
         )}
@@ -288,10 +290,18 @@ function ChangeEmailDialog({
       description={labels.email.description}
       footer={
         <Row fillWidth horizontal="end" gap="8">
-          <Button size="s" variant="tertiary" weight="default" onClick={close} disabled={busy}>
+          <Button
+            type="button"
+            size="s"
+            variant="tertiary"
+            weight="default"
+            onClick={close}
+            disabled={busy}
+          >
             {labels.common.cancel}
           </Button>
           <Button
+            type="button"
             size="s"
             loading={busy}
             disabled={!valid || !reauth.ready}

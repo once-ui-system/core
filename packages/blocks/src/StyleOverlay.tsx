@@ -106,6 +106,7 @@ const StyleOverlay = ({
             dots={{ display: true, size: "2", color: "page-background" }}
           />
           <IconButton
+            type="button"
             variant="secondary"
             onClick={togglePanel}
             icon="close"

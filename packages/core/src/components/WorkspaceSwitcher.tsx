@@ -329,6 +329,7 @@ function WorkspaceSwitcher({
       <Column fillWidth gap="4">
         {onCreate && (
           <Button
+            type="button"
             fillWidth
             prefixIcon="plus"
             size="s"

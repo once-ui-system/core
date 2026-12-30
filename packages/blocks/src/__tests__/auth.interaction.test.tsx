@@ -90,6 +90,24 @@ describe("AuthFlow", () => {
     await waitFor(() => expect(onSignedIn).toHaveBeenCalledWith("/projects"));
   });
 
+  // A browser's Enter presses the form's first submit button, and a button without a type is one:
+  // "Forgot password?" sat above "Sign in" and took it. jsdom does not do this, so count them.
+  it("has one submit button per form, so Enter in a field presses it", () => {
+    let forms = 0;
+    for (const view of ["sign-in", "sign-up", "forgot", "reset", "magic-link", "two-factor"]) {
+      window.history.replaceState(null, "", `/auth?view=${view}&token=t`);
+      const { container, unmount } = render(
+        <AuthFlow manifest={manifest()} adapter={createDemoAuthAdapter({ latency: 0 })} />,
+      );
+      for (const form of container.querySelectorAll("form")) {
+        forms++;
+        expect(form.querySelectorAll("button:not([type=button])").length, view).toBe(1);
+      }
+      unmount();
+    }
+    expect(forms).toBeGreaterThan(3);
+  });
+
   it("never follows a next that leaves the site", async () => {
     const onSignedIn = vi.fn();
     window.history.replaceState(null, "", "/auth?next=//evil.example");
