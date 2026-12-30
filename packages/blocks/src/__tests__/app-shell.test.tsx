@@ -452,6 +452,40 @@ describe("AppShell", () => {
     expect(screen.getByRole("button", { name: "Help (What's new)" })).toBeTruthy();
   });
 
+  it("leaves out of More the avatar and the logo the phone's top bar shows", () => {
+    const more = (phone: Partial<NonNullable<AppManifest["phone"]>>) => {
+      const m = clone();
+      m.phone = { tabBar: ["home"], more: true, ...phone };
+      const { unmount } = render(
+        wrap(
+          <ToastProvider>
+            <AppShell
+              manifest={m}
+              pathname="/fjell/home"
+              adapters={{ user: { name: "Maya Okafor" } }}
+            >
+              <p>Page</p>
+            </AppShell>
+          </ToastProvider>,
+        ),
+      );
+      fireEvent.click(screen.getByRole("button", { name: /^More/ }));
+      const dialog = screen.getByRole("dialog");
+      const found = {
+        account: !!within(dialog).queryByText("Maya Okafor"),
+        logo: !!dialog.querySelector("a[href='/fjell/home'], a[href$='/home']"),
+      };
+      unmount();
+      return found;
+    };
+    // The bar the shell draws alone ends with the avatar, so More does not repeat it.
+    expect(more({})).toEqual({ account: false, logo: false });
+    // No avatar in the bar: More keeps the account, the only way to it.
+    expect(more({ topBar: ["help"] }).account).toBe(true);
+    // Asked for by name, it stays.
+    expect(more({ moreFoot: ["account"] }).account).toBe(true);
+  });
+
   it("ends the phone's top bar with Help, then the avatar, with `phone.topBar`", () => {
     const m = clone();
     m.phone = { tabBar: ["home"], more: true, topBar: ["help", "account"] };
