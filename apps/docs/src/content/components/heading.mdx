@@ -277,60 +277,6 @@ Control how text wraps with the `wrap` prop. By default, the `wrap` prop is set 
   ]}
 />
 
-## Line length
-
-`maxWidth` limits how long a line gets. In `ch` it counts characters, and 60 to 75 reads well. A token or a number works too, as on [`Flex`](/components/flex).
-
-<CodeBlock
-  marginTop="16"
-  marginBottom="24"
-  preview={
-    <Heading as="h2" textVariant="heading-strong-l" maxWidth="44ch">
-      A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
-    </Heading>
-  }
-  codes={[
-    {
-      code:
-`<Heading as="h2" textVariant="heading-strong-l" maxWidth="44ch">
-    A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
-</Heading>`,
-      language: "tsx",
-      label: "Line length"
-    }
-  ]}
-/>
-
-## Capitals and letter spacing
-
-`uppercase` sets the text in capitals and leaves the words themselves as you wrote them. `letterSpacing` takes a step (`tighter`, `tight`, `normal`, `wide`, `wider`, `widest`) or a CSS length.
-
-<CodeBlock
-  marginTop="16"
-  marginBottom="24"
-  preview={
-    <Column gap="12" fillWidth>
-      <Heading as="h3" textVariant="heading-strong-m" uppercase letterSpacing="widest">Release notes</Heading>
-      <Heading as="h3" textVariant="heading-strong-m" letterSpacing="-0.02em">Release notes</Heading>
-    </Column>
-  }
-  codes={[
-    {
-      code:
-`<Heading as="h3" textVariant="heading-strong-m" uppercase letterSpacing="widest">
-    Release notes
-</Heading>
-<Heading as="h3" textVariant="heading-strong-m" letterSpacing="-0.02em">
-    Release notes
-</Heading>`,
-      language: "tsx",
-      label: "Capitals and letter spacing"
-    }
-  ]}
-/>
-
-To change the spacing of a whole text style, set [`typography`](/basics/typography#your-own-type-scale) in the config.
-
 ## Spacing
 
 Headings take margins. Padding, like every other layout prop, goes on a `Column` around the heading.
@@ -412,6 +358,60 @@ Use the `as` prop to control the underlying HTML element while maintaining consi
     }
   ]}
 />
+
+## Line length
+
+`maxWidth` limits how long a line gets. In `ch` it counts characters, and 60 to 75 reads well. A token or a number works too, as on [`Flex`](/components/flex).
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Heading as="h2" textVariant="heading-strong-l" maxWidth="44ch">
+      A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
+    </Heading>
+  }
+  codes={[
+    {
+      code:
+`<Heading as="h2" textVariant="heading-strong-l" maxWidth="44ch">
+    A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
+</Heading>`,
+      language: "tsx",
+      label: "Line length"
+    }
+  ]}
+/>
+
+## Capitals and letter spacing
+
+`uppercase` sets the text in capitals and leaves the words themselves as you wrote them. `letterSpacing` takes a step (`tighter`, `tight`, `normal`, `wide`, `wider`, `widest`) or a CSS length.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column gap="12" fillWidth>
+      <Heading as="h3" textVariant="heading-strong-m" uppercase letterSpacing="widest">Release notes</Heading>
+      <Heading as="h3" textVariant="heading-strong-m" letterSpacing="-0.02em">Release notes</Heading>
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Heading as="h3" textVariant="heading-strong-m" uppercase letterSpacing="widest">
+    Release notes
+</Heading>
+<Heading as="h3" textVariant="heading-strong-m" letterSpacing="-0.02em">
+    Release notes
+</Heading>`,
+      language: "tsx",
+      label: "Capitals and letter spacing"
+    }
+  ]}
+/>
+
+To change the spacing of a whole text style, set [`typography`](/basics/typography#your-own-type-scale) in the config.
 
 ## API reference
 
