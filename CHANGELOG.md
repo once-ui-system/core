@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.12.0] - 2026-12-30
+
+People can arrange their own sidebar, and More on phones opens a page of tiles. Also many fixes to tooltips, menus, dialogs and right-to-left pages. Released with blocks 3.12.0, which needs core 3.12, and native 0.2.0-beta.7. It includes everything listed under 3.11.1, which was not published to npm; neither were blocks 3.11.0 and native 0.2.0-beta.6. foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
+
 ### Added
 
 - blocks' `AppShell`: people can arrange their own sidebar. With `nav.customize` in app.json, Customize sidebar, the sidebar's last row, reorders rows, moves them under More and fills the phone tab bar's slots. `"more": true` on a row starts it under More for everyone. The choices are kept in a cookie; pass `savedNav={parseAppNavLayout(…)}` so the first paint has them. Both are off until an app sets them.
@@ -39,6 +43,10 @@ item (see `ROADMAP.md`, Week 4).
 - Opening a date field, `Select`, color field or any other `Dropdown` closes the one that was open, also when it opens through its `open` prop. Two calendars could stay open side by side. A panel stays open under the ones inside it, such as a calendar under its month list, or a `Dropdown` with another in its panel, which used to close.
 - A long web address or token in `Feedback` wraps inside its box.
 - Long text in a tooltip or a hover card no longer runs across the window and off both sides. A `tooltip` on `IconButton` and `Icon` wraps at 18rem and a `HoverCard` at 32rem (`maxWidth` changes it), and both stay 8px inside the window. A card opened to the left or right goes above or below when neither side has the room, and `placement="cursor"` stays in the window and starts at the pointer, not in the corner.
+
+### Native 0.2.0-beta.7
+
+- `Sparkline`, `PieChart` and `BreakdownList`, and `valueFormat` and `locale` on `BarChart` and `LineChart`.
 
 ## [3.11.1] - 2026-12-29
 
