@@ -293,7 +293,7 @@ export interface AppManifest {
     onScroll?: "shrink" | "hide" | "none";
     /** Pull down to reload: `onRefresh`, else the page. */
     pullToRefresh?: boolean;
-    /** Rail parts under More; default: what topBar lacks. */
+    /** What More repeats; default: not in topBar. */
     moreFoot?: AppMoreFootItem[];
     /**
      * What the shell puts at the end of the phone's top bar, after the app's
