@@ -69,6 +69,7 @@ export {
 } from "./components/ConversationItem";
 export { BarChart, type BarChartProps } from "./components/charts/BarChart";
 export { BreakdownList, type BreakdownListProps } from "./components/charts/BreakdownList";
+export type { GaugeLine, GaugeTone } from "./components/charts/gauge";
 export type {
   BarWidth,
   ChartMode,
@@ -83,8 +84,10 @@ export type {
   SeriesKey,
   ValueFormat,
 } from "./components/charts/interfaces";
+export { LinearGauge, type LinearGaugeProps } from "./components/charts/LinearGauge";
 export { LineChart, type LineChartProps } from "./components/charts/LineChart";
 export { PieChart, type PieChartProps } from "./components/charts/PieChart";
+export { RadialGauge, type RadialGaugeProps } from "./components/charts/RadialGauge";
 export {
   Sparkline,
   type SparklineCurve,

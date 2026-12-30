@@ -10,9 +10,11 @@ import {
 } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
+import { Grabber } from "./Grabber";
 import { IconButton } from "./IconButton";
 import { nativeDriver } from "./motion";
 import { Scrim } from "./Scrim";
+import { useSheetDrag } from "./sheetMotion";
 import { Heading, Text } from "./Text";
 import { useReduceMotion } from "./useReduceMotion";
 
@@ -59,7 +61,7 @@ export interface DialogProps {
  * Core's `Dialog`, shown as a bottom sheet by default: the shape phones use
  * for a modal task (`variant="center"` for a card in the middle). Same props
  * (`open`, `onClose`, `title`, `description`, `footer`, `showClose`); the
- * Android back button closes it.
+ * Android back button closes it, and so does pulling the sheet down by its top.
  */
 export function Dialog({
   open,
@@ -101,6 +103,10 @@ export function Dialog({
     });
     return () => animation.stop();
   }, [open, progress, reduceMotion]);
+
+  // Pulled down by its grabber or header, unless it is a sheet that must be answered.
+  const pulls = sheet && (showClose || closeOnClickaway);
+  const pull = useSheetDrag({ progress, distance: height, open, onClose, reduceMotion });
 
   // The scrim fades while the sheet slides up from below its own height (a centred card fades in).
   const translateY = progress.interpolate({
@@ -158,39 +164,30 @@ export function Dialog({
               style,
             ]}
           >
-            {/* The grabber, so the sheet reads as one on both platforms. */}
-            {sheet && (
-              <View
-                style={{
-                  alignSelf: "center",
-                  width: theme.space("40"),
-                  height: theme.space("4"),
-                  borderRadius: 9999,
-                  backgroundColor: theme.color("neutral-alpha-medium"),
-                }}
-              />
-            )}
-            {(title || description || showClose) && (
-              <Row paddingX="24" paddingTop="16" gap="12" vertical="start">
-                <Column flex={1} gap="4">
-                  {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
-                  {description && (
-                    <Text textVariant="body-default-s" onBackground="neutral-weak">
-                      {description}
-                    </Text>
+            <View testID={testID && `${testID}-grab`} {...(pulls ? pull : {})}>
+              {sheet && <Grabber />}
+              {(title || description || showClose) && (
+                <Row paddingX="24" paddingTop="16" gap="12" vertical="start">
+                  <Column flex={1} gap="4">
+                    {title && <Heading textVariant="heading-strong-l">{title}</Heading>}
+                    {description && (
+                      <Text textVariant="body-default-s" onBackground="neutral-weak">
+                        {description}
+                      </Text>
+                    )}
+                  </Column>
+                  {showClose && (
+                    <IconButton
+                      icon="close"
+                      size="m"
+                      variant="tertiary"
+                      tooltip="Close"
+                      onPress={onClose}
+                    />
                   )}
-                </Column>
-                {showClose && (
-                  <IconButton
-                    icon="close"
-                    size="m"
-                    variant="tertiary"
-                    tooltip="Close"
-                    onPress={onClose}
-                  />
-                )}
-              </Row>
-            )}
+                </Row>
+              )}
+            </View>
             {scrollable ? (
               <ScrollView
                 style={{ flexGrow: 0 }}

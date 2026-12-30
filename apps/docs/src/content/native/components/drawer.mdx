@@ -1,7 +1,7 @@
 ---
 title: "Drawer"
 summary: "A panel that slides in from one edge of the screen, for a menu, filters or details, for React Native."
-updatedAt: "2026-10-20"
+updatedAt: "2026-12-30"
 docs: "once-ui/native/components/drawer.mdx"
 github: "packages/native/src/components/Drawer.tsx"
 navLabel: "Drawer"
@@ -97,6 +97,10 @@ export function Menu() {
   }
 ]} />
 
+## Pull down to close
+
+A `bottom` drawer has a bar at its top. Pull the bar or the header down and the drawer follows the finger; on release it closes or slides back, by how fast and how far it went. The content below scrolls as usual. `swipeToClose={false}` turns it off, and so do `showClose={false}` and `closeOnClickaway={false}` together.
+
 ## Flush
 
 `flush` drops the header and the padding, so the content reaches the edges, for media or a list. The close button floats in the corner; `showClose={false}` hides it.
@@ -116,7 +120,7 @@ export function Menu() {
 | `onOpenChange` | `(open: boolean) => void` | | `true` when a swipe opens it, `false` wherever `onClose` is called. |
 | `swipeFromEdge` | `boolean` | `false` | A `left` or `right` drawer opens with a swipe from its screen edge. |
 | `edgeWidth` | `number` | `20` | How far in from the edge a swipe may start, in points. |
-| `swipeToClose` | `boolean` | `swipeFromEdge` | Dragging the open panel towards its edge closes it. |
+| `swipeToClose` | `boolean` | on for `bottom`, else `swipeFromEdge` | Dragging the open panel towards its edge closes it. |
 | `side` | `"left" \| "right" \| "top" \| "bottom"` | `"right"` | The edge it slides in from. |
 | `size` | `"s" \| "m" \| "l" \| "full"` | `"m"` | Width (left, right) or most height (top, bottom). |
 | `title` | `ReactNode` | | The heading. |

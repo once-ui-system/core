@@ -1,1 +1,1 @@
-{"title": "Data", "order": 7, "pages": {"barChart": 1, "lineChart": 2, "pieChart": 3, "sparkline": 4, "breakdownList": 5}}
+{"title": "Data", "order": 7, "pages": {"barChart": 1, "lineChart": 2, "pieChart": 3, "sparkline": 4, "breakdownList": 5, "radialGauge": 6, "linearGauge": 7}}
