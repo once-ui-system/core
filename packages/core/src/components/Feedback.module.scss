@@ -1,0 +1,5 @@
+/* An error can carry a web address or a token with nowhere to break: it wraps
+ * inside the box instead of running out of it. */
+.words {
+  overflow-wrap: anywhere;
+}

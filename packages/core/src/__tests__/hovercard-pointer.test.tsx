@@ -45,7 +45,7 @@ describe("HoverCard placement=cursor", () => {
     );
     fireEvent.mouseEnter(getByText("trigger").parentElement as HTMLElement);
     const card = getByText("card").parentElement as HTMLElement;
-    expect(card.style.transform).toMatch(/^translate\(calc\(0px - 100%\)/);
+    expect(card.style.transform).toMatch(/^translate\(clamp\(8px, 0px - 100%, /);
     expect(card.style.transform.endsWith(` translate(${t(16)}, 0)`)).toBe(true);
   });
 

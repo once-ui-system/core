@@ -52,6 +52,16 @@ function withChildren(source: AppManifest): AppManifest {
   return copy;
 }
 
+// ?customize=1: people may arrange the nav, and three rows start under More.
+function customizable(source: AppManifest): AppManifest {
+  const copy = withChildren(source);
+  copy.nav.customize = true;
+  for (const section of copy.nav.sections)
+    for (const item of section.items)
+      if (["inbox", "products", "analytics"].includes(item.id)) item.more = true;
+  return copy;
+}
+
 const workspaces = [
   { value: "fjell", label: "Fjell", description: "Owner" },
   { value: "halden", label: "Halden & Co", description: "Editor" },
@@ -90,29 +100,35 @@ export default function AppShellProof() {
   const [logo] = useState(
     () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("logo"),
   );
-  // ?launcher=1: More opens the launcher page instead of the sheet.
-  const [launcher] = useState(
+  // ?sheet=1: More opens the bottom sheet instead of the page of tiles.
+  const [sheet] = useState(
     () =>
-      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("launcher"),
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sheet"),
   );
   // ?theme=light|dark: the app.json's default theme, for screenshots of either.
   const [theme] = useState(() =>
     typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("theme"),
   );
+  const [customize] = useState(
+    () =>
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("customize"),
+  );
   const chosen = useMemo<AppManifest>(
     () =>
-      launcher && manifest.phone
-        ? { ...manifest, phone: { ...manifest.phone, moreLook: "launcher" } }
-        : logo
-          ? withChildren(manifest)
-          : bar && manifest.phone
-            ? {
-                ...manifest,
-                phone: { ...manifest.phone, topBar: ["help", "notifications", "account"] },
-                slots: { ...manifest.slots, "main.header": "PhoneBar" },
-              }
-            : manifest,
-    [bar, logo, launcher],
+      customize
+        ? customizable(manifest)
+        : sheet && manifest.phone
+          ? { ...manifest, phone: { ...manifest.phone, moreLook: "sheet" } }
+          : logo
+            ? withChildren(manifest)
+            : bar && manifest.phone
+              ? {
+                  ...manifest,
+                  phone: { ...manifest.phone, topBar: ["help", "notifications", "account"] },
+                  slots: { ...manifest.slots, "main.header": "PhoneBar" },
+                }
+              : manifest,
+    [bar, logo, sheet, customize],
   );
   // ?chat=1: a ChatScreen as the page, to check the shell hands it its height.
   const [chat] = useState(

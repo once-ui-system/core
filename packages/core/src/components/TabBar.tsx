@@ -358,7 +358,7 @@ function TabBarSidebarTrigger({ label, icon, selected, ...item }: TabBarSidebarT
 
 TabBarSidebarTrigger.displayName = "TabBarSidebarTrigger";
 
-/** One place on a TabBarMore sheet. */
+/** One place on TabBarMore's page or sheet. */
 interface TabBarMorePlace {
   href: string;
   icon: IconName;
@@ -395,19 +395,22 @@ interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "ic
   label?: string;
   /** Default `moreHorizontal`. */
   icon?: IconName;
-  /** The sheet's heading. Defaults to `label`. */
+  /** The sheet's heading, and the page's name for screen readers. Defaults to `label`. */
   title?: ReactNode;
+  /** Above the tiles: the one link people open More for, such as their live site. */
+  header?: ReactNode;
   /**
    * Under the tiles: the workspace switcher, the account, Help and Feedback,
    * whatever the Sidebar keeps at its foot.
    */
   footer?: ReactNode;
-  /** Tiles per row. Default 3; 2 in the `launcher` look. */
+  /** Tiles per row. Default 2; 3 in the `sheet` look. */
   columns?: 2 | 3 | 4;
   /**
-   * `sheet` (default): a bottom sheet of small tiles. `launcher`: a page of
-   * big tiles above the bar, each with its name top left and a coloured icon
-   * bottom left, and a search field over the bar that filters them.
+   * `launcher` (default): a page of big tiles above the bar, each with its
+   * name top left and a coloured icon bottom left, and a search field over the
+   * bar that filters them. `sheet`: a bottom sheet of small tiles, also the
+   * default when `columns` is 3 or 4.
    */
   look?: "sheet" | "launcher";
   /** The launcher's search field placeholder. Default "Search". */
@@ -418,19 +421,21 @@ interface TabBarMoreProps extends Omit<TabBarItemProps, "href" | "onClick" | "ic
 }
 
 /**
- * The last item of a TabBar for an app with no Sidebar drawer: opens a bottom
- * sheet with every other place as a tile, then a foot slot for the workspace
- * and account. Tapping a tile closes the sheet. The item is selected while the
- * sheet is open and when the current page is one of its places.
+ * The last item of a TabBar for an app with no Sidebar drawer: opens a page
+ * with every other place as a tile, two to a row, then a foot slot for the
+ * workspace and account. Tapping a tile or an item of the bar closes it. The
+ * item is selected while it is open and when the current page is one of its
+ * places. `look="sheet"` opens a bottom sheet instead.
  */
 function TabBarMore({
   places,
   label: labelProp,
   icon = "moreHorizontal",
   title,
+  header,
   footer,
   columns: columnsProp,
-  look = "sheet",
+  look: lookProp,
   searchLabel = "Search",
   open: openProp,
   onOpenChange,
@@ -439,6 +444,7 @@ function TabBarMore({
   ...item
 }: TabBarMoreProps) {
   const label = labelProp ?? "More";
+  const look = lookProp ?? (columnsProp && columnsProp > 2 ? "sheet" : "launcher");
   const columns = columnsProp ?? (look === "launcher" ? 2 : 3);
   const [ownOpen, setOwnOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -446,6 +452,8 @@ function TabBarMore({
   // backdrop filter would hold a fixed child inside it, and a portal to the
   // body could land under the bar's stacking context.
   const [host, setHost] = useState<HTMLElement | null>(null);
+  const barRef = useRef<HTMLElement | null>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const open = openProp ?? ownOpen;
   const setOpen = (next: boolean) => {
     if (openProp === undefined) setOwnOpen(next);
@@ -460,15 +468,39 @@ function TabBarMore({
   const hueOf = (place: TabBarMorePlace) =>
     place.hue ?? LAUNCHER_HUES[places.indexOf(place) % LAUNCHER_HUES.length];
 
-  // The launcher closes on Escape, like the sheet, and starts each visit unfiltered.
+  const isPage = open && look === "launcher";
+  // The launcher closes on Escape, like the sheet, and on a tap on any link:
+  // the bar stays in reach under it, and its page would open behind. It also
+  // goes when the bar does, as on a phone turned on its side, since the bar
+  // holds the item that closes it.
   useEffect(() => {
-    if (!open || look !== "launcher") return;
+    if (!isPage) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      // A menu open over it takes the key first.
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      setOpen(false);
+      barRef.current?.querySelector<HTMLElement>('[aria-haspopup="dialog"]')?.focus();
+    };
+    const onClick = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) setOpen(false);
+    };
+    const onResize = () => {
+      if (barRef.current?.getClientRects().length === 0) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("resize", onResize);
+    };
   });
+  // Focus goes to the page itself, not to the search field, whose keyboard
+  // would cover the tiles.
+  useEffect(() => {
+    if (isPage) pageRef.current?.focus({ preventScroll: true });
+  }, [isPage]);
   useEffect(() => {
     if (!open) setQuery("");
   }, [open]);
@@ -484,7 +516,13 @@ function TabBarMore({
   return (
     <>
       {look === "launcher" && (
-        <span hidden ref={(node) => setHost(node?.parentElement?.parentElement ?? null)} />
+        <span
+          hidden
+          ref={(node) => {
+            barRef.current = node?.parentElement ?? null;
+            setHost(node?.parentElement?.parentElement ?? null);
+          }}
+        />
       )}
       <TabBarItem
         icon={icon}
@@ -501,12 +539,14 @@ function TabBarMore({
         typeof document !== "undefined" &&
         createPortal(
           <div
+            ref={pageRef}
             className={styles.launcher}
             role="dialog"
-            aria-modal="true"
+            tabIndex={-1}
             aria-label={typeof title === "string" ? title : label}
           >
             <Column fillWidth gap="20" className={styles.launcherBody}>
+              {!needle && header}
               {groups.map((group) => (
                 <Column key={group.name ?? ""} fillWidth gap="12">
                   {group.name && (
@@ -532,7 +572,7 @@ function TabBarMore({
                             data-selected={place.selected || undefined}
                           >
                             <Text
-                              textVariant="heading-default-s"
+                              textVariant="heading-default-xs"
                               onBackground="neutral-strong"
                               className={styles.placeLabel}
                             >
@@ -588,6 +628,7 @@ function TabBarMore({
           footer={footer}
         >
           <Column fillWidth gap="20">
+            {header}
             {groups.map((group) => (
               <Column key={group.name ?? ""} fillWidth gap="8">
                 {group.name && (

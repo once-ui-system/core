@@ -43,7 +43,7 @@
 }
 
 .bar.floating .pill {
-    border-radius: var(--radius-full);
+    border-radius: var(--tab-bar-item-radius);
 }
 
 // With the pill placed, items draw no tile of their own and their background
@@ -76,6 +76,10 @@
     right: max(var(--tab-bar-inset), env(safe-area-inset-right));
     bottom: max(var(--tab-bar-inset), env(safe-area-inset-bottom));
     padding: var(--static-space-4);
+    // Rounded, not a full pill: a half circle at each end cuts into a long
+    // label. Items sit close, so the highlight gets the width.
+    --tab-bar-item-radius: var(--static-space-20);
+    gap: var(--static-space-2);
     --glass-tint-mix: 82%;
     --glass-blur: 1.25rem;
     --glass-saturation: 1.4;
@@ -83,7 +87,7 @@
     border-radius: var(--radius-full);
 
     .item {
-        border-radius: var(--radius-full);
+        border-radius: var(--tab-bar-item-radius);
     }
 }
 
@@ -194,9 +198,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--static-space-2);
+    gap: var(--static-space-1);
     min-width: 0;
-    padding: var(--static-space-4);
+    // The icon's box and the label's line hold air of their own; the extra
+    // below the label makes the space above the drawing and below the words
+    // even. Little at the sides, so a long label has room.
+    padding: var(--static-space-4) var(--static-space-2) 6px;
     border-radius: var(--radius-l);
     color: var(--neutral-on-background-weak);
     transition:
@@ -219,10 +226,6 @@
     &[data-selected] {
         color: var(--tint-text, var(--neutral-on-background-strong));
         background: var(--tint-selected, var(--neutral-alpha-medium));
-
-        .label {
-            font-weight: var(--font-weight-label-strong);
-        }
     }
 
     // An item with an href is a link, and the global link rule
@@ -255,10 +258,12 @@
     height: 28px;
 }
 
+// One weight, selected or not: a bolder one is wider, so the words moved with
+// every tap. The tile and the ink show the current place.
 .label {
-    font-size: 11px;
+    font-size: 10px;
+    font-weight: var(--font-weight-medium);
     line-height: 1.2;
-    letter-spacing: 0.01em;
     max-width: 100%;
     overflow: hidden;
     white-space: nowrap;
@@ -314,6 +319,8 @@
   inset: 0;
   z-index: 7;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
   background: var(--page-background);
   padding: max(var(--static-space-24), env(safe-area-inset-top)) var(--static-space-16)
     calc(64px + 56px + var(--static-space-48) + env(safe-area-inset-bottom));
@@ -351,7 +358,8 @@
   justify-content: space-between;
   gap: var(--static-space-24);
   min-height: 8.5rem;
-  padding: var(--static-space-20);
+  // 16px at the sides, so "Funkciókapcsolók" stays one word on a 390px phone.
+  padding: var(--static-space-20) var(--static-space-16);
   border-radius: var(--radius-xl);
   background: var(--surface-background);
   box-shadow: inset 0 0 0 1px var(--neutral-alpha-weak);

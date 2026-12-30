@@ -28,6 +28,21 @@ export interface AppShellLabels {
   pages: string;
   workspaces: string;
   newTag: string;
+  /** The Customize dialog, its row in the sidebar and its ⌘K row. */
+  customize: string;
+  sidebar: string;
+  phoneTabs: string;
+  tabBar: string;
+  /** Above the pages that can take the picked slot; `{name}` is the page in it. */
+  swapTab: string;
+  addTab: string;
+  alwaysShown: string;
+  resetNav: string;
+  done: string;
+  close: string;
+  moveToMore: string;
+  keepInSidebar: string;
+  openInNewTab: string;
   values: Record<string, string>;
 }
 
@@ -60,6 +75,19 @@ export const defaultAppShellLabels: AppShellLabels = {
   pages: "Pages",
   workspaces: "Workspaces",
   newTag: "New",
+  customize: "Customize sidebar",
+  sidebar: "Sidebar",
+  phoneTabs: "Phone tabs",
+  tabBar: "Tab bar",
+  swapTab: "Swap {name} with",
+  addTab: "Pick a page",
+  alwaysShown: "Always shown",
+  resetNav: "Reset to default",
+  done: "Done",
+  close: "Close",
+  moveToMore: "Move to More",
+  keepInSidebar: "Keep in sidebar",
+  openInNewTab: "Open in new tab",
   values: {
     dark: "Dark",
     light: "Light",
@@ -116,6 +144,19 @@ export const appShellLabelsHu: AppShellLabels = {
   pages: "Oldalak",
   workspaces: "Munkaterületek",
   newTag: "Új",
+  customize: "Oldalsáv testreszabása",
+  sidebar: "Oldalsáv",
+  phoneTabs: "Telefonos fülek",
+  tabBar: "Alsó sáv",
+  swapTab: "{name} helyett",
+  addTab: "Válassz egy oldalt",
+  alwaysShown: "Mindig látszik",
+  resetNav: "Alaphelyzet",
+  done: "Kész",
+  close: "Bezárás",
+  moveToMore: "Áthelyezés a Továbbiak alá",
+  keepInSidebar: "Maradjon az oldalsávban",
+  openInNewTab: "Megnyitás új lapon",
   values: {
     dark: "Sötét",
     light: "Világos",

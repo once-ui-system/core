@@ -12,11 +12,11 @@ import {
   extent,
   filterByDate,
   formatLabel,
-  formatNumber,
   linearScale,
   niceTicks,
   resolveSeries,
 } from "./scale";
+import { chartFormatter } from "./valueFormat";
 
 export interface LineChartProps extends ChartProps {
   /** How the line runs between points, as d3's curves: `natural` by default. */
@@ -53,10 +53,13 @@ export function LineChart({
   curve = "natural",
   xAxisType = "category",
   xDomain,
+  valueFormat,
+  locale,
   "data-viz-style": mode,
   ...flex
 }: LineChartProps) {
   const theme = useTheme();
+  const write = chartFormatter(valueFormat, locale);
   const toColor = useDataColor(mode);
   const gradientId = useGradientId("line");
   const [selected, setSelected] = useState<number | null>(null);
@@ -94,7 +97,7 @@ export function LineChart({
       {...flex}
     >
       {({ width, height }) => {
-        const rect = plotRect(width, height, axis, ticks.map(formatNumber));
+        const rect = plotRect(width, height, axis, ticks.map(write));
         const y = linearScale(
           [ticks[0], ticks[ticks.length - 1]],
           [rect.top + rect.height, rect.top],
@@ -137,7 +140,7 @@ export function LineChart({
                 rect={rect}
                 axis={axis}
                 grid={grid}
-                yTicks={ticks.map((t) => ({ y: y(t), label: formatNumber(t) }))}
+                yTicks={ticks.map((t) => ({ y: y(t), label: write(t) }))}
                 xTicks={xs.map((px, i) => ({ x: px, label: labels[i] }))}
                 xAxisLine
               />
@@ -200,7 +203,7 @@ export function LineChart({
                 xs={xs}
                 labels={rows.map(
                   (row, i) =>
-                    `${labels[i]}: ${lines.map((l) => `${l.key} ${describeValue(row[l.key])}`).join(", ")}`,
+                    `${labels[i]}: ${lines.map((l) => `${l.key} ${describeValue(row[l.key], write)}`).join(", ")}`,
                 )}
                 selected={selected !== null && selected < rows.length ? selected : null}
                 onSelect={setSelected}
@@ -208,6 +211,7 @@ export function LineChart({
                   selected !== null &&
                   rows[selected] && (
                     <DataTooltip
+                      formatValue={write}
                       label={labels[selected]}
                       variant={variant}
                       payload={lines.map((l) => ({

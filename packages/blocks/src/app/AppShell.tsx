@@ -36,7 +36,7 @@ import {
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
 import classNames from "../internal/cx.js";
 import { identityLogo } from "../internal/identityLogo.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
@@ -51,6 +51,15 @@ import styles from "./AppShell.module.scss";
 import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
 import type { AppFootItem, AppManifest, AppSlotName } from "./manifest.js";
+import {
+  type AppNavLayout,
+  appKey,
+  appNavCookieName,
+  arrangeAppNav,
+  parseAppNavLayout,
+  serializeAppNavLayout,
+  showAppNavRow,
+} from "./navLayout.js";
 import { appLabel, fillAppHref, type ResolvedNavItem, resolveAppNav } from "./resolve.js";
 
 /**
@@ -110,6 +119,12 @@ export interface AppShellProps {
   slots?: Record<string, ReactNode>;
   /** The rail's width and fold from its cookie, read on the server for the first paint. */
   saved?: SidebarCookieState;
+  /**
+   * How this person arranged the nav (`nav.customize`), from its cookie, read
+   * on the server for the first paint: `parseAppNavLayout` on the cookie
+   * `appNavCookieName(manifest)`. Left out, it applies once the page loads.
+   */
+  savedNav?: AppNavLayout;
   labels?: Partial<AppShellLabels>;
   /** What `EmptyState`s inside show per kind: the app's mascot by default, your own, or `false` for icons. */
   stateArt?: StateArt | false;
@@ -186,11 +201,62 @@ const RAIL_OPEN_MIN = 224;
  */
 const MENU_MIN = "14rem";
 
-const slug = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "app";
+// Loaded when someone first opens it: most visits never do.
+const CustomizeNav = lazy(() => import("./CustomizeNav.js"));
+
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+/** The person's arrangement and what changes it, kept in a cookie. */
+function useNavLayout(manifest: AppManifest, saved: AppNavLayout | undefined) {
+  const [layout, setLayout] = useState<AppNavLayout>(saved ?? {});
+  const cookie = appNavCookieName(manifest);
+  const read = !!manifest.nav.customize && !saved;
+  useEffect(() => {
+    if (!read) return;
+    const found = document.cookie.split("; ").find((part) => part.startsWith(`${cookie}=`));
+    if (found) setLayout(parseAppNavLayout(found.slice(cookie.length + 1)));
+  }, [read, cookie]);
+  const change = (next: AppNavLayout) => {
+    setLayout(next);
+    const value = serializeAppNavLayout(next);
+    // biome-ignore lint/suspicious/noDocumentCookie: the server reads this cookie for the first paint; the Cookie Store API is not in Safari or Firefox.
+    document.cookie = `${cookie}=${value}; path=/; max-age=${value ? COOKIE_MAX_AGE : 0}; samesite=lax`;
+  };
+  return [layout, change] as const;
+}
+
+/** The More row: a group, with the folded rail's dot when a page in it has something waiting. */
+function MoreGroup({
+  label,
+  waiting,
+  children,
+}: {
+  label: string;
+  waiting: boolean;
+  children: ReactNode;
+}) {
+  const { collapsed } = useNavStyle();
+  return (
+    <Row fillWidth position="relative">
+      <NavGroup label={label} icon="moreHorizontal" indicator={waiting}>
+        {children}
+      </NavGroup>
+      {collapsed && waiting ? (
+        <Row
+          position="absolute"
+          top="4"
+          left="24"
+          width="8"
+          height="8"
+          radius="full"
+          solid="brand-strong"
+          pointerEvents="none"
+          aria-hidden
+        />
+      ) : null}
+    </Row>
+  );
+}
 
 const initials = (name: string) =>
   name
@@ -226,6 +292,7 @@ export function AppShell({
   adapters: adaptersProp,
   slots: slotsProp,
   saved,
+  savedNav,
   labels: labelsProp,
   stateArt: stateArtProp,
   children,
@@ -236,8 +303,8 @@ export function AppShell({
   const t = (text: string | undefined) => appLabel(text, adapters.translate);
   const workspace = adapters.workspaces?.current;
   const icons = manifest.nav.rail === "icons";
-  const persist = `${slug(manifest.app.name)}-rail`;
-  const appSeed = slug(manifest.app.name);
+  const appSeed = appKey(manifest);
+  const persist = `${appSeed}-rail`;
   const stateArt = useMemo(
     () => (stateArtProp === false ? null : (stateArtProp ?? mascotStateArt({ seed: appSeed }))),
     [stateArtProp, appSeed],
@@ -268,6 +335,15 @@ export function AppShell({
       adapters.translate,
     ],
   );
+
+  const customize = !!manifest.nav.customize;
+  const [layout, changeLayout] = useNavLayout(manifest, savedNav);
+  const arranged = useMemo(() => arrangeAppNav(manifest, nav, layout), [manifest, nav, layout]);
+  // `undefined` until the dialog is first opened, so its code loads only then.
+  const [customizing, setCustomizing] = useState<boolean>();
+  const [moreOpen, setMoreOpen] = useState(false);
+  // The row a right-click landed on, and the page it links to.
+  const [rowMenu, setRowMenu] = useState<{ id?: string; href?: string }>({});
 
   const slot = (name: AppSlotName): ReactNode => {
     const component = manifest.slots?.[name];
@@ -367,8 +443,18 @@ export function AppShell({
         items.push(...(adapters.commands?.[source] ?? []));
       }
     }
+    if (customize && items.length > 0)
+      items.push({
+        id: "customize-nav",
+        name: labels.customize,
+        section: labels.settings,
+        shortcut: [],
+        keywords: labels.customize.toLowerCase(),
+        perform: () => setCustomizing(true),
+        icon: "adjustments",
+      });
     return items;
-  }, [manifest, nav, sections, adapters, labels, settings]);
+  }, [manifest, nav, sections, adapters, labels, settings, customize]);
 
   const foot = new Set<AppFootItem>(manifest.nav.foot ?? []);
   const help = foot.has("help");
@@ -378,6 +464,7 @@ export function AppShell({
     item.items ? (
       <NavGroup
         key={item.id}
+        data-nav-row={item.id}
         label={item.label}
         icon={item.icon}
         selected={item.selected}
@@ -397,6 +484,7 @@ export function AppShell({
     ) : (
       <NavItem
         key={item.id}
+        data-nav-row={item.id}
         icon={count(item.badge) ? undefined : item.icon}
         prefix={
           count(item.badge) ? <RailIcon name={item.icon} count={count(item.badge)} /> : undefined
@@ -407,6 +495,126 @@ export function AppShell({
         badge={badge(item.badge)}
       />
     );
+
+  // More: the rows this person (or app.json) tucked away, by name.
+  const waiting = arranged.more.some(
+    (item) => count(item.badge) || item.items?.some((child) => count(child.badge)),
+  );
+  const moreRow =
+    arranged.more.length > 0 ? (
+      <MoreGroup key="more" label={labels.more} waiting={waiting}>
+        {arranged.more.map((item) =>
+          item.items ? (
+            <NavGroup
+              key={item.id}
+              data-nav-row={item.id}
+              label={item.label}
+              badge={badge(item.badge)}
+            >
+              {item.items.map((child) => (
+                <NavItem
+                  key={child.id}
+                  label={child.label}
+                  href={child.href}
+                  badge={badge(child.badge)}
+                />
+              ))}
+            </NavGroup>
+          ) : (
+            <NavItem
+              key={item.id}
+              data-nav-row={item.id}
+              label={item.label}
+              href={item.href}
+              badge={badge(item.badge)}
+            />
+          ),
+        )}
+      </MoreGroup>
+    ) : null;
+  const navSections = arranged.sections.map((section) => (
+    <NavSection key={section.id} label={section.label}>
+      {section.items.map(navRow)}
+      {section.hasMore ? moreRow : null}
+    </NavSection>
+  ));
+  // The way to the editor: last in the rail, and last under More's tiles on phones.
+  const customizeRow = customize ? (
+    <NavItem
+      icon="adjustments"
+      label={labels.customize}
+      onClick={() => {
+        setMoreOpen(false);
+        setCustomizing(true);
+      }}
+    />
+  ) : null;
+  const pressed = arranged.rows
+    .flatMap((section) => section.rows)
+    .find((row) => row.item.id === rowMenu.id);
+  const openHref = rowMenu.href;
+  const navList = customize ? (
+    <Dropdown
+      openOn="contextmenu"
+      fillWidth
+      trigger={
+        <Column
+          fillWidth
+          gap="4"
+          onContextMenuCapture={(event) => {
+            const target = event.target as Element;
+            setRowMenu({
+              id: target.closest("[data-nav-row]")?.getAttribute("data-nav-row") ?? undefined,
+              href: target.closest("a")?.href,
+            });
+          }}
+          onClick={(event) => {
+            // Ctrl or ⌘ and a click opens a page in a new tab, as on any link:
+            // the menu would take it for a right-click.
+            if (event.ctrlKey || event.metaKey) event.stopPropagation();
+          }}
+        >
+          {navSections}
+          {customizeRow}
+        </Column>
+      }
+    >
+      <Column padding="4" gap="2">
+        {openHref ? (
+          <Option
+            value="open"
+            label={labels.openInNewTab}
+            prefix={<Icon name="arrowUpRight" size="xs" onBackground="neutral-weak" />}
+            onClick={() => window.open(openHref, "_blank", "noopener")}
+          />
+        ) : null}
+        {pressed && !pressed.fixed ? (
+          <Option
+            value="tuck"
+            label={pressed.tucked ? labels.keepInSidebar : labels.moveToMore}
+            prefix={
+              <Icon
+                name={pressed.tucked ? "sidebar" : "moreHorizontal"}
+                size="xs"
+                onBackground="neutral-weak"
+              />
+            }
+            onClick={() =>
+              changeLayout(showAppNavRow(manifest, layout, pressed.item.id, pressed.tucked))
+            }
+          />
+        ) : null}
+        <Option
+          value="customize"
+          label={labels.customize}
+          prefix={<Icon name="adjustments" size="xs" onBackground="neutral-weak" />}
+          onClick={() => setCustomizing(true)}
+        />
+      </Column>
+    </Dropdown>
+  ) : (
+    navSections
+  );
 
   const helpOptions = (
     <>
@@ -630,11 +838,10 @@ export function AppShell({
   );
 
   // Phones: the tab bar's entries, and the rest under More.
-  const tabIds = manifest.phone?.tabBar ?? [];
-  const tabs = tabIds
-    .map((id) => nav.items.find((item) => item.id === id))
-    .filter((item): item is ResolvedNavItem => !!item);
-  const rest = nav.items.filter((item) => !tabIds.includes(item.id));
+  const { tabs } = arranged;
+  const rest = arranged.rows
+    .flatMap((section) => section.rows.map((row) => row.item))
+    .filter((item) => !tabs.includes(item));
   // On the More sheet, each place sits under its Sidebar section's label.
   const sectionOf = new Map(
     nav.sections.flatMap((section) =>
@@ -666,7 +873,11 @@ export function AppShell({
         labels={labels}
       />
     ) : null;
-  const topBar = new Set<string>(manifest.phone?.topBar ?? ["help"]);
+  const topBar = new Set<string>(
+    // An app's own header may hold its account already, so only a bar the shell
+    // draws alone gets the avatar unasked.
+    manifest.phone?.topBar ?? (mainHeader ? ["help"] : ["help", "notifications", "account"]),
+  );
   const phoneBellButton = (
     <Row position="relative">
       <IconButton
@@ -766,6 +977,11 @@ export function AppShell({
   const scrolled = usePageScrolled(!!(manifest.phone && phoneBar));
   const phoneFoot = (
     <Column fillWidth gap="8">
+      {customizeRow ? (
+        <Nav density="compact" aria-label={labels.customize}>
+          {customizeRow}
+        </Nav>
+      ) : null}
       {inMore("workspace") ? header : null}
       {footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail"))}
     </Column>
@@ -804,11 +1020,7 @@ export function AppShell({
             </SidebarHeader>
             <SidebarContent>
               <Nav density="compact" gap="4" tone="brand" aria-label={labels.nav}>
-                {nav.sections.map((section) => (
-                  <NavSection key={section.id} label={section.label}>
-                    {section.items.map(navRow)}
-                  </NavSection>
-                ))}
+                {navList}
               </Nav>
             </SidebarContent>
             <SidebarFooter>
@@ -918,7 +1130,7 @@ export function AppShell({
             {manifest.phone.more ? (
               <TabBarMore
                 label={labels.more}
-                look={manifest.phone.moreLook ?? "sheet"}
+                look={manifest.phone.moreLook ?? "launcher"}
                 searchLabel={labels.search}
                 places={rest.map((item) => ({
                   href: item.href,
@@ -927,7 +1139,11 @@ export function AppShell({
                   selected: item.selected,
                   group: sectionOf.get(item.id),
                   hue: item.hue,
+                  badge: count(item.badge),
                 }))}
+                open={moreOpen}
+                onOpenChange={setMoreOpen}
+                header={slot("phone.moreHeader")}
                 footer={phoneFoot}
               />
             ) : manifest.phone.more === false ? null : (
@@ -937,6 +1153,19 @@ export function AppShell({
         ) : null}
         {commands.length > 0 ? (
           <Kbar items={commands} open={searchOpen} onOpenChange={setSearchOpen} />
+        ) : null}
+        {customizing !== undefined ? (
+          <Suspense fallback={null}>
+            <CustomizeNav
+              open={customizing}
+              onClose={() => setCustomizing(false)}
+              manifest={manifest}
+              nav={arranged}
+              layout={layout}
+              onChange={changeLayout}
+              labels={labels}
+            />
+          </Suspense>
         ) : null}
         {sections.length > 0 ? (
           <SettingsDialog {...settings.dialogProps} sections={sections} title={labels.settings} />

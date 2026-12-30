@@ -72,6 +72,7 @@ const ITEM_KEYS = new Set([
   "role",
   "badge",
   "items",
+  "more",
 ]);
 
 const AUTH_KEYS = new Set([
@@ -430,7 +431,11 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
             error("type", ip, "An entry is { id, label, icon, href }.");
             return;
           }
-          rows++;
+          if (item.more !== true) rows++;
+          if (item.more !== undefined && typeof item.more !== "boolean")
+            error("type", `${ip}.more`, "more is true or false.");
+          else if (item.more && isObject(m.app) && item.href === m.app.home)
+            warn("more", `${ip}.more`, "The home row always shows; more is ignored on it.");
           claim(item.id, `${ip}.id`);
           if (typeof item.id === "string") topIds.add(item.id);
           label(item.label, `${ip}.label`);
@@ -484,9 +489,11 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         warn(
           "long-nav",
           "nav.sections",
-          `${rows} top-level entries is a lot for a rail; group the rarer ones as items of one entry.`,
+          `${rows} top-level entries is a lot for a rail; start the rarer ones under More with "more": true, or group them as items of one entry.`,
         );
     }
+    if (m.nav.customize !== undefined && typeof m.nav.customize !== "boolean")
+      error("type", "nav.customize", "customize is true or false.");
     if (m.nav.foot !== undefined) {
       if (!Array.isArray(m.nav.foot)) error("type", "nav.foot", "foot is a list.");
       else

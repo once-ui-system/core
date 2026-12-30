@@ -31,6 +31,22 @@ export type ChartVariant = "flat" | "gradient" | "outline";
 export type ChartMode = "categorical" | "divergent" | "sequential";
 export type BarWidth = TShirtSizes | "fill" | number;
 
+/**
+ * How a chart writes its numbers, as core's: `"number"` (grouped digits, the
+ * default), `"compact"` (`12.4K`), `"percent"` (`0.42` is `42%`), any
+ * `Intl.NumberFormatOptions` such as `{ style: "currency", currency: "HUF" }`,
+ * or a function.
+ */
+export type ValueFormat =
+  | "number"
+  | "compact"
+  | "percent"
+  | Intl.NumberFormatOptions
+  | ((value: number) => string);
+
+/** The string keys of a row type: what a chart can read. */
+export type SeriesKey<T> = Extract<keyof T, string>;
+
 /** One row of `data`: the x value under its own key, one number per series. */
 export interface DataPoint {
   [key: string]: string | number | Date | undefined;
@@ -75,6 +91,10 @@ export interface ChartProps extends FlexProps {
   data: DataPoint[];
   legend?: LegendConfig;
   date?: DateConfig;
+  /** How values are written on the axis, in the tooltip and to a screen reader. */
+  valueFormat?: ValueFormat;
+  /** The BCP 47 locale numbers are written in (`"hu-HU"`). Defaults to `"en-US"`. */
+  locale?: string;
   emptyState?: ReactNode;
   errorState?: ReactNode;
   error?: boolean;

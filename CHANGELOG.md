@@ -13,6 +13,41 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.12.0] - 2026-12-30
+
+People can arrange their own sidebar, and More on phones opens a page of tiles. Also many fixes to tooltips, menus, dialogs and right-to-left pages. Released with blocks 3.12.0, which needs core 3.12, and native 0.2.0-beta.7. It includes everything listed under 3.11.1, which was not published to npm; neither were blocks 3.11.0 and native 0.2.0-beta.6. foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.
+
+### Added
+
+- blocks' `AppShell`: people can arrange their own sidebar. With `nav.customize` in app.json, Customize sidebar, the sidebar's last row, reorders rows, moves them under More and fills the phone tab bar's slots. `"more": true` on a row starts it under More for everyone. The choices are kept in a cookie; pass `savedNav={parseAppNavLayout(…)}` so the first paint has them. Both are off until an app sets them.
+- `TabBarMore` takes a `header` above its tiles, and blocks' `AppShell` a slot for it, `phone.moreHeader`: the one link people open More for, such as their live site.
+
+### Changed
+
+- Links to other sites use `rel="noopener"` instead of `noreferrer`, so visits between your sites no longer count as "direct" in analytics. Browsers send only the site's address by default, not the page. Pass `rel="noopener noreferrer"` on a link to send nothing.
+- `Calendar`'s month view shows the days outside the month with a quieter number instead of a grey fill.
+- `TabBarMore`, and so More on phones in blocks' `AppShell`, opens the page of big tiles, two to a row with coloured icons and a search field, instead of the bottom sheet. `look="sheet"`, app.json `phone.moreLook: "sheet"`, or `columns` of 3 or 4 keep the sheet. The page takes keyboard focus, and closes when a link in the bar is tapped or the bar goes away.
+- `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.
+- blocks' `AppShell`: an app with no `main.header` of its own ends the phone's top bar with Help, the bell and the avatar, without `phone.topBar`.
+- In development, a tooltip whose label is longer than 60 characters logs a warning that points to `<Tooltip content>`.
+
+### Fixed
+
+- `wrap` in a breakpoint object works: `<Row s={{ wrap: true }}>` wraps on phones, and `wrap: false` stops a wrapping row. It wrote a class that does not exist.
+- Closing a `Dialog` or `Drawer` that was opened from a menu, a submenu, a context menu or a hover card puts keyboard focus back on the button that opened the menu. It was lost with the menu.
+- A folded sidebar's `NavGroup` menu closes when you pick a row, and keyboard focus stays on the group when the rail opens.
+- Right-to-left pages: `NumberInput`'s steppers no longer cover the value, `ColorInput` shows its code in order and under its label, menu labels and floating field labels start on the right, and the arrow keys and chevrons of `FileTree` follow the reading direction.
+- `Dialog` and `Drawer` with a title no longer cut the focus ring off the top of their first field.
+- Hovering a button with a `tooltip`, or any `HoverCard` trigger, no longer flashes the browser's scrollbar on a page that fits its window. The card waited to be placed 6px below the page's edge for a frame or two, which also moved the page by the scrollbar's width.
+- While a dialog, drawer or dropdown locks page scroll, a field outside it types spaces and moves its caret again. A support chat or a comment open over a dialog lost those keys, also from its own shadow DOM. Everything inside a `data-overlay-exempt` element keeps its keys.
+- Opening a date field, `Select`, color field or any other `Dropdown` closes the one that was open, also when it opens through its `open` prop. Two calendars could stay open side by side. A panel stays open under the ones inside it, such as a calendar under its month list, or a `Dropdown` with another in its panel, which used to close.
+- A long web address or token in `Feedback` wraps inside its box.
+- Long text in a tooltip or a hover card no longer runs across the window and off both sides. A `tooltip` on `IconButton` and `Icon` wraps at 18rem and a `HoverCard` at 32rem (`maxWidth` changes it), and both stay 8px inside the window. A card opened to the left or right goes above or below when neither side has the room, and `placement="cursor"` stays in the window and starts at the pointer, not in the corner.
+
+### Native 0.2.0-beta.7
+
+- `Sparkline`, `PieChart` and `BreakdownList`, and `valueFormat` and `locale` on `BarChart` and `LineChart`.
+
 ## [3.11.1] - 2026-12-29
 
 A menu highlights one item at a time, whether you use the mouse or the keyboard. Released with blocks 3.11.0, which gives every sign-up link one rule, and native 0.2.0-beta.6. The additions below are in blocks; foundations stays at 3.10.0, fx at 3.8.0 and cli at 0.6.0.

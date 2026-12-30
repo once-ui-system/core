@@ -3,6 +3,8 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { IconName } from "../icons.js";
+import dirStyles from "../internal/Direction.module.scss";
+import { readingKey } from "../internal/direction.js";
 import { RenameField } from "../internal/RenameField.js";
 import { RowMenu } from "../internal/RowMenu.js";
 import { fromRowActions, hasMenu, isMenuKey } from "../internal/rowActions.js";
@@ -419,7 +421,8 @@ const FileTree = ({
       return;
     }
 
-    switch (event.key) {
+    // ArrowRight opens a folder, and in right-to-left text ArrowLeft does.
+    switch (readingKey(event.key, event.currentTarget)) {
       case "ArrowDown":
         destination = visibleIds[Math.min(index + 1, visibleIds.length - 1)];
         break;
@@ -608,7 +611,11 @@ const FileTree = ({
                 name="chevronRight"
                 size="xs"
                 onBackground="neutral-weak"
-                className={classNames(styles.disclosure, isExpanded && styles.disclosureOpen)}
+                className={classNames(
+                  styles.disclosure,
+                  dirStyles.mirror,
+                  isExpanded && styles.disclosureOpen,
+                )}
               />
             )}
           </span>

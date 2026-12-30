@@ -80,6 +80,9 @@ const parseValue = (value: string | undefined): { hex: string; alpha: number } =
     : value.startsWith("rgba")
       ? rgbaToHex(value)
       : { hex: value, alpha: 100 };
+/** The swatch's room, then the field's own inset (`--fld-inset` in Input's styles). */
+const TEXT_START = "calc(var(--static-space-32) + var(--static-space-4) + var(--fld-inset))";
+
 const ColorInput = ({
   ref,
   label,
@@ -249,8 +252,12 @@ const ColorInput = ({
           className={`suffix ${hexValue || emptyText ? "" : "hidden"}`}
           position="absolute"
           cursor="interactive"
-          left="48"
-          style={{ width: "calc(100% - var(--static-space-48))" }}
+          // Right under the floating label, which starts at the field's own inset
+          // past the swatch.
+          style={{
+            insetInlineStart: TEXT_START,
+            width: `calc(100% - ${TEXT_START})`,
+          }}
         >
           {" "}
           <Flex
@@ -266,11 +273,10 @@ const ColorInput = ({
           >
             {" "}
             {hexValue ? (
-              supportAlpha && alpha < 100 ? (
-                `${hexValue} ${alpha}%`
-              ) : (
-                hexValue
-              )
+              // A colour code reads left to right in any language.
+              <bdi dir="ltr">
+                {supportAlpha && alpha < 100 ? `${hexValue} ${alpha}%` : hexValue}
+              </bdi>
             ) : emptyText ? (
               <Text aria-hidden="true" onBackground="neutral-weak">
                 {emptyText}
@@ -280,7 +286,11 @@ const ColorInput = ({
             )}{" "}
           </Flex>{" "}
           {hexValue && (
-            <Flex position="absolute" right="12" gap="4" style={{ transform: "translateY(-50%)" }}>
+            <Flex
+              position="absolute"
+              gap="4"
+              style={{ insetInlineEnd: "var(--static-space-12)", transform: "translateY(-50%)" }}
+            >
               {" "}
               {supportAlpha && !own && (
                 <Dropdown

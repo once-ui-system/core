@@ -72,8 +72,8 @@ Fjell) to start from.
 - `roles`: Roles from lowest to highest, for `role` on nav rows.
 - `workspaces`: `route`, the path segment the switcher swaps (`/{workspace}`), and `create`, where people make a new one.
 - `auth`: `signIn`, `protect` (routes that need a session) and `onboarding`, plus the sign-in flow [AuthFlow](/apps/authFlow) draws.
-- `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections` and the rail's `foot`.
-- `phone`: The tab bar and More sheet on phones (below).
+- `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections`, `customize` and the rail's `foot`.
+- `phone`: The tab bar and More on phones (below).
 - `commands`: ⌘K: `shortcut` (`mod+k`) and its `sources`: `nav`, `workspaces`, `settings` or a source of the app's own.
 - `settings`: The settings dialog's `account` and `workspace` sections, in order.
 - `billing`: `plans` (the plans page) and `banner: "trial"`.
@@ -97,6 +97,32 @@ feature is off). `badge` names a count from the `badges` adapter, or `"new"`
 for a New tag. The server still guards every route: hiding a row is not access
 control.
 
+### More and Customize sidebar
+
+`"more": true` on a row starts it under **More**, a group at the end of the
+first section that has such rows. Use it for pages few people open: they stay
+one click away and in ⌘K. The page someone is on shows in the rail while they
+are there, and More gets a dot when a page in it has a count.
+
+`"customize": true` on `nav` lets each person arrange the rest. **Customize
+sidebar** is the sidebar's last row, and sits under More's tiles on phones. ⌘K
+and a right-click on any row open it too, and the right-click can also move
+that row to More directly. Rows are dragged within their own section, and a
+switch sends one to More. For phones the same dialog shows the tab bar: tap one
+of its slots, then the page to put there, or drag the slots into another order. The home row always stays. It never shows a row
+the person may not see, and a page you add later appears in its own place.
+
+Only what a person changed is kept, in a cookie. Read it on the server so the
+first paint is already theirs:
+
+```tsx
+import { appNavCookieName, parseAppNavLayout } from "@once-ui-system/blocks/app";
+
+const store = await cookies();
+const savedNav = parseAppNavLayout(store.get(appNavCookieName(manifest))?.value);
+// <AppShell savedNav={savedNav} … />
+```
+
 A label is plain words, or `"t:key"` for a key the `translate` adapter turns
 into the person's language.
 
@@ -105,12 +131,13 @@ into the person's language.
 ![The same app on a phone: a floating tab bar with Home, Sites, Social, Inbox and More](/images/docs/app-shell/app-shell-phone.jpg)
 
 - `tabBar`: Top-level nav ids along the bottom edge, at most four; More holds the rest.
-- `more`: A More tab whose sheet holds every other row, grouped under the nav's section labels, and ends with the workspace switcher and the account (3.6.1). Without it, the tab bar gets a button that opens the rail as a drawer.
+- `more`: A More tab whose page holds every other row as a big tile, two to a row, grouped under the nav's section labels, and ends with the workspace switcher and the account (3.6.1). Without it, the tab bar gets a button that opens the rail as a drawer.
 - `style`: `floating` (default, a pill) or `docked`.
 - `onScroll`: Scrolling down: `shrink` (default), `hide` or `none`.
 - `pullToRefresh`: Pull down to reload: the `onRefresh` adapter (`router.refresh`), else the page.
+- `moreLook`: `launcher` (default), that page of tiles with a search field, or `sheet`, a bottom sheet of small ones. A nav item's `hue` picks its icon's colour.
 - `moreFoot`: What More repeats under its tiles from the rail (`workspace`, `rail`, `nav.foot` items); everything by default.
-- `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`: `["help"]` by default, always in the order Help, bell, avatar. Add `"notifications"` for the bell, which opens the `notifications` adapter's `panel` or, without one, links to its `href`, and `"account"` for the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the bell and the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
+- `topBar`: What the shell puts at the end of the phone's top bar, after the app's `main.header`, always in the order Help, bell, avatar. All three by default in an app without its own `main.header`, else `["help"]`, as that header may hold its account already. Add `"notifications"` for the bell, which opens the `notifications` adapter's `panel` or, without one, links to its `href`, and `"account"` for the person's avatar, which opens the account menu. The icons sit 4px apart, like a header's own icon buttons, so give `main.header` no right padding and leave the bell and the avatar out of it. The bar sticks to the top only once the page has scrolled, so at the top iOS Safari draws no blur under the status bar.
 
 ## Appearance
 
@@ -194,7 +221,8 @@ add sections of your own beside them by name.
 
 `slots` names regions the app fills with its own component: `rail.header`,
 `rail.aboveFoot` (a storage meter), `workspace.footer`, `account.menu`,
-`main.banner`, `main.header` and `dock`. In `app.json` a slot maps to a name;
+`main.banner`, `main.header`, `phone.moreHeader` (above the tiles on the
+phone's More page) and `dock`. In `app.json` a slot maps to a name;
 pass the component under that name in `slots`.
 
 ## The CLI
@@ -212,3 +240,9 @@ and a closed sign-up with no way to ask for access. It exits 1 on errors, so
 it can run in CI. The same check is `checkAppManifest()` from
 `@once-ui-system/blocks/app`, which also exports the JSON Schema
 (`appManifestSchema`) and the worked example (`appExampleManifest`).
+
+## Related
+
+- [App building blocks](/apps/overview): the whole frame of a signed-in product, from one app.json down to the bell
+- [AuthFlow](/apps/authFlow): every sign-in screen, on any auth provider
+- [Sidebar](/apps/sidebar): the resizable rail the shell is drawn on

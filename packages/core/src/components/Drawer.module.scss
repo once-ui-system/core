@@ -126,3 +126,12 @@
     transform: none;
   }
 }
+
+/* The scrolling body under a header. A scroll container cuts its children at
+   its own edge, and a focused field's ring reaches 4px outside the field, so
+   the body starts 4px higher and gives that room back as padding: nothing in
+   it moves. */
+.body {
+    margin-top: calc(-1 * var(--static-space-4));
+    padding-top: var(--static-space-4);
+}

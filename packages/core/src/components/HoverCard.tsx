@@ -3,7 +3,9 @@
 import { CursorFollower, type CursorFollowerProps } from "../internal/CursorFollower.js";
 import { HoverCover } from "../internal/HoverCover.js";
 import type { Placement } from "../types.js";
+import cx from "../utils/cx.js";
 import { Animation, type AnimationProps } from "./Animation.js";
+import styles from "./HoverCard.module.scss";
 
 interface HoverCardProps extends Omit<AnimationProps, "triggerType" | "portal" | "placement"> {
   /**
@@ -48,7 +50,9 @@ const ANIMATION_ONLY = [
 
 /**
  * Rich, interactive content revealed on hover or focus of a `trigger`: a
- * profile preview, a link card. For a sentence of plain text, use `Tooltip`.
+ * profile preview, a link card. For a sentence of plain text, use `Tooltip`
+ * with `content`. A card grows to 32rem before its text wraps, and stays inside
+ * the window; `maxWidth` changes the limit.
  */
 const HoverCard = ({
   ref,
@@ -58,6 +62,7 @@ const HoverCard = ({
   hideDelay,
   interactive,
   disabled,
+  className,
   ...props
 }: HoverCardProps) => {
   if (placement === "cover" || placement === "cursor") {
@@ -74,6 +79,7 @@ const HoverCard = ({
           interactive={interactive}
           disabled={disabled}
           touch={touch}
+          className={className}
           {...flex}
         />
       );
@@ -84,6 +90,7 @@ const HoverCard = ({
         trigger={trigger}
         overlay={children}
         placement={cursorPlacement}
+        className={cx(styles.card, className)}
         {...flex}
       />
     );
@@ -98,6 +105,7 @@ const HoverCard = ({
       triggerType="hover"
       placement={placement}
       portal
+      className={cx(styles.card, className)}
       {...props}
     >
       {children}

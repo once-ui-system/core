@@ -1,9 +1,10 @@
 "use client";
 
-import React, { type ReactNode, useId } from "react";
+import React, { type ReactNode, useEffect, useId } from "react";
 import type { IconName } from "../icons.js";
 import type { Placement } from "../types.js";
 import classNames from "../utils/cx.js";
+import { dev } from "../utils/devLogger.js";
 import { Column } from "./Column.js";
 import { HoverCard } from "./HoverCard.js";
 import { Icon } from "./Icon.js";
@@ -14,8 +15,8 @@ import styles from "./Tooltip.module.scss";
 interface TooltipProps extends Omit<React.ComponentProps<typeof Row>, "content"> {
   /**
    * The bubble's text, for a bubble you position yourself (Button, IconButton
-   * and Icon render one for their `tooltip` prop). For a tooltip that opens
-   * on hover and focus of a trigger, use `content`.
+   * and Icon render one for their `tooltip` prop). A few words that name the
+   * trigger; longer text wraps at 18rem. For an explanation, use `content`.
    */
   label?: ReactNode;
   /**
@@ -38,6 +39,9 @@ interface TooltipProps extends Omit<React.ComponentProps<typeof Row>, "content">
   className?: string;
   style?: React.CSSProperties;
 }
+
+/** A longer label is a sentence, which the bubble is the wrong place for. */
+const LONGEST_NAME = 60;
 
 /** The explanation's panel, with the info trigger it opens from: 2.x InfoTip. */
 const ContentTooltip = ({
@@ -115,6 +119,15 @@ const Tooltip = ({
   style,
   ...flex
 }: TooltipProps) => {
+  const isSentence =
+    content === undefined && typeof label === "string" && label.length > LONGEST_NAME;
+  useEffect(() => {
+    if (!isSentence) return;
+    dev.warn(
+      `A tooltip's label names its trigger in a few words, and is hidden on phones. For an explanation ("${String(label).slice(0, 40)}…"), use <Tooltip content="…" />, an info icon that opens it.`,
+    );
+  }, [isSentence, label]);
+
   if (content !== undefined) {
     return <ContentTooltip content={content} className={className} style={style} {...flex} />;
   }
@@ -131,7 +144,6 @@ const Tooltip = ({
       m={{ hide: true }}
       ref={ref}
       style={{
-        whiteSpace: "nowrap",
         userSelect: "none",
         ...style,
       }}

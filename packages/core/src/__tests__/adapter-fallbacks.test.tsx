@@ -45,7 +45,7 @@ describe("adapter defaults (no provider)", () => {
     const link = screen.getByTestId("link");
     expect(link.tagName).toBe("A");
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(link).toHaveAttribute("rel", "noopener");
   });
 
   it("renders Media as a plain lazy <img>", () => {

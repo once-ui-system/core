@@ -1,6 +1,6 @@
 {
- "version": "3.11.1",
- "generated": "2026-12-29",
+ "version": "3.12.0",
+ "generated": "2026-12-30",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -564,6 +564,10 @@
     "SettingsLayout",
     "useAppAppearanceDefaults",
     "appSettingsSections",
+    "appNavCookieName",
+    "arrangeAppNav",
+    "parseAppNavLayout",
+    "serializeAppNavLayout",
     "appHrefMatchesRoute",
     "checkAppManifest",
     "formatAppCheck",
@@ -715,6 +719,8 @@
     "AppNavChild",
     "AppNavContext",
     "AppNavItem",
+    "AppNavLayout",
+    "AppNavRow",
     "AppNavSection",
     "AppScaling",
     "AppSettingsSectionsOptions",
@@ -727,6 +733,7 @@
     "AppTheme",
     "AppTint",
     "AppTopBarItem",
+    "ArrangedNav",
     "AuthAdapter",
     "AuthAdapterRoutes",
     "AuthConsent",

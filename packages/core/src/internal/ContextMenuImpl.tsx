@@ -17,6 +17,7 @@ import { ScrollLock } from "../components/ScrollLock.js";
 import type { CSSUnit, Placement } from "../types.js";
 import styles from "./ContextMenuImpl.module.scss";
 import { DropdownPanel } from "./DropdownPanel.js";
+import { focusPath, setPanelOpener } from "./focusReturn.js";
 import {
   focusFollowsPointer,
   MenuLevelContext,
@@ -289,6 +290,8 @@ const ContextMenuImpl = ({
     if (isDropdownOpen) {
       // Store the currently focused element before focusing the dropdown
       previouslyFocusedElement.current = document.activeElement;
+      const [from] = focusPath();
+      setPanelOpener(dropdownRef.current, () => from);
 
       // Reset focus index when opening
       setFocusedIndex(-1);

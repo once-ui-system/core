@@ -47,7 +47,7 @@ export interface AppNavItem {
   /** A core `IconName`. Every top-level row has one, so the folded rail stays usable. */
   icon: string;
   /**
-   * The icon's colour on the phone's launcher (`phone.moreLook: "launcher"`):
+   * The icon's colour on the phone's More page:
    * a hue such as `yellow` or `blue`. Left out, the rows take turns.
    */
   hue?: AppHue;
@@ -72,10 +72,15 @@ export interface AppNavItem {
   badge?: string;
   /** Rows inside, shown as a group that opens. */
   items?: AppNavChild[];
+  /**
+   * Starts under More at the end of the rail instead of in it: for the pages
+   * few people open. With `nav.customize`, each person can take it out.
+   */
+  more?: boolean;
 }
 
 /** A row inside a group: no icon, no further level. */
-export type AppNavChild = Omit<AppNavItem, "icon" | "items">;
+export type AppNavChild = Omit<AppNavItem, "icon" | "items" | "more">;
 
 /** A labelled group of rows. The first section may leave its label out. */
 export interface AppNavSection {
@@ -114,6 +119,7 @@ export const appSlotNames = [
   "account.menu",
   "main.banner",
   "main.header",
+  "phone.moreHeader",
   "dock",
 ] as const;
 export type AppSlotName = (typeof appSlotNames)[number];
@@ -266,18 +272,19 @@ export interface AppManifest {
     /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */
     rail: "icons" | "full";
     sections: AppNavSection[];
+    /** People may arrange the rows and phone tabs; pass `savedNav`. */
+    customize?: boolean;
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };
-  /** Phones: these nav ids along the bottom edge, and a More sheet for the rest. */
+  /** Phones: these nav ids along the bottom edge, and More for the rest. */
   phone?: {
     tabBar: string[];
-    /** More: `true` a sheet, unset the rail, `false` none. */
+    /** More: `true` a page of the rest, unset the rail, `false` none. */
     more?: boolean;
     /**
-     * How More opens: `sheet` (default), a bottom sheet of small tiles, or
-     * `launcher`, a page of big tiles with coloured icons and a search field
-     * over the bar.
+     * How More opens: `launcher` (default), a page of big tiles, two a
+     * row, and a search field, or `sheet`, a bottom sheet of small ones.
      */
     moreLook?: "sheet" | "launcher";
     /** `floating` (default, a pill) or `docked`. */
@@ -290,10 +297,9 @@ export interface AppManifest {
     moreFoot?: AppMoreFootItem[];
     /**
      * What the shell puts at the end of the phone's top bar, after the app's
-     * `main.header`, always Help, the bell, then the account: `["help"]` by
-     * default. `"notifications"` draws the bell (with the `notifications`
-     * adapter) and `"account"` the person's avatar, which opens the account
-     * menu, so the app's own header leaves both out.
+     * `main.header`: Help, the bell (`notifications` adapter), the avatar with
+     * the account menu, in that order. All three by default, `["help"]` with
+     * an own `main.header`, which leaves out what is here.
      */
     topBar?: AppTopBarItem[];
   };

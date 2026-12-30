@@ -15,6 +15,7 @@ import { createPortal } from "react-dom";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { isRtl } from "../internal/direction.js";
 import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
+import { setPanelOpener } from "../internal/focusReturn.js";
 import {
   focusFollowsPointer,
   isEnabledItem,
@@ -151,6 +152,9 @@ const Submenu = ({
     (node: HTMLDivElement | null) => {
       panelRef.current = node;
       refs.setFloating(node);
+      // Taken now: a whole menu that closes takes this row with it.
+      const row = triggerRef.current;
+      setPanelOpener(node, () => row);
     },
     [refs],
   );
@@ -344,7 +348,7 @@ const Submenu = ({
           style={style}
         >
           {prefix && <Row>{prefix}</Row>}
-          <Column fillWidth align="left">
+          <Column fillWidth align="start">
             <Text onBackground="neutral-strong" textVariant="label-default-s" truncate>
               {label}
             </Text>

@@ -13,6 +13,16 @@
   animation: tooltipFadeIn 0.15s ease-in;
 }
 
+// A name is a few words on one line. Longer text wraps at the width of an
+// explanation, which fits the narrowest phone. `max-content` keeps a
+// bubble near an edge from being squeezed into a narrow column.
+.tooltip {
+  width: max-content;
+  max-width: 18rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 // A label that is only a KeyTip ends in keycaps, which draw their own box:
 // beside them the text inset reads as a gap, so the right side takes the
 // vertical padding instead. In CSS rather than by checking the label's type,

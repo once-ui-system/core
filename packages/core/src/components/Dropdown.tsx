@@ -20,6 +20,8 @@ import { type AlignSelectedData, alignSelected, unlessAligned } from "../interna
 import { ContextMenuImpl } from "../internal/ContextMenuImpl.js";
 import { DropdownPanel } from "../internal/DropdownPanel.js";
 import { autoUpdate, flip, offset, shift, size } from "../internal/floating.js";
+import { getFocusableElements } from "../internal/focusable.js";
+import { focusFirst, focusPath, setPanelOpener, trackFocus } from "../internal/focusReturn.js";
 import {
   focusFollowsPointer,
   MenuLevelContext,
@@ -28,6 +30,7 @@ import {
   useMenuLevel,
   useTypeahead,
 } from "../internal/menuTree.js";
+import { PanelPathProvider, useOnlyOpenPanel } from "../internal/openPanels.js";
 import { useScopeAttributes } from "../internal/scopeAttributes.js";
 import { floatingPosition, useFloating } from "../internal/useFloating.js";
 import { useIsPhone } from "../internal/usePhoneSheet.js";
@@ -375,16 +378,19 @@ const DropdownMenu = ({
   const wrapperIsTrigger =
     buttonTriggers === 0 && !triggerIsButton && !triggerIsNativeButton && !isCombobox;
 
+  const closeSupersededRef = useRef<() => void>(() => {});
+  const { path: panelPath, closeOthers: closeOtherPanels } = useOnlyOpenPanel(isOpen, () =>
+    closeSupersededRef.current(),
+  );
+
   const handleOpenChange = useCallback(
     (newIsOpen: boolean) => {
       if (newIsOpen) {
-        // Close any other open dropdown before opening this one
+        // Close any other open dropdown before opening this one, except those
+        // it sits in. One opened through its `open` prop closes them as it
+        // opens (useOnlyOpenPanel).
         if (getLastOpenedDropdown() && getLastOpenedDropdown() !== dropdownId.current) {
-          // Dispatch event to close other dropdowns
-          const closeEvent = new CustomEvent("close-other-dropdowns", {
-            detail: { exceptId: dropdownId.current },
-          });
-          document.dispatchEvent(closeEvent);
+          closeOtherPanels();
 
           // Small delay to let the other dropdown close and restore scroll first
           setTimeout(() => {
@@ -411,8 +417,14 @@ const DropdownMenu = ({
 
       onOpenChange?.(newIsOpen);
     },
-    [onOpenChange, isControlled, nested],
+    [onOpenChange, isControlled, closeOtherPanels],
   );
+  closeSupersededRef.current = () => {
+    // Focus belongs to the panel that took over, as after a click outside.
+    closedByOutsideClickRef.current = true;
+    handleOpenChange(false);
+    setFocusedIndex(-1);
+  };
 
   // A phone's sheet follows the finger down and closes past a third of its
   // height or on a flick, as Drawer's bottom sheet does.
@@ -429,6 +441,7 @@ const DropdownMenu = ({
   const [isBrowser, setIsBrowser] = useState(false);
 
   useEffect(() => {
+    trackFocus();
     setIsBrowser(true);
   }, []);
 
@@ -505,6 +518,10 @@ const DropdownMenu = ({
     (node: HTMLDivElement | null) => {
       dropdownRef.current = node;
       refs.setFloating(node);
+      setPanelOpener(node, () => {
+        const trigger = triggerRef.current;
+        return trigger && (getFocusableElements(trigger)[0] ?? trigger);
+      });
     },
     [refs],
   );
@@ -754,6 +771,12 @@ const DropdownMenu = ({
         ) {
           (previouslyFocusedElement.current as HTMLElement).focus({ preventScroll: true });
         }
+      } else {
+        // A panel the pointer opened remembers nothing, but focus may have
+        // been in it since (a dialog it opened gave it back): it was removed
+        // with the panel, so it goes to the trigger.
+        const [lost, ...rest] = focusPath();
+        if (lost && !lost.isConnected) focusFirst(rest);
       }
     }
   }, [isOpen, mounted, update, resolveOpenIndex]);
@@ -1558,13 +1581,15 @@ const DropdownMenu = ({
   // The menu tree a Submenu inside joins (see menuTree). With one, the items
   // are menu items.
   return (
-    <MenuRootContext.Provider value={menuRoot}>
-      <MenuLevelContext.Provider value={rootLevel}>
-        <OptionRoleContext.Provider value={isMenu ? "menuitem" : outerOptionRole}>
-          {tree}
-        </OptionRoleContext.Provider>
-      </MenuLevelContext.Provider>
-    </MenuRootContext.Provider>
+    <PanelPathProvider value={panelPath}>
+      <MenuRootContext.Provider value={menuRoot}>
+        <MenuLevelContext.Provider value={rootLevel}>
+          <OptionRoleContext.Provider value={isMenu ? "menuitem" : outerOptionRole}>
+            {tree}
+          </OptionRoleContext.Provider>
+        </MenuLevelContext.Provider>
+      </MenuRootContext.Provider>
+    </PanelPathProvider>
   );
 };
 
