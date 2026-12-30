@@ -59,7 +59,7 @@ describe("Button: element and name", () => {
     expect(internal).not.toHaveAttribute("target");
     const external = screen.getByRole("link", { name: "Site" });
     expect(external).toHaveAttribute("target", "_blank");
-    expect(external).toHaveAttribute("rel", "noreferrer");
+    expect(external).toHaveAttribute("rel", "noopener");
     await expectNoAxeViolations(container);
   });
 

@@ -29,7 +29,7 @@ describe("SmartLink: element", () => {
     render(<SmartLink href="https://once-ui.com">Once UI</SmartLink>, { wrapper });
     const link = screen.getByRole("link", { name: "Once UI" });
     expect(link).toHaveAttribute("target", "_blank");
-    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(link).toHaveAttribute("rel", "noopener");
   });
 
   it("routes internal links through the adapter Link", () => {

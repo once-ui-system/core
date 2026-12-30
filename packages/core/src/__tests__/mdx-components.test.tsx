@@ -119,7 +119,7 @@ describe("mdxComponents", () => {
 
     const external = screen.getByRole("link", { name: "spec" });
     expect(external).toHaveAttribute("target", "_blank");
-    expect(external).toHaveAttribute("rel", "noreferrer");
+    expect(external).toHaveAttribute("rel", "noopener");
   });
 
   it("keeps body text in <p> and never nests a block inside one", () => {

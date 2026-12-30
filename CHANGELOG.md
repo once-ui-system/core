@@ -20,6 +20,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Changed
 
+- Links to other sites use `rel="noopener"` instead of `noreferrer`, so visits between your sites no longer count as "direct" in analytics. Browsers send only the site's address by default, not the page. Pass `rel="noopener noreferrer"` on a link to send nothing.
 - `Calendar`'s month view shows the days outside the month with a quieter number instead of a grey fill.
 - `TabBarMore`, and so More on phones in blocks' `AppShell`, opens the page of big tiles, two to a row with coloured icons and a search field, instead of the bottom sheet. `look="sheet"`, app.json `phone.moreLook: "sheet"`, or `columns` of 3 or 4 keep the sheet. The page takes keyboard focus, and closes when a link in the bar is tapped or the bar goes away.
 - `TabBar` gives its labels more room. The space above the icon and below the label is even, the highlight of a floating bar is wider with rounded corners instead of half circles, and labels are 10px at one weight, so the words no longer grow when a place is selected. "Szerződések" now fits a five-item bar on a 375px phone.

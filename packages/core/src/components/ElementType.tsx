@@ -127,7 +127,9 @@ const ElementType = ({
         <a
           href={safeHref}
           target="_blank"
-          rel="noreferrer"
+          // Not `noreferrer`: the other site may know where a visitor came from.
+          // The page's Referrer-Policy decides how much of the address it sees.
+          rel="noopener"
           ref={ref as React.Ref<HTMLAnchorElement>}
           className={className}
           style={style}
