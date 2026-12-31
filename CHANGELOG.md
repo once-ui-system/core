@@ -21,6 +21,7 @@ Pages in blocks' `AppShell` can have a header, and the type scale can be set fro
 - `style.typography` in the config, and in a `StyleScope`'s `config`: weight, size, line height and letter spacing per text style (`display.xl`, `body.m`), with `m` and `s` for narrower screens. `ThemeInit` renders it on the server.
 - `Text` and `Heading` take `letterSpacing` (a step such as `"wide"`, or a length), `uppercase` and `maxWidth` (`"65ch"`).
 - foundations: letter spacing is a variable, `--letter-spacing-<family>-<size>`, with six named steps. `--font-display-weight-<weight>` changes display type alone; `--font-weight-display-<weight>` stays every family's fallback. `code` can have its own `--font-size-code-<size>` and `--line-height-code-<size>`.
+- native: `LabelsProvider` translates the words components write themselves, with packs for Hungarian, German, French, Spanish and Arabic (`@once-ui-system/native/locales/hu`). `BarChart` and `LineChart` series take a `label` and a `format`.
 
 ### Changed
 
