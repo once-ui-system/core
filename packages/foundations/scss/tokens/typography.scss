@@ -13,7 +13,9 @@
 
     /* Plain values for component styles. The text classes read
      * --font-<family>-weight-<weight>, then the display weights below, so
-     * setting one of these does not change body, label, code or heading text. */
+     * setting one of these does not change body, label, code or heading text.
+     * The display weights are every family's fallback: to change display type
+     * alone, set --font-display-weight-<weight>. */
     --font-weight-body-default:    var(--font-weight-normal);
     --font-weight-body-strong:     var(--font-weight-bold);
     --font-weight-label-default:   var(--font-weight-normal);
@@ -76,6 +78,23 @@
     --line-height-label-m:         1.25rem;
     --line-height-label-s:         1rem;
     --line-height-label-xs:        0.875rem;
+
+    /* LETTER SPACING
+     * The steps Text's and Heading's `letterSpacing` prop names. */
+    --letter-spacing-tighter:      -0.05em;
+    --letter-spacing-tight:        -0.025em;
+    --letter-spacing-normal:       0em;
+    --letter-spacing-wide:         0.025em;
+    --letter-spacing-wider:        0.05em;
+    --letter-spacing-widest:       0.1em;
+
+    /* Per text style: the larger display type is, the tighter it sets. Every
+     * other style reads --letter-spacing-<family>-<size> too and has none of
+     * its own, so unset it takes the spacing of the text around it. */
+    --letter-spacing-display-xl:   -0.05em;
+    --letter-spacing-display-l:    -0.04em;
+    --letter-spacing-display-m:    -0.03em;
+    --letter-spacing-display-s:    -0.02em;
 }
 
 @include breakpoints.m {

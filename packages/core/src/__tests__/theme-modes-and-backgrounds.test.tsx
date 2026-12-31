@@ -220,16 +220,15 @@ describe("page and surface backgrounds", () => {
 
 describe("type weights per family", () => {
   it("keeps every family on the display ramp until its own variable is set", () => {
-    for (const family of ["heading", "body", "label", "code"]) {
-      expect(TYPOGRAPHY).toContain(
-        `:where(.font-${family}).font-strong,\n:where(.font-${family}) > .font-strong {\n  font-weight: var(--font-${family}-weight-strong, var(--font-weight-display-strong));`,
-      );
+    for (const family of ["display", "heading", "body", "label", "code"]) {
+      const value = `font-weight: var(--font-${family}-weight-strong, var(--font-weight-display-strong));`;
+      expect(TYPOGRAPHY).toContain(`:where(.font-${family}).font-strong {\n  ${value}`);
+      expect(TYPOGRAPHY).toContain(`:where(.font-${family}) > .font-strong {\n  ${value}`);
     }
-    // Display itself still reads its own ramp directly.
+    // A weight with no family around it reads the ramp directly.
     expect(TYPOGRAPHY).toContain(
       ".font-strong {\n  font-weight: var(--font-weight-display-strong);",
     );
-    expect(TYPOGRAPHY).not.toContain("--font-display-weight-");
   });
 
   it("stays at one class's specificity, so a later class still overrides it", () => {

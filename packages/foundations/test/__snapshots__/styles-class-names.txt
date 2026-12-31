@@ -2548,6 +2548,7 @@
 .text-align-right
 .text-align-start
 .text-decoration-none
+.text-measure
 .text-wrap-balance
 .text-wrap-nowrap
 .text-wrap-pretty

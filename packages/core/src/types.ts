@@ -187,6 +187,8 @@ export type RadiusNest = "4" | "8";
 export type TextType = "body" | "heading" | "display" | "label" | "code";
 
 export type TextWeight = "default" | "normal" | "medium" | "strong";
+/** A `--letter-spacing-*` step. */
+export type LetterSpacing = "tighter" | "tight" | "normal" | "wide" | "wider" | "widest";
 
 export type TextSize = TShirtSizes;
 

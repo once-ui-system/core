@@ -356,6 +356,60 @@ Control the rendered tag using the `as` prop.
   ]}
 />
 
+## Line length
+
+`maxWidth` limits how long a line gets. In `ch` it counts characters, and 60 to 75 reads well. A token or a number works too, as on [`Flex`](/components/flex).
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Text as="p" textVariant="body-default-m" maxWidth="44ch">
+      A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
+    </Text>
+  }
+  codes={[
+    {
+      code:
+`<Text as="p" textVariant="body-default-m" maxWidth="44ch">
+    A line that runs across the whole screen is hard to read: the eye loses its place on the way back to the start of the next one.
+</Text>`,
+      language: "tsx",
+      label: "Line length"
+    }
+  ]}
+/>
+
+## Capitals and letter spacing
+
+`uppercase` sets the text in capitals and leaves the words themselves as you wrote them. `letterSpacing` takes a step (`tighter`, `tight`, `normal`, `wide`, `wider`, `widest`) or a CSS length.
+
+<CodeBlock
+  marginTop="16"
+  marginBottom="24"
+  preview={
+    <Column gap="12" fillWidth>
+      <Text textVariant="label-default-s" uppercase letterSpacing="widest">Release notes</Text>
+      <Text textVariant="label-default-s" letterSpacing="-0.02em">Release notes</Text>
+    </Column>
+  }
+  codes={[
+    {
+      code:
+`<Text textVariant="label-default-s" uppercase letterSpacing="widest">
+    Release notes
+</Text>
+<Text textVariant="label-default-s" letterSpacing="-0.02em">
+    Release notes
+</Text>`,
+      language: "tsx",
+      label: "Capitals and letter spacing"
+    }
+  ]}
+/>
+
+To change the spacing of a whole text style, set [`typography`](/basics/typography#your-own-type-scale) in the config.
+
 ## API reference
 
 <PropsTable
@@ -370,6 +424,9 @@ Control the rendered tag using the `as` prop.
     ["align", ["left", "center", "right", "justify"]],
     ["wrap", ["normal", "nowrap", "balance"]],
     ["truncate", "boolean"],
+    ["letterSpacing", ["tighter", "tight", "normal", "wide", "wider", "widest", "CSSUnit"]],
+    ["uppercase", "boolean"],
+    ["maxWidth", ["SpacingToken", "number", "CSSUnit"]],
     ["padding", ["SpacingToken", "number"]],
     ["paddingX", ["SpacingToken", "number"]],
     ["paddingY", ["SpacingToken", "number"]],

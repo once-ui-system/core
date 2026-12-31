@@ -568,7 +568,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ### GridProps
@@ -609,6 +611,7 @@ type KbarFilter = (items: KbarItem[], query: string) => KbarItem[]
 type KbarItem = { id: string; name: string; section: string; shortcut?: string[]; keywords?: string; href?: string; perform?: () => void; icon?: IconName; description?: ReactNode; placeholder?: string; preview?: ReactNode }
 // type KbarLabels: optional strings dialog results noResults navigate goTo all tabs preview
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LogoSource = string | { light: string; dark: string; }
 type NavDensity = "normal" | "compact" | "spacious"
 type NavGroups = "accordion" | "flyout"

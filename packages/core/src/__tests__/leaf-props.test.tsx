@@ -76,7 +76,7 @@ describe("LeafProps", () => {
         {/* @ts-expect-error */}
         <Text s={{ direction: "column" }}>a</Text>
         {/* @ts-expect-error */}
-        <Text maxWidth={320}>a</Text>
+        <Text minWidth={320}>a</Text>
         {/* @ts-expect-error */}
         <Heading paddingX="8">a</Heading>
         {/* @ts-expect-error */}
