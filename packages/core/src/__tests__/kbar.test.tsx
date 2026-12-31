@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resetScrollLockState } from "../components/ScrollLock";
 import { AdapterProvider } from "../contexts/AdapterProvider";
 import { LayoutProvider } from "../contexts/LayoutProvider";
+import { NavItem } from "../components/NavItem";
 import { Kbar, type KbarFilter, type KbarItem } from "../modules/navigation/Kbar";
 import { expectNoAxeViolations } from "../test/axe";
 import { resetDialogState } from "../test/dialogTestUtils";
@@ -186,6 +187,19 @@ describe("Kbar accessibility", () => {
       "placeholder",
       "Search posts",
     );
+  });
+
+  it("keeps a NavItem trigger from nesting a button in its own button", () => {
+    render(
+      <Kbar items={items}>
+        <NavItem label="Search" icon="search" />
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    const trigger = screen.getByRole("button", { name: /Search/ });
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trigger.querySelector("button, a, [tabindex]")).toBeNull();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 });
 
