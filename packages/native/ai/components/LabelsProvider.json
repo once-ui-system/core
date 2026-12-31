@@ -1,0 +1,38 @@
+{
+ "name": "LabelsProvider",
+ "importFrom": "@once-ui-system/native",
+ "purpose": "Gives every component below it its words in one language, both the visible ones and those a screen reader hears.",
+ "mixins": [],
+ "props": {
+  "labels": "!LocaleLabels",
+  "children": "ReactNode"
+ },
+ "resolvedMixins": {},
+ "types": {
+  "ChatMessageStatus": "\"sending\" | \"sent\" | \"delivered\" | \"read\" | \"failed\"",
+  "ColorPickerLabels": "{ area?: string; hue?: string; alpha?: string; eyeDropper?: string; format?: string; red?: string; green?: string; blue?: string; swatches?: string; brand?: string; accent?: string; neutral?: string }",
+  "ComboboxLabels": "{ loading?: string }",
+  "ComponentWords": "{ avatar: { name: (name?: string) => string }; breadcrumbs: { more: (count: number) => string }; carousel: { previous: string; next: string; slide: (position: number) => string }; charts: { empty: string; error: string; /** An empty BreakdownList or Sparkline. */ noData: string; /** BreakdownList's row for everything past its `limit`. */ other: string; gauge: string; /** What a Sparkline is read out as. `low` is left out when an end is the lowest. */ trend: (from: string, to: string, high: string, low?: string) => string; /** A Sparkline of one value. */ value: (value: string) => string; }; chat: { placeholder: string; message: string; send: string; attach: string; removeAttachment: (fileName: string) => string; messages: string; jump: string; typing: string; status: Record<ChatMessageStatus, string>; retry: string; react: string; showActions: string; }; codeBlock: { copy: string; copied: string; reload: string }; conversationItem: { unread: (count: number | true) => string; typing: string }; feedback: { hide: string; close: string }; form: { errors: string }; infoTip: { label: string }; input: { showPassword: string; hidePassword: string }; mascot: Record<MascotState, string>; notificationBell: { label: string; unread: (count: number) => string }; numberInput: { decrease: string; increase: string }; overlay: { close: string }; reactions: { add: string; group: string }; searchInput: { placeholder: string; clear: string }; spinner: { loading: string }; tabBar: { more: string }; tag: { remove: (tag?: string) => string }; workingIndicator: { label: string } }",
+  "ConfirmButtonLabels": "{ confirm: string; armed: string; holding: string; hold: (label?: string) => string }",
+  "DatePickerLabels": "{ previousMonth?: string; nextMonth?: string }",
+  "EmojiCategory": "one of the names listed under Icons",
+  "EmojiPickerLabels": "{ title: string; search: string; empty: string; categories: Record<EmojiCategory, string> }",
+  "InfiniteScrollLabels": "{ loading: string; failed: string; retry: string }",
+  "LocaleLabels": "Some<ComponentWords> & { colorPicker?: ColorPickerLabels; combobox?: ComboboxLabels; confirmButton?: Partial<ConfirmButtonLabels>; datePicker?: DatePickerLabels; emojiPicker?: Some<EmojiPickerLabels>; infiniteScroll?: Partial<InfiniteScrollLabels>; /** NotificationPanel and NotificationRow. */ notificationPanel?: Partial<NotificationPanelLabels>; otpInput?: OTPInputLabels; /** Pagination, and the pager a Table draws. */ pagination?: Partial<PaginationLabels>; photoViewer?: PhotoViewerLabels; /** The \"…\" menu and the rename field of NavItem and NavGroup rows. */ rowActions?: Partial<RowActionLabels>; select?: SelectLabels; sortable?: Partial<SortableLabels>; table?: Partial<TableLabels>; tagInput?: TagInputLabels; themeSwitcher?: ThemeSwitcherLabels; workspaceSwitcher?: WorkspaceSwitcherLabels; }",
+  "MascotState": "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"sleeping\"",
+  "NotificationPanelLabels": "{ title: string; markAllRead: string; close: string; viewAll: string; retry: string; today: string; yesterday: string; thisWeek: string; earlier: string; empty: string }",
+  "OTPInputLabels": "{ group?: string; digit?: (position: number, length: number) => string }",
+  "PaginationLabels": "{ previous: string; next: string; first: string; last: string; perPage: string; page: (page: number) => string }",
+  "PhotoViewerLabels": "{ dialog?: string; close?: string; previous?: string; next?: string; counter?: (current: number, total: number) => string; error?: string; retry?: string; zoomIn?: string; zoomOut?: string }",
+  "RowActionLabels": "{ menu: (row?: string) => string; rename: string; field: (row?: string) => string }",
+  "SelectLabels": "{ search?: string; noResults?: string; clear?: string }",
+  "Some": "{ [K in keyof T]?: T[K] extends string | ((...args: never[]) => string) ? T[K] : Some<T[K]>; }",
+  "SortableAnnouncement": "{ item: string; position: number; total: number; list?: string }",
+  "SortableDirection": "\"column\" | \"row\"",
+  "SortableLabels": "{ instructions: string; handle: (item?: string) => string; lifted: (a: SortableAnnouncement) => string; moved: (a: SortableAnnouncement) => string; dropped: (a: SortableAnnouncement) => string; cancelled: (a: SortableAnnouncement) => string; moveBack?: (direction: SortableDirection) => string; moveForward?: (direction: SortableDirection) => string }",
+  "TableLabels": "{ search: string; noResults: string; sort: string }",
+  "TagInputLabels": "{ remove?: (tag: string) => string; removed?: (tag: string) => string }",
+  "ThemeSwitcherLabels": "{ system?: string; dark?: string; light?: string }",
+  "WorkspaceSwitcherLabels": "{ title?: string; current?: string; search?: string; noMatch?: string; empty?: string; loading?: string; pick?: string; create?: string }"
+ }
+}

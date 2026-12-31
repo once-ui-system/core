@@ -17,6 +17,7 @@ import {
   type ScrollViewProps,
   View,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { SpacingToken } from "../types";
 import { ChatMessage, type ChatMessageProps } from "./ChatMessage";
@@ -113,11 +114,11 @@ const EDGE = 48;
 export function ChatMessageList({
   stickToBottom = true,
   onReachStart,
-  "aria-label": ariaLabel = "Messages",
+  "aria-label": ariaLabel,
   stack = false,
   stackWithin = 5,
   jumpToLatest,
-  jumpLabel = "Jump to latest",
+  jumpLabel,
   contentMaxWidth,
   gap = "16",
   padding = "16",
@@ -129,6 +130,7 @@ export function ChatMessageList({
   ...rest
 }: ChatMessageListProps) {
   const theme = useTheme();
+  const words = useWords("chat");
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const pinned = useRef(true);
   const atStart = useRef(false);
@@ -175,7 +177,7 @@ export function ChatMessageList({
     <View style={[{ flex: 1 }, style]}>
       <ScrollView
         ref={scroll}
-        accessibilityLabel={ariaLabel}
+        accessibilityLabel={ariaLabel ?? words.messages}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         scrollEventThrottle={32}
@@ -212,7 +214,7 @@ export function ChatMessageList({
             <IconButton
               icon="arrowDown"
               variant="secondary"
-              aria-label={jumpLabel}
+              aria-label={jumpLabel ?? words.jump}
               onClick={() => {
                 pinned.current = true;
                 setAway(false);

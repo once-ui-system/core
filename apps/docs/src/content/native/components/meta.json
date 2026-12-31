@@ -70,6 +70,7 @@
     "hoverCard": 66,
     "emojiPicker": 67,
     "accordionGroup": 68,
-    "notificationPanel": 69
+    "notificationPanel": 69,
+    "labelsProvider": 70
   }
 }

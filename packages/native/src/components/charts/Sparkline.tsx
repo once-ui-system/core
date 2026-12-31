@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { type LayoutChangeEvent, View, type ViewProps } from "react-native";
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import { useWords } from "../../labels/useLabels";
+import type { ComponentWords } from "../../labels/words";
 import { useTheme } from "../../theme/ThemeProvider";
 import { useDataColor } from "./colors";
 import type { SeriesKey, ValueFormat } from "./interfaces";
@@ -58,14 +60,22 @@ function valuesOf(data: readonly unknown[], valueKey?: string): number[] {
   return out;
 }
 
-function summary(values: number[], write: (value: number) => string): string {
-  if (values.length === 0) return "No data";
-  if (values.length === 1) return `Value ${write(values[0])}`;
+function summary(
+  values: number[],
+  write: (value: number) => string,
+  words: ComponentWords["charts"],
+): string {
+  if (values.length === 0) return words.noData;
+  if (values.length === 1) return words.value(write(values[0]));
   const first = values[0];
   const last = values[values.length - 1];
   const low = Math.min(...values);
-  const text = `Trend from ${write(first)} to ${write(last)}, high ${write(Math.max(...values))}`;
-  return low < Math.min(first, last) ? `${text}, low ${write(low)}` : text;
+  return words.trend(
+    write(first),
+    write(last),
+    write(Math.max(...values)),
+    low < Math.min(first, last) ? write(low) : undefined,
+  );
 }
 
 const STROKE = 1.5;
@@ -96,6 +106,7 @@ export function Sparkline<T extends object = Record<string, number>>({
   ...rest
 }: SparklineProps<T>) {
   const theme = useTheme();
+  const words = useWords("charts");
   const paint = useDataColor()(color);
   const gradientId = useGradientId("sparkline");
   const [measured, setMeasured] = useState(0);
@@ -184,7 +195,9 @@ export function Sparkline<T extends object = Record<string, number>>({
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={ariaLabel ?? summary(values, makeValueFormatter(valueFormat, locale))}
+      accessibilityLabel={
+        ariaLabel ?? summary(values, makeValueFormatter(valueFormat, locale), words)
+      }
       {...rest}
       onLayout={(event: LayoutChangeEvent) => {
         setMeasured(event.nativeEvent.layout.width);

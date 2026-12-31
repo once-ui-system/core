@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { fieldLocale, getCalendarNames } from "./calendarLocale";
 import { Dialog } from "./Dialog";
@@ -39,6 +40,11 @@ export interface DatePickerProps extends Omit<FlexProps, "children"> {
    */
   testID?: string;
 }
+
+const DEFAULT_LABELS: Required<DatePickerLabels> = {
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+};
 
 const sameDay = (a?: Date, b?: Date) =>
   !!a &&
@@ -81,6 +87,7 @@ export function DatePicker({
 }: DatePickerProps) {
   const theme = useTheme();
   const names = getCalendarNames(locale);
+  const words = useLabels("datePicker", DEFAULT_LABELS, labels);
   const [own, setOwn] = useState<Date | undefined>(defaultDate);
   const selected = value ?? own;
   const start = selected ?? range?.startDate ?? new Date();
@@ -117,7 +124,7 @@ export function DatePicker({
           icon="chevronLeft"
           variant="tertiary"
           size="m"
-          aria-label={labels?.previousMonth ?? "Previous month"}
+          aria-label={words.previousMonth}
           onPress={() => move(-1)}
           testID={testID && `${testID}-previous`}
         />
@@ -132,7 +139,7 @@ export function DatePicker({
           icon="chevronRight"
           variant="tertiary"
           size="m"
-          aria-label={labels?.nextMonth ?? "Next month"}
+          aria-label={words.nextMonth}
           onPress={() => move(1)}
           testID={testID && `${testID}-next`}
         />

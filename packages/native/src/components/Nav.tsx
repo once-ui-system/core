@@ -7,7 +7,6 @@ import { Column, type FlexProps, Row } from "./Flex";
 import { Icon, type IconName } from "./Icon";
 import { Line } from "./Line";
 import {
-  DEFAULT_ROW_ACTION_LABELS,
   RenameField,
   type RowActionLabels,
   type RowActionProps,
@@ -51,7 +50,7 @@ interface NavStyle {
   variant: NavVariant;
   rail: boolean;
   tabs: boolean;
-  actionLabels: RowActionLabels;
+  actionLabels?: Partial<RowActionLabels>;
 }
 
 const OUTSIDE: NavStyle = {
@@ -59,7 +58,6 @@ const OUTSIDE: NavStyle = {
   variant: "solid",
   rail: true,
   tabs: false,
-  actionLabels: DEFAULT_ROW_ACTION_LABELS,
 };
 const NavContext = createContext<NavStyle>(OUTSIDE);
 
@@ -110,7 +108,7 @@ export function Nav({
         variant,
         rail,
         tabs,
-        actionLabels: { ...DEFAULT_ROW_ACTION_LABELS, ...actionLabels },
+        actionLabels,
       }}
     >
       {tabs ? (

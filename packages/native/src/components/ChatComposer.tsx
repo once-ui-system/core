@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode, useCallback, useRef, useState } from "react";
 import { Image, Pressable, TextInput } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, type FlexProps, Row } from "./Flex";
 import { Icon, type IconName } from "./Icon";
@@ -93,17 +94,17 @@ export const ChatComposer: RefComponent<ChatComposerProps, TextInputRef> = forwa
     value: controlledValue,
     defaultValue = "",
     onValueChange,
-    placeholder = "Write a message",
+    placeholder: placeholderProp,
     onAttach,
     attachments = [],
     onRemoveAttachment,
     sendOnEnter = false,
     loading = false,
     disabled = false,
-    "aria-label": ariaLabel = "Message",
-    sendLabel = "Send",
-    attachLabel = "Attach files",
-    removeLabel = (fileName) => `Remove ${fileName}`,
+    "aria-label": ariaLabelProp,
+    sendLabel: sendLabelProp,
+    attachLabel: attachLabelProp,
+    removeLabel: removeLabelProp,
     prefix,
     actions,
     toolbar,
@@ -116,6 +117,12 @@ export const ChatComposer: RefComponent<ChatComposerProps, TextInputRef> = forwa
   ref,
 ) {
   const theme = useTheme();
+  const words = useWords("chat");
+  const placeholder = placeholderProp ?? words.placeholder;
+  const ariaLabel = ariaLabelProp ?? words.message;
+  const sendLabel = sendLabelProp ?? words.send;
+  const attachLabel = attachLabelProp ?? words.attach;
+  const removeLabel = removeLabelProp ?? words.removeAttachment;
   const [ownValue, setOwnValue] = useState(defaultValue);
   const value = controlledValue ?? ownValue;
   const [sending, setSending] = useState(false);

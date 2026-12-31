@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import {
   type ColorFormat,
@@ -115,7 +116,7 @@ export function ColorPicker({
   testID,
 }: ColorPickerProps) {
   const theme = useTheme();
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("colorPicker", DEFAULT_LABELS, labelsProp);
   // Gradient ids are global on the web: one set per picker.
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [hsva, setHsva] = useState<Hsva>(

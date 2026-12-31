@@ -54,6 +54,7 @@
   "InlineCode": {"purpose":"Code in a sentence, in the code font on a weak tint with a hairline border."},
   "Input": {"purpose":"A bordered field with a floating label, error and description lines."},
   "Kbd": {"purpose":"A key on a keyboard, for a shortcut on a tablet or desktop."},
+  "LabelsProvider": {"purpose":"Gives every component below it its words in one language, both the visible ones and those a screen reader hears."},
   "Line": {"purpose":"A 1px divider in `neutral-alpha-medium`."},
   "LineChart": {"purpose":"A line per series over the rows of `data`, with the area under it filled by `variant`, on a card with a header, a legend and tick labels."},
   "LinearGauge": {"purpose":"A row of ticks, lit up to a value from 0 to 100."},

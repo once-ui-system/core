@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import Svg, { Line } from "react-native-svg";
+import { useWords } from "../../labels/useLabels";
 import { useTheme } from "../../theme/ThemeProvider";
 import { Column, type FlexProps, Row } from "../Flex";
 import { Text } from "../Text";
@@ -34,10 +35,11 @@ export function LinearGauge({
   tone,
   hueRange,
   color = "contrast",
-  "aria-label": ariaLabel = "Gauge",
+  "aria-label": ariaLabel,
   ...flex
 }: LinearGaugeProps) {
   const theme = useTheme();
+  const names = useWords("charts");
   const paint = useDataColor()(color);
   const ramp = resolveHueRange(tone, hueRange);
   const { count = 48, width: thickness = 3, length = 40 } = line ?? {};
@@ -59,7 +61,7 @@ export function LinearGauge({
       gap="8"
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={ariaLabel}
+      accessibilityLabel={ariaLabel ?? names.gauge}
       accessibilityValue={{ min: 0, max: 100, now: value }}
       {...flex}
     >

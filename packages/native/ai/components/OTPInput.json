@@ -4,6 +4,7 @@
  "purpose": "One field per digit of a one-time code.",
  "mixins": [],
  "props": {
+  "labels": "OTPInputLabels",
   "length": "number = 4",
   "onComplete": "(code: string) => void",
   "error": "boolean = false",
@@ -14,5 +15,7 @@
   "testID": "string"
  },
  "resolvedMixins": {},
- "types": {}
+ "types": {
+  "OTPInputLabels": "{ group?: string; digit?: (position: number, length: number) => string }"
+ }
 }

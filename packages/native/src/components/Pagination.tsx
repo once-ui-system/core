@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Button } from "./Button";
 import { type FlexProps, Row } from "./Flex";
@@ -17,6 +18,8 @@ export interface PaginationLabels {
   last: string;
   /** The per-page select's label, with `perPageOptions`. */
   perPage: string;
+  /** A page button's accessible name. */
+  page: (page: number) => string;
 }
 
 const DEFAULT_LABELS: PaginationLabels = {
@@ -25,6 +28,7 @@ const DEFAULT_LABELS: PaginationLabels = {
   first: "First page",
   last: "Last page",
   perPage: "Per page",
+  page: (page) => `Page ${page}`,
 };
 
 // Buttons and icon buttons share a height one size apart: an `s` page button
@@ -141,11 +145,7 @@ export function Pagination({
   ...flex
 }: PaginationProps) {
   const theme = useTheme();
-  // Labels over their defaults, skipping any given as `undefined`.
-  const text = { ...DEFAULT_LABELS };
-  for (const [key, value] of Object.entries(labels ?? {})) {
-    if (value !== undefined) text[key as keyof PaginationLabels] = value;
-  }
+  const text = useLabels("pagination", DEFAULT_LABELS, labels);
 
   const [uncontrolledPerPage, setUncontrolledPerPage] = useState(defaultPerPage);
   const currentPerPage = Math.max(1, Math.floor(perPage ?? uncontrolledPerPage));
@@ -240,7 +240,7 @@ export function Pagination({
                 size={size}
                 variant={item === current ? "primary" : "tertiary"}
                 label={String(item)}
-                accessibilityLabel={`Page ${item}`}
+                accessibilityLabel={text.page(item)}
                 // Announced as selected, as core's `aria-current="page"`.
                 accessibilityState={{ selected: item === current, disabled }}
                 disabled={disabled}

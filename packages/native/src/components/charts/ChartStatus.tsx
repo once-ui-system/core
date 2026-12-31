@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useWords } from "../../labels/useLabels";
 import { Column } from "../Flex";
 import { Spinner } from "../Spinner";
 import { Text } from "../Text";
@@ -25,18 +26,19 @@ export function ChartStatus({
   loading = false,
   empty = false,
   error = false,
-  emptyState = "No data available for the selected period",
-  errorState = "An error occurred while fetching data",
+  emptyState,
+  errorState,
 }: ChartStatusProps) {
+  const words = useWords("charts");
   if (!loading && !empty && !error) return null;
   return (
     <Column fill center padding="16">
       {loading ? (
         <Spinner size="m" />
       ) : empty ? (
-        message(emptyState, "neutral-weak")
+        message(emptyState === undefined ? words.empty : emptyState, "neutral-weak")
       ) : (
-        message(errorState, "danger-weak")
+        message(errorState === undefined ? words.error : errorState, "danger-weak")
       )}
     </Column>
   );

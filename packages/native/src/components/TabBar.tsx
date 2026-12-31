@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Pressable, type PressableProps, View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { pressHandler } from "./Button";
 import { Dialog } from "./Dialog";
@@ -214,7 +215,7 @@ export interface TabBarMoreProps
  */
 export function TabBarMore({
   places,
-  label = "More",
+  label: labelProp,
   icon = "moreHorizontal",
   title,
   footer,
@@ -225,6 +226,8 @@ export function TabBarMore({
   badge,
   ...item
 }: TabBarMoreProps) {
+  const words = useWords("tabBar");
+  const label = labelProp ?? words.more;
   const [ownOpen, setOwnOpen] = useState(false);
   const open = openProp ?? ownOpen;
   const setOpen = (next: boolean) => {

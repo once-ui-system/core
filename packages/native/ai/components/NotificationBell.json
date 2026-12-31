@@ -6,8 +6,8 @@
  "props": {
   "unreadCount": "number = 0",
   "children": "!ReactNode",
-  "label": "string = \"Notifications\"",
-  "unreadLabel": "(count: number) => string = (count) => `${count} unread`",
+  "label": "string",
+  "unreadLabel": "(count: number) => string",
   "ring": "number | string",
   "variant": "\"secondary\" | \"tertiary\" | \"ghost\" = \"secondary\"",
   "open": "boolean",

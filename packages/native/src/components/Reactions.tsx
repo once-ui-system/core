@@ -9,6 +9,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { DropdownWrapper } from "./DropdownWrapper";
 import { type FlexProps, Row } from "./Flex";
@@ -457,8 +458,8 @@ export const Reactions: RefComponent<ReactionsProps, ViewRef> = forwardRef<ViewR
       size = "m",
       disabled = false,
       renderGlyph,
-      addLabel = "Add reaction",
-      "aria-label": ariaLabel = "Reactions",
+      addLabel: addLabelProp,
+      "aria-label": ariaLabelProp,
       testID,
       ...flex
     },
@@ -466,6 +467,9 @@ export const Reactions: RefComponent<ReactionsProps, ViewRef> = forwardRef<ViewR
   ) {
     const theme = useTheme();
     const reduce = useReduceMotion();
+    const words = useWords("reactions");
+    const addLabel = addLabelProp ?? words.add;
+    const ariaLabel = ariaLabelProp ?? words.group;
     const [ownValue, setOwnValue] = useState<ReactionValue>(defaultValue ?? (multiple ? [] : null));
     const current = value !== undefined ? value : ownValue;
     const selected = toList(current);

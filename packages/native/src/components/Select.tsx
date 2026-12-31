@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 import {
@@ -93,6 +94,15 @@ export function Option({
   );
 }
 
+export interface SelectLabels {
+  /** The search field's label. */
+  search?: string;
+  /** Shown when the search matches nothing, without an `emptyState`. */
+  noResults?: string;
+  /** Accepted for core's labels: the native field has no clear button. */
+  clear?: string;
+}
+
 export interface SelectProps {
   /** Core's field id; accepted so the same JSX works, and passed on as the field's `id`. */
   id?: string;
@@ -123,7 +133,7 @@ export interface SelectProps {
   description?: ReactNode;
   disabled?: boolean;
   /** The search field's words, as in core. */
-  labels?: { search?: string };
+  labels?: SelectLabels;
   /** The spoken name and the sheet's title without a `label`, as a `Field` passes it. */
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -135,6 +145,12 @@ export interface SelectProps {
    */
   testID?: string;
 }
+
+const DEFAULT_LABELS: Required<SelectLabels> = {
+  search: "Search",
+  noResults: "No results",
+  clear: "Clear",
+};
 
 /** Core's `Select`: an `Input`-styled field that opens its options in a bottom sheet. */
 export function Select({
@@ -150,7 +166,7 @@ export function Select({
   placeholder,
   multiple = false,
   searchable = false,
-  emptyState = "No results",
+  emptyState,
   size,
   error,
   errorMessage,
@@ -162,6 +178,7 @@ export function Select({
   style,
   testID,
 }: SelectProps) {
+  const names = useLabels("select", DEFAULT_LABELS, labels);
   const settingLabel = useControlLabel();
   const fill = useControlFill();
   const [open, setOpen] = useControlledValue(openProp, defaultOpen, onOpenChange);
@@ -241,7 +258,7 @@ export function Select({
                 {searchable && (
                   <Row paddingBottom="8">
                     <Input
-                      label={labels?.search ?? "Search"}
+                      label={names.search}
                       value={query}
                       onChangeText={setQuery}
                       size="s"
@@ -257,7 +274,7 @@ export function Select({
                     paddingX="12"
                     paddingY="8"
                   >
-                    {emptyState}
+                    {emptyState === undefined ? names.noResults : emptyState}
                   </Text>
                 ) : (
                   visible.map((o) => (

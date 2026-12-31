@@ -1,12 +1,13 @@
 import { type ReactNode, useEffect, useId, useRef } from "react";
 import { View } from "react-native";
 import Svg, { ClipPath, Defs, Ellipse, G, Path, Rect, Text as SvgText } from "react-native-svg";
+import { useWords } from "../labels/useLabels";
 import { mixColors, toHex } from "../theme/colorScheme";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, flexStyle } from "./Flex";
 import { MascotCube } from "./MascotCube";
 import { BodyDefs, BodyLayers, bodyShape } from "./mascot/body";
-import { mascotLook, SCHEMES, SIZE, STATE_LABEL } from "./mascot/look";
+import { mascotLook, SCHEMES, SIZE } from "./mascot/look";
 import {
   clonePose,
   easePose,
@@ -345,6 +346,7 @@ function FlatMascot({
   ...flex
 }: Omit<MascotProps, "working">) {
   const theme = useTheme();
+  const words = useWords("mascot");
   const reduceMotion = useReduceMotion();
   const time = useFrameTime(!reduceMotion);
   const id = `m${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -424,7 +426,7 @@ function FlatMascot({
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={ariaLabel ?? STATE_LABEL[state]}
+      accessibilityLabel={ariaLabel ?? words[state]}
       {...rest}
       style={[style, { width: px, height: px, flexShrink: 0 }, userStyle]}
     >

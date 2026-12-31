@@ -13,7 +13,7 @@
   "data": "!{ headers: TableHeader[]; rows: ReactNode[][] }",
   "onRowClick": "(rowIndex: number) => void",
   "searchable": "boolean = false",
-  "searchPlaceholder": "string = \"Search...\"",
+  "searchPlaceholder": "string",
   "striped": "boolean = false",
   "hoverable": "boolean = true",
   "compact": "boolean = false",

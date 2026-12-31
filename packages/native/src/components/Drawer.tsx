@@ -10,6 +10,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
 import { Grabber } from "./Grabber";
@@ -98,6 +99,7 @@ export function Drawer({
   testID,
 }: DrawerProps) {
   const theme = useTheme();
+  const words = useWords("overlay");
   const window = useWindowDimensions();
   const reduceMotion = useReduceMotion();
   const progress = useRef(new Animated.Value(open ? 1 : 0)).current;
@@ -238,7 +240,12 @@ export function Drawer({
             )}
           </Column>
           {showClose && (
-            <IconButton icon="close" variant="tertiary" aria-label="Close" onPress={onClosePress} />
+            <IconButton
+              icon="close"
+              variant="tertiary"
+              aria-label={words.close}
+              onPress={onClosePress}
+            />
           )}
         </Row>
       )}
@@ -269,7 +276,12 @@ export function Drawer({
       </ScrollView>
       {flush && showClose && (
         <View style={{ position: "absolute", top: theme.space("12"), right: theme.space("12") }}>
-          <IconButton icon="close" variant="secondary" aria-label="Close" onPress={onClosePress} />
+          <IconButton
+            icon="close"
+            variant="secondary"
+            aria-label={words.close}
+            onPress={onClosePress}
+          />
         </View>
       )}
       {footer && (

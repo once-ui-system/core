@@ -1,4 +1,5 @@
 import { forwardRef, useCallback, useRef, useState } from "react";
+import { useWords } from "../labels/useLabels";
 import { Icon } from "./Icon";
 import { IconButton } from "./IconButton";
 import { Input, type InputProps } from "./Input";
@@ -18,9 +19,11 @@ export const SearchInput: RefComponent<SearchInputProps, TextInputRef> = forward
   TextInputRef,
   SearchInputProps
 >(function SearchInput(
-  { placeholder = "Search", onChangeText, onClear, suffix, testID, ...props },
+  { placeholder: placeholderProp, onChangeText, onClear, suffix, testID, ...props },
   ref,
 ) {
+  const words = useWords("searchInput");
+  const placeholder = placeholderProp ?? words.placeholder;
   // Tracked when uncontrolled too, so the clear button knows when to show.
   const [typed, setTyped] = useState(props.defaultValue ?? "");
   const value = props.value ?? typed;
@@ -57,7 +60,7 @@ export const SearchInput: RefComponent<SearchInputProps, TextInputRef> = forward
             variant="ghost"
             size="s"
             icon="close"
-            aria-label="Clear search"
+            aria-label={words.clear}
             testID={testID ? `${testID}-clear` : undefined}
             disabled={props.disabled}
             onPress={() => {

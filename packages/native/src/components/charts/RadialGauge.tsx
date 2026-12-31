@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import Svg, { Line } from "react-native-svg";
+import { useWords } from "../../labels/useLabels";
 import { useTheme } from "../../theme/ThemeProvider";
 import { Column, type FlexProps, Row } from "../Flex";
 import { Text } from "../Text";
@@ -57,10 +58,11 @@ export function RadialGauge({
   tone,
   hueRange,
   color = "contrast",
-  "aria-label": ariaLabel = "Gauge",
+  "aria-label": ariaLabel,
   ...flex
 }: RadialGaugeProps) {
   const theme = useTheme();
+  const words = useWords("charts");
   const paint = useDataColor()(color);
   const ramp = resolveHueRange(tone, hueRange);
   const ticks = Math.max(0, (line?.count ?? 48) - edgePad * 2);
@@ -79,7 +81,7 @@ export function RadialGauge({
       fillWidth
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={ariaLabel}
+      accessibilityLabel={ariaLabel ?? words.gauge}
       accessibilityValue={{
         min: 0,
         max: 100,

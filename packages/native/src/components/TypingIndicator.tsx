@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { Animated, Easing } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, Row } from "./Flex";
 import { nativeDriver, useReduceMotion } from "./motion";
@@ -69,18 +70,19 @@ function Dot({ index, still }: { index: number; still: boolean }) {
  */
 export function TypingIndicator({
   label,
-  "aria-label": ariaLabel = "Typing",
+  "aria-label": ariaLabel,
   bubble = true,
   ...flex
 }: TypingIndicatorProps) {
   const still = useReduceMotion();
+  const words = useWords("chat");
   return (
     <Row
       gap="8"
       vertical="center"
       accessible
       accessibilityRole="text"
-      accessibilityLabel={typeof label === "string" ? label : ariaLabel}
+      accessibilityLabel={typeof label === "string" ? label : (ariaLabel ?? words.typing)}
       accessibilityLiveRegion="polite"
       {...flex}
     >

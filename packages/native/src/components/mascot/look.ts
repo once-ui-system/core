@@ -4,18 +4,9 @@
  * same way.
  */
 import type { MascotLook } from "../Mascot";
-import type { MascotState } from "./pose";
 
 export const SIZE = { s: 32, m: 48, l: 96, xl: 160 } as const;
 export const SCHEMES = new Set(["brand", "accent", "neutral"]);
-
-export const STATE_LABEL: Record<MascotState, string> = {
-  idle: "Assistant",
-  listening: "Assistant, listening",
-  thinking: "Assistant, thinking",
-  speaking: "Assistant, speaking",
-  sleeping: "Assistant, asleep",
-};
 
 /* A small deterministic generator, so a seed always gives the same character. */
 function random(seed: string | number) {

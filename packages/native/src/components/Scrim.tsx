@@ -1,4 +1,5 @@
 import { Animated, Pressable } from "react-native";
+import { useWords } from "../labels/useLabels";
 import type { OnceTheme } from "../theme/theme";
 
 /**
@@ -22,6 +23,7 @@ export function Scrim({
   /** Leave out when a tap on the scrim should do nothing. */
   onPress?: () => void;
 }) {
+  const words = useWords("overlay");
   return (
     <Animated.View
       style={{
@@ -35,7 +37,7 @@ export function Scrim({
       }}
     >
       <Pressable
-        accessibilityLabel="Close"
+        accessibilityLabel={words.close}
         accessible={!!onPress}
         onPress={onPress}
         style={{ flex: 1 }}

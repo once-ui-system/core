@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { Tone } from "../types";
 import { Column, Row } from "./Flex";
@@ -45,6 +46,7 @@ export function Feedback({
   testID,
 }: FeedbackProps) {
   const theme = useTheme();
+  const words = useWords("feedback");
   return (
     <Row
       fillWidth
@@ -87,8 +89,8 @@ export function Feedback({
                     icon="close"
                     size="m"
                     variant="ghost"
-                    tooltip="Hide"
-                    aria-label="Close alert"
+                    tooltip={words.hide}
+                    aria-label={words.close}
                     onPress={onClose}
                   />
                 )}

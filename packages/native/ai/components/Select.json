@@ -16,13 +16,13 @@
   "placeholder": "string",
   "multiple": "boolean = false",
   "searchable": "boolean = false",
-  "emptyState": "ReactNode = \"No results\"",
+  "emptyState": "ReactNode",
   "size": "TShirtSizes",
   "error": "boolean",
   "errorMessage": "ReactNode",
   "description": "ReactNode",
   "disabled": "boolean",
-  "labels": "{ search?: string }",
+  "labels": "SelectLabels",
   "accessibilityLabel": "string",
   "accessibilityHint": "string",
   "style": "ViewStyle",
@@ -32,6 +32,7 @@
  "types": {
   "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
   "OptionProps": "Option props",
+  "SelectLabels": "{ search?: string; noResults?: string; clear?: string }",
   "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\""
  }
 }

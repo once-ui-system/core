@@ -59,7 +59,12 @@ export function BarChart({
   const [selected, setSelected] = useState<number | null>(null);
   const resolved = resolveSeries(data, series);
   const rows = filterByDate(data, resolved.xKey, date);
-  const bars = resolved.series.map((s) => ({ key: s.key, color: toColor(s.color) }));
+  const bars = resolved.series.map((s) => ({
+    key: s.key,
+    label: s.label,
+    color: toColor(s.color),
+    write: s.format === undefined ? write : chartFormatter(s.format, locale),
+  }));
   const ticks = niceTicks(
     ...extent(
       rows,
@@ -73,7 +78,7 @@ export function BarChart({
       title={title}
       description={description}
       legend={legend}
-      legendItems={bars.map((b) => ({ value: b.key, color: b.color }))}
+      legendItems={bars.map((b) => ({ value: b.label, color: b.color }))}
       variant={variant}
       loading={loading}
       error={error}
@@ -156,7 +161,7 @@ export function BarChart({
                 xs={xs}
                 labels={rows.map(
                   (row, i) =>
-                    `${labels[i]}: ${bars.map((b) => `${b.key} ${describeValue(row[b.key], write)}`).join(", ")}`,
+                    `${labels[i]}: ${bars.map((b) => `${b.label} ${describeValue(row[b.key], b.write)}`).join(", ")}`,
                 )}
                 selected={selected !== null && selected < rows.length ? selected : null}
                 onSelect={setSelected}
@@ -164,13 +169,12 @@ export function BarChart({
                   selected !== null &&
                   rows[selected] && (
                     <DataTooltip
-                      formatValue={write}
                       label={labels[selected]}
                       variant={variant}
                       payload={bars.map((b) => ({
-                        name: b.key,
+                        name: b.label,
                         color: b.color,
-                        value: rows[selected][b.key],
+                        value: describeValue(rows[selected][b.key], b.write),
                       }))}
                     />
                   )

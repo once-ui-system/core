@@ -1,4 +1,5 @@
 import { Image, View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { ColorScheme, Schemes, Tone, TShirtSizes } from "../types";
 import { Icon, type IconName } from "./Icon";
@@ -67,6 +68,7 @@ export function Avatar({
   testID,
   style,
 }: AvatarProps) {
+  const words = useWords("avatar");
   const theme = useTheme();
   const scale = size in SIZES ? (size as TShirtSizes) : undefined;
   // A t-shirt size follows the device's rem, as core's classes do; a number is px.
@@ -87,7 +89,7 @@ export function Avatar({
       // One element for screen readers, read out by its label.
       accessible
       accessibilityRole="image"
-      accessibilityLabel={value ? `Avatar ${value}` : "Avatar"}
+      accessibilityLabel={words.name(value)}
       testID={testID}
       style={[{ width: outer, height: outer }, style]}
     >

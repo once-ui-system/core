@@ -83,12 +83,7 @@ export function StatTile({
       <Column gap="4" fillWidth>
         <Row gap="8" vertical="end" wrap>
           {loading ? (
-            <Skeleton
-              shape="line"
-              width={small ? 64 : 96}
-              height={small ? 24 : 32}
-              aria-label="Loading"
-            />
+            <Skeleton shape="line" width={small ? 64 : 96} height={small ? 24 : 32} />
           ) : (
             <Text
               textVariant={small ? "heading-strong-l" : "display-strong-xs"}

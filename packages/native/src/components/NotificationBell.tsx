@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef } from "react";
 import { Animated, useWindowDimensions, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Drawer } from "./Drawer";
 import { IconButton } from "./IconButton";
@@ -33,8 +34,8 @@ export interface NotificationBellProps {
 export function NotificationBell({
   unreadCount = 0,
   children,
-  label = "Notifications",
-  unreadLabel = (count) => `${count} unread`,
+  label: labelProp,
+  unreadLabel,
   ring,
   variant = "secondary",
   open: openProp,
@@ -42,6 +43,8 @@ export function NotificationBell({
   testID,
 }: NotificationBellProps) {
   const theme = useTheme();
+  const words = useWords("notificationBell");
+  const label = labelProp ?? words.label;
   const window = useWindowDimensions();
   const reduceMotion = useReduceMotion();
   const [open, setOpen] = useControlledValue(openProp, false, onOpenChange);
@@ -73,7 +76,9 @@ export function NotificationBell({
           <IconButton
             icon="bell"
             variant={variant}
-            aria-label={unreadCount > 0 ? `${label}, ${unreadLabel(unreadCount)}` : label}
+            aria-label={
+              unreadCount > 0 ? `${label}, ${(unreadLabel ?? words.unread)(unreadCount)}` : label
+            }
             aria-expanded={open}
             onPress={() => setOpen(true)}
             testID={testID}

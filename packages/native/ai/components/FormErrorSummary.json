@@ -7,7 +7,7 @@
  ],
  "props": {
   "errors": "!FormErrorItem[] | Record<string, ReactNode>",
-  "title": "string = \"Check the highlighted fields\"",
+  "title": "string",
   "autoFocus": "boolean = true",
   "span": "number"
  },
