@@ -35,6 +35,8 @@ export interface PieChartProps<T extends object = DataPoint> extends Omit<ChartP
    */
   gap?: number;
   cornerRadius?: number;
+  /** Draws the slices and the legend largest first. Each row keeps its colour. */
+  sort?: boolean;
 }
 
 const PieChart = ({
@@ -55,6 +57,7 @@ const PieChart = ({
   ring = { inner: 0, outer: 80 },
   gap = 2,
   cornerRadius = 4,
+  sort = false,
   dataKey = "value",
   nameKey = "name",
   valueFormat,
@@ -178,6 +181,7 @@ const PieChart = ({
             ring={ring}
             gap={gap}
             cornerRadius={cornerRadius}
+            sort={sort}
             origo={origo}
             gradientId={getGradientId}
           />

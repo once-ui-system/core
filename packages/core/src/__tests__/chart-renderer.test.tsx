@@ -18,6 +18,7 @@ import {
   roundedRect,
   roundedSectorPath,
   sectorPath,
+  sliceSweeps,
   stackSeries,
   thinTicks,
 } from "../modules/data/utils/scale";
@@ -361,5 +362,53 @@ describe("the grid under a legend", () => {
   it("keeps the vertical lines out of a top legend's room", () => {
     expect(tops("top-left")).toContain(40);
     expect(tops("bottom-left")).not.toContain(40);
+  });
+});
+
+describe("PieChart's small slices and order", () => {
+  it("gives a tiny share the least width and takes it off the others", () => {
+    const [a, b, c] = sliceSweeps([700, 297, 3], 4);
+    expect(c).toBe(4);
+    expect(a + b + c).toBeCloseTo(360);
+    expect(a / b).toBeCloseTo(700 / 297);
+    expect(sliceSweeps([3, 1, 0], 4)).toEqual([270, 90, 0]);
+    expect(sliceSweeps([5, 0], 4)).toEqual([360, 0]);
+    // no room for everyone: exact shares
+    expect(sliceSweeps([1, 3], 200)).toEqual([90, 270]);
+  });
+
+  const rows = [
+    { name: "Tiny", value: 3 },
+    { name: "Big", value: 700 },
+    { name: "Middle", value: 297 },
+  ];
+  const slices = (sort: boolean) => {
+    const { container, unmount } = render(
+      <Providers>
+        <PieChart
+          series={{ key: "value" }}
+          ring={{ inner: 60, outer: 80 }}
+          data={rows}
+          sort={sort}
+        />
+      </Providers>,
+    );
+    const drawn = [...container.querySelectorAll("svg > path")].map((p) => ({
+      d: p.getAttribute("d"),
+      color: p.getAttribute("stroke"),
+    }));
+    unmount();
+    return drawn;
+  };
+
+  it("draws the tiny slice in a ring", () => {
+    const drawn = slices(false);
+    expect(drawn).toHaveLength(3);
+    for (const slice of drawn) expect(slice.d).toBeTruthy();
+  });
+
+  it("sorts largest first and keeps each row's colour", () => {
+    const [tiny, big, middle] = slices(false).map((s) => s.color);
+    expect(slices(true).map((s) => s.color)).toEqual([big, middle, tiny]);
   });
 });

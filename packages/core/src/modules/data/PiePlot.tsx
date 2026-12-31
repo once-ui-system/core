@@ -11,7 +11,7 @@ import type { ChartProps, ChartVariant, DataPoint, DateConfig } from "./interfac
 import { Legend } from "./Legend.js";
 import { getDistributedColor } from "./utils/colorDistribution.js";
 import { placeTooltip } from "./utils/placeTooltip.js";
-import { roundedSectorPath, sectorPath } from "./utils/scale.js";
+import { roundedSectorPath, sectorPath, sliceSweeps } from "./utils/scale.js";
 
 export interface PiePlotProps {
   id: string;
@@ -30,6 +30,7 @@ export interface PiePlotProps {
   ring: { inner: number; outer: number };
   gap?: number;
   cornerRadius?: number;
+  sort?: boolean;
   origo: { x: number; y: number };
   gradientId: (colorKey: string) => string;
 }
@@ -52,6 +53,7 @@ export function PiePlot({
   ring,
   gap = 0,
   cornerRadius = 0,
+  sort = false,
   origo,
   gradientId,
 }: PiePlotProps) {
@@ -75,14 +77,25 @@ export function PiePlot({
     const v = row[dataKey];
     return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0;
   };
-  const total = rows.reduce((sum, row, i) => sum + (hidden.includes(i) ? 0 : sizeOf(row)), 0);
+  // Sorted here and not in the data: each row keeps its index, and so its colour.
+  const slices = rows.map((row, i) => ({ row, i }));
+  if (sort) slices.sort((a, b) => sizeOf(b.row) - sizeOf(a.row));
+  // Wide enough for 2px of slice beside its gap at a ring's inner edge.
+  const across = inner > 0 ? gap / 2 + 1 : 1;
+  const thinnest = (Math.asin(Math.min(1, across / (inner || outer || 1))) * 360) / Math.PI;
+  const sweeps = sliceSweeps(
+    slices.map(({ row, i }) => (hidden.includes(i) ? 0 : sizeOf(row))),
+    thinnest,
+  );
   let angle = 0;
-  const sectors = rows.map((row, i) => {
-    const sweep = hidden.includes(i) || !total ? 0 : (sizeOf(row) / total) * 360;
+  const sectors = slices.map(({ row, i }, at) => {
+    const sweep = sweeps[at];
     const start = angle;
     angle += sweep;
     return { row, i, start, sweep, color: cssColor(colorKey(row, i), "data-") };
   });
+
+  const activeSector = active ? sectors.find((s) => s.i === active.index) : undefined;
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const shown = sectors.filter((s) => s.sweep > 0).map((s) => s.i);
@@ -103,8 +116,8 @@ export function PiePlot({
   useLayoutEffect(() => {
     const el = tooltipRef.current;
     const box = ref.current;
-    if (!el || !box || !active) return;
-    const s = sectors[active.index];
+    if (!el || !box || !active || !activeSector) return;
+    const s = activeSector;
     const mid = (-(s.start + s.sweep / 2) * Math.PI) / 180;
     const r = (inner + outer) / 2;
     const scale = Math.min(box.clientWidth / W, box.clientHeight / H) || 1;
@@ -119,7 +132,6 @@ export function PiePlot({
     setActive({ index, x: event.clientX - box.left, y: event.clientY - box.top });
   };
 
-  const activeSector = active ? sectors[active.index] : undefined;
   const legendTop = legend.position.startsWith("top");
 
   return (
@@ -210,16 +222,16 @@ export function PiePlot({
           }}
         >
           <Legend
-            payload={rows.map((row) => ({ value: row[nameKey] }))}
+            payload={slices.map(({ row }) => ({ value: row[nameKey] }))}
             variant={variant}
             position={legend.position}
             direction={legend.direction}
             labels="none"
-            colors={rows.map((row, i) => cssColor(colorKey(row, i), "data-"))}
-            hidden={rows.map((_, i) => hidden.includes(i))}
+            colors={sectors.map((s) => s.color)}
+            hidden={slices.map(({ i }) => hidden.includes(i))}
             onHiddenChange={
               rows.length > 1
-                ? (next) => setHidden(rows.map((_, i) => i).filter((i) => next[i]))
+                ? (next) => setHidden(slices.filter((_, at) => next[at]).map(({ i }) => i))
                 : undefined
             }
           />
