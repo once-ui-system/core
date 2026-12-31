@@ -136,7 +136,8 @@ const SLICE_MEDIAN = 800;
 // +1_000 (31 Dec 2026): AppPageHeader and AppPageActions, see SLICE_MAX.
 // +2_800 (30 Dec 2026): the `typography` config and its types, in
 // ThemeProvider's, ThemeInit's and StyleScope's slices.
-const SLICE_TOTAL = 372_000;
+// +700 (31 Dec 2026): SoundProvider and SoundSettings.
+const SLICE_TOTAL = 372_700;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -170,7 +171,8 @@ describe("ai harness byte budgets", () => {
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
     // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
     // 5,450 (31 Dec 2026): AppPageHeader and AppPageActions.
-    expect(over(path.join(AI, "index.md"), 5_450)).toBeNull();
+    // 5,500 (31 Dec 2026): SoundProvider and SoundSettings.
+    expect(over(path.join(AI, "index.md"), 5_500)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

@@ -984,6 +984,16 @@
     "tags": ["provider", "next"],
     "pairsWith": ["LayoutProvider"]
   },
+  "SoundProvider": {
+    "purpose": "Optional sounds for messages, notifications, success and errors, off until a person turns them on",
+    "tags": ["provider", "feedback"],
+    "pairsWith": ["SoundSettings", "NotificationBell", "ToastProvider"]
+  },
+  "SoundSettings": {
+    "purpose": "Settings rows for sounds: a switch and a volume",
+    "tags": ["settings", "form"],
+    "pairsWith": ["SoundProvider", "Setting"]
+  },
   "NotificationBell": {
     "purpose": "A header's bell with an unread dot that opens a NotificationPanel beside it, or as a swipe-down bottom sheet on a phone",
     "tags": ["navigation", "feedback"],

@@ -104,6 +104,7 @@ describe("the 3.0 exports map", () => {
       "./map",
       "./agent",
       "./scene",
+      "./sounds",
       "./mdx",
       "./richtext",
       "./catalog",

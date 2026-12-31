@@ -243,6 +243,7 @@ export const fr: LocaleLabels = {
     cancelled: ({ item, position, total }) =>
       `Annulé. ${item} est revenu en ${position} sur ${total}.`,
   },
+  soundSettings: { sounds: "Sons", volume: "Volume" },
   table: {
     selectAll: "Sélectionner toutes les lignes",
     selectRow: "Sélectionner la ligne",
