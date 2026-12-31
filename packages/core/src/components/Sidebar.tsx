@@ -17,6 +17,8 @@ import type { IconName } from "../icons.js";
 import { isRtl, readingKey } from "../internal/direction.js";
 import { isApplePlatform, labelCombo } from "../internal/hotkeys.js";
 import { useLabels } from "../internal/localeLabels.js";
+import { prefersReducedMotionNow } from "../internal/reducedMotion.js";
+import { useScrollFade } from "../internal/scrollFade.js";
 import { SidebarRailContext } from "../internal/sidebarRail.js";
 import { useControllableState } from "../internal/useControllableState.js";
 import { useHoverExpand } from "../internal/useHoverExpand.js";
@@ -24,6 +26,7 @@ import classNames from "../utils/cx.js";
 import { serializeSidebarCookie, sidebarCookieName } from "../utils/sidebarCookie.js";
 import { Column } from "./Column.js";
 import { Drawer } from "./Drawer.js";
+import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
 import styles from "./Sidebar.module.scss";
 
@@ -562,19 +565,47 @@ function SidebarHeader({ className, ...column }: React.ComponentProps<typeof Col
 
 SidebarHeader.displayName = "SidebarHeader";
 
-/** The middle of a Sidebar, usually a Nav. It takes the space left and scrolls on its own. */
-function SidebarContent({ className, ...column }: React.ComponentProps<typeof Column>) {
+/**
+ * The middle of a Sidebar, usually a Nav. It takes the space left and scrolls
+ * on its own. While there is more that way its edge fades, and a small arrow at
+ * the bottom scrolls on.
+ */
+function SidebarContent({ ref, className, ...column }: React.ComponentProps<typeof Column>) {
+  const fadeRef = useScrollFade<HTMLDivElement>(ref as React.Ref<HTMLDivElement>);
   return (
-    <Column
-      fillWidth
-      flex={1}
-      paddingX="8"
-      paddingY="4"
-      gap="4"
-      // The thin Once UI scrollbar, as Textarea uses, not the browser's own.
-      className={classNames(styles.content, "scrollbar-minimal", className)}
-      {...column}
-    />
+    <>
+      <Column
+        ref={fadeRef}
+        fillWidth
+        flex={1}
+        paddingX="8"
+        paddingY="4"
+        gap="4"
+        // The thin Once UI scrollbar, as Textarea uses, not the browser's own.
+        className={classNames(styles.content, "scrollbar-minimal", className)}
+        {...column}
+      />
+      {/* A pointer's way down the list. Keys and screen readers reach every row
+          without it, so it stays out of their way. */}
+      <div className={styles.more} aria-hidden="true">
+        <button
+          type="button"
+          tabIndex={-1}
+          className={styles.moreButton}
+          // Focus stays where it was, not on a button the keyboard can't reach.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={(event) => {
+            const list = event.currentTarget.parentElement?.previousElementSibling;
+            list?.scrollBy({
+              top: list.clientHeight * 0.8,
+              behavior: prefersReducedMotionNow() ? "auto" : "smooth",
+            });
+          }}
+        >
+          <Icon name="chevronDown" size="xs" />
+        </button>
+      </div>
+    </>
   );
 }
 

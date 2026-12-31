@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Changed
+
+- `SidebarContent` shows when its list goes on: the edge fades while there is more above or below, and a small arrow at the bottom scrolls on. On a short window a sidebar could end exactly between two rows and look complete. Every `Sidebar` and blocks' `AppShell` get it without a prop.
+
 ## [3.12.1] - 2026-12-31
 
 Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.
