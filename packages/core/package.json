@@ -602,6 +602,10 @@
       "types": "./dist/modules/scene/index.d.ts",
       "default": "./dist/modules/scene/index.js"
     },
+    "./sounds": {
+      "types": "./dist/modules/sounds/index.d.ts",
+      "default": "./dist/modules/sounds/index.js"
+    },
     "./mdx": {
       "types": "./dist/modules/mdx/index.d.ts",
       "default": "./dist/modules/mdx/index.js"

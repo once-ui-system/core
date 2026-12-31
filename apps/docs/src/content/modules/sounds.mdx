@@ -1,0 +1,69 @@
+---
+title: "Sounds"
+summary: "Optional sounds for messages, notifications, success and errors: off until a person turns them on, quiet about what is on screen, and played by one tab only."
+updatedAt: "2026-12-31"
+github: "modules/sounds/SoundProvider.tsx"
+docs: "once-ui/modules/sounds.mdx"
+navLabel: "Sounds"
+navIcon: "bell"
+navTag: "New"
+navTagVariant: "cyan"
+---
+
+A sound earns its place when someone waits for something in another tab: a message, a new order, a finished answer. Sounds are off until a person turns them on, and the files (about 46 KB) load only then.
+
+<SoundsExample />
+
+## Set up
+
+Put `SoundProvider` around the signed-in app and `SoundSettings` in its settings. The choice is kept in the browser. If several people sign in on one computer, add the person's id to `storageKey`.
+
+```tsx
+import { SoundProvider, SoundSettings } from "@once-ui-system/core/sounds";
+
+<SoundProvider storageKey={`fjell-sounds-${user.id}`}>{children}</SoundProvider>;
+
+// In settings
+<SoundSettings />;
+```
+
+## Play a sound
+
+Call `play` for every event and let the rules decide. It is safe to call while sounds are off.
+
+```tsx
+const { play } = useSounds();
+
+play("notification", { id: order.id });
+play("message", { id: message.id, about: conversation.id });
+```
+
+- `id` is the event's own id. A second tab, or a second poll, stays quiet about it.
+- `about` is what it belongs to. Name what is on screen with `useSoundViewing`, and `play` stays quiet about it while that window is in focus:
+
+```tsx
+useSoundViewing(conversation.id);
+```
+
+- Messages and notifications within two seconds of each other make one sound. `success` and `error` are counted on their own.
+
+`play` answers with what happened: `played`, `off`, `viewing`, `merged`, `repeat`, `blocked` or `failed`.
+
+## Your own sounds
+
+`sounds` takes a file by name, in place of the four built-in ones or beside them. `false` keeps one silent.
+
+```tsx
+<SoundProvider sounds={{ message: "/sounds/ping.mp3", order: "/sounds/till.mp3", success: false }}>
+```
+
+## What browsers allow
+
+- A page may play sound only after a click or a key press on it. Until then `play` answers `blocked`, and leaves the event to another tab that may.
+- Phones pause pages in the background, and an iPhone in silent mode stays silent.
+
+So a sound comes on top of something visible, such as a [NotificationBell](/apps/notificationCenter), and never replaces it.
+
+## Credits
+
+The built-in sounds come from SFX Kit by Wyzowl, released under CC0.

@@ -13,13 +13,14 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
-Your own type scale from the config, and three new props on `Text` and `Heading`. Nothing changes by default.
+Your own type scale from the config, and three new props on `Text` and `Heading`, and optional sounds for messages and notifications. Nothing changes by default.
 
 ### Added
 
 - `style.typography` in the config, and in a `StyleScope`'s `config`: weight, size, line height and letter spacing per text style (`display.xl`, `body.m`), with `m` and `s` for narrower screens. `ThemeInit` renders it on the server.
 - `Text` and `Heading` take `letterSpacing` (a step such as `"wide"`, or a length), `uppercase` and `maxWidth` (`"65ch"`).
 - foundations: letter spacing is a variable, `--letter-spacing-<family>-<size>`, with six named steps. `--font-display-weight-<weight>` changes display type alone; `--font-weight-display-<weight>` stays every family's fallback. `code` can have its own `--font-size-code-<size>` and `--line-height-code-<size>`.
+- Optional sounds, from the new entry `@once-ui-system/core/sounds`: `SoundProvider`, `useSounds`, `useSoundViewing` and `SoundSettings`, with four short sounds (message, notification, success, error) or your own files. Off until a person turns them on, and nothing loads before. They stay quiet about the conversation on screen, several at once make one sound, and only one tab plays.
 
 ### Changed
 

@@ -133,7 +133,8 @@ const SLICE_MEDIAN = 800;
 // words of the phone slots in Customize sidebar.
 // +2_800 (30 Dec 2026): the `typography` config and its types, in
 // ThemeProvider's, ThemeInit's and StyleScope's slices.
-const SLICE_TOTAL = 371_000;
+// +700 (31 Dec 2026): SoundProvider and SoundSettings.
+const SLICE_TOTAL = 371_700;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -166,7 +167,8 @@ describe("ai harness byte budgets", () => {
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
     // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
-    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
+    // 5,450 (31 Dec 2026): SoundProvider and SoundSettings.
+    expect(over(path.join(AI, "index.md"), 5_450)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

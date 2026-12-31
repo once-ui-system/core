@@ -15,6 +15,7 @@
     "calendar": 11,
     "richTextEditor": 12,
     "mediaLibrary": 13,
-    "runtimeCatalog": 14
+    "sounds": 14,
+    "runtimeCatalog": 15
   }
 }
