@@ -33,6 +33,7 @@ Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app 
 
 ### Fixed
 
+- blocks' `useSettingsDialog`: Next.js's `useSearchParams` follows the URL when the dialog opens, switches section or closes. It kept the old `?settings=`, so an app that syncs the dialog with its router could not close it.
 - `ToggleButton` and `NavItem` inside a `Kbar` trigger no longer put a button inside a button.
 - blocks' `AuthFlow`: Enter in the password field signs in. It opened "Forgot password?" instead.
 - Buttons that components draw themselves no longer submit the form around them: `NumberInput`'s steppers, `DatePicker`'s arrows, the clear buttons in `Select` and `ColorInput`, the close button of a `Dialog`, and the rest. Your own `Button` or `IconButton` with an `onClick` and no `type` still submits, like a native button, and now warns about it in development.
