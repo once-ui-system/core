@@ -1,0 +1,25 @@
+{
+ "name": "SoundProvider",
+ "group": "sounds",
+ "importFrom": "@once-ui-system/core/sounds",
+ "props": {
+  "children": "ReactNode",
+  "sounds": "SoundSources",
+  "storageKey": "string = once-ui-sounds"
+ },
+ "tags": [
+  "provider",
+  "feedback"
+ ],
+ "pairsWith": [
+  "SoundSettings",
+  "NotificationBell",
+  "ToastProvider"
+ ],
+ "mixinsRef": [],
+ "types": {
+  "SoundSources": {
+   "[key: string]": "string | false | undefined"
+  }
+ }
+}

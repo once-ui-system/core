@@ -629,6 +629,20 @@
    "signature": "(callback: (frame: SceneFrame) => void) => void",
    "doc": "Runs `callback` before every frame, for animation: spin a part, follow a value."
   },
+  "useSounds": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "kind": "hook",
+   "signature": "() => SoundContextValue",
+   "doc": "The person's choice, and `play`."
+  },
+  "useSoundViewing": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "kind": "hook",
+   "signature": "(about: string | null | undefined) => void",
+   "doc": "Marks what is on screen, such as the open conversation: `play` stays quiet about it, in every tab, while this window is visible and in focus."
+  },
   "addDays": {
    "group": "calendar",
    "importFrom": "@once-ui-system/core/calendar",
@@ -3949,6 +3963,10 @@
    "usage": "string",
    "trialDays": "number"
   },
+  "PlayOptions": {
+   "id": "string",
+   "about": "string"
+  },
   "PortPoint": {
    "normal": "!CanvasPoint",
    "x": "!number",
@@ -4350,6 +4368,29 @@
    "list": "!string",
    "index": "!number"
   },
+  "SoundContextValue": {
+   "play": "!(name: SoundName | (string & {}), options?: PlayOptions) => Promise<SoundResult>",
+   "sample": "!(name?: SoundName | (string & {})) => Promise<SoundResult>",
+   "setOn": "!(on: boolean) => void",
+   "setVolume": "!(volume: number) => void",
+   "on": "!boolean",
+   "volume": "!number"
+  },
+  "SoundName": [
+   "error",
+   "success",
+   "message",
+   "notification"
+  ],
+  "SoundResult": [
+   "off",
+   "failed",
+   "played",
+   "viewing",
+   "merged",
+   "repeat",
+   "blocked"
+  ],
   "SpanSegment": {
    "event": "!CalendarEventBase",
    "startIndex": "!number",
