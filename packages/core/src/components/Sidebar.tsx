@@ -77,6 +77,8 @@ interface SidebarContextValue {
 }
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
+/** The provider's `mobileBelow`, for the frame's first paint. */
+const MobileBelowContext = createContext<SidebarProviderOptions["mobileBelow"]>(false);
 
 /**
  * The sidebar's state, for a control outside it: a toggle in the top bar, a
@@ -239,7 +241,11 @@ function SidebarProvider({
     ],
   );
 
-  return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
+  return (
+    <SidebarContext.Provider value={value}>
+      <MobileBelowContext.Provider value={mobileBelow}>{children}</MobileBelowContext.Provider>
+    </SidebarContext.Provider>
+  );
 }
 
 SidebarProvider.displayName = "SidebarProvider";
@@ -359,6 +365,7 @@ function SidebarFrame({
   ...column
 }: SidebarProps) {
   const sidebar = useSidebar();
+  const mobileBelow = useContext(MobileBelowContext);
   const {
     collapsed: folded,
     setCollapsed,
@@ -515,7 +522,13 @@ function SidebarFrame({
       fillHeight
       data-state={state}
       data-resizing={resizing ? "" : undefined}
-      className={classNames(styles.sidebar, className)}
+      // The server can't know the screen, so its HTML holds the sidebar for
+      // phones too. CSS hides it there until the script turns it into a drawer.
+      className={classNames(
+        styles.sidebar,
+        mobileBelow && styles[`below-${mobileBelow}`],
+        className,
+      )}
       style={frameStyle}
       {...column}
     >
