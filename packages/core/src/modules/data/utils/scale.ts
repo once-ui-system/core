@@ -304,6 +304,29 @@ export function roundedSectorPath(
   }
 }
 
+/**
+ * Each value's share of a full turn, in degrees, with none above zero under
+ * `min`: a 0.3% slice still shows. What the small ones gain comes off the
+ * others in proportion. When `min` can't fit for all, the shares stay exact.
+ */
+export function sliceSweeps(values: number[], min: number): number[] {
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+  const total = sum(values);
+  if (!total) return values.map(() => 0);
+  const small = new Set<number>();
+  for (;;) {
+    const rest = sum(values.filter((_, i) => !small.has(i)));
+    const room = 360 - small.size * min;
+    if (room <= 0 || !rest) return values.map((v) => (v / total) * 360);
+    const sweeps = values.map((v, i) => (small.has(i) ? min : (v / rest) * room));
+    const under = sweeps.findIndex((s, i) => s > 0 && s < min && !small.has(i));
+    if (under < 0) return sweeps;
+    sweeps.forEach((s, i) => {
+      if (s > 0 && s < min) small.add(i);
+    });
+  }
+}
+
 // Curves: copied from packages/native/src/components/charts/scale.ts.
 
 const f = (n: number) => Number(n.toFixed(2));

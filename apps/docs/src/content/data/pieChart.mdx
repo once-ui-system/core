@@ -130,6 +130,13 @@ slices, the look before 3.1. A full pie (`inner: 0`) ignores them.
   ]}
 />
 
+### Small slices and order
+
+A value above zero always shows: a share too small to draw gets a slice 2px
+wide, and the others give up that room between them. The tooltip keeps the real
+number. `sort` draws the slices and the legend largest first, and each row keeps
+the colour it had in your data.
+
 ## Naming the slices
 
 A pie reads two fields per row: the number that sizes the slice and the string
@@ -177,6 +184,7 @@ crowded against it.
     ring: "Inner and outer radius as percentages. inner: 0 is a solid pie.",
     gap: "Room between a ring's slices, in px. Default 2; a full pie ignores it.",
     cornerRadius: "How much a ring's slices round their corners, in px. Default 4; 0 for square.",
+    sort: "Draw the slices and the legend largest first. Colours stay with their rows.",
     dataKey: "Field holding the number that sizes each slice.",
     nameKey: "Field holding the slice label.",
     origo: "Centre of the pie within the panel, as percentages.",
