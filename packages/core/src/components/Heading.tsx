@@ -13,7 +13,7 @@ import type {
 } from "../interfaces.js";
 import type { ColorScheme, ColorWeight, TextVariant } from "../types.js";
 import classNames from "../utils/cx.js";
-import { textClasses, withWeight } from "../utils/layoutClasses.js";
+import { textClasses, textFormat, withWeight } from "../utils/layoutClasses.js";
 import { leafLayout } from "../utils/leafLayout.js";
 
 type HeadingProps<T extends ElementType = "h1"> = TextProps<T> &
@@ -54,6 +54,9 @@ const Heading: HeadingComponent = function Heading<T extends ElementType = "h1">
   onSolid,
   align,
   wrap = "balance",
+  letterSpacing,
+  uppercase,
+  maxWidth,
   margin,
   marginLeft,
   marginRight,
@@ -134,6 +137,7 @@ const Heading: HeadingComponent = function Heading<T extends ElementType = "h1">
   const combinedClasses = classNames(
     ...classes,
     ...text.classes,
+    maxWidth !== undefined && "text-measure",
     colorClass,
     className,
     truncate && "truncate",
@@ -150,6 +154,7 @@ const Heading: HeadingComponent = function Heading<T extends ElementType = "h1">
 
   const combinedStyle = {
     ...text.style,
+    ...textFormat(letterSpacing, uppercase, maxWidth),
     ...layout.style,
     ...style,
   };

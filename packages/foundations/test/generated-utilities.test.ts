@@ -310,14 +310,46 @@ describe("generated utilities", () => {
   });
 
   it("tracks display type tighter as it grows, and only display", () => {
-    const css = readFileSync(join(ROOT, "scss/styles/typography.generated.scss"), "utf8");
-    expect(css).toContain("letter-spacing: -0.05em;");
-    expect(css).toContain("letter-spacing: -0.02em;");
+    const tokens = readFileSync(join(ROOT, "scss/tokens/typography.scss"), "utf8");
+    const steps = [...tokens.matchAll(/--letter-spacing-(\w+-\w+):\s*([^;]+);/g)];
     // xs is small enough that tightening would start closing the counters.
-    const xs = css.slice(css.indexOf(".font-display > .font-xs"));
-    expect(xs.slice(0, xs.indexOf("}"))).not.toContain("letter-spacing");
-    const heading = css.slice(css.indexOf(".font-heading.font-xl"));
-    expect(heading.slice(0, heading.indexOf("}"))).not.toContain("letter-spacing");
+    expect(steps.map(([, style, value]) => [style, value])).toEqual([
+      ["display-xl", "-0.05em"],
+      ["display-l", "-0.04em"],
+      ["display-m", "-0.03em"],
+      ["display-s", "-0.02em"],
+    ]);
+  });
+
+  it("reads each text style's own spacing, inherited when it has none", () => {
+    const css = readFileSync(join(ROOT, "scss/styles/typography.generated.scss"), "utf8");
+    for (const { name } of FONT_TYPES) {
+      // Zero specificity: a component's own letter-spacing in this layer wins.
+      expect(css).toContain(
+        `:where(.font-${name}.font-m, .font-${name} > .font-m) {\n  letter-spacing: var(--letter-spacing-${name}-m, inherit);`,
+      );
+    }
+    // The only family with a spacing by default goes last, so `inherit` cannot undo it.
+    expect(css.lastIndexOf("letter-spacing: var(--letter-spacing-display-")).toBe(
+      css.lastIndexOf("letter-spacing:"),
+    );
+  });
+
+  it("lets every family take its own weight, display included", () => {
+    const css = readFileSync(join(ROOT, "scss/styles/typography.generated.scss"), "utf8");
+    for (const { name } of FONT_TYPES) {
+      const value = `font-weight: var(--font-${name}-weight-strong, var(--font-weight-display-strong));`;
+      const child = css.indexOf(`:where(.font-${name}) > .font-strong {\n  ${value}`);
+      const own = css.indexOf(`:where(.font-${name}).font-strong {\n  ${value}`);
+      expect(child).toBeGreaterThan(-1);
+      expect(own).toBeGreaterThan(css.lastIndexOf(") > .font-strong {"));
+    }
+  });
+
+  it("gives code the label scale until it has a size of its own", () => {
+    const css = readFileSync(join(ROOT, "scss/styles/typography.generated.scss"), "utf8");
+    expect(css).toContain("var(--font-size-code-m, var(--font-size-label-m))");
+    expect(css).toContain("var(--line-height-code-m, var(--line-height-label-m))");
   });
 
   /**

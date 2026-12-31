@@ -292,6 +292,16 @@
 --info-solid-medium
 --info-solid-strong
 --info-solid-weak
+--letter-spacing-display-l
+--letter-spacing-display-m
+--letter-spacing-display-s
+--letter-spacing-display-xl
+--letter-spacing-normal
+--letter-spacing-tight
+--letter-spacing-tighter
+--letter-spacing-wide
+--letter-spacing-wider
+--letter-spacing-widest
 --line-height-body-l
 --line-height-body-m
 --line-height-body-multiplier

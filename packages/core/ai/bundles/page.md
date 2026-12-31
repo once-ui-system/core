@@ -489,7 +489,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ## Types
@@ -522,6 +524,7 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LogoSource = string | { light: string; dark: string; }
 type NavigationLayout = "grid" | "row" | "column"
 // type Opacity is one of these strings: 0 10 20 30 40 50 60 70 80 90 100
@@ -571,7 +574,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 Use what ships before writing your own. Each has a slice at `ai/components/<Name>.md`; read the ones you need in one step. Every bundle already has Column, Row, Grid, Heading, Text, Button, IconButton, Icon, Input, Tag, Avatar, Dialog, Skeleton, VisuallyHidden, Logo, Feedback and ThemeSwitcher. Imports are from `@once-ui-system/core`, except: `(/data)` is `@once-ui-system/core/data` (likewise every `/path`), and `(fx)` and `(blocks)` are the packages `@once-ui-system/fx` and `@once-ui-system/blocks`.
 
-- **Layout**: AppShell (blocks), Card, Column, FillScreen, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
+- **Layout**: AppPageActions (blocks), AppPageHeader (blocks), AppShell (blocks), Card, Column, FillScreen, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
 - **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea

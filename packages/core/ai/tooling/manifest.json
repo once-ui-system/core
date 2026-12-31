@@ -1,6 +1,6 @@
 {
  "version": "3.12.1",
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -468,6 +468,8 @@
    "use": "Compositions: Banner, Book, LogoCloud, ScrollToTop, StylePanel, StyleOverlay, MascotPanel, page sections and the settings blocks: a package of its own, built on core",
    "install": "@once-ui-system/blocks",
    "exports": [
+    "AppPageActions",
+    "AppPageHeader",
     "ClosingCta",
     "CountingStats",
     "LandingEffectSlot",
@@ -722,6 +724,8 @@
     "AppNavLayout",
     "AppNavRow",
     "AppNavSection",
+    "AppPageHeaderProps",
+    "AppPageTab",
     "AppScaling",
     "AppSettingsSectionsOptions",
     "AppShellAdapters",

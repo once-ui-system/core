@@ -16,7 +16,7 @@ Mixins: CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProps, StyleProp
 ## Types
 
 ```ts
-type EyeShape = "round" | "tile" | "pill" | "wide" | "dot"
+type EyeShape = "round" | "wide" | "tile" | "pill" | "dot"
 // type GroupKey is one of these strings: body eyes working face motion preview accessories
 // type MascotAccessory is one of these strings: key book camera box dumbbell scissors shoppingBag wrench badge antenna bow beanie headphones sprout helmet crown catEars partyHat cap hardHat chefHat beret topHat gradCap headband glasses scarf bowTie apron cup pottedPlant laptop paintbrush
 type MascotDesign = { v: 1; color?: "brand" | "accent" | "neutral" | (string & {}); roundness?: number; aspect?: number; bodyPath?: string; surface?: "glossy" | "matte" | "flat" | "glass"; eyes?: "tile" | "pill" | "round" | "wide" | "dot" | { path: string }; eyeSize?: number; eyeSpacing?: number; eyeHeight?: number; eyeColor?: string; mouth?: "none" | "smile" | "dot" | "line"; brows?: boolean; cheeks?: boolean; personality?: "calm" | "default" | "bouncy"; accessory?: MascotAccessory[]; layers?: MascotIdentityLayer[]; accessoryColor?: string | Partial<Record<MascotAccessory, string>>; accessoryMark?: string; working?: "cube" | "d20"; sides?: MascotSides; face?: "3d" | "flat"; medium?: MascotMedium }

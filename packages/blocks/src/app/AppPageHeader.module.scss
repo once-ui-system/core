@@ -1,0 +1,74 @@
+// The shell's page header: stays at the top of the surface while the page
+// scrolls. On a phone the page itself scrolls under the app's own top bar, so
+// there the header scrolls away with it.
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  flex-shrink: 0;
+}
+
+.name {
+  flex: 0 1 auto;
+}
+
+// A long record name leaves the tabs their room.
+.name:has(+ .tabs) {
+  max-width: 45%;
+}
+
+// A long name is cut with an ellipsis; the tag and info icon beside it stay.
+.heading {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+// As wide as its text, up to a readable line.
+.card {
+  width: max-content !important;
+  max-width: 20rem !important;
+}
+
+.info {
+  opacity: 0.6;
+}
+
+// Nothing in it yet: no gap beside the actions.
+.slot:empty {
+  display: none;
+}
+
+.actions:not(:has(> :not(:empty))) {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    position: static;
+  }
+
+  // One tab row under the title and actions, scrolling sideways.
+  .tabs {
+    order: 1;
+    flex-basis: 100% !important;
+  }
+
+  .name,
+  .name:has(+ .tabs) {
+    // The name gives way to the actions beside it, down to a few words.
+    flex: 1 1 10rem !important;
+    max-width: 100%;
+  }
+}

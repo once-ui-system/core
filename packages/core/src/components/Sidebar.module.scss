@@ -77,6 +77,66 @@
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
+
+    // More above or below: the list fades out at that edge, so one that ends
+    // exactly between two rows does not look complete. A mask, not a cover, so
+    // it works on any background and takes no clicks.
+    &[data-scroll-fade] {
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0,
+            #000 var(--fade-above, 0px),
+            #000 calc(100% - var(--fade-below, 0px)),
+            transparent 100%
+        );
+        // A row reached with the keyboard stops clear of the fade.
+        scroll-padding-block: 2.5rem;
+    }
+}
+
+// The arrow over the list's last rows, while there are more below them. It
+// takes no room in the sidebar's column.
+.more {
+    position: relative;
+    flex: none;
+    height: 0;
+    z-index: 1;
+}
+
+.moreButton {
+    position: absolute;
+    bottom: var(--static-space-4);
+    left: 50%;
+    display: flex;
+    padding: var(--static-space-4);
+    color: var(--neutral-on-background-medium);
+    background: var(--surface-background);
+    border: 1px solid var(--neutral-alpha-medium);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-s);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, var(--static-space-4));
+    transition: opacity var(--transition-duration-micro-medium) var(--transition-eased),
+        transform var(--transition-duration-micro-medium) var(--transition-eased),
+        visibility var(--transition-duration-micro-medium);
+
+    .content[data-more-below] + .more > & {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--neutral-on-background-strong);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 }
 
 // A 9px grab area on the panel's edge, with a 2px line that shows on hover,
@@ -133,4 +193,30 @@
     padding-right: var(--safe-area-right, 0px);
     padding-bottom: var(--safe-area-bottom, 0px);
     padding-left: var(--safe-area-left, 0px);
+}
+
+/* Where it is a drawer, the sidebar in the server's HTML never shows: it was
+   there for a moment before the page's script ran. */
+@media (max-width: 480px) {
+    .sidebar.below-xs {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar.below-s {
+        display: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .sidebar.below-m {
+        display: none;
+    }
+}
+
+@media (max-width: 1440px) {
+    .sidebar.below-l {
+        display: none;
+    }
 }

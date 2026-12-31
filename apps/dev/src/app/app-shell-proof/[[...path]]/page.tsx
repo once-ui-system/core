@@ -2,13 +2,24 @@
 
 import {
   type AppManifest,
+  AppPageHeader,
   AppShell,
   appExampleManifest,
   appSettingsSections,
   createDemoAccountAdapter,
   resolveAppNav,
 } from "@once-ui-system/blocks";
-import { Column, Grid, Heading, IconButton, Row, StatTile, Text } from "@once-ui-system/core";
+import {
+  Button,
+  Column,
+  Grid,
+  Heading,
+  IconButton,
+  Row,
+  StatTile,
+  Tag,
+  Text,
+} from "@once-ui-system/core";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ChatProof } from "../../chat-screen-proof/ChatProof";
@@ -102,8 +113,7 @@ export default function AppShellProof() {
   );
   // ?sheet=1: More opens the bottom sheet instead of the page of tiles.
   const [sheet] = useState(
-    () =>
-      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sheet"),
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("sheet"),
   );
   // ?theme=light|dark: the app.json's default theme, for screenshots of either.
   const [theme] = useState(() =>
@@ -129,6 +139,11 @@ export default function AppShellProof() {
                 }
               : manifest,
     [bar, logo, sheet, customize],
+  );
+  // ?header=1: a record's page header, with a long name and more tabs than fit.
+  const [header] = useState(
+    () =>
+      typeof window !== "undefined" && new URLSearchParams(window.location.search).has("header"),
   );
   // ?chat=1: a ChatScreen as the page, to check the shell hands it its height.
   const [chat] = useState(
@@ -204,6 +219,20 @@ export default function AppShellProof() {
           ),
         }}
       >
+        {header ? (
+          <AppPageHeader
+            title="Harbour sauna and boat house, second season refit and signage"
+            subtitle="Halden & Co"
+            info="What the client sees is under Shared."
+            tag={<Tag size="s" label="Active" />}
+            back={{ href: `${BASE}/${current}/sites`, label: "Projects" }}
+            value={`${pathname}?tab=files`}
+            tabs={["Overview", "Files", "Studio", "Contracts", "Payments", "Chat", "Updates"].map(
+              (label) => ({ href: `${pathname}?tab=${label.toLowerCase()}`, label }),
+            )}
+            actions={<Button size="s" prefixIcon="plus" label="New" />}
+          />
+        ) : null}
         {inbox ? (
           <InboxProof />
         ) : chat ? (

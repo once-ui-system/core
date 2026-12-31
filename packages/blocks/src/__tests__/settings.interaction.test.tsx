@@ -263,6 +263,16 @@ describe("SettingsDialog", () => {
     expect(screen.getByRole("status")).toHaveTextContent("No settings match “zzz”");
   });
 
+  it("writes the URL so that Next's router follows it, keeping the app's own history state", () => {
+    window.history.replaceState({ __NA: true, idx: 3 }, "", "/?settings=profile");
+    const write = vi.spyOn(window.history, "replaceState");
+    const { result } = renderHook(() => useSettingsDialog());
+    act(() => result.current.close());
+    expect(write).toHaveBeenLastCalledWith({ idx: 3 }, "", expect.any(URL));
+    write.mockRestore();
+    window.history.replaceState(null, "", "/");
+  });
+
   it("keeps the open section in the URL with useSettingsDialog", async () => {
     window.history.replaceState(null, "", "/app?settings=security");
     const { result } = renderHook(() => useSettingsDialog());

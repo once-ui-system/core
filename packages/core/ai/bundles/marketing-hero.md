@@ -464,7 +464,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ### GridProps
@@ -505,6 +507,7 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LinesProps = { display?: boolean; opacity?: DisplayProps["opacity"]; size?: SpacingToken; thickness?: number; angle?: number; color?: ColorValue }
 type LogoProps = Logo props
 type LogoSource = string | { light: string; dark: string; }
@@ -524,7 +527,7 @@ type SolidType = "color" | "contrast" | "inverse"
 type Speed = number | "medium" | "slow" | "fast"
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StatusIndicatorScheme is one of these strings: blue indigo violet magenta pink red orange yellow moss green emerald aqua cyan slate sand gray rose mint dusk
-type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
+type StyleScopeConfig = { solid?: SolidType; border?: BorderStyle; neutral?: NeutralColor | "custom"; brand?: Schemes | "custom"; accent?: Schemes | "custom"; surface?: SurfaceStyle; solidStyle?: SolidStyle; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: ThemedSchemeScale; accentScale?: ThemedSchemeScale; neutralScale?: ThemedSchemeScale; pageBackground?: ThemeColor; surfaceBackground?: ThemeColor; typography?: TypographyConfig; theme?: "light" | "dark" | "invert" | "system"; tint?: TintStyle; emphasis?: EmphasisStyle }
 type StyleScopeFonts = Partial<Record<"heading" | "body" | "label" | "code", string>>
 type SurfaceStyle = "glass" | "filled" | "translucent"
 type TShirtSizes = "s" | "xl" | "l" | "m" | "xs"
@@ -539,6 +542,12 @@ type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" |
 type TintStyle = "neutral" | "brand" | "accent"
 type ToastContextProps = { toasts: Toast[]; addToast: (toast: Omit<Toast, "id"> | LegacyToast) => string; removeToast: (id: string) => void }
 // type Tone is one of these strings: neutral brand accent info danger warning success
+type TypographyConfig = Partial<Record<TypographyFamily, TypographyFamilyConfig>>
+type TypographyFamily = "body" | "code" | "label" | "display" | "heading"
+type TypographyFamilyConfig = { xl?: TypographyStyle; l?: TypographyStyle; m?: TypographyStyle; s?: TypographyStyle; xs?: TypographyStyle; weight?: Partial<Record<TypographyWeight, number | string>>; lineHeight?: number | string; letterSpacing?: string }
+type TypographyMeasures = { size?: number | string; lineHeight?: number | string; letterSpacing?: string }
+type TypographyStyle = { m?: TypographyMeasures; s?: TypographyMeasures; size?: number | string; lineHeight?: number | string; letterSpacing?: string }
+type TypographyWeight = "strong" | "default" | "normal" | "medium"
 type UserSelect = "text" | "auto" | "none" | "all"
 ```
 

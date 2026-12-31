@@ -558,19 +558,6 @@ export const TEXT_WRAPS = ["wrap", "nowrap", "balance", "pretty", "stable"];
 export const FONT_WEIGHTS = ["default", "normal", "medium", "strong"];
 
 /**
- * Optical tracking for display type: the larger the size, the tighter it sets.
- * Only `display` carries it — headings and body text keep their natural
- * spacing — and `xs` gets none, being small enough that tightening would start
- * closing up the counters.
- */
-export const DISPLAY_TRACKING = {
-  xl: "-0.05em",
-  l: "-0.04em",
-  m: "-0.03em",
-  s: "-0.02em",
-};
-
-/**
  * The five type families.
  *
  * `family` is the font each one asks for; `scale` is the size ramp it measures
@@ -585,7 +572,7 @@ export const FONT_TYPES = [
   // `--font-display` and so applied nothing at all, leaving the element on
   // whatever it inherited. Both read the same token here, which is what the
   // two classes sharing a name always implied.
-  { name: "display", family: "heading", scale: "display", tracking: DISPLAY_TRACKING },
+  { name: "display", family: "heading", scale: "display" },
   { name: "heading", family: "heading", scale: "heading" },
   { name: "body", family: "body", scale: "body" },
   { name: "label", family: "label", scale: "label" },
