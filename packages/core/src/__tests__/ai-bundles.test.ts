@@ -95,8 +95,9 @@ describe("ai harness without spec.json", () => {
   // CanvasGraph and CanvasPorts (the node graph, 20 Dec 2026): 39,800.
   // FillScreen (21 Dec 2026): 40,000.
   // AppPageHeader and AppPageActions (31 Dec 2026): 40,500.
+  // SoundProvider and SoundSettings (31 Dec 2026): 40,900.
   it("keeps the catalog small enough to load on every task", () => {
-    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(40_500);
+    expect(statSync(path.join(TOOLING, "catalog.json")).size).toBeLessThan(40_900);
   });
 });
 

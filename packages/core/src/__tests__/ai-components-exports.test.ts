@@ -24,6 +24,7 @@ const ENTRIES: Record<string, string> = {
   "@once-ui-system/core/map": "core/src/modules/map/index.ts",
   "@once-ui-system/core/richtext": "core/src/modules/richtext/index.ts",
   "@once-ui-system/core/scene": "core/src/modules/scene/index.ts",
+  "@once-ui-system/core/sounds": "core/src/modules/sounds/index.ts",
   "@once-ui-system/core/media": "core/src/modules/media/index.ts",
   "@once-ui-system/core/mdx": "core/src/modules/mdx/index.ts",
   "@once-ui-system/fx": "fx/src/index.ts",

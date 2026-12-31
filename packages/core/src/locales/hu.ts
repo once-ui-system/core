@@ -239,6 +239,7 @@ export const hu: LocaleLabels = {
     cancelled: ({ item, position, total }) =>
       `Megszakítva. ${item} visszakerült, ${position}. a(z) ${total} közül.`,
   },
+  soundSettings: { sounds: "Hangok", volume: "Hangerő" },
   table: {
     selectAll: "Összes sor kijelölése",
     selectRow: "Sor kijelölése",

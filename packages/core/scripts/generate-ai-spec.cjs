@@ -84,6 +84,11 @@ const BARRELS = [
     importFrom: "@once-ui-system/core/scene",
   },
   {
+    file: path.join(SRC, "modules", "sounds", "index.ts"),
+    group: "sounds",
+    importFrom: "@once-ui-system/core/sounds",
+  },
+  {
     file: path.join(SRC, "modules", "calendar", "index.ts"),
     group: "calendar",
     importFrom: "@once-ui-system/core/calendar",
