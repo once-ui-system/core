@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- blocks' `AppShell` has a page header: `AppPageHeader` puts a page's title, info card, status, tabs and actions in a bar that stays at the top of the surface, and `AppPageActions` adds buttons to the one a section already draws. In app.json, `"header": true` gives every page one named by its nav entry, and a nav entry's `tabs` and `info` fill it. Apps without these keys look the same.
+
 ## [3.12.1] - 2026-12-31
 
 Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.

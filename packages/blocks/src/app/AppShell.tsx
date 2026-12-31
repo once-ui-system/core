@@ -47,6 +47,7 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
+import { type AppPageRoute, PageHeaderFrame } from "./AppPageHeader.js";
 import styles from "./AppShell.module.scss";
 import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
@@ -345,6 +346,24 @@ export function AppShell({
   // The row a right-click landed on, and the page it links to.
   const [rowMenu, setRowMenu] = useState<{ id?: string; href?: string }>({});
 
+  // What the nav says about this page, for its header.
+  const pageRoute = useMemo((): AppPageRoute | undefined => {
+    const item = nav.items.find((entry) => entry.selected);
+    if (!item) return undefined;
+    const child = item.items?.find((entry) => entry.selected);
+    return {
+      title: child?.label ?? item.label,
+      href: child?.href ?? item.href,
+      info: item.info,
+      tabs: item.tabs?.map(({ href, label, badge: key }) => ({
+        href,
+        label,
+        badge:
+          key === "new" ? labels.newTag : key ? adapters.badges?.[key] || undefined : undefined,
+      })),
+    };
+  }, [nav, labels.newTag, adapters.badges]);
+
   const slot = (name: AppSlotName): ReactNode => {
     const component = manifest.slots?.[name];
     return component ? (slots[component] ?? null) : null;
@@ -405,7 +424,9 @@ export function AppShell({
             href: item.href,
             icon: item.icon,
           });
-          for (const child of item.items ?? [])
+          // The first tab is usually the entry's own page, listed above.
+          const tabs = item.tabs?.filter((tab) => tab.href !== item.href) ?? [];
+          for (const child of [...(item.items ?? []), ...tabs])
             items.push({
               id: `nav-${child.id}`,
               name: `${item.label} › ${child.label}`,
@@ -1112,19 +1133,26 @@ export function AppShell({
               radius="l"
             >
               {slot("main.banner")}
-              {manifest.phone?.pullToRefresh ? (
-                <PullToRefresh
-                  fillWidth
-                  flex={1}
-                  onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
-                >
-                  {children}
-                </PullToRefresh>
-              ) : (
-                <Column fillWidth flex={1}>
-                  {children}
-                </Column>
-              )}
+              <PageHeaderFrame
+                pathname={pathname}
+                route={pageRoute}
+                always={!!manifest.header}
+                about={labels.about}
+              >
+                {manifest.phone?.pullToRefresh ? (
+                  <PullToRefresh
+                    fillWidth
+                    flex={1}
+                    onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+                  >
+                    {children}
+                  </PullToRefresh>
+                ) : (
+                  <Column fillWidth flex={1}>
+                    {children}
+                  </Column>
+                )}
+              </PageHeaderFrame>
             </Column>
           </Column>
           {slot("dock")}

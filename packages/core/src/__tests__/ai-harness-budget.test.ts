@@ -44,7 +44,8 @@ const BUNDLES: Record<string, number> = {
   // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
   "marketing-hero": 45_400,
   // 39,700 (24 Dec 2026): FillScreen and ChatScreen join the page index.
-  page: 39_700,
+  // 39,900 (31 Dec 2026): AppPageHeader and AppPageActions.
+  page: 39_900,
   pricing: 44_100,
   roadmap: 36_200,
   settings: 46_800,
@@ -65,7 +66,8 @@ const BUNDLES: Record<string, number> = {
 // the notifications adapter's `href`.
 // 8,650 (29 Dec 2026): app.json `nav.customize`, the nav item `more` and the
 // words of the Customize sidebar dialog.
-const SLICE_MAX = 8_650;
+// 8,750 (31 Dec 2026): app.json `header`, and the nav item `tabs` and `info`.
+const SLICE_MAX = 8_750;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -128,7 +130,8 @@ const SLICE_MEDIAN = 800;
 // +700 (29 Dec 2026): app.json `nav.customize`, see SLICE_MAX.
 // +100 (29 Dec 2026): TabBarMore `header` and its AppShell slot, and the two
 // words of the phone slots in Customize sidebar.
-const SLICE_TOTAL = 368_200;
+// +1_000 (31 Dec 2026): AppPageHeader and AppPageActions, see SLICE_MAX.
+const SLICE_TOTAL = 369_200;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -161,7 +164,8 @@ describe("ai harness byte budgets", () => {
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
     // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
-    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
+    // 5,450 (31 Dec 2026): AppPageHeader and AppPageActions.
+    expect(over(path.join(AI, "index.md"), 5_450)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {
