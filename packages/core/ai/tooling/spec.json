@@ -1,6 +1,6 @@
 {
  "name": "@once-ui-system/core",
- "version": "3.12.1",
+ "version": "3.13.0",
  "generated": "2026-12-31",
  "format": "props are 'type', 'type = default', or '!type' (required). Components with 'mixins' also accept all props of those mixins. 'extends' means all props of that component are accepted. In 'types', an array lists a union's allowed values, an object gives a shape's fields in the same notation as props, and a string is the type as written — usually pointing at a component whose props are already listed. 'functions' are the hooks, functions and constants, each with its signature (or type) and the first line of its docs. Anything with 'importFrom' is imported from that specifier, not the package root; '@once-ui-system/fx' and '@once-ui-system/blocks' are packages of their own, installed beside core.",
  "tokens": {
@@ -2893,6 +2893,7 @@
    "sidebar": "{ resize?: string; menu?: string }",
    "sidebarTrigger": "{ collapse?: string; expand?: string; menu?: string }",
    "sortable": "Partial<SortableLabels>",
+   "soundSettings": "Partial<SoundSettingsLabels>",
    "table": "Partial<TableLabels>",
    "tagInput": "TagInputLabels",
    "themeSwitcher": "ThemeSwitcherLabels",
@@ -3836,6 +3837,10 @@
    "usage": "string",
    "trialDays": "number"
   },
+  "PlayOptions": {
+   "id": "string",
+   "about": "string"
+  },
   "PortPoint": {
    "normal": "!CanvasPoint",
    "x": "!number",
@@ -4551,6 +4556,36 @@
    "id": "!string",
    "from": "!number",
    "to": "!number"
+  },
+  "SoundContextValue": {
+   "play": "!(name: SoundName | (string & {}), options?: PlayOptions) => Promise<SoundResult>",
+   "sample": "!(name?: SoundName | (string & {})) => Promise<SoundResult>",
+   "setOn": "!(on: boolean) => void",
+   "setVolume": "!(volume: number) => void",
+   "on": "!boolean",
+   "volume": "!number"
+  },
+  "SoundName": [
+   "error",
+   "success",
+   "message",
+   "notification"
+  ],
+  "SoundResult": [
+   "off",
+   "failed",
+   "played",
+   "viewing",
+   "merged",
+   "repeat",
+   "blocked"
+  ],
+  "SoundSettingsLabels": {
+   "sounds": "!string",
+   "volume": "!string"
+  },
+  "SoundSources": {
+   "[key: string]": "string | false | undefined"
   },
   "SpacingToken": [
    "s",
@@ -9801,6 +9836,30 @@
     "children": "React.ReactNode"
    }
   },
+  "SoundProvider": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "props": {
+    "children": "ReactNode",
+    "sounds": "SoundSources",
+    "storageKey": "string = once-ui-sounds"
+   }
+  },
+  "SoundSettings": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "mixins": [
+    "CommonProps",
+    "DisplayProps",
+    "FlexProps",
+    "SizeProps",
+    "SpacingProps",
+    "StyleProps"
+   ],
+   "props": {
+    "labels": "Partial<SoundSettingsLabels>"
+   }
+  },
   "Calendar": {
    "group": "calendar",
    "importFrom": "@once-ui-system/core/calendar",
@@ -12654,6 +12713,20 @@
    "kind": "hook",
    "signature": "(callback: (frame: SceneFrame) => void) => void",
    "doc": "Runs `callback` before every frame, for animation: spin a part, follow a value."
+  },
+  "useSounds": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "kind": "hook",
+   "signature": "() => SoundContextValue",
+   "doc": "The person's choice, and `play`."
+  },
+  "useSoundViewing": {
+   "group": "sounds",
+   "importFrom": "@once-ui-system/core/sounds",
+   "kind": "hook",
+   "signature": "(about: string | null | undefined) => void",
+   "doc": "Marks what is on screen, such as the open conversation: `play` stays quiet about it, in every tab, while this window is visible and in focus."
   },
   "addDays": {
    "group": "calendar",

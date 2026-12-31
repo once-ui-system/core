@@ -13,7 +13,9 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
-Pages in blocks' `AppShell` can have a header, and the type scale can be set from the config. Sidebars are right from the first paint and show when their list goes on. Apps can also have optional sounds for messages and notifications.
+## [3.13.0] - 2027-01-01
+
+Pages in blocks' `AppShell` can have a header, and the type scale can be set from the config. Sidebars are right from the first paint and show when their list goes on. Apps can also have optional sounds for messages and notifications. Released with blocks 3.13.0, which needs core 3.13, foundations 3.11.0 and native 0.2.0-beta.9. fx stays at 3.8.1 and cli at 0.6.0.
 
 ### Added
 
@@ -53,7 +55,7 @@ Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app 
 
 ### Fixed
 
-- blocks' `useSettingsDialog`: Next.js's `useSearchParams` follows the URL when the dialog opens, switches section or closes. It kept the old `?settings=`, so an app that syncs the dialog with its router could not close it.
+- blocks' `useSettingsDialog`: Next.js's `useSearchParams` follows the URL when the dialog opens, switches section or closes. It kept the old `?settings=`, so an app that syncs the dialog with its router could not close it. `useSearchParams()` now returns a new object at each of these steps: an effect should depend on the value it reads (`searchParams.get("tab")`), not on the whole object. An app with its own effect that opens the dialog from the address should drop it and pass `useSettingsDialog({ searchParams })`.
 - `ToggleButton` and `NavItem` inside a `Kbar` trigger no longer put a button inside a button.
 - blocks' `AuthFlow`: Enter in the password field signs in. It opened "Forgot password?" instead.
 - Buttons that components draw themselves no longer submit the form around them: `NumberInput`'s steppers, `DatePicker`'s arrows, the clear buttons in `Select` and `ColorInput`, the close button of a `Dialog`, and the rest. Your own `Button` or `IconButton` with an `onClick` and no `type` still submits, like a native button, and now warns about it in development.
