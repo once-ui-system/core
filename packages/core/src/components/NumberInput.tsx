@@ -168,6 +168,7 @@ const NumberInput = ({
                 className={classNames(styles.stepper)}
               >
                 <IconButton
+                  type="button"
                   icon="chevronDown"
                   variant="ghost"
                   size="xs"
@@ -185,6 +186,7 @@ const NumberInput = ({
                 className={classNames(styles.stepper)}
               >
                 <IconButton
+                  type="button"
                   icon="chevronUp"
                   variant="ghost"
                   size="xs"
@@ -215,6 +217,7 @@ const NumberInput = ({
                 className={classNames(styles.stepper)}
               >
                 <IconButton
+                  type="button"
                   icon="chevronUp"
                   variant="ghost"
                   size="s"
@@ -232,6 +235,7 @@ const NumberInput = ({
                 className={classNames(styles.stepper)}
               >
                 <IconButton
+                  type="button"
                   icon="chevronDown"
                   variant="ghost"
                   size="s"

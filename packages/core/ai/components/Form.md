@@ -6,6 +6,7 @@ Grid of form fields with one density, and an onSubmit whose promise drives a pen
 - as?: "div" | "form" = div
 - onSubmit?: (event: React.FormEvent<HTMLFormElement>) => unknown
 - noValidate, pending?: boolean
+- method?: "get" | "post" | "dialog"
 - className?: string
 - style?: React.CSSProperties
 - children?: React.ReactNode

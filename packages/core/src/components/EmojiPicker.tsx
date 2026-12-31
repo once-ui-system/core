@@ -148,6 +148,7 @@ interface EmojiButtonProps {
 const EmojiButton = memo(({ emoji, index, isFocused, onSelect, onFocus }: EmojiButtonProps) => {
   return (
     <IconButton
+      type="button"
       key={index}
       tabIndex={index === 0 || isFocused ? 0 : -1}
       variant="tertiary"

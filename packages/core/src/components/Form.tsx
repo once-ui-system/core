@@ -62,6 +62,12 @@ interface FormProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSubmit
    */
   noValidate?: boolean;
   /**
+   * How the browser itself sends a `<form>`, should `onSubmit` not run. `post`
+   * by default when there is an `onSubmit` and no `action`. Only applies with
+   * `as="form"`.
+   */
+  method?: "get" | "post" | "dialog";
+  /**
    * Mark the form as submitting from outside, for a submit that does not run
    * through `onSubmit` (a server action, a mutation hook). Wins over the state
    * `onSubmit` tracks.
@@ -221,6 +227,7 @@ const Form = ({
   as = "div",
   onSubmit,
   noValidate,
+  method,
   pending,
   className,
   style,
@@ -247,6 +254,8 @@ const Form = ({
   // Only a form that can submit, or one told it is pending, says anything
   // about submitting. A layout-only `Form` inside a `Fieldset` must not
   // provide `pending: false` over the real form around it.
+  // React sets the method itself for a function `action`, so an `action` is left alone.
+  const sendMethod = method ?? (onSubmit && !("action" in rest) ? "post" : undefined);
   const providesStatus = as === "form" || pending !== undefined;
   const status = React.useMemo(() => ({ pending: isPending }), [isPending]);
 
@@ -367,6 +376,7 @@ const Form = ({
         ? { onSubmit: handleSubmit as unknown as React.FormEventHandler<HTMLDivElement> }
         : {})}
       {...(as === "form" && noValidate ? { noValidate: true } : {})}
+      {...(as === "form" && sendMethod ? { method: sendMethod } : {})}
       aria-busy={providesStatus && isPending ? true : undefined}
       fillWidth
       columns={String(base) as GridSize}

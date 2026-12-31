@@ -109,6 +109,7 @@ const AlarmList = ({
           )}
           {onAcknowledge && waiting.length > 0 && (
             <Button
+              type="button"
               size="s"
               variant="secondary"
               weight="default"
@@ -156,6 +157,7 @@ const AlarmList = ({
                 {onAcknowledge && needsAcknowledge(alarm) ? (
                   <span className={styles.rowAction}>
                     <Button
+                      type="button"
                       size="s"
                       variant="secondary"
                       weight="default"

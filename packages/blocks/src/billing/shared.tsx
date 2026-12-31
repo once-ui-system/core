@@ -358,10 +358,11 @@ function ConfirmChangeDialog({
       maxWidth="32rem"
       footer={
         <Row fillWidth gap="8" horizontal="end">
-          <Button variant="tertiary" onClick={onClose} disabled={busy}>
+          <Button type="button" variant="tertiary" onClick={onClose} disabled={busy}>
             {labels.common.cancel}
           </Button>
           <Button
+            type="button"
             onClick={onConfirm}
             loading={busy}
             disabled={preview.loading || Boolean(preview.error)}
@@ -490,7 +491,7 @@ export function LoadError({ error, onRetry }: { error: unknown; onRetry?: () => 
     <Feedback tone="danger" description={errorMessage(error, labels.common.failed)}>
       {onRetry && (
         <Row paddingTop="8">
-          <Button size="s" variant="secondary" onClick={onRetry}>
+          <Button type="button" size="s" variant="secondary" onClick={onRetry}>
             {labels.common.retry}
           </Button>
         </Row>

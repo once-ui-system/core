@@ -1,7 +1,7 @@
 ---
 title: "Dialog"
 summary: "A modal task shown as a bottom sheet, with a title, description and footer, for React Native."
-updatedAt: "2026-10-18"
+updatedAt: "2026-12-30"
 docs: "once-ui/native/components/dialog.mdx"
 github: "packages/native/src/components/Dialog.tsx"
 navLabel: "Dialog"
@@ -12,7 +12,7 @@ navIcon: "components"
 
 ## Basic usage
 
-The dialog is always controlled: keep `open` in state and close it in `onClose`. The close button, the Android back button and a tap on the backdrop all call `onClose`.
+The dialog is always controlled: keep `open` in state and close it in `onClose`. The close button, the Android back button, a tap on the backdrop and pulling the sheet down by its top all call `onClose`. If you leave `open` true, to ask about unsaved changes, a pulled sheet slides back up.
 
 <CodeBlock marginTop="8" marginBottom="24"
 codes={[
@@ -81,7 +81,7 @@ export function DeleteSheet() {
 
 ## Flush and clickaway
 
-`flush` drops the sheet's padding around the content, for a list that runs edge to edge. `closeOnClickaway={false}` keeps the sheet open when the backdrop is tapped; the back button and the close button still close it. `hideClose` hides the close button.
+`flush` drops the sheet's padding around the content, for a list that runs edge to edge. `closeOnClickaway={false}` keeps the sheet open when the backdrop is tapped; the back button and the close button still close it, and so does pulling the sheet down. `showClose={false}` hides the close button. With both off, the sheet has to be answered: it can no longer be pulled down.
 
 <CodeBlock marginTop="8" marginBottom="24"
 codes={[
@@ -120,12 +120,12 @@ export function SortSheet() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `open` | `boolean` | | Shows the sheet. Required. |
-| `onClose` | `() => void` | | Called by the close button, the back button and a tap on the backdrop. Required. |
+| `onClose` | `() => void` | | Called by the close button, the back button, a tap on the backdrop and pulling the sheet down. Required. |
 | `title` | `ReactNode` | | The heading, drawn as `heading-strong-l`. |
 | `description` | `ReactNode` | | A line under the title. |
 | `children` | `ReactNode` | | The content. It scrolls when the sheet is full. |
 | `footer` | `ReactNode` | | A row under the content, aligned to the end. |
-| `hideClose` | `boolean` | `false` | Hides the close button. The back button and the backdrop still close the sheet. |
+| `showClose` | `boolean` | `true` | Shows the close button. Without it, the back button and the backdrop still close the sheet. |
 | `closeOnClickaway` | `boolean` | `true` | A tap on the backdrop closes the sheet. |
 | `scrollable` | `boolean` | `true` | Scrolls content taller than the sheet. Turn it off around content that scrolls itself, such as a `FlatList`. |
 | `flush` | `boolean` | `false` | Removes the padding around the content. |

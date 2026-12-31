@@ -188,7 +188,7 @@ const ChatMessage = ({
             {labels[status]}
           </Text>
           {failed && onRetry && (
-            <Button size="s" variant="tertiary" onClick={onRetry}>
+            <Button type="button" size="s" variant="tertiary" onClick={onRetry}>
               {retryLabel}
             </Button>
           )}

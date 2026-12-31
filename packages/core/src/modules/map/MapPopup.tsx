@@ -90,6 +90,7 @@ const MapPopup = ({
       >
         {onClose && (
           <IconButton
+            type="button"
             icon="close"
             size="s"
             variant="ghost"

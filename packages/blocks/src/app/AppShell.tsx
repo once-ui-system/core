@@ -852,8 +852,6 @@ export function AppShell({
   // foot (account, help) go under More's tiles.
   // `phone.moreFoot` trims that when the app's own top bar already holds some of it.
   const moreFoot = manifest.phone?.moreFoot ? new Set<string>(manifest.phone.moreFoot) : null;
-  // Help has its own button in the phone's top bar, so More never repeats it.
-  const inMore = (id: string) => id !== "help" && (!moreFoot || moreFoot.has(id));
   const mainHeader = slot("main.header");
   const phoneHelp =
     help && (adapters.onFeedback || (foot.has("docs") && manifest.docs)) ? (
@@ -975,7 +973,28 @@ export function AppShell({
     ) : null;
   const phoneBar = !!(phoneEnd || phoneBrand);
   const scrolled = usePageScrolled(!!(manifest.phone && phoneBar));
-  const phoneFoot = (
+  // Help has its own button in the phone's top bar, so More never repeats it. Unless the app
+  // asks for them by name, More also leaves out the bell and the avatar the bar already shows,
+  // and the app's own logo: only a workspace switcher is worth repeating there.
+  const inMore = (id: string) => {
+    if (id === "help") return false;
+    if (moreFoot) return moreFoot.has(id);
+    if (id === "account") return !phoneAccount;
+    if (id === "notifications") return !phoneBell;
+    if (id === "workspace") return !!adapters.workspaces;
+    return true;
+  };
+  const footRow = (id: AppFootItem) => foot.has(id) && inMore(id);
+  const hasFootRows =
+    (inMore("rail") && !!aboveFoot) ||
+    footRow("account") ||
+    (footRow("notifications") && bellOn) ||
+    (footRow("settings") && sections.length > 0) ||
+    (!help &&
+      (footRow("search") ||
+        ((footRow("feedback") || footRow("changelog")) && !!adapters.onFeedback) ||
+        (footRow("docs") && !!manifest.docs)));
+  const phoneFoot = !(customizeRow || inMore("workspace") || hasFootRows) ? undefined : (
     <Column fillWidth gap="8">
       {customizeRow ? (
         <Nav density="compact" aria-label={labels.customize}>
@@ -983,7 +1002,7 @@ export function AppShell({
         </Nav>
       ) : null}
       {inMore("workspace") ? header : null}
-      {footRowsOf((id) => foot.has(id) && inMore(id), inMore("rail"))}
+      {hasFootRows ? footRowsOf(footRow, inMore("rail")) : null}
     </Column>
   );
 

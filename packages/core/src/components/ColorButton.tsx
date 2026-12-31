@@ -144,6 +144,7 @@ const ColorButton = ({
 
   const button = (
     <Button
+      type="button"
       id={id ?? fallbackId}
       size={size}
       variant={variant}

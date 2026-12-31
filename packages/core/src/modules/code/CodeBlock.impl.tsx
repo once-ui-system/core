@@ -778,6 +778,7 @@ const CodeBlock = ({
                   style={{ backgroundColor: styleBackgroundColor }}
                 >
                   <IconButton
+                    type="button"
                     size="m"
                     tooltip="Reload"
                     tooltipPosition="bottom"
@@ -796,6 +797,7 @@ const CodeBlock = ({
                   style={{ backgroundColor: styleBackgroundColor }}
                 >
                   <IconButton
+                    type="button"
                     size="m"
                     tooltip={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
                     tooltipPosition="bottom"
@@ -819,6 +821,7 @@ const CodeBlock = ({
                   style={{ backgroundColor: styleBackgroundColor }}
                 >
                   <IconButton
+                    type="button"
                     size="m"
                     tooltip="Copy"
                     tooltipPosition="bottom"
@@ -991,6 +994,7 @@ const CodeBlock = ({
                     >
                       <Flex radius="m" fit pointerEvents="auto">
                         <Button
+                          type="button"
                           variant="subtle"
                           weight="default"
                           size="s"
@@ -1018,6 +1022,7 @@ const CodeBlock = ({
               style={{ backgroundColor: styleBackgroundColor }}
             >
               <IconButton
+                type="button"
                 tooltip="Copy"
                 tooltipPosition="left"
                 aria-label="Copy code"

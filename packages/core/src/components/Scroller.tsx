@@ -298,6 +298,7 @@ const ScrollBox = ({
         edge(
           "start",
           <IconButton
+            type="button"
             icon={direction === "row" ? "chevronLeft" : "chevronUp"}
             className={direction === "row" ? dirStyles.mirror : undefined}
             onClick={handleScrollPrev}
@@ -329,6 +330,7 @@ const ScrollBox = ({
         edge(
           "end",
           <IconButton
+            type="button"
             icon={direction === "row" ? "chevronRight" : "chevronDown"}
             className={direction === "row" ? dirStyles.mirror : undefined}
             onClick={handleScrollNext}

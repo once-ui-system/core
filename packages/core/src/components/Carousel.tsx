@@ -290,6 +290,7 @@ const FadeCarousel = ({
         <Flex position="absolute" top="16" right="16" zIndex={1}>
           <Flex radius="m" background="surface">
             <IconButton
+              type="button"
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 togglePlayPause();
@@ -398,6 +399,7 @@ const FadeCarousel = ({
                     background="surface"
                   >
                     <IconButton
+                      type="button"
                       tabIndex={0}
                       onClick={handlePrevClick}
                       variant="secondary"
@@ -433,6 +435,7 @@ const FadeCarousel = ({
                     background="surface"
                   >
                     <IconButton
+                      type="button"
                       tabIndex={0}
                       onClick={handleNextClick}
                       variant="secondary"

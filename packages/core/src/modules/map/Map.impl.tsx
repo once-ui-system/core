@@ -483,6 +483,7 @@ const MapImpl = ({
             className={styles.controls}
           >
             <IconButton
+              type="button"
               icon="plus"
               size="m"
               variant="ghost"
@@ -490,6 +491,7 @@ const MapImpl = ({
               onClick={() => zoomBy(1)}
             />
             <IconButton
+              type="button"
               icon="minus"
               size="m"
               variant="ghost"

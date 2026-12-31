@@ -42,6 +42,9 @@ export interface CountFxProps extends Omit<React.ComponentProps<typeof Text>, "r
   ref?: React.Ref<HTMLDivElement>;
 }
 
+/** How many decimals a number prints: 2 for 9.99. */
+const decimalsOf = (n: number) => n.toString().split(".")[1]?.length ?? 0;
+
 const CountFx = ({
   ref,
   value,
@@ -72,7 +75,13 @@ const CountFx = ({
   const displayValueRef = useRef<number>(initialValue);
   const { prefersReducedMotion } = useReducedMotion();
   // `roll` lays its columns out for both ends of the run in flight.
-  const [rollSpan, setRollSpan] = useState({ from: initialValue, to: initialValue });
+  const [rollSpan, setRollSpan] = useState({
+    from: initialValue,
+    to: initialValue,
+    fromShown: initialValue,
+  });
+  // Where the last run was headed, to tell a landed number from one still turning.
+  const targetRef = useRef<number>(initialValue);
   const rollRef = useRef<RollHandle>(null);
   const rootRef = useRef<HTMLSpanElement>(null);
   // With `from`, the count waits until the number is on screen, once.
@@ -227,6 +236,12 @@ const CountFx = ({
 
     const startValue = displayValueRef.current;
     const endValue = value;
+    const interrupted = startValue !== targetRef.current;
+    // A run cut short stands between two numbers (12.4443…). Print it as
+    // precisely as the numbers it runs between, or every decimal gets a wheel.
+    const precision = Math.max(decimalsOf(targetRef.current), decimalsOf(endValue));
+    const fromShown = interrupted ? Number(startValue.toFixed(precision)) : startValue;
+    targetRef.current = endValue;
     const difference = endValue - startValue;
 
     let startTime: number;
@@ -241,12 +256,12 @@ const CountFx = ({
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
       animationRef.current = undefined;
       commit(endValue);
-      setRollSpan({ from: endValue, to: endValue });
+      setRollSpan({ from: endValue, to: endValue, fromShown: endValue });
       return;
     }
 
     const roll = effect === "roll" && canRoll(startValue) && canRoll(endValue);
-    if (roll) setRollSpan({ from: startValue, to: endValue });
+    if (roll) setRollSpan({ from: startValue, to: endValue, fromShown });
 
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
@@ -323,6 +338,7 @@ const CountFx = ({
             ref={rollRef}
             from={rollSpan.from}
             to={rollSpan.to}
+            fromShown={rollSpan.fromShown}
             format={formatValue}
             ease={getEasing}
             motionBlur={motionBlur}

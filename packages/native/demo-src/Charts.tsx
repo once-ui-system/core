@@ -3,7 +3,9 @@ import {
   BreakdownList,
   Column,
   Icon,
+  LinearGauge,
   PieChart,
+  RadialGauge,
   Row,
   Sparkline,
   StatTile,
@@ -51,6 +53,23 @@ export function Charts() {
           ))}
         </Row>
       </Row>
+      <Row fillWidth gap="16" vertical="end">
+        <Column flex={1}>
+          <RadialGauge value={72} unit="%" tone="success" aria-label="Tables booked" />
+        </Column>
+        <Column flex={1}>
+          <RadialGauge
+            value={40}
+            width={300}
+            height={160}
+            angle={{ start: 0, sweep: 180 }}
+            aria-label="Kitchen load"
+          >
+            <Text textVariant="label-default-s">Kitchen</Text>
+          </RadialGauge>
+        </Column>
+      </Row>
+      <LinearGauge value={64} tone="warning" labels="percentage" line={{ length: 24 }} />
       <BreakdownList
         title="Top pages"
         headings={["Page", "Visitors"]}

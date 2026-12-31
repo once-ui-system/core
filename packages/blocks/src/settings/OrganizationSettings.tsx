@@ -165,6 +165,7 @@ function LogoSetting({
     >
       {editable && organization.logoUrl && logo.remove && (
         <Button
+          type="button"
           size="s"
           variant="tertiary"
           weight="default"
@@ -233,7 +234,13 @@ function OrganizationDanger({
           border="danger-alpha-medium"
           background="danger-alpha-weak"
         >
-          <Button size="s" variant="secondary" tone="danger" onClick={() => setConfirm("leave")}>
+          <Button
+            type="button"
+            size="s"
+            variant="secondary"
+            tone="danger"
+            onClick={() => setConfirm("leave")}
+          >
             {labels.organization.leave}
           </Button>
         </Setting>
@@ -245,7 +252,13 @@ function OrganizationDanger({
           border="danger-alpha-medium"
           background="danger-alpha-weak"
         >
-          <Button size="s" variant="secondary" tone="danger" onClick={() => setConfirm("delete")}>
+          <Button
+            type="button"
+            size="s"
+            variant="secondary"
+            tone="danger"
+            onClick={() => setConfirm("delete")}
+          >
             {labels.organization.delete}
           </Button>
         </Setting>
@@ -261,10 +274,18 @@ function OrganizationDanger({
         }
         footer={
           <Row fillWidth horizontal="end" gap="8">
-            <Button size="s" variant="tertiary" weight="default" onClick={close} disabled={busy}>
+            <Button
+              type="button"
+              size="s"
+              variant="tertiary"
+              weight="default"
+              onClick={close}
+              disabled={busy}
+            >
               {labels.common.cancel}
             </Button>
             <Button
+              type="button"
               size="s"
               tone="danger"
               loading={busy}

@@ -875,6 +875,7 @@ const Calendar = ({
           style={band.style}
         >
           <Button
+            type="button"
             fillWidth
             weight={isSelected ? "strong" : "default"}
             variant={isSelected ? "primary" : isHovered ? "secondary" : "tertiary"}
@@ -1023,6 +1024,7 @@ const Calendar = ({
           <>
             {previousMonth && (
               <IconButton
+                type="button"
                 variant="tertiary"
                 size={size}
                 icon="chevronLeft"
@@ -1055,6 +1057,7 @@ const Calendar = ({
                   }}
                   trigger={
                     <Button
+                      type="button"
                       onClick={(event: React.MouseEvent) => {
                         event.preventDefault();
                         event.stopPropagation();
@@ -1129,6 +1132,7 @@ const Calendar = ({
                   placement="bottom-start"
                   trigger={
                     <Button
+                      type="button"
                       variant="secondary"
                       size="s"
                       aria-label={hydrated ? names.year(currentYear) : undefined}
@@ -1198,6 +1202,7 @@ const Calendar = ({
             </Column>
             {nextMonth && (
               <IconButton
+                type="button"
                 variant="tertiary"
                 size={size}
                 icon="chevronRight"
@@ -1267,7 +1272,7 @@ const Calendar = ({
                 aria-label={names.minutes}
               />
             </Flex>
-            <Button fillWidth variant="primary" size={size} onClick={handleApply}>
+            <Button type="button" fillWidth variant="primary" size={size} onClick={handleApply}>
               {names.apply}
             </Button>
           </Column>

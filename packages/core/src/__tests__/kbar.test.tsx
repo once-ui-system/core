@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type React from "react";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { NavItem } from "../components/NavItem";
 import { resetScrollLockState } from "../components/ScrollLock";
 import { AdapterProvider } from "../contexts/AdapterProvider";
 import { LayoutProvider } from "../contexts/LayoutProvider";
@@ -186,6 +187,19 @@ describe("Kbar accessibility", () => {
       "placeholder",
       "Search posts",
     );
+  });
+
+  it("keeps a NavItem trigger from nesting a button in its own button", () => {
+    render(
+      <Kbar items={items}>
+        <NavItem label="Search" icon="search" />
+      </Kbar>,
+      { wrapper: wrap },
+    );
+    const trigger = screen.getByRole("button", { name: /Search/ });
+    expect(trigger).toHaveAttribute("aria-haspopup", "dialog");
+    expect(trigger.querySelector("button, a, [tabindex]")).toBeNull();
+    expect(screen.getAllByRole("button")).toHaveLength(1);
   });
 });
 

@@ -177,6 +177,7 @@ export const ChartHeader = ({
             placement="bottom-end"
             trigger={
               <IconButton
+                type="button"
                 icon="calendar"
                 aria-label="Choose a date range"
                 onClick={() => setDateRangeOpen(!dateRangeOpen)}

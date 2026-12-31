@@ -1,0 +1,63 @@
+---
+title: "RadialGauge"
+summary: "A ring or an arc of ticks lit up to a value from 0 to 100, for React Native."
+updatedAt: "2026-12-30"
+docs: "once-ui/native/data/radialGauge.mdx"
+github: "packages/native/src/components/charts/RadialGauge.tsx"
+navLabel: "RadialGauge"
+navIcon: "radialGauge"
+status: "unreleased"
+---
+
+`RadialGauge` lights a ring of ticks up to `value` and writes the value in the middle. The ticks light up one by one when the value changes, or at once with the reduce-motion setting on. It takes the props of the [web RadialGauge](/data/radialGauge).
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { RadialGauge } from "@once-ui-system/native";
+
+<RadialGauge value={72} unit="%" tone="success" maxWidth={200} aria-label="Tables booked" />`,
+    language: "tsx",
+    label: "Usage"
+  }
+]} />
+
+The gauge fills its parent's width, so set its size with `maxWidth`. `width` and `height` only set its proportions.
+
+## Arcs
+
+`angle` is in degrees, where 0 is the left, 90 the top and 180 the right. A sweep of 180 or less spans the full width from the bottom edge. `children` replace the value in the middle.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<RadialGauge value={40} width={300} height={160} angle={{ start: 0, sweep: 180 }} aria-label="Kitchen load">
+  <Text textVariant="label-default-s">Kitchen</Text>
+</RadialGauge>`,
+    language: "tsx",
+    label: "Arc"
+  }
+]} />
+
+## Differences from the web
+
+- The value in the middle shows at once; it does not count up.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | `7` | From 0 to 100. |
+| `unit` | `ReactNode` | | After the value. |
+| `angle` | `{ start, sweep }` | `{ start: 0, sweep: 360 }` | Where the ticks start and how far they run, in degrees. |
+| `direction` | `"cw" \| "ccw"` | `"cw"` | The way they run. |
+| `edgePad` | `number` | `0` | Ticks to leave out at both ends. |
+| `width`, `height` | `number` | `300`, `300` | The drawing's proportions. |
+| `children` | `ReactNode` | | Replaces the value in the middle. |
+| `line` | `{ count, width, length }` | `{ count: 48, width: 3, length: 40 }` | How many ticks, how thick and how long. |
+| `tone` | `"success" \| "neutral" \| "warning" \| "danger"` | | Colours the lit ticks on a hue ramp. |
+| `hueRange` | `[number, number]` | | A hue ramp of your own, 0 to 360. Wins over `tone`. |
+| `color` | `string` | `"contrast"` | One colour for every lit tick: a data colour, a token or a raw colour. |
+| `aria-label` | `string` | `"Gauge"` | What the gauge measures, for a screen reader. |

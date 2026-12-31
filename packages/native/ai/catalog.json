@@ -1,5 +1,5 @@
 {
- "version": "0.2.0-beta.7",
+ "version": "0.2.0-beta.8",
  "importFrom": "@once-ui-system/native",
  "hooks": ["useChatScreen","useFormPending","useIcons","useNavStyle","useToast","useTheme","useThemeChoice"],
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
@@ -56,6 +56,7 @@
   "Kbd": {"purpose":"A key on a keyboard, for a shortcut on a tablet or desktop."},
   "Line": {"purpose":"A 1px divider in `neutral-alpha-medium`."},
   "LineChart": {"purpose":"A line per series over the rows of `data`, with the area under it filled by `variant`, on a card with a header, a legend and tick labels."},
+  "LinearGauge": {"purpose":"A row of ticks, lit up to a value from 0 to 100."},
   "List": {"purpose":"A column of `ListItem`s with bullets, or numbers when `as=\"ol\"`."},
   "ListItem": {"purpose":"One line of a `List`, its marker in `neutral-on-background-weak`."},
   "Logo": {"purpose":"The brand's icon and wordmark images, or a text wordmark with a built-in mark (a shape, letters or a symbol, bare or on a `tone` tile) for a brand with no files yet."},
@@ -78,6 +79,7 @@
   "PhotoViewer": {"purpose":"Photos full screen on black."},
   "PieChart": {"purpose":"A slice per row, on a card with a header and a legend."},
   "ProgressBar": {"purpose":"A rounded track that fills to `value`, with the value as a label."},
+  "RadialGauge": {"purpose":"A ring or an arc of ticks, lit up to a value from 0 to 100."},
   "RadioButton": {"purpose":"A 20pt circle, brand-filled with a dot when checked."},
   "RadioGroup": {"purpose":"One choice out of `options`, with an optional group label."},
   "RangeSlider": {"purpose":"Two thumbs on one track, selecting a `[start, end]` range, such as a price filter."},

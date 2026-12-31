@@ -101,6 +101,7 @@ function ImagePreview({
         <img src={src} alt={file.name} className={styles.imagePreviewImage} />
       )}
       <IconButton
+        type="button"
         icon="close"
         size="s"
         variant="secondary"
@@ -203,6 +204,7 @@ const ChatComposer = ({
   const attachButton = attach && (
     <>
       <IconButton
+        type="button"
         icon="plus"
         variant="tertiary"
         aria-label={attachLabel}
@@ -228,6 +230,7 @@ const ChatComposer = ({
 
   const sendButton = (
     <IconButton
+      type="button"
       icon={sendIcon}
       aria-label={sendLabel}
       tooltip={sendLabel}
@@ -310,6 +313,7 @@ const ChatComposer = ({
                     {file.name}
                   </Text>
                   <IconButton
+                    type="button"
                     icon="close"
                     size="s"
                     variant="ghost"

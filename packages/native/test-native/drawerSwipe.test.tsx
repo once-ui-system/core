@@ -1,7 +1,9 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { useState } from "react";
-import { Drawer, settleOpen } from "../src/components/Drawer";
+import { type ReactNode, useState } from "react";
+import { Dialog } from "../src/components/Dialog";
+import { Drawer } from "../src/components/Drawer";
+import { settleOpen } from "../src/components/sheetMotion";
 import { Text } from "../src/components/Text";
 import { ThemeProvider } from "../src/theme";
 
@@ -9,26 +11,26 @@ type Handler = (event: unknown) => unknown;
 type Target = { props: Record<string, unknown> };
 
 /**
- * A one-finger sideways drag, as the responder system reports it (PanResponder
+ * A one-finger drag, sideways or `down`, as the responder system reports it (PanResponder
  * reads `touchHistory`). The handlers are called directly: the test renderer
  * skips a view whose `onStartShouldSetResponder` says no, which an open
  * panel does, since it only claims a drag once it moves.
  */
-async function drag(view: Target, from: number, to: number[], step = 50) {
+async function drag(view: Target, from: number, to: number[], step = 50, down = false) {
   let time = 0;
   let previous = from;
   const event = (x: number) => {
     time += step;
     const touch = {
       touchActive: true,
-      startPageX: from,
-      startPageY: 300,
+      startPageX: down ? 200 : from,
+      startPageY: down ? from : 300,
       startTimeStamp: 0,
-      currentPageX: x,
-      currentPageY: 300,
+      currentPageX: down ? 200 : x,
+      currentPageY: down ? x : 300,
       currentTimeStamp: time,
-      previousPageX: previous,
-      previousPageY: 300,
+      previousPageX: down ? 200 : previous,
+      previousPageY: down ? previous : 300,
       previousTimeStamp: time - step,
     };
     previous = x;
@@ -108,5 +110,50 @@ describe("Drawer swipes", () => {
     expect(screen.queryByTestId("filters-edge")).toBeNull();
     await fireEvent.press(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe("Bottom sheets", () => {
+  const show = (node: ReactNode) => render(<ThemeProvider theme="dark">{node}</ThemeProvider>);
+  const layout = { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 400 } } };
+
+  it("closes a dialog pulled down by its top, not one nudged", async () => {
+    const onClose = jest.fn();
+    await show(
+      <Dialog open onClose={onClose} title="Sort by" testID="sort">
+        <Text>Newest</Text>
+      </Dialog>,
+    );
+    await fireEvent(screen.getByTestId("sort"), "layout", layout);
+    await drag(screen.getByTestId("sort-grab"), 500, [520, 540, 560], 200, true);
+    expect(onClose).not.toHaveBeenCalled();
+    await drag(screen.getByTestId("sort-grab"), 500, [600, 700, 800], 200, true);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves a dialog that must be answered, and a centred one, in place", async () => {
+    await show(
+      <>
+        <Dialog open onClose={() => {}} showClose={false} closeOnClickaway={false} testID="ask" />
+        <Dialog open onClose={() => {}} variant="center" testID="card" />
+      </>,
+    );
+    expect(screen.getByTestId("ask-grab").props.onResponderMove).toBeUndefined();
+    expect(screen.getByTestId("card-grab").props.onResponderMove).toBeUndefined();
+  });
+
+  it("pulls a bottom drawer down, unless swipeToClose is off", async () => {
+    const onClose = jest.fn();
+    const view = await show(
+      <Drawer open side="bottom" onClose={onClose} title="Filters" testID="f" />,
+    );
+    await drag(screen.getByTestId("f-grab"), 100, [900, 1700, 2500], 50, true);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await view.rerender(
+      <ThemeProvider theme="dark">
+        <Drawer open side="bottom" swipeToClose={false} onClose={onClose} title="F" testID="f" />
+      </ThemeProvider>,
+    );
+    expect(screen.queryByTestId("f-grab")).toBeNull();
   });
 });

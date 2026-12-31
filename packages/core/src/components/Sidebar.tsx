@@ -648,6 +648,7 @@ function SidebarTrigger({
   const hint = keys.length ? ` (${keys.map((k) => k.cap).join(apple ? "" : "+")})` : "";
   return (
     <IconButton
+      type="button"
       variant={variant}
       icon={icon ?? (mobile ? "menu" : collapsed ? "chevronDoubleRight" : "chevronDoubleLeft")}
       tooltip={tooltip ?? `${label}${hint}`}

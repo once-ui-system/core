@@ -337,6 +337,7 @@ export function Calendar<E extends CalendarEvent = CalendarEvent>({
         <Row vertical="center" gap="8" paddingBottom="12" wrap>
           <Row gap="4" vertical="center">
             <IconButton
+              type="button"
               icon="chevronLeft"
               className={dirStyles.mirror}
               variant="tertiary"
@@ -346,12 +347,14 @@ export function Calendar<E extends CalendarEvent = CalendarEvent>({
               onClick={() => setDate(stepDate(view, date, -1))}
             />
             <Button
+              type="button"
               variant="secondary"
               size="s"
               label={labels.today}
               onClick={() => setDate(startOfDay(now ?? new Date()))}
             />
             <IconButton
+              type="button"
               icon="chevronRight"
               className={dirStyles.mirror}
               variant="tertiary"

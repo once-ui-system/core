@@ -120,6 +120,7 @@ const Toast = ({
         {action && action}
         {onClose && (
           <IconButton
+            type="button"
             variant="ghost"
             icon="close"
             size="m"

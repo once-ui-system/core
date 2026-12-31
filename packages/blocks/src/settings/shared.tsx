@@ -255,7 +255,7 @@ export function EditableSetting({
           </Text>
           {extra}
           {onSave && (
-            <Button ref={editButton} size="s" variant="secondary" onClick={open}>
+            <Button type="button" ref={editButton} size="s" variant="secondary" onClick={open}>
               {value ? labels.common.edit : labels.common.add}
             </Button>
           )}
@@ -351,6 +351,7 @@ export function ImagePickerButton({
         }}
       />
       <Button
+        type="button"
         size="s"
         variant="secondary"
         loading={loading}
