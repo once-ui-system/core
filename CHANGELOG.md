@@ -22,6 +22,7 @@ Pages in blocks' `AppShell` can have a header, and the type scale can be set fro
 - `Text` and `Heading` take `letterSpacing` (a step such as `"wide"`, or a length), `uppercase` and `maxWidth` (`"65ch"`).
 - foundations: letter spacing is a variable, `--letter-spacing-<family>-<size>`, with six named steps. `--font-display-weight-<weight>` changes display type alone; `--font-weight-display-<weight>` stays every family's fallback. `code` can have its own `--font-size-code-<size>` and `--line-height-code-<size>`.
 - native: `LabelsProvider` translates the words components write themselves, with packs for Hungarian, German, French, Spanish and Arabic (`@once-ui-system/native/locales/hu`). `BarChart` and `LineChart` series take a `label` and a `format`.
+- `PieChart` takes `sort`: slices and legend largest first, each row in its own colour.
 
 ### Changed
 
@@ -30,6 +31,7 @@ Pages in blocks' `AppShell` can have a header, and the type scale can be set fro
 
 ### Fixed
 
+- `PieChart` draws every value above zero. A very small share disappeared into the gap between a ring's slices; it now gets at least 2px.
 - `Sidebar` no longer shows for a moment on phones while the page loads. The server's HTML holds it, as the server can't know the screen, and it stayed until the script ran; CSS now hides it below `mobileBelow` from the first paint.
 - blocks' `AppShell` without `saved`: a sidebar left open comes back open after a reload. It came back as a rail every time. Pass `saved` where the page is rendered per request, so the first paint has it already.
 - `TabBar`'s floating and glass looks: the selected tab's corners run parallel to the bar's.

@@ -8,9 +8,9 @@ Mixins: ChartProps, CommonProps, DisplayProps, FlexProps, SizeProps, SpacingProp
 - origo?: { x: number; y: number } = { x: 50, y: 50 }
 - gap?: number = 2
 - cornerRadius?: number = 4
+- sort, error, loading?: boolean = false
 - legend?: LegendConfig = {}
 - border?: Colors | ColorAlpha | "surface" | "transparent" | boolean = neutral-alpha-weak
-- error, loading?: boolean = false
 - tooltip?: boolean = true
 
 ## Types
