@@ -131,13 +131,14 @@ export function TabBarItem({
   ...rest
 }: TabBarItemProps) {
   const theme = useTheme();
+  const words = useWords("tabBar");
   const count = typeof badge === "number" ? badge : 0;
   const tone = selected ? "neutral-strong" : "neutral-weak";
   return (
     <Pressable
       role="tab"
       aria-selected={selected}
-      aria-label={count > 0 ? `${label}, ${count} unread` : label}
+      aria-label={count > 0 ? `${label}, ${words.unread(count)}` : label}
       onPress={pressHandler(onPress, onClick, href)}
       {...rest}
       style={({ pressed }) => [

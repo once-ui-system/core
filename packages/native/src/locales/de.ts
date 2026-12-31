@@ -192,7 +192,7 @@ export const de: LocaleLabels = {
   reactions: { add: "Reaktion hinzufügen", group: "Reaktionen" },
   searchInput: { placeholder: "Suchen", clear: "Suche leeren" },
   spinner: { loading: "Wird geladen" },
-  tabBar: { more: "Mehr" },
+  tabBar: { more: "Mehr", unread: (count) => `${count} ungelesen` },
   tag: { remove: (tag) => (tag ? `${tag} entfernen` : "Entfernen") },
   workingIndicator: { label: "Arbeitet" },
 };

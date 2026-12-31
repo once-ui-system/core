@@ -191,7 +191,7 @@ export const hu: LocaleLabels = {
   reactions: { add: "Reakció hozzáadása", group: "Reakciók" },
   searchInput: { placeholder: "Keresés", clear: "Keresés törlése" },
   spinner: { loading: "Betöltés" },
-  tabBar: { more: "Továbbiak" },
+  tabBar: { more: "Továbbiak", unread: (count) => `${count} olvasatlan` },
   tag: { remove: (tag) => (tag ? `${tag} eltávolítása` : "Eltávolítás") },
   workingIndicator: { label: "Dolgozik" },
 };

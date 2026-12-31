@@ -188,7 +188,7 @@ export const ar: LocaleLabels = {
   reactions: { add: "إضافة تفاعل", group: "التفاعلات" },
   searchInput: { placeholder: "بحث", clear: "مسح البحث" },
   spinner: { loading: "جارٍ التحميل" },
-  tabBar: { more: "المزيد" },
+  tabBar: { more: "المزيد", unread: (count) => `غير مقروءة: ${count}` },
   tag: { remove: (tag) => (tag ? `إزالة ${tag}` : "إزالة") },
   workingIndicator: { label: "قيد العمل" },
 };

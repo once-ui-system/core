@@ -188,7 +188,7 @@ export const es: LocaleLabels = {
   reactions: { add: "Añadir reacción", group: "Reacciones" },
   searchInput: { placeholder: "Buscar", clear: "Borrar la búsqueda" },
   spinner: { loading: "Cargando" },
-  tabBar: { more: "Más" },
+  tabBar: { more: "Más", unread: (count) => `${count} sin leer` },
   tag: { remove: (tag) => (tag ? `Quitar ${tag}` : "Quitar") },
   workingIndicator: { label: "Trabajando" },
 };

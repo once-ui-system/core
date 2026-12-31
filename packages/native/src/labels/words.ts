@@ -53,7 +53,8 @@ export interface ComponentWords {
   searchInput: { placeholder: string; clear: string };
   /** Spinner, LogoSpinner and Skeleton. */
   spinner: { loading: string };
-  tabBar: { more: string };
+  /** TabBarMore, and what is read out after a TabBarItem with a count. */
+  tabBar: { more: string; unread: (count: number) => string };
   tag: { remove: (tag?: string) => string };
   workingIndicator: { label: string };
 }
@@ -119,7 +120,7 @@ export const WORDS: ComponentWords = {
   reactions: { add: "Add reaction", group: "Reactions" },
   searchInput: { placeholder: "Search", clear: "Clear search" },
   spinner: { loading: "Loading" },
-  tabBar: { more: "More" },
+  tabBar: { more: "More", unread: (count) => `${count} unread` },
   tag: { remove: (tag) => (tag ? `Remove ${tag}` : "Remove") },
   workingIndicator: { label: "Working" },
 };
