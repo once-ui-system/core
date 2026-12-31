@@ -620,7 +620,8 @@ type RadiusNest = "4" | "8"
 // type RadiusSize is one of these strings: s xl l m xs none full
 type ShadowSize = "s" | "xl" | "l" | "m" | "xs"
 type SidebarCollapsible = false | "rail" | "offcanvas"
-type SidebarContextValue = { collapsed: boolean; setCollapsed: (next: boolean) => void; toggle: () => void; width: number; setWidth: (next: number) => void; reset: () => void; minWidth: number; maxWidth: number; mobile: boolean; mobileOpen: boolean; setMobileOpen: (next: boolean) => void; shortcut: string | false }
+type SidebarContextValue = { collapsed: boolean; setCollapsed: (next: boolean) => void; toggle: () => void; width: number; setWidth: (next: number) => void; reset: () => void; minWidth: number; maxWidth: number; mobile: boolean; mobileBelow: SidebarProviderOptions["mobileBelow"]; mobileOpen: boolean; setMobileOpen: (next: boolean) => void; shortcut: string | false }
+type SidebarProviderOptions = { defaultWidth?: number; width?: number; onWidthChange?: (width: number) => void; defaultCollapsed?: boolean; collapsed?: boolean; onCollapsedChange?: (collapsed: boolean) => void; minWidth?: number; maxWidth?: number; persist?: string; shortcut?: string | false; mobileBelow?: "xs" | "s" | "m" | "l" | false }
 type SolidType = "color" | "contrast" | "inverse"
 // type SpacingToken is one of these strings: s xl l m xs 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160
 // type StaticSpacingToken is one of these strings: 0 1 2 4 8 12 16 20 24 32 40 48 56 64 72 80 104 128 160

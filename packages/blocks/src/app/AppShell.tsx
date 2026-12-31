@@ -17,6 +17,7 @@ import {
   NavSection,
   Option,
   PullToRefresh,
+  parseSidebarCookie,
   Row,
   Sidebar,
   SidebarContent,
@@ -27,16 +28,26 @@ import {
   SidebarTrigger,
   type StateArt,
   StateArtProvider,
+  sidebarCookieName,
   TabBar,
   TabBarItem,
   TabBarMore,
   TabBarSidebarTrigger,
   Text,
   useNavStyle,
+  useSidebar,
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import { lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
 import classNames from "../internal/cx.js";
 import { identityLogo } from "../internal/identityLogo.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
@@ -223,6 +234,26 @@ function useNavLayout(manifest: AppManifest, saved: AppNavLayout | undefined) {
     document.cookie = `${cookie}=${value}; path=/; max-age=${value ? COOKIE_MAX_AGE : 0}; samesite=lax`;
   };
   return [layout, change] as const;
+}
+
+// React 18 warns about a layout effect on the server, where it never runs.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Without `saved`, as on a page rendered ahead of time, the cookie is read
+ * here instead: before the first paint after the script runs. A sidebar left
+ * open otherwise came back as a rail on every load.
+ */
+function RestoreSidebar({ persist }: { persist: string }) {
+  const { setCollapsed, setWidth } = useSidebar();
+  useBrowserLayoutEffect(() => {
+    const cookie = sidebarCookieName(persist);
+    const found = document.cookie.split("; ").find((part) => part.startsWith(`${cookie}=`));
+    const saved = parseSidebarCookie(found?.slice(cookie.length + 1));
+    if (saved.width !== undefined) setWidth(saved.width);
+    if (saved.collapsed !== undefined) setCollapsed(saved.collapsed);
+  }, [persist, setCollapsed, setWidth]);
+  return null;
 }
 
 /** The More row: a group, with the folded rail's dot when a page in it has something waiting. */
@@ -1013,6 +1044,7 @@ export function AppShell({
         defaultWidth={saved?.width ?? 240}
         defaultCollapsed={saved?.collapsed ?? icons}
       >
+        {saved ? null : <RestoreSidebar persist={persist} />}
         <Row
           className={styles.frame}
           fillWidth

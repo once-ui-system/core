@@ -4288,9 +4288,23 @@
    "minWidth": "!number",
    "maxWidth": "!number",
    "mobile": "!boolean",
+   "mobileBelow": "!SidebarProviderOptions[\"mobileBelow\"]",
    "mobileOpen": "!boolean",
    "setMobileOpen": "!(next: boolean) => void",
    "shortcut": "!string | false"
+  },
+  "SidebarProviderOptions": {
+   "defaultWidth": "number",
+   "width": "number",
+   "onWidthChange": "(width: number) => void",
+   "defaultCollapsed": "boolean",
+   "collapsed": "boolean",
+   "onCollapsedChange": "(collapsed: boolean) => void",
+   "minWidth": "number",
+   "maxWidth": "number",
+   "persist": "string",
+   "shortcut": "string | false",
+   "mobileBelow": "\"xs\" | \"s\" | \"m\" | \"l\" | false"
   },
   "SnapResult": {
    "rect": "!CanvasRect",

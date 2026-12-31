@@ -1,8 +1,15 @@
-import { iconLibrary, LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
+import {
+  iconLibrary,
+  LayoutProvider,
+  sidebarCookieName,
+  ThemeProvider,
+  ToastProvider,
+} from "@once-ui-system/core";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as appEntry from "../app/index.js";
+import { appKey } from "../app/navLayout.js";
 import {
   AppAppearance,
   type AppManifest,
@@ -700,5 +707,26 @@ describe("useAppAppearanceDefaults", () => {
     // Corners are locked in the example, and 250 is not a text size it offers.
     expect(document.documentElement.getAttribute("data-border")).toBe("rounded");
     expect(document.documentElement.getAttribute("data-scaling")).not.toBe("250");
+  });
+});
+
+describe("AppShell's sidebar without `saved`", () => {
+  it("reads its cookie, so one left open comes back open", () => {
+    const manifest = { ...clone(), nav: { ...clone().nav, rail: "icons" as const } };
+    const name = sidebarCookieName(`${appKey(manifest)}-rail`);
+    // biome-ignore lint/suspicious/noDocumentCookie: the cookie under test.
+    document.cookie = `${name}=300:0; path=/`;
+    const { container } = render(
+      wrap(
+        <AppShell manifest={manifest} pathname="/">
+          Page
+        </AppShell>,
+      ),
+    );
+    const sidebar = container.querySelector("aside") as HTMLElement;
+    expect(sidebar.dataset.state).toBe("open");
+    expect(sidebar.style.getPropertyValue("--sidebar-width")).toBe("300px");
+    // biome-ignore lint/suspicious/noDocumentCookie: the cookie under test.
+    document.cookie = `${name}=; path=/; max-age=0`;
   });
 });

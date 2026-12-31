@@ -13,6 +13,12 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Fixed
+
+- `Sidebar` no longer shows for a moment on phones while the page loads. The server's HTML holds it, as the server can't know the screen, and it stayed until the script ran; CSS now hides it below `mobileBelow` from the first paint.
+- blocks' `AppShell` without `saved`: a sidebar left open comes back open after a reload. It came back as a rail every time. Pass `saved` where the page is rendered per request, so the first paint has it already.
+- `TabBar`'s floating and glass looks: the selected tab's corners run parallel to the bar's.
+
 ## [3.12.1] - 2026-12-31
 
 Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.

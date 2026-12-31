@@ -66,6 +66,7 @@ interface SidebarContextValue {
   maxWidth: number;
   /** The screen is below `mobileBelow`: the sidebar is a drawer. */
   mobile: boolean;
+  mobileBelow: SidebarProviderOptions["mobileBelow"];
   /** The phone drawer is open. */
   mobileOpen: boolean;
   setMobileOpen: (next: boolean) => void;
@@ -217,6 +218,7 @@ function SidebarProvider({
       minWidth,
       maxWidth,
       mobile,
+      mobileBelow,
       mobileOpen,
       setMobileOpen,
       shortcut,
@@ -231,6 +233,7 @@ function SidebarProvider({
       minWidth,
       maxWidth,
       mobile,
+      mobileBelow,
       mobileOpen,
       shortcut,
     ],
@@ -365,6 +368,7 @@ function SidebarFrame({
     minWidth,
     maxWidth,
     mobile,
+    mobileBelow,
     mobileOpen,
     setMobileOpen,
   } = sidebar;
@@ -512,7 +516,13 @@ function SidebarFrame({
       fillHeight
       data-state={state}
       data-resizing={resizing ? "" : undefined}
-      className={classNames(styles.sidebar, className)}
+      // The server can't know the screen, so its HTML holds the sidebar for
+      // phones too. CSS hides it there until the script turns it into a drawer.
+      className={classNames(
+        styles.sidebar,
+        mobileBelow && styles[`below-${mobileBelow}`],
+        className,
+      )}
       style={frameStyle}
       {...column}
     >
