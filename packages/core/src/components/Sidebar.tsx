@@ -66,7 +66,6 @@ interface SidebarContextValue {
   maxWidth: number;
   /** The screen is below `mobileBelow`: the sidebar is a drawer. */
   mobile: boolean;
-  mobileBelow: SidebarProviderOptions["mobileBelow"];
   /** The phone drawer is open. */
   mobileOpen: boolean;
   setMobileOpen: (next: boolean) => void;
@@ -75,6 +74,8 @@ interface SidebarContextValue {
 }
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
+/** The provider's `mobileBelow`, for the frame's first paint. */
+const MobileBelowContext = createContext<SidebarProviderOptions["mobileBelow"]>(false);
 
 /**
  * The sidebar's state, for a control outside it: a toggle in the top bar, a
@@ -218,7 +219,6 @@ function SidebarProvider({
       minWidth,
       maxWidth,
       mobile,
-      mobileBelow,
       mobileOpen,
       setMobileOpen,
       shortcut,
@@ -233,13 +233,16 @@ function SidebarProvider({
       minWidth,
       maxWidth,
       mobile,
-      mobileBelow,
       mobileOpen,
       shortcut,
     ],
   );
 
-  return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
+  return (
+    <SidebarContext.Provider value={value}>
+      <MobileBelowContext.Provider value={mobileBelow}>{children}</MobileBelowContext.Provider>
+    </SidebarContext.Provider>
+  );
 }
 
 SidebarProvider.displayName = "SidebarProvider";
@@ -359,6 +362,7 @@ function SidebarFrame({
   ...column
 }: SidebarProps) {
   const sidebar = useSidebar();
+  const mobileBelow = useContext(MobileBelowContext);
   const {
     collapsed: folded,
     setCollapsed,
@@ -368,7 +372,6 @@ function SidebarFrame({
     minWidth,
     maxWidth,
     mobile,
-    mobileBelow,
     mobileOpen,
     setMobileOpen,
   } = sidebar;
