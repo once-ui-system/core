@@ -2,9 +2,11 @@
 
 import type React from "react";
 import type { ReactNode } from "react";
+import { useContext } from "react";
 import type { IconName } from "../icons.js";
 import type { LeafProps } from "../interfaces.js";
 import { controlIconMotion } from "../internal/controlIconMotion.js";
+import { InsideControlContext } from "../internal/InsideControlContext.js";
 import type { RadiusSize, Tone, TShirtSizes } from "../types.js";
 import classNames from "../utils/cx.js";
 import { leafLayout, takeLeafProps } from "../utils/leafLayout.js";
@@ -108,6 +110,15 @@ const ToggleButton = ({
     props["aria-checked"] !== undefined ||
     props["aria-expanded"] !== undefined ||
     props["aria-pressed"] !== undefined;
+  // Inside a control core already drew (Kbar's trigger) a toggle with no
+  // href, handler or type only decorates that control: it stays a plain div,
+  // as Button does there, instead of a <button> nested in a button.
+  const decorates =
+    useContext(InsideControlContext) &&
+    !href &&
+    !props.onClick &&
+    props.type === undefined &&
+    triggerProps === undefined;
   const layout = leafLayout(leaf);
   // Left out, the size is m, restyled by the theme's `density` in CSS.
   const size = sizeProp ?? "m";
@@ -121,8 +132,8 @@ const ToggleButton = ({
       ref={ref}
       {...triggerProps}
       href={href}
-      type={href ? undefined : (props.type ?? "button")}
-      aria-pressed={href || ownsState ? undefined : selected}
+      type={href || decorates ? undefined : (props.type ?? "button")}
+      aria-pressed={href || ownsState || decorates ? undefined : selected}
       disabled={disabled}
       data-disabled={disabled ? true : undefined}
       data-border={rounded ? "rounded" : undefined}
