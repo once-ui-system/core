@@ -543,7 +543,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ### GridProps
@@ -592,6 +594,7 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LogoSource = string | { light: string; dark: string; }
 // type MascotAccessory is one of these strings: key book camera box dumbbell scissors shoppingBag wrench badge antenna bow beanie headphones sprout helmet crown catEars partyHat cap hardHat chefHat beret topHat gradCap headband glasses scarf bowTie apron cup pottedPlant laptop paintbrush
 // type MascotEffect is one of these strings: heartEyes starEyes laughEyes blush sweat tears anger hearts sparkles question

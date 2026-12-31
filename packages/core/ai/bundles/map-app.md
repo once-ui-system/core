@@ -456,7 +456,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ### GridProps
@@ -494,6 +496,7 @@ type IconButtonProps = IconButton props
 type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LngLat = { [key: number]?: number }
 type LogoSource = string | { light: string; dark: string; }
 type MapBuildings = "flat" | "3d"

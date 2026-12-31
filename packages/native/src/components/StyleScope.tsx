@@ -35,6 +35,8 @@ export interface StyleScopeConfig {
   /** Accepted for core's config. */
   surfaceBackground?: string;
   /** Accepted for core's config. */
+  typography?: object;
+  /** Accepted for core's config. */
   tint?: string;
   /** Accepted for core's config. */
   emphasis?: string;
@@ -78,6 +80,7 @@ export function StyleScope({ config = {}, fonts, children, ...flex }: StyleScope
       neutralScale,
       pageBackground: _page,
       surfaceBackground: _surface,
+      typography: _typography,
       tint: _tint,
       emphasis: _emphasis,
       ...style

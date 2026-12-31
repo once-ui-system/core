@@ -13,7 +13,7 @@ import type {
 } from "../interfaces.js";
 import type { ColorScheme, ColorWeight, TextVariant } from "../types.js";
 import classNames from "../utils/cx.js";
-import { textClasses, withWeight } from "../utils/layoutClasses.js";
+import { textClasses, textFormat, withWeight } from "../utils/layoutClasses.js";
 import { leafLayout } from "../utils/leafLayout.js";
 
 type TypeProps<T extends ElementType> = TextProps<T> &
@@ -54,6 +54,9 @@ const Text: TextComponent = function Text<T extends ElementType = "span">({
   onSolid,
   align,
   wrap,
+  letterSpacing,
+  uppercase,
+  maxWidth,
   margin,
   marginLeft,
   marginRight,
@@ -133,6 +136,7 @@ const Text: TextComponent = function Text<T extends ElementType = "span">({
   const combinedClasses = classNames(
     ...classes,
     ...text.classes,
+    maxWidth !== undefined && "text-measure",
     colorClass,
     className,
     opacity !== undefined && `opacity-${opacity}`,
@@ -149,6 +153,7 @@ const Text: TextComponent = function Text<T extends ElementType = "span">({
 
   const combinedStyle = {
     ...text.style,
+    ...textFormat(letterSpacing, uppercase, maxWidth),
     ...layout.style,
     ...style,
   };

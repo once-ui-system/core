@@ -151,9 +151,9 @@
  "types": {
   "EyeShape": [
    "round",
+   "wide",
    "tile",
    "pill",
-   "wide",
    "dot"
   ],
   "GroupKey": [

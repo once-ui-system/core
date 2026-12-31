@@ -20,6 +20,7 @@ Root provider for theme and style, persisted; read and set with useTheme and use
 - brandSeed, accentSeed, neutralSeed?: string
 - brandScale, accentScale, neutralScale?: ThemedSchemeScale
 - pageBackground, surfaceBackground?: ThemeColor
+- typography?: TypographyConfig
 - children: React.ReactNode
 - persistence?: StylePersistence = local
 
@@ -50,4 +51,10 @@ type ThemeColor = string | { light?: string | undefined; dark?: string | undefin
 type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string>> | SchemeScaleByTheme
 type TintStyle = "neutral" | "brand" | "accent"
 type TransitionStyle = "none" | "all" | "micro" | "macro"
+type TypographyConfig = Partial<Record<TypographyFamily, TypographyFamilyConfig>>
+type TypographyFamily = "body" | "code" | "label" | "display" | "heading"
+type TypographyFamilyConfig = { xl?: TypographyStyle; l?: TypographyStyle; m?: TypographyStyle; s?: TypographyStyle; xs?: TypographyStyle; weight?: Partial<Record<TypographyWeight, number | string>>; lineHeight?: number | string; letterSpacing?: string }
+type TypographyMeasures = { size?: number | string; lineHeight?: number | string; letterSpacing?: string }
+type TypographyStyle = { m?: TypographyMeasures; s?: TypographyMeasures; size?: number | string; lineHeight?: number | string; letterSpacing?: string }
+type TypographyWeight = "strong" | "default" | "normal" | "medium"
 ```

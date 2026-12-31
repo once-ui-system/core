@@ -191,6 +191,9 @@
    "wrap": "CSSProperties[\"textWrap\"]",
    "family": "TextType",
    "weight": "TextWeight",
+   "letterSpacing": "LetterSpacing | CSSUnit",
+   "uppercase": "boolean",
+   "maxWidth": "number | SpacingToken | CSSUnit",
    "truncate": "boolean",
    "xl": "TextBreakpointHide",
    "l": "TextBreakpointHide",
@@ -2124,9 +2127,9 @@
   ],
   "EyeShape": [
    "round",
+   "wide",
    "tile",
    "pill",
-   "wide",
    "dot"
   ],
   "FadeState": [
@@ -2844,6 +2847,14 @@
    "direction": "\"row\" | \"column\"",
    "position": "\"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\" | \"top-center\" | \"bottom-center\""
   },
+  "LetterSpacing": [
+   "normal",
+   "tighter",
+   "tight",
+   "wide",
+   "wider",
+   "widest"
+  ],
   "LinesProps": {
    "display": "boolean",
    "opacity": "DisplayProps[\"opacity\"]",
@@ -3634,7 +3645,8 @@
    "accentScale": "ThemedSchemeScale",
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
-   "surfaceBackground": "ThemeColor"
+   "surfaceBackground": "ThemeColor",
+   "typography": "TypographyConfig"
   },
   "Opacity": [
    "0",
@@ -4789,21 +4801,6 @@
    "1",
    "2",
    "4",
-   "8",
-   "12",
-   "16",
-   "20",
-   "24",
-   "32",
-   "40",
-   "48",
-   "56",
-   "64",
-   "72",
-   "80",
-   "104",
-   "128",
-   "160",
    "`${number}px`",
    "`${number}rem`",
    "`${number}em`",
@@ -4825,7 +4822,22 @@
    "`min(${string})`",
    "`max(${string})`",
    "`clamp(${string})`",
-   "`var(${string})`"
+   "`var(${string})`",
+   "8",
+   "12",
+   "16",
+   "20",
+   "24",
+   "32",
+   "40",
+   "48",
+   "56",
+   "64",
+   "72",
+   "80",
+   "104",
+   "128",
+   "160"
   ],
   "StylePanelNameLabels": {
    "shapes": "Partial<Record<BorderStyle, string>>",
@@ -5002,6 +5014,7 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
+   "typography": "TypographyConfig",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
    "tint": "TintStyle",
    "emphasis": "EmphasisStyle"
@@ -5411,6 +5424,42 @@
    "uri": "!string",
    "qrCode": "string"
   },
+  "TypographyConfig": "Partial<Record<TypographyFamily, TypographyFamilyConfig>>",
+  "TypographyFamily": [
+   "body",
+   "code",
+   "label",
+   "display",
+   "heading"
+  ],
+  "TypographyFamilyConfig": {
+   "xl": "TypographyStyle",
+   "l": "TypographyStyle",
+   "m": "TypographyStyle",
+   "s": "TypographyStyle",
+   "xs": "TypographyStyle",
+   "weight": "Partial<Record<TypographyWeight, number | string>>",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyMeasures": {
+   "size": "number | string",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyStyle": {
+   "m": "TypographyMeasures",
+   "s": "TypographyMeasures",
+   "size": "number | string",
+   "lineHeight": "number | string",
+   "letterSpacing": "string"
+  },
+  "TypographyWeight": [
+   "strong",
+   "default",
+   "normal",
+   "medium"
+  ],
   "UseAlarmsOptions": {
    "alarms": "readonly Alarm[]",
    "defaultAlarms": "readonly Alarm[]",
@@ -9864,6 +9913,7 @@
     "neutralScale": "ThemedSchemeScale",
     "pageBackground": "ThemeColor",
     "surfaceBackground": "ThemeColor",
+    "typography": "TypographyConfig",
     "children": "!React.ReactNode",
     "persistence": "StylePersistence = local"
    }
