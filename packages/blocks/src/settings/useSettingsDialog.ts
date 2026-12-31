@@ -42,9 +42,12 @@ function writeUrl(param: string, value: string | null) {
   const url = new URL(window.location.href);
   if (value === null) url.searchParams.delete(param);
   else url.searchParams.set(param, value);
-  // replaceState: switching sections or closing adds no history entries, and
-  // Next.js keeps its router in step with it.
-  window.history.replaceState(window.history.state, "", url);
+  // replaceState: switching sections or closing adds no history entries.
+  // Next.js takes a state with its own marks (`__NA`, `_N`) for a write of its
+  // router's and leaves `useSearchParams` on the old query; without them it
+  // follows the new URL and puts the marks back itself.
+  const { __NA, _N, ...state } = window.history.state ?? {};
+  window.history.replaceState(state, "", url);
 }
 
 /**
