@@ -16,6 +16,9 @@
  *   node scripts/render-catalog.mjs --base http://localhost:3123 --only apps/appShell,components/card
  *   node scripts/render-catalog.mjs --missing  # only pages with no thumbnail yet
  *   node scripts/render-catalog.mjs --check    # fail on missing or nearly empty tiles
+ *   node scripts/render-catalog.mjs --discord --out <dir> [--wait load]
+ *                                              # the Discord bot's answer cards: dark only,
+ *                                              # twice as sharp, an opened panel on its own
  *
  * Recipes that shoot the dev sandbox (`dev:/…`) need it running too
  * (`pnpm dev:dev`, http://localhost:3001; `--dev <url>` for another port).
@@ -30,17 +33,24 @@ import { fileURLToPath } from "node:url";
 import { recipes } from "./catalog-recipes.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(root, "public", "images", "docs", "catalog");
-const WIDTH = 640;
-const HEIGHT = 400;
-/** Spanning less than this share of the tile, a tile counts as nearly empty. */
-const MIN_FILL = 0.4;
-
 const args = process.argv.slice(2);
 const arg = (name) => {
   const at = args.indexOf(name);
   return at === -1 ? undefined : args[at + 1];
 };
+/**
+ * The pictures under the Discord bot's answers: read at full width in chat,
+ * so drawn at twice the pixels, and what a recipe opens (a dialog, a menu)
+ * framed on its own instead of beside the example that opened it.
+ */
+const discord = args.includes("--discord");
+const THEMES = discord ? ["dark"] : ["dark", "light"];
+const OUT = arg("--out") ?? join(root, "public", "images", "docs", "catalog");
+const WIDTH = 640;
+const HEIGHT = 400;
+/** Spanning less than this share of the tile, a tile counts as nearly empty. */
+const MIN_FILL = 0.4;
+
 const base = arg("--base") ?? "http://localhost:3000";
 const devBase = arg("--dev") ?? "http://localhost:3001";
 const only = arg("--only")?.split(",");
@@ -157,6 +167,45 @@ async function findSubject(page, recipe) {
               r.width * r.height < window.innerWidth * window.innerHeight * 0.7,
           )
       : [];
+    if (recipe.alone && recipe.popover) {
+      // The opened panel on its own: the page under it hidden, a backdrop
+      // made clear, and only the panel framed (not a scroll lock or a portal
+      // wrapper that also came new).
+      const fresh = [...document.querySelectorAll("body *:not([data-catalog-was])")].filter(shown);
+      const panels = fresh.filter((node) =>
+        node.matches('[role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], [popover]'),
+      );
+      const panel = panels
+        .map((node) => ({ node, r: node.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 40 && r.height > 24)
+        .sort((x, y) => y.r.width * y.r.height - x.r.width * x.r.height)[0];
+      if (panel) {
+        const area = window.innerWidth * window.innerHeight;
+        for (const node of fresh) {
+          const r = node.getBoundingClientRect();
+          if (r.width * r.height >= area * 0.7) {
+            node.style.background = "transparent";
+            node.style.backdropFilter = "none";
+          }
+        }
+        const main = document.querySelector("#main-content");
+        if (main && !main.contains(panel.node)) main.style.visibility = "hidden";
+        let ground = getComputedStyle(document.body).backgroundColor;
+        if (/rgba\(0, 0, 0, 0\)|transparent/.test(ground))
+          ground = getComputedStyle(document.documentElement).backgroundColor;
+        const pad = recipe.pad ?? 24;
+        const r = panel.node.getBoundingClientRect();
+        return {
+          image: false,
+          x: r.left - pad + window.scrollX,
+          y: r.top - pad + window.scrollY,
+          width: r.width + pad * 2,
+          height: r.height + pad * 2,
+          ground,
+          alone: true,
+        };
+      }
+    }
     const clear = (c) => !c || /rgba\(0, 0, 0, 0\)|transparent/.test(c);
     let ground = getComputedStyle(el).backgroundColor;
     for (let node = el.parentElement; node && clear(ground); node = node.parentElement) {
@@ -210,7 +259,7 @@ async function findSubject(page, recipe) {
       }
       if (opened.length) {
         const all = [
-          box,
+          ...(recipe.alone ? [] : [box]),
           ...opened.map((r) => ({
             left: r.left - pad,
             top: r.top - pad,
@@ -314,7 +363,7 @@ async function render(slug, theme) {
       : { width: 1440, height: 1000 };
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: discord ? 2 : 1,
     colorScheme: theme,
     reducedMotion: "no-preference",
   });
@@ -322,13 +371,18 @@ async function render(slug, theme) {
   try {
     const path = (recipe.url ?? `/${slug}`).replace("{theme}", theme);
     const url = path.startsWith("dev:") ? `${devBase}${path.slice(4)}` : `${base}${path}`;
-    await page.goto(url, { waitUntil: recipe.waitUntil ?? "networkidle", timeout: 240_000 });
+    await page.goto(url, {
+      waitUntil: recipe.waitUntil ?? arg("--wait") ?? "networkidle",
+      timeout: 240_000,
+    });
     await page.addStyleTag({ content: QUIET });
+    // On a live site "networkidle" may never come; fonts are what a shot needs.
+    await page.evaluate(() => document.fonts.ready).catch(() => undefined);
     if (recipe.narrow)
       await page.addStyleTag({
         content: `[data-exclude-nav] > div > *{max-width:${recipe.narrow}px;margin-inline:auto}`,
       });
-    await page.waitForTimeout(recipe.settle ?? 1200);
+    await page.waitForTimeout(recipe.settle ?? Number(arg("--settle") ?? 1200));
     let box;
     if (recipe.subject === "viewport") {
       await act(page, recipe.steps);
@@ -344,13 +398,25 @@ async function render(slug, theme) {
         view: true,
       };
     } else {
-      const subject = await findSubject(page, { ...recipe, popover: false });
+      const subject = await findSubject(page, { ...recipe, popover: false, alone: false });
       if (!subject && !recipe.steps) return "no example";
       if (recipe.popover) await markPage(page);
       await act(page, recipe.steps);
       await page.waitForTimeout(900);
       // Re-measure after acting and scrolling: lazy content can shift the layout.
-      box = (await findSubject(page, { ...recipe, keepScroll: Boolean(recipe.steps) })) ?? subject;
+      box =
+        (await findSubject(page, {
+          ...recipe,
+          keepScroll: Boolean(recipe.steps),
+          alone: discord,
+        })) ?? subject;
+      // On a slow site the panel can still be opening: look again before
+      // settling for the example that opened it.
+      for (let tries = 0; discord && recipe.popover && !box.alone && tries < 4; tries++) {
+        await page.waitForTimeout(800);
+        box =
+          (await findSubject(page, { ...recipe, keepScroll: true, alone: true })) ?? box;
+      }
       if (!box) return "no example";
     }
     // The docs header is sticky: in a full-page clip it lands on whatever
@@ -384,9 +450,24 @@ async function render(slug, theme) {
     // Lay it on the frame: an example keeps its own ground and some air; a
     // screenshot fills the frame, cropped from the top.
     const frame = await context.newPage();
-    const size = recipe.size ?? 1;
+    const size = discord ? 2 : (recipe.size ?? 1);
     await frame.setViewportSize({ width: WIDTH, height: HEIGHT });
     const src = `data:image/png;base64,${shot.toString("base64")}`;
+    // A panel shot on its own: the frame takes the colour at the shot's
+    // corner, so a tinted layer left under the panel doesn't show as a box.
+    if (discord)
+      box.ground = await frame.evaluate(async (src) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = 4;
+        canvas.height = 4;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 4, 4, 0, 0, 4, 4);
+        const [r, g, b] = ctx.getImageData(1, 1, 1, 1).data;
+        return `rgb(${r}, ${g}, ${b})`;
+      }, src);
     // Small examples grow so a button row or a field reads at tile size.
     const scale = Math.min(
       (WIDTH * 0.86) / box.width,
@@ -426,7 +507,7 @@ if (checkOnly) {
   const page = await browser.newPage();
   const problems = [];
   for (const slug of slugs)
-    for (const theme of ["dark", "light"]) {
+    for (const theme of THEMES) {
       const file = join(OUT, `${stem(slug)}-${theme}.jpg`);
       if (!existsSync(file)) {
         problems.push(`${slug} (${theme}): missing`);
@@ -441,16 +522,15 @@ if (checkOnly) {
   process.exit(problems.length ? 1 : 0);
 }
 
-const queue = slugs.flatMap((slug) => [
-  [slug, "dark"],
-  [slug, "light"],
-]);
+const queue = slugs.flatMap((slug) => THEMES.map((theme) => [slug, theme]));
 let done = 0;
 await Promise.all(
   Array.from({ length: concurrency }, async () => {
     while (queue.length) {
       const [slug, theme] = queue.shift();
-      const result = await render(slug, theme);
+      let result = await render(slug, theme);
+      // A live site has slow moments: one more try before calling it failed.
+      if (result.startsWith("failed")) result = await render(slug, theme);
       done += 1;
       console.log(`${String(done).padStart(3)} ${slug} (${theme}): ${result}`);
     }
