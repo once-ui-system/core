@@ -89,6 +89,8 @@ const fixtures: Record<string, Record<string, unknown>> = {
     pathname: "/fjell/home",
     children: "Home",
   },
+  AppPageHeader: { title: "Finances", info: "At the rate of each day." },
+  AppPageActions: { children: "New" },
   HelpMenu: { onFeedback: () => {}, onChangelog: () => {}, unread: true },
   AppAppearance: { appearance: Blocks.appExampleManifest.appearance },
   AppSplash: { app: Blocks.appExampleManifest.app, onComplete: () => {} },

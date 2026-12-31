@@ -574,7 +574,7 @@ type UserSelect = "text" | "auto" | "none" | "all"
 
 Use what ships before writing your own. Each has a slice at `ai/components/<Name>.md`; read the ones you need in one step. Every bundle already has Column, Row, Grid, Heading, Text, Button, IconButton, Icon, Input, Tag, Avatar, Dialog, Skeleton, VisuallyHidden, Logo, Feedback and ThemeSwitcher. Imports are from `@once-ui-system/core`, except: `(/data)` is `@once-ui-system/core/data` (likewise every `/path`), and `(fx)` and `(blocks)` are the packages `@once-ui-system/fx` and `@once-ui-system/blocks`.
 
-- **Layout**: AppShell (blocks), Card, Column, FillScreen, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
+- **Layout**: AppPageActions (blocks), AppPageHeader (blocks), AppShell (blocks), Card, Column, FillScreen, Flex, Grid, InfiniteScroll, Row, Scroller, SplitView
 - **Text**: BlockQuote, Heading, Icon, InlineCode, Kbd, Tag, Text
 - **Actions**: Button, ConfirmButton, IconButton, InsideControl, SortableHandle, ToggleButton
 - **Forms and inputs**: Checkbox, ColorButton, ColorInput, ColorPicker, Combobox, ConsentChoiceList (blocks), DateInput, DatePicker, EmojiPicker (/emoji), Field, Fieldset, Form, FormErrorSummary, Input, MediaUpload (/media), NewsletterOptIn (blocks), NewsletterSignup (blocks), NumberInput, OTPInput, RadioButton, RadioGroup, RichTextEditor (/richtext), SegmentedControl, Select, Slider, SubmitButton, Switch, TagInput, Textarea

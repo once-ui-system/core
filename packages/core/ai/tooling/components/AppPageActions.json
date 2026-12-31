@@ -1,0 +1,16 @@
+{
+ "name": "AppPageActions",
+ "group": "blocks",
+ "importFrom": "@once-ui-system/blocks",
+ "props": {
+  "children": "!ReactNode"
+ },
+ "tags": [
+  "layout",
+  "app"
+ ],
+ "pairsWith": [
+  "AppPageHeader"
+ ],
+ "mixinsRef": []
+}

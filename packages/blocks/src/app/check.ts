@@ -50,6 +50,7 @@ const KNOWN_KEYS = new Set([
   "auth",
   "entry",
   "nav",
+  "header",
   "phone",
   "commands",
   "settings",
@@ -72,6 +73,8 @@ const ITEM_KEYS = new Set([
   "role",
   "badge",
   "items",
+  "tabs",
+  "info",
   "more",
 ]);
 
@@ -464,24 +467,27 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
               });
           }
           gates(item, ip);
-          if (item.items !== undefined) {
-            if (!Array.isArray(item.items) || item.items.length === 0) {
-              error("type", `${ip}.items`, "items is a list of child entries.");
-            } else {
-              item.items.forEach((child: unknown, c: number) => {
-                const cp = `${ip}.items[${c}]`;
-                if (!isObject(child)) {
-                  error("type", cp, "A child entry is { id, label, href }.");
-                  return;
-                }
-                claim(child.id, `${cp}.id`);
-                label(child.label, `${cp}.label`);
-                href(child.href, `${cp}.href`);
-                if (child.items !== undefined)
-                  error("depth", `${cp}.items`, "The nav goes two levels deep, no further.");
-                gates(child, cp);
-              });
+          if (item.info !== undefined) label(item.info, `${ip}.info`);
+          for (const key of ["items", "tabs"] as const) {
+            const list = item[key];
+            if (list === undefined) continue;
+            if (!Array.isArray(list) || list.length === 0) {
+              error("type", `${ip}.${key}`, `${key} is a list of child entries.`);
+              continue;
             }
+            list.forEach((child: unknown, c: number) => {
+              const cp = `${ip}.${key}[${c}]`;
+              if (!isObject(child)) {
+                error("type", cp, "A child entry is { id, label, href }.");
+                return;
+              }
+              claim(child.id, `${cp}.id`);
+              label(child.label, `${cp}.label`);
+              href(child.href, `${cp}.href`);
+              if (child.items !== undefined || child.tabs !== undefined)
+                error("depth", `${cp}.items`, "The nav goes two levels deep, no further.");
+              gates(child, cp);
+            });
           }
         });
       });
@@ -518,6 +524,10 @@ export function checkAppManifest(input: unknown, options: AppCheckOptions = {}):
         warn("notifications", "nav.foot", "notifications is in the foot but the bell is off.");
     }
   }
+
+  // header
+  if (m.header !== undefined && typeof m.header !== "boolean")
+    error("type", "header", "header is true or false.");
 
   // phone
   if (m.phone !== undefined) {

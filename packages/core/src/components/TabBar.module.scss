@@ -76,9 +76,9 @@
     right: max(var(--tab-bar-inset), env(safe-area-inset-right));
     bottom: max(var(--tab-bar-inset), env(safe-area-inset-bottom));
     padding: var(--static-space-4);
-    // Rounded, not a full pill: a half circle at each end cuts into a long
-    // label. Items sit close, so the highlight gets the width.
-    --tab-bar-item-radius: var(--static-space-20);
+    // The bar's curve less its padding, so the two run side by side. Both are
+    // half circles, whatever height the labels give the bar.
+    --tab-bar-item-radius: var(--radius-full);
     gap: var(--static-space-2);
     --glass-tint-mix: 82%;
     --glass-blur: 1.25rem;

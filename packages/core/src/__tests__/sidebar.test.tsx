@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Logo } from "../components/Logo";
 import { Nav, NavSection } from "../components/Nav";
@@ -398,5 +399,40 @@ describe("Sidebar folded to its rail", () => {
     render(railed(), { wrapper: wrap });
     expect(nav().getAttribute("data-collapsed")).toBe("collapsed");
     expect(nav().querySelector(".neutral-background-alpha-medium")).toBeNull();
+  });
+});
+
+describe("SidebarContent's edge fade", () => {
+  it("fades the edge that has more behind it, and only that one", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<SidebarContent ref={ref}>Rows</SidebarContent>);
+    const list = ref.current as HTMLDivElement;
+    expect(list.hasAttribute("data-scroll-fade")).toBe(false);
+
+    Object.defineProperty(list, "clientHeight", { value: 300 });
+    Object.defineProperty(list, "scrollHeight", { value: 500 });
+    fireEvent.scroll(list);
+    expect(list.hasAttribute("data-scroll-fade")).toBe(true);
+    expect(list.style.getPropertyValue("--fade-above")).toBe("0px");
+    expect(list.style.getPropertyValue("--fade-below")).toBe("40px");
+
+    list.scrollTop = 200;
+    fireEvent.scroll(list);
+    expect(list.style.getPropertyValue("--fade-above")).toBe("40px");
+    expect(list.style.getPropertyValue("--fade-below")).toBe("0px");
+  });
+
+  it("scrolls on from the arrow, which only a pointer sees", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(<SidebarContent ref={ref}>Rows</SidebarContent>);
+    const list = ref.current as HTMLDivElement;
+    Object.defineProperty(list, "clientHeight", { value: 300 });
+    Object.defineProperty(list, "scrollHeight", { value: 500 });
+    list.scrollBy = vi.fn() as typeof list.scrollBy;
+    fireEvent.scroll(list);
+    expect(list.hasAttribute("data-more-below")).toBe(true);
+    expect(screen.queryByRole("button")).toBeNull();
+    fireEvent.click(container.querySelector("button") as HTMLButtonElement);
+    expect(list.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ top: 240 }));
   });
 });

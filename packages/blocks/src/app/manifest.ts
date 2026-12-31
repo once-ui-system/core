@@ -72,6 +72,10 @@ export interface AppNavItem {
   badge?: string;
   /** Rows inside, shown as a group that opens. */
   items?: AppNavChild[];
+  /** The section's own pages, as tabs in the page header instead of rows. */
+  tabs?: AppNavChild[];
+  /** What the section needs explained, behind the header's info icon. */
+  info?: AppLabel;
   /**
    * Starts under More at the end of the rail instead of in it: for the pages
    * few people open. With `nav.customize`, each person can take it out.
@@ -80,7 +84,7 @@ export interface AppNavItem {
 }
 
 /** A row inside a group: no icon, no further level. */
-export type AppNavChild = Omit<AppNavItem, "icon" | "items" | "more">;
+export type AppNavChild = Omit<AppNavItem, "icon" | "items" | "tabs" | "info" | "more">;
 
 /** A labelled group of rows. The first section may leave its label out. */
 export interface AppNavSection {
@@ -277,6 +281,8 @@ export interface AppManifest {
     /** The rail's foot, in this order. */
     foot?: AppFootItem[];
   };
+  /** `true`: every page gets a header with its nav entry's label. `AppPageHeader` fills it. */
+  header?: boolean;
   /** Phones: these nav ids along the bottom edge, and More for the rest. */
   phone?: {
     tabBar: string[];
@@ -336,6 +342,7 @@ export const appManifestKeys = [
   "auth",
   "entry",
   "nav",
+  "header",
   "phone",
   "commands",
   "settings",

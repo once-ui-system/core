@@ -1205,7 +1205,7 @@
    "group": "blocks",
    "importFrom": "@once-ui-system/blocks",
    "kind": "value",
-   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"entry\", \"nav\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
+   "type": "readonly [\"app\", \"appearance\", \"roles\", \"workspaces\", \"auth\", \"entry\", \"nav\", \"header\", \"phone\", \"commands\", \"settings\", \"billing\", \"notifications\", \"feedback\", \"docs\", \"slots\"]",
    "doc": "The shell's own parts in an `app.json`, for tools that list them."
   },
   "fillAppHref": {
@@ -2097,6 +2097,7 @@
    "auth": "AuthSpec & { /** Where a signed-out visitor goes. */ signIn: string; /** Routes that need a session (`/{workspace}/**`). */ protect: string[]; /** Where pending onboarding goes. */ onboarding?: string; }",
    "entry": "AppEntrySpec",
    "nav": "!{ /** `icons`: a rail that opens on hover (Aveiro 2.0); `full`: open rows. */ rail: \"icons\" | \"full\"; sections: AppNavSection[]; /** People may arrange the rows and phone tabs; pass `savedNav`. */ customize?: boolean; /** The rail's foot, in this order. */ foot?: AppFootItem[]; }",
+   "header": "boolean",
    "phone": "{ tabBar: string[]; /** More: `true` a page of the rest, unset the rail, `false` none. */ more?: boolean; /** * How More opens: `launcher` (default), a page of big tiles, two a * row, and a search field, or `sheet`, a bottom sheet of small ones. */ moreLook?: \"sheet\" | \"launcher\"; /** `floating` (default, a pill) or `docked`. */ style?: \"floating\" | \"docked\"; /** Scrolling down: `shrink` (default), `hide` or `none`. */ onScroll?: \"shrink\" | \"hide\" | \"none\"; /** Pull down to reload: `onRefresh`, else the page. */ pullToRefresh?: boolean; /** What More repeats; default: not in topBar. */ moreFoot?: AppMoreFootItem[]; /** * What the shell puts at the end of the phone's top bar, after the app's * `main.header`: Help, the bell (`notifications` adapter), the avatar with * the account menu, in that order. All three by default, `[\"help\"]` with * an own `main.header`, which leaves out what is here. */ topBar?: AppTopBarItem[]; }",
    "commands": "{ /** `\"mod+k\"` by default. */ shortcut?: string; /** `nav`, `workspaces`, `settings` or a source in the app's `commands`. */ sources: string[]; }",
    "settings": "{ account?: string[]; workspace?: string[]; }",
@@ -2156,6 +2157,8 @@
    "role": "string",
    "badge": "string",
    "items": "AppNavChild[]",
+   "tabs": "AppNavChild[]",
+   "info": "AppLabel",
    "more": "boolean"
   },
   "AppNavLayout": {
@@ -2225,6 +2228,7 @@
    "resetNav": "!string",
    "done": "!string",
    "close": "!string",
+   "about": "!string",
    "moveToMore": "!string",
    "keepInSidebar": "!string",
    "openInNewTab": "!string",
@@ -4038,6 +4042,8 @@
    "hue": "AppHue",
    "icon": "!IconName",
    "items": "ResolvedNavChild[]",
+   "tabs": "ResolvedNavChild[]",
+   "info": "string",
    "id": "!string",
    "label": "!string",
    "href": "!string",
