@@ -1,5 +1,6 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { Pressable, ScrollView, View, type ViewStyle } from "react-native";
+import { type TableLabels, useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { Tone } from "../types";
 import { BREAKPOINTS, type Breakpoint, Column, type FlexProps, Row } from "./Flex";
@@ -93,6 +94,12 @@ function headerLabel(content: ReactNode) {
   );
 }
 
+const DEFAULT_LABELS: TableLabels = {
+  search: "Search...",
+  noResults: "No results",
+  sort: "Sorts by this column",
+};
+
 const ALIGN = { left: "flex-start", center: "center", right: "flex-end" } as const;
 
 function columnStyle(header: TableHeader): ViewStyle {
@@ -111,7 +118,7 @@ export function Table({
   data,
   onRowClick,
   searchable = false,
-  searchPlaceholder = "Search...",
+  searchPlaceholder,
   striped = false,
   hoverable = true,
   compact = false,
@@ -127,6 +134,7 @@ export function Table({
   testID,
   ...flex
 }: TableProps) {
+  const words = useLabels("table", DEFAULT_LABELS);
   const theme = useTheme();
   const [sort, setSort] = useState<{ key: string; direction: "asc" | "desc" } | null>(null);
   const [query, setQuery] = useState("");
@@ -182,7 +190,7 @@ export function Table({
           <Pressable
             key={header.key}
             accessibilityRole="button"
-            accessibilityHint="Sorts by this column"
+            accessibilityHint={words.sort}
             testID={testID && `${testID}-sort-${header.key}`}
             aria-sort={active ? (sort.direction === "asc" ? "ascending" : "descending") : "none"}
             onPress={() => {
@@ -233,7 +241,7 @@ export function Table({
     <Column padding="24" horizontal="center">
       {typeof emptyState === "string" || emptyState === undefined ? (
         <Text textVariant="body-default-s" onBackground="neutral-weak">
-          {emptyState ?? "No results"}
+          {emptyState ?? words.noResults}
         </Text>
       ) : (
         emptyState
@@ -294,7 +302,7 @@ export function Table({
     <Column gap="12" fillWidth testID={testID} {...flex}>
       {searchable && (
         <Input
-          label={searchPlaceholder}
+          label={searchPlaceholder ?? words.search}
           value={query}
           size="s"
           onChangeText={(text) => {

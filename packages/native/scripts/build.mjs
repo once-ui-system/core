@@ -4,7 +4,7 @@
  * declarations from tsc, and a copy of the export as `tokens.json`.
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,6 +28,15 @@ const shared = {
 };
 await build({ ...shared, format: "esm", outfile: join(ROOT, "dist/index.js") });
 await build({ ...shared, format: "cjs", outfile: join(ROOT, "dist/index.cjs") });
+
+// Each locale pack is its own file, so an app ships only the languages it imports.
+for (const file of readdirSync(join(ROOT, "src/locales"))) {
+  const name = file.replace(/\.ts$/, "");
+  const entryPoints = [join(ROOT, "src/locales", file)];
+  const out = join(ROOT, "dist/locales", name);
+  await build({ ...shared, entryPoints, format: "esm", outfile: `${out}.js` });
+  await build({ ...shared, entryPoints, format: "cjs", outfile: `${out}.cjs` });
+}
 
 execFileSync(
   process.execPath,

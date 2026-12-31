@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useRef, useState } from "react";
 import { AccessibilityInfo } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { Column, Row } from "./Flex";
 import { Input, type InputProps } from "./Input";
 import type { RefComponent, TextInputRef } from "./refs";
@@ -43,7 +44,7 @@ export const TagInput: RefComponent<TagInputProps, TextInputRef> = forwardRef<
   { value: controlled, defaultValue, onValueChange, labels, onKeyPress, ...rest },
   ref,
 ) {
-  const names = { ...DEFAULT_LABELS, ...labels };
+  const names = useLabels("tagInput", DEFAULT_LABELS, labels);
   const [tags, setTags] = useControlledValue<string[]>(
     controlled,
     [...(defaultValue ?? [])],

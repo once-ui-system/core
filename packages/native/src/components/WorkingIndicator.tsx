@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { Animated, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { mixColors } from "../theme/colorScheme";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, Row } from "./Flex";
@@ -134,9 +135,11 @@ export function WorkingIndicator({
   detail,
   loader,
   size = "m",
-  "aria-label": ariaLabel = "Working",
+  "aria-label": ariaLabelProp,
   ...flex
 }: WorkingIndicatorProps) {
+  const words = useWords("workingIndicator");
+  const ariaLabel = ariaLabelProp ?? words.label;
   const reduceMotion = useReduceMotion();
   const [index, setIndex] = useState(0);
   const [elapsed, setElapsed] = useState(0);

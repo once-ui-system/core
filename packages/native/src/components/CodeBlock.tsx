@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import * as ReactNative from "react-native";
 import { AccessibilityInfo, ScrollView, type TextStyle, View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { OnceTheme } from "../theme/theme";
 import type { SpacingToken } from "../types";
@@ -171,6 +172,7 @@ export function CodeBlock({
   ...props
 }: CodeBlockProps) {
   const theme = useTheme();
+  const words = useWords("codeBlock");
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -213,7 +215,7 @@ export function CodeBlock({
       }
       setCopied(true);
       // Core's VisuallyHidden status line: the icon swap alone says nothing.
-      AccessibilityInfo.announceForAccessibility("Copied");
+      AccessibilityInfo.announceForAccessibility(words.copied);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 5000);
     } catch (err) {
@@ -225,7 +227,7 @@ export function CodeBlock({
     <IconButton
       size="m"
       variant="tertiary"
-      aria-label={copied ? "Copied" : "Copy code"}
+      aria-label={copied ? words.copied : words.copy}
       onPress={copy}
       testID={props.testID && `${props.testID}-copy`}
     >
@@ -287,7 +289,7 @@ export function CodeBlock({
           <IconButton
             size="m"
             variant="tertiary"
-            aria-label="Reload"
+            aria-label={words.reload}
             onPress={() => setRefreshKey((k) => k + 1)}
             testID={props.testID && `${props.testID}-reload`}
           >

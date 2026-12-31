@@ -45,7 +45,7 @@ export function Traffic() {
 
 ## Data and series
 
-Each row of `data` is an object. The x value is the first key that is not a series, here `date`. Each entry in `series` names a key that holds a number and gives it a `color`. A color can be a data color (`"blue"`, `"emerald"` and the other schemes), any theme color token, or a raw `#hex` value. If you leave out `color`, the series gets a distinct scheme, as on the web. Rows without a number for a series are skipped, and the line joins their neighbours.
+Each row of `data` is an object. The x value is the first key that is not a series, here `date`. Each entry in `series` names a key that holds a number and gives it a `color`. A color can be a data color (`"blue"`, `"emerald"` and the other schemes), any theme color token, or a raw `#hex` value. If you leave out `color`, the series gets a distinct scheme, as on the web. `label` is the name people read in the legend and the tooltip, in their own language, and `format` writes that series' values its own way, so euros and orders can share a chart. Rows without a number for a series are skipped, and the line joins their neighbours.
 
 ## Curve
 
@@ -186,7 +186,7 @@ The chart fills its parent's width, measured with `onLayout`, so the plot redraw
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `DataPoint[]` | | The rows. Each is an object with an x value and a number per series. |
-| `series` | `SeriesConfig \| SeriesConfig[]` | | The keys to draw, each `{ key, color? }`. |
+| `series` | `SeriesConfig \| SeriesConfig[]` | | The keys to draw, each `{ key, label?, color?, format? }`. `label` defaults to `key`, and `format` to `valueFormat`. |
 | `title` | `ReactNode` | | The heading above the plot. |
 | `description` | `ReactNode` | | A line under the title. |
 | `curve` | `CurveType` | `"natural"` | How the line runs between points. |

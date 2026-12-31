@@ -181,6 +181,7 @@ export {
   type TextareaProps,
 } from "./components/Input";
 export { Kbd, type KbdProps } from "./components/Kbd";
+export { LabelsProvider, type LabelsProviderProps } from "./components/LabelsProvider";
 export { Line, type LineProps } from "./components/Line";
 export { List, ListItem, type ListItemProps, type ListProps } from "./components/List";
 export { Logo, type LogoProps, type LogoSource, monogramShape } from "./components/Logo";
@@ -236,7 +237,7 @@ export {
   type NotificationTone,
 } from "./components/NotificationRow";
 export { NumberInput, type NumberInputProps } from "./components/NumberInput";
-export { OTPInput, type OTPInputProps } from "./components/OTPInput";
+export { OTPInput, type OTPInputLabels, type OTPInputProps } from "./components/OTPInput";
 export { Pagination, type PaginationLabels, type PaginationProps } from "./components/Pagination";
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput";
 export {
@@ -280,7 +281,13 @@ export {
   type SegmentedControlButton,
   type SegmentedControlProps,
 } from "./components/SegmentedControl";
-export { Option, type OptionProps, Select, type SelectProps } from "./components/Select";
+export {
+  Option,
+  type OptionProps,
+  Select,
+  type SelectLabels,
+  type SelectProps,
+} from "./components/Select";
 export { Setting, type SettingProps } from "./components/Setting";
 export { Skeleton, type SkeletonProps } from "./components/Skeleton";
 export { Slider, type SliderProps } from "./components/Slider";
@@ -374,6 +381,7 @@ export {
 } from "./components/WorkspaceSwitcher";
 export { workingVerbs } from "./components/workingVerbs";
 export type { IconNode } from "./icons/types";
+export type { LocaleLabels, TableLabels } from "./labels/useLabels";
 export {
   type CustomScheme,
   customSchemeTokens,

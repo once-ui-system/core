@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ScrollView } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Button } from "./Button";
 import { Feedback } from "./Feedback";
@@ -132,7 +133,7 @@ export function NotificationPanel({
 }: NotificationPanelProps) {
   const theme = useTheme();
   const sheet = useNotificationSheet();
-  const labels = { ...NOTIFICATION_PANEL_LABELS, ...labelsProp };
+  const labels = useLabels("notificationPanel", NOTIFICATION_PANEL_LABELS, labelsProp);
   const rowLabels = { archive: labels.archive, restore: labels.restore, unread: labels.unread };
   const rows = (items: NotificationEntry[]) =>
     items.map(({ id, date: _date, ...row }, i) => (

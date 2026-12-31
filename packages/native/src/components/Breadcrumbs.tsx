@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { type FlexProps, Row } from "./Flex";
 import { Icon, type IconName } from "./Icon";
@@ -52,6 +53,7 @@ export function Breadcrumbs({
   ...flex
 }: BreadcrumbsProps) {
   const theme = useTheme();
+  const words = useWords("breadcrumbs");
   const [expanded, setExpanded] = useState(false);
 
   const limit = maxItems === undefined ? undefined : Math.max(2, Math.floor(maxItems));
@@ -119,7 +121,7 @@ export function Breadcrumbs({
               icon="moreHorizontal"
               size="s"
               variant="tertiary"
-              aria-label={`Show ${hidden} more`}
+              aria-label={words.more(hidden)}
               testID={testID && `${testID}-more`}
               onPress={() => setExpanded(true)}
             />

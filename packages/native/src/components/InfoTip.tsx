@@ -1,5 +1,6 @@
 import { type ReactNode, useRef, useState } from "react";
 import { Modal, Pressable, useWindowDimensions, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 import { Column, type FlexProps } from "./Flex";
@@ -32,11 +33,13 @@ type Box = { x: number; y: number; width: number; height: number };
 export function InfoTip({
   children,
   size = "xs",
-  "aria-label": ariaLabel = "More information",
+  "aria-label": ariaLabel,
   testID,
   ...flex
 }: InfoTipProps) {
   const theme = useTheme();
+  const words = useWords("infoTip");
+  const overlay = useWords("overlay");
   const screen = useWindowDimensions();
   const iconRef = useRef<ViewRef>(null);
   const [open, setOpen] = useState(false);
@@ -71,7 +74,7 @@ export function InfoTip({
       <Pressable
         ref={iconRef}
         accessibilityRole="button"
-        accessibilityLabel={ariaLabel}
+        accessibilityLabel={ariaLabel ?? words.label}
         accessibilityHint={typeof children === "string" ? children : undefined}
         aria-expanded={open}
         testID={testID}
@@ -83,7 +86,7 @@ export function InfoTip({
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <Pressable
-          accessibilityLabel="Close"
+          accessibilityLabel={overlay.close}
           onPress={() => setOpen(false)}
           style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
         />

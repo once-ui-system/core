@@ -10,7 +10,7 @@
  ],
  "props": {
   "places": "!readonly TabBarMorePlace[]",
-  "label": "string = \"More\"",
+  "label": "string",
   "icon": "IconName = \"moreHorizontal\"",
   "title": "ReactNode",
   "footer": "ReactNode",

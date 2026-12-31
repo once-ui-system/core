@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Linking, Pressable, View } from "react-native";
+import { useWords } from "../../labels/useLabels";
 import { useTheme } from "../../theme/ThemeProvider";
 import { Column, type FlexProps, Row } from "../Flex";
 import { Skeleton } from "../Skeleton";
@@ -73,14 +74,17 @@ export function BreakdownList<T extends object = DataPoint>({
   color,
   sort = true,
   limit,
-  otherLabel = "Other",
+  otherLabel: otherLabelProp,
   prefix,
   href,
   onRowPress,
   loading = false,
-  emptyState = "No data yet",
+  emptyState: emptyStateProp,
   ...column
 }: BreakdownListProps<T>) {
+  const words = useWords("charts");
+  const otherLabel = otherLabelProp ?? words.other;
+  const emptyState = emptyStateProp === undefined ? words.noData : emptyStateProp;
   const theme = useTheme();
   const toColor = useDataColor();
   const format = makeValueFormatter(valueFormat, locale);

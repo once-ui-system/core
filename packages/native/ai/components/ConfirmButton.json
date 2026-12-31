@@ -48,7 +48,7 @@
   "ButtonVariant": "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"link\" | \"subtle\"",
   "ColorScheme": "\"neutral\" | \"brand\" | \"accent\" | \"info\" | \"danger\" | \"warning\" | \"success\"",
   "CondensedTShirtSizes": "\"s\" | \"m\" | \"l\"",
-  "ConfirmButtonLabels": "{ confirm: string; armed: string; holding: string }",
+  "ConfirmButtonLabels": "{ confirm: string; armed: string; holding: string; hold: (label?: string) => string }",
   "IconLibraryOverrides": "{} (an app augments it to register its own icon names)",
   "IconName": "BuiltInIconName | Extract<keyof IconLibraryOverrides, string>",
   "IconSlot": "IconName | ReactNode",

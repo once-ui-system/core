@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Linking, View } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Card } from "./Card";
 import { Column, Row } from "./Flex";
@@ -81,7 +82,7 @@ export function NotificationRow({
   labels: labelsProp,
   testID,
 }: NotificationRowProps) {
-  const labels = { ...NOTIFICATION_ROW_LABELS, ...labelsProp };
+  const labels = useLabels("notificationPanel", NOTIFICATION_ROW_LABELS, labelsProp);
   const theme = useTheme();
   const sheet = useNotificationSheet();
   const opens = !!(onOpen || href);

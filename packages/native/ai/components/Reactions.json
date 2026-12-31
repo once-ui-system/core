@@ -25,7 +25,7 @@
   "size": "\"s\" | \"m\" | \"l\" = \"m\"",
   "disabled": "boolean = false",
   "renderGlyph": "(option: ReactionOption) => ReactNode",
-  "addLabel": "string = \"Add reaction\"",
+  "addLabel": "string",
   "aria-label": "string",
   "testID": "string"
  },

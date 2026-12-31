@@ -1,0 +1,102 @@
+---
+title: "LabelsProvider"
+summary: "LabelsProvider for React Native translates the words components write themselves: button names, empty states and screen reader labels, with five locale packs."
+updatedAt: "2026-12-31"
+docs: "once-ui/native/components/labelsProvider.mdx"
+github: "packages/native/src/components/LabelsProvider.tsx"
+navLabel: "LabelsProvider"
+navIcon: "language"
+status: "unreleased"
+---
+
+Components write some words of their own: "No results" in a `Select`, "Write a message" in a `ChatComposer`, and the names a screen reader gives icon buttons, such as "Next page". They are English by default. A `LabelsProvider` gives every component below it its words in another language. It is core's [LabelsProvider](/rtl-and-locales) with the words of the phone's components added.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { LabelsProvider, ThemeProvider } from "@once-ui-system/native";
+import { hu } from "@once-ui-system/native/locales/hu";
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <LabelsProvider labels={hu}>
+        <Screens />
+      </LabelsProvider>
+    </ThemeProvider>
+  );
+}`,
+    language: "tsx",
+    label: "App.tsx"
+  }
+]} />
+
+## Locale packs
+
+A pack is a plain object of words, keyed by component. Each language is its own import, so an app ships only the ones it uses.
+
+| Import | Language |
+| --- | --- |
+| `@once-ui-system/native/locales/hu` | Hungarian |
+| `@once-ui-system/native/locales/de` | German |
+| `@once-ui-system/native/locales/fr` | French |
+| `@once-ui-system/native/locales/es` | Spanish |
+| `@once-ui-system/native/locales/ar` | Arabic |
+
+To follow the language someone picks in your app, choose the pack from your own state. English needs no pack: pass `{}`.
+
+## Which words win
+
+A component's own prop wins over the provider, and the provider wins over the English default. Both `labels` and single props such as `placeholder`, `sendLabel` and `aria-label` count as the component's own. Labels merge key by key, so anything you leave out falls through to the next.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<LabelsProvider labels={hu}>
+  {/* "Tovább" for next, the pack's "Előző oldal" for previous */}
+  <Pagination total={5} labels={{ next: "Tovább" }} />
+
+  {/* A provider inside another changes only what it names */}
+  <LabelsProvider labels={{ table: { noResults: "Nincs ilyen vendég" } }}>
+    <Table data={{ headers, rows: guests }} searchable />
+  </LabelsProvider>
+</LabelsProvider>`,
+    language: "tsx",
+    label: "Overrides"
+  }
+]} />
+
+## Another language
+
+Write your own object with the `LocaleLabels` type. Words you have not translated yet stay English.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import type { LocaleLabels } from "@once-ui-system/native";
+
+export const pl: LocaleLabels = {
+  overlay: { close: "Zamknij" },
+  select: { search: "Szukaj", noResults: "Brak wyników" },
+  chat: { placeholder: "Napisz wiadomość", send: "Wyślij" },
+};`,
+    language: "tsx",
+    label: "pl.ts"
+  }
+]} />
+
+## Differences from the web
+
+- The packs add words only the phone has: chat, notifications, emoji, the mascot, charts and more. Import them from `@once-ui-system/native`, not from core.
+- A core pack also works here and covers the components both libraries share.
+- The provider changes words only. Dates and numbers follow each component's `locale`, and Arabic's right-to-left layout is React Native's `I18nManager`.
+
+## API reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `labels` | `LocaleLabels` | | Words per component: a locale pack or your own object. |
+| `children` | `ReactNode` | | The part of the app that reads them. |

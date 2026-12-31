@@ -1,5 +1,6 @@
 import { cloneElement, isValidElement, type ReactNode, useState } from "react";
 import { Pressable, ScrollView } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Avatar } from "./Avatar";
 import { Button, buttonColors } from "./Button";
@@ -147,7 +148,7 @@ export function WorkspaceSwitcher({
   labels: labelsProp,
 }: WorkspaceSwitcherProps) {
   const theme = useTheme();
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("workspaceSwitcher", DEFAULT_LABELS, labelsProp);
   const [value, setValue] = useControlledValue<string | undefined>(
     valueProp,
     defaultValue,

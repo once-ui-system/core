@@ -10,6 +10,7 @@ import {
   useState,
 } from "react";
 import { FlatList, type FlatListProps, View } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Button } from "./Button";
 import { Column, type FlexProps, flexStyle } from "./Flex";
@@ -77,7 +78,7 @@ function InfiniteScrollInner<T>(
   ref: ForwardedRef<FlatList<T>>,
 ) {
   const theme = useTheme();
-  const labels = { ...LABELS, ...labelsProp };
+  const labels = useLabels("infiniteScroll", LABELS, labelsProp);
   const [status, setStatus] = useState<"idle" | "loading" | "failed" | "done">("idle");
   const [viewport, setViewport] = useState(0);
   // Each load has a number, so a page that lands after a refresh changes nothing.

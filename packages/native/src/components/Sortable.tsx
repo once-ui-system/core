@@ -17,6 +17,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { SpacingToken } from "../types";
 import { IconButton, type IconButtonProps } from "./IconButton";
@@ -154,7 +155,7 @@ export function Sortable({
 }: SortableProps) {
   const theme = useTheme();
   const reduceMotion = useReduceMotion();
-  const labels = { ...DEFAULT_SORTABLE_LABELS, ...labelsProp };
+  const labels = useLabels("sortable", DEFAULT_SORTABLE_LABELS, labelsProp);
   const layouts = useRef(new Map<string, LayoutRectangle>());
   const offsets = useRef(new Map<string, Animated.Value>());
   const [dragging, setDragging] = useState<string | null>(null);

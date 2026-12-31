@@ -139,7 +139,7 @@
   "RadiusSize": "TShirtSizes | \"full\" | \"none\"",
   "ResponsiveSpacingToken": "TShirtSizes",
   "SafeAreaEdge": "\"top\" | \"right\" | \"bottom\" | \"left\"",
-  "SeriesConfig": "{ key: string; color?: string }",
+  "SeriesConfig": "{ key: string; label?: string; format?: ValueFormat; color?: string }",
   "ShadowSize": "TShirtSizes",
   "Size": "number | SpacingToken | Length | `${number}%`",
   "SpacingProps": "the SpacingProps mixin above",

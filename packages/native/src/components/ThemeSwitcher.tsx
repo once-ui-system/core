@@ -1,3 +1,4 @@
+import { useLabels } from "../labels/useLabels";
 import { useThemeChoice } from "../theme/ThemeProvider";
 import type { Theme, Tone } from "../types";
 import { type FlexProps, Row } from "./Flex";
@@ -69,7 +70,7 @@ export function ThemeSwitcher({
   const choice = useThemeChoice();
   const controlled = value !== undefined;
   const theme = controlled ? value : choice.theme;
-  const names = { ...DEFAULT_LABELS, ...labels };
+  const names = useLabels("themeSwitcher", DEFAULT_LABELS, labels);
   const radio = semantics === "radio";
 
   const choose = (next: Theme) => {

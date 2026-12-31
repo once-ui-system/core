@@ -1,4 +1,5 @@
 import { forwardRef, useState } from "react";
+import { useWords } from "../labels/useLabels";
 import { IconButton } from "./IconButton";
 import { Input, type InputProps } from "./Input";
 import type { RefComponent, TextInputRef } from "./refs";
@@ -14,6 +15,7 @@ export const PasswordInput: RefComponent<PasswordInputProps, TextInputRef> = for
   TextInputRef,
   PasswordInputProps
 >(function PasswordInput(props, ref) {
+  const words = useWords("input");
   const [showPassword, setShowPassword] = useState(false);
   return (
     <Input
@@ -29,7 +31,7 @@ export const PasswordInput: RefComponent<PasswordInputProps, TextInputRef> = for
           onPress={() => setShowPassword(!showPassword)}
           variant="ghost"
           icon={showPassword ? "eyeOff" : "eye"}
-          aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-label={showPassword ? words.hidePassword : words.showPassword}
           size="s"
           disabled={props.disabled}
         />

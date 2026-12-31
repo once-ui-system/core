@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { type LayoutRectangle, Modal, Pressable, useWindowDimensions, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 
 /** Core's `Placement`: a side of the trigger, and which edge of it the menu or card lines up with. */
@@ -99,6 +100,7 @@ export function FloatingLayer({
   children,
 }: FloatingLayerProps) {
   const theme = useTheme();
+  const words = useWords("overlay");
   const screen = useWindowDimensions();
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   useEffect(() => {
@@ -117,7 +119,7 @@ export function FloatingLayer({
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable
-        accessibilityLabel="Close"
+        accessibilityLabel={words.close}
         onPress={onClose}
         style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
       />
