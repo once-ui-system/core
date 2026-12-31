@@ -36,6 +36,12 @@ const gate = {
   badge: { type: "string", description: "A badges adapter key, or new." },
   match: { type: "array", items: href, description: "More paths that select the entry." },
 };
+const child = {
+  type: "object",
+  required: ["id", "label", "href"],
+  additionalProperties: false,
+  properties: { id: { type: "string" }, label, href, ...gate },
+};
 const setting = (values: readonly string[] | undefined) => {
   const value = values ? { enum: [...values] } : { type: "string" };
   return {
@@ -214,16 +220,14 @@ export const appManifestSchema = {
                       type: "boolean",
                       description: "Starts under More at the end of the rail.",
                     },
-                    items: {
+                    items: { type: "array", minItems: 1, items: child },
+                    tabs: {
                       type: "array",
-                      minItems: 1,
-                      items: {
-                        type: "object",
-                        required: ["id", "label", "href"],
-                        additionalProperties: false,
-                        properties: { id: { type: "string" }, label, href, ...gate },
-                      },
+                      minItems: 2,
+                      items: child,
+                      description: "The section's pages, as tabs in the page header.",
                     },
+                    info: { ...label, description: "Behind the page header's info icon." },
                   },
                 },
               },
@@ -237,6 +241,7 @@ export const appManifestSchema = {
         foot: { type: "array", items: { enum: [...appFootItems] }, uniqueItems: true },
       },
     },
+    header: { type: "boolean", description: "Every page gets a header named by its nav entry." },
     phone: {
       type: "object",
       required: ["tabBar"],

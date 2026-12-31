@@ -1,6 +1,6 @@
 {
  "version": "3.12.1",
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "iconNames": ["academicCap","accessibility","adjustments","archive","arrowDown","arrowLeft","arrowRight","arrowUp","arrowUpRight","arrowsRightLeft","aspectRatio","at","backward","ball","ban","banknotes","barChart","beaker","bell","bolt","book","bookmark","briefcase","brush","bug","calendar","camera","candle","car","carabiner","cart","chat","check","checkBadge","checkCircle","checkbox","chevronDoubleLeft","chevronDoubleRight","chevronDown","chevronLeft","chevronRight","chevronUp","chevronUpDown","chevronsLeftRight","clipboard","close","code","coffee","columns","computer","copy","cpu","crop","cube","danger","dark","dislike","document","door","download","drag","dumbbell","edit","elevator","enter","externalLink","eye","eyeDropper","eyeOff","file","filter","fire","flag","folder","food","forward","gift","globe","grid","grip","heading","heart","help","hold","home","hourglass","idCard","image","inbox","info","key","language","layers","layout","leaf","lifebuoy","light","lightbulb","like","linearGauge","link","list","lock","lockOpen","lockers","logout","mail","map","mapPin","maximize","medal","megaphone","menu","message","microphone","minimize","minus","mobile","moreHorizontal","moreVertical","mountains","music","newspaper","opacity","organization","paperclip","paragraph","pause","paw","payment","people","person","personAdd","personRemove","phone","pieChart","play","plus","presentation","puzzle","radialGauge","redo","refresh","report","return","robot","rocket","ruler","scent","scissors","screen","search","security","send","settings","shoe","shoppingBag","sidebar","skipBack","skipForward","smiley","sofa","sparkle","stack","stairs","star","starFill","stop","store","swatch","symbol","table","tablet","tag","terminal","text","thermometer","ticket","time","toggle","trash","tree","trend","trendDown","trendUp","trophy","truck","tshirt","tv","undo","upload","video","volume","volumeOff","warning","washer","weight","wifi","window","wordmark","world","wrench","zoomIn","zoomOut"],
  "components": {
   "ScrollLock": {"purpose":"Freezes page scroll while enabled, keeping one referenced region scrollable"},
@@ -240,6 +240,8 @@
   "TiltFx": {"purpose":"3D tilt following the pointer, for cards and previews","importFrom":"@once-ui-system/fx"},
   "TypeFx": {"purpose":"Typewriter that types and deletes a list of words; `mode=\"fade\"` fades letters in instead","importFrom":"@once-ui-system/fx"},
   "WeatherFx": {"purpose":"Canvas rain, snow, leaves or lightning as an ambient layer","importFrom":"@once-ui-system/fx"},
+  "AppPageActions": {"purpose":"Adds a page's buttons to the header its section draws","importFrom":"@once-ui-system/blocks"},
+  "AppPageHeader": {"purpose":"Page title, info card, tabs and actions in AppShell's top bar","importFrom":"@once-ui-system/blocks"},
   "ClosingCta": {"purpose":"Landing part: closing poster on a gradient field","importFrom":"@once-ui-system/blocks"},
   "CountingStats": {"purpose":"Landing part: figures counting up over a line wave","importFrom":"@once-ui-system/blocks"},
   "LandingEffectSlot": {"purpose":"Landing part: a plan's stage or moment effect, with fallback","importFrom":"@once-ui-system/blocks"},

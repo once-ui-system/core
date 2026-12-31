@@ -54,6 +54,16 @@
     "tags": ["auth", "forms", "app"],
     "pairsWith": ["AppShell", "SettingsDialog"]
   },
+  "AppPageHeader": {
+    "purpose": "Page title, info card, tabs and actions in AppShell's top bar",
+    "tags": ["layout", "app"],
+    "pairsWith": ["AppShell", "AppPageActions", "PageTabs"]
+  },
+  "AppPageActions": {
+    "purpose": "Adds a page's buttons to the header its section draws",
+    "tags": ["layout", "app"],
+    "pairsWith": ["AppPageHeader"]
+  },
   "AppSplash": {
     "purpose": "Opening splash from app.json's entry: mascot, logo or spinner",
     "tags": ["feedback", "app"],

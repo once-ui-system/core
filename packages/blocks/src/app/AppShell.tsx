@@ -17,6 +17,7 @@ import {
   NavSection,
   Option,
   PullToRefresh,
+  parseSidebarCookie,
   Row,
   Sidebar,
   SidebarContent,
@@ -27,16 +28,26 @@ import {
   SidebarTrigger,
   type StateArt,
   StateArtProvider,
+  sidebarCookieName,
   TabBar,
   TabBarItem,
   TabBarMore,
   TabBarSidebarTrigger,
   Text,
   useNavStyle,
+  useSidebar,
   WorkspaceSwitcher,
   type WorkspaceSwitcherItem,
 } from "@once-ui-system/core";
-import { lazy, type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from "react";
 import classNames from "../internal/cx.js";
 import { identityLogo } from "../internal/identityLogo.js";
 import { SettingsDialog } from "../settings/SettingsDialog.js";
@@ -47,6 +58,7 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
+import { type AppPageRoute, PageHeaderFrame } from "./AppPageHeader.js";
 import styles from "./AppShell.module.scss";
 import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
@@ -225,6 +237,26 @@ function useNavLayout(manifest: AppManifest, saved: AppNavLayout | undefined) {
   return [layout, change] as const;
 }
 
+// React 18 warns about a layout effect on the server, where it never runs.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Without `saved`, as on a page rendered ahead of time, the cookie is read
+ * here instead: before the first paint after the script runs. A sidebar left
+ * open otherwise came back as a rail on every load.
+ */
+function RestoreSidebar({ persist }: { persist: string }) {
+  const { setCollapsed, setWidth } = useSidebar();
+  useBrowserLayoutEffect(() => {
+    const cookie = sidebarCookieName(persist);
+    const found = document.cookie.split("; ").find((part) => part.startsWith(`${cookie}=`));
+    const saved = parseSidebarCookie(found?.slice(cookie.length + 1));
+    if (saved.width !== undefined) setWidth(saved.width);
+    if (saved.collapsed !== undefined) setCollapsed(saved.collapsed);
+  }, [persist, setCollapsed, setWidth]);
+  return null;
+}
+
 /** The More row: a group, with the folded rail's dot when a page in it has something waiting. */
 function MoreGroup({
   label,
@@ -345,6 +377,24 @@ export function AppShell({
   // The row a right-click landed on, and the page it links to.
   const [rowMenu, setRowMenu] = useState<{ id?: string; href?: string }>({});
 
+  // What the nav says about this page, for its header.
+  const pageRoute = useMemo((): AppPageRoute | undefined => {
+    const item = nav.items.find((entry) => entry.selected);
+    if (!item) return undefined;
+    const child = item.items?.find((entry) => entry.selected);
+    return {
+      title: child?.label ?? item.label,
+      href: child?.href ?? item.href,
+      info: item.info,
+      tabs: item.tabs?.map(({ href, label, badge: key }) => ({
+        href,
+        label,
+        badge:
+          key === "new" ? labels.newTag : key ? adapters.badges?.[key] || undefined : undefined,
+      })),
+    };
+  }, [nav, labels.newTag, adapters.badges]);
+
   const slot = (name: AppSlotName): ReactNode => {
     const component = manifest.slots?.[name];
     return component ? (slots[component] ?? null) : null;
@@ -405,7 +455,9 @@ export function AppShell({
             href: item.href,
             icon: item.icon,
           });
-          for (const child of item.items ?? [])
+          // The first tab is usually the entry's own page, listed above.
+          const tabs = item.tabs?.filter((tab) => tab.href !== item.href) ?? [];
+          for (const child of [...(item.items ?? []), ...tabs])
             items.push({
               id: `nav-${child.id}`,
               name: `${item.label} › ${child.label}`,
@@ -1013,6 +1065,7 @@ export function AppShell({
         defaultWidth={saved?.width ?? 240}
         defaultCollapsed={saved?.collapsed ?? icons}
       >
+        {saved ? null : <RestoreSidebar persist={persist} />}
         <Row
           className={styles.frame}
           fillWidth
@@ -1112,19 +1165,26 @@ export function AppShell({
               radius="l"
             >
               {slot("main.banner")}
-              {manifest.phone?.pullToRefresh ? (
-                <PullToRefresh
-                  fillWidth
-                  flex={1}
-                  onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
-                >
-                  {children}
-                </PullToRefresh>
-              ) : (
-                <Column fillWidth flex={1}>
-                  {children}
-                </Column>
-              )}
+              <PageHeaderFrame
+                pathname={pathname}
+                route={pageRoute}
+                always={!!manifest.header}
+                about={labels.about}
+              >
+                {manifest.phone?.pullToRefresh ? (
+                  <PullToRefresh
+                    fillWidth
+                    flex={1}
+                    onRefresh={adapters.onRefresh ?? (() => window.location.reload())}
+                  >
+                    {children}
+                  </PullToRefresh>
+                ) : (
+                  <Column fillWidth flex={1}>
+                    {children}
+                  </Column>
+                )}
+              </PageHeaderFrame>
             </Column>
           </Column>
           {slot("dock")}

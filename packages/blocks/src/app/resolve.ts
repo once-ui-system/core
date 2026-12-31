@@ -14,6 +14,7 @@ import type {
   AppTheme,
   AppTint,
 } from "./manifest.js";
+import { matchLength, pathOf } from "./matchPath.js";
 
 // The manifest, read for one person on one page: which entries they see,
 // which one is selected, where a signed-out visitor goes and the look the app
@@ -51,6 +52,9 @@ export interface ResolvedNavItem extends ResolvedNavChild {
   /** The manifest's icon name; `once-ui app check` warns when it isn't registered. */
   icon: IconName;
   items?: ResolvedNavChild[];
+  /** The section's pages, for the page header. */
+  tabs?: ResolvedNavChild[];
+  info?: string;
 }
 
 export interface ResolvedNavSection {
@@ -103,25 +107,12 @@ function visible(
   return true;
 }
 
-function pathOf(href: string): string {
-  return (href.split(/[?#]/)[0] ?? "").replace(/\/$/, "") || "/";
-}
-
 /** The entry's badge key: its own, else `new` while its feature is New. */
 function badgeOf(entry: AppNavItem | AppNavChild, ctx: AppNavContext): string | undefined {
   if (entry.badge) return entry.badge;
   if (entry.feature && !entry.feature.startsWith("!") && ctx.featureIsNew?.(entry.feature))
     return "new";
   return undefined;
-}
-
-/** How well a path selects an href: its length on a match, -1 when it does not. */
-function matchLength(pathname: string, href: string): number {
-  const path = pathOf(href);
-  const current = pathOf(pathname);
-  if (current === path) return path.length + 1;
-  if (path !== "/" && current.startsWith(`${path}/`)) return path.length;
-  return -1;
 }
 
 /**
@@ -156,7 +147,11 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
       // A group whose children are all hidden would show as a plain tile that
       // opens a page the person can't use: leave it out.
       if (item.items && item.items.length > 0 && shownChildren?.length === 0) continue;
-      consider(item.id, [item.href, ...(item.match ?? [])]);
+      consider(item.id, [
+        item.href,
+        ...(item.match ?? []),
+        ...(item.tabs ?? []).flatMap((tab) => [tab.href, ...(tab.match ?? [])]),
+      ]);
       const children = shownChildren?.map((child) => {
         consider(child.id, [child.href, ...(child.match ?? [])], item.id);
         return {
@@ -167,6 +162,15 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
           selected: false,
         };
       });
+      const tabs = item.tabs
+        ?.filter((tab) => visible(tab, manifest, ctx))
+        .map((tab) => ({
+          id: tab.id,
+          label: appLabel(tab.label, ctx.translate),
+          href: fill(tab.href),
+          badge: badgeOf(tab, ctx),
+          selected: false,
+        }));
       items.push({
         id: item.id,
         label: appLabel(item.label, ctx.translate),
@@ -176,6 +180,8 @@ export function resolveAppNav(manifest: AppManifest, ctx: AppNavContext): Resolv
         badge: badgeOf(item, ctx),
         selected: false,
         ...(children && children.length > 0 ? { items: children } : {}),
+        ...(tabs && tabs.length > 0 ? { tabs } : {}),
+        ...(item.info ? { info: appLabel(item.info, ctx.translate) } : {}),
       });
     }
     if (items.length > 0)

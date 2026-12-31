@@ -101,6 +101,7 @@
    "resetNav": "!string",
    "done": "!string",
    "close": "!string",
+   "about": "!string",
    "moveToMore": "!string",
    "keepInSidebar": "!string",
    "openInNewTab": "!string",

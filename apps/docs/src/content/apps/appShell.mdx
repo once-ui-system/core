@@ -73,6 +73,7 @@ Fjell) to start from.
 - `workspaces`: `route`, the path segment the switcher swaps (`/{workspace}`), and `create`, where people make a new one.
 - `auth`: `signIn`, `protect` (routes that need a session) and `onboarding`, plus the sign-in flow [AuthFlow](/apps/authFlow) draws.
 - `nav`: `rail` (`icons`, a rail that opens on hover, or `full`), `sections`, `customize` and the rail's `foot`.
+- `header`: `true` gives every page a header named by its nav entry (below).
 - `phone`: The tab bar and More on phones (below).
 - `commands`: ⌘K: `shortcut` (`mod+k`) and its `sources`: `nav`, `workspaces`, `settings` or a source of the app's own.
 - `settings`: The settings dialog's `account` and `workspace` sections, in order.
@@ -224,6 +225,57 @@ add sections of your own beside them by name.
 `main.banner`, `main.header`, `phone.moreHeader` (above the tiles on the
 phone's More page) and `dock`. In `app.json` a slot maps to a name;
 pass the component under that name in `slots`.
+
+## Page header
+
+A bar at the top of the surface holds the page's title, its section's tabs and
+the page's actions, and stays there while the page scrolls. On phones the tabs
+get a row of their own, and the header scrolls away under the app's top bar.
+
+A section's pages can be tabs from `app.json`. They follow the same `can`,
+`role` and `feature` rules as rows, ⌘K lists them, and the path picks the
+current one. `info` is the sentence the section needs explained, in a card
+behind an icon by the title:
+
+```json
+{
+  "id": "finances", "label": "Finances", "icon": "banknotes", "href": "/{workspace}/finances",
+  "info": "Income and costs, at the rate of each day.",
+  "tabs": [
+    { "id": "finances-overview", "label": "Overview", "href": "/{workspace}/finances" },
+    { "id": "finances-entries", "label": "Entries", "href": "/{workspace}/finances/entries" }
+  ]
+}
+```
+
+`"header": true` at the top level gives the other pages one too, named by
+their nav entry. A page or a section's layout fills it with `AppPageHeader`,
+from anywhere inside the shell:
+
+```tsx
+import { AppPageActions, AppPageHeader } from "@once-ui-system/blocks";
+
+<AppPageHeader
+  title={project.name}
+  subtitle={client.name}
+  tag={<Tag label="Active" variant="success" />}
+  back={{ href: "/fjell/projects", label: "Projects" }}
+  tabs={[
+    { href: base, label: "Overview" },
+    { href: `${base}?tab=files`, label: "Files", badge: 3 },
+  ]}
+  value={tab ? `${base}?tab=${tab}` : base}
+  actions={<Button size="s" prefixIcon="plus" label="New" />}
+/>
+```
+
+What it leaves out comes from the nav entry. The path picks the current tab;
+give `value` for tabs that are `?tab=` views. `maxWidth` (`xl`) lines the bar up
+with the page's column. The title is the page's `h1`, except on a page under a
+tab, which has its own.
+
+`<AppPageActions>` adds a page's buttons to the header its section draws.
+Outside an `AppShell` both draw in place.
 
 ## The CLI
 

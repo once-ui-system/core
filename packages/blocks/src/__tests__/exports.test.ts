@@ -168,6 +168,8 @@ const LANDING_KIT = [
 /** The app shell kit (`app/`): app.json's format, schema, check, resolvers, example and AppShell. */
 const APP_SHELL = [
   "AppAppearance",
+  "AppPageActions",
+  "AppPageHeader",
   "AppShell",
   "AppSplash",
   "HelpMenu",
