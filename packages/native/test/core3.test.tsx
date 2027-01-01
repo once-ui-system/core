@@ -307,8 +307,13 @@ describe("the contract stays core 3.0's", () => {
       // Props, not prose: `ariaLabel?:`, `onToggle?:` and friends. (`scheme`
       // stays in 3.0 as a palette hue, as on Avatar's status dot.)
       // `onSelect` stays the action on menus, as on core 3.0's Dropdown,
-      // and the pick on EmojiPicker.
-      const menu = ["DropdownWrapper.tsx", "ContextMenu.tsx", "EmojiPicker.tsx"].includes(file);
+      // the pick on EmojiPicker, and the tab on core's own PageTabs.
+      const menu = [
+        "DropdownWrapper.tsx",
+        "ContextMenu.tsx",
+        "EmojiPicker.tsx",
+        "PageTabs.tsx",
+      ].includes(file);
       const names = ["ariaLabel", "onToggle", "hideClose", ...(menu ? [] : ["onSelect"])];
       for (const removed of names) {
         expect({

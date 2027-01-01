@@ -31,6 +31,7 @@ const screen =
   param === "feed" ||
   param === "emoji" ||
   param === "charts" ||
+  param === "project" ||
   param === "hungarian" ||
   param === "updates" ||
   param === "updates-open" ||

@@ -1,7 +1,7 @@
 ---
 title: "PieChart"
 summary: "Parts of a whole as a pie or a ring, with a tap-to-show tooltip, for React Native."
-updatedAt: "2026-12-29"
+updatedAt: "2027-01-01"
 docs: "once-ui/native/data/pieChart.mdx"
 github: "packages/native/src/components/charts/PieChart.tsx"
 navLabel: "PieChart"
@@ -36,6 +36,8 @@ export function Spending() {
   }
 ]} />
 
+`sort` draws the slices and the legend largest first, and each row keeps its colour. A very small share still gets a slice you can see.
+
 Tap a slice for its value, and again to hide it. A screen reader hears every slice with its value and share.
 
 ## Differences from the web
@@ -51,6 +53,7 @@ Tap a slice for its value, and again to hide it. A screen reader hears every sli
 | `dataKey`, `nameKey` | `keyof T` | `"value"`, `"name"` | The keys that size and name a slice. |
 | `ring` | `{ inner, outer }` | `{ inner: 0, outer: 80 }` | The radii, in percent of the largest circle that fits. |
 | `gap`, `cornerRadius` | `number` | `2`, `4` | Room between a ring's slices and their corners, in points. |
+| `sort` | `boolean` | `false` | Largest slice first. |
 | `origo` | `{ x, y }` | `{ x: 50, y: 50 }` | The middle, in percent of the plot. |
 | `variant` | `"gradient" \| "flat" \| "outline"` | `"gradient"` | How slices are filled. |
 | `legend` | `LegendConfig` | `{ position: "bottom-center" }` | Where the legend sits, or `display: false`. |

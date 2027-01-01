@@ -77,6 +77,7 @@ Every prop is optional. Without any, you get the web defaults below, following t
 | `mobileSize` | `"13"` to `"18"` | - | Points per rem on screens 768 points wide and narrower. |
 | `tabletSize` | `"13"` to `"18"` | - | Points per rem on screens from 769 to 1024 points wide. |
 | `desktopSize` | `"13"` to `"18"` | - | Points per rem on screens wider than 1024 points. |
+| `typography` | `TypographyConfig` | - | Your own [type scale](/native/components/styleScope#type-scale). |
 | `fonts` | `FontFamilies` | - | `{ heading, body, label, code }`: font families the app has loaded. Any left out use the platform font. `heading` also covers the display variants. |
 | `insets` | `Insets` | all `0` | `{ top, right, bottom, left }` safe-area insets in points, as `useSafeAreaInsets()` returns them. Used by `Dialog`, toasts and `safeArea`. |
 | `children` | `ReactNode` | - | The app. |
@@ -233,7 +234,7 @@ export function Stamp({ count }: { count: number }) {
 | `space(value)` | `(value: SpacingToken \| number \| Length) => number` | A spacing token (`"16"`, `"l"`), a number of points or a length (`"1.5rem"`), in points. |
 | `radius(size)` | `(size: RadiusSize) => number` | A radius in points. `"full"` is 9999, `"none"` is 0. |
 | `shadow(size)` | `(size: ShadowSize) => ViewStyle` | A shadow style: `boxShadow` with every layer, plus `shadow*` and `elevation` fallbacks. |
-| `text(variant)` | `(variant: TextVariant) => TextStyle` | `fontSize`, `lineHeight`, `fontWeight`, the family from `fonts`, and letter spacing for display sizes. |
+| `text(variant)` | `(variant: TextVariant) => TextStyle` | `fontSize`, `lineHeight`, `fontWeight`, the family from `fonts`, and the style's letter spacing. |
 
 The theme follows the window width, so it changes when the device rotates or an iPad app is resized.
 

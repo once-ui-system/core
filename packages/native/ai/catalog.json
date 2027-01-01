@@ -75,6 +75,7 @@
   "NumberInput": {"purpose":"An `Input` for a number, with − and + buttons that step it by `step` within `min` and `max`."},
   "OTPInput": {"purpose":"One field per digit of a one-time code."},
   "Option": {"purpose":"One row of a list to pick from."},
+  "PageTabs": {"purpose":"Tabs that are screens of their own, so the selection is the route."},
   "Pagination": {"purpose":"Previous and next, the first and last pages, the pages around the current one, and an ellipsis for the rest."},
   "PasswordInput": {"purpose":"An `Input` that hides what is typed, with an eye button that shows it."},
   "PhotoViewer": {"purpose":"Photos full screen on black."},

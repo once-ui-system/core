@@ -1,9 +1,17 @@
 import { forwardRef } from "react";
 import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from "react-native";
 import { useTheme } from "../theme/ThemeProvider";
-import type { ColorScheme, ColorWeight, TextType, TextVariant, TextWeight } from "../types";
-import type { RefComponent, TextRef } from "./refs";
-import { type SpacingProps, spacingStyle, splitSpacing } from "./spacing";
+import type {
+  ColorScheme,
+  ColorWeight,
+  LetterSpacing,
+  SpacingToken,
+  TextType,
+  TextVariant,
+  TextWeight,
+} from "../types";
+import type { RefComponent, TextRef, Writable } from "./refs";
+import { type Length, type SpacingProps, spacingStyle, splitSpacing } from "./spacing";
 
 export interface TextProps extends SpacingProps, Omit<RNTextProps, "style"> {
   /**
@@ -19,11 +27,26 @@ export interface TextProps extends SpacingProps, Omit<RNTextProps, "style"> {
   weight?: TextWeight;
   onBackground?: `${ColorScheme}-${ColorWeight}`;
   onSolid?: `${ColorScheme}-${ColorWeight}`;
+  /**
+   * Space between the letters: a step (`"tight"`, `"wide"`) or a length, best
+   * in `em` (`"0.08em"`). Unset, the text style's own.
+   */
+  letterSpacing?: LetterSpacing | `${number}em` | Length;
+  /** Set in capitals; the text itself stays as written. */
+  uppercase?: boolean;
+  /**
+   * The longest a line gets: a token, points or a length. In `ch` it counts
+   * characters, `"65ch"`, by an average digit's width.
+   */
+  maxWidth?: number | SpacingToken | Length | `${number}ch`;
   align?: "left" | "center" | "right" | "justify";
   /** One line, ending in an ellipsis. */
   truncate?: boolean;
   style?: TextStyle | TextStyle[];
 }
+
+/** A digit over the text size in Inter and the phones' own fonts: what `ch` measures. */
+const DIGIT_WIDTH = 0.62;
 
 /** A preset with its family and weight swapped, as core's `family` and `weight` classes do. */
 export function withOverrides(
@@ -46,6 +69,9 @@ export const Text: RefComponent<TextProps, TextRef> = forwardRef<TextRef, TextPr
     onBackground,
     onSolid,
     align,
+    letterSpacing,
+    uppercase,
+    maxWidth,
     truncate,
     style,
     numberOfLines,
@@ -60,17 +86,25 @@ export const Text: RefComponent<TextProps, TextRef> = forwardRef<TextRef, TextPr
     ? theme.onSolid(onSolid)
     : theme.onBackground(onBackground ?? "neutral-strong");
 
+  const preset = theme.text(withOverrides(textVariant, family, weight));
+  const fontSize = Number(preset.fontSize);
+  const own: Writable<TextStyle> = { color };
+  if (align) own.textAlign = align;
+  if (letterSpacing) own.letterSpacing = theme.letterSpacing(letterSpacing, fontSize);
+  if (uppercase) own.textTransform = "uppercase";
+  if (maxWidth !== undefined) {
+    own.maxWidth =
+      typeof maxWidth === "string" && maxWidth.endsWith("ch")
+        ? Number.parseFloat(maxWidth) * fontSize * DIGIT_WIDTH
+        : theme.space(maxWidth as SpacingToken | number | Length);
+  }
+
   return (
     <RNText
       ref={ref}
       numberOfLines={truncate ? 1 : numberOfLines}
       {...other}
-      style={[
-        theme.text(withOverrides(textVariant, family, weight)),
-        { color, ...(align ? { textAlign: align } : {}) },
-        spacingStyle(theme, spacing),
-        style,
-      ]}
+      style={[preset, own, spacingStyle(theme, spacing), style]}
     >
       {children}
     </RNText>

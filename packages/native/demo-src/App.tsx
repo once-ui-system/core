@@ -40,6 +40,7 @@ import { Menu } from "./Menu";
 import { Order } from "./Order";
 import { Photos } from "./Photos";
 import { Post } from "./Post";
+import { Project } from "./Project";
 import { Reorder } from "./Reorder";
 import { Scopes } from "./Scopes";
 import { Settings } from "./Settings";
@@ -184,6 +185,7 @@ export function App({
     | "feed"
     | "emoji"
     | "charts"
+    | "project"
     | "hungarian"
     | "updates"
     | "updates-open"
@@ -223,6 +225,8 @@ export function App({
           <Feed />
         ) : screen === "updates" || screen === "updates-open" ? (
           <Updates open={screen === "updates-open"} />
+        ) : screen === "project" ? (
+          <Project />
         ) : screen === "charts" ? (
           <Charts />
         ) : screen === "hungarian" ? (

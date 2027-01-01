@@ -1,7 +1,7 @@
 ---
 title: "Text"
 summary: "Body text for React Native screens, set from the same typography and colour tokens as the web."
-updatedAt: "2026-10-18"
+updatedAt: "2027-01-01"
 docs: "once-ui/native/components/text.mdx"
 github: "packages/native/src/components/Text.tsx"
 navLabel: "Text"
@@ -108,7 +108,38 @@ export function Caption() {
   }
 ]} />
 
+## Letter spacing, capitals and line length
+
+`letterSpacing` takes a step, `"tighter"` to `"widest"`, or a length such as `"0.08em"`. `uppercase` sets the text in capitals without changing the text itself. `maxWidth` limits how long a line gets, which helps on a tablet: `"65ch"` is about 65 characters.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { Column, Text } from "@once-ui-system/native";
+
+export function Intro() {
+  return (
+    <Column gap="8">
+      <Text textVariant="label-strong-xs" letterSpacing="wider" uppercase>
+        New this week
+      </Text>
+      <Text maxWidth="65ch">
+        Long paragraphs are easier to read when a line stays under 65 characters.
+      </Text>
+    </Column>
+  );
+}`,
+    language: "tsx",
+    label: "Intro.tsx"
+  }
+]} />
+
+To change a whole text style everywhere, set `typography` on the [ThemeProvider](/native/components/styleScope#type-scale).
+
 ## Differences from the web
+
+- **`ch` is an estimate.** A phone cannot measure a digit in a style, so `ch` counts 0.62 of the text size.
 
 - **No `as`.** React Native has no HTML elements. Use [Heading](/native/components/heading) for a title, which screen readers announce as a header.
 - **No `wrap` or `opacity`.** Use `numberOfLines` to limit the lines, or pass a `style`.
@@ -126,5 +157,8 @@ export function Caption() {
 | `onBackground` | `"<scheme>-<weight>"` | `"neutral-strong"` | Text colour on a background. |
 | `onSolid` | `"<scheme>-<weight>"` | | Text colour on a solid surface. Wins over `onBackground`. |
 | `align` | `"left" \| "center" \| "right" \| "justify"` | | Text alignment. |
+| `letterSpacing` | `LetterSpacing \| "0.08em"` | | Space between letters: a step or a length. |
+| `uppercase` | `boolean` | | Sets the text in capitals. |
+| `maxWidth` | `number \| SpacingToken \| "65ch"` | | The longest a line gets. |
 | `truncate` | `boolean` | | One line, ending in an ellipsis. |
 | `style` | `TextStyle \| TextStyle[]` | | Applied after the props. |
