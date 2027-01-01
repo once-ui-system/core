@@ -562,8 +562,9 @@ function typography() {
     // inherited as the value <html> computed, so text in a dark hero on a
     // light page stayed dark. Reading the token again on the subtree fixes
     // that; at zero specificity any colour class or component rule still
-    // wins, and <html>'s own rule above is unaffected.
-    rule(":where([data-theme])", ["color: var(--neutral-on-background-strong);"]),
+    // wins, and <html>'s own rule above is unaffected. `data-ink` is a
+    // StyleScope with its own strongest text colour.
+    rule(":where([data-theme], [data-ink])", ["color: var(--neutral-on-background-strong);"]),
     rule("h1, h2, h3, h4, h5, h6, p", ["margin: 0;"]),
     rule(".font-size-inherit", ["font-size: inherit;"]),
     rule(".font-weight-inherit", ["font-weight: inherit;"]),

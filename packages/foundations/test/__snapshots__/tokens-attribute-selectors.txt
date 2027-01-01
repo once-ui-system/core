@@ -51,6 +51,7 @@
 [data-desktop-size="16"]
 [data-desktop-size="17"]
 [data-desktop-size="18"]
+[data-ink]
 [data-mobile-size="13"]
 [data-mobile-size="14"]
 [data-mobile-size="15"]

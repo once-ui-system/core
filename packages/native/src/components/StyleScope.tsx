@@ -35,6 +35,8 @@ export interface StyleScopeConfig {
   pageBackground?: string;
   /** Accepted for core's config. */
   surfaceBackground?: string;
+  /** Accepted for core's config. */
+  ink?: { light?: string; dark?: string };
   /** The subtree's own type scale. What it leaves out keeps the app's. */
   typography?: TypographyConfig;
   /** Accepted for core's config. */
@@ -81,6 +83,7 @@ export function StyleScope({ config = {}, fonts, children, ...flex }: StyleScope
       neutralScale,
       pageBackground: _page,
       surfaceBackground: _surface,
+      ink: _ink,
       typography,
       tint: _tint,
       emphasis: _emphasis,

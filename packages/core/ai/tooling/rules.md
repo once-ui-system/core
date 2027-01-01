@@ -443,7 +443,8 @@ step (`{ 100: "#…", …, 1200: "#…" }`), numbered dark to light in both them
 100 is the darkest, 1200 the lightest (the reverse of Tailwind). A seed fills
 the steps a scale leaves out; a ramp per theme is `{ light: { … }, dark: { … } }`. The page and filled-surface
 colours are `pageBackground` and `surfaceBackground` (a token or CSS colour, or
-`{ light, dark }`). The type scale is `typography`, per family:
+`{ light, dark }`); `ink` (`{ light, dark }`) is the strongest text and the
+`solid: "contrast"` buttons, in place of white on dark. The type scale is `typography`, per family:
 `{ display: { weight: { strong: 700 }, letterSpacing: "-0.02em", xl: { size: 88, lineHeight: 1, s: { size: 44 } } } }`
 (`m`/`s` = narrower screens; also in a `StyleScope`'s `config`). All render on the server through `ThemeInit`. Do not
 override the semantic variables (`--page-background`, `--brand-solid-strong`…)
