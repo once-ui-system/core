@@ -3653,6 +3653,7 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
+   "ink": "ThemeInk",
    "typography": "TypographyConfig"
   },
   "Opacity": [
@@ -5055,6 +5056,7 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
+   "ink": "ThemeInk",
    "typography": "TypographyConfig",
    "theme": "\"light\" | \"dark\" | \"invert\" | \"system\"",
    "tint": "TintStyle",
@@ -5376,6 +5378,10 @@
    "OnceUIStyleConfig",
    "ThemeInitAttributeConfig"
   ],
+  "ThemeInk": {
+   "light": "string",
+   "dark": "string"
+  },
   "ThemePresetName": [
    "ops",
    "care",
@@ -9979,6 +9985,7 @@
     "neutralScale": "ThemedSchemeScale",
     "pageBackground": "ThemeColor",
     "surfaceBackground": "ThemeColor",
+    "ink": "ThemeInk",
     "typography": "TypographyConfig",
     "children": "!React.ReactNode",
     "persistence": "StylePersistence = local"

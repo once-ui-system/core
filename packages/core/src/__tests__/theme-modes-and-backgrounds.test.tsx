@@ -4,6 +4,7 @@ import { render } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { Text } from "../components";
+import { StyleScope } from "../components/StyleScope";
 import { ThemeInit } from "../components/ThemeInit";
 import { ThemeProvider } from "../contexts/ThemeProvider";
 import { expectNoAxeViolations } from "../test/axe";
@@ -271,5 +272,52 @@ describe("text colour in a themed subtree", () => {
     // A colour class on the subtree still wins.
     expect(getComputedStyle(getByTestId("weak")).color).toBe("var(--neutral-on-background-weak)");
     await expectNoAxeViolations(container);
+  });
+});
+
+describe("ink", () => {
+  const IVORY = { dark: "#F6F0E2" };
+
+  it("writes the ink for its theme, and gives the other its default back", () => {
+    const css = themeInitCss({ ink: IVORY });
+    const [light, dark] = [LIGHT, DARK].map(
+      (theme) => css.split("}").find((rule) => rule.includes(`html:root ${theme}{`)) ?? "",
+    );
+    expect(dark).toContain("--neutral-ink:#F6F0E2;");
+    expect(dark).toContain("--neutral-ink-strong:color-mix(in oklab, #F6F0E2 94%, black);");
+    expect(light).toContain("--neutral-ink:initial;");
+  });
+
+  it("changes nothing when unset, or when the value is not a colour", () => {
+    expect(themeInitCss({ brand: "blue" })).toBe("");
+    expect(themeInitCss({ ink: {} })).toBe("");
+    expect(themeInitCss({ ink: { dark: "red;}body{display:none" } })).toBe("");
+    const html = renderToString(<StyleScope config={{ ink: {} }}>Text</StyleScope>);
+    expect(html).not.toContain("neutral-ink");
+    expect(html).not.toContain("data-ink");
+  });
+
+  it("takes a token name, and is not written as an attribute", () => {
+    const html = renderToString(<ThemeInit config={{ ink: { light: "brand-solid-strong" } }} />);
+    expect(html).toContain("--neutral-ink:var(--brand-solid-strong);");
+    expect(html).not.toContain('"ink"');
+  });
+
+  it("gives a StyleScope its own, without a theme or a scheme of its own", () => {
+    const html = renderToString(<StyleScope config={{ ink: IVORY }}>Text</StyleScope>);
+    expect(html).toContain('data-ink="custom"');
+    expect(html).toContain("--neutral-ink:#F6F0E2;");
+    expect(html).toContain("--neutral-on-background-strong:var(--neutral-ink);");
+    expect(html).toContain("--neutral-ink:initial;");
+  });
+
+  it("is what foundations reads for strong text and the contrast solid", () => {
+    const theme = readFileSync(join(FOUNDATIONS, "tokens/theme.scss"), "utf8");
+    expect(theme).toMatch(
+      /--neutral-on-background-strong:\s*var\(--neutral-ink, var\(--static-white\)\)/,
+    );
+    expect(theme).toMatch(/--brand-solid-medium:\s*var\(--neutral-ink, var\(--static-white\)\)/);
+    expect(theme).toMatch(/--brand-solid-medium:\s*var\(--neutral-ink, var\(--static-black\)\)/);
+    expect(TYPOGRAPHY).toContain(":where([data-theme], [data-ink])");
   });
 });

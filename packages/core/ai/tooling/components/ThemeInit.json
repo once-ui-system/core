@@ -103,6 +103,7 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
+   "ink": "ThemeInk",
    "typography": "TypographyConfig"
   },
   "ScalingSize": [
@@ -188,6 +189,10 @@
    "OnceUIStyleConfig",
    "ThemeInitAttributeConfig"
   ],
+  "ThemeInk": {
+   "light": "string",
+   "dark": "string"
+  },
   "ThemedSchemeScale": [
    "Partial<Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string>>",
    "SchemeScaleByTheme"

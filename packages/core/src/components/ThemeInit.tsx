@@ -9,7 +9,7 @@ import type {
 } from "../utils/colorScheme.js";
 import { DENSITIES, densityScaling } from "../utils/density.js";
 import { safeScriptJson } from "../utils/safe-html.js";
-import { type ThemeColor, themeCssBlock, themeStyle } from "../utils/themeCss.js";
+import { type ThemeColor, type ThemeInk, themeCssBlock, themeStyle } from "../utils/themeCss.js";
 import { type TypographyConfig, typographyCss } from "../utils/typography.js";
 
 /**
@@ -65,7 +65,7 @@ const SCALE_KEYS: Record<string, CustomScheme> = {
 const SCRIPT_KEYS = new Set(["defaultTheme"]);
 
 /** Keys that become stylesheet rules rather than attributes. */
-const STYLE_KEYS = new Set(["pageBackground", "surfaceBackground", "typography"]);
+const STYLE_KEYS = new Set(["pageBackground", "surfaceBackground", "ink", "typography"]);
 
 /**
  * The attributes the inline script writes, keyed without the `data-` prefix.
@@ -116,14 +116,21 @@ export const ThemeInit = ({ config, dataStyle }: ThemeInitProps) => {
     const scale = (config as Record<string, unknown>)[key];
     if (scale && typeof scale === "object") scales[scheme] = scale as ThemedSchemeScale;
   }
-  const { pageBackground, surfaceBackground, typography } = config as {
+  const { pageBackground, surfaceBackground, ink, typography } = config as {
     pageBackground?: ThemeColor;
     surfaceBackground?: ThemeColor;
+    ink?: ThemeInk;
     typography?: TypographyConfig;
   };
   // A scale per theme and the backgrounds become rules keyed off
   // `data-theme`, which the script below sets before anything paints.
-  const { root, css, schemes } = themeStyle({ seeds, scales, pageBackground, surfaceBackground });
+  const { root, css, schemes } = themeStyle({
+    seeds,
+    scales,
+    pageBackground,
+    surfaceBackground,
+    ink,
+  });
   const defaultTheme = (config as Record<string, unknown>).defaultTheme;
   const attributes = themeInitAttributes(config, dataStyle, schemes);
   const densityScales = derivedScaling(attributes);

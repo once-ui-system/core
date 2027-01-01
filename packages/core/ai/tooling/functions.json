@@ -3850,6 +3850,7 @@
    "neutralScale": "ThemedSchemeScale",
    "pageBackground": "ThemeColor",
    "surfaceBackground": "ThemeColor",
+   "ink": "ThemeInk",
    "typography": "TypographyConfig"
   },
   "OrgRole": [
@@ -4600,6 +4601,10 @@
    "string",
    "{ light?: string | undefined; dark?: string | undefined; }"
   ],
+  "ThemeInk": {
+   "light": "string",
+   "dark": "string"
+  },
   "ThemePresetName": [
    "ops",
    "care",
