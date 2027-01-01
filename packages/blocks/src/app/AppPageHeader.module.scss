@@ -6,6 +6,13 @@
   top: 0;
   z-index: 4;
   flex-shrink: 0;
+
+  // The server's HTML: a page's own header is on its way into this bar, which
+  // keeps its height free until then. One row with its padding and line.
+  &:empty:has(~ * [data-page-header]) {
+    box-sizing: content-box;
+    min-height: calc(var(--static-space-56) + 1px);
+  }
 }
 
 .name {
@@ -57,6 +64,11 @@
 @media (max-width: 768px) {
   .bar {
     position: static;
+
+    // The page's own tabs, a row the bar doesn't have yet.
+    &:not(:has(.tabs)):has(~ * [data-page-header="tabs"]) {
+      padding-bottom: var(--static-space-32);
+    }
   }
 
   // One tab row under the title and actions, scrolling sideways.
@@ -68,7 +80,23 @@
   .name,
   .name:has(+ .tabs) {
     // The name gives way to the actions beside it, down to a few words.
-    flex: 1 1 10rem !important;
+    flex: 1 1 6rem !important;
     max-width: 100%;
+  }
+
+  // A record's name shares its room with a back button, a tag or a subtitle.
+  .name.record {
+    flex-basis: 10rem !important;
+  }
+
+  // Only the icon of a button that has one; the label is still its name.
+  .compact :global(.button):has(> * > svg) > :not(:has(svg)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

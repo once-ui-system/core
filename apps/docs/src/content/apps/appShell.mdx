@@ -277,6 +277,29 @@ tab, which has its own.
 `<AppPageActions>` adds a page's buttons to the header its section draws.
 Outside an `AppShell` both draw in place.
 
+A `?tab=` switch stays on the same route, so no `loading.tsx` shows. Take the
+click with `onTabSelect`, navigate in a transition and pass its `pending`:
+
+```tsx
+const [pending, startTransition] = useTransition();
+
+<AppPageHeader
+  tabs={tabs}
+  value={value}
+  pending={pending}
+  onTabSelect={(tab, event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    startTransition(() => router.push(tab.href));
+  }}
+/>
+```
+
+`compactActions` shows only the icon of the action buttons on phones, and keeps
+their label for screen readers. To give every header the same look, the ones
+drawn from the nav too, pass it to the shell:
+`<AppShell pageHeader={{ titleClassName: styles.serif, compactActions: true }}>`.
+
 ## The CLI
 
 ```bash

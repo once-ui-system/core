@@ -230,6 +230,7 @@ export default function AppShellProof() {
             tabs={["Overview", "Files", "Studio", "Contracts", "Payments", "Chat", "Updates"].map(
               (label) => ({ href: `${pathname}?tab=${label.toLowerCase()}`, label }),
             )}
+            compactActions
             actions={<Button size="s" prefixIcon="plus" label="New" />}
           />
         ) : null}

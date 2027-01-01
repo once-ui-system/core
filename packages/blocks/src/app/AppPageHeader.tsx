@@ -13,6 +13,7 @@ import {
 } from "@once-ui-system/core";
 import {
   createContext,
+  type MouseEvent,
   type ReactNode,
   useContext,
   useEffect,
@@ -49,13 +50,29 @@ export interface AppPageHeaderProps {
   tabs?: readonly AppPageTab[];
   /** The current tab's `href`. Left out, the path picks it; give it for tabs that are `?tab=` views. */
   value?: string;
+  /**
+   * Runs on a tab's click, before the link follows, as `PageTabs`' `onSelect`:
+   * `event.preventDefault()` and navigate in a transition of your own, with
+   * `pending` while it renders. A `?tab=` view shows no `loading.tsx`.
+   */
+  onTabSelect?: (tab: AppPageTab, event: MouseEvent<HTMLElement>) => void;
+  /** The next tab is rendering. */
+  pending?: boolean;
   /** At the end of the row: buttons, a New menu. */
   actions?: ReactNode;
+  /** On phones, actions with an icon show only the icon; their label stays for screen readers. */
+  compactActions?: boolean;
   /** The page column's width, so the header lines up with it. */
   maxWidth?: "s" | "m" | "l" | "xl" | "none";
   titleVariant?: TextVariant;
   titleClassName?: string;
 }
+
+/** How every page header in an app looks (`AppShell`'s `pageHeader`); a page's own props win. */
+export type AppPageHeaderLook = Pick<
+  AppPageHeaderProps,
+  "maxWidth" | "titleVariant" | "titleClassName" | "compactActions"
+>;
 
 /** What the nav says about the page someone is on. */
 export interface AppPageRoute {
@@ -69,6 +86,7 @@ interface PageHeaderState {
   pathname: string;
   route?: AppPageRoute;
   about: string;
+  look?: AppPageHeaderLook;
   slot: HTMLElement | null;
   actions: HTMLElement | null;
   setActions: (node: HTMLElement | null) => void;
@@ -92,7 +110,10 @@ function HeaderRow({
   back,
   tabs = [],
   value,
+  onTabSelect,
+  pending,
   actions,
+  compactActions = false,
   maxWidth = "xl",
   titleVariant = "heading-strong-m",
   titleClassName,
@@ -141,7 +162,12 @@ function HeaderRow({
         gap="16"
         s={{ wrap: true, gap: "8" }}
       >
-        <Row className={styles.name} gap="8" vertical="center" minWidth={0}>
+        <Row
+          className={classNames(styles.name, back || tag || subtitle ? styles.record : undefined)}
+          gap="8"
+          vertical="center"
+          minWidth={0}
+        >
           {back ? (
             <IconButton
               href={back.href}
@@ -214,12 +240,24 @@ function HeaderRow({
                 aria-label={title}
                 size="m"
                 value={current}
+                onSelect={
+                  onTabSelect &&
+                  ((tab, event) => {
+                    const own = tabs.find((entry) => entry.href === tab.href);
+                    if (own) onTabSelect(own, event);
+                  })
+                }
+                pending={pending}
                 tabs={tabs.map(({ href, label, badge }) => ({ href, label, badge }))}
               />
             </Row>
           </Row>
         ) : null}
-        <Row className={styles.actions} gap="8" vertical="center">
+        <Row
+          className={classNames(styles.actions, compactActions && styles.compact)}
+          gap="8"
+          vertical="center"
+        >
           <Row ref={setActions} className={styles.slot} gap="8" vertical="center" />
           {actions}
         </Row>
@@ -258,6 +296,7 @@ export function AppPageHeader(props: AppPageHeaderProps) {
   const tabs = props.tabs ?? shell?.route?.tabs;
   const row = (
     <HeaderRow
+      {...shell?.look}
       {...props}
       title={title}
       info={props.info ?? shell?.route?.info}
@@ -275,7 +314,10 @@ export function AppPageHeader(props: AppPageHeaderProps) {
     />
   );
   if (!shell) return row;
-  return shell.slot ? createPortal(row, shell.slot) : null;
+  if (shell.slot) return createPortal(row, shell.slot);
+  // The server can't draw into the bar above, so the bar keeps the header's
+  // height free (see `.bar` in the stylesheet) and the page doesn't move.
+  return <span hidden data-page-header={tabs && tabs.length > 1 ? "tabs" : "title"} />;
 }
 
 /**
@@ -294,6 +336,7 @@ export function PageHeaderFrame({
   route,
   always,
   about,
+  look,
   children,
 }: {
   pathname: string;
@@ -301,6 +344,7 @@ export function PageHeaderFrame({
   /** `"header": true`: every page gets the nav's title and tabs. */
   always: boolean;
   about: string;
+  look?: AppPageHeaderLook;
   children: ReactNode;
 }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
@@ -316,8 +360,8 @@ export function PageHeaderFrame({
     [],
   );
   const state = useMemo(
-    () => ({ pathname, route, about, slot, actions, setActions, claim, ready }),
-    [pathname, route, about, slot, actions, claim, ready],
+    () => ({ pathname, route, about, look, slot, actions, setActions, claim, ready }),
+    [pathname, route, about, look, slot, actions, claim, ready],
   );
   const drawn = claims === 0 && route && (always || (route.tabs?.length ?? 0) > 1);
   return (
@@ -325,6 +369,7 @@ export function PageHeaderFrame({
       <Column ref={setSlot} className={styles.bar} fillWidth background="surface">
         {drawn ? (
           <HeaderRow
+            {...look}
             title={route.title}
             info={route.info}
             tabs={route.tabs}

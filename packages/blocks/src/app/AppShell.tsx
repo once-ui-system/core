@@ -58,7 +58,7 @@ import {
   type AppAppearancePreferences,
   useAppAppearanceDefaults,
 } from "./AppAppearance.js";
-import { type AppPageRoute, PageHeaderFrame } from "./AppPageHeader.js";
+import { type AppPageHeaderLook, type AppPageRoute, PageHeaderFrame } from "./AppPageHeader.js";
 import styles from "./AppShell.module.scss";
 import { HelpMenu } from "./HelpMenu.js";
 import { type AppShellLabels, defaultAppShellLabels } from "./labels.js";
@@ -137,6 +137,12 @@ export interface AppShellProps {
    * `appNavCookieName(manifest)`. Left out, it applies once the page loads.
    */
   savedNav?: AppNavLayout;
+  /**
+   * How every page header looks, the ones drawn from the nav too: a title in
+   * the app's own font, icon-only actions on phones. A page's `AppPageHeader`
+   * can still set its own.
+   */
+  pageHeader?: AppPageHeaderLook;
   labels?: Partial<AppShellLabels>;
   /** What `EmptyState`s inside show per kind: the app's mascot by default, your own, or `false` for icons. */
   stateArt?: StateArt | false;
@@ -325,6 +331,7 @@ export function AppShell({
   slots: slotsProp,
   saved,
   savedNav,
+  pageHeader,
   labels: labelsProp,
   stateArt: stateArtProp,
   children,
@@ -1170,6 +1177,7 @@ export function AppShell({
                 route={pageRoute}
                 always={!!manifest.header}
                 about={labels.about}
+                look={pageHeader}
               >
                 {manifest.phone?.pullToRefresh ? (
                   <PullToRefresh
