@@ -14,6 +14,7 @@ import type {
   CSSUnit,
   FlexValue,
   GridSize,
+  LetterSpacing,
   Opacity,
   RadiusNest,
   RadiusSize,
@@ -139,6 +140,19 @@ export interface TextProps<T extends ElementType = "span">
    * emphasis such as `<Text weight="strong">` inside a sentence.
    */
   weight?: TextWeight;
+  /**
+   * Space between the letters: a step (`"tight"`, `"wide"`) or a CSS length,
+   * best in `em` (`"0.08em"`). Unset, the text style's own. For a whole style
+   * everywhere, set `typography` in the config.
+   */
+  letterSpacing?: LetterSpacing | CSSUnit;
+  /** Set in capitals; the text itself, and what a screen reader reads, stays as written. */
+  uppercase?: boolean;
+  /**
+   * The longest a line gets, as Flex's `maxWidth`: a token, a number on the
+   * token scale or a CSS length. In `ch` it counts characters: `"65ch"`.
+   */
+  maxWidth?: number | SpacingToken | CSSUnit;
   truncate?: boolean;
   /**
    * Hide from this breakpoint down: `s={{ hide: true }}`. Text takes only

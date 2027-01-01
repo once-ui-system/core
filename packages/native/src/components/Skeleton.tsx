@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Animated } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 import { type FlexProps, flexStyle } from "./Flex";
@@ -25,6 +26,7 @@ const CIRCLE = { xs: "20", s: "24", m: "32", l: "40", xl: "160" } as const;
 /** Core's `Skeleton`: a pulsing placeholder while content loads. */
 export function Skeleton({ shape = "line", size = "m", delay = 0, ...flex }: SkeletonProps) {
   const theme = useTheme();
+  const words = useWords("spinner");
   const { style, rest, userStyle, hidden } = flexStyle(theme, { direction: "column", ...flex });
   const opacity = useRef(new Animated.Value(1)).current;
   const reduceMotion = useReduceMotion();
@@ -59,7 +61,7 @@ export function Skeleton({ shape = "line", size = "m", delay = 0, ...flex }: Ske
 
   return (
     <Animated.View
-      accessibilityLabel="Loading"
+      accessibilityLabel={words.loading}
       aria-busy
       {...rest}
       style={[

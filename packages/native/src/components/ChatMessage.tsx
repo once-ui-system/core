@@ -1,5 +1,6 @@
 import { Children, type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Avatar, type AvatarProps } from "./Avatar";
 import { Button } from "./Button";
@@ -11,14 +12,6 @@ import { Reactions } from "./Reactions";
 import { Text } from "./Text";
 
 export type ChatMessageStatus = "sending" | "sent" | "delivered" | "read" | "failed";
-
-const STATUS_LABELS: Record<ChatMessageStatus, string> = {
-  sending: "Sending…",
-  sent: "Sent",
-  delivered: "Delivered",
-  read: "Read",
-  failed: "Not sent",
-};
 
 /** The emoji a message can get when `reactions` names none, as in a team chat. */
 export const CHAT_REACTIONS = ["👍", "❤️", "😂", "🎉", "👀", "✅"];
@@ -105,7 +98,7 @@ export function ChatMessage({
   status,
   statusLabels,
   onRetry,
-  retryLabel = "Retry",
+  retryLabel,
   grouped: groupedProp = false,
   stack,
   variant = "bubble",
@@ -121,7 +114,8 @@ export function ChatMessage({
   const self = from === "self";
   const bubble = variant === "bubble";
   const answer = variant === "answer";
-  const labels = { ...STATUS_LABELS, ...statusLabels };
+  const words = useWords("chat");
+  const labels = { ...words.status, ...statusLabels };
   const failed = status === "failed";
   const grouped = groupedProp || stack === "middle" || stack === "end";
   // Inside a stack the time and status show once, under its last message.
@@ -151,8 +145,8 @@ export function ChatMessage({
       options={(reactions.options ?? CHAT_REACTIONS).map((value) => ({ value }))}
       counts={reactions.counts}
       value={reactions.value ?? []}
-      addLabel={reactions.label ?? "React"}
-      aria-label={reactions.label ?? "React"}
+      addLabel={reactions.label ?? words.react}
+      aria-label={reactions.label ?? words.react}
       onValueChange={(_, change) => reactions.onReact(change.option.value, change.selected)}
     />
   );
@@ -187,7 +181,7 @@ export function ChatMessage({
           </Text>
           {failed && onRetry && (
             <Button size="s" variant="tertiary" onClick={onRetry}>
-              {retryLabel}
+              {retryLabel ?? words.retry}
             </Button>
           )}
         </Row>
@@ -279,7 +273,7 @@ export function ChatMessage({
       {pressable ? (
         <Pressable
           onLongPress={onLongPress ?? (() => setOpen((v) => !v))}
-          accessibilityActions={toggles ? [{ name: "longpress", label: "Show actions" }] : []}
+          accessibilityActions={toggles ? [{ name: "longpress", label: words.showActions }] : []}
           onAccessibilityAction={() => (onLongPress ?? (() => setOpen((v) => !v)))()}
           style={width}
         >

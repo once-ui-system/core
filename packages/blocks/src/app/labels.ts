@@ -40,6 +40,8 @@ export interface AppShellLabels {
   resetNav: string;
   done: string;
   close: string;
+  /** The page header's info icon. */
+  about: string;
   moveToMore: string;
   keepInSidebar: string;
   openInNewTab: string;
@@ -85,6 +87,7 @@ export const defaultAppShellLabels: AppShellLabels = {
   resetNav: "Reset to default",
   done: "Done",
   close: "Close",
+  about: "About this page",
   moveToMore: "Move to More",
   keepInSidebar: "Keep in sidebar",
   openInNewTab: "Open in new tab",
@@ -154,6 +157,7 @@ export const appShellLabelsHu: AppShellLabels = {
   resetNav: "Alaphelyzet",
   done: "Kész",
   close: "Bezárás",
+  about: "Erről az oldalról",
   moveToMore: "Áthelyezés a Továbbiak alá",
   keepInSidebar: "Maradjon az oldalsávban",
   openInNewTab: "Megnyitás új lapon",

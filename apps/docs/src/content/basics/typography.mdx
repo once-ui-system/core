@@ -1,7 +1,7 @@
 ---
 title: "Typography"
 summary: "Once UI's typography system is built using CSS variables and utility classes."
-updatedAt: "2026-07-27"
+updatedAt: "2026-12-30"
 docs: "once-ui/basics/typography.mdx"
 navLabel: "Typography"
 navIcon: "lightbulb"
@@ -10,6 +10,32 @@ navIcon: "lightbulb"
 
 Once UI manages typography properties with the [`Text`](/components/text) and 
 [`Heading`](/components/heading) components. They apply utility classes and CSS variables under the hood. See the [Config](/config) page for our recommended font setup.
+
+## Your own type scale
+
+Set `typography` in the config's `style`. Each family (`display`, `heading`, `body`, `label`, `code`) takes a `weight` per weight name, and a `size`, `lineHeight` and `letterSpacing` per size. Whatever you leave out keeps its default.
+
+```ts
+export const { style } = defineConfig({
+  style: {
+    typography: {
+      display: {
+        weight: { strong: 700 },
+        letterSpacing: "-0.02em",
+        xl: { size: 88, lineHeight: 1, m: { size: 64 }, s: { size: 44 } },
+      },
+      body: { m: { size: 17, lineHeight: 1.6 } },
+    },
+  },
+});
+```
+
+- `size` is a number of pixels at the default root size, or any CSS length, such as `clamp(2.5rem, 6vw, 5.5rem)`.
+- `lineHeight` is a multiple of the size, or a CSS length. Leave it out and a new size keeps its style's usual ratio.
+- `m` and `s` change a size from 1024px and from 768px down. A size without them is the same on phones, so give large display type an `s` or a `clamp()`.
+- `lineHeight` and `letterSpacing` directly on a family apply to all its sizes.
+
+The same key works in a `StyleScope`'s `config`, for one part of a page.
 
 ## Font family
 
@@ -57,16 +83,35 @@ Add `font-weight` classes to elements. The value adjusts to the adjacent or clos
     ]}
 />
 
-Every family reads the display weights unless you give it its own: `--font-<family>-weight-<weight>`, for `heading`, `body`, `label` and `code`. Setting one changes only that family, so bolder body text leaves headlines and labels alone.
+Every family reads the display weights unless it has its own: `typography.<family>.weight` in the config, or `--font-<family>-weight-<weight>` in CSS. Setting one changes only that family, so bolder headlines leave body text and labels alone.
 
 ```css
 :root {
+  --font-display-weight-strong: 700; /* display-strong-* */
   --font-body-weight-strong: 700;  /* body-strong-* */
   --font-label-weight-strong: 500; /* label-strong-* */
 }
 ```
 
 Mind the order of the words: `--font-weight-body-default` and its siblings are plain values that no text class reads, so setting them does not change your text. Body text follows `--font-weight-display-default` (300) until you set `--font-body-weight-default`.
+
+## Letter spacing
+
+`Text` and `Heading` take `letterSpacing`: a step or a CSS length.
+
+<Table
+  marginTop="16"
+  marginBottom="24" columns={[{ header: "Step" }, { header: "Variable" }, { header: "Value" }]} rows={[
+      ["tighter", "--letter-spacing-tighter", "-0.05em"],
+      ["tight", "--letter-spacing-tight", "-0.025em"],
+      ["normal", "--letter-spacing-normal", "0"],
+      ["wide", "--letter-spacing-wide", "0.025em"],
+      ["wider", "--letter-spacing-wider", "0.05em"],
+      ["widest", "--letter-spacing-widest", "0.1em"]
+    ]}
+/>
+
+Each text style also reads `--letter-spacing-<family>-<size>`. Display type sets tighter as it grows, from `-0.02em` at `s` to `-0.05em` at `xl`; the other styles have none by default.
 
 ## Color
 

@@ -1,12 +1,22 @@
 import { type ReactNode, useRef, useState } from "react";
 import type { ViewStyle } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
 import { Input } from "./Input";
 import type { TextInputRef } from "./refs";
 import { Text } from "./Text";
 
+/** The OTPInput's own words, for a translated interface. */
+export interface OTPInputLabels {
+  /** Accepted for core's labels: each field already says its place. */
+  group?: string;
+  /** The accessible name of each field. */
+  digit?: (position: number, length: number) => string;
+}
+
 export interface OTPInputProps {
+  labels?: OTPInputLabels;
   length?: number;
   /** Called with the code once every field holds a digit. */
   onComplete?: (code: string) => void;
@@ -18,6 +28,11 @@ export interface OTPInputProps {
   /** Finds the code in end-to-end tests; each field gets `${testID}-${index}`, from 0. */
   testID?: string;
 }
+
+const DEFAULT_LABELS: Required<OTPInputLabels> = {
+  group: "One-time code",
+  digit: (position, length) => `OTP digit ${position} of ${length}`,
+};
 
 /**
  * Core's `OTPInput`: one field per digit of a one-time code. A digit moves on
@@ -31,10 +46,12 @@ export function OTPInput({
   errorMessage,
   disabled = false,
   autoFocus = false,
+  labels,
   style,
   testID,
 }: OTPInputProps) {
   const theme = useTheme();
+  const names = useLabels("otpInput", DEFAULT_LABELS, labels);
   const [values, setValues] = useState<string[]>(() => Array(length).fill(""));
   const inputs = useRef<(TextInputRef | null)[]>([]);
   const heading = theme.text("heading-default-xl");
@@ -90,7 +107,7 @@ export function OTPInput({
             onKeyPress={(event) => {
               if (event.nativeEvent.key === "Backspace") handleBackspace(index);
             }}
-            accessibilityLabel={`OTP digit ${index + 1} of ${length}`}
+            accessibilityLabel={names.digit(index + 1, length)}
             testID={testID && `${testID}-${index}`}
             // Core's 48, plus room for the field's side padding around a heading-size digit.
             style={{ width: theme.space("56") }}

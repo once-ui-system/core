@@ -56,6 +56,10 @@ export interface DataPoint {
 
 export interface SeriesConfig {
   key: string;
+  /** The name shown in the legend and the tooltip, and read out. Defaults to `key`. */
+  label?: string;
+  /** How this series' values are written in the tooltip; defaults to the chart's `valueFormat`. */
+  format?: ValueFormat;
   /** A data colour (`"blue"`, `"emerald"`), any theme colour token, or a raw `#hex`/`rgb()`. */
   color?: string;
 }

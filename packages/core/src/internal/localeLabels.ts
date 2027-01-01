@@ -26,6 +26,7 @@ import type { MediaLibraryLabels } from "../modules/media/MediaLibrary.js";
 import type { MediaPickerLabels } from "../modules/media/MediaPicker.js";
 import type { KbarLabels } from "../modules/navigation/Kbar.js";
 import type { RichTextEditorLabels } from "../modules/richtext/types.js";
+import type { SoundSettingsLabels } from "../modules/sounds/SoundSettings.js";
 import type { WorkspacePanelLabels } from "../modules/workspace/WorkspacePanel.js";
 import { mergeLabels } from "./labels.js";
 import type { RowActionLabels } from "./rowActions.js";
@@ -71,6 +72,7 @@ export interface LocaleLabels {
   sidebar?: { resize?: string; menu?: string };
   sidebarTrigger?: { collapse?: string; expand?: string; menu?: string };
   sortable?: Partial<SortableLabels>;
+  soundSettings?: Partial<SoundSettingsLabels>;
   /** Table's own words; its pager reads `pagination` for any it leaves out. */
   table?: Partial<TableLabels>;
   tagInput?: TagInputLabels;

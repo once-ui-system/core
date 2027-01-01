@@ -14,7 +14,7 @@
   "stack": "boolean = false",
   "stackWithin": "number = 5",
   "jumpToLatest": "boolean",
-  "jumpLabel": "string = \"Jump to latest\"",
+  "jumpLabel": "string",
   "contentMaxWidth": "FlexProps[\"maxWidth\"]",
   "gap": "SpacingToken = \"16\"",
   "padding": "SpacingToken = \"16\""

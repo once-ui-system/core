@@ -588,7 +588,9 @@ Mixins: LeafProps.
 - wrap?: CSSProperties["textWrap"]
 - family?: TextType
 - weight?: TextWeight
-- truncate?: boolean
+- letterSpacing?: LetterSpacing | CSSUnit
+- uppercase, truncate?: boolean
+- maxWidth?: number | SpacingToken | CSSUnit
 - xl, l, m, s, xs?: TextBreakpointHide
 
 ### ChartMarksProps
@@ -655,6 +657,7 @@ type IconMotionTrigger = "in" | "hover" | "active"
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type LegacyToast = { variant?: Tone; tone?: Tone; children?: ReactNode; message?: ReactNode; action?: ReactNode; duration?: number }
 type LegendConfig = { display?: boolean; direction?: "row" | "column"; position?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center" }
+// type LetterSpacing is one of these strings: normal tighter tight wide wider widest
 type LinesProps = { display?: boolean; opacity?: DisplayProps["opacity"]; size?: SpacingToken; thickness?: number; angle?: number; color?: ColorValue }
 type LogoSource = string | { light: string; dark: string; }
 type MaskProps = Mask props

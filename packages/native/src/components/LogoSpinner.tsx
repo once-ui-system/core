@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import Svg, { G, Path } from "react-native-svg";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 import { type FlexProps, flexStyle } from "./Flex";
@@ -147,10 +148,11 @@ export function LogoSpinner({
   variant = "twist",
   tone = "brand",
   speed,
-  "aria-label": ariaLabel = "Loading",
+  "aria-label": ariaLabel,
   ...flex
 }: LogoSpinnerProps) {
   const theme = useTheme();
+  const words = useWords("spinner");
   const reduceMotion = useReduceMotion();
   const time = useFrameTime(true);
   const { style, rest, userStyle, hidden } = flexStyle(theme, { center: true, ...flex });
@@ -164,7 +166,7 @@ export function LogoSpinner({
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel={ariaLabel}
+      accessibilityLabel={ariaLabel ?? words.loading}
       {...rest}
       style={[style, { width: px, height: px, padding: inset, flexShrink: 0 }, userStyle]}
     >

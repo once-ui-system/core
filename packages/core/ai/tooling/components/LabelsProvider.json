@@ -165,6 +165,7 @@
    "sidebar": "{ resize?: string; menu?: string }",
    "sidebarTrigger": "{ collapse?: string; expand?: string; menu?: string }",
    "sortable": "Partial<SortableLabels>",
+   "soundSettings": "Partial<SoundSettingsLabels>",
    "table": "Partial<TableLabels>",
    "tagInput": "TagInputLabels",
    "themeSwitcher": "ThemeSwitcherLabels",
@@ -319,6 +320,10 @@
    "moved": "!(a: SortableAnnouncement) => string",
    "dropped": "!(a: SortableAnnouncement) => string",
    "cancelled": "!(a: SortableAnnouncement) => string"
+  },
+  "SoundSettingsLabels": {
+   "sounds": "!string",
+   "volume": "!string"
   },
   "TableLabels": {
    "selectAll": "!string",

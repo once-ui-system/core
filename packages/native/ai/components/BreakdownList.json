@@ -22,12 +22,12 @@
   "color": "string",
   "sort": "boolean = true",
   "limit": "number",
-  "otherLabel": "string = \"Other\"",
+  "otherLabel": "string",
   "prefix": "(row: T) => ReactNode",
   "href": "(row: T) => string | undefined",
   "onRowPress": "(row: T) => void",
   "loading": "boolean = false",
-  "emptyState": "ReactNode = \"No data yet\""
+  "emptyState": "ReactNode"
  },
  "resolvedMixins": {
   "FlexProps": {

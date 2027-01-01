@@ -601,7 +601,13 @@ function compilerOptions() {
     noEmit: true,
     incremental: false,
     skipLibCheck: true,
-    paths: { ...parsed.options.paths, "@once-ui-system/native": [NATIVE_ENTRY] },
+    paths: {
+      ...parsed.options.paths,
+      "@once-ui-system/native": [NATIVE_ENTRY],
+      "@once-ui-system/native/locales/*": [
+        path.join(path.dirname(NATIVE_ENTRY), "locales", "*.ts"),
+      ],
+    },
   };
 }
 

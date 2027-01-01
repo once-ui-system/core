@@ -14,6 +14,7 @@ import {
   useWindowDimensions,
   View,
 } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Icon } from "./Icon";
 import { useReduceMotion } from "./useReduceMotion";
@@ -38,6 +39,9 @@ export interface PhotoViewerLabels {
   counter?: (current: number, total: number) => string;
   error?: string;
   retry?: string;
+  /** What a double tap does, for a screen reader. */
+  zoomIn?: string;
+  zoomOut?: string;
 }
 
 export interface PhotoViewerProps {
@@ -75,6 +79,8 @@ const DEFAULT_LABELS: Required<PhotoViewerLabels> = {
   counter: (current, total) => `Photo ${current} of ${total}`,
   error: "Couldn't load this photo",
   retry: "Try again",
+  zoomIn: "Double-tap to zoom in",
+  zoomOut: "Double-tap to zoom out",
 };
 
 // The stage is black in both themes, as photo viewers are, so its chrome is drawn in white.
@@ -98,7 +104,7 @@ export function PhotoViewer({
   testID,
 }: PhotoViewerProps) {
   const theme = useTheme();
-  const labels = { ...DEFAULT_LABELS, ...labelsProp };
+  const labels = useLabels("photoViewer", DEFAULT_LABELS, labelsProp);
   const { width, height } = useWindowDimensions();
   const reduceMotion = useReduceMotion();
   const last = Math.max(items.length - 1, 0);
@@ -441,9 +447,7 @@ function ZoomablePhoto({
       onPress={tap}
       accessibilityRole="image"
       accessibilityLabel={photo.alt}
-      accessibilityHint={
-        active ? (zoomed ? "Double-tap to zoom out" : "Double-tap to zoom in") : undefined
-      }
+      accessibilityHint={active ? (zoomed ? labels.zoomOut : labels.zoomIn) : undefined}
       accessibilityActions={[{ name: "magicTap" }]}
       onAccessibilityAction={() => onZoom(!zoomed)}
       style={{ flex: 1 }}

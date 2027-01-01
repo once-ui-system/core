@@ -8,6 +8,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
 import { Grabber } from "./Grabber";
@@ -82,6 +83,7 @@ export function Dialog({
   testID,
 }: DialogProps) {
   const theme = useTheme();
+  const words = useWords("overlay");
   const pad = flush ? 0 : theme.space("24");
   const sheet = variant === "sheet";
 
@@ -181,7 +183,7 @@ export function Dialog({
                       icon="close"
                       size="m"
                       variant="tertiary"
-                      tooltip="Close"
+                      tooltip={words.close}
                       onPress={onClose}
                     />
                   )}

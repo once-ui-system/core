@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { Pressable, type PressableProps, View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { pressHandler } from "./Button";
 import { Dialog } from "./Dialog";
@@ -130,13 +131,14 @@ export function TabBarItem({
   ...rest
 }: TabBarItemProps) {
   const theme = useTheme();
+  const words = useWords("tabBar");
   const count = typeof badge === "number" ? badge : 0;
   const tone = selected ? "neutral-strong" : "neutral-weak";
   return (
     <Pressable
       role="tab"
       aria-selected={selected}
-      aria-label={count > 0 ? `${label}, ${count} unread` : label}
+      aria-label={count > 0 ? `${label}, ${words.unread(count)}` : label}
       onPress={pressHandler(onPress, onClick, href)}
       {...rest}
       style={({ pressed }) => [
@@ -214,7 +216,7 @@ export interface TabBarMoreProps
  */
 export function TabBarMore({
   places,
-  label = "More",
+  label: labelProp,
   icon = "moreHorizontal",
   title,
   footer,
@@ -225,6 +227,8 @@ export function TabBarMore({
   badge,
   ...item
 }: TabBarMoreProps) {
+  const words = useWords("tabBar");
+  const label = labelProp ?? words.more;
   const [ownOpen, setOwnOpen] = useState(false);
   const open = openProp ?? ownOpen;
   const setOpen = (next: boolean) => {

@@ -34,6 +34,7 @@ import { Faq } from "./Faq";
 import { Feed } from "./Feed";
 import { Gallery } from "./Gallery";
 import { Guests } from "./Guests";
+import { Hungarian } from "./Hungarian";
 import { Inputs } from "./Inputs";
 import { Menu } from "./Menu";
 import { Order } from "./Order";
@@ -183,6 +184,7 @@ export function App({
     | "feed"
     | "emoji"
     | "charts"
+    | "hungarian"
     | "updates"
     | "updates-open"
     | "faq"
@@ -223,6 +225,8 @@ export function App({
           <Updates open={screen === "updates-open"} />
         ) : screen === "charts" ? (
           <Charts />
+        ) : screen === "hungarian" ? (
+          <Hungarian />
         ) : screen === "faq" ? (
           <Faq />
         ) : screen === "emoji" ? (

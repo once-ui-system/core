@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { TextInput } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TextVariant } from "../types";
 import { DropdownWrapper } from "./DropdownWrapper";
@@ -23,7 +24,7 @@ export interface RowActionLabels {
   field: (row?: string) => string;
 }
 
-export const DEFAULT_ROW_ACTION_LABELS: RowActionLabels = {
+const DEFAULT_ROW_ACTION_LABELS: RowActionLabels = {
   menu: (row) => (row ? `More actions for ${row}` : "More actions"),
   rename: "Rename",
   field: (row) => (row ? `Rename ${row}` : "Rename"),
@@ -56,8 +57,9 @@ const MENU_CLOSES = 350;
 export function useRowActions(
   { menu, onRename, renameValue, renaming: value, onRenamingChange }: RowActionProps,
   label: ReactNode,
-  labels: RowActionLabels,
+  ownLabels?: Partial<RowActionLabels>,
 ) {
+  const labels = useLabels("rowActions", DEFAULT_ROW_ACTION_LABELS, ownLabels);
   const [state, setRenaming] = useControlledValue(value, false, onRenamingChange);
   const [menuOpen, setMenuOpen] = useState(false);
   const fromMenu = useRef(false);

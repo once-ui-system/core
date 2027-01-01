@@ -240,6 +240,7 @@ export const ar: LocaleLabels = {
     cancelled: ({ item, position, total }) =>
       `تم الإلغاء. عاد ${item} إلى ${position} من ${total}.`,
   },
+  soundSettings: { sounds: "الأصوات", volume: "مستوى الصوت" },
   table: {
     selectAll: "تحديد كل الصفوف",
     selectRow: "تحديد الصف",

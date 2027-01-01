@@ -19,6 +19,6 @@
  "resolvedMixins": {},
  "types": {
   "PhotoViewerItem": "{ src: string; alt: string; title?: string; caption?: string; width?: number; height?: number }",
-  "PhotoViewerLabels": "{ dialog?: string; close?: string; previous?: string; next?: string; counter?: (current: number, total: number) => string; error?: string; retry?: string }"
+  "PhotoViewerLabels": "{ dialog?: string; close?: string; previous?: string; next?: string; counter?: (current: number, total: number) => string; error?: string; retry?: string; zoomIn?: string; zoomOut?: string }"
  }
 }

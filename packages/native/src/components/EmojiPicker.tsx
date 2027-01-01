@@ -1,6 +1,7 @@
 import { type ReactNode, useMemo, useState } from "react";
 import { FlatList, Pressable } from "react-native";
 import { EMOJI } from "../data/emoji";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Dialog } from "./Dialog";
 import { chainPress } from "./DropdownWrapper";
@@ -186,11 +187,7 @@ export function EmojiPicker({
   ...flex
 }: EmojiPickerProps) {
   const [open, setOpen] = useControlledValue<boolean>(openProp, defaultOpen, onOpenChange);
-  const labels = {
-    ...LABELS,
-    ...labelsProp,
-    categories: { ...LABELS.categories, ...labelsProp?.categories },
-  };
+  const labels = useLabels("emojiPicker", LABELS, labelsProp);
 
   if (trigger === undefined) {
     return <EmojiGrid {...flex} onSelect={onSelect} columns={columns} labels={labels} />;

@@ -36,10 +36,15 @@ export function getDistributedColor(index: number, totalItems?: number): string 
  * the first key of the first row that is not a series; without `series`, every
  * other key holding numbers is one, coloured by `getDistributedColor`.
  */
+export interface ResolvedSeries extends SeriesConfig {
+  label: string;
+  color: string;
+}
+
 export function resolveSeries(
   data: DataPoint[],
   series: SeriesConfig | SeriesConfig[] | undefined,
-): { xKey: string; series: Required<SeriesConfig>[] } {
+): { xKey: string; series: ResolvedSeries[] } {
   const list = Array.isArray(series) ? series : series ? [series] : [];
   const keys = list.map((s) => s.key);
   const first = data[0] ?? {};
@@ -54,6 +59,8 @@ export function resolveSeries(
     xKey,
     series: picked.map((s, i) => ({
       key: s.key,
+      label: s.label ?? s.key,
+      format: s.format,
       color: s.color ?? getDistributedColor(i, picked.length),
     })),
   };
@@ -312,7 +319,9 @@ export function curvePath(points: Point[], curve: CurveType = "linear"): string 
 
 /** A value as a screen reader hears it in a row's label. */
 export function describeValue(value: unknown, write = formatNumber): string {
-  return typeof value === "number" ? write(value) : value === undefined ? "–" : String(value);
+  if (typeof value === "number") return write(value);
+  if (value instanceof Date) return value.toDateString();
+  return value === undefined || value === null ? "–" : String(value);
 }
 
 const FULL_TURN = 359.99;

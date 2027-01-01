@@ -12,10 +12,10 @@
   "time": "ChatTime",
   "avatarProps": "AvatarProps",
   "unread": "number | boolean",
-  "unreadLabel": "(count: number | true) => string = defaultUnreadLabel",
+  "unreadLabel": "(count: number | true) => string",
   "selected": "boolean = false",
   "typing": "boolean = false",
-  "typingLabel": "ReactNode = \"typing…\"",
+  "typingLabel": "ReactNode",
   "href": "string",
   "onClick": "() => void",
   "style": "PressableProps[\"style\"]"

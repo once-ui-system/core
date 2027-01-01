@@ -1,4 +1,5 @@
 import { ActivityIndicator, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 
@@ -20,15 +21,16 @@ const SIZES = { xs: "16", s: "20", m: "24", l: "32", xl: "40" } as const;
 export function Spinner({
   size = "m",
   color,
-  "aria-label": ariaLabel = "Loading",
+  "aria-label": ariaLabel,
   style,
   testID,
 }: SpinnerProps) {
   const theme = useTheme();
+  const words = useWords("spinner");
   const px = theme.space(SIZES[size]);
   return (
     <ActivityIndicator
-      accessibilityLabel={ariaLabel}
+      accessibilityLabel={ariaLabel ?? words.loading}
       testID={testID}
       color={color ?? theme.color("neutral-on-background-medium")}
       size={px >= 32 ? "large" : "small"}

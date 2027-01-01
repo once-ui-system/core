@@ -1,5 +1,6 @@
 import { forwardRef, useState } from "react";
 import { Platform } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { Row } from "./Flex";
 import { IconButton } from "./IconButton";
 import { Input, type InputProps } from "./Input";
@@ -50,6 +51,7 @@ export const NumberInput: RefComponent<NumberInputProps, TextInputRef> = forward
   },
   ref,
 ) {
+  const words = useWords("numberInput");
   const [localValue, setLocalValue] = useState<string>(() => {
     if (value !== undefined) return format(value, padStart);
     const initial =
@@ -105,7 +107,7 @@ export const NumberInput: RefComponent<NumberInputProps, TextInputRef> = forward
             icon="minus"
             variant="tertiary"
             size="l"
-            aria-label="Decrement value"
+            aria-label={words.decrease}
             disabled={disabled || !canDown}
             onPress={() => update(down)}
           />
@@ -113,7 +115,7 @@ export const NumberInput: RefComponent<NumberInputProps, TextInputRef> = forward
             icon="plus"
             variant="tertiary"
             size="l"
-            aria-label="Increment value"
+            aria-label={words.increase}
             disabled={disabled || !canUp}
             onPress={() => update(up)}
           />

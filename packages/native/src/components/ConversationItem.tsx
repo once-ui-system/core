@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Pressable, type PressableProps, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Avatar, type AvatarProps } from "./Avatar";
 import { pressHandler } from "./Button";
@@ -32,9 +33,6 @@ export interface ConversationItemProps extends Omit<PressableProps, "children" |
   style?: PressableProps["style"];
 }
 
-const defaultUnreadLabel = (count: number | true) =>
-  count === true ? "Unread" : `${count} unread ${count === 1 ? "message" : "messages"}`;
-
 const plain = (node: ReactNode) =>
   typeof node === "string" || typeof node === "number" ? String(node) : undefined;
 
@@ -48,10 +46,10 @@ export function ConversationItem({
   time,
   avatarProps,
   unread,
-  unreadLabel = defaultUnreadLabel,
+  unreadLabel,
   selected = false,
   typing = false,
-  typingLabel = "typing…",
+  typingLabel: typingLabelProp,
   href,
   onClick,
   onPress,
@@ -59,6 +57,8 @@ export function ConversationItem({
   ...rest
 }: ConversationItemProps) {
   const theme = useTheme();
+  const words = useWords("conversationItem");
+  const typingLabel = typingLabelProp ?? words.typing;
   const count = typeof unread === "number" ? unread : unread ? 1 : 0;
   const hasUnread = count > 0;
   const timeText = time != null ? renderChatTime(time, true) : null;
@@ -67,7 +67,7 @@ export function ConversationItem({
     plain(name),
     typing ? plain(typingLabel) : plain(preview),
     typeof timeText === "string" ? timeText : undefined,
-    hasUnread ? unreadLabel(unread === true ? true : count) : undefined,
+    hasUnread ? (unreadLabel ?? words.unread)(unread === true ? true : count) : undefined,
   ]
     .filter(Boolean)
     .join(", ");

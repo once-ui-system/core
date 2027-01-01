@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Pressable, View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TextVariant, Tone, TShirtSizes } from "../types";
 import { pressHandler } from "./Button";
@@ -124,6 +125,7 @@ export function Tag({
   testID,
 }: TagProps) {
   const theme = useTheme();
+  const words = useWords("tag");
   const ownWidth = useOwnWidth();
   // Left out, the theme's density picks it.
   const size = sizeProp ?? theme.controlSize;
@@ -167,7 +169,7 @@ export function Tag({
               icon="close"
               variant="ghost"
               size={look.icon[size]}
-              aria-label={typeof label === "string" && label ? `Remove ${label}` : "Remove"}
+              aria-label={words.remove(typeof label === "string" ? label : undefined)}
               {...removeButtonProps}
               onPress={(e) => {
                 onRemove();

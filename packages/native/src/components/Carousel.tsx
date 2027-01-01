@@ -17,6 +17,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Row } from "./Flex";
 import { IconButton } from "./IconButton";
@@ -85,6 +86,7 @@ export function Carousel({
   style,
   testID,
 }: CarouselProps) {
+  const words = useWords("carousel");
   const theme = useTheme();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const [width, setWidth] = useState(0);
@@ -194,13 +196,13 @@ export function Carousel({
             <IconButton
               icon="chevronLeft"
               variant="secondary"
-              aria-label="Previous slide"
+              aria-label={words.previous}
               onClick={() => goTo(index - 1)}
             />
             <IconButton
               icon="chevronRight"
               variant="secondary"
-              aria-label="Next slide"
+              aria-label={words.next}
               onClick={() => goTo(index + 1)}
             />
           </Row>
@@ -213,7 +215,7 @@ export function Carousel({
               // biome-ignore lint/suspicious/noArrayIndexKey: one bar per slide
               key={i}
               accessibilityRole="button"
-              accessibilityLabel={`Slide ${i + 1}`}
+              accessibilityLabel={words.slide(i + 1)}
               accessibilityState={{ selected: i === index }}
               testID={`carousel-bar-${i}`}
               onPress={() => {
@@ -243,7 +245,7 @@ export function Carousel({
                   // biome-ignore lint/suspicious/noArrayIndexKey: one thumbnail per slide
                   key={i}
                   accessibilityRole="button"
-                  accessibilityLabel={item.alt || `Slide ${i + 1}`}
+                  accessibilityLabel={item.alt || words.slide(i + 1)}
                   accessibilityState={{ selected: i === index }}
                   onPress={() => {
                     setPlaying(false);

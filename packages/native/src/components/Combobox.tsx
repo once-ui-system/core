@@ -1,5 +1,6 @@
 import { forwardRef, type ReactNode, useCallback, useEffect, useRef } from "react";
 import { Pressable } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Column, Row } from "./Flex";
 import { Input, type InputProps } from "./Input";
@@ -51,6 +52,8 @@ export interface ComboboxProps
   labels?: ComboboxLabels;
 }
 
+const DEFAULT_LABELS: Required<ComboboxLabels> = { loading: "Loading…" };
+
 const optionText = (option: ComboboxOption) =>
   typeof option.label === "string" ? option.label : option.value;
 
@@ -88,7 +91,7 @@ export const Combobox: RefComponent<ComboboxProps, TextInputRef> = forwardRef<
   ref,
 ) {
   const theme = useTheme();
-  const names = { loading: "Loading…", ...labels };
+  const names = useLabels("combobox", DEFAULT_LABELS, labels);
   const [text, setText] = useControlledValue(value, defaultValue, onValueChange);
   const [isOpen, setIsOpen] = useControlledValue(open, defaultOpen, onOpenChange);
   // A tap on a suggestion blurs the field first: closing waits a moment so

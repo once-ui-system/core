@@ -239,6 +239,7 @@ export const de: LocaleLabels = {
     cancelled: ({ item, position, total }) =>
       `Abgebrochen. ${item} ist wieder an ${position} von ${total}.`,
   },
+  soundSettings: { sounds: "Töne", volume: "Lautstärke" },
   table: {
     selectAll: "Alle Zeilen auswählen",
     selectRow: "Zeile auswählen",

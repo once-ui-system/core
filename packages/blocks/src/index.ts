@@ -2,6 +2,12 @@
 // the theming panel, kept out of core's root (3.0, F10).
 
 export * from "./app/AppAppearance.js";
+export {
+  AppPageActions,
+  AppPageHeader,
+  type AppPageHeaderProps,
+  type AppPageTab,
+} from "./app/AppPageHeader.js";
 export * from "./app/AppShell.js";
 export * from "./app/AppSplash.js";
 export * from "./app/appSettingsSections.js";

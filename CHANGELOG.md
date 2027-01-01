@@ -13,6 +13,32 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.13.0] - 2027-01-01
+
+Pages in blocks' `AppShell` can have a header, and the type scale can be set from the config. Sidebars are right from the first paint and show when their list goes on. Apps can also have optional sounds for messages and notifications. Released with blocks 3.13.0, which needs core 3.13, foundations 3.11.0 and native 0.2.0-beta.9. fx stays at 3.8.1 and cli at 0.6.0.
+
+### Added
+
+- blocks' `AppShell` has a page header: `AppPageHeader` puts a page's title, info card, status, tabs and actions in a bar that stays at the top of the surface, and `AppPageActions` adds buttons to the one a section already draws. In app.json, `"header": true` gives every page one named by its nav entry, and a nav entry's `tabs` and `info` fill it. Apps without these keys look the same.
+- `style.typography` in the config, and in a `StyleScope`'s `config`: weight, size, line height and letter spacing per text style (`display.xl`, `body.m`), with `m` and `s` for narrower screens. `ThemeInit` renders it on the server.
+- `Text` and `Heading` take `letterSpacing` (a step such as `"wide"`, or a length), `uppercase` and `maxWidth` (`"65ch"`).
+- foundations: letter spacing is a variable, `--letter-spacing-<family>-<size>`, with six named steps. `--font-display-weight-<weight>` changes display type alone; `--font-weight-display-<weight>` stays every family's fallback. `code` can have its own `--font-size-code-<size>` and `--line-height-code-<size>`.
+- native: `LabelsProvider` translates the words components write themselves, with packs for Hungarian, German, French, Spanish and Arabic (`@once-ui-system/native/locales/hu`). `BarChart` and `LineChart` series take a `label` and a `format`.
+- Optional sounds, from the new entry `@once-ui-system/core/sounds`: `SoundProvider`, `useSounds`, `useSoundViewing` and `SoundSettings`, with four short sounds (message, notification, success, error) or your own files. Off until a person turns them on, and nothing loads before. They stay quiet about the conversation on screen, several at once make one sound, and only one tab plays.
+- `PieChart` takes `sort`: slices and legend largest first, each row in its own colour.
+
+### Changed
+
+- foundations: the display styles' letter spacing sits at zero specificity, so any `letter-spacing` of your own on the same element wins.
+- `SidebarContent` shows when its list goes on: the edge fades while there is more above or below, and a small arrow at the bottom scrolls on. On a short window a sidebar could end exactly between two rows and look complete. Every `Sidebar` and blocks' `AppShell` get it without a prop.
+
+### Fixed
+
+- `PieChart` draws every value above zero. A very small share disappeared into the gap between a ring's slices; it now gets at least 2px.
+- `Sidebar` no longer shows for a moment on phones while the page loads. The server's HTML holds it, as the server can't know the screen, and it stayed until the script ran; CSS now hides it below `mobileBelow` from the first paint.
+- blocks' `AppShell` without `saved`: a sidebar left open comes back open after a reload. It came back as a rail every time. Pass `saved` where the page is rendered per request, so the first paint has it already.
+- `TabBar`'s floating and glass looks: the selected tab's corners run parallel to the bar's.
+
 ## [3.12.1] - 2026-12-31
 
 Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app that uses `AuthFlow` should take, fx 3.8.1 and native 0.2.0-beta.8. foundations stays at 3.10.0 and cli at 0.6.0.
@@ -29,7 +55,7 @@ Fixes for sign-in and other forms. Released with blocks 3.12.1, which every app 
 
 ### Fixed
 
-- blocks' `useSettingsDialog`: Next.js's `useSearchParams` follows the URL when the dialog opens, switches section or closes. It kept the old `?settings=`, so an app that syncs the dialog with its router could not close it.
+- blocks' `useSettingsDialog`: Next.js's `useSearchParams` follows the URL when the dialog opens, switches section or closes. It kept the old `?settings=`, so an app that syncs the dialog with its router could not close it. `useSearchParams()` now returns a new object at each of these steps: an effect should depend on the value it reads (`searchParams.get("tab")`), not on the whole object. An app with its own effect that opens the dialog from the address should drop it and pass `useSettingsDialog({ searchParams })`.
 - `ToggleButton` and `NavItem` inside a `Kbar` trigger no longer put a button inside a button.
 - blocks' `AuthFlow`: Enter in the password field signs in. It opened "Forgot password?" instead.
 - Buttons that components draw themselves no longer submit the form around them: `NumberInput`'s steppers, `DatePicker`'s arrows, the clear buttons in `Select` and `ColorInput`, the close button of a `Dialog`, and the rest. Your own `Button` or `IconButton` with an `onClick` and no `type` still submits, like a native button, and now warns about it in development.

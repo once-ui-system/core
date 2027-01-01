@@ -9,6 +9,7 @@ import {
   useRef,
 } from "react";
 import { AccessibilityInfo, View } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { Button, type ButtonProps } from "./Button";
 import { Feedback, type FeedbackProps } from "./Feedback";
 import { Column, type FlexProps, Row } from "./Flex";
@@ -254,11 +255,12 @@ const errorItems = (errors: FormErrorSummaryProps["errors"]): FormErrorItem[] =>
 /** Core's `FormErrorSummary`: every error in a form in one alert, after a failed submit. */
 export function FormErrorSummary({
   errors,
-  title = "Check the highlighted fields",
+  title,
   autoFocus = true,
   span: _span,
   ...rest
 }: FormErrorSummaryProps) {
+  const words = useWords("form");
   const items = errorItems(errors);
   const ref = useRef<ViewRef>(null);
   const signature = `${items.map((item) => item.id ?? "").join("|")}#${items.length}`;
@@ -270,7 +272,7 @@ export function FormErrorSummary({
   if (items.length === 0) return null;
   return (
     <View ref={ref} accessible={false}>
-      <Feedback tone="danger" title={title} {...rest}>
+      <Feedback tone="danger" title={title ?? words.errors} {...rest}>
         <Column gap="4">
           {items.map((item, i) => (
             <Row key={item.id ?? i} gap="8">

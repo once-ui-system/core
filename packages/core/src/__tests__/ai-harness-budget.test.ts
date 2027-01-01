@@ -20,14 +20,17 @@ const over = (file: string, budget: number) => {
     : `${path.relative(ROOT, file)} is ${bytes.toLocaleString("en")} bytes, over its budget of ${budget.toLocaleString("en")} (about ${Math.round(bytes / 2.3).toLocaleString("en")} tokens). Trim it in its source (scripts/generate-ai-spec.cjs, ai/tooling/rules.md, the task file) or raise the budget in ai-harness-budget.test.ts and say why.`;
 };
 
+// 30 Dec 2026: Text's and Heading's `letterSpacing`, `uppercase` and `maxWidth`
+// (about 150 bytes in every bundle that lists TextProps), and the `typography`
+// types in marketing-hero's StyleScope slice.
 const BUNDLES: Record<string, number> = {
   // +250 (21 Dec 2026): Nav `groups`/`groupsOpenOn`, NavGroup `display`/`openOn`
   // and NavItem `suffix`, the flyout groups Lorant asked for.
   // +300 (25 Dec): `menu`, `onRename` and the rename props on NavItem and NavGroup.
-  "app-shell": 45_000, // +150 (21 Dec): Kbar anchor, shortcut, tabs, queryItem, preview
-  auth: 32_600,
+  "app-shell": 45_200, // +150 (21 Dec): Kbar anchor, shortcut, tabs, queryItem, preview
+  auth: 32_700,
   chat: 46_200,
-  dashboard: 52_600,
+  dashboard: 52_700,
   "docs-page": 32_400,
   // +600 (Dec 2026): Icon box, the props and its gotcha, which replace the
   // Row-around-an-Icon boxes agents hand-built in the editor's media list.
@@ -36,16 +39,17 @@ const BUNDLES: Record<string, number> = {
   // phone, a bare inspector. The gold example now has a ruler and named
   // tracks, a framed canvas with a timecode, a designed empty inspector and
   // the phone Drawer, and Drawer's slice comes with it.
-  editor: 46_300,
+  editor: 46_400,
   // 45,000 (18 Dec 2026): EmptyState joins the list page, and the shared states
   // rule names EmptyState kinds for errors and the 404 page.
-  "list-page": 45_000,
+  "list-page": 45_200,
   "map-app": 43_200,
   // 45,400 (19 Dec 2026): artwork in solid fills, small tiles two to a row on phones.
-  "marketing-hero": 45_400,
+  "marketing-hero": 46_500,
   // 39,700 (24 Dec 2026): FillScreen and ChatScreen join the page index.
-  page: 39_700,
-  pricing: 44_100,
+  // 39,900 (31 Dec 2026): AppPageHeader and AppPageActions.
+  page: 40_100,
+  pricing: 44_200,
   roadmap: 36_200,
   settings: 46_800,
 };
@@ -65,7 +69,8 @@ const BUNDLES: Record<string, number> = {
 // the notifications adapter's `href`.
 // 8,650 (29 Dec 2026): app.json `nav.customize`, the nav item `more` and the
 // words of the Customize sidebar dialog.
-const SLICE_MAX = 8_650;
+// 8,750 (31 Dec 2026): app.json `header`, and the nav item `tabs` and `info`.
+const SLICE_MAX = 8_750;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;
@@ -128,7 +133,11 @@ const SLICE_MEDIAN = 800;
 // +700 (29 Dec 2026): app.json `nav.customize`, see SLICE_MAX.
 // +100 (29 Dec 2026): TabBarMore `header` and its AppShell slot, and the two
 // words of the phone slots in Customize sidebar.
-const SLICE_TOTAL = 368_200;
+// +1_000 (31 Dec 2026): AppPageHeader and AppPageActions, see SLICE_MAX.
+// +2_800 (30 Dec 2026): the `typography` config and its types, in
+// ThemeProvider's, ThemeInit's and StyleScope's slices.
+// +700 (31 Dec 2026): SoundProvider and SoundSettings.
+const SLICE_TOTAL = 372_700;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
@@ -161,7 +170,9 @@ describe("ai harness byte budgets", () => {
     // 5,250 (13 Dec 2026): the notification center's names.
     // 5,300 (16 Dec 2026): the newsletter blocks' names.
     // 5,400 (20 Dec 2026): CanvasGraph and CanvasPorts.
-    expect(over(path.join(AI, "index.md"), 5_400)).toBeNull();
+    // 5,450 (31 Dec 2026): AppPageHeader and AppPageActions.
+    // 5,500 (31 Dec 2026): SoundProvider and SoundSettings.
+    expect(over(path.join(AI, "index.md"), 5_500)).toBeNull();
   });
 
   it("has a budget for every bundle and nothing else", () => {

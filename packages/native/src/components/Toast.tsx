@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { View, type ViewStyle } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { Tone } from "../types";
 import { Row } from "./Flex";
@@ -49,6 +50,7 @@ export function Toast({
   style,
   testID,
 }: ToastProps) {
+  const words = useWords("feedback");
   const [visible, setVisible] = useState(true);
   const closed = useRef(onClose);
   closed.current = onClose;
@@ -87,7 +89,7 @@ export function Toast({
       </View>
       {action}
       {onClose && (
-        <IconButton variant="ghost" icon="close" size="m" tooltip="Hide" onPress={onClose} />
+        <IconButton variant="ghost" icon="close" size="m" tooltip={words.hide} onPress={onClose} />
       )}
     </Row>
   );

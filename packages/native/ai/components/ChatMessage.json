@@ -19,7 +19,7 @@
   "status": "ChatMessageStatus",
   "statusLabels": "Partial<Record<ChatMessageStatus, string>>",
   "onRetry": "() => void",
-  "retryLabel": "string = \"Retry\"",
+  "retryLabel": "string",
   "grouped": "boolean = false",
   "stack": "\"start\" | \"middle\" | \"end\"",
   "variant": "\"bubble\" | \"plain\" | \"answer\" = \"bubble\"",

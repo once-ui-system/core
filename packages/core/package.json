@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/core",
-  "version": "3.12.1",
+  "version": "3.13.0",
   "publishConfig": {
     "access": "public"
   },
@@ -601,6 +601,10 @@
     "./scene": {
       "types": "./dist/modules/scene/index.d.ts",
       "default": "./dist/modules/scene/index.js"
+    },
+    "./sounds": {
+      "types": "./dist/modules/sounds/index.d.ts",
+      "default": "./dist/modules/sounds/index.js"
     },
     "./mdx": {
       "types": "./dist/modules/mdx/index.d.ts",

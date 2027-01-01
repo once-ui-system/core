@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, View } from "react-native";
+import { useLabels } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import { Button, type ButtonProps } from "./Button";
 import { useOwnWidth } from "./Flex";
@@ -15,12 +16,15 @@ export interface ConfirmButtonLabels {
   armed: string;
   /** The label while held (`"hold"`). */
   holding: string;
+  /** What a screen reader hears about a `"hold"` button; it gets the label. */
+  hold: (label?: string) => string;
 }
 
 const defaultLabels: ConfirmButtonLabels = {
   confirm: "Press again to confirm",
   armed: "Press again to confirm.",
   holding: "Keep holding…",
+  hold: (label) => `Hold to ${label ?? "confirm"}`,
 };
 
 export interface ConfirmButtonProps extends Omit<ButtonProps, "onPress" | "onClick" | "href"> {
@@ -76,7 +80,7 @@ export function ConfirmButton({
   const theme = useTheme();
   const ownWidth = useOwnWidth();
   const reduceMotion = useReduceMotion();
-  const labels = { ...defaultLabels, ...labelsProp };
+  const labels = useLabels("confirmButton", defaultLabels, labelsProp);
   const [armed, setArmed] = useControlledValue(armedProp, defaultArmed, onArmedChange);
   // The setter changes every render; the timer reads the latest.
   const disarm = useRef(() => setArmed(false));
@@ -156,7 +160,7 @@ export function ConfirmButton({
         tone={hot ? armedTone : tone}
         disabled={disabled}
         fillWidth={fillWidth}
-        accessibilityHint={mode === "hold" ? `Hold to ${label ?? "confirm"}` : undefined}
+        accessibilityHint={mode === "hold" ? labels.hold(label) : undefined}
         onPress={press}
         onPressIn={(event) => {
           onPressIn?.(event);

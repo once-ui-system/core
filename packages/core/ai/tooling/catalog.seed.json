@@ -54,6 +54,16 @@
     "tags": ["auth", "forms", "app"],
     "pairsWith": ["AppShell", "SettingsDialog"]
   },
+  "AppPageHeader": {
+    "purpose": "Page title, info card, tabs and actions in AppShell's top bar",
+    "tags": ["layout", "app"],
+    "pairsWith": ["AppShell", "AppPageActions", "PageTabs"]
+  },
+  "AppPageActions": {
+    "purpose": "Adds a page's buttons to the header its section draws",
+    "tags": ["layout", "app"],
+    "pairsWith": ["AppPageHeader"]
+  },
   "AppSplash": {
     "purpose": "Opening splash from app.json's entry: mascot, logo or spinner",
     "tags": ["feedback", "app"],
@@ -973,6 +983,16 @@
     "purpose": "Installs the next/link and next/image adapters alone, for an app that composes its own LayoutProvider",
     "tags": ["provider", "next"],
     "pairsWith": ["LayoutProvider"]
+  },
+  "SoundProvider": {
+    "purpose": "Optional sounds for messages, notifications, success and errors, off until a person turns them on",
+    "tags": ["provider", "feedback"],
+    "pairsWith": ["SoundSettings", "NotificationBell", "ToastProvider"]
+  },
+  "SoundSettings": {
+    "purpose": "Settings rows for sounds: a switch and a volume",
+    "tags": ["settings", "form"],
+    "pairsWith": ["SoundProvider", "Setting"]
   },
   "NotificationBell": {
     "purpose": "A header's bell with an unread dot that opens a NotificationPanel beside it, or as a swipe-down bottom sheet on a phone",

@@ -16,6 +16,7 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import { useWords } from "../labels/useLabels";
 import { useTheme } from "../theme/ThemeProvider";
 import type { TShirtSizes } from "../types";
 import { useControlRadius } from "./ControlContext";
@@ -138,6 +139,7 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
     ref,
   ) {
     const theme = useTheme();
+    const words = useWords("input");
     const form = useFormFieldDefaults();
     const cell = useContext(FormCellContext);
     // In a pill Setting row a field rounds with the row, as on the web, and
@@ -357,7 +359,7 @@ export const Input: RefComponent<InputProps, TextInputRef> = forwardRef<TextInpu
                   icon={shown ? "eyeOff" : "eye"}
                   variant="ghost"
                   size="s"
-                  aria-label={shown ? "Hide password" : "Show password"}
+                  aria-label={shown ? words.hidePassword : words.showPassword}
                   disabled={disabled}
                   onPress={() => setShown((v) => !v)}
                 />

@@ -1,6 +1,6 @@
 {
   "name": "@once-ui-system/native",
-  "version": "0.2.0-beta.8",
+  "version": "0.2.0-beta.9",
   "description": "Once UI for React Native (preview): core components with the same props and design tokens as @once-ui-system/core.",
   "keywords": [
     "once-ui",
@@ -30,6 +30,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./locales/*": {
+      "types": "./dist/locales/*.d.ts",
+      "import": "./dist/locales/*.js",
+      "require": "./dist/locales/*.cjs"
     },
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"

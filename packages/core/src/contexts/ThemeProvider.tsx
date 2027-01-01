@@ -17,9 +17,19 @@ import type { CursorPresetValue } from "../utils/cursor.js";
 import { DEFAULT_DENSITY, type Density, densityScaling } from "../utils/density.js";
 import { dev } from "../utils/devLogger.js";
 import { type ThemeColor, themeStyle } from "../utils/themeCss.js";
+import { type TypographyConfig, typographyCss } from "../utils/typography.js";
 
 export type { Density } from "../utils/density.js";
 export type { ThemeColor } from "../utils/themeCss.js";
+export type {
+  TypographyConfig,
+  TypographyFamily,
+  TypographyFamilyConfig,
+  TypographyMeasures,
+  TypographySize,
+  TypographyStyle,
+  TypographyWeight,
+} from "../utils/typography.js";
 
 export type Theme = "dark" | "light" | "system";
 /** Every neutral scheme tokens.css ships a `[data-neutral]` mapping for. */
@@ -233,6 +243,26 @@ export interface OnceUIStyleConfig {
    * Applies with `surface: "filled"`; a translucent surface keeps its own.
    */
   surfaceBackground?: ThemeColor;
+  /**
+   * The type scale, family by family (`display`, `heading`, `body`, `label`,
+   * `code`): the weight behind each weight name, and the size, line height and
+   * letter spacing of each size, with `m` and `s` for narrower screens.
+   *
+   * ```ts
+   * typography: {
+   *   display: {
+   *     weight: { strong: 700 },
+   *     letterSpacing: "-0.02em",
+   *     xl: { size: 88, lineHeight: 1, m: { size: 60 }, s: { size: 44 } },
+   *   },
+   *   body: { m: { size: 17, lineHeight: 1.6 } },
+   * }
+   * ```
+   *
+   * Whatever is left out keeps its default. A size given without `m` or `s`
+   * holds on phones too. `ThemeInit` renders it, so the first paint is right.
+   */
+  typography?: TypographyConfig;
 }
 
 interface StyleOptions {
@@ -402,6 +432,7 @@ export function ThemeProvider({
   neutralScale,
   pageBackground,
   surfaceBackground,
+  typography,
   persistence = "local",
 }: ThemeProviderProps) {
   const store = useMemo(() => resolvePersistence(persistence), [persistence]);
@@ -547,7 +578,13 @@ export function ThemeProvider({
       surfaceBackground: surface ?? undefined,
     });
   }, [brandSeed, accentSeed, neutralSeed, scalesKey, backgroundsKey]);
-  const { root: schemeProperties, css: themeCss, schemes } = styleSheet;
+  const typographyKey = JSON.stringify(typography);
+  const typeCss = useMemo(
+    () => typographyCss("html:root", typographyKey ? JSON.parse(typographyKey) : undefined),
+    [typographyKey],
+  );
+  const { root: schemeProperties, schemes } = styleSheet;
+  const themeCss = styleSheet.css + typeCss;
   // A seed implies "custom" when the scheme is not named — but only a seed
   // that parsed, or the scheme would point at properties that do not exist.
   if (!brand && schemes.includes("brand")) directProps.brand = "custom";
