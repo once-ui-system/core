@@ -6,6 +6,7 @@ Whole app shell (rail, nav, foot, tab bar, ⌘K, settings) drawn from app.json
 - slots?: Record<string, ReactNode>
 - saved?: SidebarCookieState
 - savedNav?: AppNavLayout
+- pageHeader?: AppPageHeaderLook
 - labels?: Partial<AppShellLabels>
 - stateArt?: StateArt | false
 - children: ReactNode
@@ -32,6 +33,7 @@ type AppNavChild = { label: AppLabel; id: string; role?: string; href: string; b
 type AppNavItem = { id: string; label: AppLabel; icon: string; hue?: AppHue; href: string; match?: string[]; feature?: string; can?: AppCapability; role?: string; badge?: string; items?: AppNavChild[]; tabs?: AppNavChild[]; info?: AppLabel; more?: boolean }
 type AppNavLayout = { order?: string[]; hidden?: string[]; shown?: string[]; tabs?: string[] }
 type AppNavSection = { id: string; label?: AppLabel; items: AppNavItem[] }
+type AppPageHeaderLook = { maxWidth?: "s" | "m" | "l" | "xl" | "none"; titleVariant?: TextVariant; titleClassName?: string; compactActions?: boolean }
 type AppScaling = "90" | "95" | "100" | "105" | "110"
 type AppShellAdapters = { user?: { name: string; email?: string; avatar?: string }; workspaces?: { items: WorkspaceSwitcherItem[]; current: string; /** Usually a navigation to the same page in the other workspace. */ onChange: (value: string) => void; /** Opens "New workspace"; left out, the manifest's `workspaces.create` link. */ onCreate?: () => void; }; can?: (capability: string) => boolean; feature?: (key: string) => boolean; featureIsNew?: (key: string) => boolean; role?: string; translate?: (key: string) => string; badges?: Record<string, number | undefined>; notifications?: { unread: number; panel?: ReactNode; href?: string }; onFeedback?: (view: "feedback" | "changelog") => void; feedbackUnread?: boolean; onSignOut?: () => void; commands?: Record<string, KbarItem[]>; settingsSections?: Record<string, Omit<SettingsDialogSection, "value">>; preferences?: AppAppearancePreferences; accent?: { current: string; onChange: (name: string) => void }; onRefresh?: () => unknown }
 type AppShellLabels = { nav: string; help: string; feedback: string; changelog: string; docs: string; search: string; notifications: string; noNotifications: string; settings: string; account: string; security: string; workspaceSettings: string; plans: string; signOut: string; more: string; newWorkspace: string; appearance: string; theme: string; density: string; scaling: string; mobileSize: string; border: string; tint: string; emphasis: string; accent: string; pages: string; workspaces: string; newTag: string; customize: string; sidebar: string; phoneTabs: string; tabBar: string; swapTab: string; addTab: string; alwaysShown: string; resetNav: string; done: string; close: string; about: string; moveToMore: string; keepInSidebar: string; openInNewTab: string; values: Record<string, string> }
@@ -55,5 +57,6 @@ type SidebarCookieState = { width?: number; collapsed?: boolean }
 type StateArt = (kind: StateKind, size: StateArtSize) => ReactNode
 type StateArtSize = "s" | "l" | "m"
 type StateKind = "error" | "empty" | "notFound" | "offline" | "denied"
+type TextVariant = `${"body" | "code" | "label" | "display" | "heading"}-${"strong" | "default" | "normal" | "medium"}-${"xl" | "xs" | "s" | "l" | "m"}`
 type WorkspaceSwitcherItem = { value: string; label: string; description?: ReactNode; src?: string; prefix?: ReactNode; group?: string; keywords?: string[]; disabled?: boolean }
 ```

@@ -70,7 +70,8 @@ const BUNDLES: Record<string, number> = {
 // 8,650 (29 Dec 2026): app.json `nav.customize`, the nav item `more` and the
 // words of the Customize sidebar dialog.
 // 8,750 (31 Dec 2026): app.json `header`, and the nav item `tabs` and `info`.
-const SLICE_MAX = 8_750;
+// 9,100 (1 Jan 2027): AppShell's `pageHeader`, the look of every page header.
+const SLICE_MAX = 9_100;
 const SLICE_MEDIAN = 800;
 // +11,000 (7 Dec 2026): the twelve billing blocks. Most of it is
 // BillingProvider's slice (the adapter and its types) and the labels type;

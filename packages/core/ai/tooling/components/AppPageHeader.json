@@ -10,7 +10,10 @@
   "back": "{ href: string; label: string }",
   "tabs": "readonly AppPageTab[]",
   "value": "string",
+  "onTabSelect": "(tab: AppPageTab, event: MouseEvent<HTMLElement>) => void",
+  "pending": "boolean",
   "actions": "ReactNode",
+  "compactActions": "boolean",
   "maxWidth": "\"s\" | \"m\" | \"l\" | \"xl\" | \"none\"",
   "titleVariant": "TextVariant",
   "titleClassName": "string"
