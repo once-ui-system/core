@@ -13,11 +13,55 @@ import {
  */
 export type ThemeColor = string | { light?: string; dark?: string };
 
+/**
+ * The strongest text colour, per theme: a token name or any CSS colour. A
+ * theme left out keeps the default, white on dark and the darkest neutral on
+ * light.
+ */
+export interface ThemeInk {
+  light?: string;
+  dark?: string;
+}
+
+/**
+ * What `ink` sets in `theme`. The contrast solid is the ink itself, and its
+ * hover and pressed steps are the ink moved towards the page, at about the
+ * distance the default's steps have. Without an ink, `reset` gives the theme
+ * its defaults back, for one nested in the theme that has one.
+ */
+export function inkProperties(
+  ink: ThemeInk | undefined,
+  theme: "light" | "dark",
+  reset = false,
+): Record<string, string> {
+  const color = colorValue(ink?.[theme]);
+  if (!color) {
+    return reset
+      ? {
+          "--neutral-ink": "initial",
+          "--neutral-ink-strong": "initial",
+          "--neutral-ink-weak": "initial",
+        }
+      : {};
+  }
+  const [strong, weak, toward] = theme === "dark" ? [94, 90, "black"] : [80, 70, "white"];
+  return {
+    "--neutral-ink": color,
+    "--neutral-ink-strong": `color-mix(in oklab, ${color} ${strong}%, ${toward})`,
+    "--neutral-ink-weak": `color-mix(in oklab, ${color} ${weak}%, ${toward})`,
+  };
+}
+
+/** Whether `ink` holds a colour that can be written, for either theme. */
+export const hasInk = (ink: ThemeInk | undefined): ink is ThemeInk =>
+  Boolean(colorValue(ink?.light) || colorValue(ink?.dark));
+
 export interface ThemeStyleInput {
   seeds: CustomSchemeSeeds;
   scales: CustomSchemeThemedScales;
   pageBackground?: ThemeColor;
   surfaceBackground?: ThemeColor;
+  ink?: ThemeInk;
 }
 
 const THEMES = ["light", "dark"] as const;
@@ -107,7 +151,7 @@ export const themeCssBlock = (selector: string, properties: Record<string, unkno
 
 /**
  * The theme-dependent half of `ThemeInit`'s stylesheet: per-theme scheme
- * scales and the page and surface backgrounds. Each rule matches `<html>` in
+ * scales, the page and surface backgrounds and the ink. Each rule matches `<html>` in
  * that theme and any `data-theme` subtree, so a dark hero on a light page gets
  * the dark values too.
  *
@@ -119,7 +163,13 @@ export const themeCssBlock = (selector: string, properties: Record<string, unkno
  * `schemes` (every custom scheme that produced steps, which implies
  * `"custom"`).
  */
-export function themeStyle({ seeds, scales, pageBackground, surfaceBackground }: ThemeStyleInput): {
+export function themeStyle({
+  seeds,
+  scales,
+  pageBackground,
+  surfaceBackground,
+  ink,
+}: ThemeStyleInput): {
   root: Record<string, string>;
   css: string;
   schemes: CustomScheme[];
@@ -132,6 +182,8 @@ export function themeStyle({ seeds, scales, pageBackground, surfaceBackground }:
     const properties: Record<string, string> = { ...byThemeProperties[theme] };
     const page = forTheme(pageBackground, theme);
     if (page) properties["--page-background"] = page;
+    // Both themes, or a light card in a dark section would keep dark's ink.
+    Object.assign(properties, inkProperties(ink, theme, hasInk(ink)));
     rules.push(
       themeCssBlock(
         `html:root[data-theme="${theme}"],html:root ${themeSelector(theme)}`,

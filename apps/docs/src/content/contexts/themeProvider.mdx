@@ -1,7 +1,7 @@
 ---
 title: "ThemeProvider"
 summary: "ThemeProvider handles light, dark and system themes: it syncs the person's choice with the `data-theme` attribute and shares it through a theme context."
-updatedAt: "2026-10-10"
+updatedAt: "2027-01-01"
 docs: "once-ui/contexts/themeProvider.mdx"
 github: "contexts/ThemeProvider.tsx"
 navLabel: "ThemeProvider"
@@ -174,6 +174,17 @@ The page background and the filled surface (cards, menus, dialogs) take a token 
     }
   ]}
 />
+
+In dark mode the strongest text is white. `ink` makes it your own, such as an ivory, and the `solid: "contrast"` buttons follow it. Text on those buttons stays black in dark mode and white in light mode, so pick an ink that reads well on the page and it reads well there too. `light` does the same for the near-black text and black buttons of light mode.
+
+```ts
+style: {
+  solid: "contrast",
+  ink: { dark: "#F6F0E2", light: "#1B2A4A" },
+}
+```
+
+`ink` also works in a `StyleScope`'s `config`, for one part of a page. Weaker text (`neutral-medium`, `neutral-weak`) comes from the neutral scheme: use `neutralSeed` to tint it to match.
 
 The type scale is `typography`: weights, sizes, line heights and letter spacing per text style, also rendered by `ThemeInit`. See [Your own type scale](/basics/typography#your-own-type-scale).
 
@@ -444,6 +455,7 @@ and `remove` may return a promise; nothing waits on them.
     ["neutralScale", "ThemedSchemeScale", "-", "As brandScale, for the neutral scheme."],
     ["pageBackground", "ThemeColor", "-", "The page background: a token or CSS colour, once or { light, dark }."],
     ["surfaceBackground", "ThemeColor", "-", "The filled surface's background, as pageBackground."],
+    ["ink", "{ light?: string; dark?: string }", "-", "The strongest text colour, which contrast buttons take too: a token or CSS colour per theme."],
     ["typography", "TypographyConfig", "-", "The type scale: weight, size, line height and letter spacing per text style. See Typography."],
     ["persistence", "\"local\" | \"none\" | StylePersistenceAdapter", "\"local\""],
   ]}

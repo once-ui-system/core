@@ -8,7 +8,14 @@ import {
   customSchemeThemeProperties,
   type ThemedSchemeScale,
 } from "../utils/colorScheme.js";
-import { type ThemeColor, themeCssBlock, themeCssValue, themeSelector } from "../utils/themeCss.js";
+import {
+  hasInk,
+  inkProperties,
+  type ThemeColor,
+  themeCssBlock,
+  themeCssValue,
+  themeSelector,
+} from "../utils/themeCss.js";
 import { typographyCss } from "../utils/typography.js";
 import { Flex } from "./Flex.js";
 
@@ -37,6 +44,7 @@ export type StyleScopeConfig = Pick<
   | "neutralScale"
   | "pageBackground"
   | "surfaceBackground"
+  | "ink"
   | "typography"
 > & {
   /**
@@ -67,6 +75,8 @@ export interface StyleScopeProps extends Omit<React.ComponentProps<typeof Flex>,
 
 const THEMES = ["light", "dark"] as const;
 const SCHEMES = ["brand", "accent", "neutral"] as const;
+/** The strong text that is white on dark, and takes the ink with it. */
+const INK_TONES = ["brand", "accent", "neutral", "info", "warning", "danger", "success"];
 const STEPS = [
   "100",
   "200",
@@ -163,6 +173,8 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
   if (config.theme === "light" || config.theme === "dark" || config.theme === "invert") {
     attributes["data-theme"] = config.theme;
   }
+  // Foundations resolves the contrast solid and the text colour again here.
+  if (hasInk(config.ink)) attributes["data-ink"] = "custom";
 
   // Flat schemes and fonts go on the scope's own rule rather than an inline
   // style, which would turn the Flex into a client component; foundations'
@@ -181,12 +193,27 @@ const StyleScope = ({ ref, config = {}, fonts, style, children, ...rest }: Style
     if (page) properties["--page-background"] = page;
     const surface = colorFor(config.surfaceBackground, theme);
     if (surface) properties["--surface-background"] = surface;
+    const ink = inkProperties(config.ink, theme);
+    Object.assign(properties, ink);
+    // A scope without a theme or a scheme of its own inherits the text
+    // tokens already resolved, so they are pointed at the ink here.
+    if (ink["--neutral-ink"]) {
+      for (const tone of theme === "dark" ? INK_TONES : ["neutral"]) {
+        properties[`--${tone}-on-background-strong`] = "var(--neutral-ink)";
+      }
+    }
     rules.push(
       themeCssBlock(
         `${strong}${themeSelector(theme)},:root[data-theme="${theme}"] ${scope}:not([data-theme]),${strong} ${themeSelector(theme)}`,
         properties,
       ),
     );
+    // The other theme nested in the scope goes back to its default.
+    if (hasInk(config.ink) && !ink["--neutral-ink"]) {
+      rules.push(
+        themeCssBlock(`${strong} ${themeSelector(theme)}`, inkProperties(undefined, theme, true)),
+      );
+    }
   }
   // A nested `data-theme` re-resolves the function steps from foundations'
   // palette; point them back at this scope's custom ramp.

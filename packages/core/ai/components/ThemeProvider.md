@@ -20,6 +20,7 @@ Root provider for theme and style, persisted; read and set with useTheme and use
 - brandSeed, accentSeed, neutralSeed?: string
 - brandScale, accentScale, neutralScale?: ThemedSchemeScale
 - pageBackground, surfaceBackground?: ThemeColor
+- ink?: ThemeInk
 - typography?: TypographyConfig
 - children: React.ReactNode
 - persistence?: StylePersistence = local
@@ -48,6 +49,7 @@ type StylePersistenceAdapter = { get?: (key: string) => string | null; set: (key
 type SurfaceStyle = "glass" | "filled" | "translucent"
 type Theme = "dark" | "light" | "system"
 type ThemeColor = string | { light?: string | undefined; dark?: string | undefined; }
+type ThemeInk = { light?: string; dark?: string }
 type ThemedSchemeScale = Partial<Record<SchemeRampWeight | "600-15" | "600-30" | "600-50", string>> | SchemeScaleByTheme
 type TintStyle = "neutral" | "brand" | "accent"
 type TransitionStyle = "none" | "all" | "micro" | "macro"

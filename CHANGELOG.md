@@ -15,6 +15,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Added
 
+- `style.ink` in the config, and in a `StyleScope`'s `config`: your own strongest text colour per theme, such as an ivory in place of white (`{ dark: "#F6F0E2" }`). `solid: "contrast"` buttons follow it. Unset, nothing changes.
 - native: `typography` on `ThemeProvider` and in a `StyleScope`'s `config` sets your own type scale, in the shape of core's. `Text` and `Heading` take `letterSpacing`, `uppercase` and `maxWidth`.
 - native: `PageTabs`, a row of tabs that are screens with routes of their own. `PieChart` takes `sort`, and a very small share keeps a slice you can see.
 
