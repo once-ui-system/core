@@ -79,7 +79,7 @@ export default function RootLayout() {
 
 19. Use the component, never a hand-built copy: `Button`, `IconButton`, `ToggleButton`, `Tag`, `Avatar`, `Switch`, `Checkbox`, `Input`, `Select`, `SegmentedControl`, `ProgressBar`, `Dialog`, `Feedback`, `Skeleton`, `Setting`, `StatTile`, `EmptyState`, `TabBar`, `SmartLink`, `AccordionGroup`, `NotificationBell`. Their props are core 3.0's: state is `X` / `defaultX` / `onXChange` (`checked` + `onCheckedChange`, `value` + `onValueChange`, `open` + `onOpenChange`), color is `tone`, look is `variant`, names are `aria-label`.
 20. Press handlers are `onPress` (React Native's); `onClick` works too, so web code moves over unchanged. Pressed states replace hover, and small controls take taps from 44pt around them on their own: never pad a control to make it tappable.
-21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`.
+21. `Dialog` opens as a bottom sheet (`variant="center"` for a card in the middle), and `Select` opens its options in one. A confirm step is a `Dialog` with two `Button`s in `footer`. Sub-screens with routes of their own are `PageTabs` with `onSelect={(tab) => router.replace(tab.href)}`; `Tabs` switches panels in place.
 22. Icons come from the Icons list in this file, by name: `<Icon name="star" />`, `prefixIcon="plus"`. Brand marks and other icons are added with `IconProvider`; never guess a name or cast one with `as IconName`.
 23. Only the components listed in `catalog.json` exist here. Core's web-only parts, such as its effects, have no import.
 24. A loading screen shows `Skeleton`s in the shape of what is coming, not a lone `Spinner`. An empty list shows an `EmptyState` with the action that fills it. A trend in a tile is a `Sparkline` in `StatTile`'s `chart`; a ranking is a `BreakdownList`; one value from 0 to 100 is a `RadialGauge` or a `LinearGauge`. Give a chart series a `label` when its key is not a word people read.
@@ -115,6 +115,9 @@ Also takes React Native's TextProps.
 - family?: TextType — Swaps the preset's family and keeps its size and weight, as in core.
 - weight?: TextWeight — Swaps the preset's weight and keeps the rest, as in core.
 - onBackground?, onSolid?: `${ColorScheme}-${ColorWeight}`
+- letterSpacing?: LetterSpacing | `${number}em` | Length — Space between the letters: a step (`"tight"`, `"wide"`) or a length, best in `em` (`"0.08em"`).
+- uppercase?: boolean — Set in capitals; the text itself stays as written.
+- maxWidth?: number | SpacingToken | Length | `${number}ch` — The longest a line gets: a token, points or a length.
 - align?: "left" | "center" | "right" | "justify"
 - truncate?: boolean — One line, ending in an ellipsis.
 - style?: TextStyle | TextStyle[]
@@ -334,8 +337,11 @@ A 1px divider in `neutral-alpha-medium`.
 
 ### TextProps
 - style?: TextStyle | TextStyle[]
+- maxWidth?: number | SpacingToken | Length | `${number}ch` — The longest a line gets: a token, points or a length.
 - textVariant?: TextVariant — The typography preset, `${family}-${weight}-${size}` (`"body-default-m"`, `"heading-strong-l"`), as in core 3.0 (2.x and the first native preview called it `variant`).
 - onBackground?, onSolid?: `${ColorScheme}-${ColorWeight}`
+- letterSpacing?: LetterSpacing | `${number}em` | Length — Space between the letters: a step (`"tight"`, `"wide"`) or a length, best in `em` (`"0.08em"`).
+- uppercase?: boolean — Set in capitals; the text itself stays as written.
 - align?: "left" | "center" | "right" | "justify"
 - truncate?: boolean — One line, ending in an ellipsis.
 - family?: TextType — Swaps the preset's family and keeps its size and weight, as in core.
@@ -360,6 +366,7 @@ type IconLibraryOverrides = {} (an app augments it to register its own icon name
 type IconName = BuiltInIconName | Extract<keyof IconLibraryOverrides, string>
 type IconSlot = IconName | ReactNode
 type Length = `${number}px` | `${number}rem`
+type LetterSpacing = "tighter" | "tight" | "normal" | "wide" | "wider" | "widest"
 type Opacity = 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100
 type RadiusSize = TShirtSizes | "full" | "none"
 type ResponsiveSpacingToken = TShirtSizes

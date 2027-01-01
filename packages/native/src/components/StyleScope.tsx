@@ -3,12 +3,13 @@ import { customSchemeTokens, type SchemeScale } from "../theme/colorScheme";
 import type { StyleSettings } from "../theme/resolve";
 import { ThemeScope, useTheme } from "../theme/ThemeProvider";
 import { createTheme, type FontFamilies } from "../theme/theme";
+import type { TypographyConfig } from "../theme/typography";
 import { Column, type FlexProps } from "./Flex";
 
 /**
  * The part of the style a subtree can take on its own, as core's
  * `StyleScopeConfig`: colours, theme, solids, border and surface. Root-only
- * settings (scaling, density, type sizes) stay with the app.
+ * settings (scaling, density, body size) stay with the app.
  */
 export interface StyleScopeConfig {
   brand?: StyleSettings["brand"];
@@ -34,8 +35,8 @@ export interface StyleScopeConfig {
   pageBackground?: string;
   /** Accepted for core's config. */
   surfaceBackground?: string;
-  /** Accepted for core's config. */
-  typography?: object;
+  /** The subtree's own type scale. What it leaves out keeps the app's. */
+  typography?: TypographyConfig;
   /** Accepted for core's config. */
   tint?: string;
   /** Accepted for core's config. */
@@ -80,7 +81,7 @@ export function StyleScope({ config = {}, fonts, children, ...flex }: StyleScope
       neutralScale,
       pageBackground: _page,
       surfaceBackground: _surface,
-      typography: _typography,
+      typography,
       tint: _tint,
       emphasis: _emphasis,
       ...style
@@ -108,7 +109,15 @@ export function StyleScope({ config = {}, fonts, children, ...flex }: StyleScope
       ),
     };
     const families: FontFamilies = { ...parent.fonts, ...fonts };
-    return createTheme(settings, parent.width, families, parent.insets, extra);
+    return createTheme(
+      settings,
+      parent.width,
+      families,
+      parent.insets,
+      extra,
+      typography,
+      parent.typography,
+    );
   }, [parent, key]);
 
   return (

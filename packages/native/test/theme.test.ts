@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createTheme, defaultSettings, resolveTokens, withAlpha } from "../src/theme";
+import { cssLength } from "../src/theme/typography";
 
 const dark = { ...defaultSettings, theme: "dark" as const };
 
@@ -60,6 +61,55 @@ describe("theme", () => {
   it("reads radius from the border style", () => {
     expect(createTheme({ ...dark, border: "sharp" }, 1440).radius("l")).toBe(0);
     expect(createTheme({ ...dark, border: "rounded" }, 1440).radius("l")).toBe(24);
+  });
+
+  describe("a type scale of your own", () => {
+    const typography = {
+      display: {
+        weight: { strong: 700 },
+        letterSpacing: "-0.03em",
+        xl: { size: 72, m: { size: 56 }, s: { size: "clamp(2rem, 10vw, 3rem)" } },
+      },
+      body: { m: { lineHeight: 1.6 }, l: { size: 20 }, s: { size: "nonsense" } },
+    };
+    const at = (width: number) => createTheme(dark, width, {}, undefined, {}, typography);
+
+    it("sets size, height, weight and spacing, and narrows with the screen", () => {
+      expect(at(1440).text("display-strong-xl")).toMatchObject({
+        fontSize: 72,
+        lineHeight: 72,
+        fontWeight: "700",
+      });
+      expect(at(1440).text("display-strong-xl").letterSpacing).toBeCloseTo(-2.16);
+      expect(at(900).text("display-strong-xl").fontSize).toBe(56);
+      expect(at(390).text("display-strong-xl").fontSize).toBe(39);
+      expect(at(390).text("display-strong-xl").lineHeight).toBe(39);
+    });
+
+    it("takes a line height alone, the usual ratio for a size alone, and keeps the rest", () => {
+      expect(at(1440).text("body-default-m")).toMatchObject({ fontSize: 16, lineHeight: 25.6 });
+      expect(at(1440).text("body-default-l").lineHeight).toBeCloseTo(26.6);
+      const plain = createTheme(dark, 1440);
+      expect(at(1440).text("body-default-s")).toEqual(plain.text("body-default-s"));
+      expect(at(1440).text("heading-strong-m")).toEqual(plain.text("heading-strong-m"));
+    });
+
+    it("lays a scope's scale over the one around it", () => {
+      const app = at(1440);
+      const own = { display: { xl: { letterSpacing: "0em" } } };
+      const scope = createTheme(dark, 1440, {}, undefined, {}, own, app.typography);
+      expect(scope.text("display-strong-xl")).toMatchObject({ fontSize: 72, fontWeight: "700" });
+      expect(scope.text("display-strong-xl").letterSpacing).toBeUndefined();
+    });
+
+    it("reads lengths as CSS does", () => {
+      const context = { rem: 16, width: 400, em: 20 };
+      expect(cssLength("clamp(1rem, 2vw + 1rem, 3rem)", context)).toBe(24);
+      expect(cssLength("min(10px, 1em)", context)).toBe(10);
+      expect(cssLength("calc(1rem - 2px)", context)).toBe(14);
+      for (const bad of ["", "1rem 2px", "10", "var(--x)", "clamp(1rem, 2vh, 3rem)"])
+        expect(cssLength(bad, context)).toBeUndefined();
+    });
   });
 
   it("builds text styles like core's font classes", () => {

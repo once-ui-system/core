@@ -85,6 +85,24 @@ describe("PieChart", () => {
     expect(screen.queryByText("600 Ft")).toBeNull();
   });
 
+  it("sorts largest first, keeps each colour, and still draws a tiny share", async () => {
+    const rows = [
+      { name: "Tiny", value: 1 },
+      { name: "Big", value: 900 },
+    ];
+    await pie(<PieChart data={rows} testID="pie" />);
+    const colour = (i: number) => screen.getByTestId(`slice-${i}`).props.stroke;
+    const [tiny, big] = [colour(0), colour(1)];
+    await screen.rerender(
+      <ThemeProvider theme="dark">
+        <PieChart data={rows} testID="pie" sort ring={{ inner: 60, outer: 80 }} />
+      </ThemeProvider>,
+    );
+    expect(screen.getByLabelText("Big 900, 100%; Tiny 1, 0%")).toBeTruthy();
+    expect([colour(0), colour(1)]).toEqual([big, tiny]);
+    expect(screen.getByTestId("slice-1").props.d).toBeTruthy();
+  });
+
   it("draws one slice as a whole circle and skips rows without a size", async () => {
     await pie(
       <PieChart

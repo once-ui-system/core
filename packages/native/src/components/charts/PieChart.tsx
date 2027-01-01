@@ -6,7 +6,13 @@ import { useDataColor } from "./colors";
 import { DataTooltip } from "./DataTooltip";
 import type { ChartProps, DataPoint, SeriesKey } from "./interfaces";
 import { useGradientId } from "./Swatch";
-import { filterByDate, getDistributedColor, roundedSectorPath, sectorPath } from "./scale";
+import {
+  filterByDate,
+  getDistributedColor,
+  roundedSectorPath,
+  sectorPath,
+  sliceSweeps,
+} from "./scale";
 import { chartFormatter } from "./valueFormat";
 
 export interface PieChartProps<T extends object = DataPoint>
@@ -25,6 +31,8 @@ export interface PieChartProps<T extends object = DataPoint>
   gap?: number;
   /** How round a ring's slices are at their corners, in points. A full pie ignores it. */
   cornerRadius?: number;
+  /** Draws the slices and the legend largest first. Each row keeps its colour. */
+  sort?: boolean;
 }
 
 /** Recharts' margin round the pie. */
@@ -50,6 +58,7 @@ export function PieChart<T extends object = DataPoint>({
   origo = { x: 50, y: 50 },
   gap = 2,
   cornerRadius = 4,
+  sort = false,
   dataKey = "value" as SeriesKey<T>,
   nameKey = "name" as SeriesKey<T>,
   valueFormat,
@@ -63,26 +72,19 @@ export function PieChart<T extends object = DataPoint>({
   const write = chartFormatter(valueFormat, locale);
   const rows = filterByDate(data as readonly object[] as DataPoint[], "date", date);
 
-  const sizes = rows.map((row) => {
+  const parts = rows.map((row, i) => {
     const v = row[dataKey];
-    return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0;
-  });
-  const total = sizes.reduce((sum, v) => sum + v, 0);
-  let angle = 0;
-  const slices = rows.map((row, i) => {
-    const sweep = total ? (sizes[i] / total) * 360 : 0;
-    const start = angle;
-    angle += sweep;
     return {
       name: String(row[nameKey] ?? ""),
-      value: sizes[i],
-      start,
-      sweep,
+      value: typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0,
       color: toColor(String(row.color || getDistributedColor(i, rows.length))),
     };
   });
-  const spoken = slices
-    .filter((s) => s.sweep > 0)
+  // After the colours are given out, so each row keeps its own.
+  if (sort) parts.sort((a, b) => b.value - a.value);
+  const total = parts.reduce((sum, part) => sum + part.value, 0);
+  const spoken = parts
+    .filter((s) => s.value > 0)
     .map((s) => `${s.name} ${write(s.value)}, ${Math.round((s.value / total) * 100)}%`)
     .join("; ");
 
@@ -91,7 +93,7 @@ export function PieChart<T extends object = DataPoint>({
       title={title}
       description={description}
       legend={{ position: "bottom-center", ...legend }}
-      legendItems={slices.map((s) => ({ value: s.name, color: s.color }))}
+      legendItems={parts.map((s) => ({ value: s.name, color: s.color }))}
       variant={variant}
       loading={loading}
       error={error}
@@ -106,6 +108,19 @@ export function PieChart<T extends object = DataPoint>({
         const max = Math.max(0, Math.min(width, height) - MARGIN * 2) / 2;
         const inner = (ring.inner / 100) * max;
         const outer = (ring.outer / 100) * max;
+        // Wide enough for 2 points of slice beside its gap at a ring's inner edge.
+        const across = inner > 0 ? gap / 2 + 1 : 1;
+        const thinnest = (Math.asin(Math.min(1, across / (inner || outer || 1))) * 360) / Math.PI;
+        const sweeps = sliceSweeps(
+          parts.map((part) => part.value),
+          thinnest,
+        );
+        let angle = 0;
+        const slices = parts.map((part, i) => {
+          const start = angle;
+          angle += sweeps[i];
+          return { ...part, start, sweep: sweeps[i] };
+        });
         const shown = selected === null ? undefined : slices[selected];
         const middle = shown ? (-(shown.start + shown.sweep / 2) * Math.PI) / 180 : 0;
         const x = cx + ((inner + outer) / 2) * Math.cos(middle);

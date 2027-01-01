@@ -13,6 +13,11 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+### Added
+
+- native: `typography` on `ThemeProvider` and in a `StyleScope`'s `config` sets your own type scale, in the shape of core's. `Text` and `Heading` take `letterSpacing`, `uppercase` and `maxWidth`.
+- native: `PageTabs`, a row of tabs that are screens with routes of their own. `PieChart` takes `sort`, and a very small share keeps a slice you can see.
+
 ## [3.13.0] - 2027-01-01
 
 Pages in blocks' `AppShell` can have a header, and the type scale can be set from the config. Sidebars are right from the first paint and show when their list goes on. Apps can also have optional sounds for messages and notifications. Released with blocks 3.13.0, which needs core 3.13, foundations 3.11.0 and native 0.2.0-beta.9. fx stays at 3.8.1 and cli at 0.6.0.

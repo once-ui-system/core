@@ -1,0 +1,83 @@
+---
+title: "PageTabs"
+summary: "PageTabs for React Native: a row of tabs that are screens of their own, so the selection follows the route. It scrolls sideways when it is wider than the phone."
+updatedAt: "2027-01-01"
+docs: "once-ui/native/components/pageTabs.mdx"
+github: "packages/native/src/components/PageTabs.tsx"
+navLabel: "PageTabs"
+navIcon: "components"
+status: "unreleased"
+---
+
+`PageTabs` switches between screens that belong together, such as a project's overview, files and payments. Each tab has its own route, so a link or a notification can open any of them. Use [Tabs](/native/components/tabs) for panels that switch in place, and [TabBar](/native/components/tabBar) for the app's main places. See the [web PageTabs](/components/pageTabs) for the same component in the browser.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { PageTabs } from "@once-ui-system/native";
+import { usePathname, useRouter } from "expo-router";
+
+export function ProjectTabs() {
+  const router = useRouter();
+  return (
+    <PageTabs
+      aria-label="Project"
+      value={usePathname()}
+      onSelect={(tab) => router.replace(tab.href)}
+      tabs={[
+        { href: "/project", label: "Overview" },
+        { href: "/project/files", label: "Files", badge: 12 },
+        { href: "/project/payments", label: "Payments" },
+      ]}
+    />
+  );
+}`,
+    language: "tsx",
+    label: "ProjectTabs.tsx"
+  }
+]} />
+
+The tapped tab is selected at once and stays selected until `value` changes. If the next screen takes time to load, pass `pending` while it does: when it ends without a new `value`, the selection goes back. A row wider than the screen scrolls sideways and brings the current tab into view.
+
+## Segmented
+
+`look="segmented"` puts the tabs inside a bordered rail.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`<PageTabs
+  aria-label="Finances"
+  look="segmented"
+  value="month"
+  onSelect={(tab) => router.replace(tab.href)}
+  tabs={[
+    { href: "/finances/month", value: "month", label: "Month" },
+    { href: "/finances/year", value: "year", label: "Year" },
+  ]}
+/>`,
+    language: "tsx",
+    label: "Segmented"
+  }
+]} />
+
+## Differences from the web
+
+- Give `onSelect` your router. Without it, `href` opens with `Linking`, which suits web addresses and not your app's own routes.
+- `onSelect` replaces opening the link, so there is no `event.preventDefault()`.
+
+## API reference
+
+PageTabs extends Flex props (it renders a `Row`).
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | | What the row navigates, for a screen reader. Required. |
+| `tabs` | `PageTab[]` | | Each `{ href, label, value?, prefixIcon?, badge?, disabled? }`. Required. |
+| `value` | `string` | | The current tab's `value`, or its `href`. |
+| `onSelect` | `(tab, event) => void` | | Goes to the tab's screen. |
+| `pending` | `boolean` | `false` | The next screen is loading. |
+| `look` | `"tabs" \| "segmented"` | `"tabs"` | Ghost buttons, or a bordered rail. |
+| `size` | `"s" \| "m" \| "l"` | `"m"` | The buttons' size. |
