@@ -18,7 +18,6 @@ item (see `ROADMAP.md`, Week 4).
 - `style.ink` in the config, and in a `StyleScope`'s `config`: your own strongest text colour per theme, such as an ivory in place of white (`{ dark: "#F6F0E2" }`). `solid: "contrast"` buttons follow it. Unset, nothing changes.
 - native: `typography` on `ThemeProvider` and in a `StyleScope`'s `config` sets your own type scale, in the shape of core's. `Text` and `Heading` take `letterSpacing`, `uppercase` and `maxWidth`.
 - native: `PageTabs`, a row of tabs that are screens with routes of their own. `PieChart` takes `sort`, and a very small share keeps a slice you can see.
-
 - blocks' `AppShell` takes `pageHeader`, the look of every page header, the ones drawn from the nav too: `titleClassName`, `titleVariant`, `maxWidth` and `compactActions`.
 - blocks' `AppPageHeader` takes `compactActions`, which shows only the icon of its buttons on phones, and `onTabSelect` with `pending`, to show that a `?tab=` view is on its way.
 

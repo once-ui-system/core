@@ -138,7 +138,9 @@ const SLICE_MEDIAN = 800;
 // +2_800 (30 Dec 2026): the `typography` config and its types, in
 // ThemeProvider's, ThemeInit's and StyleScope's slices.
 // +700 (31 Dec 2026): SoundProvider and SoundSettings.
-const SLICE_TOTAL = 372_700;
+// +600 (1 Jan 2027): AppShell `pageHeader` and the two AppPageHeader props,
+// with `ink` merged in beside them.
+const SLICE_TOTAL = 373_300;
 
 describe("ai harness byte budgets", () => {
   it("keeps AGENTS.md small", () => {
