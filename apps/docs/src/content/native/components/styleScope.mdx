@@ -1,7 +1,7 @@
 ---
 title: "StyleScope"
 summary: "StyleScope for React Native gives part of a screen its own look: a venue's brand on its card, a hero in the opposite theme, its own fonts. Scopes nest."
-updatedAt: "2026-12-21"
+updatedAt: "2027-01-01"
 docs: "once-ui/native/components/styleScope.mdx"
 github: "packages/native/src/components/StyleScope.tsx"
 navLabel: "StyleScope"
@@ -55,10 +55,43 @@ codes={[
 
 `fonts` sets font families for the subtree (`heading`, `body`, `label`, `code`); roles left out keep the app's. Load the fonts in the app first, as for `ThemeProvider`.
 
+## Type scale
+
+`typography` sets your own weight, size, line height and letter spacing per text style, in the shape of core's `style.typography`. On the `ThemeProvider` it holds for the whole app, and in a scope for the part inside. `m` and `s` change a style from 1024 and from 768 points down, so a phone reads `s`. Whatever you leave out keeps its default.
+
+<CodeBlock marginTop="8" marginBottom="24"
+codes={[
+  {
+    code:
+`import { ThemeProvider } from "@once-ui-system/native";
+
+const typography = {
+  display: {
+    weight: { strong: 700 },
+    letterSpacing: "-0.03em",
+    xl: { size: 72, lineHeight: 1, s: { size: 44 } },
+  },
+  body: { m: { lineHeight: 1.6 } },
+};
+
+export default function App() {
+  return (
+    <ThemeProvider typography={typography}>
+      <Screens />
+    </ThemeProvider>
+  );
+}`,
+    language: "tsx",
+    label: "App.tsx"
+  }
+]} />
+
+A size can be a number of px, `"2.5rem"`, or a `clamp()` of `px`, `rem` and `vw`. A weight needs a loaded font that has it.
+
 ## Differences from the web
 
-- `pageBackground`, `surfaceBackground`, `typography`, `tint` and `emphasis` are accepted so a web config spreads in unchanged, and ignored: on a phone the page and surface colours come from `neutral` and `surface`.
-- Root-only settings (scaling, density, type sizes, insets) stay with the `ThemeProvider`.
+- `pageBackground`, `surfaceBackground`, `ink`, `tint` and `emphasis` are accepted so a web config spreads in unchanged, and ignored: on a phone the page and surface colours come from `neutral` and `surface`.
+- Root-only settings (scaling, density, body size, insets) stay with the `ThemeProvider`.
 
 ## API reference
 
@@ -66,5 +99,5 @@ StyleScope extends Flex props (it renders a `Column`).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `config` | `StyleScopeConfig` | `{}` | `brand`, `accent`, `neutral`, `solid`, `solidStyle`, `border`, `surface`, the seeds and scales, and `theme`. |
+| `config` | `StyleScopeConfig` | `{}` | `brand`, `accent`, `neutral`, `solid`, `solidStyle`, `border`, `surface`, the seeds and scales, `typography`, and `theme`. |
 | `fonts` | `{ heading?, body?, label?, code? }` | | Font families for this subtree. |

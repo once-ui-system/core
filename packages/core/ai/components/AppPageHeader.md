@@ -4,6 +4,8 @@ Page title, info card, tabs and actions in AppShell's top bar
 - info, subtitle, tag, actions?: ReactNode
 - back?: { href: string; label: string }
 - tabs?: readonly AppPageTab[]
+- onTabSelect?: (tab: AppPageTab, event: MouseEvent<HTMLElement>) => void
+- pending, compactActions?: boolean
 - maxWidth?: "s" | "m" | "l" | "xl" | "none"
 - titleVariant?: TextVariant
 

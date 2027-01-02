@@ -28,6 +28,7 @@
   "desktopSize": "DeviceFontSize",
   "tabletSize": "DeviceFontSize",
   "mobileSize": "DeviceFontSize",
+  "typography": "TypographyConfig",
   "fonts": "FontFamilies",
   "insets": "Insets = NO_INSETS",
   "children": "!ReactNode"
@@ -49,6 +50,12 @@
   "SolidStyle": "\"flat\" | \"plastic\" | \"glow\" | \"cartoon\"",
   "SolidType": "\"color\" | \"contrast\" | \"inverse\"",
   "SurfaceStyle": "\"filled\" | \"translucent\" | \"glass\"",
-  "Theme": "\"dark\" | \"light\" | \"system\""
+  "TextType": "\"body\" | \"heading\" | \"display\" | \"label\" | \"code\"",
+  "TextWeight": "\"default\" | \"normal\" | \"medium\" | \"strong\"",
+  "Theme": "\"dark\" | \"light\" | \"system\"",
+  "TypographyConfig": "Partial<Record<TextType, TypographyFamilyConfig>>",
+  "TypographyFamilyConfig": "{ xl?: TypographyStyle; l?: TypographyStyle; m?: TypographyStyle; s?: TypographyStyle; xs?: TypographyStyle; weight?: Partial<Record<TextWeight, number | string>>; lineHeight?: number | string; letterSpacing?: string }",
+  "TypographyMeasures": "{ size?: number | string; lineHeight?: number | string; letterSpacing?: string }",
+  "TypographyStyle": "{ m?: TypographyMeasures; s?: TypographyMeasures }"
  }
 }

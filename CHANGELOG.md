@@ -13,6 +13,25 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.14.0] - 2027-01-02
+
+An app can have its own strongest text colour in place of white, page headers share one look and fit on one row on phones, and lines and blocks on a `Scrubber` stay under the cursor. Released with blocks 3.14.0, which needs core 3.13 or later, foundations 3.12.0 and native 0.2.0-beta.10. fx stays at 3.8.1 and cli at 0.6.0.
+
+### Added
+
+- `style.ink` in the config, and in a `StyleScope`'s `config`: your own strongest text colour per theme, such as an ivory in place of white (`{ dark: "#F6F0E2" }`). `solid: "contrast"` buttons follow it. Unset, nothing changes.
+- native: `typography` on `ThemeProvider` and in a `StyleScope`'s `config` sets your own type scale, in the shape of core's. `Text` and `Heading` take `letterSpacing`, `uppercase` and `maxWidth`.
+- native: `PageTabs`, a row of tabs that are screens with routes of their own. `PieChart` takes `sort`, and a very small share keeps a slice you can see.
+- blocks' `AppShell` takes `pageHeader`, the look of every page header, the ones drawn from the nav too: `titleClassName`, `titleVariant`, `maxWidth` and `compactActions`.
+- blocks' `AppPageHeader` takes `compactActions`, which shows only the icon of its buttons on phones, and `onTabSelect` with `pending`, to show that a `?tab=` view is on its way.
+
+### Fixed
+
+- `Scrubber`: the hover line, the playhead and a dragged block stay under the cursor. They were drawn one frame late.
+- `Table`: rows with `onRowClick` can be reached with Tab and opened with Enter. A row with a link in one of its cells keeps that as its stop.
+- blocks' page header: the page no longer moves down when a header it draws itself, or that header's tabs, arrive after the server's HTML. The bar keeps their height free.
+- blocks' page header on phones: a short title leaves its room to the actions, so they stay on one row at 320 px.
+
 ## [3.13.0] - 2027-01-01
 
 Pages in blocks' `AppShell` can have a header, and the type scale can be set from the config. Sidebars are right from the first paint and show when their list goes on. Apps can also have optional sounds for messages and notifications. Released with blocks 3.13.0, which needs core 3.13, foundations 3.11.0 and native 0.2.0-beta.9. fx stays at 3.8.1 and cli at 0.6.0.

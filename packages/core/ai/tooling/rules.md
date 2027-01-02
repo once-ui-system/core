@@ -151,7 +151,7 @@ Breakpoints, padding, background, border, radius, sizes and `hide` exist only on
     - Mobile nav, filters, a side sheet → `Drawer` (`side`, `size`); it brings the focus trap, scroll lock and Escape a hand-made overlay misses
     - Where-am-I trail → `Breadcrumbs items={[{ label, href }, ...]}`; the last item is the current page
     - Keyboard shortcuts → `useHotkeys("mod+k", fn)` (it skips while the user types), shown with `Kbd keys="mod+k" label="Search"`. Put `aria-keyshortcuts` on the control the shortcut presses (`<Button aria-keyshortcuts="Control+K Meta+K">Search</Button>`), so screen readers announce it too
-    - A `Table` row that opens something → a link or `Button` in one of its cells (`cell: row => <SmartLink href={row.href}>{row.name}</SmartLink>`). `onRowClick` alone is a pointer shortcut: a row is not a tab stop and Enter does nothing on it
+    - A `Table` row that opens something → a link or `Button` in one of its cells (`cell: row => <SmartLink href={row.href}>{row.name}</SmartLink>`). `onRowClick` alone is not a link: no new tab, no address to copy
     - Text for screen readers only, skip links → `VisuallyHidden` (`focusable` for a skip link)
     - Markdown/MDX content → `mdxComponents` or `createMdxComponents({...})` from `/mdx` (rule 30), never a hand-written element map
 
@@ -443,7 +443,8 @@ step (`{ 100: "#…", …, 1200: "#…" }`), numbered dark to light in both them
 100 is the darkest, 1200 the lightest (the reverse of Tailwind). A seed fills
 the steps a scale leaves out; a ramp per theme is `{ light: { … }, dark: { … } }`. The page and filled-surface
 colours are `pageBackground` and `surfaceBackground` (a token or CSS colour, or
-`{ light, dark }`). The type scale is `typography`, per family:
+`{ light, dark }`); `ink` (`{ light, dark }`) is the strongest text and the
+`solid: "contrast"` buttons, in place of white on dark. The type scale is `typography`, per family:
 `{ display: { weight: { strong: 700 }, letterSpacing: "-0.02em", xl: { size: 88, lineHeight: 1, s: { size: 44 } } } }`
 (`m`/`s` = narrower screens; also in a `StyleScope`'s `config`). All render on the server through `ThemeInit`. Do not
 override the semantic variables (`--page-background`, `--brand-solid-strong`…)

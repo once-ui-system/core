@@ -17,6 +17,7 @@ import type {
 import { customSchemeTokens, type SchemeScale } from "./colorScheme";
 import { DENSITIES, defaultSettings } from "./resolve";
 import { createTheme, type FontFamilies, type Insets, NO_INSETS, type OnceTheme } from "./theme";
+import type { TypographyConfig } from "./typography";
 
 export interface ThemeProviderProps {
   /**
@@ -83,6 +84,11 @@ export interface ThemeProviderProps {
   desktopSize?: DeviceFontSize;
   tabletSize?: DeviceFontSize;
   mobileSize?: DeviceFontSize;
+  /**
+   * Your own type scale, in the shape of core's `style.typography`: weight,
+   * size, line height and letter spacing per text style.
+   */
+  typography?: TypographyConfig;
   /** Font families the app has loaded; the platform font is used for any left out. */
   fonts?: FontFamilies;
   /**
@@ -126,6 +132,7 @@ export function ThemeProvider({
   brandScale,
   accentScale,
   neutralScale,
+  typography,
   children,
   ...options
 }: ThemeProviderProps) {
@@ -152,7 +159,7 @@ export function ThemeProvider({
   // Insets by value too: `useSafeAreaInsets()` returns a new object on every render.
   const seeds = { brand: brandSeed, accent: accentSeed, neutral: neutralSeed };
   const scales = { brand: brandScale, accent: accentScale, neutral: neutralScale };
-  const key = JSON.stringify([resolvedTheme, options, fonts, insets, seeds, scales]);
+  const key = JSON.stringify([resolvedTheme, options, fonts, insets, seeds, scales, typography]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` carries everything else by value.
   const value = useMemo(() => {
     const density = options.density ?? defaultSettings.density;
@@ -170,6 +177,7 @@ export function ThemeProvider({
       fonts,
       insets,
       customSchemeTokens(seeds, scales),
+      typography,
     );
   }, [key, width]);
   const choice = useMemo<ThemeChoice>(

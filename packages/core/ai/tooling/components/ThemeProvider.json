@@ -31,6 +31,7 @@
   "neutralScale": "ThemedSchemeScale",
   "pageBackground": "ThemeColor",
   "surfaceBackground": "ThemeColor",
+  "ink": "ThemeInk",
   "typography": "TypographyConfig",
   "children": "!React.ReactNode",
   "persistence": "StylePersistence = local"
@@ -176,6 +177,10 @@
    "string",
    "{ light?: string | undefined; dark?: string | undefined; }"
   ],
+  "ThemeInk": {
+   "light": "string",
+   "dark": "string"
+  },
   "ThemedSchemeScale": [
    "Partial<Record<SchemeRampWeight | \"600-15\" | \"600-30\" | \"600-50\", string>>",
    "SchemeScaleByTheme"

@@ -125,11 +125,17 @@
   "SpacingToken": "StaticSpacingToken | ResponsiveSpacingToken",
   "SpacingValue": "SpacingToken | number | Length",
   "StaticSpacingToken": "\"0\" | \"1\" | \"2\" | \"4\" | \"8\" | \"12\" | \"16\" | \"20\" | \"24\" | \"32\" | \"40\" | \"48\" | \"56\" | \"64\" | \"72\" | \"80\" | \"104\" | \"128\" | \"160\"",
-  "StyleScopeConfig": "{ brand?: StyleSettings[\"brand\"]; accent?: StyleSettings[\"accent\"]; neutral?: StyleSettings[\"neutral\"]; solid?: StyleSettings[\"solid\"]; solidStyle?: StyleSettings[\"solidStyle\"]; border?: StyleSettings[\"border\"]; surface?: StyleSettings[\"surface\"]; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: SchemeScale; accentScale?: SchemeScale; neutralScale?: SchemeScale; theme?: \"light\" | \"dark\" | \"invert\" | \"system\"; pageBackground?: string; surfaceBackground?: string; typography?: object; tint?: string; emphasis?: string }",
+  "StyleScopeConfig": "{ brand?: StyleSettings[\"brand\"]; accent?: StyleSettings[\"accent\"]; neutral?: StyleSettings[\"neutral\"]; solid?: StyleSettings[\"solid\"]; solidStyle?: StyleSettings[\"solidStyle\"]; border?: StyleSettings[\"border\"]; surface?: StyleSettings[\"surface\"]; brandSeed?: string; accentSeed?: string; neutralSeed?: string; brandScale?: SchemeScale; accentScale?: SchemeScale; neutralScale?: SchemeScale; theme?: \"light\" | \"dark\" | \"invert\" | \"system\"; pageBackground?: string; surfaceBackground?: string; ink?: { light?: string; dark?: string }; typography?: TypographyConfig; tint?: string; emphasis?: string }",
   "StyleScopeFonts": "Partial<Record<\"heading\" | \"body\" | \"label\" | \"code\", string>>",
   "StyleSettings": "{ theme: \"light\" | \"dark\"; brand: Schemes | \"custom\"; accent: Schemes | \"custom\"; neutral: NeutralColor | \"custom\"; solid: SolidType; solidStyle: SolidStyle; border: BorderStyle; surface: SurfaceStyle; scaling: ScalingSize; density: Density; bodySize: BodySize; bodyLineHeight: BodyLineHeight; desktopSize?: DeviceFontSize; tabletSize?: DeviceFontSize; mobileSize?: DeviceFontSize }",
   "SurfaceStyle": "\"filled\" | \"translucent\" | \"glass\"",
+  "TextType": "\"body\" | \"heading\" | \"display\" | \"label\" | \"code\"",
+  "TextWeight": "\"default\" | \"normal\" | \"medium\" | \"strong\"",
   "TShirtSizes": "CondensedTShirtSizes | \"xs\" | \"xl\"",
+  "TypographyConfig": "Partial<Record<TextType, TypographyFamilyConfig>>",
+  "TypographyFamilyConfig": "{ xl?: TypographyStyle; l?: TypographyStyle; m?: TypographyStyle; s?: TypographyStyle; xs?: TypographyStyle; weight?: Partial<Record<TextWeight, number | string>>; lineHeight?: number | string; letterSpacing?: string }",
+  "TypographyMeasures": "{ size?: number | string; lineHeight?: number | string; letterSpacing?: string }",
+  "TypographyStyle": "{ m?: TypographyMeasures; s?: TypographyMeasures }",
   "ZIndex": "-1 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10"
  }
 }

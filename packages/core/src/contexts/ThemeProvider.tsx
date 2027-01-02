@@ -16,11 +16,11 @@ import type { ThemedSchemeScale } from "../utils/colorScheme.js";
 import type { CursorPresetValue } from "../utils/cursor.js";
 import { DEFAULT_DENSITY, type Density, densityScaling } from "../utils/density.js";
 import { dev } from "../utils/devLogger.js";
-import { type ThemeColor, themeStyle } from "../utils/themeCss.js";
+import { type ThemeColor, type ThemeInk, themeStyle } from "../utils/themeCss.js";
 import { type TypographyConfig, typographyCss } from "../utils/typography.js";
 
 export type { Density } from "../utils/density.js";
-export type { ThemeColor } from "../utils/themeCss.js";
+export type { ThemeColor, ThemeInk } from "../utils/themeCss.js";
 export type {
   TypographyConfig,
   TypographyFamily,
@@ -244,6 +244,14 @@ export interface OnceUIStyleConfig {
    */
   surfaceBackground?: ThemeColor;
   /**
+   * The strongest text colour, per theme: `{ dark: "#F6F0E2" }` for ivory in
+   * place of white. Strong text (`onBackground="neutral-strong"`, headings)
+   * takes it, and so do the `solid: "contrast"` buttons, whose own text stays
+   * black on dark and white on light. Pick one that reads on the page. A
+   * theme left out keeps its default.
+   */
+  ink?: ThemeInk;
+  /**
    * The type scale, family by family (`display`, `heading`, `body`, `label`,
    * `code`): the weight behind each weight name, and the size, line height and
    * letter spacing of each size, with `m` and `s` for narrower screens.
@@ -432,6 +440,7 @@ export function ThemeProvider({
   neutralScale,
   pageBackground,
   surfaceBackground,
+  ink,
   typography,
   persistence = "local",
 }: ThemeProviderProps) {
@@ -563,10 +572,14 @@ export function ThemeProvider({
   // Scales are compared by value, so a config object written inline in the
   // JSX does not rebuild the stylesheet on every render.
   const scalesKey = JSON.stringify([brandScale, accentScale, neutralScale]);
-  const backgroundsKey = JSON.stringify([pageBackground, surfaceBackground]);
+  const backgroundsKey = JSON.stringify([pageBackground, surfaceBackground, ink]);
   const styleSheet = useMemo(() => {
     const [brand, accent, neutral] = JSON.parse(scalesKey) as (ThemedSchemeScale | null)[];
-    const [page, surface] = JSON.parse(backgroundsKey) as (ThemeColor | null)[];
+    const [page, surface, inkColors] = JSON.parse(backgroundsKey) as [
+      ThemeColor | null,
+      ThemeColor | null,
+      ThemeInk | null,
+    ];
     return themeStyle({
       seeds: { brand: brandSeed, accent: accentSeed, neutral: neutralSeed },
       scales: {
@@ -576,6 +589,7 @@ export function ThemeProvider({
       },
       pageBackground: page ?? undefined,
       surfaceBackground: surface ?? undefined,
+      ink: inkColors ?? undefined,
     });
   }, [brandSeed, accentSeed, neutralSeed, scalesKey, backgroundsKey]);
   const typographyKey = JSON.stringify(typography);

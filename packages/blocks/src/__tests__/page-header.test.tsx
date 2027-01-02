@@ -1,7 +1,8 @@
 import { LayoutProvider, ThemeProvider, ToastProvider } from "@once-ui-system/core";
-import { render, screen, within } from "@testing-library/react";
-import type { ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import type { ComponentProps, ReactNode } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 import {
   type AppManifest,
   AppPageActions,
@@ -26,25 +27,27 @@ const withTabs = manifest((m) => {
   ];
 });
 
-const shell = (m: AppManifest, pathname: string, children: ReactNode) =>
-  render(
-    <LayoutProvider>
-      <ThemeProvider>
-        <ToastProvider>
-          <AppShell
-            manifest={m}
-            pathname={pathname}
-            adapters={{
-              workspaces: { items: [], current: "fjell", onChange: () => {} },
-              can: (c) => c !== "nobody",
-            }}
-          >
-            {children}
-          </AppShell>
-        </ToastProvider>
-      </ThemeProvider>
-    </LayoutProvider>,
-  );
+type Look = ComponentProps<typeof AppShell>["pageHeader"];
+const tree = (m: AppManifest, pathname: string, children: ReactNode, pageHeader?: Look) => (
+  <LayoutProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <AppShell
+          manifest={m}
+          pathname={pathname}
+          pageHeader={pageHeader}
+          adapters={{
+            workspaces: { items: [], current: "fjell", onChange: () => {} },
+            can: (c) => c !== "nobody",
+          }}
+        >
+          {children}
+        </AppShell>
+      </ToastProvider>
+    </ThemeProvider>
+  </LayoutProvider>
+);
+const shell = (...args: Parameters<typeof tree>) => render(tree(...args));
 const main = () => within(screen.getByRole("main"));
 
 describe("the shell's page header", () => {
@@ -123,6 +126,61 @@ describe("the shell's page header", () => {
     );
     expect(main().getByRole("link", { name: "Files" }).getAttribute("aria-current")).toBe("page");
     expect(main().getByRole("heading", { level: 1 }).textContent).toBe("Fjell");
+  });
+
+  it("gives every header the app's look, which a page can change", () => {
+    const look = { titleClassName: "app-serif" };
+    const first = shell(withTabs, "/fjell/sites", <p>Page</p>, look);
+    expect(main().getByRole("heading", { level: 1 }).innerHTML).toContain("app-serif");
+    first.unmount();
+    const second = shell(withTabs, "/fjell/sites", <AppPageHeader title="Fjell" />, look);
+    expect(main().getByRole("heading", { level: 1 }).innerHTML).toContain("app-serif");
+    second.unmount();
+    shell(withTabs, "/fjell/sites", <AppPageHeader title="Fjell" titleClassName="own" />, look);
+    expect(main().getByRole("heading", { level: 1 }).innerHTML).not.toContain("app-serif");
+  });
+
+  it("hands a tab's click to the page and shows it is rendering", () => {
+    const onTabSelect = vi.fn((_tab, event) => event.preventDefault());
+    const tabs = [
+      { href: "/fjell/sites/1", label: "Overview" },
+      { href: "/fjell/sites/1?tab=files", label: "Files" },
+    ];
+    shell(
+      manifest(),
+      "/fjell/sites/1",
+      <AppPageHeader
+        title="Fjell"
+        value={tabs[0].href}
+        tabs={tabs}
+        onTabSelect={onTabSelect}
+        pending
+      />,
+    );
+    fireEvent.click(main().getByRole("link", { name: "Files" }));
+    expect(onTabSelect.mock.calls[0][0]).toMatchObject(tabs[1]);
+    expect(main().getByRole("navigation", { name: "Fjell" }).getAttribute("aria-busy")).toBe(
+      "true",
+    );
+  });
+
+  it("marks the server's HTML, so the bar keeps the header's height free", () => {
+    const html = renderToString(
+      tree(
+        manifest(),
+        "/fjell/sites/1",
+        <AppPageHeader
+          title="Fjell"
+          tabs={[
+            { href: "/a", label: "A" },
+            { href: "/b", label: "B" },
+          ]}
+        />,
+      ),
+    );
+    expect(html).toContain('data-page-header="tabs"');
+    shell(manifest(), "/fjell/sites/1", <AppPageHeader title="Fjell" />);
+    expect(document.querySelector("[data-page-header]")).toBeNull();
   });
 
   it("draws in place outside a shell", () => {

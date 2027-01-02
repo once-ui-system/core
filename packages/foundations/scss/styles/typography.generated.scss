@@ -9,7 +9,7 @@ html {
   color: var(--neutral-on-background-strong);
 }
 
-:where([data-theme]) {
+:where([data-theme], [data-ink]) {
   color: var(--neutral-on-background-strong);
 }
 

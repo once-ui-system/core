@@ -238,6 +238,7 @@ export {
 } from "./components/NotificationRow";
 export { NumberInput, type NumberInputProps } from "./components/NumberInput";
 export { OTPInput, type OTPInputLabels, type OTPInputProps } from "./components/OTPInput";
+export { type PageTab, PageTabs, type PageTabsProps } from "./components/PageTabs";
 export { Pagination, type PaginationLabels, type PaginationProps } from "./components/Pagination";
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput";
 export {

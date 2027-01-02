@@ -5,6 +5,7 @@ export * from "./app/AppAppearance.js";
 export {
   AppPageActions,
   AppPageHeader,
+  type AppPageHeaderLook,
   type AppPageHeaderProps,
   type AppPageTab,
 } from "./app/AppPageHeader.js";

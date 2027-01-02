@@ -1,6 +1,6 @@
 {
- "version": "3.13.0",
- "generated": "2026-12-31",
+ "version": "3.14.0",
+ "generated": "2027-01-02",
  "imports": {
   "@once-ui-system/core": {
    "use": "Components, hooks, providers, defineConfig and types: everything not listed below"
@@ -724,6 +724,7 @@
     "AppNavLayout",
     "AppNavRow",
     "AppNavSection",
+    "AppPageHeaderLook",
     "AppPageHeaderProps",
     "AppPageTab",
     "AppScaling",

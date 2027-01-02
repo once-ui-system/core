@@ -19,6 +19,13 @@ import {
   tokens as tokenFile,
   toPx,
 } from "./resolve";
+import {
+  cssLength,
+  mergeTypography,
+  type ResolvedTypography,
+  resolveTypography,
+  type TypographyConfig,
+} from "./typography";
 
 /** Font families per text type, as loaded in the app (expo-font or native assets). */
 export interface FontFamilies {
@@ -47,8 +54,6 @@ export interface Breakpoints {
   xl: number;
 }
 
-const LETTER_SPACING: Record<string, number> = { xl: -0.05, l: -0.04, m: -0.03, s: -0.02 };
-
 /** Everything a component reads from the theme, in React Native units. */
 export interface OnceTheme {
   settings: StyleSettings;
@@ -71,6 +76,8 @@ export interface OnceTheme {
   fonts: FontFamilies;
   /** The extra tokens (custom schemes) this theme was made with, for a StyleScope to build on. */
   extraTokens: Record<string, TokenValue>;
+  /** The type scale this theme was made with, for a StyleScope to build on. */
+  typography: ResolvedTypography;
   /** A length token (`"radius-l-nest-4"`, `"solid-border-width"`) in points. */
   px: (name: string) => number;
   /** A colour token: `"brand-solid-strong"`, `"neutral-alpha-weak"`, `"page-background"`. */
@@ -89,6 +96,8 @@ export interface OnceTheme {
   radius: (size: RadiusSize) => number;
   shadow: (size: ShadowSize) => ViewStyle;
   text: (variant: TextVariant) => TextStyle;
+  /** Letter spacing (a step such as `"wide"`, or `"0.08em"`) in points, at a text size. */
+  letterSpacing: (value: string, fontSize: number) => number | undefined;
 }
 
 export function createTheme(
@@ -98,6 +107,9 @@ export function createTheme(
   insets: Insets = NO_INSETS,
   /** Extra tokens, such as `customSchemeTokens()` for a `"custom"` scheme. */
   extra: Record<string, TokenValue> = {},
+  /** The type scale, over the one `around` it. */
+  typography?: TypographyConfig,
+  around: ResolvedTypography = { styles: {}, weights: {} },
 ): OnceTheme {
   const tokens = resolveTokens(settings, width, tokenFile, extra);
   const rem = remFor(tokens, width);
@@ -153,6 +165,19 @@ export function createTheme(
     };
   };
 
+  const letterSpacing = (value: string, fontSize: number) =>
+    cssLength(tokens[`letter-spacing-${value}`] ?? value, { rem, width, em: fontSize });
+
+  const scale = mergeTypography(
+    around,
+    resolveTypography(
+      typography,
+      { rem, width },
+      { m: tokenFile.breakpoints.m, s: tokenFile.breakpoints.s },
+      (style) => around.styles[style]?.size ?? px(`font-size-${style}`, 16),
+    ),
+  );
+
   const text = (variant: TextVariant): TextStyle => {
     const parts = variant.split("-");
     const size = parts.pop() as string;
@@ -160,18 +185,20 @@ export function createTheme(
     const type = parts.join("-");
     const sizeMultiplier = Number(tokens[`font-size-${type}-multiplier`] ?? 1);
     const lineMultiplier = Number(tokens[`line-height-${type}-multiplier`] ?? 1);
-    const fontSize = px(`font-size-${type}-${size}`, 16) * sizeMultiplier;
+    const own = scale.styles[`${type}-${size}`];
+    const fontSize = (own?.size ?? px(`font-size-${type}-${size}`, 16)) * sizeMultiplier;
     // Core's weight classes read the display weights for every type.
-    const fontWeight = String(tokens[`font-weight-display-${weight}`] ?? 400);
+    const fontWeight =
+      scale.weights[`${type}-${weight}`] ?? String(tokens[`font-weight-display-${weight}`] ?? 400);
     const family = type === "display" ? fonts.heading : fonts[type as keyof FontFamilies];
+    const spacing = letterSpacing(own?.letterSpacing ?? `${type}-${size}`, fontSize);
     return {
       fontSize,
-      lineHeight: px(`line-height-${type}-${size}`, fontSize * 1.5) * lineMultiplier,
+      lineHeight:
+        (own?.lineHeight ?? px(`line-height-${type}-${size}`, fontSize * 1.5)) * lineMultiplier,
       fontWeight: fontWeight as TextStyle["fontWeight"],
       ...(family ? { fontFamily: family } : {}),
-      ...(type === "display" && LETTER_SPACING[size]
-        ? { letterSpacing: LETTER_SPACING[size] * fontSize }
-        : {}),
+      ...(spacing ? { letterSpacing: spacing } : {}),
     };
   };
 
@@ -187,6 +214,7 @@ export function createTheme(
     tokens,
     fonts,
     extraTokens: extra,
+    typography: scale,
     px: (name) => px(name),
     color,
     background: (value) => schemeColor(value, "background"),
@@ -203,5 +231,6 @@ export function createTheme(
     radius,
     shadow,
     text,
+    letterSpacing,
   };
 }
