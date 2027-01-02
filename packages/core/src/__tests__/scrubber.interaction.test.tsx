@@ -107,6 +107,36 @@ describe("Scrubber: interaction", () => {
     expect(onChange.mock.calls).toEqual([[2500], [5000], [10000]]);
   });
 
+  // React draws updates from a pointer move a frame late unless they are
+  // flushed, and the line then trails the cursor. Dispatched without `act`,
+  // so only a flushed update is in the DOM when the event returns.
+  it("draws the hover line and a drag before the move event returns", () => {
+    const tracks = [{ id: "a", blocks: [] }];
+    render(<Player tracks={tracks} />, { wrapper: wrap });
+    const slider = screen.getByRole("slider");
+    stubWidth(slider);
+    const move = (target: EventTarget, clientX: number) =>
+      target.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientX }));
+    const at = (left: string) =>
+      [...slider.children].some((child) => (child as HTMLElement).style.left === left);
+
+    const acting = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
+    const before = acting.IS_REACT_ACT_ENVIRONMENT;
+    try {
+      acting.IS_REACT_ACT_ENVIRONMENT = false;
+      move(slider, 250);
+      expect(at("25%")).toBe(true);
+      acting.IS_REACT_ACT_ENVIRONMENT = true;
+      fireEvent.pointerDown(slider.firstElementChild as Element, { button: 0, clientX: 400 });
+      acting.IS_REACT_ACT_ENVIRONMENT = false;
+      move(document, 700);
+      expect(slider).toHaveAttribute("aria-valuenow", "42000");
+    } finally {
+      acting.IS_REACT_ACT_ENVIRONMENT = before;
+    }
+    fireEvent.pointerUp(document);
+  });
+
   it("takes its name from aria-label", () => {
     render(<Player aria-label="Video position" />, { wrapper: wrap });
     expect(screen.getByRole("slider", { name: "Video position" })).toBeInTheDocument();
