@@ -77,6 +77,37 @@ describe("Table interaction", () => {
     expect(onRowClick).toHaveBeenCalledWith(1);
   });
 
+  it("opens a row with Enter, and leaves a row with its own link to that link", async () => {
+    const user = userEvent.setup();
+    const onRowClick = vi.fn();
+    const columns = people.headers.map(({ content, ...column }) => ({
+      ...column,
+      header: content,
+    }));
+    const table = (linked: boolean) => (
+      <Table
+        columns={
+          linked ? [{ key: "link", header: "Link", cell: () => <a href="/x">Open</a> }] : columns
+        }
+        rows={people.rows}
+        selectable
+        onRowClick={(_row, index) => onRowClick(index)}
+      />
+    );
+    const { rerender } = render(table(false), { wrapper });
+    const row = () => screen.getAllByRole("row")[2];
+    expect(row().tabIndex).toBe(0);
+    row().focus();
+    await user.keyboard("{Enter}");
+    expect(onRowClick.mock.calls).toEqual([[1]]);
+    // Enter on a control inside the row is that control's.
+    screen.getAllByRole("checkbox")[2].focus();
+    await user.keyboard("{Enter}");
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    rerender(table(true));
+    expect(row().hasAttribute("tabindex")).toBe(false);
+  });
+
   it("runs row actions with the row index, without clicking the row", async () => {
     const user = userEvent.setup();
     const onRowClick = vi.fn();

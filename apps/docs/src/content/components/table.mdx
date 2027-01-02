@@ -385,6 +385,9 @@ Narrow this example to 390px to see it.
 `rowClassName` and `cellClassName` style a row or a cell from the same
 arguments.
 
+From the keyboard, Tab reaches each row and Enter opens it. When a row has a
+link in one of its cells, Tab goes to that instead.
+
 <CodeBlock
   marginTop="16"
   marginBottom="24"
@@ -495,7 +498,7 @@ For your own lists, the same engine is the [useVirtualList](/hooks/useVirtualLis
   describe={{
     columns: "The columns, in order. See TableColumn below.",
     rows: "Your rows: every row, or with count or total only the current page. An array row is read by position.",
-    onRowClick: "Called with the clicked row and its index.",
+    onRowClick: "Called with the row that is clicked, or opened with Enter, and its index.",
     searchable: "Add a search field that filters the rows by their cells' text.",
     searchPlaceholder: "The search field's placeholder.",
     search: "The search text when the host owns it.",

@@ -249,9 +249,9 @@ interface TableProps<T>
   /** The rows: every row, or with `count` or `total` only the current page's. */
   rows: T[];
   /**
-   * Called with the row the reader clicks, and its index in `rows`. A pointer
-   * shortcut only: a row is not a tab stop, so also put a link or `Button` in
-   * one of its cells for keyboard users.
+   * Called with the row the reader clicks, or opens with Enter, and its index
+   * in `rows`. Tab reaches the row itself, unless one of its cells has a link,
+   * which is then the keyboard's way in.
    */
   onRowClick?: (row: T, index: number) => void;
   /**
@@ -1180,6 +1180,17 @@ function Table<T>({
     );
   };
 
+  // Set on the rows once their cells are there: what a `cell` draws is only known then.
+  useEffect(() => {
+    for (const row of tbodyRef.current?.rows ?? []) {
+      const own = [...row.cells].some(
+        (cell) => !cell.classList.contains(tableStyles.tdActions) && cell.querySelector("a[href]"),
+      );
+      if (row.hasAttribute("data-row-click") && !own) row.tabIndex = 0;
+      else row.removeAttribute("tabindex");
+    }
+  });
+
   const renderRow = (entry: Entry<T>, position: number) => {
     const isSelected = selectable && selectedSet.has(entry.id);
     return (
@@ -1191,10 +1202,20 @@ function Table<T>({
           rowClassName?.(entry.row, entry.index),
         )}
         data-selected={isSelected ? "true" : undefined}
+        data-row-click={onRowClick ? "" : undefined}
         ref={virtual ? rowList.measureRef : undefined}
         data-index={virtual ? position : undefined}
         aria-rowindex={virtual ? position + 2 : undefined}
         onClick={onRowClick ? () => onRowClick(entry.row, entry.index) : undefined}
+        onKeyDown={
+          onRowClick
+            ? (event) => {
+                if (event.key !== "Enter" || event.target !== event.currentTarget) return;
+                event.preventDefault();
+                onRowClick(entry.row, entry.index);
+              }
+            : undefined
+        }
       >
         {selectable && (
           // biome-ignore lint/a11y/useKeyWithClickEvents: stops a row click, it handles none itself
@@ -1231,8 +1252,6 @@ function Table<T>({
               minWidth: tokenLength((actions?.length ?? 0) * 32),
             })}
           >
-            {/* biome-ignore lint/a11y/noStaticElementInteractions: stops a row click, it handles none itself */}
-            {/* biome-ignore lint/a11y/useKeyWithClickEvents: as above */}
             <Row gap="8" horizontal="start" vertical="center" onClick={(e) => e.stopPropagation()}>
               {actions?.map((action, actionIndex) => (
                 <IconButton

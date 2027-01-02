@@ -42,6 +42,12 @@
   &.clickable .row {
     cursor: var(--cursor-pointer, pointer);
 
+    // Inside the row: the table's box clips what reaches past its edge.
+    &:focus-visible {
+      outline: var(--static-space-2) solid var(--brand-solid-strong);
+      outline-offset: -2px;
+    }
+
     @media (hover: hover) {
       &:hover {
         background: var(--neutral-alpha-medium);
