@@ -23,6 +23,7 @@ item (see `ROADMAP.md`, Week 4).
 
 ### Fixed
 
+- `Scrubber`: the hover line, the playhead and a dragged block stay under the cursor. They were drawn one frame late.
 - `Table`: rows with `onRowClick` can be reached with Tab and opened with Enter. A row with a link in one of its cells keeps that as its stop.
 - blocks' page header: the page no longer moves down when a header it draws itself, or that header's tabs, arrive after the server's HTML. The bar keeps their height free.
 - blocks' page header on phones: a short title leaves its room to the actions, so they stay on one row at 320 px.

@@ -2,6 +2,7 @@
 
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { SpacingToken, Tone } from "../types.js";
 import classNames from "../utils/cx.js";
 import { Column } from "./Column.js";
@@ -315,7 +316,12 @@ const Scrubber = ({
   useEffect(() => {
     if (!dragging) return;
 
-    const onMove = (event: PointerEvent) => {
+    // React paints an update from a pointer move a frame late, which shows as
+    // the playhead or a block trailing the cursor. Flushed, it is on screen in
+    // the frame the move arrived in.
+    const onMove = (event: PointerEvent) => flushSync(() => move(event));
+
+    const move = (event: PointerEvent) => {
       const drag = dragRef.current;
       if (!drag) return;
 
@@ -506,7 +512,9 @@ const Scrubber = ({
       onPointerMove={(event: React.PointerEvent) => {
         if (tracks.length === 0 || dragging || event.pointerType === "touch") return;
         const outer = scrollerRef.current?.getBoundingClientRect();
-        setHover({ time: timeAt(event.clientX), x: event.clientX - (outer?.left ?? 0) });
+        const next = { time: timeAt(event.clientX), x: event.clientX - (outer?.left ?? 0) };
+        // Flushed for the same reason as a drag: the line stays under the cursor.
+        if (next.x !== hover?.x || next.time !== hover.time) flushSync(() => setHover(next));
       }}
       onPointerLeave={() => setHover(null)}
       style={{ touchAction: "none", width: `${zoom * 100}%`, minWidth: "100%" }}
