@@ -13,6 +13,10 @@ item (see `ROADMAP.md`, Week 4).
 
 ## [Unreleased]
 
+## [3.14.0] - 2027-01-02
+
+An app can have its own strongest text colour in place of white, page headers share one look and fit on one row on phones, and lines and blocks on a `Scrubber` stay under the cursor. Released with blocks 3.14.0, which needs core 3.13 or later, foundations 3.12.0 and native 0.2.0-beta.10. fx stays at 3.8.1 and cli at 0.6.0.
+
 ### Added
 
 - `style.ink` in the config, and in a `StyleScope`'s `config`: your own strongest text colour per theme, such as an ivory in place of white (`{ dark: "#F6F0E2" }`). `solid: "contrast"` buttons follow it. Unset, nothing changes.
